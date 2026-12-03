@@ -81,8 +81,9 @@
   </script>
   <script>
     // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
-    // Lighthouse runs, and self-identified crawlers. Uses GA's official per-property opt-out.
-    try{if(navigator.webdriver||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(navigator.userAgent)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
   <script>

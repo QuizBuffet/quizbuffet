@@ -17,6 +17,7 @@ B. Home page (P1)
 C. Technical SEO and performance (P2)
 D. Authority and off-site (P2/P3)
 E. Process and maintenance (P3)
+L. Content: build out coming soon, then new certs (owner decision 2026-12-04)
 F. Search Console page analysis (2026-09-06)
 G. Search Console country analysis (2026-09-06)
 H. Search Console device analysis (2026-09-06)
@@ -92,6 +93,38 @@ Save the top-queries CSV to `docs/gsc/YYYY-MM.csv`. Use it to pick the next FAQs
 Check off items with the commit hash that closed them. Delete items that turn out to be wrong rather than leaving them unchecked.
 
 ---
+
+---
+
+## L. Content: build out coming soon, then new certs (owner decision 2026-12-04)
+
+The owner reopened content work on 2026-12-04: existing live banks stay final, but coming-soon certs are now built one at a time (scaffold, SYN/SYN-ACK/ACK per domain, validator to 0, flip live per CLAUDE.md).
+
+### L1. Build the 41 coming-soon certs, one at a time
+Order follows `data/coming-soon.json` (Six Sigma Green Belt first).
+
+### L2. New certs to add to coming soon (shortlist)
+Only add to `data/coming-soon.json` when work is about to start, so the site does not carry more empty stub pages. Verify the current exam code on the vendor page before scaffolding.
+
+| Cert | Issuer | Fits next to |
+|---|---|---|
+| CDL HazMat (H) endorsement | FMCSA / state | cdl-class-a |
+| CDL Tanker (N) endorsement | FMCSA / state | cdl-class-a |
+| CDL Passenger (P) and School Bus (S) endorsements | FMCSA / state | cdl-class-a |
+| ACLS | AHA | bls, cpr-aed |
+| PALS | AHA | bls, cpr-aed |
+| PTCB Pharmacy Technician (PTCE) | PTCB | healthcare |
+| FINRA SIE | FINRA | finance |
+| Enrolled Agent (SEE, Parts 1-3) | IRS / Prometric | cpa-reg, cpa-tcp |
+| CISA | ISACA | isc2-cissp, cpa-aud |
+| CISM | ISACA | isc2-cissp |
+| CompTIA Linux+ (XK0-006, not the retired XK0-005) | CompTIA | CompTIA line |
+| CompTIA SecurityX (CAS-005) | CompTIA | comptia-cysa-plus, comptia-pentest-plus |
+| Home Inspector (NHIE) | EBPHI | real-estate-license |
+
+Air Brakes is not on the list: it is a restriction, not an endorsement, and is already the `air-brakes` domain of cdl-class-a.
+
+Considered and skipped (2026-12-04): CKA (hands-on lab exam, not multiple choice), NCLEX-RN/PN (Next Generation item format, high medical-accuracy risk, UWorld dominance), CFA (large curriculum that changes yearly), notary (only about a dozen states test), OSHA General Industry and HAZWOPER (training courses, no exam), multi-state real estate clones (see D5; state law needs per-state verification).
 
 ---
 

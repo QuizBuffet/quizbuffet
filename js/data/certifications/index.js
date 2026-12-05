@@ -2051,5 +2051,52 @@ export const certifications = [
         "weight": 21
       }
     ]
+  },
+  {
+    "slug": "six-sigma-green-belt",
+    "name": "Six Sigma Green Belt",
+    "code": "CSSGB",
+    "vendor": "ASQ",
+    "category": "Project Management",
+    "tagline": "Process improvement certification for project leads using DMAIC",
+    "domains": [
+      {
+        "slug": "overview-six-sigma-and-the-organization",
+        "name": "Overview: Six Sigma and the Organization",
+        "number": "1.0",
+        "weight": 11
+      },
+      {
+        "slug": "define-phase",
+        "name": "Define Phase",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "measure-phase",
+        "name": "Measure Phase",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "analyze-phase",
+        "name": "Analyze Phase",
+        "number": "4.0",
+        "weight": 18
+      },
+      {
+        "slug": "improve-phase",
+        "name": "Improve Phase",
+        "number": "5.0",
+        "weight": 16
+      },
+      {
+        "slug": "control-phase",
+        "name": "Control Phase",
+        "number": "6.0",
+        "weight": 15
+      }
+    ],
+    "added": "2026-12-05"
   }
 ];

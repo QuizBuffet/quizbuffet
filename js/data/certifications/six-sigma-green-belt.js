@@ -4,6 +4,8 @@ export const cert = {
   seoName: 'Six Sigma Green Belt (CSSGB)',
   code: 'CSSGB',
   vendor: 'ASQ',
+  category: 'Project Management',
+  added: '2026-12-05',
   tagline: 'Process improvement certification for project leads using DMAIC',
   about: 'The ASQ Certified Six Sigma Green Belt (CSSGB) validates that you can support and lead process improvement projects using the DMAIC framework (Define, Measure, Analyze, Improve, Control) under the guidance of a Black Belt. The exam follows the 2022 ASQ Body of Knowledge: Six Sigma and organizational goals, lean principles and value stream mapping, Design for Six Sigma and FMEA, project charters and voice of the customer, probability and statistical distributions, measurement system analysis, process capability (Cp, Cpk), hypothesis testing and regression, design of experiments, lean tools, and statistical process control with control plans. Practice here follows the ASQ outline; IASSC offers a separate Green Belt (ICGB) built on similar DMAIC content.',
   details: '110 questions (100 scored) · 4 hours 18 minutes · Open book, multiple-choice · Pass score 550/750',

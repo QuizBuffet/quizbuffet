@@ -19,7 +19,7 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // Everything else is only ever read on the cert's own page, so it moves to a per-slug lazy
 // file that js/pages/certification/initCertification.js and js/components/certPreview/
 // certPreview.js import by slug, mirroring the existing acronyms/services lazy-load pattern.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains'];
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'added'];
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js) or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.
 const FULL_FIELDS = ['about', 'details', 'officialSources', 'affiliates', 'udemyCourseUrl', 'extraUdemyCourses'];

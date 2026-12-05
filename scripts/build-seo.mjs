@@ -1978,7 +1978,7 @@ function updateHomeIndex(certs) {
       node.itemListElement = sorted.map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: `${c.seoName || c.name} Practice Test (${c.code})`,
+        name: (c.seoName || c.name).includes(`(${c.code})`) ? `${c.seoName || c.name} Practice Test` : `${c.seoName || c.name} Practice Test (${c.code})`,
         url: `${SITE}/${c.slug}/`,
       }));
     }

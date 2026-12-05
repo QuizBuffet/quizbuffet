@@ -4,6 +4,8 @@ import { attachCertPreview } from '../../components/certPreview/certPreview.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 
 // Live cert categories: coming-soon entries already carry their own `category` field.
+// Keep in sync with LIVE_CATEGORY_MAP in scripts/build-seo.mjs (or set `category` in the cert's
+// own metadata file, which both read); a slug missing here shows as "Other" on the home grid.
 const LIVE_CATEGORY = {
   'comptia-a-plus-core-1':              'IT Foundations',
   'comptia-a-plus-core-2':              'IT Foundations',
@@ -46,11 +48,21 @@ const LIVE_CATEGORY = {
   'esthetician-license':                'Beauty',
   'micropigmentation':                  'Beauty',
   'barber-license':                     'Beauty',
+  'barber-no-chemical':                 'Beauty',
+  'tattoo-license':                     'Beauty',
+  'cpa-aud':                            'Finance',
+  'cpa-far':                            'Finance',
+  'cpa-reg':                            'Finance',
+  'cpa-bar':                            'Finance',
+  'cpa-isc':                            'Finance',
+  'cpa-tcp':                            'Finance',
+  'ceh':                                'Cybersecurity',
+  'comptia-project-plus':               'Project Management',
 };
 
 const CATEGORY_ORDER = [
   'IT Foundations', 'Networking', 'Cybersecurity', 'Cloud', 'Data & AI',
-  'IT Service Management', 'Project Management', 'Business', 'Accounting',
+  'IT Service Management', 'Project Management', 'Business', 'Accounting', 'Finance',
   'Healthcare', 'Safety', 'Trades', 'HVAC', 'Automotive',
   'Transportation', 'Aviation',
   'Real Estate', 'Insurance', 'Mortgage',

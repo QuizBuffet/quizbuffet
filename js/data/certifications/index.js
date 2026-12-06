@@ -2098,5 +2098,70 @@ export const certifications = [
       }
     ],
     "added": "2026-12-05"
+  },
+  {
+    "slug": "six-sigma-black-belt",
+    "name": "Six Sigma Black Belt",
+    "code": "CSSBB",
+    "vendor": "ASQ",
+    "category": "Project Management",
+    "tagline": "Advanced Six Sigma certification for leaders of DMAIC projects and teams",
+    "domains": [
+      {
+        "slug": "organization-wide-planning-and-deployment",
+        "name": "Organization-Wide Planning and Deployment",
+        "number": "1.0",
+        "weight": 8
+      },
+      {
+        "slug": "organizational-process-management-and-measures",
+        "name": "Organizational Process Management and Measures",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "team-management",
+        "name": "Team Management",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "define",
+        "name": "Define",
+        "number": "4.0",
+        "weight": 13
+      },
+      {
+        "slug": "measure",
+        "name": "Measure",
+        "number": "5.0",
+        "weight": 17
+      },
+      {
+        "slug": "analyze",
+        "name": "Analyze",
+        "number": "6.0",
+        "weight": 15
+      },
+      {
+        "slug": "improve",
+        "name": "Improve",
+        "number": "7.0",
+        "weight": 14
+      },
+      {
+        "slug": "control",
+        "name": "Control",
+        "number": "8.0",
+        "weight": 11
+      },
+      {
+        "slug": "design-for-six-sigma",
+        "name": "Design for Six Sigma Framework and Methodologies",
+        "number": "9.0",
+        "weight": 4
+      }
+    ],
+    "added": "2026-12-06"
   }
 ];

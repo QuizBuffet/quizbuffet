@@ -53,4 +53,5 @@ export const order = [
   'ceh',
   'comptia-project-plus',
   'six-sigma-green-belt',
+  'six-sigma-black-belt',
 ];

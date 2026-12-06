@@ -3,6 +3,7 @@ export const cert = {
   name: 'Six Sigma Black Belt',
   seoName: 'Six Sigma Black Belt (CSSBB)',
   code: 'CSSBB',
+  added: '2026-12-06',
   vendor: 'ASQ',
   category: 'Project Management',
   tagline: 'Advanced Six Sigma certification for leaders of DMAIC projects and teams',

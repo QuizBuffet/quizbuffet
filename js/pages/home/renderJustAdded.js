@@ -12,9 +12,6 @@ export function renderJustAdded(certs) {
     .filter(c => c.added && Date.parse(`${c.added}T00:00:00Z`) >= cutoff)
     .sort((a, b) => b.added.localeCompare(a.added));
   if (!recent.length) { el.innerHTML = ''; return; }
-  const items = recent.map(c => {
-    const date = new Date(`${c.added}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    return `<li><a href="/${c.slug}/">${c.name} practice test</a> <span class="home-cert-count">added ${date}</span></li>`;
-  }).join('');
+  const items = recent.map(c => `<li><a href="/${c.slug}/">${c.name} practice test</a></li>`).join('');
   el.innerHTML = `<section class="home-cat"><h2 class="section-title">Just added</h2><ul class="home-cert-links">${items}</ul></section>`;
 }

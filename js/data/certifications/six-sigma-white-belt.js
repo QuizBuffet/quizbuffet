@@ -3,6 +3,7 @@ export const cert = {
   name: 'Six Sigma White Belt',
   seoName: 'Six Sigma White Belt (CSSC)',
   code: 'CSSWB',
+  added: '2026-12-07',
   vendor: 'CSSC',
   category: 'Project Management',
   tagline: 'Free introductory Six Sigma certification covering the basics, history, related methods, and AI',

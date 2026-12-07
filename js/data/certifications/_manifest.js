@@ -55,4 +55,5 @@ export const order = [
   'six-sigma-green-belt',
   'six-sigma-black-belt',
   'six-sigma-yellow-belt',
+  'six-sigma-white-belt',
 ];

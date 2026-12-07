@@ -2204,5 +2204,40 @@ export const certifications = [
       }
     ],
     "added": "2026-12-07"
+  },
+  {
+    "slug": "six-sigma-white-belt",
+    "name": "Six Sigma White Belt",
+    "code": "CSSWB",
+    "vendor": "CSSC",
+    "category": "Project Management",
+    "tagline": "Free introductory Six Sigma certification covering the basics, history, related methods, and AI",
+    "domains": [
+      {
+        "slug": "what-is-six-sigma",
+        "name": "What is Six Sigma",
+        "number": "1.0",
+        "weight": 23
+      },
+      {
+        "slug": "six-sigma-history-and-application",
+        "name": "Six Sigma History and Application",
+        "number": "2.0",
+        "weight": 22
+      },
+      {
+        "slug": "other-process-improvement-and-quality-methods",
+        "name": "Other Process Improvement and Quality Methods",
+        "number": "3.0",
+        "weight": 18
+      },
+      {
+        "slug": "extending-six-sigma-using-ai",
+        "name": "Extending Six Sigma Using AI",
+        "number": "4.0",
+        "weight": 37
+      }
+    ],
+    "added": "2026-12-07"
   }
 ];

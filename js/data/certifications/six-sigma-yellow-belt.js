@@ -3,6 +3,7 @@ export const cert = {
   name: 'Six Sigma Yellow Belt',
   seoName: 'Six Sigma Yellow Belt (CSSYB)',
   code: 'CSSYB',
+  added: '2026-12-07',
   vendor: 'ASQ',
   category: 'Project Management',
   tagline: 'Entry-level Six Sigma certification covering DMAIC basics, lean, and quality tools',

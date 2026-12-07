@@ -2163,5 +2163,46 @@ export const certifications = [
       }
     ],
     "added": "2026-12-06"
+  },
+  {
+    "slug": "six-sigma-yellow-belt",
+    "name": "Six Sigma Yellow Belt",
+    "code": "CSSYB",
+    "vendor": "ASQ",
+    "category": "Project Management",
+    "tagline": "Entry-level Six Sigma certification covering DMAIC basics, lean, and quality tools",
+    "domains": [
+      {
+        "slug": "six-sigma-fundamentals",
+        "name": "Six Sigma Fundamentals",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "define-phase",
+        "name": "Define Phase",
+        "number": "2.0",
+        "weight": 18
+      },
+      {
+        "slug": "measure-phase",
+        "name": "Measure Phase",
+        "number": "3.0",
+        "weight": 19
+      },
+      {
+        "slug": "analyze-phase",
+        "name": "Analyze Phase",
+        "number": "4.0",
+        "weight": 21
+      },
+      {
+        "slug": "improve-and-control-phases",
+        "name": "Improve and Control Phases",
+        "number": "5.0",
+        "weight": 17
+      }
+    ],
+    "added": "2026-12-07"
   }
 ];

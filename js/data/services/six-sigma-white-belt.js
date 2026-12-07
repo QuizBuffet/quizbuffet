@@ -1,0 +1,21 @@
+// CSSC Six Sigma White Belt Body of Knowledge: in-scope concepts.
+export const services = [
+  { a: 'Variation',                   d: 'Process variation creates chances for error, defects, and unhappy customers' },
+  { a: 'Data-driven decisions',       d: 'Measurement and statistics confirm or correct intuition and experience' },
+  { a: 'Pilot (beta) testing',        d: 'Trying a change with a small group before a full rollout' },
+  { a: 'DPMO and sigma level',        d: 'Defects per million opportunities; 3.4 DPMO is Six Sigma' },
+  { a: 'Yield',                       d: '(Opportunities minus defects) / opportunities, times 100' },
+  { a: 'Six Sigma principles',        d: 'Customer focus, continuous improvement, variation, waste, people, control' },
+  { a: 'Value stream',                d: 'The steps that deliver value to the customer' },
+  { a: 'Statistical process control', d: 'Shewhart control charts and the start of modern quality' },
+  { a: 'Lean and jidoka',             d: 'Toyota roots: waste removal, JIT, and stopping on abnormalities' },
+  { a: 'Belt levels',                 d: 'White, Yellow, Green, Black, and Master Black Belt roles' },
+  { a: 'TQM',                         d: 'Organization-wide, customer-focused quality management' },
+  { a: 'Business process reengineering', d: 'Radical redesign of a process from scratch' },
+  { a: 'Rummler-Brache',              d: 'Organization, process, and performer levels of improvement' },
+  { a: 'Scrum',                       d: 'Iterative development in short sprints' },
+  { a: 'CEM',                         d: 'Improving every customer touchpoint' },
+  { a: 'JumpStart',                   d: 'Single-session problem and solution finding' },
+  { a: 'AI in DMAIC',                 d: 'AI supports, but does not replace, each DMAIC phase' },
+  { a: 'AI risks and controls',       d: 'Bias, data quality, privacy, and human review' },
+];

@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'AI',    d: 'Artificial Intelligence' },
+  { a: 'BPR',   d: 'Business Process Reengineering' },
+  { a: 'CEM',   d: 'Customer Experience Management' },
+  { a: 'CSSC',  d: 'Council for Six Sigma Certification' },
+  { a: 'CTQ',   d: 'Critical to Quality' },
+  { a: 'DMAIC', d: 'Define, Measure, Analyze, Improve, Control' },
+  { a: 'DPMO',  d: 'Defects per Million Opportunities' },
+  { a: 'GE',    d: 'General Electric' },
+  { a: 'JIT',   d: 'Just-in-Time' },
+  { a: 'KPI',   d: 'Key Performance Indicator' },
+  { a: 'LSS',   d: 'Lean Six Sigma' },
+  { a: 'MBB',   d: 'Master Black Belt' },
+  { a: 'SPC',   d: 'Statistical Process Control' },
+  { a: 'TPS',   d: 'Toyota Production System' },
+  { a: 'TQM',   d: 'Total Quality Management' },
+  { a: 'VOC',   d: 'Voice of the Customer' },
+];

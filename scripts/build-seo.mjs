@@ -1616,9 +1616,11 @@ function buildRssFeed(comingSoon) {
 
   const items = [...liveItems, ...csItems].map(({ cert, total, soon, rank, pub }) => {
     const url = `${SITE}/${cert.slug}/`;
+    // Skip the "(CODE)" suffix when the name already ends with it, e.g. "Basic Life Support (BLS)".
+    const label = cert.name.includes(`(${cert.code})`) ? cert.name : `${cert.name} (${cert.code})`;
     const title = soon
-      ? `${cert.name} (${cert.code}), coming soon`
-      : `${cert.name} (${cert.code}): ${total} free practice questions`;
+      ? `${label}, coming soon`
+      : `${label}: ${total} free practice questions`;
     const lead = cert.tagline ? `${cert.tagline.replace(/[.!?]$/, '')}. ` : '';
     const desc = soon
       ? `${lead}Free practice test in development${rank ? ` (priority #${rank})` : ''}.`
@@ -2078,26 +2080,19 @@ function shortCertNameForListing(cert) {
 }
 
 function buildCertCoverageText(sortedCerts) {
-  // Group by vendor for readability
-  const byVendor = {};
+  // Plain-English summary by category with counts. The old vendor + exam-code list
+  // (e.g. "AWS (ANS-C01, AIF-C01, ...)") was an unreadable wall of codes.
+  const byCat = new Map();
   for (const c of sortedCerts) {
-    (byVendor[c.vendor] ||= []).push(c);
+    const cat = LIVE_CATEGORY_MAP[c.slug] || c.category || 'Other';
+    byCat.set(cat, (byCat.get(cat) || 0) + 1);
   }
-  const vendorOrder = ['AWS', 'CompTIA', 'Cisco', 'Microsoft', 'ISC2', 'PeopleCert', 'FAA', 'NASM', 'American Heart Association', 'OSHA', 'AWS / OSHA', 'PMI', 'Intuit'];
-  const segments = [];
-  for (const v of vendorOrder) {
-    if (!byVendor[v]) continue;
-    const list = byVendor[v];
-    const codes = list.map(c => c.code).join(', ');
-    segments.push(`${v} (${codes})`);
-    delete byVendor[v];
-  }
-  // Anything left (state boards, EPA, etc.)
-  for (const [v, list] of Object.entries(byVendor)) {
-    const codes = list.map(c => c.code).join(', ');
-    segments.push(`${v} (${codes})`);
-  }
-  return `QuizBuffet covers ${sortedCerts.length} live certifications: ${segments.join('; ')}. More certifications across cybersecurity, healthcare, trades, project management, and other industries are coming soon.`;
+  const cats = [...byCat.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const parts = cats.map(([cat, n]) => `${cat} (${n})`);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : parts[0];
+  return `QuizBuffet covers ${sortedCerts.length} live certifications in ${cats.length} categories: ${list}. ` +
+    `That includes CompTIA, AWS, Microsoft Azure, Cisco, ISC2, PMI, the CPA exam, OSHA, and state licensing exams. ` +
+    `Browse every one by category on the Categories page. More are in development.`;
 }
 
 // Main

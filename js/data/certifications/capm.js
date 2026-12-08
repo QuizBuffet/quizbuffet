@@ -2,6 +2,7 @@ export const cert = {
   slug: 'capm',
   name: 'Certified Associate in Project Management (CAPM)',
   code: 'CAPM',
+  added: '2026-12-08',
   vendor: 'PMI',
   category: 'Project Management',
   tagline: 'PMI\'s entry-level project management certification',

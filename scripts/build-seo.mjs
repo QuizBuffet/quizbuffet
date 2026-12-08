@@ -1173,7 +1173,7 @@ function buildComingSoonOgSvg(cert) {
 }
 
 // Curated category mapping for live certs: used to find "related" recommendations on coming-soon pages
-// Mirrored by LIVE_CATEGORY in js/pages/home/renderCertList.js: add new slugs to both.
+// Mirrored by LIVE_CATEGORY in js/data/certifications/liveCategory.js (home grid + footer): add new slugs to both.
 const LIVE_CATEGORY_MAP = {
   'comptia-a-plus-core-1':              'IT Foundations',
   'comptia-a-plus-core-2':              'IT Foundations',

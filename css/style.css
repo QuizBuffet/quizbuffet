@@ -5529,3 +5529,41 @@ body:has(#cs-marquee) .nav-lights { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ny-title, .ny::before, .ny::after, .xmas-lights i::after { animation: none; }
 }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   FOOTER (simple): certs by category in columns, one link row, short privacy
+   note, prefs, one legal line. Links use footer tokens so they read on every
+   theme's dark footer (the page link color is dark red and vanished here).
+   ──────────────────────────────────────────────────────────────────────────── */
+.footer a { color: var(--footer-cert-color); }
+.footer a:is(:hover, :focus-visible) { color: var(--footer-accent); }
+.footer-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-bottom: 22px; }
+.footer-top .footer-brand { margin-bottom: 0; }
+.footer-top .footer-tagline { margin: 0; font-style: normal; color: var(--footer-text-sub); }
+.footer-cats {
+  columns: 4 220px;
+  column-gap: 32px;
+}
+.footer-cat { break-inside: avoid; margin-bottom: 18px; }
+.footer-cat-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--footer-accent);
+  margin-bottom: 6px;
+}
+.footer-cat ul { list-style: none; margin: 0; padding: 0; }
+.footer-cat li { font-size: 14px; line-height: 1.5; padding: 2px 0; }
+.footer-cat a { text-decoration: none; }
+.footer-cat a:hover { text-decoration: underline; }
+.footer-soon,
+.footer-note,
+.footer-links { font-size: 14px; line-height: 1.7; color: var(--footer-text-sub); margin: 0 0 12px; max-width: 900px; }
+.footer-soon { color: var(--footer-text-dim); margin-top: 6px; }
+.footer-links { padding-top: 16px; border-top: 1px solid var(--footer-border); font-size: 15px; }
+.footer-note { color: var(--footer-text-dim); }
+@media (max-width: 600px) {
+  .footer-cats { columns: 2 140px; column-gap: 18px; }
+  .footer-cat li { font-size: 13px; }
+}

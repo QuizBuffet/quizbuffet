@@ -1,10 +1,13 @@
-// Renders site footer with cert links: internal links help AdSense content signals and SEO
+// Site footer: every live cert by full name grouped by category (internal links for SEO),
+// a short accurate privacy note, display preferences, and one legal line.
 import { certifications } from '../../data/certifications/index.js';
 import { getTheme, applyTheme } from '../../utils/applyTheme.js';
 import { getColorTheme, applyColorTheme } from '../../utils/applyColorTheme.js';
 import { getSoundEnabled, toggleSound } from '../../utils/soundPref.js';
 import { getCursor, setCursor, CURSORS } from '../../utils/cursorPref.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
+import { loadCounts } from '../../data/counts/loadCounts.js';
+import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
 
 async function loadBuild() {
   try {
@@ -37,81 +40,56 @@ export async function renderFooter() {
   if (!el) return;
 
   const year = new Date().getFullYear();
-  const [comingSoon, build] = await Promise.all([loadComingSoon(), loadBuild()]);
+  const [comingSoon, build, counts] = await Promise.all([loadComingSoon(), loadBuild(), loadCounts()]);
+  // Only certs that are live (have questions); fall back to all registered if counts fails.
+  const perCert = counts?.perCert;
+  const live = perCert ? certifications.filter(c => perCert[c.slug] > 0) : certifications;
   const buildStamp = build.version
     ? `${build.version} · updated ${formatBuildDate(build.builtAt)}`
     : '';
 
-  const liveSorted = [...certifications].sort((a, b) => a.name.localeCompare(b.name));
-  const certLinks = liveSorted.map(c =>
-    `<a href="/${c.slug}/" class="footer-cert-link" title="${c.name} (${c.code})"><span class="footer-cert-code">${c.code}</span></a>`
-  ).join('');
-
-  // Coming-soon chips in footer: compact (rank + code only) so they fit in a single column
-  const csTop = comingSoon.slice(0, 16);
-  const csLinks = csTop.map((c, i) =>
-    `<a href="/${c.slug}/" class="footer-cert-link footer-cert-soon" title="${c.name} (${c.code})"><span class="footer-cert-rank">#${i + 1}</span><span class="footer-cert-code">${c.code}</span></a>`
-  ).join('');
-  const csMore = comingSoon.length > csTop.length ? `<a href="/" class="footer-cert-more">+${comingSoon.length - csTop.length} more in development</a>` : '';
+  const groups = new Map();
+  for (const c of live) {
+    const cat = LIVE_CATEGORY[c.slug] || c.category || 'Other';
+    if (!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(c);
+  }
+  const rank = cat => { const i = CATEGORY_ORDER.indexOf(cat); return i < 0 ? 999 : i; };
+  const cats = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  const catHtml = cats.map(cat => {
+    const links = groups.get(cat)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(c => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join('');
+    return `<div class="footer-cat"><div class="footer-cat-title">${cat}</div><ul>${links}</ul></div>`;
+  }).join('');
 
   el.innerHTML = `
     <footer class="footer">
-      <div class="footer-orbs" aria-hidden="true">
-        <span class="footer-orb"></span>
-        <span class="footer-orb"></span>
-        <span class="footer-orb"></span>
-        <span class="footer-orb"></span>
-      </div>
       <div class="container">
 
-        <div class="footer-grid">
-
-          <div class="footer-col">
-            <div class="footer-brand"><img src="/favicon-32x32.png" width="24" height="24" alt="" class="footer-brand-img">QuizBuffet</div>
-            <p class="footer-tagline">Built with love for anyone grinding toward a cert.</p>
-            <p class="footer-body">
-              This is a personal, private study tool, not a commercial platform.
-              No accounts. No sign-ups. No emails collected. Just you and your questions.
-            </p>
-
-            <div class="footer-col-title footer-col-title-inline">Contact</div>
-            <p class="footer-body">Have a question, found a bug, or want to suggest content?</p>
-            <a class="footer-contact-btn" href="mailto:artivicolab@gmail.com?subject=QuizBuffet">Contact Us →</a>
-          </div>
-
-          <div class="footer-col footer-col-certs">
-            <div class="footer-col-title">Certifications <span class="footer-col-count">${liveSorted.length + comingSoon.length}</span></div>
-
-            <div class="footer-subtitle">Available now <span class="footer-col-count">${liveSorted.length}</span></div>
-            <div class="footer-certs">${certLinks}</div>
-
-            <div class="footer-subtitle footer-subtitle-soon">Coming soon <span class="footer-col-count">${comingSoon.length}</span></div>
-            <div class="footer-certs">${csLinks}${csMore}</div>
-          </div>
-
-          <div class="footer-col">
-            <div class="footer-col-title">Your Privacy &amp; Security</div>
-            <ul class="footer-privacy-list">
-              <li><strong>100% local storage.</strong> All your progress lives in your browser's localStorage: nothing is ever sent to a server.</li>
-              <li><strong>No backend.</strong> There is no database, no API, no user account, and no login. Zero attack surface on your data.</li>
-              <li><strong>No personal tracking.</strong> Google Analytics counts anonymous page visits only, and only with your consent, it stays off until you accept (Consent Mode v2, default denied for EEA/GDPR). No fingerprinting, no ads. Your quiz answers and study habits are yours alone.</li>
-              <li><strong>Nothing shared.</strong> Your answers, scores, and progress never leave your device. Period.</li>
-              <li><strong>Open to inspect.</strong> Every line of code runs in your browser. Open DevTools and see for yourself.</li>
-            </ul>
-            <p class="footer-body"><a href="/practice-tests/" class="footer-privacy-link"><strong>Practice tests by category →</strong></a></p>
-            <p class="footer-body"><a href="/guides/" class="footer-privacy-link"><strong>Study guides →</strong></a></p>
-            <p class="footer-body"><a href="/about/" class="footer-privacy-link"><strong>About QuizBuffet →</strong></a></p>
-            <p class="footer-body"><a href="/privacy/" class="footer-privacy-link"><strong>Read our Privacy &amp; Cookie Policy →</strong></a></p>
-
-            <div class="footer-col-title footer-col-title-inline">Stay Updated</div>
-            <p class="footer-body">Get notified when new certs go live.</p>
-            <a class="footer-rss-btn" href="/feed.xml" title="Subscribe via RSS to get new cert launches in your reader">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A19.56 19.56 0 0 1 23.56 24h-2.83A16.73 16.73 0 0 0 4 7.27V4.44zm0 5.66a13.9 13.9 0 0 1 13.9 13.9h-2.83A11.07 11.07 0 0 0 4 12.93V10.1z"/></svg>
-              RSS feed
-            </a>
-          </div>
-
+        <div class="footer-top">
+          <div class="footer-brand"><img src="/favicon-32x32.png" width="24" height="24" alt="" class="footer-brand-img">QuizBuffet</div>
+          <p class="footer-tagline">Free practice tests for ${live.length} certifications. No account, no paywall.</p>
         </div>
+
+        <nav class="footer-cats" aria-label="All certifications">${catHtml}</nav>
+        <p class="footer-soon">${comingSoon.length} more certifications in development. <a href="/">See what's coming</a></p>
+
+        <p class="footer-links">
+          <a href="/practice-tests/">Categories</a> ·
+          <a href="/guides/">Study guides</a> ·
+          <a href="/about/">About</a> ·
+          <a href="/privacy/">Privacy &amp; cookies</a> ·
+          <a href="/feed.xml">RSS (new certs)</a> ·
+          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet">Contact us</a>
+        </p>
+
+        <p class="footer-note">
+          No accounts and no sign-ups. Your progress is saved only in your browser.
+          We use Google Analytics to count visits and see which questions people find hard;
+          it is never tied to your name or email, and we load no ad trackers.
+          <a href="/privacy/">How analytics and consent work</a>.
+        </p>
 
         <div class="footer-prefs">
           <div class="footer-prefs-row">
@@ -137,9 +115,7 @@ export async function renderFooter() {
         </div>
 
         <div class="footer-bottom">
-          <span>&copy; ${year} QuizBuffet (Quiz Buffet), an <a href="https://artivicolab.com/" rel="noopener">Artivico Lab</a> project, made with care.</span>
-          <span class="footer-disclaimer">Not affiliated with CompTIA or any certification body. All trademarks belong to their respective owners.</span>
-          <span><a href="/">QuizBuffet home</a> · <a href="/practice-tests/">Categories</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy &amp; Cookie Policy</a></span>
+          <span>&copy; ${year} QuizBuffet, an <a href="https://artivicolab.com/" rel="noopener">Artivico Lab</a> project. Not affiliated with any certification body; all trademarks belong to their owners.</span>
           ${buildStamp ? `<span class="footer-build" title="Service worker cache version and last build date">${buildStamp}</span>` : ''}
         </div>
 

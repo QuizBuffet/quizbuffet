@@ -2,72 +2,7 @@ import { loadSalaries, getSalaryEntry, formatCompactUSD, collarLabel } from '../
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { attachCertPreview } from '../../components/certPreview/certPreview.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
-
-// Live cert categories: coming-soon entries already carry their own `category` field.
-// Keep in sync with LIVE_CATEGORY_MAP in scripts/build-seo.mjs (or set `category` in the cert's
-// own metadata file, which both read); a slug missing here shows as "Other" on the home grid.
-const LIVE_CATEGORY = {
-  'comptia-a-plus-core-1':              'IT Foundations',
-  'comptia-a-plus-core-2':              'IT Foundations',
-  'comptia-itf-plus':                   'IT Foundations',
-  'comptia-network-plus':               'Networking',
-  'cisco-ccna':                         'Networking',
-  'comptia-security-plus':              'Cybersecurity',
-  'comptia-cysa-plus':                  'Cybersecurity',
-  'comptia-pentest-plus':               'Cybersecurity',
-  'comptia-cloud-plus':                 'Cloud',
-  'aws-cloud-practitioner':             'Cloud',
-  'aws-solutions-architect-associate':  'Cloud',
-  'aws-cloudops-engineer-associate':    'Cloud',
-  'aws-developer-associate':            'Cloud',
-  'aws-devops-engineer-professional':   'Cloud',
-  'aws-security-specialty':             'Cybersecurity',
-  'aws-advanced-networking-specialty':  'Networking',
-  'aws-solutions-architect-professional': 'Cloud',
-  'microsoft-az-900':                   'Cloud',
-  'microsoft-az-104':                   'Cloud',
-  'aws-ai-practitioner':                'Data & AI',
-  'aws-ml-engineer-associate':          'Data & AI',
-  'aws-genai-developer-professional':   'Data & AI',
-  'aws-data-engineer-associate':        'Data & AI',
-  'comptia-data-plus':                  'Data & AI',
-  'osha-10-construction':               'Safety',
-  'osha-30-construction':               'Safety',
-  'forklift-certification':             'Safety',
-  'cdl-class-a':                        'Transportation',
-  'real-estate-license':                'Real Estate',
-  'nmls-mlo':                           'Mortgage',
-  'faa-part-107':                       'Aviation',
-  'personal-trainer-nasm':              'Fitness',
-  'cpr-aed':                            'Healthcare',
-  'bls':                                'Healthcare',
-  'quickbooks-proadvisor':              'Accounting',
-  'isc2-cissp':                         'Cybersecurity',
-  'itil-foundation':                    'IT Service Management',
-  'cosmetology-license':                'Beauty',
-  'esthetician-license':                'Beauty',
-  'micropigmentation':                  'Beauty',
-  'barber-license':                     'Beauty',
-  'barber-no-chemical':                 'Beauty',
-  'tattoo-license':                     'Beauty',
-  'cpa-aud':                            'Finance',
-  'cpa-far':                            'Finance',
-  'cpa-reg':                            'Finance',
-  'cpa-bar':                            'Finance',
-  'cpa-isc':                            'Finance',
-  'cpa-tcp':                            'Finance',
-  'ceh':                                'Cybersecurity',
-  'comptia-project-plus':               'Project Management',
-};
-
-const CATEGORY_ORDER = [
-  'IT Foundations', 'Networking', 'Cybersecurity', 'Cloud', 'Data & AI',
-  'IT Service Management', 'Project Management', 'Business', 'Accounting', 'Finance',
-  'Healthcare', 'Safety', 'Trades', 'HVAC', 'Automotive',
-  'Transportation', 'Aviation',
-  'Real Estate', 'Insurance', 'Mortgage',
-  'Food Service', 'Beauty', 'Fitness',
-];
+import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';

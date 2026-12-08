@@ -2,6 +2,7 @@ export const cert = {
   slug: 'pmp',
   name: 'Project Management Professional (PMP)',
   code: 'PMP',
+  added: '2026-12-08',
   vendor: 'PMI',
   category: 'Project Management',
   tagline: 'The flagship project management certification',

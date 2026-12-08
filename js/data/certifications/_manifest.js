@@ -52,6 +52,7 @@ export const order = [
   'cpa-tcp',
   'ceh',
   'comptia-project-plus',
+  'pmp',
   'six-sigma-green-belt',
   'six-sigma-black-belt',
   'six-sigma-yellow-belt',

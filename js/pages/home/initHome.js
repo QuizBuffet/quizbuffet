@@ -1,5 +1,6 @@
 // Entry point for the home route: wires search input to cert list filter
 import { renderHero } from './renderHero.js';
+import { renderNewYear } from '../../components/newYear/renderNewYear.js';
 import { renderFeatured } from './renderFeatured.js';
 import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
@@ -34,6 +35,7 @@ export async function init() {
   const comingSoon = await loadComingSoon();
 
   renderComingSoonMarquee(comingSoon);
+  renderNewYear();
   renderHero(comingSoon, filter => renderCertList(certifications, comingSoon, filter));
   renderHomeSponsor();
   renderFeatured(null, certifications);

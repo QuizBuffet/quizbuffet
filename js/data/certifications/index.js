@@ -2053,6 +2053,35 @@ export const certifications = [
     ]
   },
   {
+    "slug": "pmp",
+    "name": "Project Management Professional (PMP)",
+    "code": "PMP",
+    "vendor": "PMI",
+    "category": "Project Management",
+    "tagline": "The flagship project management certification",
+    "domains": [
+      {
+        "slug": "people",
+        "name": "People",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "process",
+        "name": "Process",
+        "number": "2.0",
+        "weight": 41
+      },
+      {
+        "slug": "business-environment",
+        "name": "Business Environment",
+        "number": "3.0",
+        "weight": 26
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "six-sigma-green-belt",
     "name": "Six Sigma Green Belt",
     "code": "CSSGB",

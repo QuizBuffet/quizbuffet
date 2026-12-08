@@ -1,3 +1,4 @@
+import { navLightsHtml } from '../newYear/navLightsHtml.js';
 import { certifications } from '../../data/certifications/index.js';
 import { getTotalQuestionCount } from '../../loader/getTotalQuestionCount.js';
 import { getTheme, applyTheme } from '../../utils/applyTheme.js';
@@ -106,7 +107,8 @@ export function renderNav(active) {
         <div class="nav-stat-wrong-fill"   style="width:${wrongPct}%"></div>
       </div>
       ${rightLabel}
-    </div>`;
+    </div>
+    ${navLightsHtml()}`;
 
   // ── Settings dropdown toggle ──────────────────────────────────────────────
   const settingsBtn      = document.getElementById('settings-btn');

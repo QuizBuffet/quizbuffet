@@ -2,6 +2,7 @@
 // Shows Dec 1 through Jan 7 every year and removes itself otherwise, so it needs no upkeep.
 import { newYearHtml } from './newYearHtml.js';
 import { tickNewYear } from './tickNewYear.js';
+import { inHolidaySeason } from './inHolidaySeason.js';
 
 let timer = null;
 
@@ -9,8 +10,7 @@ export function renderNewYear() {
   const el = document.getElementById('new-year');
   if (!el) return;
   const now = new Date();
-  const inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 7);
-  if (!inSeason) { el.remove(); return; }
+  if (!inHolidaySeason(now)) { el.remove(); return; }
 
   if (!el.querySelector('.ny-title')) {
     const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();

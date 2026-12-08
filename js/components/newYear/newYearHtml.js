@@ -3,7 +3,7 @@ export function newYearHtml(year) {
   const unit = (key, label) =>
     `<div class="ny-unit"><span class="ny-num" data-ny="${key}">00</span><span class="ny-lbl">${label}</span></div>`;
   const sep = '<span class="ny-sep" aria-hidden="true">:</span>';
-  const lights = `<div class="ny-lights" aria-hidden="true">${'<i></i>'.repeat(18)}</div>`;
+  const lights = `<div class="xmas-lights ny-lights" aria-hidden="true">${'<i></i>'.repeat(18)}</div>`;
   return `
     ${lights}
     <p class="ny-kicker" data-ny="kicker">From all of us at QuizBuffet</p>

@@ -11,10 +11,15 @@ export function renderHero(comingSoon, onSearch) {
   // overwrite when the static markup is already there; otherwise (SPA-navigated
   // home from another page) render it now.
   if (!el.querySelector('.hero-inner')) {
+    // Last-known counts from this session; a blank cell until counts.json lands.
+    const t = Number(sessionStorage.getItem('qb_meta_total_questions') || 0);
+    const n = Number(sessionStorage.getItem('qb_meta_live_certs') || 0);
+    const cachedTotal = t ? t.toLocaleString() : '&nbsp;';
+    const cachedCerts = n ? String(n) : '&nbsp;';
     el.innerHTML = `
       <section class="hero">
         <div class="hero-inner">
-          <h1 class="hero-headline">Free practice tests for <span class="hero-em">professional certifications</span>.</h1>
+          <p class="hero-headline">Free practice tests for <span class="hero-em">professional certifications</span>.</p>
           <p class="hero-sub">Domain-by-domain quizzes with instant feedback and detailed explanations. No account, no paywall.</p>
 
           <form class="hero-search" id="hero-search-form" role="search">
@@ -29,8 +34,8 @@ export function renderHero(comingSoon, onSearch) {
           <div class="hero-search-hint" aria-hidden="true">Filters as you type · press Enter to open the first match</div>
 
           <div class="hero-stats" id="hero-stats">
-            <div class="hero-stat"><span class="hero-stat-num" data-stat="questions">, </span><span class="hero-stat-label">questions</span></div>
-            <div class="hero-stat"><span class="hero-stat-num" data-stat="certs">, </span><span class="hero-stat-label">certifications</span></div>
+            <div class="hero-stat"><span class="hero-stat-num" data-stat="questions">${cachedTotal}</span><span class="hero-stat-label">questions</span></div>
+            <div class="hero-stat"><span class="hero-stat-num" data-stat="certs">${cachedCerts}</span><span class="hero-stat-label">certifications</span></div>
             <div class="hero-stat"><span class="hero-stat-num">$0</span><span class="hero-stat-label">to use, forever</span></div>
           </div>
         </div>
@@ -91,6 +96,7 @@ export function renderHero(comingSoon, onSearch) {
         }
       }
       sessionStorage.setItem('qb_meta_total_questions', String(c.total || 0));
+      sessionStorage.setItem('qb_meta_live_certs', String(c.liveCerts || 0));
       sessionStorage.setItem('qb_meta_nonempty_domains', JSON.stringify(nonempty));
     } catch {}
   });

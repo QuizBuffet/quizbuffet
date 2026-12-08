@@ -5,8 +5,13 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.matchAll({ includeUncontrolled: true }))
+      .then(keys => {
+        // Only announce an update when an older cache existed; a first-ever
+        // install has nothing to replace, so no "was updated" toast.
+        const old = keys.filter(k => k !== CACHE);
+        return Promise.all(old.map(k => caches.delete(k))).then(() => old.length > 0);
+      })
+      .then(hadOld => hadOld ? self.clients.matchAll({ includeUncontrolled: true }) : [])
       .then(clients => clients.forEach(c => c.postMessage({ type: 'SW_UPDATED' })))
   );
   self.clients.claim();

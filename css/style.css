@@ -1139,7 +1139,7 @@ a:active, button:active { opacity: 0.75; }
   letter-spacing: 4px;
 }
 [data-color="buffet"] .featured-label::after {
-  content: '— ✦  Chef\'s Special  ✦ —';
+  content: '✦  Chef\'s Special  ✦';
   font-size: 15px;
   font-family: 'IM Fell English SC', Georgia, serif;
   text-transform: uppercase;
@@ -1168,10 +1168,10 @@ a:active, button:active { opacity: 0.75; }
   margin: 28px 0 4px;
   text-transform: none;
 }
-[data-color="buffet"] .section-title::before { content: '— '; }
-[data-color="buffet"] .section-title::after  { content: ' —'; }
-[data-color="buffet"] #domains-label::before { content: '— '; }
-[data-color="buffet"] #domains-label::after  { content: ' —'; }
+[data-color="buffet"] .section-title::before { content: '\2726\00a0\00a0'; }
+[data-color="buffet"] .section-title::after  { content: '\00a0\00a0\2726'; }
+[data-color="buffet"] #domains-label::before { content: '\2726\00a0\00a0'; }
+[data-color="buffet"] #domains-label::after  { content: '\00a0\00a0\2726'; }
 
 /* Menu divider under section title */
 [data-color="buffet"] .section-title + *,
@@ -5347,3 +5347,125 @@ html, body {
 .guide-body li { margin: 0.35rem 0; }
 .home-cat-title a { color: inherit; text-decoration: none; }
 .home-cat-title a:hover { text-decoration: underline; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   SEASONAL: New Year banner + countdown (js/components/newYear). Dec 1 to Jan 7.
+   ──────────────────────────────────────────────────────────────────────────── */
+.ny[hidden] { display: none; }
+.ny {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  margin: 20px auto 0;
+  padding: 22px 20px 20px;
+  text-align: center;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 177, 90, 0.45);
+  background: linear-gradient(135deg, #16203b 0%, #1f2a4e 55%, #2a3a66 100%);
+  color: #f3e6c4;
+  box-shadow: 0 12px 32px rgba(22, 32, 59, 0.28);
+}
+.ny::before,
+.ny::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 22%,  #f6dc8f 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 22% 78%, #fff 0 1px,      transparent 2px),
+    radial-gradient(circle at 38% 14%, #f6dc8f 0 1px,   transparent 2px),
+    radial-gradient(circle at 63% 86%, #f6dc8f 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 79% 18%, #fff 0 1px,      transparent 2px),
+    radial-gradient(circle at 93% 64%, #f6dc8f 0 1.5px, transparent 2.5px);
+  animation: ny-twinkle 3.2s ease-in-out infinite;
+}
+.ny::after {
+  background:
+    radial-gradient(circle at 14% 52%, #fff 0 1px,      transparent 2px),
+    radial-gradient(circle at 31% 36%, #f6dc8f 0 1px,   transparent 2px),
+    radial-gradient(circle at 71% 46%, #fff 0 1px,      transparent 2px),
+    radial-gradient(circle at 86% 88%, #f6dc8f 0 1px,   transparent 2px),
+    radial-gradient(circle at 52% 8%,  #fff 0 1.5px,    transparent 2.5px);
+  animation-delay: 1.6s;
+}
+.ny > * { position: relative; z-index: 1; }
+.ny-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d4b15a;
+}
+.ny-title {
+  margin: 0 0 16px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(30px, 5.5vw, 44px);
+  line-height: 1.1;
+  background: linear-gradient(90deg, #c89a3d 0%, #fff3d0 25%, #d4b15a 50%, #fff3d0 75%, #c89a3d 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ny-shine 7s linear infinite;
+}
+.ny-clock {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+.ny-clock[hidden] { display: none; }
+.ny-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+.ny-num {
+  display: block;
+  width: 100%;
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 177, 90, 0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 50%, rgba(255, 255, 255, 0.05) 50% 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1;
+  color: #fff;
+}
+.ny-lbl {
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #d4b15a;
+}
+.ny-sep {
+  padding-top: 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 30px;
+  color: #d4b15a;
+  opacity: 0.7;
+}
+.ny-note {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: #e9dcb8;
+}
+@keyframes ny-shine   { to { background-position: -200% 0; } }
+@keyframes ny-twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@media (max-width: 480px) {
+  .ny { margin-top: 14px; padding: 18px 12px 16px; }
+  .ny-clock { gap: 8px; }
+  .ny-unit { min-width: 0; flex: 1; max-width: 72px; }
+  .ny-sep { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-title, .ny::before, .ny::after { animation: none; }
+}

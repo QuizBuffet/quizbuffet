@@ -3,6 +3,7 @@
 import { newYearHtml } from './newYearHtml.js';
 import { tickNewYear } from './tickNewYear.js';
 import { inHolidaySeason } from './inHolidaySeason.js';
+import { startSnowDrift } from './startSnowDrift.js';
 
 let timer = null;
 
@@ -19,6 +20,7 @@ export function renderNewYear() {
     el.innerHTML = newYearHtml(year);
   }
   el.hidden = false;
+  startSnowDrift(el);
 
   clearInterval(timer);
   if (!tickNewYear(el)) return;

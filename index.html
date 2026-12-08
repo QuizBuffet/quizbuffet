@@ -636,13 +636,14 @@
     <div id="app"><!-- Pre-rendered home shell + hero so LCP fires on the static markup, not after JS hydrates. build-seo.mjs keeps hero-stat counts in sync. -->
       <div id="cs-marquee"></div>
       <main class="container container-home">
-        <section id="new-year" class="ny" aria-label="Happy New Year" hidden><!-- Seasonal banner (Dec 1 to Jan 7). The inline script reveals and fills it before first paint; renderNewYear.js ticks it. -->
+        <section id="new-year" class="ny" aria-label="Happy New Year" hidden><!-- Seasonal banner (Dec 1 to Jan 7; Christmas greeting through Dec 25). The inline script reveals and fills it before first paint; renderNewYear.js ticks it. -->
+          <div class="ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="ny-kicker" data-ny="kicker">From all of us at QuizBuffet</p>
           <p class="ny-title">Happy New Year!</p>
           <div class="ny-clock" data-ny="clock"><div class="ny-unit"><span class="ny-num" data-ny="d">00</span><span class="ny-lbl">days</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="h">00</span><span class="ny-lbl">hours</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="m">00</span><span class="ny-lbl">minutes</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="s">00</span><span class="ny-lbl">seconds</span></div></div>
           <p class="ny-note" data-ny="note">until <span data-ny="year">2027</span>. Make it the year you pass.</p>
         </section>
-        <script>(function(){var n=new Date(),m=n.getMonth();if(m!==11&&!(m===0&&n.getDate()<=7))return;var el=document.getElementById('new-year'),y=m===11?n.getFullYear()+1:n.getFullYear(),s=Math.max(0,Math.floor((new Date(y,0,1)-n)/1000)),p=function(v){return(v<10?'0':'')+v},q=function(k){return el.querySelector('[data-ny="'+k+'"]')};q('year').textContent=y;q('d').textContent=p(Math.floor(s/86400));q('h').textContent=p(Math.floor(s/3600)%24);q('m').textContent=p(Math.floor(s/60)%60);q('s').textContent=p(s%60);el.hidden=false;}());</script>
+        <script>(function(){var n=new Date(),m=n.getMonth();if(m!==11&&!(m===0&&n.getDate()<=7))return;var el=document.getElementById('new-year'),y=m===11?n.getFullYear()+1:n.getFullYear(),s=Math.max(0,Math.floor((new Date(y,0,1)-n)/1000)),p=function(v){return(v<10?'0':'')+v},q=function(k){return el.querySelector('[data-ny="'+k+'"]')};q('year').textContent=y;if(m===11&&n.getDate()<=25)q('kicker').textContent='Merry Christmas from QuizBuffet';q('d').textContent=p(Math.floor(s/86400));q('h').textContent=p(Math.floor(s/3600)%24);q('m').textContent=p(Math.floor(s/60)%60);q('s').textContent=p(s%60);el.hidden=false;}());</script>
         <div id="hero">
           <section class="hero">
             <div class="hero-inner">

@@ -12,6 +12,9 @@ export function tickNewYear(el) {
     return false;
   }
 
+  const xmas = now.getMonth() === 11 && now.getDate() <= 25;
+  q('kicker').textContent = xmas ? 'Merry Christmas from QuizBuffet' : 'From all of us at QuizBuffet';
+
   const s = Math.floor(ms / 1000);
   const pad = n => String(n).padStart(2, '0');
   q('d').textContent = pad(Math.floor(s / 86400));

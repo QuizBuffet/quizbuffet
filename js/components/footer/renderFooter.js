@@ -44,6 +44,7 @@ export async function renderFooter() {
   // Only certs that are live (have questions); fall back to all registered if counts fails.
   const perCert = counts?.perCert;
   const live = perCert ? certifications.filter(c => perCert[c.slug] > 0) : certifications;
+  const questions = counts?.total ? counts.total.toLocaleString() : 'Thousands of';
   const buildStamp = build.version
     ? `${build.version} · updated ${formatBuildDate(build.builtAt)}`
     : '';
@@ -60,32 +61,53 @@ export async function renderFooter() {
     const links = groups.get(cat)
       .sort((a, b) => a.name.localeCompare(b.name))
       .map(c => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join('');
-    return `<div class="footer-cat"><div class="footer-cat-title">${cat}</div><ul>${links}</ul></div>`;
+    const hub = cat.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
+    return `<div class="footer-cat">
+      <a class="footer-cat-title" href="/practice-tests/${hub}/">${cat}<span class="footer-cat-count">${groups.get(cat).length}</span></a>
+      <ul>${links}</ul></div>`;
   }).join('');
 
   el.innerHTML = `
     <footer class="footer">
+      <div class="footer-orbs" aria-hidden="true">
+        <span class="footer-orb"></span><span class="footer-orb"></span><span class="footer-orb"></span><span class="footer-orb"></span>
+      </div>
       <div class="container">
 
-        <div class="footer-top">
-          <div class="footer-brand"><img src="/favicon-32x32.png" width="24" height="24" alt="" class="footer-brand-img">QuizBuffet</div>
-          <p class="footer-tagline">Free practice tests for ${live.length} certifications. No account, no paywall.</p>
+        <div class="footer-hero">
+          <div class="footer-hero-text">
+            <div class="footer-brand"><img src="/favicon-32x32.png" width="30" height="30" alt="" class="footer-brand-img">QuizBuffet</div>
+            <p class="footer-tagline">Built for anyone grinding toward a cert. Free practice tests, no account, no paywall.</p>
+          </div>
+          <div class="footer-stats">
+            <div class="footer-stat"><span class="footer-stat-num">${questions}</span><span class="footer-stat-lbl">questions</span></div>
+            <div class="footer-stat"><span class="footer-stat-num">${live.length}</span><span class="footer-stat-lbl">certifications</span></div>
+            <div class="footer-stat"><span class="footer-stat-num">$0</span><span class="footer-stat-lbl">forever</span></div>
+          </div>
         </div>
 
         <nav class="footer-cats" aria-label="All certifications">${catHtml}</nav>
-        <p class="footer-soon">${comingSoon.length} more certifications in development. <a href="/">See what's coming</a></p>
 
-        <p class="footer-links">
-          <a href="/practice-tests/">Categories</a> ·
-          <a href="/guides/">Study guides</a> ·
-          <a href="/about/">About</a> ·
-          <a href="/privacy/">Privacy &amp; cookies</a> ·
-          <a href="/feed.xml">RSS (new certs)</a> ·
-          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet">Contact us</a>
-        </p>
+        <div class="footer-soon">
+          <span class="footer-soon-dot" aria-hidden="true"></span>
+          <span>${comingSoon.length} more certifications in development. <a href="/">See what's coming &rarr;</a></span>
+          <a class="footer-rss-btn" href="/feed.xml" title="Subscribe via RSS to get new cert launches in your reader">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A19.56 19.56 0 0 1 23.56 24h-2.83A16.73 16.73 0 0 0 4 7.27V4.44zm0 5.66a13.9 13.9 0 0 1 13.9 13.9h-2.83A11.07 11.07 0 0 0 4 12.93V10.1z"/></svg>
+            <span>RSS feed</span>
+          </a>
+          <span class="footer-soon-hint">Get notified when new certs go live.</span>
+        </div>
+
+        <div class="footer-links">
+          <a href="/practice-tests/">Categories</a>
+          <a href="/guides/">Study guides</a>
+          <a href="/about/">About</a>
+          <a href="/privacy/">Privacy &amp; cookies</a>
+          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet" class="footer-link-primary">Contact us &rarr;</a>
+        </div>
 
         <p class="footer-note">
-          No accounts and no sign-ups. Your progress is saved only in your browser.
+          <strong>Your privacy:</strong> no accounts and no sign-ups. Your progress is saved only in your browser.
           We use Google Analytics to count visits and see which questions people find hard;
           it is never tied to your name or email, and we load no ad trackers.
           <a href="/privacy/">How analytics and consent work</a>.

@@ -2082,6 +2082,40 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "capm",
+    "name": "Certified Associate in Project Management (CAPM)",
+    "code": "CAPM",
+    "vendor": "PMI",
+    "category": "Project Management",
+    "tagline": "PMI's entry-level project management certification",
+    "domains": [
+      {
+        "slug": "project-management-fundamentals-and-core-concepts",
+        "name": "Project Management Fundamentals and Core Concepts",
+        "number": "1.0",
+        "weight": 36
+      },
+      {
+        "slug": "predictive-plan-based-methodologies",
+        "name": "Predictive, Plan-Based Methodologies",
+        "number": "2.0",
+        "weight": 17
+      },
+      {
+        "slug": "agile-frameworks-and-methodologies",
+        "name": "Agile Frameworks and Methodologies",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "business-analysis-frameworks",
+        "name": "Business Analysis Frameworks",
+        "number": "4.0",
+        "weight": 27
+      }
+    ]
+  },
+  {
     "slug": "six-sigma-green-belt",
     "name": "Six Sigma Green Belt",
     "code": "CSSGB",

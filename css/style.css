@@ -5654,4 +5654,6 @@ body:has(#cs-marquee) .nav-lights { display: none; }
   .footer-cat, .footer-cat li a { transition: none; }
 }
 /* Snow spilling out of the New Year banner and drifting down the page (startSnowDrift.js) */
-.ny-snow-drift { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+.ny-snow-drift { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
+/* Snow falls behind the text: lift page content above the canvas while it runs. */
+body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; background: transparent; }

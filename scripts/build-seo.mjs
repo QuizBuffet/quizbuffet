@@ -1603,25 +1603,30 @@ function buildRssFeed(comingSoon) {
   const liveItems = [...certifications]
     .map(cert => {
       const total = cert.domains.reduce((s, d) => s + loadDomainQuestions(cert.slug, d.slug).length, 0);
-      return { cert, total, soon: false };
+      // Item date: the day the cert went live (`added`) when set, else its first commit.
+      // `added` is the real go-live date, so it is the honest pubDate, not a freshness stamp.
+      const pub = cert.added || firstPublishDate(cert.slug, `js/data/certifications/${cert.slug}.js`);
+      return { cert, total, soon: false, pub };
     })
-    // Newest live certs first (later in the index = newer)
-    .reverse();
+    // Newest live certs first (later in the index breaks ties)
+    .reverse()
+    .sort((a, b) => b.pub.localeCompare(a.pub));
 
   const csItems = comingSoon.slice(0, 10).map((cert, i) => ({ cert, total: 0, soon: true, rank: i + 1 }));
 
-  const items = [...liveItems, ...csItems].map(({ cert, total, soon, rank }) => {
+  const items = [...liveItems, ...csItems].map(({ cert, total, soon, rank, pub }) => {
     const url = `${SITE}/${cert.slug}/`;
     const title = soon
       ? `${cert.name} (${cert.code}), coming soon`
       : `${cert.name} (${cert.code}): ${total} free practice questions`;
+    const lead = cert.tagline ? `${cert.tagline.replace(/[.!?]$/, '')}. ` : '';
     const desc = soon
-      ? `${cert.tagline || ''} Free practice test in development${rank ? ` (priority #${rank})` : ''}.`.trim()
-      : `${cert.tagline || ''} ${total} questions across ${cert.domains.length} domains. Free, no account needed.`.trim();
+      ? `${lead}Free practice test in development${rank ? ` (priority #${rank})` : ''}.`
+      : `${lead}${total} questions across ${cert.domains.length} domains. Free, no account needed.`;
     // D1: each item's real first-publish date, not the build timestamp — every item
     // reading as "just published" on every rebuild is exactly the freshness-signal
     // problem this fix is for.
-    const itemPubDate = new Date(`${firstPublishDate(cert.slug, `js/data/certifications/${cert.slug}.js`)}T00:00:00Z`).toUTCString();
+    const itemPubDate = new Date(`${pub || firstPublishDate(cert.slug, `js/data/certifications/${cert.slug}.js`)}T00:00:00Z`).toUTCString();
     return `    <item>
       <title>${htmlEscape(title)}</title>
       <link>${url}</link>

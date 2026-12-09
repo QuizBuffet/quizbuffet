@@ -3131,6 +3131,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "its-software-development",
+    "name": "IT Specialist Software Development",
+    "code": "ITS Software Development",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for core programming concepts, object-oriented design, and the software development life cycle",
+    "domains": [
+      {
+        "slug": "core-programming-concepts",
+        "name": "Core Programming Concepts",
+        "number": "1.0",
+        "weight": 19
+      },
+      {
+        "slug": "software-development-principles",
+        "name": "Software Development Principles",
+        "number": "2.0",
+        "weight": 24
+      },
+      {
+        "slug": "object-oriented-programming",
+        "name": "Object-Oriented Programming",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "web-applications",
+        "name": "Web Applications",
+        "number": "4.0",
+        "weight": 19
+      },
+      {
+        "slug": "databases",
+        "name": "Databases",
+        "number": "5.0",
+        "weight": 24
+      }
+    ]
+  },
+  {
     "slug": "bar-exam-mbe",
     "name": "Bar Exam: Multistate Bar Examination (MBE)",
     "code": "MBE",

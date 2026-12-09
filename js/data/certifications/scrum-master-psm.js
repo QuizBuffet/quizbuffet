@@ -2,6 +2,7 @@ export const cert = {
   slug: 'scrum-master-psm',
   name: 'Professional Scrum Master I (PSM I)',
   code: 'PSM I',
+  added: '2026-12-08',
   vendor: 'Scrum.org',
   category: 'Project Management',
   tagline: 'Scrum.org\'s entry-level Scrum Master certification',

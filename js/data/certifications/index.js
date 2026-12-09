@@ -2117,6 +2117,35 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "scrum-master-psm",
+    "name": "Professional Scrum Master I (PSM I)",
+    "code": "PSM I",
+    "vendor": "Scrum.org",
+    "category": "Project Management",
+    "tagline": "Scrum.org's entry-level Scrum Master certification",
+    "domains": [
+      {
+        "slug": "understanding-and-applying-the-scrum-framework",
+        "name": "Understanding and Applying the Scrum Framework",
+        "number": "1.0",
+        "weight": 60
+      },
+      {
+        "slug": "developing-people-and-teams",
+        "name": "Developing People and Teams",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "managing-products-with-agility",
+        "name": "Managing Products with Agility",
+        "number": "3.0",
+        "weight": 20
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "six-sigma-green-belt",
     "name": "Six Sigma Green Belt",
     "code": "CSSGB",

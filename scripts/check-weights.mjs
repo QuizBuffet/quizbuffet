@@ -19,6 +19,7 @@ let anyFail = false;
 for (const file of certs.sort()) {
   const mod = await import(join(ROOT, 'js/data/certifications', file));
   const cert = mod.cert;
+  if (!cert) continue; // helper modules (e.g. liveCategory.js) are not certs
   const dataDir = join(ROOT, 'data/certifications', cert.slug);
   if (!existsSync(dataDir)) continue;
 

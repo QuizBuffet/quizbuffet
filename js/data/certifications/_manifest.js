@@ -54,6 +54,7 @@ export const order = [
   'comptia-project-plus',
   'pmp',
   'capm',
+  'scrum-master-psm',
   'six-sigma-green-belt',
   'six-sigma-black-belt',
   'six-sigma-yellow-belt',

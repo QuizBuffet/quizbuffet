@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Pilot Qualifications',          d: 'Certificate privileges and limits, medical and BasicMed, currency, flight review, and endorsements' },
+  { a: 'Airworthiness Requirements',    d: 'Required documents and inspections, ADs, required equipment, 91.213 inoperative equipment, and special flight permits' },
+  { a: 'Weather Information',           d: 'METARs, TAFs, GFA, AIRMETs and SIGMETs, PIREPs, fronts, fog, icing, thunderstorms, and go/no-go decisions' },
+  { a: 'Cross-Country Flight Planning', d: 'Sectional charts, courses, wind triangle, fuel reserves, checkpoints, NOTAMs, and VFR flight plans' },
+  { a: 'National Airspace System',      d: 'Class A through G, special use airspace, VFR weather minimums, and TFRs' },
+  { a: 'Performance and Limitations',   d: 'Density altitude, takeoff and landing charts, weight and balance, and the effects of wind and temperature' },
+  { a: 'Airplane Systems',              d: 'Engine, propeller, fuel, electrical, pitot-static and gyro instruments, carburetor ice, and avionics' },
+  { a: 'Human Factors',                 d: 'Hypoxia, spatial disorientation, fatigue, alcohol and drugs, ADM, and risk management' },
+  { a: 'Airport Operations',            d: 'Radio phraseology, light gun signals, runway markings, signs, lighting, and traffic patterns' },
+  { a: 'Takeoffs and Landings',         d: 'Normal, crosswind, soft-field, short-field, forward slip, and go-around technique' },
+  { a: 'Navigation',                    d: 'Pilotage, dead reckoning, VOR and GPS, radar services, diversions, and lost procedures' },
+  { a: 'Slow Flight and Stalls',        d: 'Critical angle of attack, power-on and power-off stalls, and spin awareness' },
+  { a: 'Emergency Operations',          d: 'Emergency descent, forced landings, system malfunctions, and survival gear' },
+  { a: 'Night Operations',              d: 'Night vision, illusions, airplane and airport lighting, and night currency' },
+];

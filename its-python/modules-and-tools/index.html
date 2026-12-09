@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS Python Operations using Modules and Tools Practice Quiz</title>
+  <meta name="description" content="Test yourself on ITS Python Operations using Modules and Tools (12% of the exam). 60 free questions with instant feedback and explanations. No signup, no">
+  <link rel="canonical" href="https://quizbuffet.com/its-python/modules-and-tools/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="ITS Python Operations using Modules and Tools Practice Quiz">
+  <meta property="og:description" content="Test yourself on ITS Python Operations using Modules and Tools (12% of the exam). 60 free questions with instant feedback and explanations. No signup, no">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-python-modules-and-tools.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-python/modules-and-tools/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="ITS Python Operations using Modules and Tools Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ITS Python Operations using Modules and Tools (12% of the exam). 60 free questions with instant feedback and explanations. No signup, no">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-python-modules-and-tools.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist Python Practice Test",
+          "item": "https://quizbuffet.com/its-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Operations using Modules and Tools",
+          "item": "https://quizbuffet.com/its-python/modules-and-tools/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "ITS Python Operations using Modules and Tools Practice Quiz",
+      "description": "Test yourself on ITS Python Operations using Modules and Tools (12% of the exam). 60 free questions with instant feedback and explanations. No signup, no",
+      "url": "https://quizbuffet.com/its-python/modules-and-tools/",
+      "image": "https://quizbuffet.com/icons/og/its-python-modules-and-tools.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "about": {
+        "@type": "Thing",
+        "name": "Operations using Modules and Tools"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 60,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist Python: Operations using Modules and Tools",
+        "inDefinedTermSet": "IT Specialist Python"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS Python Practice Test",
+        "url": "https://quizbuffet.com/its-python/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A program builds a path on Linux. What is printed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "data/2026/report.csv. os.path.join inserts the system separator, which is / on Linux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The working folder holds a file named notes.txt and a folder named archive. What is printed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "True False True."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "On Linux, one part passed to os.path.join starts with a slash. What is printed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "/logs/app.txt. An absolute part discards everything before it, so join starts again at /logs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "report.txt holds the 11 characters hello world and nothing else. What does os.path.getsize return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "bytes: 11."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-python/">IT Specialist Python</a> &rsaquo; Operations using Modules and Tools</nav>
+      <h1>6.0 Operations using Modules and Tools ITS Python Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS Python domains">
+          <a class="seo-domain-pill" href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a>
+          <a class="seo-domain-pill" href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a>
+          <a class="seo-domain-pill" href="/its-python/input-and-output/">3.0 Input and Output Operations</a>
+          <a class="seo-domain-pill" href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a>
+          <a class="seo-domain-pill" href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">6.0 Operations using Modules and Tools</span>
+      </nav>
+      <p><strong>60 exam-style questions</strong> covering <strong>12% of the ITS Python exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-python/">IT Specialist Python practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>A program builds a path on Linux. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. data2026report.csv</li>
+            <li class="seo-sample-answer">B. data\2026\report.csv</li>
+            <li class="seo-sample-answer seo-sample-correct">C. data/2026/report.csv</li>
+            <li class="seo-sample-answer">D. data, 2026, report.csv</li>
+        </ul>
+        <p class="seo-sample-explain">os.path.join inserts the system separator, which is / on Linux.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>The working folder holds a file named notes.txt and a folder named archive. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. True True True</li>
+            <li class="seo-sample-answer">B. False False True</li>
+            <li class="seo-sample-answer">C. True False False</li>
+            <li class="seo-sample-answer seo-sample-correct">D. True False True</li>
+        </ul>
+        <p class="seo-sample-explain">notes.txt exists and is a file, so isfile is True, but isdir is False. archive is a folder.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>On Linux, one part passed to os.path.join starts with a slash. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. home/logs/app.txt</li>
+            <li class="seo-sample-answer">B. home//logs/app.txt</li>
+            <li class="seo-sample-answer">C. home/app.txt</li>
+            <li class="seo-sample-answer seo-sample-correct">D. /logs/app.txt</li>
+        </ul>
+        <p class="seo-sample-explain">An absolute part discards everything before it, so join starts again at /logs.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>report.txt holds the 11 characters hello world and nothing else. What does os.path.getsize return?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. bytes: 11</li>
+            <li class="seo-sample-answer">B. bytes: 10, space skipped</li>
+            <li class="seo-sample-answer">C. bytes: 1, one line</li>
+            <li class="seo-sample-answer">D. bytes: None, not counted</li>
+        </ul>
+        <p class="seo-sample-explain">getsize returns the file size in bytes, and these 11 ASCII characters take 11 bytes.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A program renames draft.txt to final.txt. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. old True new False, unchanged</li>
+            <li class="seo-sample-answer seo-sample-correct">B. old False new True</li>
+            <li class="seo-sample-answer">C. old True new True, a copy</li>
+            <li class="seo-sample-answer">D. old False new False, deleted</li>
+        </ul>
+        <p class="seo-sample-explain">After os.rename, the old name no longer exists and the new one does.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>What is printed for this path?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. invoice.pdf | /srv/files</li>
+            <li class="seo-sample-answer">B. /srv/files | invoice.pdf</li>
+            <li class="seo-sample-answer">C. invoice | pdf</li>
+            <li class="seo-sample-answer">D. files | invoice.pdf</li>
+        </ul>
+        <p class="seo-sample-explain">basename gives the last part and dirname gives everything before it.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>What does os.getcwd() return?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The folder where Python itself is installed on disk</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The path of the current working directory</li>
+            <li class="seo-sample-answer">C. The folder that holds the os module source file</li>
+            <li class="seo-sample-answer">D. The user&#39;s home folder</li>
+        </ul>
+        <p class="seo-sample-explain">getcwd returns the folder that relative paths are resolved against.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A program separates a file name from its extension. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. (&#39;backup&#39;, &#39;.tar.gz&#39;)</li>
+            <li class="seo-sample-answer seo-sample-correct">B. (&#39;backup.tar&#39;, &#39;.gz&#39;)</li>
+            <li class="seo-sample-answer">C. (&#39;backup&#39;, &#39;tar.gz&#39;)</li>
+            <li class="seo-sample-answer">D. [&#39;backup&#39;, &#39;tar&#39;, &#39;gz&#39;]</li>
+        </ul>
+        <p class="seo-sample-explain">splitext splits at the last dot and keeps the dot with the extension.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Built-in Modules:</strong> os, os.path, sys, io, math, datetime, and random functions named in the objectives</li>
+          <li><strong>Data Types and Conversion:</strong> str, int, float, and bool, type(), int(), float(), str(), and what each conversion returns or raises</li>
+          <li><strong>Indexing and Slicing:</strong> Zero-based and negative indexes, slices with start, stop, and step, on strings and lists</li>
+          <li><strong>List Operations:</strong> append, insert, remove, pop, sort, sorted, reverse, merging with + and extend, min, and max</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-python/modules-and-tools/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-python/modules-and-tools/"&gt;Certiport ITS Python Operations using Modules and Tools practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS Python Domains</h2>
+      <ul>
+          <li><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></li>
+          <li><a href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a></li>
+          <li><a href="/its-python/input-and-output/">3.0 Input and Output Operations</a></li>
+          <li><a href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a></li>
+          <li><a href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a></li>
+      </ul>
+      <p><a href="/its-python/">&larr; Back to ITS Python practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS Python objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

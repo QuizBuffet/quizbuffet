@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Control with Decisions and Loops Practice Quiz</title>
+  <meta name="description" content="Test yourself on ITS Python Flow Control with Decisions and Loops (25% of the exam). 125 free questions with instant feedback and explanations. No signup">
+  <link rel="canonical" href="https://quizbuffet.com/its-python/flow-control/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="Flow Control with Decisions and Loops Practice Quiz">
+  <meta property="og:description" content="Test yourself on ITS Python Flow Control with Decisions and Loops (25% of the exam). 125 free questions with instant feedback and explanations. No signup">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-python-flow-control.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-python/flow-control/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Flow Control with Decisions and Loops Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ITS Python Flow Control with Decisions and Loops (25% of the exam). 125 free questions with instant feedback and explanations. No signup">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-python-flow-control.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist Python Practice Test",
+          "item": "https://quizbuffet.com/its-python/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flow Control with Decisions and Loops",
+          "item": "https://quizbuffet.com/its-python/flow-control/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "Flow Control with Decisions and Loops Practice Quiz",
+      "description": "Test yourself on ITS Python Flow Control with Decisions and Loops (25% of the exam). 125 free questions with instant feedback and explanations. No signup",
+      "url": "https://quizbuffet.com/its-python/flow-control/",
+      "image": "https://quizbuffet.com/icons/og/its-python-flow-control.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "about": {
+        "@type": "Thing",
+        "name": "Flow Control with Decisions and Loops"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 125,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist Python: Flow Control with Decisions and Loops",
+        "inDefinedTermSet": "IT Specialist Python"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS Python Practice Test",
+        "url": "https://quizbuffet.com/its-python/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A grading program receives a score of 80. What does it print?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "grade B."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A nested if checks age and then membership. What is printed for this user?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "adult guest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "The branches below are written in the wrong order. A temperature of 35 is tested. What is printed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "warm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Entry is allowed only when both conditions hold. What is printed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "entry denied."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-python/">IT Specialist Python</a> &rsaquo; Flow Control with Decisions and Loops</nav>
+      <h1>2.0 Flow Control with Decisions and Loops ITS Python Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS Python domains">
+          <a class="seo-domain-pill" href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">2.0 Flow Control with Decisions and Loops</span>
+          <a class="seo-domain-pill" href="/its-python/input-and-output/">3.0 Input and Output Operations</a>
+          <a class="seo-domain-pill" href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a>
+          <a class="seo-domain-pill" href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a>
+          <a class="seo-domain-pill" href="/its-python/modules-and-tools/">6.0 Operations using Modules and Tools</a>
+      </nav>
+      <p><strong>125 exam-style questions</strong> covering <strong>25% of the ITS Python exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-python/">IT Specialist Python practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>A grading program receives a score of 80. What does it print?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. grade B</li>
+            <li class="seo-sample-answer">B. grade A</li>
+            <li class="seo-sample-answer">C. grade C</li>
+            <li class="seo-sample-answer">D. grade F</li>
+        </ul>
+        <p class="seo-sample-explain">80 is not &gt;= 90, but it is &gt;= 80, so the second branch runs.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A nested if checks age and then membership. What is printed for this user?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. adult member</li>
+            <li class="seo-sample-answer seo-sample-correct">B. adult guest</li>
+            <li class="seo-sample-answer">C. minor</li>
+            <li class="seo-sample-answer">D. No output from the nested if</li>
+        </ul>
+        <p class="seo-sample-explain">age is 30, so the outer branch runs, and member is False, so the inner else runs.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>The branches below are written in the wrong order. A temperature of 35 is tested. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. hot, from the first branch</li>
+            <li class="seo-sample-answer seo-sample-correct">B. warm</li>
+            <li class="seo-sample-answer">C. cold, from the else branch</li>
+            <li class="seo-sample-answer">D. Nothing, as no branch matches</li>
+        </ul>
+        <p class="seo-sample-explain">35 &gt; 20 matches first, so the later hot branch never runs.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Entry is allowed only when both conditions hold. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. entry allowed</li>
+            <li class="seo-sample-answer">B. SyntaxError in the if line</li>
+            <li class="seo-sample-answer seo-sample-correct">C. entry denied</li>
+            <li class="seo-sample-answer">D. TypeError comparing ages</li>
+        </ul>
+        <p class="seo-sample-explain">has_ticket is True, but age 15 fails age &gt;= 16, so and is False.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A beginner writes the line below. What happens when the program is run?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. It prints match</li>
+            <li class="seo-sample-answer">B. It prints nothing at all</li>
+            <li class="seo-sample-answer">C. NameError for x, then nothing more</li>
+            <li class="seo-sample-answer seo-sample-correct">D. SyntaxError before anything runs</li>
+        </ul>
+        <p class="seo-sample-explain">= is assignment and cannot be used as an if condition.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Two separate if statements test the same value. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. big only, from the first if</li>
+            <li class="seo-sample-answer">B. even only, from the second if</li>
+            <li class="seo-sample-answer seo-sample-correct">C. big then even</li>
+            <li class="seo-sample-answer">D. Nothing at all</li>
+        </ul>
+        <p class="seo-sample-explain">Separate if statements are each checked, and both are true for 12.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A shop opens on weekends or holidays. What is printed?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. closed today</li>
+            <li class="seo-sample-answer">B. open today closed today</li>
+            <li class="seo-sample-answer">C. NameError for is_holiday</li>
+            <li class="seo-sample-answer seo-sample-correct">D. open today</li>
+        </ul>
+        <p class="seo-sample-explain">is_holiday is True, so the or condition is True.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Which line below causes a SyntaxError?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A.     print(&quot;discount&quot;)</li>
+            <li class="seo-sample-answer">B. else:</li>
+            <li class="seo-sample-answer">C. total = 120</li>
+            <li class="seo-sample-answer seo-sample-correct">D. if total &gt; 100</li>
+        </ul>
+        <p class="seo-sample-explain">An if header must end with a colon.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Loops:</strong> while and for loops, range(), nested loops, break, continue, and pass</li>
+          <li><strong>Branching:</strong> if, elif, and else, nested conditions, and compound conditions with and, or, and not</li>
+          <li><strong>Indexing and Slicing:</strong> Zero-based and negative indexes, slices with start, stop, and step, on strings and lists</li>
+          <li><strong>List Operations:</strong> append, insert, remove, pop, sort, sorted, reverse, merging with + and extend, min, and max</li>
+          <li><strong>Console Input and Output:</strong> input(), print(), str.format(), f-strings, and sys.argv command-line arguments</li>
+          <li><strong>Documentation:</strong> Indentation, comments, docstrings, and generating documentation with pydoc</li>
+          <li><strong>Errors and Exceptions:</strong> Syntax, logic, and runtime errors, try, except, else, finally, and raise</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-python/flow-control/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-python/flow-control/"&gt;Certiport ITS Python Flow Control with Decisions and Loops practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS Python Domains</h2>
+      <ul>
+          <li><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></li>
+          <li><a href="/its-python/input-and-output/">3.0 Input and Output Operations</a></li>
+          <li><a href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a></li>
+          <li><a href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a></li>
+          <li><a href="/its-python/modules-and-tools/">6.0 Operations using Modules and Tools</a></li>
+      </ul>
+      <p><a href="/its-python/">&larr; Back to ITS Python practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS Python objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

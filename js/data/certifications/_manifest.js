@@ -79,6 +79,7 @@ export const order = [
   'its-device-configuration',
   'its-network-security',
   'its-networking',
+  'its-python',
   'bar-exam-mbe',
   'medical-billing-coding',
 ];

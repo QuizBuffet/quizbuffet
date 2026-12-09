@@ -3085,6 +3085,52 @@ export const certifications = [
     ]
   },
   {
+    "slug": "its-python",
+    "name": "IT Specialist Python",
+    "code": "ITS Python",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for writing, reading, and debugging Python code",
+    "domains": [
+      {
+        "slug": "data-types-and-operators",
+        "name": "Operations using Data Types and Operators",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "flow-control",
+        "name": "Flow Control with Decisions and Loops",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "input-and-output",
+        "name": "Input and Output Operations",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "documentation-and-structure",
+        "name": "Code Documentation and Structure",
+        "number": "4.0",
+        "weight": 16
+      },
+      {
+        "slug": "troubleshooting-and-errors",
+        "name": "Troubleshooting and Error Handling",
+        "number": "5.0",
+        "weight": 7
+      },
+      {
+        "slug": "modules-and-tools",
+        "name": "Operations using Modules and Tools",
+        "number": "6.0",
+        "weight": 12
+      }
+    ]
+  },
+  {
     "slug": "bar-exam-mbe",
     "name": "Bar Exam: Multistate Bar Examination (MBE)",
     "code": "MBE",

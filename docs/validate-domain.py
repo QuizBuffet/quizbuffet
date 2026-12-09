@@ -207,7 +207,9 @@ def main():
         errs, summary = validate(p)
         name = os.path.basename(p)
         status = '✓' if not errs else '✗'
-        if summary:
+        if summary and not summary['questions']:
+            print(f'{status} {name}  n=0 (empty stub)')
+        elif summary:
             print(f'{status} {name}  n={summary["questions"]}  diff={summary["difficulty"]}  pos={summary["position"]}  obj={summary["objectives"]}')
         else:
             print(f'{status} {name}')

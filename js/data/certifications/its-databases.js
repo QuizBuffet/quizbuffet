@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-databases',
+  added: '2026-12-09',
   name: 'IT Specialist Databases',
   seoName: 'Certiport ITS Databases',
   code: 'ITS Databases',

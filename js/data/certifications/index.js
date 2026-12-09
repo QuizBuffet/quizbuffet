@@ -2954,6 +2954,47 @@ export const certifications = [
     "added": "2026-12-09"
   },
   {
+    "slug": "its-databases",
+    "name": "IT Specialist Databases",
+    "code": "ITS Databases",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for designing, building, and querying relational databases in SQL",
+    "domains": [
+      {
+        "slug": "database-design",
+        "name": "Database Design",
+        "number": "1.0",
+        "weight": 30
+      },
+      {
+        "slug": "database-object-management",
+        "name": "Database Object Management using DDL",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "data-retrieval",
+        "name": "Data Retrieval",
+        "number": "3.0",
+        "weight": 22
+      },
+      {
+        "slug": "data-manipulation-dml",
+        "name": "Data Manipulation using DML",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "troubleshooting",
+        "name": "Troubleshooting",
+        "number": "5.0",
+        "weight": 16
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

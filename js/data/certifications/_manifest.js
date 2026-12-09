@@ -47,6 +47,7 @@ export const order = [
   'barber-no-chemical',
   'tattoo-license',
   'cosmetology-salon-manager',
+  'esthetics-combined-practice',
   'cpa-aud',
   'cpa-far',
   'cpa-reg',
@@ -65,5 +66,6 @@ export const order = [
   'its-html-css',
   'its-html5-app-development',
   'its-java',
+  'its-javascript',
   'medical-billing-coding',
 ];

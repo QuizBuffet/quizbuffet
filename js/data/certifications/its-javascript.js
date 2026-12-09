@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-javascript',
+  added: '2026-12-08',
   name: 'IT Specialist JavaScript',
   seoName: 'Certiport ITS JavaScript',
   code: 'ITS JavaScript',

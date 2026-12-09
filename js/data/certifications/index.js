@@ -3515,5 +3515,57 @@ export const certifications = [
         "weight": 12
       }
     ]
+  },
+  {
+    "slug": "ic3-level-1",
+    "name": "IC3 Digital Literacy Level 1",
+    "code": "IC3 GS6 Level 1",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's IC3 Global Standard 6 Level 1 exam, covering fundamental concepts and essential components",
+    "domains": [
+      {
+        "slug": "technology-basics",
+        "name": "Technology Basics",
+        "number": "1.0",
+        "weight": 29
+      },
+      {
+        "slug": "digital-citizenship",
+        "name": "Digital Citizenship",
+        "number": "2.0",
+        "weight": 13
+      },
+      {
+        "slug": "information-management",
+        "name": "Information Management",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "content-creation",
+        "name": "Content Creation",
+        "number": "4.0",
+        "weight": 17
+      },
+      {
+        "slug": "communication",
+        "name": "Communication",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "collaboration",
+        "name": "Collaboration",
+        "number": "6.0",
+        "weight": 7
+      },
+      {
+        "slug": "safety-and-security",
+        "name": "Safety and Security",
+        "number": "7.0",
+        "weight": 14
+      }
+    ]
   }
 ];

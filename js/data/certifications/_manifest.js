@@ -88,4 +88,5 @@ export const order = [
   'mpre',
   'medical-billing-coding',
   'agriscience-foundations',
+  'ic3-level-1',
 ];

@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'main Method',            d: 'public static void main(String[] args), command-line arguments, and creating your own objects' },
+  { a: 'Console I/O',            d: 'System.out.print, println, printf, and reading input with Scanner' },
+  { a: 'Variable Scope',         d: 'Block, method, and class scope, shadowing, and local variable rules' },
+  { a: 'Comments and Javadoc',   d: 'Line, block, and Javadoc comments, and tags such as @param and @return' },
+  { a: 'Primitive Types',        d: 'byte, short, int, long, float, double, char, boolean, precision loss, and wrapper classes' },
+  { a: 'Strings',                d: 'Immutability, equals versus ==, concatenation, String methods, and String.format' },
+  { a: 'Arrays and Collections', d: 'One- and two-dimensional arrays, ArrayList, Vector, Stack, LinkedList, and HashSet' },
+  { a: 'Casting and Parsing',    d: 'Widening and narrowing casts, autoboxing, Integer.parseInt, and String.valueOf' },
+  { a: 'Operators',              d: 'Arithmetic, integer division, modulus, compound assignment, increment, and precedence' },
+  { a: 'Branching',              d: 'if, else if, switch, fall-through, short-circuit logic, and nesting' },
+  { a: 'Loops',                  d: 'while, do while, for, enhanced for, break, continue, and nested loops' },
+  { a: 'Classes and Objects',    d: 'Constructors, overloading, this, inheritance, overriding, and null references' },
+  { a: 'Access and Static',      d: 'private, protected, public, static fields and methods, static final constants, and encapsulation' },
+  { a: 'Debugging and Exceptions', d: 'Syntax, logic, and runtime errors, stack traces, try, catch, finally, and exception types' },
+];

@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: 'ITS',   d: 'Information Technology Specialist (Certiport certification program)' },
+  { a: 'JDK',   d: 'Java Development Kit: compiler, tools, and runtime for building Java programs' },
+  { a: 'JRE',   d: 'Java Runtime Environment: what runs compiled Java programs' },
+  { a: 'JVM',   d: 'Java Virtual Machine: executes Java bytecode' },
+  { a: 'SE',    d: 'Standard Edition (Java SE)' },
+  { a: 'API',   d: 'Application Programming Interface' },
+  { a: 'IDE',   d: 'Integrated Development Environment' },
+  { a: 'OOP',   d: 'Object-Oriented Programming' },
+  { a: 'javac', d: 'The Java compiler command' },
+  { a: 'NPE',   d: 'NullPointerException' },
+  { a: 'IEEE 754', d: 'Floating-point standard behind float and double' },
+  { a: 'LIFO',  d: 'Last In, First Out (how a Stack works)' },
+  { a: 'FIFO',  d: 'First In, First Out' },
+  { a: 'AI',    d: 'Artificial Intelligence (generative AI as a debugging aid)' },
+];

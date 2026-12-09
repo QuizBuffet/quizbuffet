@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Memory and Data Types',   d: 'Stack and heap, value and reference types, storage sizes, numeric and text data, and garbage collection' },
+  { a: 'Algorithms and Flowcharts', d: 'if, else, and switch, decision tables, for, while, and do-while loops, recursion, and reading flowcharts' },
+  { a: 'Error Handling and Debugging', d: 'try, catch, and finally, throwing exceptions, stack traces, breakpoints, step into, and step over' },
+  { a: 'Events and Async Code',   d: 'Events, delegates, promises, AJAX and XHR, synchronous vs asynchronous calls, and immutability' },
+  { a: 'SDLC and Agile',          d: 'Requirements, design, implementation, testing, deployment, maintenance, Scrum, and types of testing' },
+  { a: 'Data Structures',         d: 'Arrays, stacks, queues, linked lists, dictionaries, sorting and searching algorithms, and performance' },
+  { a: 'Version Control',         d: 'Branching, merging, cloning, check-in and check-out, rollback, conflicts, and code review' },
+  { a: 'Secure Coding',           d: 'Encryption, hashing, digital signatures, keys, CSRF, SQL injection, and iframe risks' },
+  { a: 'Classes and Objects',     d: 'Fields, properties, methods, events, constructors, access modifiers, static members, encapsulation, and composition' },
+  { a: 'Inheritance and Polymorphism', d: 'Base and derived classes, abstract and generic classes, interfaces, overriding, and overloading' },
+  { a: 'Web Applications',        d: 'HTML5, CSS3, ES6, HTTP requests and responses, cookies and web storage, page lifecycle, and hosting' },
+  { a: 'Web Services and Patterns', d: 'REST APIs, JSON, XML, OAuth, MVC, MVVM, and single-page applications' },
+  { a: 'Relational Databases',    d: 'ERDs, normalization to 3NF, keys, indexes, SQL queries, stored procedures, triggers, and transactions' },
+  { a: 'Data Access and NoSQL',   d: 'Entity Framework code-first and database-first, connection pools, LINQ, and document and key-value stores' },
+];

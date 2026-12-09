@@ -121,6 +121,9 @@ Only add to `data/coming-soon.json` when work is about to start, so the site doe
 | CompTIA Linux+ (XK0-006, not the retired XK0-005) | CompTIA | CompTIA line |
 | CompTIA SecurityX (CAS-005) | CompTIA | comptia-cysa-plus, comptia-pentest-plus |
 | Home Inspector (NHIE) | EBPHI | real-estate-license |
+| TOEFL iBT, Reading and Writing only (owner request 2026-12-09) | ETS | english, test prep |
+
+TOEFL note: the site is text-only multiple choice, so it can cover Reading and the sentence-level Writing tasks, not Listening or Speaking, and must be sold as a Reading and Writing practice test. ETS changed the TOEFL iBT format in January 2026; confirm the current task types and 1-6 band scoring on ets.org before scaffolding, and write original passages only.
 
 Air Brakes is not on the list: it is a restriction, not an endorsement, and is already the `air-brakes` domain of cdl-class-a.
 

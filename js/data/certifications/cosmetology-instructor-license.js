@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'cosmetology-instructor-license',
+  added: '2026-12-09',
   name: 'Cosmetology Instructor License',
   seoTitle: 'Cosmetology Instructor Exam: Free NIC Practice Test Questions',
   code: 'Instructor',

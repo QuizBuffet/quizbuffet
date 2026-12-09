@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'hair-removal-license',
+  added: '2026-12-09',
   name: 'Hair Removal Specialty License',
   seoTitle: 'Hair Removal License Exam: Free NIC Waxing Practice Test Questions',
   code: 'Hair Removal',

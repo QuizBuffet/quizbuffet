@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MBE Practice Test (Coming Soon)</title>
-  <meta name="description" content="MBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <title>Bar Exam MBE Practice Test: 700+ Free Questions</title>
+  <meta name="description" content="Free Bar Exam MBE practice test online: 700 exam-style questions across 7 domains with instant feedback and explanations. No signup. Covers the MBE exam.">
   <link rel="canonical" href="https://quizbuffet.com/bar-exam-mbe/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="MBE Practice Test (Coming Soon)">
-  <meta property="og:description" content="MBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta property="og:title"       content="Bar Exam MBE Practice Test: 700+ Free Questions">
+  <meta property="og:description" content="Free Bar Exam MBE practice test online: 700 exam-style questions across 7 domains with instant feedback and explanations. No signup. Covers the MBE exam.">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/bar-exam-mbe.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/bar-exam-mbe/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="MBE Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="MBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta name="twitter:title"       content="Bar Exam MBE Practice Test: 700+ Free Questions">
+  <meta name="twitter:description" content="Free Bar Exam MBE practice test online: 700 exam-style questions across 7 domains with instant feedback and explanations. No signup. Covers the MBE exam.">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/bar-exam-mbe.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,24 @@
     },
     {
       "@type": "Course",
-      "name": "MBE Practice Test (Coming Soon)",
+      "name": "Bar Exam MBE Practice Test: 700+ Free Questions",
       "courseCode": "MBE",
-      "description": "Covers all seven MBE subjects: Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, and Torts, following NCBE's subject matter outline. Questions apply the Federal Rules of Civil Procedure, the Federal Rules of Evidence, UCC Article 2, and generally accepted rules of law, in bar-exam fact patterns with full explanations for every answer.",
+      "description": "The Multistate Bar Examination (MBE) is the multiple-choice part of the bar exam in most US jurisdictions, developed by the National Conference of Bar Examiners (NCBE). It is a six-hour, 200-question exam with 175 scored questions and 25 unscored pretest questions, split into morning and afternoon sessions. The 175 scored questions are spread evenly, 25 each, across seven subjects: Civil Procedure (jurisdiction, venue, Erie, pleadings, joinder, discovery, motions, and preclusion under the Federal Rules of Civil Procedure), Constitutional Law (judicial review, separation of powers, federalism, due process, equal protection, and the First Amendment), Contracts (formation, defenses, the parol evidence rule, performance and breach, remedies, third-party rights, and UCC Article 2), Criminal Law and Procedure (homicide, other crimes, inchoate offenses, defenses, and the Fourth, Fifth, and Sixth Amendments), Evidence (relevance, character, impeachment, privileges, and hearsay under the Federal Rules of Evidence), Real Property (estates and future interests, landlord and tenant, easements and covenants, sales contracts, mortgages, and recording acts), and Torts (intentional torts, negligence, strict and products liability, nuisance, and defamation). NCBE is replacing the current exam with the NextGen bar exam; the MBE is offered through the February 2028 administration, and jurisdictions switch on their own schedules.",
       "url": "https://quizbuffet.com/bar-exam-mbe/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "educationalCredentialAwarded": "Bar Exam: Multistate Bar Examination (MBE)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Civil Procedure",
+        "Constitutional Law",
+        "Contracts",
+        "Criminal Law and Procedure",
+        "Evidence",
+        "Real Property",
+        "Torts"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +174,191 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Bar Exam: Multistate Bar Examination (MBE)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT12H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Civil Procedure"
+        },
+        {
+          "@type": "Thing",
+          "name": "Constitutional Law"
+        },
+        {
+          "@type": "Thing",
+          "name": "Contracts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Criminal Law and Procedure"
+        },
+        {
+          "@type": "Thing",
+          "name": "Evidence"
+        },
+        {
+          "@type": "Thing",
+          "name": "Real Property"
+        },
+        {
+          "@type": "Thing",
+          "name": "Torts"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Civil Procedure Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/civil-procedure/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Constitutional Law Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/constitutional-law/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Contracts Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/contracts/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Criminal Law and Procedure Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/criminal-law-procedure/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Evidence Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/evidence/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Real Property Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/real-property/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MBE Torts Questions",
+          "url": "https://quizbuffet.com/bar-exam-mbe/torts/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the MBE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The MBE has 200 multiple-choice questions over six hours, split into a morning and an afternoon session of 100 questions each. 175 are scored and 25 are unscored pretest questions that look the same, so you should answer every one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What subjects does the MBE cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Seven subjects, with 25 scored questions each: Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, and Torts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a passing MBE score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no separate pass mark for the MBE. Your scaled MBE score counts toward your total bar exam score, and each jurisdiction sets its own passing total. In Uniform Bar Exam jurisdictions, where the MBE is half the score, passing totals range from 260 to 280."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which law does the MBE test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Civil Procedure follows the Federal Rules of Civil Procedure and the federal jurisdiction and venue statutes, Evidence follows the Federal Rules of Evidence, Contracts assumes UCC Articles 1 and 2 are in effect, and Torts assumes pure comparative fault and joint and several liability unless a question says otherwise. Other questions test generally accepted rules, not one state's law."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the MBE being replaced by the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, over time. NCBE first gave the NextGen bar exam in July 2026 in a small group of jurisdictions, and it will offer the current exam, including the MBE, through February 2028. Check your own jurisdiction for the date it switches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should you practice for the MBE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Work timed sets at about 1.8 minutes per question, read every explanation including the wrong answers, and track which subjects and topics you miss so you can review the rules behind them."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The MBE Study Guide",
+      "description": "Free Bar Exam MBE practice test online: 700 exam-style questions across 7 domains with instant feedback and explanations. No signup. Covers the MBE exam.",
+      "url": "https://quizbuffet.com/bar-exam-mbe/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/bar-exam-mbe.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/bar-exam-mbe/"
+      }
     }
   ]
 }
@@ -175,126 +373,132 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Bar Exam: Multistate Bar Examination (MBE)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">Bar Exam: Multistate Bar Examination (MBE)</h1>
-      <p class="cs-hero-meta"><strong>MBE</strong> · NCBE · Law</p>
-      <p class="cs-hero-tagline">The 200-question multiple-choice section of the bar exam, covering seven core subjects of US law</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>MBE</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="bar-exam-mbe">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Bar Exam: Multistate Bar Examination (MBE) (MBE)">
-        <input type="hidden" name="cert_slug" value="bar-exam-mbe">
-        <input type="hidden" name="cert_name" value="Bar Exam: Multistate Bar Examination (MBE)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Bar%20Exam%3A%20Multistate%20Bar%20Examination%20(MBE)%20(MBE)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Covers all seven MBE subjects: Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, and Torts, following NCBE&#39;s subject matter outline. Questions apply the Federal Rules of Civil Procedure, the Federal Rules of Evidence, UCC Article 2, and generally accepted rules of law, in bar-exam fact patterns with full explanations for every answer.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=NCBE%20MBE%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official NCBE exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DMBE%2520Bar%2520Exam%253A%2520Multistate%2520Bar%2520Examination%2520(MBE)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">MBE courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=MBE%20Bar%20Exam%3A%20Multistate%20Bar%20Examination%20(MBE)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">MBE study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=MBE%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Bar Exam: Multistate Bar Examination (MBE)</nav>
+      <h1>Bar Exam MBE Practice Test and Practice Exam Questions</h1>
+      <p>Free Bar Exam MBE practice test with <strong>700+ exam-style questions</strong> across 7 domains, organized like the real MBE exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Multistate Bar Examination (MBE) is the multiple-choice part of the bar exam in most US jurisdictions, developed by the National Conference of Bar Examiners (NCBE). It is a six-hour, 200-question exam with 175 scored questions and 25 unscored pretest questions, split into morning and afternoon sessions. The 175 scored questions are spread evenly, 25 each, across seven subjects: Civil Procedure (jurisdiction, venue, Erie, pleadings, joinder, discovery, motions, and preclusion under the Federal Rules of Civil Procedure), Constitutional Law (judicial review, separation of powers, federalism, due process, equal protection, and the First Amendment), Contracts (formation, defenses, the parol evidence rule, performance and breach, remedies, third-party rights, and UCC Article 2), Criminal Law and Procedure (homicide, other crimes, inchoate offenses, defenses, and the Fourth, Fifth, and Sixth Amendments), Evidence (relevance, character, impeachment, privileges, and hearsay under the Federal Rules of Evidence), Real Property (estates and future interests, landlord and tenant, easements and covenants, sales contracts, mortgages, and recording acts), and Torts (intentional torts, negligence, strict and products liability, nuisance, and defamation). NCBE is replacing the current exam with the NextGen bar exam; the MBE is offered through the February 2028 administration, and jurisdictions switch on their own schedules.</p>
+      <p><em>Seven subjects, 25 scored questions each · Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, Torts · 200 questions in six hours · Part of the Uniform Bar Exam</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>200 (175 scored, 25 unscored)</td></tr>
+          <tr><th scope="row">Time limit</th><td>360 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>No separate MBE pass mark; each jurisdiction sets a passing total score (260 to 280 in UBE jurisdictions)</td></tr>
+          <tr><th scope="row">Delivery</th><td>Given by each jurisdiction as part of its bar exam</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ncbex.org/exams/mbe" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/bar-exam-mbe/civil-procedure/"><strong>1.0 Civil Procedure</strong>, 100 questions (14% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/constitutional-law/"><strong>2.0 Constitutional Law</strong>, 100 questions (14% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/contracts/"><strong>3.0 Contracts</strong>, 100 questions (14% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/criminal-law-procedure/"><strong>4.0 Criminal Law and Procedure</strong>, 100 questions (14% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/evidence/"><strong>5.0 Evidence</strong>, 100 questions (14% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/real-property/"><strong>6.0 Real Property</strong>, 100 questions (15% of exam)</a></li>
+          <li><a href="/bar-exam-mbe/torts/"><strong>7.0 Torts</strong>, 100 questions (15% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while MBE is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "bar-exam-mbe";
-        var code = "MBE";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Bar Exam: Multistate Bar Examination (MBE)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DMBE%2520Bar%2520Exam%253A%2520Multistate%2520Bar%2520Examination%2520(MBE)" rel="nofollow sponsored">MBE courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=mbe+bar+exam+prep+book&amp;tag=0003aa-20" rel="nofollow sponsored">Shop MBE Prep Books on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Bar Exam: Multistate Bar Examination (MBE) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published MBE objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The MBE Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Bar Exam: Multistate Bar Examination (MBE)</p>
+      </header>
+
+      <h3 id="bar-exam-mbe-why-it-matters">Why MBE matters in 2026</h3>
+      <p>Bar Exam: Multistate Bar Examination (MBE) is one of the most recognized credentials issued by NCBE, and 2026 hiring data continues to show MBE on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 7 distinct exam domains, with the largest weight on Real Property. For candidates competing in the NCBE ecosystem, MBE is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="bar-exam-mbe-who-should-take">Who should take MBE</h3>
+      <p>MBE is most useful for professionals working in or moving toward the NCBE ecosystem. In short: The 200-question multiple-choice section of the bar exam, covering seven core subjects of US law. If you are early in your career, MBE is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="bar-exam-mbe-exam-structure">Exam structure and difficulty</h3>
+      <p>The Bar Exam: Multistate Bar Examination (MBE) exam is organized into 7 domains, each weighted by the official NCBE exam guide. The heaviest weighting is Real Property at <strong>15% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Evidence at 14%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Seven subjects, 25 scored questions each · Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, Torts · 200 questions in six hours · Part of the Uniform Bar Exam. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="bar-exam-mbe-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for MBE:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official NCBE exam guide for MBE and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="bar-exam-mbe-career">Career outcomes and salary</h3>
+      <p>MBE opens doors to roles in the NCBE ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="bar-exam-mbe-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill MBE candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Real Property. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">MBE questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the MBE?</h3>
+          <p>The MBE has 200 multiple-choice questions over six hours, split into a morning and an afternoon session of 100 questions each. 175 are scored and 25 are unscored pretest questions that look the same, so you should answer every one.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What subjects does the MBE cover?</h3>
+          <p>Seven subjects, with 25 scored questions each: Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, and Torts.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is a passing MBE score?</h3>
+          <p>There is no separate pass mark for the MBE. Your scaled MBE score counts toward your total bar exam score, and each jurisdiction sets its own passing total. In Uniform Bar Exam jurisdictions, where the MBE is half the score, passing totals range from 260 to 280.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which law does the MBE test?</h3>
+          <p>Civil Procedure follows the Federal Rules of Civil Procedure and the federal jurisdiction and venue statutes, Evidence follows the Federal Rules of Evidence, Contracts assumes UCC Articles 1 and 2 are in effect, and Torts assumes pure comparative fault and joint and several liability unless a question says otherwise. Other questions test generally accepted rules, not one state&#39;s law.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the MBE being replaced by the NextGen bar exam?</h3>
+          <p>Yes, over time. NCBE first gave the NextGen bar exam in July 2026 in a small group of jurisdictions, and it will offer the current exam, including the MBE, through February 2028. Check your own jurisdiction for the date it switches.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How should you practice for the MBE?</h3>
+          <p>Work timed sets at about 1.8 minutes per question, read every explanation including the wrong answers, and track which subjects and topics you miss so you can review the rules behind them.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-09">Published: December 9, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

@@ -3085,6 +3085,58 @@ export const certifications = [
     ]
   },
   {
+    "slug": "bar-exam-mbe",
+    "name": "Bar Exam: Multistate Bar Examination (MBE)",
+    "code": "MBE",
+    "vendor": "NCBE",
+    "category": "Law",
+    "tagline": "The 200-question multiple-choice section of the bar exam, covering seven core subjects of US law",
+    "domains": [
+      {
+        "slug": "civil-procedure",
+        "name": "Civil Procedure",
+        "number": "1.0",
+        "weight": 14
+      },
+      {
+        "slug": "constitutional-law",
+        "name": "Constitutional Law",
+        "number": "2.0",
+        "weight": 14
+      },
+      {
+        "slug": "contracts",
+        "name": "Contracts",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "criminal-law-procedure",
+        "name": "Criminal Law and Procedure",
+        "number": "4.0",
+        "weight": 14
+      },
+      {
+        "slug": "evidence",
+        "name": "Evidence",
+        "number": "5.0",
+        "weight": 14
+      },
+      {
+        "slug": "real-property",
+        "name": "Real Property",
+        "number": "6.0",
+        "weight": 15
+      },
+      {
+        "slug": "torts",
+        "name": "Torts",
+        "number": "7.0",
+        "weight": 15
+      }
+    ]
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

@@ -2971,6 +2971,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "its-device-configuration",
+    "name": "IT Specialist Device Configuration and Management",
+    "code": "ITS Device Configuration",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for setting up, securing, and troubleshooting Windows 10 and Windows 11 devices",
+    "domains": [
+      {
+        "slug": "windows-installation-configuration",
+        "name": "Windows Installation and Configuration",
+        "number": "1.0",
+        "weight": 28
+      },
+      {
+        "slug": "features-applications-peripherals",
+        "name": "Windows Feature, Application and Peripheral Management",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "data-access-management",
+        "name": "Data Access and Management",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "device-security",
+        "name": "Device Security",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "windows-troubleshooting",
+        "name": "Windows Management and Troubleshooting",
+        "number": "5.0",
+        "weight": 18
+      }
+    ]
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

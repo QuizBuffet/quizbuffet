@@ -3011,6 +3011,40 @@ export const certifications = [
     ]
   },
   {
+    "slug": "its-network-security",
+    "name": "IT Specialist Network Security",
+    "code": "ITS Network Security",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for securing networks, operating systems, devices, and users",
+    "domains": [
+      {
+        "slug": "defense-in-depth",
+        "name": "Defense in Depth",
+        "number": "1.0",
+        "weight": 30
+      },
+      {
+        "slug": "operating-system-security",
+        "name": "Operating System Security",
+        "number": "2.0",
+        "weight": 30
+      },
+      {
+        "slug": "network-device-security",
+        "name": "Network Device Security",
+        "number": "3.0",
+        "weight": 24
+      },
+      {
+        "slug": "secure-computing",
+        "name": "Secure Computing",
+        "number": "4.0",
+        "weight": 16
+      }
+    ]
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

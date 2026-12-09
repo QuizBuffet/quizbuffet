@@ -1,0 +1,17 @@
+export const acronyms = [
+  { a: 'MOS',    d: 'Microsoft Office Specialist' },
+  { a: 'MO-210', d: 'MOS Excel Associate exam for Microsoft 365 Apps' },
+  { a: 'XLSX',   d: 'Default Excel workbook format (Office Open XML)' },
+  { a: 'XLSM',   d: 'Macro-enabled Excel workbook' },
+  { a: 'XLTX',   d: 'Excel template' },
+  { a: 'CSV',    d: 'Comma-separated values, a plain-text data format' },
+  { a: 'TXT',    d: 'Plain-text file, often tab-delimited when imported' },
+  { a: 'PDF',    d: 'Portable Document Format, a fixed-layout export' },
+  { a: 'XPS',    d: 'XML Paper Specification, Microsoft\'s fixed-layout format' },
+  { a: 'QAT',    d: 'Quick Access Toolbar' },
+  { a: '$A$1',   d: 'Absolute reference: neither column nor row changes when copied' },
+  { a: '#SPILL!', d: 'Error when a dynamic array formula has no empty range to spill into' },
+  { a: '#DIV/0!', d: 'Error from dividing by zero or an empty cell' },
+  { a: '#NAME?', d: 'Error from an unrecognized function or range name' },
+  { a: 'Alt text', d: 'Alternative text that screen readers announce for a chart or object' },
+];

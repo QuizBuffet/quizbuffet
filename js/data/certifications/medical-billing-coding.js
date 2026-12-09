@@ -3,6 +3,7 @@ export const cert = {
   name: 'Medical Billing and Coding (CPC / CCS)',
   seoName: 'Medical Coding CCS',
   code: 'CPC / CCS',
+  added: '2026-12-08',
   vendor: 'AAPC / AHIMA',
   category: 'Healthcare',
   tagline: 'Healthcare reimbursement, ICD-10, CPT, and HCPCS coding',

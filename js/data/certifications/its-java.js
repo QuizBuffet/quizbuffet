@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-java',
+  added: '2026-12-08',
   name: 'IT Specialist Java',
   seoName: 'Certiport ITS Java',
   code: 'ITS Java',

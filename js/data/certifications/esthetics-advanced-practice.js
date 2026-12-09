@@ -1,0 +1,33 @@
+export const cert = {
+  slug: 'esthetics-advanced-practice',
+  name: 'Advanced Esthetics License',
+  seoTitle: 'Advanced Esthetics Exam: Free NIC Advanced Practice Test Questions',
+  code: 'Advanced Esthetics',
+  vendor: 'State Boards',
+  category: 'Beauty',
+  tagline: 'Medical-grade skin procedures for advanced-practice estheticians',
+  about: 'Some states license advanced-practice (master) estheticians to perform deeper skin procedures, often in clinical and med-spa settings. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Advanced Practice Theory Examination. It covers two areas: Scientific Concepts (infection control, safety and scope of practice, products and ingredients, intrinsic and extrinsic skin factors, advanced therapies such as cryotherapy and algotherapy, and practicing in a medical setting) and Esthetic Advanced Practice Services (protocol development for clinic, spa, and home care, chemical and physical exfoliation including TCA and microdermabrasion, extractions, lymphatic drainage, laser, IPL, and radio frequency devices, hair removal, body treatments, LED, microcurrent, aromatherapy, dermaplaning and microneedling, and regenerative therapies such as PRP and PRF).',
+  details: 'NIC National Esthetics Advanced Practice Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 30%, Advanced Practice Services 70% · State-specific passing score',
+  exam: { questions: '110 (100 weighted)', minutes: 90, passing: 'Set by state board (typically 70-75%)', delivery: 'PSI or state-designated testing vendor, plus a separate practical where required', validity: 'Set by state board (renewal periods vary)', prerequisites: 'Set by state board; usually an esthetics license plus advanced training hours', retake: 'Set by state board', source: 'https://www.nictesting.org/' },
+  faq: [
+    { q: 'What is on the Advanced Esthetics exam?',
+      a: 'The NIC National Esthetics Advanced Practice Theory exam has two areas: Scientific Concepts (30%) and Esthetic Advanced Practice Services (70%). Most of the test is about procedures: peels and microdermabrasion, lasers, IPL, radio frequency, LED, microcurrent, lymphatic drainage, microneedling, and regenerative therapies such as PRP.' },
+    { q: 'How many questions are on the Advanced Esthetics exam?',
+      a: 'There are 110 items, and 100 of them count toward your score. The other 10 are unscored pilot items. You get 90 minutes.' },
+    { q: 'What is the passing score?',
+      a: 'Your state board sets it. Most states require 70 to 75 percent.' },
+    { q: 'Who needs an advanced esthetics license?',
+      a: 'Only some states have an advanced or master esthetician license, usually for estheticians who perform deeper peels, device treatments, or work under medical supervision. Most require a basic esthetics license and extra training hours first.' },
+    { q: 'How is Advanced Practice different from Esthetics Combined Practice?',
+      a: 'Combined Practice tests basic and advanced esthetics together over 140 items, with more anatomy, skin disorders, and makeup. Advanced Practice is shorter at 110 items and puts 70 percent of the weight on advanced services, adding aromatherapy and regenerative therapies such as PRP and PRF.' },
+    { q: 'What books is the exam based on?',
+      a: 'NIC lists Milady Skin Care: Beyond the Basics and Milady Standard Advanced Esthetics (3rd edition) as standard references.' },
+  ],
+  affiliates: [
+    { provider: 'amazon', label: 'Shop Advanced Esthetics Study Guides on Amazon', url: 'https://www.amazon.com/s?k=milady+standard+advanced+esthetics&tag=0003aa-20' },
+  ],
+  domains: [
+    { slug: 'scientific-concepts',          name: 'Scientific Concepts',                   number: '1.0', weight: 30 },
+    { slug: 'advanced-practice-services',   name: 'Esthetic Advanced Practice Services',   number: '2.0', weight: 70 },
+  ],
+};

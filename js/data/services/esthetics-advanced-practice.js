@@ -1,0 +1,15 @@
+export const services = [
+  { a: 'Infection Control',        d: 'Pathogens, transmission, sanitation, disinfection, sterilization, and blood exposure' },
+  { a: 'Safety and Scope',         d: 'Procedure safety, products and equipment, protocols, and what is outside an esthetician\'s scope' },
+  { a: 'Products and Ingredients', d: 'Purpose, effects, and reading labels' },
+  { a: 'Skin Factors',             d: 'Intrinsic and extrinsic factors such as hormones and environment' },
+  { a: 'Advanced Therapies',       d: 'Cryotherapy, ayurveda, phytotherapy, and algotherapy' },
+  { a: 'Medical Setting',          d: 'Injectables, light modalities, surgery, and medical terminology' },
+  { a: 'Protocol Development',     d: 'Clinical, spa, and home care protocols, contraindications, and documentation' },
+  { a: 'Exfoliation',              d: 'AHA, BHA, TCA, enzymes, microdermabrasion, hydrodermabrasion, and ultrasonic' },
+  { a: 'Extractions and Lymphatic Drainage', d: 'Extraction methods and implements, and manual and machine lymphatic drainage' },
+  { a: 'Devices',                  d: 'Laser, IPL, radio frequency, LED, and microcurrent' },
+  { a: 'Hair Removal and Body Treatments', d: 'Waxing, sugaring, electrolysis, wraps, scrubs, cellulite, and hydrotherapy' },
+  { a: 'Aromatherapy',             d: 'Essential oils, carriers, botanicals, and safe use' },
+  { a: 'Other and Regenerative Procedures', d: 'Dermaplaning, microneedling, ultrasound, PRP, and PRF' },
+];

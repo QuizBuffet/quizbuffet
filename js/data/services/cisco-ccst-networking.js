@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'OSI and TCP/IP models',    d: 'Layers, frames, packets, and where devices and protocols fit' },
+  { a: 'Bandwidth and throughput', d: 'Capacity versus actual delivered rate, latency, and iPerf tests' },
+  { a: 'Cloud service models',     d: 'Public, private, hybrid, SaaS, PaaS, and IaaS' },
+  { a: 'IPv4 subnetting',          d: 'Masks, CIDR, network and broadcast addresses, and host counts' },
+  { a: 'IPv6 addressing',          d: 'Global unicast, link-local, unique local, multicast, and prefixes' },
+  { a: 'Cables and connectors',    d: 'Twisted pair, coax, fiber, RJ-45, RJ-11, and fiber connectors' },
+  { a: 'Wi-Fi bands',              d: '2.4 GHz, 5 GHz, and 6 GHz trade-offs and interference' },
+  { a: 'Client connectivity checks', d: 'Network settings and utilities on Windows, Linux, macOS, Android, and iOS' },
+  { a: 'Status lights',            d: 'Reading link and activity LEDs on Cisco devices' },
+  { a: 'Device ports',             d: 'Console, Ethernet, SFP, serial, USB, and PoE ports' },
+  { a: 'Routing and switching',    d: 'Default gateways, MAC address tables, VLANs, and Layer 3 switches' },
+  { a: 'Wireshark',                d: 'Capturing, filtering, saving, and opening pcap files' },
+  { a: 'Diagnostic commands',      d: 'ping, ipconfig, ip, traceroute, and nslookup results' },
+  { a: 'Cisco show commands',      d: 'show ip interface brief, show ip route, show mac address-table, and more' },
+  { a: 'Home router security',     d: 'WPA2 and WPA3, Personal versus Enterprise' },
+];

@@ -70,5 +70,8 @@ export const order = [
   'its-html5-app-development',
   'its-java',
   'its-javascript',
+  'its-artificial-intelligence',
+  'its-cloud-computing',
+  'its-computational-thinking',
   'medical-billing-coding',
 ];

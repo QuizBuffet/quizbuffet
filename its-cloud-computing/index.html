@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ITS Cloud Practice Test (Coming Soon)</title>
-  <meta name="description" content="ITS Cloud practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>Certiport ITS Cloud Computing Practice Test: Free Questions</title>
+  <meta name="description" content="Free Certiport ITS Cloud Computing practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup">
   <link rel="canonical" href="https://quizbuffet.com/its-cloud-computing/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="ITS Cloud Practice Test (Coming Soon)">
-  <meta property="og:description" content="ITS Cloud practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="Certiport ITS Cloud Computing Practice Test: Free Questions">
+  <meta property="og:description" content="Free Certiport ITS Cloud Computing practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-cloud-computing.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/its-cloud-computing/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="ITS Cloud Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="ITS Cloud practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="Certiport ITS Cloud Computing Practice Test: Free Questions">
+  <meta name="twitter:description" content="Free Certiport ITS Cloud Computing practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-cloud-computing.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=be07d971" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=be07d971"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,22 @@
     },
     {
       "@type": "Course",
-      "name": "ITS Cloud Practice Test (Coming Soon)",
+      "name": "Certiport ITS Cloud Computing Practice Test: Free Questions",
       "courseCode": "ITS Cloud",
-      "description": "Covers IaaS, PaaS, and SaaS, cost, performance, reliability, availability, and scalability, public, private, and hybrid cloud, virtual machines, containers, serverless, storage, CI/CD, disaster recovery, monitoring, privacy law, and cloud security. Vendor-neutral, with basic Azure and AWS terms, for about 150 hours of cloud study.",
+      "description": "The Certiport Information Technology Specialist (ITS) Cloud Computing certification shows foundational knowledge of cloud solutions: what they offer stakeholders, how they are priced, which offerings fit a business need, and how they are built, run, and governed. The exam is vendor-neutral, but you should know basic Azure and AWS terminology. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Cloud Concepts (IaaS, PaaS, and SaaS, cost and return on investment, performance, reliability, availability, scalability, SLAs, edge computing, and off-the-shelf vs custom solutions), Developing Cloud Architecture (public, private, and hybrid cloud, tenancy, architecture diagrams and data flows, virtualization, serverless, APIs, virtual machine sizing and regions, and storage requirements), Implementing the Cloud Development Life Cycle (source control, testing, integration with legacy and third-party systems, containers vs virtual machines, microservices, deployment strategies, and CI/CD), Deploy the Application (usage-based pricing and scaling, business continuity and disaster recovery, user support, and monitoring), and Understanding Cloud Governance (privacy laws such as GDPR, HIPAA, and CCPA, NIST and ISO frameworks, ethics, identity and multifactor authentication, least privilege, encryption, firewalls, and intrusion detection).",
       "url": "https://quizbuffet.com/its-cloud-computing/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "educationalCredentialAwarded": "IT Specialist Cloud Computing",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Cloud Concepts",
+        "Developing Cloud Architecture",
+        "Implementing the Cloud Development Life Cycle",
+        "Deploy the Application",
+        "Understanding Cloud Governance"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +172,169 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "IT Specialist Cloud Computing"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Cloud Concepts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Developing Cloud Architecture"
+        },
+        {
+          "@type": "Thing",
+          "name": "Implementing the Cloud Development Life Cycle"
+        },
+        {
+          "@type": "Thing",
+          "name": "Deploy the Application"
+        },
+        {
+          "@type": "Thing",
+          "name": "Understanding Cloud Governance"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free ITS Cloud Cloud Concepts Questions",
+          "url": "https://quizbuffet.com/its-cloud-computing/cloud-concepts/",
+          "numberOfItems": 165,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ITS Cloud Developing Cloud Architecture Questions",
+          "url": "https://quizbuffet.com/its-cloud-computing/developing-cloud-architecture/",
+          "numberOfItems": 115,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ITS Cloud Implementing the Cloud Development Life Cycle Questions",
+          "url": "https://quizbuffet.com/its-cloud-computing/cloud-development-life-cycle/",
+          "numberOfItems": 90,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ITS Cloud Deploy the Application Questions",
+          "url": "https://quizbuffet.com/its-cloud-computing/deploy-the-application/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ITS Cloud Understanding Cloud Governance Questions",
+          "url": "https://quizbuffet.com/its-cloud-computing/cloud-governance/",
+          "numberOfItems": 70,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the ITS Cloud Computing exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Five objective areas: Cloud Concepts; Developing Cloud Architecture; Implementing the Cloud Development Life Cycle; Deploy the Application; and Understanding Cloud Governance. It runs from explaining cloud value to stakeholders through building, deploying, monitoring, and securing a solution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much experience do you need for ITS Cloud Computing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Certiport recommends at least 150 hours of instruction or hands-on experience developing and deploying cloud solutions before you take the exam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ITS Cloud Computing tied to AWS or Azure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The exam is vendor-neutral, but Certiport expects you to understand basic terminology from both Azure and AWS, and it names Google Cloud and IBM Cloud as custom-solution providers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cloud models should you know?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The service models IaaS, PaaS, and SaaS, the deployment models public, private, and hybrid, plus serverless, containers vs virtual machines, microservices, and edge computing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the exam cover security and compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You need privacy laws such as GDPR, HIPAA, CCPA, COPPA, FERPA, and BIPA, NIST and ISO frameworks, identity and multifactor authentication, least privilege and access hygiene, encryption, firewalls, and intrusion detection and prevention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is ITS Cloud Computing different from AWS Cloud Practitioner or AZ-900?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AWS Cloud Practitioner and AZ-900 each test one provider's services and pricing. ITS Cloud Computing is vendor-neutral and spends more time on explaining cloud choices to stakeholders, architecture, the development life cycle, and governance."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The ITS Cloud Study Guide",
+      "description": "Free Certiport ITS Cloud Computing practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup",
+      "url": "https://quizbuffet.com/its-cloud-computing/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/its-cloud-computing.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/its-cloud-computing/"
+      }
     }
   ]
 }
@@ -175,126 +349,121 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> IT Specialist Cloud Computing</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #3</div>
-      <h1 class="cs-hero-title">IT Specialist Cloud Computing</h1>
-      <p class="cs-hero-meta"><strong>ITS Cloud</strong> · Certiport · IT Foundations</p>
-      <p class="cs-hero-tagline">Certiport&#39;s entry-level certification for planning, building, and governing cloud solutions</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>ITS Cloud</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="its-cloud-computing">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: IT Specialist Cloud Computing (ITS Cloud)">
-        <input type="hidden" name="cert_slug" value="its-cloud-computing">
-        <input type="hidden" name="cert_name" value="IT Specialist Cloud Computing">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20IT%20Specialist%20Cloud%20Computing%20(ITS%20Cloud)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Covers IaaS, PaaS, and SaaS, cost, performance, reliability, availability, and scalability, public, private, and hybrid cloud, virtual machines, containers, serverless, storage, CI/CD, disaster recovery, monitoring, privacy law, and cloud security. Vendor-neutral, with basic Azure and AWS terms, for about 150 hours of cloud study.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=Certiport%20ITS%20Cloud%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official Certiport exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Cloud%2520IT%2520Specialist%2520Cloud%2520Computing" rel="sponsored noopener" target="_blank" data-cs-out="udemy">ITS Cloud courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=ITS%20Cloud%20IT%20Specialist%20Cloud%20Computing%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">ITS Cloud study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=ITS%20Cloud%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while ITS Cloud is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-a-plus-core-1/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA A+ Core 1</div>
-            <div class="cs-related-meta">220-1201 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-a-plus-core-2/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA A+ Core 2</div>
-            <div class="cs-related-meta">220-1202 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "its-cloud-computing";
-        var code = "ITS Cloud";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "IT Specialist Cloud Computing" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Cloud Computing</nav>
+      <h1>Certiport ITS Cloud Computing Practice Test and Practice Exam Questions</h1>
+      <p>Free Certiport ITS Cloud Computing practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Cloud exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Certiport Information Technology Specialist (ITS) Cloud Computing certification shows foundational knowledge of cloud solutions: what they offer stakeholders, how they are priced, which offerings fit a business need, and how they are built, run, and governed. The exam is vendor-neutral, but you should know basic Azure and AWS terminology. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Cloud Concepts (IaaS, PaaS, and SaaS, cost and return on investment, performance, reliability, availability, scalability, SLAs, edge computing, and off-the-shelf vs custom solutions), Developing Cloud Architecture (public, private, and hybrid cloud, tenancy, architecture diagrams and data flows, virtualization, serverless, APIs, virtual machine sizing and regions, and storage requirements), Implementing the Cloud Development Life Cycle (source control, testing, integration with legacy and third-party systems, containers vs virtual machines, microservices, deployment strategies, and CI/CD), Deploy the Application (usage-based pricing and scaling, business continuity and disaster recovery, user support, and monitoring), and Understanding Cloud Governance (privacy laws such as GDPR, HIPAA, and CCPA, NIST and ISO frameworks, ethics, identity and multifactor authentication, least privilege, encryption, firewalls, and intrusion detection).</p>
+      <p><em>Five objective areas · Cloud Concepts, Developing Cloud Architecture, Implementing the Cloud Development Life Cycle, Deploy the Application, Understanding Cloud Governance · Vendor-neutral with Azure and AWS terminology · Certiport IT Specialist exam</em></p>
       
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/its-cloud-computing/cloud-concepts/"><strong>1.0 Cloud Concepts</strong>, 165 questions (33% of exam)</a></li>
+          <li><a href="/its-cloud-computing/developing-cloud-architecture/"><strong>2.0 Developing Cloud Architecture</strong>, 115 questions (23% of exam)</a></li>
+          <li><a href="/its-cloud-computing/cloud-development-life-cycle/"><strong>3.0 Implementing the Cloud Development Life Cycle</strong>, 90 questions (18% of exam)</a></li>
+          <li><a href="/its-cloud-computing/deploy-the-application/"><strong>4.0 Deploy the Application</strong>, 60 questions (12% of exam)</a></li>
+          <li><a href="/its-cloud-computing/cloud-governance/"><strong>5.0 Understanding Cloud Governance</strong>, 70 questions (14% of exam)</a></li>
+      </ul>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Cloud%2520IT%2520Specialist%2520Cloud%2520Computing" rel="nofollow sponsored">ITS Cloud courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=cloud+computing+for+beginners+book&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Beginner Cloud Computing Books on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's IT Specialist Cloud Computing practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published ITS Cloud objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The ITS Cloud Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for IT Specialist Cloud Computing</p>
+      </header>
+
+      <h3 id="its-cloud-computing-why-it-matters">Why ITS Cloud matters in 2026</h3>
+      <p>IT Specialist Cloud Computing is one of the most recognized credentials issued by Certiport, and 2026 hiring data continues to show ITS Cloud on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 5 distinct exam domains, with the largest weight on Cloud Concepts. For candidates competing in the Certiport ecosystem, ITS Cloud is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="its-cloud-computing-who-should-take">Who should take ITS Cloud</h3>
+      <p>ITS Cloud is most useful for professionals working in or moving toward the Certiport ecosystem. In short: Certiport's entry-level certification for planning, building, and governing cloud solutions. If you are early in your career, ITS Cloud is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="its-cloud-computing-exam-structure">Exam structure and difficulty</h3>
+      <p>The IT Specialist Cloud Computing exam is organized into 5 domains, each weighted by the official Certiport exam guide. The heaviest weighting is Cloud Concepts at <strong>33% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Deploy the Application at 12%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Five objective areas · Cloud Concepts, Developing Cloud Architecture, Implementing the Cloud Development Life Cycle, Deploy the Application, Understanding Cloud Governance · Vendor-neutral with Azure and AWS terminology · Certiport IT Specialist exam. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="its-cloud-computing-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for ITS Cloud:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official Certiport exam guide for ITS Cloud and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="its-cloud-computing-career">Career outcomes and salary</h3>
+      <p>ITS Cloud opens doors to roles in the Certiport ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="its-cloud-computing-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill ITS Cloud candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Cloud Concepts. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">ITS Cloud questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the ITS Cloud Computing exam?</h3>
+          <p>Five objective areas: Cloud Concepts; Developing Cloud Architecture; Implementing the Cloud Development Life Cycle; Deploy the Application; and Understanding Cloud Governance. It runs from explaining cloud value to stakeholders through building, deploying, monitoring, and securing a solution.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much experience do you need for ITS Cloud Computing?</h3>
+          <p>Certiport recommends at least 150 hours of instruction or hands-on experience developing and deploying cloud solutions before you take the exam.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is ITS Cloud Computing tied to AWS or Azure?</h3>
+          <p>No. The exam is vendor-neutral, but Certiport expects you to understand basic terminology from both Azure and AWS, and it names Google Cloud and IBM Cloud as custom-solution providers.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which cloud models should you know?</h3>
+          <p>The service models IaaS, PaaS, and SaaS, the deployment models public, private, and hybrid, plus serverless, containers vs virtual machines, microservices, and edge computing.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does the exam cover security and compliance?</h3>
+          <p>Yes. You need privacy laws such as GDPR, HIPAA, CCPA, COPPA, FERPA, and BIPA, NIST and ISO frameworks, identity and multifactor authentication, least privilege and access hygiene, encryption, firewalls, and intrusion detection and prevention.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How is ITS Cloud Computing different from AWS Cloud Practitioner or AZ-900?</h3>
+          <p>AWS Cloud Practitioner and AZ-900 each test one provider&#39;s services and pricing. ITS Cloud Computing is vendor-neutral and spends more time on explaining cloud choices to stakeholders, architecture, the development life cycle, and governance.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-a-plus-core-1/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA A+ Core 1</div>
+            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-a-plus-core-2/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA A+ Core 2</div>
+            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-09">Published: December 9, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

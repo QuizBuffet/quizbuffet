@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS AI Feature Engineering Practice Quiz (50 Questions)</title>
+  <meta name="description" content="Test yourself on ITS AI Feature Engineering (10% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <link rel="canonical" href="https://quizbuffet.com/its-artificial-intelligence/feature-engineering/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="ITS AI Feature Engineering Practice Quiz (50 Questions)">
+  <meta property="og:description" content="Test yourself on ITS AI Feature Engineering (10% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-artificial-intelligence-feature-engineering.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-artificial-intelligence/feature-engineering/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="ITS AI Feature Engineering Practice Quiz (50 Questions)">
+  <meta name="twitter:description" content="Test yourself on ITS AI Feature Engineering (10% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-artificial-intelligence-feature-engineering.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=be07d971" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=be07d971"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist Artificial Intelligence Practice Test",
+          "item": "https://quizbuffet.com/its-artificial-intelligence/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Feature Engineering",
+          "item": "https://quizbuffet.com/its-artificial-intelligence/feature-engineering/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "ITS AI Feature Engineering Practice Quiz (50 Questions)",
+      "description": "Test yourself on ITS AI Feature Engineering (10% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.",
+      "url": "https://quizbuffet.com/its-artificial-intelligence/feature-engineering/",
+      "image": "https://quizbuffet.com/icons/og/its-artificial-intelligence-feature-engineering.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "about": {
+        "@type": "Thing",
+        "name": "Feature Engineering"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 50,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist Artificial Intelligence: Feature Engineering",
+        "inDefinedTermSet": "IT Specialist Artificial Intelligence"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS AI Practice Test",
+        "url": "https://quizbuffet.com/its-artificial-intelligence/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a feature in machine learning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A measurable input the model uses to predict."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a feature vector?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An ordered list of feature values for one example."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why consult subject-matter experts on feature selection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They know which factors truly drive the outcome."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A team checks how strongly each feature relates to the target. What is this useful for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Screening candidate features before modeling."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-artificial-intelligence/">IT Specialist Artificial Intelligence</a> &rsaquo; Feature Engineering</nav>
+      <h1>3.0 Feature Engineering ITS AI Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS AI domains">
+          <a class="seo-domain-pill" href="/its-artificial-intelligence/ai-problem-definition/">1.0 AI Problem Definition</a>
+          <a class="seo-domain-pill" href="/its-artificial-intelligence/data-collection-transformation/">2.0 Data Collection and Transformation</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">3.0 Feature Engineering</span>
+          <a class="seo-domain-pill" href="/its-artificial-intelligence/ai-algorithms-models/">4.0 AI Algorithms and Models</a>
+          <a class="seo-domain-pill" href="/its-artificial-intelligence/application-integrity-deployment/">5.0 Application Integrity and Deployment</a>
+          <a class="seo-domain-pill" href="/its-artificial-intelligence/maintaining-monitoring-ai/">6.0 Maintaining and Monitoring AI in Production</a>
+      </nav>
+      <p><strong>50 exam-style questions</strong> covering <strong>10% of the ITS AI exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-artificial-intelligence/">IT Specialist Artificial Intelligence practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>What is a feature in machine learning?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The final prediction the model produces for each example in the test dataset</li>
+            <li class="seo-sample-answer">B. A bug in the model&#39;s training code</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A measurable input the model uses to predict</li>
+            <li class="seo-sample-answer">D. A chart shown to stakeholders</li>
+        </ul>
+        <p class="seo-sample-explain">Features are the model&#39;s inputs.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>What is a feature vector?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. An ordered list of feature values for one example</li>
+            <li class="seo-sample-answer">B. A chart that compares the accuracy of several different models over time</li>
+            <li class="seo-sample-answer">C. A list of every model the team tried</li>
+            <li class="seo-sample-answer">D. The label column by itself</li>
+        </ul>
+        <p class="seo-sample-explain">Each example becomes a vector of values.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Why consult subject-matter experts on feature selection?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. They can write the training code faster than the data scientists on the team</li>
+            <li class="seo-sample-answer seo-sample-correct">B. They know which factors truly drive the outcome</li>
+            <li class="seo-sample-answer">C. They decide which hardware platform the model will use</li>
+            <li class="seo-sample-answer">D. Their input replaces the need for any model testing</li>
+        </ul>
+        <p class="seo-sample-explain">Experts add knowledge data alone may miss.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A team checks how strongly each feature relates to the target. What is this useful for?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Encrypting the dataset</li>
+            <li class="seo-sample-answer">B. Choosing the color scheme for the project dashboard</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Screening candidate features before modeling</li>
+            <li class="seo-sample-answer">D. Proving that each correlated feature directly causes the outcome being predicted</li>
+        </ul>
+        <p class="seo-sample-explain">Correlation helps shortlist features.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Two features are nearly identical copies of each other. What should be considered?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Dropping one of them to reduce redundancy</li>
+            <li class="seo-sample-answer">B. Keeping both and doubling their values in training</li>
+            <li class="seo-sample-answer">C. Removing the target column from the dataset</li>
+            <li class="seo-sample-answer">D. Adding a third copy so the model weights that information even more heavily</li>
+        </ul>
+        <p class="seo-sample-explain">Duplicate signals add little.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A strong feature only becomes available a week after each prediction is needed. What should the team do?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Fill it with zeros at training time only</li>
+            <li class="seo-sample-answer">B. Use it only on the test set</li>
+            <li class="seo-sample-answer">C. Keep it, since stronger features always improve real-world results in production</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Exclude it, since it will not exist at prediction time</li>
+        </ul>
+        <p class="seo-sample-explain">Unavailable features cannot be used in production.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Should a lending model use applicants&#39; race as a feature?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Yes, as long as it is encoded as a number</li>
+            <li class="seo-sample-answer seo-sample-correct">B. No, since it is legally restricted and harmful to include</li>
+            <li class="seo-sample-answer">C. Only if the model is a neural network</li>
+            <li class="seo-sample-answer">D. Yes, since any feature that improves accuracy should always be included in the model</li>
+        </ul>
+        <p class="seo-sample-explain">Lending law bars such discrimination.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>An image model for detecting wolves relies heavily on snow in the background. What does feature review reveal?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. A spurious feature that fails when backgrounds change</li>
+            <li class="seo-sample-answer">B. A problem only with the model&#39;s speed</li>
+            <li class="seo-sample-answer">C. A strong feature that should be kept, since wolves are always photographed in snow</li>
+            <li class="seo-sample-answer">D. A labeling error in every wolf image</li>
+        </ul>
+        <p class="seo-sample-explain">Snow is not the wolf.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Feature Engineering:</strong> Feature selection, feature vectors, transformations, and processed datasets</li>
+          <li><strong>Train and Test Data:</strong> Splitting data, representative test sets, and documenting data decisions</li>
+          <li><strong>Problem Framing:</strong> User persona, need, inputs and outputs, whether AI is called for, and measurable success</li>
+          <li><strong>Expertise and Resources:</strong> Business, domain, AI, and implementation expertise, compute, and budget</li>
+          <li><strong>Problem Types:</strong> Classification, regression, unsupervised, and reinforcement learning; pre-trained, fine-tuned, or from scratch</li>
+          <li><strong>Training and Tuning:</strong> Starting parameters, hyperparameter tuning, and iteration</li>
+          <li><strong>Model Metrics:</strong> Accuracy, precision, recall, specificity, F1, confusion matrix, overfitting, and cross-validation</li>
+          <li><strong>Bias in Models:</strong> Input mismatch, spurious correlations, class imbalance, and self-fulfilling prophecies</li>
+          <li><strong>Monitoring and Review:</strong> Logging, alerts, KPIs, subgroup impact, user feedback, and retrain or decommission</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-artificial-intelligence/feature-engineering/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-artificial-intelligence/feature-engineering/"&gt;Certiport ITS Artificial Intelligence Feature Engineering practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS AI Domains</h2>
+      <ul>
+          <li><a href="/its-artificial-intelligence/ai-problem-definition/">1.0 AI Problem Definition</a></li>
+          <li><a href="/its-artificial-intelligence/data-collection-transformation/">2.0 Data Collection and Transformation</a></li>
+          <li><a href="/its-artificial-intelligence/ai-algorithms-models/">4.0 AI Algorithms and Models</a></li>
+          <li><a href="/its-artificial-intelligence/application-integrity-deployment/">5.0 Application Integrity and Deployment</a></li>
+          <li><a href="/its-artificial-intelligence/maintaining-monitoring-ai/">6.0 Maintaining and Monitoring AI in Production</a></li>
+      </ul>
+      <p><a href="/its-artificial-intelligence/">&larr; Back to ITS AI practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS AI objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

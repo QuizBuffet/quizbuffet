@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-artificial-intelligence',
+  added: '2026-12-09',
   name: 'IT Specialist Artificial Intelligence',
   seoName: 'Certiport ITS Artificial Intelligence',
   code: 'ITS AI',

@@ -2737,6 +2737,141 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "its-artificial-intelligence",
+    "name": "IT Specialist Artificial Intelligence",
+    "code": "ITS AI",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for planning, building, and running an AI solution responsibly",
+    "domains": [
+      {
+        "slug": "ai-problem-definition",
+        "name": "AI Problem Definition",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "data-collection-transformation",
+        "name": "Data Collection and Transformation",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "feature-engineering",
+        "name": "Feature Engineering",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "ai-algorithms-models",
+        "name": "AI Algorithms and Models",
+        "number": "4.0",
+        "weight": 22
+      },
+      {
+        "slug": "application-integrity-deployment",
+        "name": "Application Integrity and Deployment",
+        "number": "5.0",
+        "weight": 18
+      },
+      {
+        "slug": "maintaining-monitoring-ai",
+        "name": "Maintaining and Monitoring AI in Production",
+        "number": "6.0",
+        "weight": 15
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
+    "slug": "its-cloud-computing",
+    "name": "IT Specialist Cloud Computing",
+    "code": "ITS Cloud",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for planning, building, and governing cloud solutions",
+    "domains": [
+      {
+        "slug": "cloud-concepts",
+        "name": "Cloud Concepts",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "developing-cloud-architecture",
+        "name": "Developing Cloud Architecture",
+        "number": "2.0",
+        "weight": 23
+      },
+      {
+        "slug": "cloud-development-life-cycle",
+        "name": "Implementing the Cloud Development Life Cycle",
+        "number": "3.0",
+        "weight": 18
+      },
+      {
+        "slug": "deploy-the-application",
+        "name": "Deploy the Application",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "cloud-governance",
+        "name": "Understanding Cloud Governance",
+        "number": "5.0",
+        "weight": 14
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
+    "slug": "its-computational-thinking",
+    "name": "IT Specialist Computational Thinking",
+    "code": "ITS Computational Thinking",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for solving problems with decomposition, abstraction, and algorithms",
+    "domains": [
+      {
+        "slug": "foundational-concepts",
+        "name": "Foundational Concepts",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "identify-collect-data",
+        "name": "Identify and Collect Data",
+        "number": "2.0",
+        "weight": 16
+      },
+      {
+        "slug": "apply-abstraction",
+        "name": "Apply Abstraction",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "specify-a-solution",
+        "name": "Specify a Solution",
+        "number": "4.0",
+        "weight": 14
+      },
+      {
+        "slug": "automate-a-solution",
+        "name": "Automate a Solution",
+        "number": "5.0",
+        "weight": 22
+      },
+      {
+        "slug": "present-improve-solution",
+        "name": "Present and Improve a Solution",
+        "number": "6.0",
+        "weight": 16
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-computational-thinking',
+  added: '2026-12-09',
   name: 'IT Specialist Computational Thinking',
   seoName: 'Certiport ITS Computational Thinking',
   code: 'ITS Computational Thinking',

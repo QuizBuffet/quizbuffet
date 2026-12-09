@@ -1933,6 +1933,29 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "esthetics-advanced-practice",
+    "name": "Advanced Esthetics License",
+    "code": "Advanced Esthetics",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Medical-grade skin procedures for advanced-practice estheticians",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 30
+      },
+      {
+        "slug": "advanced-practice-services",
+        "name": "Esthetic Advanced Practice Services",
+        "number": "2.0",
+        "weight": 70
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
     "slug": "cosmetology-instructor-license",
     "name": "Cosmetology Instructor License",
     "code": "Instructor",

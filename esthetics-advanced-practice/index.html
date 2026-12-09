@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Advanced Esthetics Practice Test (Coming Soon)</title>
-  <meta name="description" content="Advanced Esthetics practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <title>Advanced Esthetics Exam: Free NIC Advanced Practice Test</title>
+  <meta name="description" content="Free Advanced Esthetics License practice test online: 500 exam-style questions across 2 domains with instant feedback and explanations. No signup. Covers">
   <link rel="canonical" href="https://quizbuffet.com/esthetics-advanced-practice/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="Advanced Esthetics Practice Test (Coming Soon)">
-  <meta property="og:description" content="Advanced Esthetics practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta property="og:title"       content="Advanced Esthetics Exam: Free NIC Advanced Practice Test">
+  <meta property="og:description" content="Free Advanced Esthetics License practice test online: 500 exam-style questions across 2 domains with instant feedback and explanations. No signup. Covers">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/esthetics-advanced-practice.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/esthetics-advanced-practice/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Advanced Esthetics Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="Advanced Esthetics practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta name="twitter:title"       content="Advanced Esthetics Exam: Free NIC Advanced Practice Test">
+  <meta name="twitter:description" content="Free Advanced Esthetics License practice test online: 500 exam-style questions across 2 domains with instant feedback and explanations. No signup. Covers">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/esthetics-advanced-practice.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,19 @@
     },
     {
       "@type": "Course",
-      "name": "Advanced Esthetics Practice Test (Coming Soon)",
+      "name": "Advanced Esthetics Exam: Free NIC Advanced Practice Test",
       "courseCode": "Advanced Esthetics",
-      "description": "Advanced Esthetics licensing covers deeper skin procedures for advanced-practice estheticians, often in med-spa and clinical settings. The NIC exam covers infection control, scope of practice, products, and medical settings, plus protocol development, chemical peels, microdermabrasion, laser, IPL, radio frequency, LED, microcurrent, lymphatic drainage, microneedling, aromatherapy, and PRP.",
+      "description": "Some states license advanced-practice (master) estheticians to perform deeper skin procedures, often in clinical and med-spa settings. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Advanced Practice Theory Examination. It covers two areas: Scientific Concepts (infection control, safety and scope of practice, products and ingredients, intrinsic and extrinsic skin factors, advanced therapies such as cryotherapy and algotherapy, and practicing in a medical setting) and Esthetic Advanced Practice Services (protocol development for clinic, spa, and home care, chemical and physical exfoliation including TCA and microdermabrasion, extractions, lymphatic drainage, laser, IPL, and radio frequency devices, hair removal, body treatments, LED, microcurrent, aromatherapy, dermaplaning and microneedling, and regenerative therapies such as PRP and PRF).",
       "url": "https://quizbuffet.com/esthetics-advanced-practice/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "educationalCredentialAwarded": "Advanced Esthetics License",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Scientific Concepts",
+        "Esthetic Advanced Practice Services"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +169,136 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Advanced Esthetics License"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Scientific Concepts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Esthetic Advanced Practice Services"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free Advanced Esthetics Scientific Concepts Questions",
+          "url": "https://quizbuffet.com/esthetics-advanced-practice/scientific-concepts/",
+          "numberOfItems": 150,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Advanced Esthetics Esthetic Advanced Practice Services Questions",
+          "url": "https://quizbuffet.com/esthetics-advanced-practice/advanced-practice-services/",
+          "numberOfItems": 350,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the Advanced Esthetics exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC National Esthetics Advanced Practice Theory exam has two areas: Scientific Concepts (30%) and Esthetic Advanced Practice Services (70%). Most of the test is about procedures: peels and microdermabrasion, lasers, IPL, radio frequency, LED, microcurrent, lymphatic drainage, microneedling, and regenerative therapies such as PRP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are on the Advanced Esthetics exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 110 items, and 100 of them count toward your score. The other 10 are unscored pilot items. You get 90 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your state board sets it. Most states require 70 to 75 percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who needs an advanced esthetics license?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only some states have an advanced or master esthetician license, usually for estheticians who perform deeper peels, device treatments, or work under medical supervision. Most require a basic esthetics license and extra training hours first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Advanced Practice different from Esthetics Combined Practice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Combined Practice tests basic and advanced esthetics together over 140 items, with more anatomy, skin disorders, and makeup. Advanced Practice is shorter at 110 items and puts 70 percent of the weight on advanced services, adding aromatherapy and regenerative therapies such as PRP and PRF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What books is the exam based on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC lists Milady Skin Care: Beyond the Basics and Milady Standard Advanced Esthetics (3rd edition) as standard references."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The Advanced Esthetics Study Guide",
+      "description": "Free Advanced Esthetics License practice test online: 500 exam-style questions across 2 domains with instant feedback and explanations. No signup. Covers",
+      "url": "https://quizbuffet.com/esthetics-advanced-practice/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/esthetics-advanced-practice.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/esthetics-advanced-practice/"
+      }
     }
   ]
 }
@@ -175,126 +313,130 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Advanced Esthetics License</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #12</div>
-      <h1 class="cs-hero-title">Advanced Esthetics License</h1>
-      <p class="cs-hero-meta"><strong>Advanced Esthetics</strong> · State Boards · Beauty</p>
-      <p class="cs-hero-tagline">Medical-grade skin procedures for advanced-practice estheticians</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>Advanced Esthetics</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="esthetics-advanced-practice">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Advanced Esthetics License (Advanced Esthetics)">
-        <input type="hidden" name="cert_slug" value="esthetics-advanced-practice">
-        <input type="hidden" name="cert_name" value="Advanced Esthetics License">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Advanced%20Esthetics%20License%20(Advanced%20Esthetics)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Advanced Esthetics licensing covers deeper skin procedures for advanced-practice estheticians, often in med-spa and clinical settings. The NIC exam covers infection control, scope of practice, products, and medical settings, plus protocol development, chemical peels, microdermabrasion, laser, IPL, radio frequency, LED, microcurrent, lymphatic drainage, microneedling, aromatherapy, and PRP.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=State%20Boards%20Advanced%20Esthetics%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official State Boards exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DAdvanced%2520Esthetics%2520Advanced%2520Esthetics%2520License" rel="sponsored noopener" target="_blank" data-cs-out="udemy">Advanced Esthetics courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=Advanced%20Esthetics%20Advanced%20Esthetics%20License%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">Advanced Esthetics study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=Advanced%20Esthetics%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Advanced Esthetics License</nav>
+      <h1>Advanced Esthetics License Practice Test and Practice Exam Questions</h1>
+      <p>Free Advanced Esthetics License practice test with <strong>500+ exam-style questions</strong> across 2 domains, organized like the real Advanced Esthetics exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Some states license advanced-practice (master) estheticians to perform deeper skin procedures, often in clinical and med-spa settings. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Advanced Practice Theory Examination. It covers two areas: Scientific Concepts (infection control, safety and scope of practice, products and ingredients, intrinsic and extrinsic skin factors, advanced therapies such as cryotherapy and algotherapy, and practicing in a medical setting) and Esthetic Advanced Practice Services (protocol development for clinic, spa, and home care, chemical and physical exfoliation including TCA and microdermabrasion, extractions, lymphatic drainage, laser, IPL, and radio frequency devices, hair removal, body treatments, LED, microcurrent, aromatherapy, dermaplaning and microneedling, and regenerative therapies such as PRP and PRF).</p>
+      <p><em>NIC National Esthetics Advanced Practice Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 30%, Advanced Practice Services 70% · State-specific passing score</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>110 (100 weighted)</td></tr>
+          <tr><th scope="row">Time limit</th><td>90 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>Set by state board (typically 70-75%)</td></tr>
+          <tr><th scope="row">Delivery</th><td>PSI or state-designated testing vendor, plus a separate practical where required</td></tr>
+          <tr><th scope="row">Validity</th><td>Set by state board (renewal periods vary)</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Set by state board; usually an esthetics license plus advanced training hours</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Set by state board</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.nictesting.org/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/esthetics-advanced-practice/scientific-concepts/"><strong>1.0 Scientific Concepts</strong>, 150 questions (30% of exam)</a></li>
+          <li><a href="/esthetics-advanced-practice/advanced-practice-services/"><strong>2.0 Esthetic Advanced Practice Services</strong>, 350 questions (70% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while Advanced Esthetics is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cosmetology-license/" data-cs-out="related">
-            <div class="cs-related-name">Cosmetology License</div>
-            <div class="cs-related-meta">Cosmetology · State Boards</div>
-          </a>
-        
-          <a class="cs-related-card" href="/micropigmentation/" data-cs-out="related">
-            <div class="cs-related-name">Advanced Practice Micropigmentation</div>
-            <div class="cs-related-meta">Micropigmentation · NIC</div>
-          </a>
-        
-          <a class="cs-related-card" href="/barber-license/" data-cs-out="related">
-            <div class="cs-related-name">Barber License</div>
-            <div class="cs-related-meta">Barber · State Boards</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "esthetics-advanced-practice";
-        var code = "Advanced Esthetics";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Advanced Esthetics License" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DAdvanced%2520Esthetics%2520Advanced%2520Esthetics%2520License" rel="nofollow sponsored">Advanced Esthetics courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=milady+standard+advanced+esthetics&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Advanced Esthetics Study Guides on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Advanced Esthetics License practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published Advanced Esthetics objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The Advanced Esthetics Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Advanced Esthetics License</p>
+      </header>
+
+      <h3 id="esthetics-advanced-practice-why-it-matters">Why Advanced Esthetics matters in 2026</h3>
+      <p>Advanced Esthetics License is one of the most recognized credentials issued by State Boards, and 2026 hiring data continues to show Advanced Esthetics on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 2 distinct exam domains, with the largest weight on Esthetic Advanced Practice Services. For candidates competing in the State Boards ecosystem, Advanced Esthetics is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="esthetics-advanced-practice-who-should-take">Who should take Advanced Esthetics</h3>
+      <p>Advanced Esthetics is most useful for professionals working in or moving toward the State Boards ecosystem. In short: Medical-grade skin procedures for advanced-practice estheticians. If you are early in your career, Advanced Esthetics is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="esthetics-advanced-practice-exam-structure">Exam structure and difficulty</h3>
+      <p>The Advanced Esthetics License exam is organized into 2 domains, each weighted by the official State Boards exam guide. The heaviest weighting is Esthetic Advanced Practice Services at <strong>70% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Scientific Concepts at 30%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: NIC National Esthetics Advanced Practice Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 30%, Advanced Practice Services 70% · State-specific passing score. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="esthetics-advanced-practice-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for Advanced Esthetics:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official State Boards exam guide for Advanced Esthetics and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="esthetics-advanced-practice-career">Career outcomes and salary</h3>
+      <p>Holders of Advanced Esthetics in the US currently see compensation in the range of <strong>$43k to $92k</strong> per year, with median around <strong>$61k</strong>. Med-spa / advanced esthetician Salary varies by region, employer size, and complementary skills, but the Advanced Esthetics credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: BLS, ZipRecruiter, 2026.</span></p>
+
+      <h3 id="esthetics-advanced-practice-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill Advanced Esthetics candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Esthetic Advanced Practice Services. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">Advanced Esthetics questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the Advanced Esthetics exam?</h3>
+          <p>The NIC National Esthetics Advanced Practice Theory exam has two areas: Scientific Concepts (30%) and Esthetic Advanced Practice Services (70%). Most of the test is about procedures: peels and microdermabrasion, lasers, IPL, radio frequency, LED, microcurrent, lymphatic drainage, microneedling, and regenerative therapies such as PRP.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the Advanced Esthetics exam?</h3>
+          <p>There are 110 items, and 100 of them count toward your score. The other 10 are unscored pilot items. You get 90 minutes.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score?</h3>
+          <p>Your state board sets it. Most states require 70 to 75 percent.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Who needs an advanced esthetics license?</h3>
+          <p>Only some states have an advanced or master esthetician license, usually for estheticians who perform deeper peels, device treatments, or work under medical supervision. Most require a basic esthetics license and extra training hours first.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How is Advanced Practice different from Esthetics Combined Practice?</h3>
+          <p>Combined Practice tests basic and advanced esthetics together over 140 items, with more anatomy, skin disorders, and makeup. Advanced Practice is shorter at 110 items and puts 70 percent of the weight on advanced services, adding aromatherapy and regenerative therapies such as PRP and PRF.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What books is the exam based on?</h3>
+          <p>NIC lists Milady Skin Care: Beyond the Basics and Milady Standard Advanced Esthetics (3rd edition) as standard references.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cosmetology-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Cosmetology License</div>
+            <div class="cert-related-code">Cosmetology</div>
+            <div class="cert-related-tag">State-licensed credential for hair, skin, and nail services</div>
+          </a>
+          <a class="cert-related-card" href="/micropigmentation/">
+            <div class="cert-related-vendor">NIC</div>
+            <div class="cert-related-name">Advanced Practice Micropigmentation</div>
+            <div class="cert-related-code">Micropigmentation</div>
+            <div class="cert-related-tag">NIC national theory exam for permanent makeup, paramedical, and cosmetic tattoo procedures</div>
+          </a>
+          <a class="cert-related-card" href="/barber-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Barber License</div>
+            <div class="cert-related-code">Barber</div>
+            <div class="cert-related-tag">State-licensed credential for haircutting, shaving, and chemical hair services</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-08">Published: December 8, 2026</time> · <time datetime="2026-12-09">Updated: December 9, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

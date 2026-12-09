@@ -2872,6 +2872,88 @@ export const certifications = [
     "added": "2026-12-09"
   },
   {
+    "slug": "its-cybersecurity",
+    "name": "IT Specialist Cybersecurity",
+    "code": "ITS Cybersecurity",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for security principles, network and endpoint defense, and incident handling",
+    "domains": [
+      {
+        "slug": "security-principles",
+        "name": "Security Principles",
+        "number": "1.0",
+        "weight": 24
+      },
+      {
+        "slug": "securing-the-network",
+        "name": "Securing the Network",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "securing-endpoint-devices",
+        "name": "Securing Endpoint Devices",
+        "number": "3.0",
+        "weight": 24
+      },
+      {
+        "slug": "vulnerability-risk-management",
+        "name": "Vulnerability Assessment and Risk Management",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "incident-handling",
+        "name": "Incident Handling",
+        "number": "5.0",
+        "weight": 20
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
+    "slug": "its-data-analytics",
+    "name": "IT Specialist Data Analytics",
+    "code": "ITS Data Analytics",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for cleaning, analyzing, visualizing, and responsibly reporting data",
+    "domains": [
+      {
+        "slug": "data-basics",
+        "name": "Data Basics",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "data-manipulation",
+        "name": "Data Manipulation",
+        "number": "2.0",
+        "weight": 24
+      },
+      {
+        "slug": "data-analysis",
+        "name": "Data Analysis",
+        "number": "3.0",
+        "weight": 28
+      },
+      {
+        "slug": "data-visualization-communication",
+        "name": "Data Visualization and Communication",
+        "number": "4.0",
+        "weight": 16
+      },
+      {
+        "slug": "responsible-analytics",
+        "name": "Responsible Analytics Practices",
+        "number": "5.0",
+        "weight": 16
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

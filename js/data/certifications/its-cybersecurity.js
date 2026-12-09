@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-cybersecurity',
+  added: '2026-12-09',
   name: 'IT Specialist Cybersecurity',
   seoName: 'Certiport ITS Cybersecurity',
   code: 'ITS Cybersecurity',

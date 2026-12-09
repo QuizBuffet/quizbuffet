@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-data-analytics',
+  added: '2026-12-09',
   name: 'IT Specialist Data Analytics',
   seoName: 'Certiport ITS Data Analytics',
   code: 'ITS Data Analytics',

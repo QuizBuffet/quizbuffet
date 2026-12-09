@@ -73,5 +73,7 @@ export const order = [
   'its-artificial-intelligence',
   'its-cloud-computing',
   'its-computational-thinking',
+  'its-cybersecurity',
+  'its-data-analytics',
   'medical-billing-coding',
 ];

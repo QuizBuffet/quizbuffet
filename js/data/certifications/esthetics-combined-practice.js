@@ -2,7 +2,7 @@ export const cert = {
   slug: 'esthetics-combined-practice',
   added: '2026-12-08',
   name: 'Esthetics Combined Practice License',
-  seoTitle: 'Esthetics Combined Practice Practice Test: Free NIC Exam Questions',
+  seoTitle: 'Esthetics Combined Practice Exam: Free NIC Practice Test Questions',
   code: 'Esthetics Combined',
   vendor: 'State Boards',
   category: 'Beauty',

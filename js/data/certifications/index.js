@@ -1384,6 +1384,35 @@ export const certifications = [
     ]
   },
   {
+    "slug": "faa-airframe-powerplant",
+    "name": "A&P (Airframe and Powerplant) Mechanic",
+    "code": "FAA A&P",
+    "vendor": "FAA",
+    "category": "Aviation",
+    "tagline": "FAA certification for aircraft maintenance technicians",
+    "domains": [
+      {
+        "slug": "general",
+        "name": "General",
+        "number": "1.0",
+        "weight": 23
+      },
+      {
+        "slug": "airframe",
+        "name": "Airframe",
+        "number": "2.0",
+        "weight": 38
+      },
+      {
+        "slug": "powerplant",
+        "name": "Powerplant",
+        "number": "3.0",
+        "weight": 39
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "personal-trainer-nasm",
     "name": "Certified Personal Trainer (NASM-CPT)",
     "code": "NASM-CPT",

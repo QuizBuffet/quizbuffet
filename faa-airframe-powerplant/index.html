@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAA A&amp;P Practice Test (Coming Soon)</title>
-  <meta name="description" content="FAA A&amp;P practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>FAA A&amp;P Mechanic Practice Test: 1300+ Free Questions</title>
+  <meta name="description" content="Free FAA A&amp;P Mechanic practice test online: 1300 exam-style questions across 3 domains with instant feedback and explanations. No signup. Covers the FAA">
   <link rel="canonical" href="https://quizbuffet.com/faa-airframe-powerplant/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="FAA A&amp;P Practice Test (Coming Soon)">
-  <meta property="og:description" content="FAA A&amp;P practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="FAA A&amp;P Mechanic Practice Test: 1300+ Free Questions">
+  <meta property="og:description" content="Free FAA A&amp;P Mechanic practice test online: 1300 exam-style questions across 3 domains with instant feedback and explanations. No signup. Covers the FAA">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/faa-airframe-powerplant.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/faa-airframe-powerplant/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="FAA A&amp;P Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="FAA A&amp;P practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="FAA A&amp;P Mechanic Practice Test: 1300+ Free Questions">
+  <meta name="twitter:description" content="Free FAA A&amp;P Mechanic practice test online: 1300 exam-style questions across 3 domains with instant feedback and explanations. No signup. Covers the FAA">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/faa-airframe-powerplant.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,20 @@
     },
     {
       "@type": "Course",
-      "name": "FAA A&P Practice Test (Coming Soon)",
+      "name": "FAA A&P Mechanic Practice Test: 1300+ Free Questions",
       "courseCode": "FAA A&P",
-      "description": "A&P certification covers airframe structures, systems, powerplant theory, inspection, and FAA regulations. Required for performing or signing off most airline and general-aviation maintenance work in the United States.",
+      "description": "The FAA Mechanic Certificate with Airframe and Powerplant (A&P) ratings lets you maintain, repair, alter, and approve aircraft for return to service under 14 CFR Part 65. You earn it by passing three knowledge tests (General, Airframe, and Powerplant), then an oral and practical test with a Designated Mechanic Examiner. The tests follow the Aviation Mechanic Airman Certification Standards (FAA-S-ACS-1): 12 General subjects such as electricity, weight and balance, materials, regulations, and human factors; 15 Airframe subjects from metallic structures to fire protection and rotorcraft; and 13 Powerplant subjects from reciprocating and turbine engines to propellers.",
       "url": "https://quizbuffet.com/faa-airframe-powerplant/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "educationalCredentialAwarded": "A&P (Airframe and Powerplant) Mechanic",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "General",
+        "Airframe",
+        "Powerplant"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +170,176 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "A&P (Airframe and Powerplant) Mechanic"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT22H"
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "FAA",
+          "sameAs": "https://en.wikipedia.org/wiki/Federal_Aviation_Administration"
+        },
+        {
+          "@type": "Thing",
+          "name": "General"
+        },
+        {
+          "@type": "Thing",
+          "name": "Airframe"
+        },
+        {
+          "@type": "Thing",
+          "name": "Powerplant"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free FAA A&P General Questions",
+          "url": "https://quizbuffet.com/faa-airframe-powerplant/general/",
+          "numberOfItems": 300,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free FAA A&P Airframe Questions",
+          "url": "https://quizbuffet.com/faa-airframe-powerplant/airframe/",
+          "numberOfItems": 500,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free FAA A&P Powerplant Questions",
+          "url": "https://quizbuffet.com/faa-airframe-powerplant/powerplant/",
+          "numberOfItems": 500,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the A&P knowledge tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are three tests. General has 60 questions, and Airframe and Powerplant have 100 questions each. You get up to two hours for each test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What score do you need to pass the A&P tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need at least 70 percent on each knowledge test. The score applies to the whole test, not to each subject area."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the A&P exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The knowledge tests are broad rather than tricky, covering 40 subject areas from electricity and weight and balance to turbine engines and propellers. The oral and practical with a Designated Mechanic Examiner is where most candidates feel the pressure, and it retests every area you missed on the written tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can take the A&P mechanic tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You must be at least 18 and able to read, write, speak, and understand English. You also need 18 months of practical experience for one rating, 30 months for both ratings at once, or graduation from an FAA-approved Aviation Maintenance Technician School. Military personnel can also qualify through the JSAMTCC training course."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do you have to finish all the A&P tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You must pass all the prescribed tests (knowledge, oral, and practical) within a 24-month period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you fail an A&P test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can retest 30 days after the failed test, or sooner if someone holding the certificate and rating you seek signs a statement that they gave you more instruction in each failed subject and consider you ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the A&P certificate expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The mechanic certificate is valid until it is surrendered, suspended, or revoked, and the FAA charges nothing to issue it. To use its privileges, you must meet the recent-experience rule in 14 CFR 65.83."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is on the A&P oral and practical test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are separate oral and practical tests for General, Airframe, and Powerplant. The oral asks at least 4 questions per test plus one for each ACS code you missed on the knowledge test, up to 22 General, 34 Airframe, and 34 Powerplant. The practical has 9 General, 11 Airframe, and 11 Powerplant projects, each pass/fail, and you need 70 percent of each test as a whole."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What study materials cover the A&P tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The FAA Aviation Maintenance Technician Handbooks (General, Airframe, and Powerplant), the Weight and Balance Handbook, and the Aviation Mechanic Airman Certification Standards, all free on the FAA website."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The FAA A&P Study Guide",
+      "description": "Free FAA A&P Mechanic practice test online: 1300 exam-style questions across 3 domains with instant feedback and explanations. No signup. Covers the FAA",
+      "url": "https://quizbuffet.com/faa-airframe-powerplant/",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/faa-airframe-powerplant.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/faa-airframe-powerplant/"
+      }
     }
   ]
 }
@@ -175,126 +354,147 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> A&amp;P (Airframe and Powerplant) Mechanic</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">A&amp;P (Airframe and Powerplant) Mechanic</h1>
-      <p class="cs-hero-meta"><strong>FAA A&amp;P</strong> · FAA · Aviation</p>
-      <p class="cs-hero-tagline">FAA certification for aircraft maintenance technicians</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>FAA A&amp;P</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="faa-airframe-powerplant">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: A&amp;P (Airframe and Powerplant) Mechanic (FAA A&amp;P)">
-        <input type="hidden" name="cert_slug" value="faa-airframe-powerplant">
-        <input type="hidden" name="cert_name" value="A&amp;P (Airframe and Powerplant) Mechanic">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20A%26P%20(Airframe%20and%20Powerplant)%20Mechanic%20(FAA%20A%26P)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>A&amp;P certification covers airframe structures, systems, powerplant theory, inspection, and FAA regulations. Required for performing or signing off most airline and general-aviation maintenance work in the United States.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=FAA%20FAA%20A%26P%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official FAA exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DFAA%2520A%2526P%2520A%2526P%2520(Airframe%2520and%2520Powerplant)%2520Mechanic" rel="sponsored noopener" target="_blank" data-cs-out="udemy">FAA A&amp;P courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=FAA%20A%26P%20A%26P%20(Airframe%20and%20Powerplant)%20Mechanic%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">FAA A&amp;P study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=FAA%20A%26P%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; A&amp;P (Airframe and Powerplant) Mechanic</nav>
+      <h1>FAA A&amp;P Mechanic Practice Test and Practice Exam Questions</h1>
+      <p>Free FAA A&amp;P Mechanic practice test with <strong>1300+ exam-style questions</strong> across 3 domains, organized like the real FAA A&amp;P exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The FAA Mechanic Certificate with Airframe and Powerplant (A&amp;P) ratings lets you maintain, repair, alter, and approve aircraft for return to service under 14 CFR Part 65. You earn it by passing three knowledge tests (General, Airframe, and Powerplant), then an oral and practical test with a Designated Mechanic Examiner. The tests follow the Aviation Mechanic Airman Certification Standards (FAA-S-ACS-1): 12 General subjects such as electricity, weight and balance, materials, regulations, and human factors; 15 Airframe subjects from metallic structures to fire protection and rotorcraft; and 13 Powerplant subjects from reciprocating and turbine engines to propellers.</p>
+      <p><em>General 60 questions · Airframe 100 questions · Powerplant 100 questions · Up to 2 hours each · 70% to pass each test · Built on FAA-S-ACS-1 subject areas · Oral and practical test with a DME after the knowledge tests</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>60 General, 100 Airframe, 100 Powerplant</td></tr>
+          <tr><th scope="row">Time limit</th><td>120 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>70% on each knowledge test (up to 2 hours each)</td></tr>
+          <tr><th scope="row">Cost</th><td>Knowledge test fee set by PSI; oral and practical fee set by the examiner; free knowledge tests for eligible military under JSAMTCC</td></tr>
+          <tr><th scope="row">Delivery</th><td>Knowledge tests at a PSI testing center; oral and practical with a Designated Mechanic Examiner</td></tr>
+          <tr><th scope="row">Validity</th><td>Valid until surrendered, suspended, or revoked; all tests must be passed within a 24-month period</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Age 18+, read, write, speak, and understand English, plus 18 months of practical experience per rating (30 months for both together) or graduation from an FAA-approved AMT school (or the JSAMTCC military course)</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Wait 30 days, or retest sooner with a signed statement from a holder of the certificate and rating sought, certifying additional instruction in each failed subject</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.faa.gov/mechanics/become" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/faa-airframe-powerplant/general/"><strong>1.0 General</strong>, 300 questions (23% of exam)</a></li>
+          <li><a href="/faa-airframe-powerplant/airframe/"><strong>2.0 Airframe</strong>, 500 questions (38% of exam)</a></li>
+          <li><a href="/faa-airframe-powerplant/powerplant/"><strong>3.0 Powerplant</strong>, 500 questions (39% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while FAA A&amp;P is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/faa-part-107/" data-cs-out="related">
-            <div class="cs-related-name">FAA Part 107 / 14 CFR Part 107</div>
-            <div class="cs-related-meta">Part 107 · FAA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "faa-airframe-powerplant";
-        var code = "FAA A&P";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "A&P (Airframe and Powerplant) Mechanic" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DFAA%2520A%2526P%2520A%2526P%2520(Airframe%2520and%2520Powerplant)%2520Mechanic" rel="nofollow sponsored">FAA A&amp;P courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=faa+airframe+powerplant+mechanic+test+guide&amp;tag=0003aa-20" rel="nofollow sponsored">Shop A&amp;P Mechanic Study Guides on Amazon</a></li>
+          <li><a href="https://www.faa.gov/mechanics/become" rel="nofollow sponsored">FAA: Become an Aviation Mechanic</a></li>
+          <li><a href="https://www.faa.gov/training_testing/testing/acs" rel="nofollow sponsored">FAA Airman Certification Standards (FAA-S-ACS-1)</a></li>
+          <li><a href="https://faa.psiexams.com/" rel="nofollow sponsored">PSI Exams: FAA Knowledge Testing</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's A&amp;P (Airframe and Powerplant) Mechanic practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published FAA A&amp;P objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The FAA A&amp;P Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for A&amp;P (Airframe and Powerplant) Mechanic</p>
+      </header>
+
+      <h3 id="faa-airframe-powerplant-why-it-matters">Why FAA A&amp;P matters in 2026</h3>
+      <p>A&P (Airframe and Powerplant) Mechanic is one of the most recognized credentials issued by FAA, and 2026 hiring data continues to show FAA A&P on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 3 distinct exam domains, with the largest weight on Powerplant. For candidates competing in the FAA ecosystem, FAA A&P is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="faa-airframe-powerplant-who-should-take">Who should take FAA A&amp;P</h3>
+      <p>FAA A&P is most useful for professionals working in or moving toward the FAA ecosystem. In short: FAA certification for aircraft maintenance technicians. If you are early in your career, FAA A&P is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="faa-airframe-powerplant-exam-structure">Exam structure and difficulty</h3>
+      <p>The A&P (Airframe and Powerplant) Mechanic exam is organized into 3 domains, each weighted by the official FAA exam guide. The heaviest weighting is Powerplant at <strong>39% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is General at 23%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: General 60 questions · Airframe 100 questions · Powerplant 100 questions · Up to 2 hours each · 70% to pass each test · Built on FAA-S-ACS-1 subject areas · Oral and practical test with a DME after the knowledge tests. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="faa-airframe-powerplant-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for FAA A&P:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official FAA exam guide for FAA A&P and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="faa-airframe-powerplant-career">Career outcomes and salary</h3>
+      <p>Holders of FAA A&P in the US currently see compensation in the range of <strong>$55k to $105k</strong> per year, with median around <strong>$78k</strong>. Aircraft maintenance technician Salary varies by region, employer size, and complementary skills, but the FAA A&P credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: BLS (Aircraft Mechanics), ZipRecruiter, 2026.</span></p>
+
+      <h3 id="faa-airframe-powerplant-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill FAA A&P candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Powerplant. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">FAA A&amp;P questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the A&amp;P knowledge tests?</h3>
+          <p>There are three tests. General has 60 questions, and Airframe and Powerplant have 100 questions each. You get up to two hours for each test.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What score do you need to pass the A&amp;P tests?</h3>
+          <p>You need at least 70 percent on each knowledge test. The score applies to the whole test, not to each subject area.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the A&amp;P exam?</h3>
+          <p>The knowledge tests are broad rather than tricky, covering 40 subject areas from electricity and weight and balance to turbine engines and propellers. The oral and practical with a Designated Mechanic Examiner is where most candidates feel the pressure, and it retests every area you missed on the written tests.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Who can take the A&amp;P mechanic tests?</h3>
+          <p>You must be at least 18 and able to read, write, speak, and understand English. You also need 18 months of practical experience for one rating, 30 months for both ratings at once, or graduation from an FAA-approved Aviation Maintenance Technician School. Military personnel can also qualify through the JSAMTCC training course.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long do you have to finish all the A&amp;P tests?</h3>
+          <p>You must pass all the prescribed tests (knowledge, oral, and practical) within a 24-month period.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if you fail an A&amp;P test?</h3>
+          <p>You can retest 30 days after the failed test, or sooner if someone holding the certificate and rating you seek signs a statement that they gave you more instruction in each failed subject and consider you ready.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does the A&amp;P certificate expire?</h3>
+          <p>No. The mechanic certificate is valid until it is surrendered, suspended, or revoked, and the FAA charges nothing to issue it. To use its privileges, you must meet the recent-experience rule in 14 CFR 65.83.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is on the A&amp;P oral and practical test?</h3>
+          <p>There are separate oral and practical tests for General, Airframe, and Powerplant. The oral asks at least 4 questions per test plus one for each ACS code you missed on the knowledge test, up to 22 General, 34 Airframe, and 34 Powerplant. The practical has 9 General, 11 Airframe, and 11 Powerplant projects, each pass/fail, and you need 70 percent of each test as a whole.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What study materials cover the A&amp;P tests?</h3>
+          <p>The FAA Aviation Maintenance Technician Handbooks (General, Airframe, and Powerplant), the Weight and Balance Handbook, and the Aviation Mechanic Airman Certification Standards, all free on the FAA website.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/faa-part-107/">
+            <div class="cert-related-vendor">FAA</div>
+            <div class="cert-related-name">FAA Part 107 / 14 CFR Part 107</div>
+            <div class="cert-related-code">Part 107</div>
+            <div class="cert-related-tag">The 14 CFR Part 107 Remote Pilot Certificate for commercial drone operations</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-09-06">Published: September 6, 2026</time> · <time datetime="2026-12-08">Updated: December 8, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

@@ -2381,6 +2381,47 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "its-html5-app-development",
+    "name": "IT Specialist HTML5 Application Development",
+    "code": "ITS HTML5 App Dev",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's certification for building client apps with HTML5, CSS3, and JavaScript",
+    "domains": [
+      {
+        "slug": "application-lifecycle-management",
+        "name": "Application Lifecycle Management",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "graphics-and-animation",
+        "name": "Graphics and Animation",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "forms",
+        "name": "Forms",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "layouts",
+        "name": "Layouts",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "javascript-coding",
+        "name": "JavaScript Coding",
+        "number": "5.0",
+        "weight": 40
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

@@ -81,5 +81,6 @@ export const order = [
   'its-networking',
   'its-python',
   'bar-exam-mbe',
+  'mpre',
   'medical-billing-coding',
 ];

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MPRE Practice Test (Coming Soon)</title>
-  <meta name="description" content="MPRE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>MPRE Practice Test: 500+ Free Questions</title>
+  <meta name="description" content="Free MPRE practice test online: 500 exam-style questions across 12 domains with instant feedback and explanations. No signup. Covers the MPRE exam.">
   <link rel="canonical" href="https://quizbuffet.com/mpre/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="MPRE Practice Test (Coming Soon)">
-  <meta property="og:description" content="MPRE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="MPRE Practice Test: 500+ Free Questions">
+  <meta property="og:description" content="Free MPRE practice test online: 500 exam-style questions across 12 domains with instant feedback and explanations. No signup. Covers the MPRE exam.">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/mpre.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/mpre/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="MPRE Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="MPRE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="MPRE Practice Test: 500+ Free Questions">
+  <meta name="twitter:description" content="Free MPRE practice test online: 500 exam-style questions across 12 domains with instant feedback and explanations. No signup. Covers the MPRE exam.">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/mpre.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,29 @@
     },
     {
       "@type": "Course",
-      "name": "MPRE Practice Test (Coming Soon)",
+      "name": "MPRE Practice Test: 500+ Free Questions",
       "courseCode": "MPRE",
-      "description": "The MPRE is a two-hour, 60-question multiple-choice exam from NCBE that tests the rules of professional conduct for lawyers, based on the ABA Model Rules of Professional Conduct and the ABA Model Code of Judicial Conduct, plus controlling constitutional and procedural law. Topics include the client-lawyer relationship, confidentiality, conflicts of interest, competence, fees, litigation and advocacy duties, communications about legal services, and judicial conduct. Each jurisdiction sets its own passing score.",
+      "description": "The Multistate Professional Responsibility Examination (MPRE) is the legal ethics exam from the National Conference of Bar Examiners (NCBE). It is a two-hour, 60-question multiple-choice exam with 50 scored questions and 10 unscored pretest questions, given three times a year on computer at Pearson testing centers. It tests the law governing the conduct and discipline of lawyers and judges: the ABA Model Rules of Professional Conduct, the ABA Model Code of Judicial Conduct, and controlling constitutional decisions and generally accepted principles from federal and state cases and procedural and evidentiary rules. The twelve areas of the NCBE outline are regulation of the legal profession, the client-lawyer relationship, client confidentiality, conflicts of interest (the largest area, 12 to 18 percent), competence and malpractice, litigation and advocacy, dealings with people other than clients, the different roles of the lawyer, safekeeping client funds, communications about legal services, duties to the public and the legal system, and judicial conduct. Every US jurisdiction except Wisconsin and Puerto Rico requires a passing MPRE score for admission, and each sets its own passing score.",
       "url": "https://quizbuffet.com/mpre/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "educationalCredentialAwarded": "Multistate Professional Responsibility Examination (MPRE)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Regulation of the Legal Profession",
+        "The Client-Lawyer Relationship",
+        "Client Confidentiality",
+        "Conflicts of Interest",
+        "Competence, Legal Malpractice, and Other Civil Liability",
+        "Litigation and Other Forms of Advocacy",
+        "Transactions and Communications with Persons Other Than Clients",
+        "Different Roles of the Lawyer",
+        "Safekeeping Funds and Other Property",
+        "Communications About Legal Services",
+        "Lawyers' Duties to the Public and the Legal System",
+        "Judicial Conduct"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +179,246 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Multistate Professional Responsibility Examination (MPRE)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Regulation of the Legal Profession"
+        },
+        {
+          "@type": "Thing",
+          "name": "The Client-Lawyer Relationship"
+        },
+        {
+          "@type": "Thing",
+          "name": "Client Confidentiality"
+        },
+        {
+          "@type": "Thing",
+          "name": "Conflicts of Interest"
+        },
+        {
+          "@type": "Thing",
+          "name": "Competence, Legal Malpractice, and Other Civil Liability"
+        },
+        {
+          "@type": "Thing",
+          "name": "Litigation and Other Forms of Advocacy"
+        },
+        {
+          "@type": "Thing",
+          "name": "Transactions and Communications with Persons Other Than Clients"
+        },
+        {
+          "@type": "Thing",
+          "name": "Different Roles of the Lawyer"
+        },
+        {
+          "@type": "Thing",
+          "name": "Safekeeping Funds and Other Property"
+        },
+        {
+          "@type": "Thing",
+          "name": "Communications About Legal Services"
+        },
+        {
+          "@type": "Thing",
+          "name": "Lawyers' Duties to the Public and the Legal System"
+        },
+        {
+          "@type": "Thing",
+          "name": "Judicial Conduct"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Regulation of the Legal Profession Questions",
+          "url": "https://quizbuffet.com/mpre/regulation-of-the-legal-profession/",
+          "numberOfItems": 45,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE The Client-Lawyer Relationship Questions",
+          "url": "https://quizbuffet.com/mpre/client-lawyer-relationship/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Client Confidentiality Questions",
+          "url": "https://quizbuffet.com/mpre/client-confidentiality/",
+          "numberOfItems": 45,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Conflicts of Interest Questions",
+          "url": "https://quizbuffet.com/mpre/conflicts-of-interest/",
+          "numberOfItems": 75,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Competence, Legal Malpractice, and Other Civil Liability Questions",
+          "url": "https://quizbuffet.com/mpre/competence-malpractice-liability/",
+          "numberOfItems": 45,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Litigation and Other Forms of Advocacy Questions",
+          "url": "https://quizbuffet.com/mpre/litigation-and-advocacy/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Transactions and Communications with Persons Other Than Clients Questions",
+          "url": "https://quizbuffet.com/mpre/persons-other-than-clients/",
+          "numberOfItems": 25,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Different Roles of the Lawyer Questions",
+          "url": "https://quizbuffet.com/mpre/different-roles-of-the-lawyer/",
+          "numberOfItems": 35,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Safekeeping Funds and Other Property Questions",
+          "url": "https://quizbuffet.com/mpre/safekeeping-funds-and-property/",
+          "numberOfItems": 25,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Communications About Legal Services Questions",
+          "url": "https://quizbuffet.com/mpre/communications-about-legal-services/",
+          "numberOfItems": 35,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Lawyers' Duties to the Public and the Legal System Questions",
+          "url": "https://quizbuffet.com/mpre/duties-to-public-and-legal-system/",
+          "numberOfItems": 15,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free MPRE Judicial Conduct Questions",
+          "url": "https://quizbuffet.com/mpre/judicial-conduct/",
+          "numberOfItems": 25,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the MPRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The MPRE has 60 multiple-choice questions in two hours. 50 are scored and 10 are unscored pretest questions that look the same, so answer every one. There is no penalty for wrong answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a passing score on the MPRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MPRE scores run from 50 to 150, and each jurisdiction sets its own passing score. Most require a scaled score between 75 and 86, so check the bar admission agency where you plan to apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the MPRE test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rules that govern lawyers and judges, mainly the ABA Model Rules of Professional Conduct and the ABA Model Code of Judicial Conduct. Conflicts of interest, the client-lawyer relationship, and litigation and advocacy are the three largest areas. It tests the ABA model rules, not any one state's version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the MPRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many questions turn on the difference between what a lawyer must do, may do, and may not do, and two answers often look right. Practice with timed questions and read why each wrong answer is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When can you take the MPRE and how much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NCBE gives the MPRE three times a year, in March, August, and November, at Pearson testing centers. The fee for 2026 and 2027 administrations is $185, and there is no late registration after the deadline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all states require the MPRE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every US jurisdiction requires it except Wisconsin and Puerto Rico. Connecticut and New Jersey also accept a passing grade in a law school professional responsibility course instead."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The MPRE Study Guide",
+      "description": "Free MPRE practice test online: 500 exam-style questions across 12 domains with instant feedback and explanations. No signup. Covers the MPRE exam.",
+      "url": "https://quizbuffet.com/mpre/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/mpre.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/mpre/"
+      }
     }
   ]
 }
@@ -175,126 +433,138 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Multistate Professional Responsibility Examination (MPRE)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">Multistate Professional Responsibility Examination (MPRE)</h1>
-      <p class="cs-hero-meta"><strong>MPRE</strong> · NCBE · Law</p>
-      <p class="cs-hero-tagline">The legal ethics exam required for bar admission in almost every US jurisdiction</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>MPRE</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="mpre">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Multistate Professional Responsibility Examination (MPRE) (MPRE)">
-        <input type="hidden" name="cert_slug" value="mpre">
-        <input type="hidden" name="cert_name" value="Multistate Professional Responsibility Examination (MPRE)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Multistate%20Professional%20Responsibility%20Examination%20(MPRE)%20(MPRE)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The MPRE is a two-hour, 60-question multiple-choice exam from NCBE that tests the rules of professional conduct for lawyers, based on the ABA Model Rules of Professional Conduct and the ABA Model Code of Judicial Conduct, plus controlling constitutional and procedural law. Topics include the client-lawyer relationship, confidentiality, conflicts of interest, competence, fees, litigation and advocacy duties, communications about legal services, and judicial conduct. Each jurisdiction sets its own passing score.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=NCBE%20MPRE%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official NCBE exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DMPRE%2520Multistate%2520Professional%2520Responsibility%2520Examination%2520(MPRE)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">MPRE courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=MPRE%20Multistate%20Professional%20Responsibility%20Examination%20(MPRE)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">MPRE study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=MPRE%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Multistate Professional Responsibility Examination (MPRE)</nav>
+      <h1>MPRE Practice Test and Practice Exam Questions</h1>
+      <p>Free MPRE practice test with <strong>500+ exam-style questions</strong> across 12 domains, organized like the real MPRE exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Multistate Professional Responsibility Examination (MPRE) is the legal ethics exam from the National Conference of Bar Examiners (NCBE). It is a two-hour, 60-question multiple-choice exam with 50 scored questions and 10 unscored pretest questions, given three times a year on computer at Pearson testing centers. It tests the law governing the conduct and discipline of lawyers and judges: the ABA Model Rules of Professional Conduct, the ABA Model Code of Judicial Conduct, and controlling constitutional decisions and generally accepted principles from federal and state cases and procedural and evidentiary rules. The twelve areas of the NCBE outline are regulation of the legal profession, the client-lawyer relationship, client confidentiality, conflicts of interest (the largest area, 12 to 18 percent), competence and malpractice, litigation and advocacy, dealings with people other than clients, the different roles of the lawyer, safekeeping client funds, communications about legal services, duties to the public and the legal system, and judicial conduct. Every US jurisdiction except Wisconsin and Puerto Rico requires a passing MPRE score for admission, and each sets its own passing score.</p>
+      <p><em>60 questions in two hours (50 scored) · ABA Model Rules of Professional Conduct and Model Code of Judicial Conduct · 12 outline areas, led by conflicts of interest · Scaled 50 to 150</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>60 (50 scored, 10 unscored)</td></tr>
+          <tr><th scope="row">Time limit</th><td>120 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>Set by each jurisdiction on a 50 to 150 scale</td></tr>
+          <tr><th scope="row">Cost</th><td>$185</td></tr>
+          <tr><th scope="row">Delivery</th><td>Pearson testing centers, three times a year</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ncbex.org/exams/mpre" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/mpre/regulation-of-the-legal-profession/"><strong>1.0 Regulation of the Legal Profession</strong>, 45 questions (9% of exam)</a></li>
+          <li><a href="/mpre/client-lawyer-relationship/"><strong>2.0 The Client-Lawyer Relationship</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/mpre/client-confidentiality/"><strong>3.0 Client Confidentiality</strong>, 45 questions (9% of exam)</a></li>
+          <li><a href="/mpre/conflicts-of-interest/"><strong>4.0 Conflicts of Interest</strong>, 75 questions (15% of exam)</a></li>
+          <li><a href="/mpre/competence-malpractice-liability/"><strong>5.0 Competence, Legal Malpractice, and Other Civil Liability</strong>, 45 questions (9% of exam)</a></li>
+          <li><a href="/mpre/litigation-and-advocacy/"><strong>6.0 Litigation and Other Forms of Advocacy</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/mpre/persons-other-than-clients/"><strong>7.0 Transactions and Communications with Persons Other Than Clients</strong>, 25 questions (5% of exam)</a></li>
+          <li><a href="/mpre/different-roles-of-the-lawyer/"><strong>8.0 Different Roles of the Lawyer</strong>, 35 questions (7% of exam)</a></li>
+          <li><a href="/mpre/safekeeping-funds-and-property/"><strong>9.0 Safekeeping Funds and Other Property</strong>, 25 questions (5% of exam)</a></li>
+          <li><a href="/mpre/communications-about-legal-services/"><strong>10.0 Communications About Legal Services</strong>, 35 questions (7% of exam)</a></li>
+          <li><a href="/mpre/duties-to-public-and-legal-system/"><strong>11.0 Lawyers&#39; Duties to the Public and the Legal System</strong>, 15 questions (3% of exam)</a></li>
+          <li><a href="/mpre/judicial-conduct/"><strong>12.0 Judicial Conduct</strong>, 25 questions (5% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while MPRE is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/bar-exam-mbe/" data-cs-out="related">
-            <div class="cs-related-name">Bar Exam: Multistate Bar Examination (MBE)</div>
-            <div class="cs-related-meta">MBE · NCBE</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "mpre";
-        var code = "MPRE";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Multistate Professional Responsibility Examination (MPRE)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DMPRE%2520Multistate%2520Professional%2520Responsibility%2520Examination%2520(MPRE)" rel="nofollow sponsored">MPRE courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=mpre+prep+book&amp;tag=0003aa-20" rel="nofollow sponsored">Shop MPRE Prep Books on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Multistate Professional Responsibility Examination (MPRE) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published MPRE objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The MPRE Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Multistate Professional Responsibility Examination (MPRE)</p>
+      </header>
+
+      <h3 id="mpre-why-it-matters">Why MPRE matters in 2026</h3>
+      <p>Multistate Professional Responsibility Examination (MPRE) is one of the most recognized credentials issued by NCBE, and 2026 hiring data continues to show MPRE on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 12 distinct exam domains, with the largest weight on Conflicts of Interest. For candidates competing in the NCBE ecosystem, MPRE is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="mpre-who-should-take">Who should take MPRE</h3>
+      <p>MPRE is most useful for professionals working in or moving toward the NCBE ecosystem. In short: The legal ethics exam required for bar admission in almost every US jurisdiction. If you are early in your career, MPRE is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="mpre-exam-structure">Exam structure and difficulty</h3>
+      <p>The Multistate Professional Responsibility Examination (MPRE) exam is organized into 12 domains, each weighted by the official NCBE exam guide. The heaviest weighting is Conflicts of Interest at <strong>15% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Lawyers' Duties to the Public and the Legal System at 3%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: 60 questions in two hours (50 scored) · ABA Model Rules of Professional Conduct and Model Code of Judicial Conduct · 12 outline areas, led by conflicts of interest · Scaled 50 to 150. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="mpre-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for MPRE:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official NCBE exam guide for MPRE and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="mpre-career">Career outcomes and salary</h3>
+      <p>MPRE opens doors to roles in the NCBE ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="mpre-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill MPRE candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Conflicts of Interest. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">MPRE questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the MPRE?</h3>
+          <p>The MPRE has 60 multiple-choice questions in two hours. 50 are scored and 10 are unscored pretest questions that look the same, so answer every one. There is no penalty for wrong answers.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is a passing score on the MPRE?</h3>
+          <p>MPRE scores run from 50 to 150, and each jurisdiction sets its own passing score. Most require a scaled score between 75 and 86, so check the bar admission agency where you plan to apply.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What does the MPRE test?</h3>
+          <p>The rules that govern lawyers and judges, mainly the ABA Model Rules of Professional Conduct and the ABA Model Code of Judicial Conduct. Conflicts of interest, the client-lawyer relationship, and litigation and advocacy are the three largest areas. It tests the ABA model rules, not any one state&#39;s version.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the MPRE?</h3>
+          <p>Many questions turn on the difference between what a lawyer must do, may do, and may not do, and two answers often look right. Practice with timed questions and read why each wrong answer is wrong.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>When can you take the MPRE and how much does it cost?</h3>
+          <p>NCBE gives the MPRE three times a year, in March, August, and November, at Pearson testing centers. The fee for 2026 and 2027 administrations is $185, and there is no late registration after the deadline.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Do all states require the MPRE?</h3>
+          <p>Every US jurisdiction requires it except Wisconsin and Puerto Rico. Connecticut and New Jersey also accept a passing grade in a law school professional responsibility course instead.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/bar-exam-mbe/">
+            <div class="cert-related-vendor">NCBE</div>
+            <div class="cert-related-name">Bar Exam: Multistate Bar Examination (MBE)</div>
+            <div class="cert-related-code">MBE</div>
+            <div class="cert-related-tag">The 200-question multiple-choice section of the bar exam, covering seven core subjects of US law</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-09">Published: December 9, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

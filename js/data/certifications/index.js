@@ -3183,6 +3183,88 @@ export const certifications = [
     ]
   },
   {
+    "slug": "mpre",
+    "name": "Multistate Professional Responsibility Examination (MPRE)",
+    "code": "MPRE",
+    "vendor": "NCBE",
+    "category": "Law",
+    "tagline": "The legal ethics exam required for bar admission in almost every US jurisdiction",
+    "domains": [
+      {
+        "slug": "regulation-of-the-legal-profession",
+        "name": "Regulation of the Legal Profession",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "client-lawyer-relationship",
+        "name": "The Client-Lawyer Relationship",
+        "number": "2.0",
+        "weight": 13
+      },
+      {
+        "slug": "client-confidentiality",
+        "name": "Client Confidentiality",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "conflicts-of-interest",
+        "name": "Conflicts of Interest",
+        "number": "4.0",
+        "weight": 15
+      },
+      {
+        "slug": "competence-malpractice-liability",
+        "name": "Competence, Legal Malpractice, and Other Civil Liability",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "litigation-and-advocacy",
+        "name": "Litigation and Other Forms of Advocacy",
+        "number": "6.0",
+        "weight": 13
+      },
+      {
+        "slug": "persons-other-than-clients",
+        "name": "Transactions and Communications with Persons Other Than Clients",
+        "number": "7.0",
+        "weight": 5
+      },
+      {
+        "slug": "different-roles-of-the-lawyer",
+        "name": "Different Roles of the Lawyer",
+        "number": "8.0",
+        "weight": 7
+      },
+      {
+        "slug": "safekeeping-funds-and-property",
+        "name": "Safekeeping Funds and Other Property",
+        "number": "9.0",
+        "weight": 5
+      },
+      {
+        "slug": "communications-about-legal-services",
+        "name": "Communications About Legal Services",
+        "number": "10.0",
+        "weight": 7
+      },
+      {
+        "slug": "duties-to-public-and-legal-system",
+        "name": "Lawyers' Duties to the Public and the Legal System",
+        "number": "11.0",
+        "weight": 3
+      },
+      {
+        "slug": "judicial-conduct",
+        "name": "Judicial Conduct",
+        "number": "12.0",
+        "weight": 5
+      }
+    ]
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

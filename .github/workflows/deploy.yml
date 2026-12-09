@@ -36,5 +36,10 @@ jobs:
         with:
           path: .
 
+      # The artifact API sometimes lists 0 artifacts for a few seconds after upload,
+      # which fails deploy-pages with "No artifacts named github-pages". Wait it out.
+      - name: Wait for artifact to register
+        run: sleep 20
+
       - id: deployment
         uses: actions/deploy-pages@v4

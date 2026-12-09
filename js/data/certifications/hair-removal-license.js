@@ -1,0 +1,33 @@
+export const cert = {
+  slug: 'hair-removal-license',
+  name: 'Hair Removal Specialty License',
+  seoTitle: 'Hair Removal License Exam: Free NIC Waxing Practice Test Questions',
+  code: 'Hair Removal',
+  vendor: 'State Boards',
+  category: 'Beauty',
+  tagline: 'State license for waxing, sugaring, threading, and tweezing',
+  about: 'Some states offer a hair removal specialty license (sometimes called a waxing or wax technician license) for professionals who only remove hair, with fewer training hours than a full esthetics license. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Hair Removal Theory Examination. It covers two areas: Scientific Concepts (infection control and safety, government agency rules, skin structure, hair structure and growth cycle, skin and hair disorders, and how hair removal methods differ) and Hair Removal Procedures and Services (client consultation, contraindications, method and product selection, client records, equipment and implements, client preparation, waxing, sugaring, threading, tweezing, and home care). Electrolysis and laser hair removal are separate licenses.',
+  details: 'NIC National Hair Removal Theory exam · 70 items (60 weighted) · Scientific Concepts 60%, Procedures and Services 40% · State-specific passing score',
+  exam: { questions: '70 (60 weighted)', passing: 'Set by state board (typically 70-75%)', delivery: 'PSI or state-designated testing vendor, plus a separate practical where required', validity: 'Set by state board (renewal periods vary)', prerequisites: 'Set by state board; usually a state-approved hair removal or waxing course', retake: 'Set by state board', source: 'https://www.nictesting.org/' },
+  faq: [
+    { q: 'What is on the hair removal license exam?',
+      a: 'The NIC National Hair Removal Theory exam has two areas. Scientific Concepts (60%) covers infection control, skin and hair anatomy, the hair growth cycle, skin and hair disorders, and how methods differ. Hair Removal Procedures and Services (40%) covers consultation, contraindications, tools and products, waxing, sugaring, threading, tweezing, and home care.' },
+    { q: 'How many questions are on the hair removal exam?',
+      a: 'There are 70 items, and 60 of them count toward your score. The other 10 are unscored pilot items.' },
+    { q: 'What is the passing score?',
+      a: 'Your state board sets it. Most states require 70 to 75 percent.' },
+    { q: 'Does a hair removal license cover laser or electrolysis?',
+      a: 'No. The hair removal specialty license covers temporary methods such as waxing, sugaring, threading, and tweezing. Electrolysis and laser hair removal need separate licenses or certifications, depending on your state.' },
+    { q: 'Which states offer a hair removal or waxing license?',
+      a: 'Only some states license hair removal on its own, and they call it different things, such as wax technician or hair removal specialist. In other states you need an esthetics or cosmetology license to wax. Check with your state board.' },
+    { q: 'What books is the exam based on?',
+      a: 'NIC lists Milady Standard Esthetics Fundamentals, Milady Standard Advanced Esthetics, and Pivot Point Salon Fundamentals Esthetics as standard references, with Milady Hair Removal Techniques as a supplement.' },
+  ],
+  affiliates: [
+    { provider: 'amazon', label: 'Shop Waxing and Hair Removal Study Guides on Amazon', url: 'https://www.amazon.com/s?k=milady+hair+removal+techniques&tag=0003aa-20' },
+  ],
+  domains: [
+    { slug: 'scientific-concepts',          name: 'Scientific Concepts',                    number: '1.0', weight: 60 },
+    { slug: 'hair-removal-services',        name: 'Hair Removal Procedures and Services',   number: '2.0', weight: 40 },
+  ],
+};

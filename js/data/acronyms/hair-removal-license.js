@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: 'NIC',  d: 'National-Interstate Council of State Boards of Cosmetology' },
+  { a: 'EPA',  d: 'Environmental Protection Agency (registers disinfectants)' },
+  { a: 'OSHA', d: 'Occupational Safety and Health Administration' },
+  { a: 'SDS',  d: 'Safety Data Sheet' },
+  { a: 'FDA',  d: 'Food and Drug Administration' },
+  { a: 'PPE',  d: 'Personal protective equipment' },
+  { a: 'HBV',  d: 'Hepatitis B virus' },
+  { a: 'HIV',  d: 'Human immunodeficiency virus' },
+  { a: 'MRSA', d: 'Methicillin-resistant Staphylococcus aureus' },
+  { a: 'AHA',  d: 'Alpha hydroxy acid' },
+  { a: 'BHA',  d: 'Beta hydroxy acid' },
+  { a: 'PCOS', d: 'Polycystic ovary syndrome (a cause of hirsutism)' },
+  { a: 'HSV',  d: 'Herpes simplex virus' },
+];

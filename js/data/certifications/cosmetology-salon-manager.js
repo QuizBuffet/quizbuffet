@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'cosmetology-salon-manager',
+  added: '2026-12-08',
   name: 'Salon and Shop Manager License',
   seoTitle: 'Salon Manager License Practice Test: Free NIC Manager Exam Questions',
   code: 'Salon Manager',

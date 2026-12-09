@@ -45,6 +45,7 @@ export const order = [
   'barber-license',
   'barber-no-chemical',
   'tattoo-license',
+  'cosmetology-salon-manager',
   'cpa-aud',
   'cpa-far',
   'cpa-reg',

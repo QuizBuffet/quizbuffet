@@ -2451,6 +2451,47 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "its-java",
+    "name": "IT Specialist Java",
+    "code": "ITS Java",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for writing, debugging, and maintaining Java code",
+    "domains": [
+      {
+        "slug": "java-fundamentals",
+        "name": "Java Fundamentals",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "data-types-variables-expressions",
+        "name": "Data Types, Variables, and Expressions",
+        "number": "2.0",
+        "weight": 30
+      },
+      {
+        "slug": "flow-control",
+        "name": "Flow Control Implementation",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "object-oriented-programming",
+        "name": "Object-Oriented Programming",
+        "number": "4.0",
+        "weight": 26
+      },
+      {
+        "slug": "compilation-and-debugging",
+        "name": "Code Compilation and Debugging",
+        "number": "5.0",
+        "weight": 14
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

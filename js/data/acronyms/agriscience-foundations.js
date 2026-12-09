@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: 'IPM',  d: 'Integrated Pest Management' },
+  { a: 'SDS',  d: 'Safety Data Sheet' },
+  { a: 'SOP',  d: 'Standard Operating Procedure' },
+  { a: 'OEM',  d: 'Original Equipment Manufacturer' },
+  { a: 'PPE',  d: 'Personal protective equipment' },
+  { a: 'WPS',  d: 'Worker Protection Standard (EPA, 40 CFR Part 170)' },
+  { a: 'REI',  d: 'Restricted-entry interval after a pesticide application' },
+  { a: 'EPA',  d: 'U.S. Environmental Protection Agency' },
+  { a: 'USDA', d: 'U.S. Department of Agriculture' },
+  { a: 'FDA',  d: 'U.S. Food and Drug Administration' },
+  { a: 'N-P-K', d: 'Nitrogen, phosphorus, and potassium, the fertilizer grade numbers' },
+  { a: 'pH',   d: 'Measure of acidity or alkalinity on a 0 to 14 scale' },
+  { a: 'GM',   d: 'Genetically modified' },
+  { a: 'TCS',  d: 'Time and temperature control for safety foods' },
+];

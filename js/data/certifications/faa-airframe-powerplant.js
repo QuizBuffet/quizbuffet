@@ -24,6 +24,8 @@ export const cert = {
       a: 'You can retest 30 days after the failed test, or sooner if someone holding the certificate and rating you seek signs a statement that they gave you more instruction in each failed subject and consider you ready.' },
     { q: 'Does the A&P certificate expire?',
       a: 'No. The mechanic certificate is valid until it is surrendered, suspended, or revoked, and the FAA charges nothing to issue it. To use its privileges, you must meet the recent-experience rule in 14 CFR 65.83.' },
+    { q: 'What is on the A&P oral and practical test?',
+      a: 'There are separate oral and practical tests for General, Airframe, and Powerplant. The oral asks at least 4 questions per test plus one for each ACS code you missed on the knowledge test, up to 22 General, 34 Airframe, and 34 Powerplant. The practical has 9 General, 11 Airframe, and 11 Powerplant projects, each pass/fail, and you need 70 percent of each test as a whole.' },
     { q: 'What study materials cover the A&P tests?',
       a: 'The FAA Aviation Maintenance Technician Handbooks (General, Airframe, and Powerplant), the Weight and Balance Handbook, and the Aviation Mechanic Airman Certification Standards, all free on the FAA website.' },
   ],

@@ -1933,6 +1933,58 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "cosmetology-instructor-license",
+    "name": "Cosmetology Instructor License",
+    "code": "Instructor",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State credential to teach cosmetology in licensed schools",
+    "domains": [
+      {
+        "slug": "instructional-planning",
+        "name": "Instructional Planning",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "instructional-methods",
+        "name": "Instructional Methods",
+        "number": "2.0",
+        "weight": 33
+      },
+      {
+        "slug": "theory-practical-classroom",
+        "name": "Theory and Practical Classroom",
+        "number": "3.0",
+        "weight": 34
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
+    "slug": "hair-removal-license",
+    "name": "Hair Removal Specialty License",
+    "code": "Hair Removal",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State license for waxing, sugaring, threading, and tweezing",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 60
+      },
+      {
+        "slug": "hair-removal-services",
+        "name": "Hair Removal Procedures and Services",
+        "number": "2.0",
+        "weight": 40
+      }
+    ],
+    "added": "2026-12-09"
+  },
+  {
     "slug": "cpa-aud",
     "name": "CPA Auditing and Attestation (AUD)",
     "code": "AUD",

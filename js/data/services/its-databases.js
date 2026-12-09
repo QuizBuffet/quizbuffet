@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Tables and Entities',     d: 'Entities, rows or records, and columns or fields' },
+  { a: 'Keys',                    d: 'Primary, composite, and foreign keys' },
+  { a: 'Data Types',              d: 'Text, numeric, date and time, and Boolean types and their storage' },
+  { a: 'Relationships',           d: 'One-to-many, many-to-many, ERDs, and referential integrity' },
+  { a: 'Normalization',           d: '1NF, 2NF, and 3NF' },
+  { a: 'Data Protection',         d: 'Backups, least privilege, GRANT, REVOKE, roles, encryption, hashing, masking, and auditing' },
+  { a: 'Tables in DDL',           d: 'CREATE, ALTER, and DROP TABLE, NULL and NOT NULL, and constraints' },
+  { a: 'Views',                   d: 'CREATE, ALTER, and DROP VIEW and why views are used' },
+  { a: 'Stored Procedures',       d: 'Input and output parameters, return values, and functions' },
+  { a: 'Indexes',                 d: 'Clustered vs non-clustered indexes and CREATE INDEX' },
+  { a: 'Joins and Set Operators', d: 'Inner, outer, cross, and self joins, UNION, and INTERSECT' },
+  { a: 'Filtering and Sorting',   d: 'WHERE, LIKE, BETWEEN, IN, ANY, ALL, NULL tests, ORDER BY, and TOP or LIMIT' },
+  { a: 'Aggregation',             d: 'GROUP BY, HAVING, COUNT, SUM, AVG, MIN, and MAX' },
+  { a: 'INSERT, UPDATE, DELETE',  d: 'Adding, changing, and removing rows in one table' },
+  { a: 'Troubleshooting',         d: 'Syntax and runtime errors in DDL, queries, and DML' },
+];

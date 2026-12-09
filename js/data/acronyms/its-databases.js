@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'SQL',   d: 'Structured Query Language' },
+  { a: 'ANSI',  d: 'American National Standards Institute (standard SQL syntax)' },
+  { a: 'RDBMS', d: 'Relational database management system' },
+  { a: 'DDL',   d: 'Data Definition Language (CREATE, ALTER, DROP)' },
+  { a: 'DML',   d: 'Data Manipulation Language (INSERT, UPDATE, DELETE)' },
+  { a: 'DCL',   d: 'Data Control Language (GRANT, REVOKE)' },
+  { a: 'PK',    d: 'Primary key' },
+  { a: 'FK',    d: 'Foreign key' },
+  { a: 'ERD',   d: 'Entity-relationship diagram' },
+  { a: '1NF',   d: 'First normal form' },
+  { a: '2NF',   d: 'Second normal form' },
+  { a: '3NF',   d: 'Third normal form' },
+  { a: 'NULL',  d: 'A missing or unknown value' },
+  { a: 'CHAR',  d: 'Fixed-length character data type' },
+  { a: 'VARCHAR', d: 'Variable-length character data type' },
+  { a: 'ACID',  d: 'Atomicity, consistency, isolation, durability' },
+];

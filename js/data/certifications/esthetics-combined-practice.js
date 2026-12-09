@@ -1,0 +1,33 @@
+export const cert = {
+  slug: 'esthetics-combined-practice',
+  name: 'Esthetics Combined Practice License',
+  seoTitle: 'Esthetics Combined Practice Practice Test: Free NIC Exam Questions',
+  code: 'Esthetics Combined',
+  vendor: 'State Boards',
+  category: 'Beauty',
+  tagline: 'State license combining basic and advanced esthetics, from facials to lasers and medical settings',
+  about: 'Some states license estheticians under a combined practice credential that covers both basic and advanced skin care. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Combined Practice Theory Examination. It covers two areas: Scientific Concepts (infection control, safety and scope of practice, anatomy and physiology, skin histology, skin disorders and lesions, hair growth, products and ingredients, electricity, and practicing in a medical setting) and Skin Care and Services (consultation and Fitzpatrick analysis, cleansing, steaming, massage, exfoliation, extractions, lymphatic drainage, laser, IPL, and radio frequency devices, hair removal, body treatments, LED, microcurrent, galvanic and high frequency, dermaplaning and microneedling, and makeup).',
+  details: 'NIC National Esthetics Combined Practice Theory exam · 140 items (130 weighted) · 180 minutes · Scientific Concepts 55%, Skin Care and Services 45% · State-specific passing score',
+  exam: { questions: '140 (130 weighted)', minutes: 180, passing: 'Set by state board (typically 70-75%)', delivery: 'PSI or state-designated testing vendor, plus a separate practical where required', validity: 'Set by state board (renewal periods vary)', prerequisites: 'State-required training hours (varies by state)', retake: 'Set by state board', source: 'https://www.nictesting.org/' },
+  faq: [
+    { q: 'What is on the Esthetics Combined Practice exam?',
+      a: 'The NIC National Esthetics Combined Practice Theory exam has two areas: Scientific Concepts (55%) and Skin Care and Services (45%). It covers basic esthetics plus advanced topics such as lasers, IPL, radio frequency, microcurrent, lymphatic drainage, and working in a medical setting.' },
+    { q: 'How many questions are on the Esthetics Combined Practice exam?',
+      a: 'There are 140 items, and 130 of them count toward your score. The other 10 are unscored pilot items. You get 180 minutes.' },
+    { q: 'What is the passing score?',
+      a: 'Your state board sets it. Most states require 70 to 75 percent.' },
+    { q: 'Does Esthetics Combined Practice include nail technology?',
+      a: 'No. Despite the name, the NIC combined practice exam combines basic and advanced esthetics. Nail technology has its own separate NIC exam.' },
+    { q: 'How is it different from the regular esthetics exam?',
+      a: 'The regular NIC esthetics exam covers basic facials, hair removal, and makeup. Combined Practice adds advanced devices (laser, IPL, radio frequency, microcurrent, galvanic, LED), lymphatic drainage, body treatments, advanced exfoliation, and medical procedures and terminology, and it is longer at 140 items over 180 minutes.' },
+    { q: 'What books is the exam based on?',
+      a: 'NIC lists Milady Skin Care: Beyond the Basics and Milady Standard Advanced Esthetics (3rd edition) as standard references, with Milady Standard Esthetics Fundamentals as a supplement.' },
+  ],
+  affiliates: [
+    { provider: 'amazon', label: 'Shop Advanced Esthetics Study Guides on Amazon', url: 'https://www.amazon.com/s?k=milady+standard+advanced+esthetics&tag=0003aa-20' },
+  ],
+  domains: [
+    { slug: 'scientific-concepts',     name: 'Scientific Concepts',     number: '1.0', weight: 55 },
+    { slug: 'skin-care-and-services',  name: 'Skin Care and Services',  number: '2.0', weight: 45 },
+  ],
+};

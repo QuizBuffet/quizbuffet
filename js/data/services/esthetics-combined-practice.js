@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Infection Control',        d: 'Pathogens, transmission, sanitation, disinfection, sterilization, and blood exposure' },
+  { a: 'Safety and Scope',         d: 'Procedure safety, product and equipment safety, protocols, and what is outside an esthetician\'s scope' },
+  { a: 'Anatomy and Physiology',   d: 'Cells, tissues, organs, and body systems' },
+  { a: 'Skin Histology',           d: 'Epidermal and dermal layers, glands, and functions of the skin' },
+  { a: 'Skin Disorders',           d: 'Acne, sudoriferous disorders, contagious diseases, inflammation, pigmentation, growths, cancers, and lesions' },
+  { a: 'Hair',                     d: 'Follicle structure, growth cycles, hirsutism, and hypertrichosis' },
+  { a: 'Products and Ingredients', d: 'Purpose, effects, and reading labels' },
+  { a: 'Electricity',              d: 'Currents, modalities, and electrical safety' },
+  { a: 'Medical Setting',          d: 'Injectables, light modalities, surgery, and medical terminology' },
+  { a: 'Consultation and Analysis', d: 'Health history, Fitzpatrick types, contraindications, protocols, and records' },
+  { a: 'Facial Procedures',        d: 'Cleansing, steaming, massage, exfoliation, extractions, and lymphatic drainage' },
+  { a: 'Devices',                  d: 'Laser, IPL, radio frequency, LED, microcurrent, galvanic, and high frequency' },
+  { a: 'Hair Removal',             d: 'Waxing, sugaring, electrolysis, and body region considerations' },
+  { a: 'Body Treatments and Makeup', d: 'Wraps, scrubs, cellulite, hydrotherapy, dermaplaning, microneedling, and makeup' },
+];

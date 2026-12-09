@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: 'MOS',   d: 'Microsoft Office Specialist' },
+  { a: 'MO-110', d: 'MOS Word Associate exam for Microsoft 365 Apps' },
+  { a: 'DOCX',  d: 'Default Word document format (Office Open XML)' },
+  { a: 'DOCM',  d: 'Macro-enabled Word document' },
+  { a: 'DOTX',  d: 'Word template' },
+  { a: 'PDF',   d: 'Portable Document Format, a fixed-layout export' },
+  { a: 'XPS',   d: 'XML Paper Specification, Microsoft\'s fixed-layout format' },
+  { a: 'RTF',   d: 'Rich Text Format' },
+  { a: 'ODT',   d: 'OpenDocument Text format' },
+  { a: 'TOC',   d: 'Table of contents' },
+  { a: 'SmartArt', d: 'Word\'s built-in diagram graphics for lists, processes, and hierarchies' },
+  { a: 'Alt text', d: 'Alternative text that screen readers announce for a picture or object' },
+  { a: 'pt',    d: 'Point, the unit for font size and paragraph spacing (72 points per inch)' },
+];

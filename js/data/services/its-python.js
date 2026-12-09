@@ -1,0 +1,15 @@
+export const services = [
+  { a: 'Data Types and Conversion', d: 'str, int, float, and bool, type(), int(), float(), str(), and what each conversion returns or raises' },
+  { a: 'Indexing and Slicing',      d: 'Zero-based and negative indexes, slices with start, stop, and step, on strings and lists' },
+  { a: 'List Operations',           d: 'append, insert, remove, pop, sort, sorted, reverse, merging with + and extend, min, and max' },
+  { a: 'Operators and Precedence',  d: 'Arithmetic, augmented assignment, comparison, logical, identity (is), and containment (in), and the order Python applies them' },
+  { a: 'Branching',                 d: 'if, elif, and else, nested conditions, and compound conditions with and, or, and not' },
+  { a: 'Loops',                     d: 'while and for loops, range(), nested loops, break, continue, and pass' },
+  { a: 'File Input and Output',     d: 'open modes, read, readline, write, append, close, the with statement, checking existence, and deleting files' },
+  { a: 'Console Input and Output',  d: 'input(), print(), str.format(), f-strings, and sys.argv command-line arguments' },
+  { a: 'Documentation',             d: 'Indentation, comments, docstrings, and generating documentation with pydoc' },
+  { a: 'Functions',                 d: 'def, parameters, default values, keyword arguments, return values, and pass' },
+  { a: 'Errors and Exceptions',     d: 'Syntax, logic, and runtime errors, try, except, else, finally, and raise' },
+  { a: 'Unit Testing',              d: 'unittest TestCase classes and assertEqual, assertTrue, assertIs, assertIn, and assertIsInstance' },
+  { a: 'Built-in Modules',          d: 'os, os.path, sys, io, math, datetime, and random functions named in the objectives' },
+];

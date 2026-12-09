@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'HTML5', d: 'HyperText Markup Language, version 5' },
+  { a: 'CSS3',  d: 'Cascading Style Sheets, level 3 modules' },
+  { a: 'ES6',   d: 'ECMAScript 2015, the JavaScript edition that added classes, let/const, arrow functions, and modules' },
+  { a: 'ALM',   d: 'Application Lifecycle Management' },
+  { a: 'API',   d: 'Application Programming Interface' },
+  { a: 'DOM',   d: 'Document Object Model' },
+  { a: 'SVG',   d: 'Scalable Vector Graphics' },
+  { a: 'WOFF',  d: 'Web Open Font Format' },
+  { a: 'JSON',  d: 'JavaScript Object Notation' },
+  { a: 'XML',   d: 'Extensible Markup Language' },
+  { a: 'AJAX',  d: 'Asynchronous JavaScript and XML' },
+  { a: 'HTTP',  d: 'Hypertext Transfer Protocol' },
+  { a: 'URL',   d: 'Uniform Resource Locator' },
+  { a: 'RegEx', d: 'Regular expression, used by the pattern attribute' },
+  { a: 'UI',    d: 'User Interface' },
+  { a: 'jQuery', d: 'A JavaScript library for DOM selection, events, and AJAX' },
+];

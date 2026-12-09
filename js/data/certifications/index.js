@@ -1910,6 +1910,29 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "esthetics-combined-practice",
+    "name": "Esthetics Combined Practice License",
+    "code": "Esthetics Combined",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State license combining basic and advanced esthetics, from facials to lasers and medical settings",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 55
+      },
+      {
+        "slug": "skin-care-and-services",
+        "name": "Skin Care and Services",
+        "number": "2.0",
+        "weight": 45
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "cpa-aud",
     "name": "CPA Auditing and Attestation (AUD)",
     "code": "AUD",
@@ -2593,6 +2616,47 @@ export const certifications = [
         "name": "Code Compilation and Debugging",
         "number": "5.0",
         "weight": 14
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
+    "slug": "its-javascript",
+    "name": "IT Specialist JavaScript",
+    "code": "ITS JavaScript",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for writing and debugging JavaScript in the browser",
+    "domains": [
+      {
+        "slug": "operators-methods-keywords",
+        "name": "JavaScript Operators, Methods, and Keywords",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "variables-data-types-functions",
+        "name": "Variables, Data Types, and Functions",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "decisions-and-loops",
+        "name": "Decisions and Loops",
+        "number": "3.0",
+        "weight": 15
+      },
+      {
+        "slug": "document-object-model",
+        "name": "Document Object Model",
+        "number": "4.0",
+        "weight": 25
+      },
+      {
+        "slug": "html-forms",
+        "name": "HTML Forms",
+        "number": "5.0",
+        "weight": 15
       }
     ],
     "added": "2026-12-08"

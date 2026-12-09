@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certiport ITS JavaScript HTML Forms Practice Quiz</title>
+  <meta name="description" content="Test yourself on ITS JavaScript HTML Forms (15% of the exam). 75 free questions with instant feedback and explanations. No signup, no email needed.">
+  <link rel="canonical" href="https://quizbuffet.com/its-javascript/html-forms/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="Certiport ITS JavaScript HTML Forms Practice Quiz">
+  <meta property="og:description" content="Test yourself on ITS JavaScript HTML Forms (15% of the exam). 75 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-javascript-html-forms.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-javascript/html-forms/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Certiport ITS JavaScript HTML Forms Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ITS JavaScript HTML Forms (15% of the exam). 75 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-javascript-html-forms.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist JavaScript Practice Test",
+          "item": "https://quizbuffet.com/its-javascript/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTML Forms",
+          "item": "https://quizbuffet.com/its-javascript/html-forms/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "Certiport ITS JavaScript HTML Forms Practice Quiz",
+      "description": "Test yourself on ITS JavaScript HTML Forms (15% of the exam). 75 free questions with instant feedback and explanations. No signup, no email needed.",
+      "url": "https://quizbuffet.com/its-javascript/html-forms/",
+      "image": "https://quizbuffet.com/icons/og/its-javascript-html-forms.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "about": {
+        "@type": "Thing",
+        "name": "HTML Forms"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 75,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist JavaScript: HTML Forms",
+        "inDefinedTermSet": "IT Specialist JavaScript"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS JavaScript Practice Test",
+        "url": "https://quizbuffet.com/its-javascript/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A form has `<input id=\"name\">`. Which expression reads what the user typed into it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`document.getElementById(\"name\").value`. The value property holds the current text of an input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A terms checkbox has the id agree. Which expression tells whether it is ticked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`document.getElementById(\"agree\").checked`. checked is true when the box is ticked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Given `<input type=\"number\" id=\"n\" value=\"5\">`, a script runs `console.log(n.value + 1);`. What is logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`51`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Two radios share name size, with values S and M, and M is checked. A loop over `document.getElementsByName(\"size\")` logs the value of the checked one. What is logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`M`."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-javascript/">IT Specialist JavaScript</a> &rsaquo; HTML Forms</nav>
+      <h1>5.0 HTML Forms ITS JavaScript Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS JavaScript domains">
+          <a class="seo-domain-pill" href="/its-javascript/operators-methods-keywords/">1.0 JavaScript Operators, Methods, and Keywords</a>
+          <a class="seo-domain-pill" href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a>
+          <a class="seo-domain-pill" href="/its-javascript/decisions-and-loops/">3.0 Decisions and Loops</a>
+          <a class="seo-domain-pill" href="/its-javascript/document-object-model/">4.0 Document Object Model</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">5.0 HTML Forms</span>
+      </nav>
+      <p><strong>75 exam-style questions</strong> covering <strong>15% of the ITS JavaScript exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>A form has `&lt;input id=&quot;name&quot;&gt;`. Which expression reads what the user typed into it?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. `document.getElementById(&quot;name&quot;).value`</li>
+            <li class="seo-sample-answer">B. `document.getElementById(&quot;name&quot;).text`</li>
+            <li class="seo-sample-answer">C. `document.getElementById(&quot;name&quot;).innerHTML`</li>
+            <li class="seo-sample-answer">D. `document.getElementById(&quot;name&quot;).getAttribute(&quot;name&quot;)`</li>
+        </ul>
+        <p class="seo-sample-explain">The value property holds the current text of an input.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A terms checkbox has the id agree. Which expression tells whether it is ticked?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `document.getElementById(&quot;agree&quot;).value`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `document.getElementById(&quot;agree&quot;).checked`</li>
+            <li class="seo-sample-answer">C. `document.getElementById(&quot;agree&quot;).selected`</li>
+            <li class="seo-sample-answer">D. `document.getElementById(&quot;agree&quot;).ticked`</li>
+        </ul>
+        <p class="seo-sample-explain">checked is true when the box is ticked.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Given `&lt;input type=&quot;number&quot; id=&quot;n&quot; value=&quot;5&quot;&gt;`, a script runs `console.log(n.value + 1);`. What is logged?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `NaN`</li>
+            <li class="seo-sample-answer">B. A TypeError for adding</li>
+            <li class="seo-sample-answer">C. `6`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `51`</li>
+        </ul>
+        <p class="seo-sample-explain">value is always a string, even for number inputs, so + joins text.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Two radios share name size, with values S and M, and M is checked. A loop over `document.getElementsByName(&quot;size&quot;)` logs the value of the checked one. What is logged?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. S, then M</li>
+            <li class="seo-sample-answer">B. `size`</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `M`</li>
+            <li class="seo-sample-answer">D. `S`</li>
+        </ul>
+        <p class="seo-sample-explain">Only the checked radio&#39;s value is logged.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A page has `&lt;form name=&quot;f&quot;&gt;&lt;input name=&quot;email&quot; value=&quot;a@b.c&quot;&gt;&lt;/form&gt;`. What does `document.forms[&quot;f&quot;].email.value` give?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Returns `a@b.c`</li>
+            <li class="seo-sample-answer">B. Returns `f`</li>
+            <li class="seo-sample-answer">C. Returns `email`</li>
+            <li class="seo-sample-answer">D. Returns `undefined`</li>
+        </ul>
+        <p class="seo-sample-explain">Named controls are reachable as properties of their form.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A field starts as `&lt;input id=&quot;i&quot; value=&quot;old&quot;&gt;`, and the user changes it to new. A script logs `i.getAttribute(&quot;value&quot;)` and `i.value`. What is logged?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `new new`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `old new`</li>
+            <li class="seo-sample-answer">C. `old old`</li>
+            <li class="seo-sample-answer">D. `new old`</li>
+        </ul>
+        <p class="seo-sample-explain">Typing changes the value property; the attribute keeps the starting text.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>The same field, after the user typed new, is read with `i.defaultValue`. What does that give?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `new` is returned</li>
+            <li class="seo-sample-answer">B. An empty string, from the attribute</li>
+            <li class="seo-sample-answer">C. `undefined` is returned</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `old` is returned</li>
+        </ul>
+        <p class="seo-sample-explain">defaultValue reflects the value attribute, the starting text.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Given `&lt;textarea id=&quot;t&quot;&gt;Hi&lt;/textarea&gt;`, a script runs `t.value = &quot;Bye&quot;; console.log(t.textContent, t.value);`. What is logged?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `Hi Hi`</li>
+            <li class="seo-sample-answer">B. `Bye Hi`</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `Hi Bye`</li>
+            <li class="seo-sample-answer">D. `Bye Bye`</li>
+        </ul>
+        <p class="seo-sample-explain">Setting value changes what is shown, not the textarea&#39;s child text.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Changing the Page:</strong> document.write, innerHTML, textContent, getElementById, createElement, and setAttribute</li>
+          <li><strong>HTML Forms:</strong> Reading and setting field values, validation, NaN, onsubmit, and GET vs POST</li>
+          <li><strong>Primitive Types:</strong> Number, String, Boolean, null, undefined, typeof, strict mode, and conversion</li>
+          <li><strong>Functions and Scope:</strong> Parameters, return values, local vs global scope, and value vs reference</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-javascript/html-forms/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-javascript/html-forms/"&gt;Certiport ITS JavaScript HTML Forms practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS JavaScript Domains</h2>
+      <ul>
+          <li><a href="/its-javascript/operators-methods-keywords/">1.0 JavaScript Operators, Methods, and Keywords</a></li>
+          <li><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></li>
+          <li><a href="/its-javascript/decisions-and-loops/">3.0 Decisions and Loops</a></li>
+          <li><a href="/its-javascript/document-object-model/">4.0 Document Object Model</a></li>
+      </ul>
+      <p><a href="/its-javascript/">&larr; Back to ITS JavaScript practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS JavaScript objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Ticketing and queues',   d: 'Prioritizing tickets, SLAs, KPIs, and time management' },
+  { a: 'Problem solving process', d: 'Define, gather, find a probable cause, plan, change, observe, repeat, document' },
+  { a: 'Device information tools', d: 'Task Manager, System Information, Event Viewer, Activity Monitor, About This Mac, Console' },
+  { a: 'Ports and cables',       d: 'HDMI, DisplayPort, USB-A, USB-B, USB-C, Thunderbolt, RJ-45, and converters' },
+  { a: 'Desktop components',     d: 'RAM, storage, expansion cards, and drivers in Device Manager' },
+  { a: 'Directory services',     d: 'Active Directory, Entra ID, AWS IAM, groups, and permissions' },
+  { a: 'Group Policy update',    d: 'Forcing a policy refresh with gpupdate' },
+  { a: 'Printers and peripherals', d: 'Print queues, paper jams, toner, webcams, headsets, and scanners' },
+  { a: 'Connectivity commands',  d: 'ipconfig, ifconfig, ping, tracert, nslookup, netstat, and ip' },
+  { a: 'Windows support',        d: 'Displays, BitLocker recovery, updates, safe mode, and OneDrive' },
+  { a: 'macOS support',          d: 'App permissions, external drives, AirDrop, Time Machine, and iCloud' },
+  { a: 'Mobile devices',         d: 'iOS and Android charging, connectivity, email setup, and MDM' },
+  { a: 'Social engineering',     d: 'Phishing and impersonation aimed at help desk staff' },
+  { a: 'Remote support tools',   d: 'Remote Desktop, Remote Assistance, Webex, TeamViewer, and VNC' },
+  { a: 'AI for research',        d: 'Limits, privacy risks, and predictive versus generative AI' },
+];

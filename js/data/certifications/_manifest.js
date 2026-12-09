@@ -89,6 +89,7 @@ export const order = [
   'medical-billing-coding',
   'agriscience-foundations',
   'ic3-level-1',
+  'ic3-level-2',
   'cisco-ccst-it-support',
   'cisco-ccst-cybersecurity',
 ];

@@ -16,7 +16,7 @@ Snapshot of Certiport's "Current exam list", 2026-12-09. One row per distinct ex
 | Information Technology Specialist | Databases | soon | good |
 | Information Technology Specialist | Python (and Python Next Generation) | soon | good |
 | Information Technology Specialist | Networking | soon | good |
-| Information Technology Specialist | Network Security | soon | good |
+| Information Technology Specialist | Network Security (new objectives due January 2027; recheck the bank then) | soon | good |
 | Information Technology Specialist | Device Configuration and Management (Windows 10/11) | soon | good |
 | Information Technology Specialist | Software Development | soon | good |
 | Microsoft Certified Fundamentals | AZ-900 Azure Fundamentals | live | good |

@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Defense in depth',        d: 'Layered controls so one failure does not expose everything' },
+  { a: 'Social engineering',      d: 'Phishing, spear phishing, vishing, smishing, and tailgating' },
+  { a: 'Encryption and hashing',  d: 'Symmetric and asymmetric keys, hashes, certificates, and data states' },
+  { a: 'Network segmentation',    d: 'VLANs, subnets, DMZs, and NAT to limit exposure' },
+  { a: 'IDS and IPS',             d: 'Detecting versus blocking malicious traffic' },
+  { a: 'Secure SOHO wireless',    d: 'WPA3, strong passphrases, SSID settings, and MAC filtering limits' },
+  { a: 'Firewalls and ACLs',      d: 'Permitting and denying traffic by address, port, and protocol' },
+  { a: 'Endpoint tools',          d: 'netstat, nslookup, and tcpdump for security information' },
+  { a: 'Patching and updates',    d: 'Windows Update, applications, drivers, and firmware' },
+  { a: 'Log analysis',            d: 'Event Viewer, audit logs, syslog, and spotting anomalies' },
+  { a: 'Vulnerability management', d: 'Reconnaissance, port scanning, CVEs, and threat intelligence' },
+  { a: 'Risk management',         d: 'Ranking risk and choosing to avoid, mitigate, transfer, or accept' },
+  { a: 'Disaster recovery',       d: 'DRP, BCP, backups, and detective, preventive, and corrective controls' },
+  { a: 'Attack frameworks',       d: 'Cyber Kill Chain, MITRE ATT&CK, and the Diamond Model' },
+  { a: 'Incident response',       d: 'NIST SP 800-61 lifecycle, evidence handling, and chain of custody' },
+];

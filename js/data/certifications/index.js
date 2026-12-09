@@ -2379,5 +2379,46 @@ export const certifications = [
       }
     ],
     "added": "2026-12-08"
+  },
+  {
+    "slug": "medical-billing-coding",
+    "name": "Medical Billing and Coding (CPC / CCS)",
+    "code": "CPC / CCS",
+    "vendor": "AAPC / AHIMA",
+    "category": "Healthcare",
+    "tagline": "Healthcare reimbursement, ICD-10, CPT, and HCPCS coding",
+    "domains": [
+      {
+        "slug": "coding-knowledge-and-skills",
+        "name": "Coding Knowledge and Skills",
+        "number": "1.0",
+        "weight": 40
+      },
+      {
+        "slug": "coding-documentation",
+        "name": "Coding Documentation",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "provider-queries",
+        "name": "Provider Queries",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "regulatory-compliance",
+        "name": "Regulatory Compliance",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "information-technologies",
+        "name": "Information Technologies",
+        "number": "5.0",
+        "weight": 10
+      }
+    ],
+    "added": "2026-12-08"
   }
 ];

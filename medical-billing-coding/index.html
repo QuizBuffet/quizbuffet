@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CPC / CCS Practice Test (Coming Soon)</title>
-  <meta name="description" content="CPC / CCS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>Medical Coding CCS Practice Test: 500+ Free Questions</title>
+  <meta name="description" content="Free Medical Coding CCS practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers the CPC">
   <link rel="canonical" href="https://quizbuffet.com/medical-billing-coding/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="CPC / CCS Practice Test (Coming Soon)">
-  <meta property="og:description" content="CPC / CCS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="Medical Coding CCS Practice Test: 500+ Free Questions">
+  <meta property="og:description" content="Free Medical Coding CCS practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers the CPC">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/medical-billing-coding.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/medical-billing-coding/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="CPC / CCS Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="CPC / CCS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="Medical Coding CCS Practice Test: 500+ Free Questions">
+  <meta name="twitter:description" content="Free Medical Coding CCS practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers the CPC">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/medical-billing-coding.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,22 @@
     },
     {
       "@type": "Course",
-      "name": "CPC / CCS Practice Test (Coming Soon)",
+      "name": "Medical Coding CCS Practice Test: 500+ Free Questions",
       "courseCode": "CPC / CCS",
-      "description": "Medical Billing and Coding certifications (CPC from AAPC, CCS from AHIMA) cover ICD-10-CM diagnosis codes, CPT procedure codes, HCPCS Level II codes, anatomy, medical terminology, payer rules, and the revenue cycle. High-demand role with strong remote-work options.",
+      "description": "Medical coders turn provider documentation into ICD-10-CM, ICD-10-PCS, CPT, and HCPCS Level II codes that drive claims and reimbursement. This practice bank follows the AHIMA Certified Coding Specialist (CCS) exam content outline (effective May 1, 2024): Coding Knowledge and Skills, Coding Documentation, Provider Queries, Regulatory Compliance, and Information Technologies, with inpatient, outpatient, and emergency department scenarios in equal measure. The same code-set rules, guidelines, modifiers, and reimbursement concepts carry over to the AAPC Certified Professional Coder (CPC) exam.",
       "url": "https://quizbuffet.com/medical-billing-coding/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "educationalCredentialAwarded": "Medical Billing and Coding (CPC / CCS)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Coding Knowledge and Skills",
+        "Coding Documentation",
+        "Provider Queries",
+        "Regulatory Compliance",
+        "Information Technologies"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +172,185 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Medical Billing and Coding (CPC / CCS)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Coding Knowledge and Skills"
+        },
+        {
+          "@type": "Thing",
+          "name": "Coding Documentation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Provider Queries"
+        },
+        {
+          "@type": "Thing",
+          "name": "Regulatory Compliance"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Technologies"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free CPC / CCS Coding Knowledge and Skills Questions",
+          "url": "https://quizbuffet.com/medical-billing-coding/coding-knowledge-and-skills/",
+          "numberOfItems": 200,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CPC / CCS Coding Documentation Questions",
+          "url": "https://quizbuffet.com/medical-billing-coding/coding-documentation/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CPC / CCS Provider Queries Questions",
+          "url": "https://quizbuffet.com/medical-billing-coding/provider-queries/",
+          "numberOfItems": 50,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CPC / CCS Regulatory Compliance Questions",
+          "url": "https://quizbuffet.com/medical-billing-coding/regulatory-compliance/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CPC / CCS Information Technologies Questions",
+          "url": "https://quizbuffet.com/medical-billing-coding/information-technologies/",
+          "numberOfItems": 50,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CCS has 107 questions, of which 97 are scored and 10 are unscored pretest items. You have four hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score for the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need a scaled score of 300. Any score of 300 or higher passes and anything below fails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is on the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Five domains: Coding Knowledge and Skills (39-41%), Coding Documentation (18-22%), Provider Queries (9-11%), Regulatory Compliance (18-22%), and Information Technologies (9-11%). Scenarios are split evenly across inpatient, outpatient, and emergency department cases."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a step above entry-level coding exams because it tests inpatient work: principal diagnosis selection, ICD-10-PCS, MS-DRG and APC logic, present on admission rules, and compliant provider queries, not just code lookup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use code books on the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and you must. Bring one approved 2026 ICD-10-CM book, one approved 2026 ICD-10-PCS book, and the AMA CPT 2026 Professional Edition. The test center checks ISBNs, and candidates without the correct books cannot test and lose the exam fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How soon can you retake the CCS exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AHIMA requires a 30-day wait. Each retake needs a new application and the full exam fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between CPC and CCS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CPC from AAPC centers on physician and outpatient coding with CPT, ICD-10-CM, and HCPCS Level II code books, including E/M levels, anesthesia, radiology, and pathology and laboratory. The CCS from AHIMA adds hospital inpatient coding with ICD-10-PCS and reimbursement systems such as MS-DRGs, so it is often preferred for hospital coding jobs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which code sets do you need to know for medical coding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ICD-10-CM for diagnoses, ICD-10-PCS for inpatient hospital procedures, CPT for physician and outpatient procedures, and HCPCS Level II for supplies, drugs, and services not in CPT."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The CPC / CCS Study Guide",
+      "description": "Free Medical Coding CCS practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers the CPC",
+      "url": "https://quizbuffet.com/medical-billing-coding/",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/medical-billing-coding.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/medical-billing-coding/"
+      }
     }
   ]
 }
@@ -175,126 +365,139 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Medical Billing and Coding (CPC / CCS)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #2</div>
-      <h1 class="cs-hero-title">Medical Billing and Coding (CPC / CCS)</h1>
-      <p class="cs-hero-meta"><strong>CPC / CCS</strong> · AAPC / AHIMA · Healthcare</p>
-      <p class="cs-hero-tagline">Healthcare reimbursement, ICD-10, CPT, and HCPCS coding</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>CPC / CCS</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="medical-billing-coding">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Medical Billing and Coding (CPC / CCS) (CPC / CCS)">
-        <input type="hidden" name="cert_slug" value="medical-billing-coding">
-        <input type="hidden" name="cert_name" value="Medical Billing and Coding (CPC / CCS)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Medical%20Billing%20and%20Coding%20(CPC%20%2F%20CCS)%20(CPC%20%2F%20CCS)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Medical Billing and Coding certifications (CPC from AAPC, CCS from AHIMA) cover ICD-10-CM diagnosis codes, CPT procedure codes, HCPCS Level II codes, anatomy, medical terminology, payer rules, and the revenue cycle. High-demand role with strong remote-work options.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=AAPC%20%2F%20AHIMA%20CPC%20%2F%20CCS%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official AAPC / AHIMA exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCPC%2520%252F%2520CCS%2520Medical%2520Billing%2520and%2520Coding%2520(CPC%2520%252F%2520CCS)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">CPC / CCS courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=CPC%20%2F%20CCS%20Medical%20Billing%20and%20Coding%20(CPC%20%2F%20CCS)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">CPC / CCS study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=CPC%20%2F%20CCS%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Medical Billing and Coding (CPC / CCS)</nav>
+      <h1>Medical Coding CCS Practice Test and Practice Exam Questions (CPC / CCS)</h1>
+      <p>Free Medical Coding CCS practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real CPC / CCS exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Medical coders turn provider documentation into ICD-10-CM, ICD-10-PCS, CPT, and HCPCS Level II codes that drive claims and reimbursement. This practice bank follows the AHIMA Certified Coding Specialist (CCS) exam content outline (effective May 1, 2024): Coding Knowledge and Skills, Coding Documentation, Provider Queries, Regulatory Compliance, and Information Technologies, with inpatient, outpatient, and emergency department scenarios in equal measure. The same code-set rules, guidelines, modifiers, and reimbursement concepts carry over to the AAPC Certified Professional Coder (CPC) exam.</p>
+      <p><em>CCS: 107 questions (97 scored) · 4 hours · Scaled score of 300 to pass · Coding Knowledge and Skills 40%, Documentation 20%, Provider Queries 10%, Regulatory Compliance 20%, Information Technologies 10%</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>107 (97 scored, 10 unscored pretest)</td></tr>
+          <tr><th scope="row">Time limit</th><td>240 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>Scaled score of 300</td></tr>
+          <tr><th scope="row">Delivery</th><td>Open book: you must bring approved 2026 ICD-10-CM, ICD-10-PCS, and AMA CPT Professional Edition code books (ISBNs checked at the test center)</td></tr>
+          <tr><th scope="row">Retake policy</th><td>30-day wait; each retake needs a new application and the full fee</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ahima.org/certification-careers/certification-exams/ccs/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/medical-billing-coding/coding-knowledge-and-skills/"><strong>1.0 Coding Knowledge and Skills</strong>, 200 questions (40% of exam)</a></li>
+          <li><a href="/medical-billing-coding/coding-documentation/"><strong>2.0 Coding Documentation</strong>, 100 questions (20% of exam)</a></li>
+          <li><a href="/medical-billing-coding/provider-queries/"><strong>3.0 Provider Queries</strong>, 50 questions (10% of exam)</a></li>
+          <li><a href="/medical-billing-coding/regulatory-compliance/"><strong>4.0 Regulatory Compliance</strong>, 100 questions (20% of exam)</a></li>
+          <li><a href="/medical-billing-coding/information-technologies/"><strong>5.0 Information Technologies</strong>, 50 questions (10% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while CPC / CCS is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cpr-aed/" data-cs-out="related">
-            <div class="cs-related-name">CPR / AED Certification</div>
-            <div class="cs-related-meta">CPR/AED · American Red Cross / AHA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/bls/" data-cs-out="related">
-            <div class="cs-related-name">Basic Life Support (BLS)</div>
-            <div class="cs-related-meta">BLS · American Heart Association</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "medical-billing-coding";
-        var code = "CPC / CCS";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Medical Billing and Coding (CPC / CCS)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCPC%2520%252F%2520CCS%2520Medical%2520Billing%2520and%2520Coding%2520(CPC%2520%252F%2520CCS)" rel="nofollow sponsored">CPC / CCS courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=ccs+cpc+medical+coding+exam+prep&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Medical Coding Study Guides on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Medical Billing and Coding (CPC / CCS) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published CPC / CCS objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The CPC / CCS Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Medical Billing and Coding (CPC / CCS)</p>
+      </header>
+
+      <h3 id="medical-billing-coding-why-it-matters">Why CPC / CCS matters in 2026</h3>
+      <p>Medical Billing and Coding (CPC / CCS) is one of the most recognized credentials issued by AAPC / AHIMA, and 2026 hiring data continues to show CPC / CCS on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 5 distinct exam domains, with the largest weight on Coding Knowledge and Skills. For candidates competing in the AAPC / AHIMA ecosystem, CPC / CCS is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="medical-billing-coding-who-should-take">Who should take CPC / CCS</h3>
+      <p>CPC / CCS is most useful for professionals working in or moving toward the AAPC / AHIMA ecosystem. In short: Healthcare reimbursement, ICD-10, CPT, and HCPCS coding. If you are early in your career, CPC / CCS is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="medical-billing-coding-exam-structure">Exam structure and difficulty</h3>
+      <p>The Medical Billing and Coding (CPC / CCS) exam is organized into 5 domains, each weighted by the official AAPC / AHIMA exam guide. The heaviest weighting is Coding Knowledge and Skills at <strong>40% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Information Technologies at 10%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: CCS: 107 questions (97 scored) · 4 hours · Scaled score of 300 to pass · Coding Knowledge and Skills 40%, Documentation 20%, Provider Queries 10%, Regulatory Compliance 20%, Information Technologies 10%. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="medical-billing-coding-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for CPC / CCS:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official AAPC / AHIMA exam guide for CPC / CCS and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="medical-billing-coding-career">Career outcomes and salary</h3>
+      <p>Holders of CPC / CCS in the US currently see compensation in the range of <strong>$38k to $72k</strong> per year, with median around <strong>$48k</strong>. Healthcare admin; remote-friendly Salary varies by region, employer size, and complementary skills, but the CPC / CCS credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: BLS (Medical Records), ZipRecruiter, 2026.</span></p>
+
+      <h3 id="medical-billing-coding-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill CPC / CCS candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Coding Knowledge and Skills. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">CPC / CCS questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the CCS exam?</h3>
+          <p>The CCS has 107 questions, of which 97 are scored and 10 are unscored pretest items. You have four hours.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score for the CCS exam?</h3>
+          <p>You need a scaled score of 300. Any score of 300 or higher passes and anything below fails.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is on the CCS exam?</h3>
+          <p>Five domains: Coding Knowledge and Skills (39-41%), Coding Documentation (18-22%), Provider Queries (9-11%), Regulatory Compliance (18-22%), and Information Technologies (9-11%). Scenarios are split evenly across inpatient, outpatient, and emergency department cases.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the CCS exam?</h3>
+          <p>It is a step above entry-level coding exams because it tests inpatient work: principal diagnosis selection, ICD-10-PCS, MS-DRG and APC logic, present on admission rules, and compliant provider queries, not just code lookup.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you use code books on the CCS exam?</h3>
+          <p>Yes, and you must. Bring one approved 2026 ICD-10-CM book, one approved 2026 ICD-10-PCS book, and the AMA CPT 2026 Professional Edition. The test center checks ISBNs, and candidates without the correct books cannot test and lose the exam fee.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How soon can you retake the CCS exam?</h3>
+          <p>AHIMA requires a 30-day wait. Each retake needs a new application and the full exam fee.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the difference between CPC and CCS?</h3>
+          <p>The CPC from AAPC centers on physician and outpatient coding with CPT, ICD-10-CM, and HCPCS Level II code books, including E/M levels, anesthesia, radiology, and pathology and laboratory. The CCS from AHIMA adds hospital inpatient coding with ICD-10-PCS and reimbursement systems such as MS-DRGs, so it is often preferred for hospital coding jobs.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which code sets do you need to know for medical coding?</h3>
+          <p>ICD-10-CM for diagnoses, ICD-10-PCS for inpatient hospital procedures, CPT for physician and outpatient procedures, and HCPCS Level II for supplies, drugs, and services not in CPT.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cpr-aed/">
+            <div class="cert-related-vendor">American Red Cross / AHA</div>
+            <div class="cert-related-name">CPR / AED Certification</div>
+            <div class="cert-related-code">CPR/AED</div>
+            <div class="cert-related-tag">Lifesaving cardiac and breathing emergency skills</div>
+          </a>
+          <a class="cert-related-card" href="/bls/">
+            <div class="cert-related-vendor">American Heart Association</div>
+            <div class="cert-related-name">Basic Life Support (BLS)</div>
+            <div class="cert-related-code">BLS</div>
+            <div class="cert-related-tag">Required CPR-level credential for healthcare professionals</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-09-06">Published: September 6, 2026</time> · <time datetime="2026-12-08">Updated: December 8, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

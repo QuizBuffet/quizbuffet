@@ -3569,6 +3569,52 @@ export const certifications = [
     ]
   },
   {
+    "slug": "cisco-ccst-it-support",
+    "name": "Cisco Certified Support Technician IT Support",
+    "code": "100-140",
+    "vendor": "Cisco",
+    "category": "IT Foundations",
+    "tagline": "Cisco's entry-level help desk certification: hardware, connectivity, operating systems, security threats, and support tools",
+    "domains": [
+      {
+        "slug": "it-support-job-tasks",
+        "name": "IT Support Job Tasks and Responsibilities",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "hardware-issues",
+        "name": "Hardware Issues",
+        "number": "2.0",
+        "weight": 22
+      },
+      {
+        "slug": "connectivity-and-resource-access",
+        "name": "Connectivity and Resource Access Issues",
+        "number": "3.0",
+        "weight": 24
+      },
+      {
+        "slug": "os-and-application-issues",
+        "name": "Operating System and Application Issues",
+        "number": "4.0",
+        "weight": 22
+      },
+      {
+        "slug": "threats-and-preventions",
+        "name": "Common Threats and Preventions",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "job-tools",
+        "name": "Job Tools",
+        "number": "6.0",
+        "weight": 10
+      }
+    ]
+  },
+  {
     "slug": "cisco-ccst-cybersecurity",
     "name": "Cisco Certified Support Technician Cybersecurity",
     "code": "100-160",

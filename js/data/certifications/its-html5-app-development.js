@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'its-html5-app-development',
+  added: '2026-12-08',
   name: 'IT Specialist HTML5 Application Development',
   seoName: 'Certiport ITS HTML5 Application Development',
   code: 'ITS HTML5 App Dev',

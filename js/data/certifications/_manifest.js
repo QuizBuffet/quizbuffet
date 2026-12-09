@@ -60,5 +60,6 @@ export const order = [
   'six-sigma-yellow-belt',
   'six-sigma-white-belt',
   'its-html-css',
+  'its-html5-app-development',
   'medical-billing-coding',
 ];

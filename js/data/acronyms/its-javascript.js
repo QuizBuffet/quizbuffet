@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: 'ITS',  d: 'Information Technology Specialist (Certiport certification program)' },
+  { a: 'JS',   d: 'JavaScript' },
+  { a: 'DOM',  d: 'Document Object Model: the tree of objects a page\'s HTML becomes' },
+  { a: 'BOM',  d: 'Browser Object Model: window, screen, navigator, location, and dialogs' },
+  { a: 'HTML', d: 'HyperText Markup Language' },
+  { a: 'CSS',  d: 'Cascading Style Sheets' },
+  { a: 'NaN',  d: 'Not-a-Number, the numeric value for an invalid number result' },
+  { a: 'JSON', d: 'JavaScript Object Notation' },
+  { a: 'API',  d: 'Application Programming Interface' },
+  { a: 'URL',  d: 'Uniform Resource Locator' },
+  { a: 'GET',  d: 'Form method that sends fields in the URL query string' },
+  { a: 'POST', d: 'Form method that sends fields in the request body' },
+  { a: 'IDE',  d: 'Integrated Development Environment' },
+  { a: 'ES6',  d: 'ECMAScript 2015, which added let, const, arrow functions, and classes' },
+];

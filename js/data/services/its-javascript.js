@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Operators',               d: 'Assignment, arithmetic, increment and decrement, modulus, and compound assignment' },
+  { a: 'Best Practices',          d: 'Comments, naming, constants, reserved words, noscript, debugger, breakpoints, and console.log' },
+  { a: 'Internal and External Scripts', d: 'Script placement, src files, load order, and scripts at multiple levels' },
+  { a: 'Exception Handling',      d: 'try, catch, finally, and throw' },
+  { a: 'Browser Object Model',    d: 'alert, confirm, prompt, and screen and window size' },
+  { a: 'Primitive Types',         d: 'Number, String, Boolean, null, undefined, typeof, strict mode, and conversion' },
+  { a: 'Arrays',                  d: 'Creating, iterating, sorting, searching, push, pop, shift, unshift, and length' },
+  { a: 'Objects and Dates',       d: 'Properties, methods, the Date object, date parts, formats, and date math' },
+  { a: 'Math Functions',          d: 'random, round, abs, floor, ceil, min, max, pow, and sqrt' },
+  { a: 'Functions and Scope',     d: 'Parameters, return values, local vs global scope, and value vs reference' },
+  { a: 'Decisions and Loops',     d: 'Comparison and logical operators, if, else, switch, for, for in, while, do while' },
+  { a: 'DOM and Events',          d: 'The DOM tree, onload, onclick, onchange, key and mouse events, and addEventListener' },
+  { a: 'Changing the Page',       d: 'document.write, innerHTML, textContent, getElementById, createElement, and setAttribute' },
+  { a: 'HTML Forms',              d: 'Reading and setting field values, validation, NaN, onsubmit, and GET vs POST' },
+];

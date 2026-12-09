@@ -1804,6 +1804,41 @@ export const certifications = [
     ]
   },
   {
+    "slug": "cosmetology-salon-manager",
+    "name": "Salon and Shop Manager License",
+    "code": "Salon Manager",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State license to manage cosmetology, barber, and nail salons",
+    "domains": [
+      {
+        "slug": "business-management",
+        "name": "Business Management",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "finance",
+        "name": "Finance",
+        "number": "2.0",
+        "weight": 30
+      },
+      {
+        "slug": "facility-personnel-management",
+        "name": "Facility and Personnel Management",
+        "number": "3.0",
+        "weight": 35
+      },
+      {
+        "slug": "marketing-merchandising",
+        "name": "Marketing and Merchandising",
+        "number": "4.0",
+        "weight": 15
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "cpa-aud",
     "name": "CPA Auditing and Attestation (AUD)",
     "code": "AUD",

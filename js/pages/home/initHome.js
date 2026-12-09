@@ -6,6 +6,7 @@ import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
 import { renderCertList } from './renderCertList.js';
 import { renderJustAdded } from './renderJustAdded.js';
+import { searchHome } from './searchHome.js';
 import { renderAd } from '../../components/ad/renderAd.js';
 import { renderTotalBadge } from '../../components/totalBadge/renderTotalBadge.js';
 import { certifications } from '../../data/certifications/index.js';
@@ -36,14 +37,15 @@ export async function init() {
 
   renderComingSoonMarquee(comingSoon);
   renderNewYear();
-  renderHero(comingSoon, filter => renderCertList(certifications, comingSoon, filter));
+  const list = filter => renderCertList(certifications, comingSoon, filter);
+  renderHero(comingSoon, filter => searchHome(filter, list));
   renderHomeSponsor();
   renderFeatured(null, certifications);
   renderJustAdded(certifications);
   renderAd('ad-top');
   renderTotalBadge('total-badge');
   const q = new URLSearchParams(location.search).get('q') || '';
-  renderCertList(certifications, comingSoon, q);
+  searchHome(q, list);
   if (q) { const input = document.getElementById('domain-search'); if (input) input.value = q; }
   renderAd('ad-bottom');
   initFloatingEmoji();

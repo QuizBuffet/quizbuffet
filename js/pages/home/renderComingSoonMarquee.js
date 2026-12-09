@@ -4,6 +4,7 @@ const MARQUEE_LIMIT = 10;
 
 export function renderComingSoonMarquee(comingSoon = []) {
   const el = document.getElementById('cs-marquee');
+  if (el) el.classList.toggle('is-empty', !comingSoon.length);
   if (!el || !comingSoon.length) {
     if (el) el.innerHTML = '';
     return;

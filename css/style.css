@@ -5657,3 +5657,67 @@ body:has(#cs-marquee) .nav-lights { display: none; }
 .ny-snow-drift { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
 /* Snow falls behind the text: lift page content above the canvas while it runs. */
 body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; background: transparent; }
+
+/* Home: hold room for blocks JS fills after load, so the hero and lists do not jump on first paint.
+   Each value sits at or under the block's real height, so the settled layout is unchanged. */
+#cs-marquee { min-height: 56px; }
+#cs-marquee.is-empty { min-height: 0; }
+.container-home #home-sponsor { min-height: 46px; }
+.container-home #featured { min-height: 300px; }
+
+/* Home search: while a filter is typed, fold away everything between the search box and the
+   cert list so the matches land right under the box (searchHome.js). */
+.container-home .hero-search { scroll-margin-top: 110px; }
+.container-home.is-searching .hero-stats,
+.container-home.is-searching > #home-sponsor,
+.container-home.is-searching > #featured,
+.container-home.is-searching > #just-added,
+.container-home.is-searching > .home-cat,
+.container-home.is-searching > #total-badge,
+.container-home.is-searching > .home-faq { display: none; }
+.container-home.is-searching .hero { padding-bottom: 0; }
+
+/* Featured certification card (renderFeatured.js). Flat, theme-token only, same surface and
+   border as the cert cards below it. Slides share one grid cell so the height never changes. */
+.fc { position: relative; z-index: 1; margin: 0 0 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.fc-stage { display: grid; }
+.fc-slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(22px, 3.2vw, 40px); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s; }
+.fc-slide.is-on { opacity: 1; visibility: visible; }
+.fc-main { min-width: 0; }
+.fc-kicker, .fc-side-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
+.fc-name { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.012em; color: var(--text); }
+.fc-meta { margin: 0 0 14px; font-size: 14px; color: var(--text-muted); }
+.fc-desc { margin: 0 0 14px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--text-mid); }
+.fc-facts { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
+.fc-facts b { color: var(--text); }
+.fc-cta { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--btn-bg); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none !important; }
+.fc-cta:is(:hover, :focus-visible) { background: var(--btn-hover); }
+.fc-side { min-width: 0; padding-left: clamp(20px, 3vw, 40px); border-left: 1px solid var(--border); }
+.fc-rows { list-style: none; margin: 0; padding: 0; }
+.fc-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin-bottom: 12px; font-size: 14px; color: var(--text); }
+.fc-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-row-pct { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.fc-row-track { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--track); }
+.fc-row-fill { display: block; height: 4px; border-radius: 2px; background: var(--accent); }
+.fc-more { margin: 0; font-size: 13px; color: var(--text-muted); }
+.fc-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--border); }
+.fc-nav { width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: var(--text); font-size: 20px; line-height: 1; cursor: pointer; }
+.fc-nav:is(:hover, :focus-visible) { border-color: var(--text); }
+.fc-dots { display: flex; }
+.fc-dot { width: 24px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.fc-dot::before { content: ''; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 50%; background: var(--border-mid); }
+.fc-dot.is-on::before { background: var(--text); }
+@media (max-width: 720px) {
+  .fc-slide { grid-template-columns: minmax(0, 1fr); }
+  .fc-side { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fc-slide { transition: none; } }
+
+/* Go-to-bottom twin of the back-to-top button: same button, one slot to the left. */
+.back-to-top.btt-down { margin-right: 58px; }
+.back-to-top.btt-down:hover .btt-arrow,
+.back-to-top.btt-down:focus-visible .btt-arrow { animation-name: btt-arrow-bounce-down; }
+@keyframes btt-arrow-bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}

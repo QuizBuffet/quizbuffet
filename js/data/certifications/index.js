@@ -3567,5 +3567,46 @@ export const certifications = [
         "weight": 14
       }
     ]
+  },
+  {
+    "slug": "cisco-ccst-cybersecurity",
+    "name": "Cisco Certified Support Technician Cybersecurity",
+    "code": "100-160",
+    "vendor": "Cisco",
+    "category": "IT Foundations",
+    "tagline": "Cisco's entry-level cybersecurity certification: security principles, network and endpoint security, risk, and incident handling",
+    "domains": [
+      {
+        "slug": "essential-security-principles",
+        "name": "Essential Security Principles",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "network-security-concepts",
+        "name": "Basic Network Security Concepts",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "endpoint-security-concepts",
+        "name": "Endpoint Security Concepts",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "vulnerability-and-risk-management",
+        "name": "Vulnerability Assessment and Risk Management",
+        "number": "4.0",
+        "weight": 20,
+        "seoTitle": "CCST Vulnerability and Risk Management Practice Quiz"
+      },
+      {
+        "slug": "incident-handling",
+        "name": "Incident Handling",
+        "number": "5.0",
+        "weight": 20
+      }
+    ]
   }
 ];

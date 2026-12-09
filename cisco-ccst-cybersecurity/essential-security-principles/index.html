@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100-160 Essential Security Principles Practice Quiz</title>
+  <meta name="description" content="Test yourself on 100-160 Essential Security Principles (20% of the exam). 100 free questions with instant feedback and explanations. No signup, no email">
+  <link rel="canonical" href="https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="100-160 Essential Security Principles Practice Quiz">
+  <meta property="og:description" content="Test yourself on 100-160 Essential Security Principles (20% of the exam). 100 free questions with instant feedback and explanations. No signup, no email">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/cisco-ccst-cybersecurity-essential-security-principles.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="100-160 Essential Security Principles Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on 100-160 Essential Security Principles (20% of the exam). 100 free questions with instant feedback and explanations. No signup, no email">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/cisco-ccst-cybersecurity-essential-security-principles.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cisco Certified Support Technician Cybersecurity Practice Test",
+          "item": "https://quizbuffet.com/cisco-ccst-cybersecurity/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Essential Security Principles",
+          "item": "https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "100-160 Essential Security Principles Practice Quiz",
+      "description": "Test yourself on 100-160 Essential Security Principles (20% of the exam). 100 free questions with instant feedback and explanations. No signup, no email",
+      "url": "https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/",
+      "image": "https://quizbuffet.com/icons/og/cisco-ccst-cybersecurity-essential-security-principles.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "about": {
+        "@type": "Thing",
+        "name": "Essential Security Principles"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 100,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "Cisco Certified Support Technician Cybersecurity: Essential Security Principles",
+        "inDefinedTermSet": "Cisco Certified Support Technician Cybersecurity"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free 100-160 Practice Test",
+        "url": "https://quizbuffet.com/cisco-ccst-cybersecurity/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A web server runs a version of software with a known flaw that has not been patched. Nobody has attacked it yet. How should the unpatched flaw be described?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A vulnerability."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Malware reaches a company through an infected USB drive left in the parking lot. What does the USB drive represent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The attack vector."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A researcher publishes code that takes advantage of a buffer overflow to run commands on a router. What is this code called?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An exploit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "An admin turns off unused services, closes unneeded ports, and removes old apps on a server. What is the main effect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It shrinks the attack surface."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/cisco-ccst-cybersecurity/">Cisco Certified Support Technician Cybersecurity</a> &rsaquo; Essential Security Principles</nav>
+      <h1>1.0 Essential Security Principles 100-160 Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="100-160 domains">
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">1.0 Essential Security Principles</span>
+          <a class="seo-domain-pill" href="/cisco-ccst-cybersecurity/network-security-concepts/">2.0 Basic Network Security Concepts</a>
+          <a class="seo-domain-pill" href="/cisco-ccst-cybersecurity/endpoint-security-concepts/">3.0 Endpoint Security Concepts</a>
+          <a class="seo-domain-pill" href="/cisco-ccst-cybersecurity/vulnerability-and-risk-management/">4.0 Vulnerability Assessment and Risk Management</a>
+          <a class="seo-domain-pill" href="/cisco-ccst-cybersecurity/incident-handling/">5.0 Incident Handling</a>
+      </nav>
+      <p><strong>100 exam-style questions</strong> covering <strong>20% of the 100-160 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/cisco-ccst-cybersecurity/">Cisco Certified Support Technician Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>A web server runs a version of software with a known flaw that has not been patched. Nobody has attacked it yet. How should the unpatched flaw be described?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. A vulnerability</li>
+            <li class="seo-sample-answer">B. A threat actor targeting the server</li>
+            <li class="seo-sample-answer">C. An exploit already in progress</li>
+            <li class="seo-sample-answer">D. A realized risk with measured losses</li>
+        </ul>
+        <p class="seo-sample-explain">A vulnerability is a weakness that could be used; nothing has to be attacking it.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Malware reaches a company through an infected USB drive left in the parking lot. What does the USB drive represent?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The payload&#39;s encryption key</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The attack vector</li>
+            <li class="seo-sample-answer">C. The vulnerability database</li>
+            <li class="seo-sample-answer">D. The defense-in-depth layer</li>
+        </ul>
+        <p class="seo-sample-explain">An attack vector is the path or means an attacker uses to get in.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A researcher publishes code that takes advantage of a buffer overflow to run commands on a router. What is this code called?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A vulnerability scan</li>
+            <li class="seo-sample-answer seo-sample-correct">B. An exploit</li>
+            <li class="seo-sample-answer">C. A threat model</li>
+            <li class="seo-sample-answer">D. A risk register entry</li>
+        </ul>
+        <p class="seo-sample-explain">An exploit is the technique or code that uses a vulnerability.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>An admin turns off unused services, closes unneeded ports, and removes old apps on a server. What is the main effect?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. It raises the server&#39;s availability score</li>
+            <li class="seo-sample-answer">B. It encrypts all stored data</li>
+            <li class="seo-sample-answer seo-sample-correct">C. It shrinks the attack surface</li>
+            <li class="seo-sample-answer">D. It creates a honeypot</li>
+        </ul>
+        <p class="seo-sample-explain">Removing unneeded services and ports reduces the ways in.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A software vendor posts a SHA-256 hash beside each download so users can check the file was not changed. Which CIA goal does this support?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Confidentiality, since the hash hides the file</li>
+            <li class="seo-sample-answer">B. Availability, since the hash speeds downloads</li>
+            <li class="seo-sample-answer">C. Authorization of the user</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Integrity</li>
+        </ul>
+        <p class="seo-sample-explain">Hashes let users detect any change to the file, which is integrity.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A criminal group is known to target hospitals with ransomware. From a hospital&#39;s point of view, what is the group?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A vulnerability in the hospital</li>
+            <li class="seo-sample-answer">B. A security control</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A threat</li>
+            <li class="seo-sample-answer">D. An exploit kit only</li>
+        </ul>
+        <p class="seo-sample-explain">A threat is any actor or event that could cause harm by using a vulnerability.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A new switch arrives with a default admin password and Telnet enabled. Which steps are part of hardening it?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Leave the defaults in place so the vendor support team can log in</li>
+            <li class="seo-sample-answer">B. Enable every service and protocol now in case one is needed later</li>
+            <li class="seo-sample-answer">C. Connect it to the internet before configuring it</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Change the default password, disable Telnet, and enable SSH</li>
+        </ul>
+        <p class="seo-sample-explain">Hardening removes defaults and insecure services and turns on secure ones.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Which statement best describes risk in security terms?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Any weakness found by a vulnerability scanner on the network</li>
+            <li class="seo-sample-answer">B. The attacker&#39;s skill level</li>
+            <li class="seo-sample-answer">C. The number of firewalls in a network</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Likelihood of harm combined with its impact</li>
+        </ul>
+        <p class="seo-sample-explain">Risk weighs how likely an event is and how much harm it would cause.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Defense in depth:</strong> Layered controls so one failure does not expose everything</li>
+          <li><strong>Social engineering:</strong> Phishing, spear phishing, vishing, smishing, and tailgating</li>
+          <li><strong>Encryption and hashing:</strong> Symmetric and asymmetric keys, hashes, certificates, and data states</li>
+          <li><strong>Endpoint tools:</strong> netstat, nslookup, and tcpdump for security information</li>
+          <li><strong>Vulnerability management:</strong> Reconnaissance, port scanning, CVEs, and threat intelligence</li>
+          <li><strong>Risk management:</strong> Ranking risk and choosing to avoid, mitigate, transfer, or accept</li>
+          <li><strong>Attack frameworks:</strong> Cyber Kill Chain, MITRE ATT&amp;CK, and the Diamond Model</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/cisco-ccst-cybersecurity/essential-security-principles/"&gt;Cisco CCST Cybersecurity Essential Security Principles practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other 100-160 Domains</h2>
+      <ul>
+          <li><a href="/cisco-ccst-cybersecurity/network-security-concepts/">2.0 Basic Network Security Concepts</a></li>
+          <li><a href="/cisco-ccst-cybersecurity/endpoint-security-concepts/">3.0 Endpoint Security Concepts</a></li>
+          <li><a href="/cisco-ccst-cybersecurity/vulnerability-and-risk-management/">4.0 Vulnerability Assessment and Risk Management</a></li>
+          <li><a href="/cisco-ccst-cybersecurity/incident-handling/">5.0 Incident Handling</a></li>
+      </ul>
+      <p><a href="/cisco-ccst-cybersecurity/">&larr; Back to 100-160 practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published 100-160 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

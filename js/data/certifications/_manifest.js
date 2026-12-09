@@ -36,6 +36,7 @@ export const order = [
   'nmls-mlo',
   'faa-part-107',
   'faa-airframe-powerplant',
+  'faa-private-pilot',
   'personal-trainer-nasm',
   'cpr-aed',
   'quickbooks-proadvisor',

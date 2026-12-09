@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'faa-private-pilot',
+  added: '2026-12-08',
   name: 'FAA Private Pilot Certificate',
   seoName: 'FAA Private Pilot',
   code: 'PPL',

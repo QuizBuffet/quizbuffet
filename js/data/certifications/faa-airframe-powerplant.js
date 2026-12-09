@@ -23,7 +23,7 @@ export const cert = {
     { q: 'What happens if you fail an A&P test?',
       a: 'You can retest 30 days after the failed test, or sooner if someone holding the certificate and rating you seek signs a statement that they gave you more instruction in each failed subject and consider you ready.' },
     { q: 'Does the A&P certificate expire?',
-      a: 'No. The mechanic certificate is valid until it is surrendered, suspended, or revoked, and the FAA charges nothing to issue it.' },
+      a: 'No. The mechanic certificate is valid until it is surrendered, suspended, or revoked, and the FAA charges nothing to issue it. To use its privileges, you must meet the recent-experience rule in 14 CFR 65.83.' },
     { q: 'What study materials cover the A&P tests?',
       a: 'The FAA Aviation Maintenance Technician Handbooks (General, Airframe, and Powerplant), the Weight and Balance Handbook, and the Aviation Mechanic Airman Certification Standards, all free on the FAA website.' },
   ],

@@ -78,5 +78,6 @@ export const order = [
   'its-databases',
   'its-device-configuration',
   'its-network-security',
+  'its-networking',
   'medical-billing-coding',
 ];

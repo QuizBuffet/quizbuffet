@@ -3045,6 +3045,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "its-networking",
+    "name": "IT Specialist Networking",
+    "code": "ITS Networking",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for network concepts, hardware, TCP/IP, and troubleshooting",
+    "domains": [
+      {
+        "slug": "networking-fundamentals",
+        "name": "Networking Fundamentals",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "network-infrastructures",
+        "name": "Network Infrastructures",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "network-hardware",
+        "name": "Network Hardware",
+        "number": "3.0",
+        "weight": 16
+      },
+      {
+        "slug": "protocols-and-services",
+        "name": "Protocols and Services",
+        "number": "4.0",
+        "weight": 34
+      },
+      {
+        "slug": "troubleshooting",
+        "name": "Troubleshooting",
+        "number": "5.0",
+        "weight": 18
+      }
+    ]
+  },
+  {
     "slug": "medical-billing-coding",
     "name": "Medical Billing and Coding (CPC / CCS)",
     "code": "CPC / CCS",

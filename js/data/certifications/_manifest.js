@@ -35,6 +35,7 @@ export const order = [
   'real-estate-license',
   'nmls-mlo',
   'faa-part-107',
+  'faa-airframe-powerplant',
   'personal-trainer-nasm',
   'cpr-aed',
   'quickbooks-proadvisor',

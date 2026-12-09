@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'faa-airframe-powerplant',
+  added: '2026-12-08',
   name: 'A&P (Airframe and Powerplant) Mechanic',
   seoName: 'FAA A&P Mechanic',
   code: 'FAA A&P',

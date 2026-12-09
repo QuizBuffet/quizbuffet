@@ -3171,6 +3171,52 @@ export const certifications = [
     ]
   },
   {
+    "slug": "mos-word",
+    "name": "Microsoft Office Specialist: Word Associate",
+    "code": "MO-110",
+    "vendor": "Microsoft",
+    "category": "IT Foundations",
+    "tagline": "Microsoft's certification for core Word skills, delivered by Certiport",
+    "domains": [
+      {
+        "slug": "manage-documents",
+        "name": "Manage Documents",
+        "number": "1.0",
+        "weight": 22
+      },
+      {
+        "slug": "text-paragraphs-sections",
+        "name": "Insert and Format Text, Paragraphs, and Sections",
+        "number": "2.0",
+        "weight": 23
+      },
+      {
+        "slug": "tables-and-lists",
+        "name": "Manage Tables and Lists",
+        "number": "3.0",
+        "weight": 22
+      },
+      {
+        "slug": "references",
+        "name": "Create and Manage References",
+        "number": "4.0",
+        "weight": 8
+      },
+      {
+        "slug": "graphic-elements",
+        "name": "Insert and Format Graphic Elements",
+        "number": "5.0",
+        "weight": 17
+      },
+      {
+        "slug": "document-collaboration",
+        "name": "Manage Document Collaboration",
+        "number": "6.0",
+        "weight": 8
+      }
+    ]
+  },
+  {
     "slug": "bar-exam-mbe",
     "name": "Bar Exam: Multistate Bar Examination (MBE)",
     "code": "MBE",

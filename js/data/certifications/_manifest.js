@@ -48,6 +48,7 @@ export const order = [
   'tattoo-license',
   'cosmetology-salon-manager',
   'esthetics-combined-practice',
+  'esthetics-advanced-practice',
   'cosmetology-instructor-license',
   'hair-removal-license',
   'cpa-aud',

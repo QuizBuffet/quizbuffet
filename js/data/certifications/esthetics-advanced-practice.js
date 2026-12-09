@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'esthetics-advanced-practice',
+  added: '2026-12-09',
   name: 'Advanced Esthetics License',
   seoTitle: 'Advanced Esthetics Exam: Free NIC Advanced Practice Test Questions',
   code: 'Advanced Esthetics',

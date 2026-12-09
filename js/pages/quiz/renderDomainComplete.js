@@ -3,6 +3,7 @@ import { refresh } from '../../router/hashRouter.js';
 import { resetDomain } from '../../storage/resetDomain.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { affiliateLinksHTML } from '../../components/affiliates/affiliateLinksHTML.js';
+import { formatQuizText } from '../../utils/formatQuizText.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
   const failedSet  = new Set(failedIds);
@@ -14,7 +15,7 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     return `
       <div class="result-item">
         <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? 'Pass' : 'Fail'}</span>
-        <span class="result-question">${q.text}</span>
+        <span class="result-question">${formatQuizText(q.text)}</span>
       </div>`;
   }).join('');
 

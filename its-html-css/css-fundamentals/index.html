@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certiport ITS HTML and CSS Fundamentals Practice Quiz</title>
+  <meta name="description" content="Test yourself on ITS HTML and CSS CSS Fundamentals (12% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <link rel="canonical" href="https://quizbuffet.com/its-html-css/css-fundamentals/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="Certiport ITS HTML and CSS Fundamentals Practice Quiz">
+  <meta property="og:description" content="Test yourself on ITS HTML and CSS CSS Fundamentals (12% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-html-css-css-fundamentals.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-html-css/css-fundamentals/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Certiport ITS HTML and CSS Fundamentals Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ITS HTML and CSS CSS Fundamentals (12% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-html-css-css-fundamentals.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist HTML and CSS Practice Test",
+          "item": "https://quizbuffet.com/its-html-css/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CSS Fundamentals",
+          "item": "https://quizbuffet.com/its-html-css/css-fundamentals/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "Certiport ITS HTML and CSS Fundamentals Practice Quiz",
+      "description": "Test yourself on ITS HTML and CSS CSS Fundamentals (12% of the exam). 50 free questions with instant feedback and explanations. No signup, no email needed.",
+      "url": "https://quizbuffet.com/its-html-css/css-fundamentals/",
+      "image": "https://quizbuffet.com/icons/og/its-html-css-css-fundamentals.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "about": {
+        "@type": "Thing",
+        "name": "CSS Fundamentals"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 50,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist HTML and CSS: CSS Fundamentals",
+        "inDefinedTermSet": "IT Specialist HTML and CSS"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS HTML and CSS Practice Test",
+        "url": "https://quizbuffet.com/its-html-css/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which markup applies an inline style that makes one heading red?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`<h2 style=\"color: red;\">Sale</h2>`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which snippet defines an internal (embedded) style sheet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`<style> p { margin: 0; } </style>` placed in `<head>`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A developer must set a progress bar's width to a value computed by JavaScript on every update. Which approach fits best?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set the width through the element's inline style from the script."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A page uses `style=\"font-size: 14px; color: #333;\"` on 200 paragraphs. The client now wants 16px text. What is the main drawback exposed here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every one of the 200 elements must be edited individually."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-html-css/">IT Specialist HTML and CSS</a> &rsaquo; CSS Fundamentals</nav>
+      <h1>2.0 CSS Fundamentals ITS HTML and CSS Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS HTML and CSS domains">
+          <a class="seo-domain-pill" href="/its-html-css/html-fundamentals/">1.0 HTML Fundamentals</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">2.0 CSS Fundamentals</span>
+          <a class="seo-domain-pill" href="/its-html-css/document-structure-using-html/">3.0 Document Structure using HTML</a>
+          <a class="seo-domain-pill" href="/its-html-css/multimedia-presentation-using-html/">4.0 Multimedia Presentation using HTML</a>
+          <a class="seo-domain-pill" href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a>
+          <a class="seo-domain-pill" href="/its-html-css/accessibility-readability-and-testing/">6.0 Accessibility, Readability, and Testing</a>
+      </nav>
+      <p><strong>50 exam-style questions</strong> covering <strong>12% of the ITS HTML and CSS exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-html-css/">IT Specialist HTML and CSS practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>Which markup applies an inline style that makes one heading red?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `&lt;h2 css=&quot;color: red;&quot;&gt;Sale&lt;/h2&gt;`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `&lt;h2 style=&quot;color: red;&quot;&gt;Sale&lt;/h2&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;h2 style=&quot;color=red&quot;&gt;Sale&lt;/h2&gt;`</li>
+            <li class="seo-sample-answer">D. `&lt;h2&gt;&lt;style&gt;color: red;&lt;/style&gt;Sale&lt;/h2&gt;`</li>
+        </ul>
+        <p class="seo-sample-explain">The style attribute holds CSS declarations that apply to that single element.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Which snippet defines an internal (embedded) style sheet?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. `&lt;style&gt; p { margin: 0; } &lt;/style&gt;` placed in `&lt;head&gt;`</li>
+            <li class="seo-sample-answer">B. `&lt;link rel=&quot;stylesheet&quot; href=&quot;site.css&quot;&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;p style=&quot;margin: 0;&quot;&gt;` with the declaration repeated on every paragraph</li>
+            <li class="seo-sample-answer">D. `@import &quot;site.css&quot;;` inside a `.css` file</li>
+        </ul>
+        <p class="seo-sample-explain">An internal style sheet is CSS written inside a style element within the document.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A developer must set a progress bar&#39;s width to a value computed by JavaScript on every update. Which approach fits best?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Write a new class in the external style sheet for every possible width value</li>
+            <li class="seo-sample-answer">B. Edit the external style sheet file from the browser on each update</li>
+            <li class="seo-sample-answer">C. Reload the page with a different internal style element each time</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Set the width through the element&#39;s inline style from the script</li>
+        </ul>
+        <p class="seo-sample-explain">A per-element, runtime-computed value is the classic case for an inline style written by script.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A page uses `style=&quot;font-size: 14px; color: #333;&quot;` on 200 paragraphs. The client now wants 16px text. What is the main drawback exposed here?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The browser caps inline styles at 100 per page</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Every one of the 200 elements must be edited individually</li>
+            <li class="seo-sample-answer">C. Inline styles are ignored on paragraphs</li>
+            <li class="seo-sample-answer">D. Inline styles cannot set font-size at all, so the value was never applied</li>
+        </ul>
+        <p class="seo-sample-explain">Inline styles tie presentation to each element, so global changes require touching every instance.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A developer notices unexpected space around the edges of every page even though no CSS sets margins. What is the usual cause?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Every block element inherits a 10px margin from the browser window object</li>
+            <li class="seo-sample-answer">B. The html element has default padding of 1em</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The user-agent style sheet gives `body` a default margin, commonly 8px</li>
+            <li class="seo-sample-answer">D. The viewport meta adds a safety margin</li>
+        </ul>
+        <p class="seo-sample-explain">Browsers apply a default body margin, which is why resets often zero it.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A `.css` file begins with `@import url(&quot;base.css&quot;);` after several rules. Why does `base.css` never load?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The `url()` wrapper is not allowed in import; only a bare string works</li>
+            <li class="seo-sample-answer">B. Browsers stopped supporting `@import` in CSS3</li>
+            <li class="seo-sample-answer">C. `@import` only works inside a style element in the head, never inside a .css file</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `@import` must precede all other rules except `@charset` and `@layer`</li>
+        </ul>
+        <p class="seo-sample-explain">CSS requires import rules at the top of a style sheet; an import that follows other rules is invalid and ignored.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A team debates adding a CSS reset versus a normalize style sheet. Which statement correctly distinguishes them?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A reset only affects font properties, while normalize only affects margins and padding, so most projects need both files</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A reset strips most defaults to a blank slate; normalize keeps useful defaults and makes them consistent</li>
+            <li class="seo-sample-answer">C. Normalize removes all default styling, and a reset keeps it</li>
+            <li class="seo-sample-answer">D. They are the same file under two names</li>
+        </ul>
+        <p class="seo-sample-explain">Resets zero out margins and other defaults; normalize preserves sensible defaults while fixing cross-browser differences.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A head contains `&lt;link rel=&quot;stylesheet&quot; href=&quot;a.css&quot;&gt;` with `h1 { color: navy; }` and then a `&lt;style&gt;` element with `h1 { color: teal; }`. Which color wins and why?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Teal, because the declarations tie on specificity and the later one wins</li>
+            <li class="seo-sample-answer">B. Teal, because the style element has higher specificity than a link</li>
+            <li class="seo-sample-answer">C. Navy, because a link element loads before the style element can be parsed</li>
+            <li class="seo-sample-answer">D. Navy, because external style sheets always beat internal ones</li>
+        </ul>
+        <p class="seo-sample-explain">When origin, importance, and specificity match, the declaration that appears later in the cascade order applies.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Style sheet types:</strong> Inline styles, internal style sheets, external style sheets, and their precedence</li>
+          <li><strong>Metadata elements:</strong> meta (charset, viewport, description, keywords), link, style, script, noscript</li>
+          <li><strong>Rule sets and selectors:</strong> Selector and declaration block syntax; class, id, element, and pseudo-class selectors</li>
+          <li><strong>Backgrounds and borders:</strong> border-color, border-style, border-width, and background properties</li>
+          <li><strong>Content structure:</strong> Tables, h1-h6, p, br, hr, div, span, and ordered and unordered lists</li>
+          <li><strong>Navigation:</strong> Anchors, target, bookmarks, relative vs. absolute links, folder paths, map, and area</li>
+          <li><strong>Best practices:</strong> Reusable rules, comments, web-safe fonts, and separating structure from style</li>
+          <li><strong>Accessibility:</strong> Text alternatives, color contrast, legibility, tab order, text resizing, and hierarchy</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-html-css/css-fundamentals/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-html-css/css-fundamentals/"&gt;Certiport ITS HTML and CSS CSS Fundamentals practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS HTML and CSS Domains</h2>
+      <ul>
+          <li><a href="/its-html-css/html-fundamentals/">1.0 HTML Fundamentals</a></li>
+          <li><a href="/its-html-css/document-structure-using-html/">3.0 Document Structure using HTML</a></li>
+          <li><a href="/its-html-css/multimedia-presentation-using-html/">4.0 Multimedia Presentation using HTML</a></li>
+          <li><a href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a></li>
+          <li><a href="/its-html-css/accessibility-readability-and-testing/">6.0 Accessibility, Readability, and Testing</a></li>
+      </ul>
+      <p><a href="/its-html-css/">&larr; Back to ITS HTML and CSS practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS HTML and CSS objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

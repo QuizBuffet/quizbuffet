@@ -2332,5 +2332,52 @@ export const certifications = [
       }
     ],
     "added": "2026-12-07"
+  },
+  {
+    "slug": "its-html-css",
+    "name": "IT Specialist HTML and CSS",
+    "code": "ITS HTML and CSS",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's entry-level certification for HTML5 and CSS web page skills",
+    "domains": [
+      {
+        "slug": "html-fundamentals",
+        "name": "HTML Fundamentals",
+        "number": "1.0",
+        "weight": 13
+      },
+      {
+        "slug": "css-fundamentals",
+        "name": "CSS Fundamentals",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "document-structure-using-html",
+        "name": "Document Structure using HTML",
+        "number": "3.0",
+        "weight": 25
+      },
+      {
+        "slug": "multimedia-presentation-using-html",
+        "name": "Multimedia Presentation using HTML",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "webpage-styling-using-css",
+        "name": "Webpage Styling using CSS",
+        "number": "5.0",
+        "weight": 25
+      },
+      {
+        "slug": "accessibility-readability-and-testing",
+        "name": "Accessibility, Readability, and Testing",
+        "number": "6.0",
+        "weight": 13
+      }
+    ],
+    "added": "2026-12-08"
   }
 ];

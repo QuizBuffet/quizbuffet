@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS HTML and CSS Document Structure using HTML Practice Quiz</title>
+  <meta name="description" content="Test yourself on ITS HTML and CSS Document Structure using HTML (25% of the exam). 100 free questions with instant feedback and explanations. No signup">
+  <link rel="canonical" href="https://quizbuffet.com/its-html-css/document-structure-using-html/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="ITS HTML and CSS Document Structure using HTML Practice Quiz">
+  <meta property="og:description" content="Test yourself on ITS HTML and CSS Document Structure using HTML (25% of the exam). 100 free questions with instant feedback and explanations. No signup">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/its-html-css-document-structure-using-html.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/its-html-css/document-structure-using-html/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="ITS HTML and CSS Document Structure using HTML Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ITS HTML and CSS Document Structure using HTML (25% of the exam). 100 free questions with instant feedback and explanations. No signup">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/its-html-css-document-structure-using-html.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #home-sponsor{min-height:64px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Specialist HTML and CSS Practice Test",
+          "item": "https://quizbuffet.com/its-html-css/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Document Structure using HTML",
+          "item": "https://quizbuffet.com/its-html-css/document-structure-using-html/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "ITS HTML and CSS Document Structure using HTML Practice Quiz",
+      "description": "Test yourself on ITS HTML and CSS Document Structure using HTML (25% of the exam). 100 free questions with instant feedback and explanations. No signup",
+      "url": "https://quizbuffet.com/its-html-css/document-structure-using-html/",
+      "image": "https://quizbuffet.com/icons/og/its-html-css-document-structure-using-html.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "about": {
+        "@type": "Thing",
+        "name": "Document Structure using HTML"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 100,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "IT Specialist HTML and CSS: Document Structure using HTML",
+        "inDefinedTermSet": "IT Specialist HTML and CSS"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ITS HTML and CSS Practice Test",
+        "url": "https://quizbuffet.com/its-html-css/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which element holds a single row inside an HTML table?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`<tr>`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A data table needs column labels at the top that screen readers announce as headers. Which cell element should the first row use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`<th>`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Review `<table><td>Price</td><td>9.99</td></table>`. What is wrong with the structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cells must sit inside a `<tr>`, so the parser inserts a missing row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the benefit of grouping table rows with `<thead>`, `<tbody>`, and `<tfoot>`?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They add semantic row groups for styling and let browsers repeat headers on printed pages."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/its-html-css/">IT Specialist HTML and CSS</a> &rsaquo; Document Structure using HTML</nav>
+      <h1>3.0 Document Structure using HTML ITS HTML and CSS Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ITS HTML and CSS domains">
+          <a class="seo-domain-pill" href="/its-html-css/html-fundamentals/">1.0 HTML Fundamentals</a>
+          <a class="seo-domain-pill" href="/its-html-css/css-fundamentals/">2.0 CSS Fundamentals</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">3.0 Document Structure using HTML</span>
+          <a class="seo-domain-pill" href="/its-html-css/multimedia-presentation-using-html/">4.0 Multimedia Presentation using HTML</a>
+          <a class="seo-domain-pill" href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a>
+          <a class="seo-domain-pill" href="/its-html-css/accessibility-readability-and-testing/">6.0 Accessibility, Readability, and Testing</a>
+      </nav>
+      <p><strong>100 exam-style questions</strong> covering <strong>25% of the ITS HTML and CSS exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/its-html-css/">IT Specialist HTML and CSS practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q">
+        <summary>Which element holds a single row inside an HTML table?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. `&lt;tr&gt;`</li>
+            <li class="seo-sample-answer">B. `&lt;td&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;thead&gt;`</li>
+            <li class="seo-sample-answer">D. `&lt;row&gt;`</li>
+        </ul>
+        <p class="seo-sample-explain">The tr element represents one table row that contains cells.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A data table needs column labels at the top that screen readers announce as headers. Which cell element should the first row use?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `&lt;td&gt;` with bold text</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `&lt;th&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;thead&gt;` cells written as `&lt;td&gt;`</li>
+            <li class="seo-sample-answer">D. `&lt;caption&gt;` for each column</li>
+        </ul>
+        <p class="seo-sample-explain">Header cells are marked with th, which browsers render bold and assistive technology treats as headers.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>Review `&lt;table&gt;&lt;td&gt;Price&lt;/td&gt;&lt;td&gt;9.99&lt;/td&gt;&lt;/table&gt;`. What is wrong with the structure?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Tables may contain only `&lt;th&gt;` cells in the first row, so data cells there are an error</li>
+            <li class="seo-sample-answer">B. The price must be inside a `&lt;caption&gt;`</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Cells must sit inside a `&lt;tr&gt;`, so the parser inserts a missing row</li>
+            <li class="seo-sample-answer">D. Numbers cannot be placed in `&lt;td&gt;` without a `type` attribute</li>
+        </ul>
+        <p class="seo-sample-explain">Td and th elements belong inside tr; the parser repairs the markup by creating the missing row.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>What is the benefit of grouping table rows with `&lt;thead&gt;`, `&lt;tbody&gt;`, and `&lt;tfoot&gt;`?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. They add semantic row groups for styling and let browsers repeat headers on printed pages</li>
+            <li class="seo-sample-answer">B. They make the table sortable without JavaScript, because browsers sort tbody rows by the thead cell that is clicked</li>
+            <li class="seo-sample-answer">C. They replace the need for `&lt;tr&gt;` elements</li>
+            <li class="seo-sample-answer">D. They are required or the table will not render</li>
+        </ul>
+        <p class="seo-sample-explain">Row groups add structure for styling, scripting, and printing while keeping header and footer rows distinct from data.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>An author separates paragraphs by ending each one with `&lt;br&gt;&lt;br&gt;` inside a single `&lt;p&gt;`. Why is this discouraged?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Breaks carry no paragraph meaning, so screen readers hear one long paragraph and margins cannot control spacing</li>
+            <li class="seo-sample-answer">B. `&lt;br&gt;` is obsolete in HTML5</li>
+            <li class="seo-sample-answer">C. Two consecutive `&lt;br&gt;` elements are invalid HTML</li>
+            <li class="seo-sample-answer">D. Browsers collapse consecutive `&lt;br&gt;` elements into one, so the second break is dropped and the paragraphs run together on screen</li>
+        </ul>
+        <p class="seo-sample-explain">Br is for breaks within a paragraph such as addresses or poetry; separate paragraphs need separate p elements.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A table has three columns, and the designer wants a single title cell across the entire top row. Which cell markup does that?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `&lt;th rowspan=&quot;3&quot;&gt;Quarterly Sales&lt;/th&gt;`</li>
+            <li class="seo-sample-answer">B. `&lt;th width=&quot;100%&quot;&gt;Quarterly Sales&lt;/th&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;th span=&quot;3&quot;&gt;Quarterly Sales&lt;/th&gt;`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `&lt;th colspan=&quot;3&quot;&gt;Quarterly Sales&lt;/th&gt;`</li>
+        </ul>
+        <p class="seo-sample-explain">The colspan attribute makes a cell span the stated number of columns.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A page uses `&lt;h1&gt;` for the title and then jumps straight to `&lt;h4&gt;` for section names because the author likes the smaller size. What is the correct assessment?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Browsers refuse to render an `&lt;h4&gt;` without a preceding `&lt;h3&gt;`</li>
+            <li class="seo-sample-answer">B. The page must use `&lt;h1&gt;` for every section to be valid</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Skipping levels breaks the outline; use `&lt;h2&gt;` for sections and set the size with CSS</li>
+            <li class="seo-sample-answer">D. Heading levels are purely visual, so any level is fine as long as the sizes look right to sighted users</li>
+        </ul>
+        <p class="seo-sample-explain">Heading levels convey structure, so sections under an h1 should be h2, with appearance controlled by CSS.</p>
+      </details>
+      <details class="seo-sample-q">
+        <summary>A countdown list must display 5, 4, 3, 2, 1 next to five items written in that order. Which markup produces those markers without CSS?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `&lt;ol type=&quot;reverse&quot;&gt;`</li>
+            <li class="seo-sample-answer">B. `&lt;ul reversed&gt;`</li>
+            <li class="seo-sample-answer">C. `&lt;ol start=&quot;5&quot; step=&quot;-1&quot;&gt;`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `&lt;ol reversed&gt;`</li>
+        </ul>
+        <p class="seo-sample-explain">The reversed boolean attribute numbers the items in descending order.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Well-formed markup:</strong> DOCTYPE, html, head, body, proper nesting, closing tags, and character entities</li>
+          <li><strong>Content structure:</strong> Tables, h1-h6, p, br, hr, div, span, and ordered and unordered lists</li>
+          <li><strong>Semantic elements:</strong> header, nav, section, article, aside, footer, details, summary, figure, and caption</li>
+          <li><strong>Forms:</strong> action, method, input types and restrictions, select, option, textarea, button, and label</li>
+          <li><strong>Metadata elements:</strong> meta (charset, viewport, description, keywords), link, style, script, noscript</li>
+          <li><strong>Navigation:</strong> Anchors, target, bookmarks, relative vs. absolute links, folder paths, map, and area</li>
+          <li><strong>Images:</strong> img and picture elements and their attributes</li>
+          <li><strong>Style sheet types:</strong> Inline styles, internal style sheets, external style sheets, and their precedence</li>
+          <li><strong>Rule sets and selectors:</strong> Selector and declaration block syntax; class, id, element, and pseudo-class selectors</li>
+          <li><strong>Positioning:</strong> static, relative, absolute, fixed, float, display, visibility, overflow, and the box model</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/its-html-css/document-structure-using-html/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/its-html-css/document-structure-using-html/"&gt;Certiport ITS HTML and CSS Document Structure using HTML practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other ITS HTML and CSS Domains</h2>
+      <ul>
+          <li><a href="/its-html-css/html-fundamentals/">1.0 HTML Fundamentals</a></li>
+          <li><a href="/its-html-css/css-fundamentals/">2.0 CSS Fundamentals</a></li>
+          <li><a href="/its-html-css/multimedia-presentation-using-html/">4.0 Multimedia Presentation using HTML</a></li>
+          <li><a href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a></li>
+          <li><a href="/its-html-css/accessibility-readability-and-testing/">6.0 Accessibility, Readability, and Testing</a></li>
+      </ul>
+      <p><a href="/its-html-css/">&larr; Back to ITS HTML and CSS practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published ITS HTML and CSS objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+    </section>
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

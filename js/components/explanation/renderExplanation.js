@@ -1,4 +1,6 @@
 // Shows why each answer is correct or wrong after the user submits an answer
+import { formatQuizText } from '../../utils/formatQuizText.js';
+
 export function renderExplanation(question, onNext) {
   const items = question.answers.map(a => {
     const isCorrect = a.id === question.correct;
@@ -6,8 +8,8 @@ export function renderExplanation(question, onNext) {
     const mark = isCorrect ? '✓' : '✗';
     return `
       <div class="explanation-item">
-        <span class="${cls}">${mark} ${a.text}</span>
-        <small>${question.explanations[a.id]}</small>
+        <span class="${cls}">${mark} ${formatQuizText(a.text)}</span>
+        <small>${formatQuizText(question.explanations[a.id])}</small>
       </div>`;
   }).join('');
 

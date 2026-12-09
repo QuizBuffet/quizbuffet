@@ -5,6 +5,7 @@ import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { saveSessionHistory } from '../../storage/saveSessionHistory.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
+import { formatQuizText } from '../../utils/formatQuizText.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
   const failedIds = new Set(JSON.parse(sessionStorage.getItem(`qbs_${domainSlug}_failed`) || '[]'));
@@ -29,7 +30,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     return `
       <div class="result-item">
         <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? 'Pass' : 'Fail'}</span>
-        <span class="result-question">${domainTag}${q.text}</span>
+        <span class="result-question">${domainTag}${formatQuizText(q.text)}</span>
       </div>`;
   }).join('');
 

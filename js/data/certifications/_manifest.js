@@ -59,4 +59,5 @@ export const order = [
   'six-sigma-black-belt',
   'six-sigma-yellow-belt',
   'six-sigma-white-belt',
+  'its-html-css',
 ];

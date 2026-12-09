@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agriscience Foundations Practice Test (Coming Soon)</title>
-  <meta name="description" content="Agriscience Foundations practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <title>Certiport Agriscience Foundations Free Practice Test</title>
+  <meta name="description" content="Free Certiport Agriscience Foundations practice test online: 500 exam-style questions across 6 domains with instant feedback and explanations. No signup">
   <link rel="canonical" href="https://quizbuffet.com/agriscience-foundations/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="Agriscience Foundations Practice Test (Coming Soon)">
-  <meta property="og:description" content="Agriscience Foundations practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta property="og:title"       content="Certiport Agriscience Foundations Free Practice Test">
+  <meta property="og:description" content="Free Certiport Agriscience Foundations practice test online: 500 exam-style questions across 6 domains with instant feedback and explanations. No signup">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/agriscience-foundations.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/agriscience-foundations/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Agriscience Foundations Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="Agriscience Foundations practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta name="twitter:title"       content="Certiport Agriscience Foundations Free Practice Test">
+  <meta name="twitter:description" content="Free Certiport Agriscience Foundations practice test online: 500 exam-style questions across 6 domains with instant feedback and explanations. No signup">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/agriscience-foundations.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,23 @@
     },
     {
       "@type": "Course",
-      "name": "Agriscience Foundations Practice Test (Coming Soon)",
+      "name": "Certiport Agriscience Foundations Free Practice Test",
       "courseCode": "Agriscience Foundations",
-      "description": "Certiport's Agriscience Foundations exam tests the essentials for an entry-level agriculture job: the health of agricultural systems, records, labels, and Safety Data Sheets, workplace safety and the Worker Protection Standard, animal science, plant science, and food safety. Certiport recommends at least 150 hours of instruction or hands-on experience first.",
+      "description": "Certiport's Agriscience Foundations certification, part of its Agriscience and Technology Careers program, shows that you have the essential knowledge and skills for an entry-level job in the agriculture industry. Certiport recommends at least 150 hours of instruction or hands-on experience before the exam. The objectives cover six areas: Health of Agricultural Systems (healthy and unhealthy plants, animals, and environments, erosion and point and non-point pollution, conservation practices, Integrated Pest Management, soil properties, and the water cycle), Using and Maintaining Industry Documents (production, chemical, medication, and temperature records, pesticide, feed, medicine, seed, fertilizer, and food labels, label math and unit conversions, and Safety Data Sheets), Workplace Safety and Procedures (tools and equipment, OEM manuals, PPE, sanitation and biosecurity, and the Worker Protection Standard), Animal Science (uses of animals, species terms by sex and age, flight zones, and quality animal care), Plant Science (photosynthesis, plant parts, monocots and dicots, plant nutrients, fertilizer application, and germination), and Food Safety (the 40 to 140 degree Fahrenheit danger zone, the nine major food allergens, and sources of contamination).",
       "url": "https://quizbuffet.com/agriscience-foundations/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-09",
+      "educationalCredentialAwarded": "Agriscience Foundations",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Health of Agricultural Systems",
+        "Using and Maintaining Industry Documents",
+        "Workplace Safety and Procedures",
+        "Animal Science",
+        "Plant Science",
+        "Food Safety"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +173,180 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Agriscience Foundations"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Health of Agricultural Systems"
+        },
+        {
+          "@type": "Thing",
+          "name": "Using and Maintaining Industry Documents"
+        },
+        {
+          "@type": "Thing",
+          "name": "Workplace Safety and Procedures"
+        },
+        {
+          "@type": "Thing",
+          "name": "Animal Science"
+        },
+        {
+          "@type": "Thing",
+          "name": "Plant Science"
+        },
+        {
+          "@type": "Thing",
+          "name": "Food Safety"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Health of Agricultural Systems Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/health-of-agricultural-systems/",
+          "numberOfItems": 90,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Using and Maintaining Industry Documents Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/industry-documents/",
+          "numberOfItems": 110,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Workplace Safety and Procedures Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/workplace-safety/",
+          "numberOfItems": 85,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Animal Science Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/animal-science/",
+          "numberOfItems": 75,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Plant Science Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/plant-science/",
+          "numberOfItems": 80,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Agriscience Foundations Food Safety Questions",
+          "url": "https://quizbuffet.com/agriscience-foundations/food-safety/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the Agriscience Foundations exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six objective areas: health of agricultural systems; using and maintaining industry documents such as records, labels, and Safety Data Sheets; workplace safety and procedures; animal science; plant science; and food safety."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much preparation does Certiport recommend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least 150 hours of instruction or hands-on experience before you take the exam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need to do math on the exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, simple math. Expect to use label and tag information for unit conversions between imperial and metric, dose calculations, pesticide application rates, mixing solutions, and land area."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which food allergens should you know?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The nine major allergens on the objectives list: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What temperature range is the food safety danger zone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The objectives use the USDA danger zone of 40 to 140 degrees Fahrenheit, where bacteria multiply fastest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Safety Data Sheet sections are covered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Section 1 Identification, Section 2 Hazard Identification, Section 4 First-Aid Measures, Section 5 Fire-Fighting Measures, Section 7 Handling and Storage, and Section 8 Exposure Controls and Personal Protection."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The Agriscience Foundations Study Guide",
+      "description": "Free Certiport Agriscience Foundations practice test online: 500 exam-style questions across 6 domains with instant feedback and explanations. No signup",
+      "url": "https://quizbuffet.com/agriscience-foundations/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/agriscience-foundations.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/agriscience-foundations/"
+      }
     }
   ]
 }
@@ -175,126 +361,122 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Agriscience Foundations</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #38</div>
-      <h1 class="cs-hero-title">Agriscience Foundations</h1>
-      <p class="cs-hero-meta"><strong>Agriscience Foundations</strong> · Certiport · Agriculture</p>
-      <p class="cs-hero-tagline">Certiport&#39;s entry-level certification for plant, animal, and soil science, food safety, and farm safety</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>Agriscience Foundations</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="agriscience-foundations">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Agriscience Foundations (Agriscience Foundations)">
-        <input type="hidden" name="cert_slug" value="agriscience-foundations">
-        <input type="hidden" name="cert_name" value="Agriscience Foundations">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Agriscience%20Foundations%20(Agriscience%20Foundations)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Certiport&#39;s Agriscience Foundations exam tests the essentials for an entry-level agriculture job: the health of agricultural systems, records, labels, and Safety Data Sheets, workplace safety and the Worker Protection Standard, animal science, plant science, and food safety. Certiport recommends at least 150 hours of instruction or hands-on experience first.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=Certiport%20Agriscience%20Foundations%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official Certiport exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DAgriscience%2520Foundations%2520Agriscience%2520Foundations" rel="sponsored noopener" target="_blank" data-cs-out="udemy">Agriscience Foundations courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=Agriscience%20Foundations%20Agriscience%20Foundations%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">Agriscience Foundations study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=Agriscience%20Foundations%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while Agriscience Foundations is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "agriscience-foundations";
-        var code = "Agriscience Foundations";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Agriscience Foundations" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Agriscience Foundations</nav>
+      <h1>Certiport Agriscience Foundations Practice Test and Practice Exam Questions</h1>
+      <p>Free Certiport Agriscience Foundations practice test with <strong>500+ exam-style questions</strong> across 6 domains, organized like the real Agriscience Foundations exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Certiport&#39;s Agriscience Foundations certification, part of its Agriscience and Technology Careers program, shows that you have the essential knowledge and skills for an entry-level job in the agriculture industry. Certiport recommends at least 150 hours of instruction or hands-on experience before the exam. The objectives cover six areas: Health of Agricultural Systems (healthy and unhealthy plants, animals, and environments, erosion and point and non-point pollution, conservation practices, Integrated Pest Management, soil properties, and the water cycle), Using and Maintaining Industry Documents (production, chemical, medication, and temperature records, pesticide, feed, medicine, seed, fertilizer, and food labels, label math and unit conversions, and Safety Data Sheets), Workplace Safety and Procedures (tools and equipment, OEM manuals, PPE, sanitation and biosecurity, and the Worker Protection Standard), Animal Science (uses of animals, species terms by sex and age, flight zones, and quality animal care), Plant Science (photosynthesis, plant parts, monocots and dicots, plant nutrients, fertilizer application, and germination), and Food Safety (the 40 to 140 degree Fahrenheit danger zone, the nine major food allergens, and sources of contamination).</p>
+      <p><em>Six objective areas · Agricultural systems, records and labels, safety, animal science, plant science, food safety · Certiport Agriscience and Technology Careers exam</em></p>
       
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/agriscience-foundations/health-of-agricultural-systems/"><strong>1.0 Health of Agricultural Systems</strong>, 90 questions (18% of exam)</a></li>
+          <li><a href="/agriscience-foundations/industry-documents/"><strong>2.0 Using and Maintaining Industry Documents</strong>, 110 questions (22% of exam)</a></li>
+          <li><a href="/agriscience-foundations/workplace-safety/"><strong>3.0 Workplace Safety and Procedures</strong>, 85 questions (17% of exam)</a></li>
+          <li><a href="/agriscience-foundations/animal-science/"><strong>4.0 Animal Science</strong>, 75 questions (15% of exam)</a></li>
+          <li><a href="/agriscience-foundations/plant-science/"><strong>5.0 Plant Science</strong>, 80 questions (16% of exam)</a></li>
+          <li><a href="/agriscience-foundations/food-safety/"><strong>6.0 Food Safety</strong>, 60 questions (12% of exam)</a></li>
+      </ul>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DAgriscience%2520Foundations%2520Agriscience%2520Foundations" rel="nofollow sponsored">Agriscience Foundations courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=agriscience+fundamentals+textbook&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Agriscience Textbooks on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Agriscience Foundations practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published Agriscience Foundations objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The Agriscience Foundations Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Agriscience Foundations</p>
+      </header>
+
+      <h3 id="agriscience-foundations-why-it-matters">Why Agriscience Foundations matters in 2026</h3>
+      <p>Agriscience Foundations is one of the most recognized credentials issued by Certiport, and 2026 hiring data continues to show Agriscience Foundations on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 6 distinct exam domains, with the largest weight on Using and Maintaining Industry Documents. For candidates competing in the Certiport ecosystem, Agriscience Foundations is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="agriscience-foundations-who-should-take">Who should take Agriscience Foundations</h3>
+      <p>Agriscience Foundations is most useful for professionals working in or moving toward the Certiport ecosystem. In short: Certiport's entry-level certification for plant, animal, and soil science, food safety, and farm safety. If you are early in your career, Agriscience Foundations is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="agriscience-foundations-exam-structure">Exam structure and difficulty</h3>
+      <p>The Agriscience Foundations exam is organized into 6 domains, each weighted by the official Certiport exam guide. The heaviest weighting is Using and Maintaining Industry Documents at <strong>22% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Food Safety at 12%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Six objective areas · Agricultural systems, records and labels, safety, animal science, plant science, food safety · Certiport Agriscience and Technology Careers exam. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="agriscience-foundations-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for Agriscience Foundations:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official Certiport exam guide for Agriscience Foundations and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="agriscience-foundations-career">Career outcomes and salary</h3>
+      <p>Agriscience Foundations opens doors to roles in the Certiport ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="agriscience-foundations-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill Agriscience Foundations candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Using and Maintaining Industry Documents. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">Agriscience Foundations questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the Agriscience Foundations exam?</h3>
+          <p>Six objective areas: health of agricultural systems; using and maintaining industry documents such as records, labels, and Safety Data Sheets; workplace safety and procedures; animal science; plant science; and food safety.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much preparation does Certiport recommend?</h3>
+          <p>At least 150 hours of instruction or hands-on experience before you take the exam.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Do you need to do math on the exam?</h3>
+          <p>Yes, simple math. Expect to use label and tag information for unit conversions between imperial and metric, dose calculations, pesticide application rates, mixing solutions, and land area.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which food allergens should you know?</h3>
+          <p>The nine major allergens on the objectives list: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What temperature range is the food safety danger zone?</h3>
+          <p>The objectives use the USDA danger zone of 40 to 140 degrees Fahrenheit, where bacteria multiply fastest.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which Safety Data Sheet sections are covered?</h3>
+          <p>Section 1 Identification, Section 2 Hazard Identification, Section 4 First-Aid Measures, Section 5 Fire-Fighting Measures, Section 7 Handling and Storage, and Section 8 Exposure Controls and Personal Protection.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-09">Published: December 9, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

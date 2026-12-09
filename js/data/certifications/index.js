@@ -3257,6 +3257,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "mos-powerpoint",
+    "name": "Microsoft Office Specialist: PowerPoint Associate",
+    "code": "MO-310",
+    "vendor": "Microsoft",
+    "category": "IT Foundations",
+    "tagline": "Microsoft's certification for core PowerPoint skills, delivered by Certiport",
+    "domains": [
+      {
+        "slug": "manage-presentations",
+        "name": "Manage Presentations",
+        "number": "1.0",
+        "weight": 24
+      },
+      {
+        "slug": "manage-slides",
+        "name": "Manage Slides",
+        "number": "2.0",
+        "weight": 14
+      },
+      {
+        "slug": "text-shapes-and-images",
+        "name": "Insert and Format Text, Shapes, and Images",
+        "number": "3.0",
+        "weight": 30
+      },
+      {
+        "slug": "tables-charts-and-media",
+        "name": "Insert Tables, Charts, SmartArt, 3D Models, and Media",
+        "number": "4.0",
+        "weight": 19
+      },
+      {
+        "slug": "transitions-and-animations",
+        "name": "Apply Transitions and Animations",
+        "number": "5.0",
+        "weight": 13
+      }
+    ]
+  },
+  {
     "slug": "bar-exam-mbe",
     "name": "Bar Exam: Multistate Bar Examination (MBE)",
     "code": "MBE",
@@ -3427,6 +3467,52 @@ export const certifications = [
         "name": "Information Technologies",
         "number": "5.0",
         "weight": 10
+      }
+    ]
+  },
+  {
+    "slug": "agriscience-foundations",
+    "name": "Agriscience Foundations",
+    "code": "Agriscience Foundations",
+    "vendor": "Certiport",
+    "category": "Agriculture",
+    "tagline": "Certiport's entry-level certification for plant, animal, and soil science, food safety, and farm safety",
+    "domains": [
+      {
+        "slug": "health-of-agricultural-systems",
+        "name": "Health of Agricultural Systems",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "industry-documents",
+        "name": "Using and Maintaining Industry Documents",
+        "number": "2.0",
+        "weight": 22
+      },
+      {
+        "slug": "workplace-safety",
+        "name": "Workplace Safety and Procedures",
+        "number": "3.0",
+        "weight": 17
+      },
+      {
+        "slug": "animal-science",
+        "name": "Animal Science",
+        "number": "4.0",
+        "weight": 15
+      },
+      {
+        "slug": "plant-science",
+        "name": "Plant Science",
+        "number": "5.0",
+        "weight": 16
+      },
+      {
+        "slug": "food-safety",
+        "name": "Food Safety",
+        "number": "6.0",
+        "weight": 12
       }
     ]
   }

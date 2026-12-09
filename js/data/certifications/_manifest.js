@@ -83,7 +83,9 @@ export const order = [
   'its-software-development',
   'mos-word',
   'mos-excel',
+  'mos-powerpoint',
   'bar-exam-mbe',
   'mpre',
   'medical-billing-coding',
+  'agriscience-foundations',
 ];

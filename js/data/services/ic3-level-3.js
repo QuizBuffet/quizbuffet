@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Hardware and software requirements' , d: 'Matching devices and apps to a need' },
+  { a: 'System information'                 , d: 'Gathering details to troubleshoot with help' },
+  { a: 'Software licensing'                 , d: 'Licenses, versions, and default apps' },
+  { a: "Protecting others' information", d: "Workplace privacy and not sharing others' data" },
+  { a: 'Boolean search'                     , d: 'AND, OR, NOT, quotes, and advanced search' },
+  { a: 'Source evaluation'                  , d: 'Accuracy, bias, credibility, and perspective' },
+  { a: 'Media capture and editing'          , d: 'Video, audio, and images for an audience' },
+  { a: 'Data visualization'                 , d: 'Charts, tables, business graphics, and flowcharts' },
+  { a: 'Accessibility'                      , d: 'Contrast, font choice, readability, and alt text' },
+  { a: 'Intellectual property'              , d: 'Reuse rights and protecting personal and corporate IP' },
+  { a: 'Design process'                     , d: 'Requirements, constraints, ideation, prototypes, and testing' },
+  { a: 'Team communication'                 , d: 'Clarifying ambiguity with teams and clients' },
+  { a: 'Multifactor authentication'         , d: 'Something you know, have, or are' },
+  { a: 'Environmental impact'               , d: 'Energy use, e-waste, and recycling devices' },
+];

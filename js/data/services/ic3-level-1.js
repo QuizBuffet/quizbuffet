@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Operating systems'              , d: 'Windows, macOS, ChromeOS, Android, and iOS terms and navigation' },
+  { a: 'Web browsers'                   , d: 'Tabs, address bar, bookmarks, history, and settings' },
+  { a: 'Input and output devices'       , d: 'Keyboards, mice, touchscreens, monitors, speakers, and printers' },
+  { a: 'Memory and storage'             , d: 'RAM, local drives, external drives, and cloud storage' },
+  { a: 'Network connections'            , d: 'Wired, Wi-Fi, cellular, and checking a connection' },
+  { a: 'Digital identity'               , d: 'Personal data, PII, and privacy settings' },
+  { a: 'Copyright and Creative Commons' , d: 'Public domain and license conditions' },
+  { a: 'Citations'                      , d: 'Giving credit to sources in a document' },
+  { a: 'File naming and backups'        , d: 'Organizing, naming, and backing up work' },
+  { a: 'Printing settings'              , d: 'Orientation, double-sided, pages, and copies' },
+  { a: 'Email'                          , d: 'Reply, reply all, forward, CC, and BCC' },
+  { a: 'Synchronous vs asynchronous'    , d: 'Real-time versus delayed collaboration' },
+  { a: 'Passwords and device locks'     , d: 'Strong passwords, resets, and screen locks' },
+  { a: 'Tracking and private browsing'  , d: 'Cookies, history, and incognito windows' },
+];

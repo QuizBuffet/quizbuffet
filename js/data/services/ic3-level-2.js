@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Device and browser customization' , d: 'Settings, extensions, and defaults' },
+  { a: 'Digital calendars'                , d: 'Appointments, tasks, sharing, and views' },
+  { a: 'Cloud computing'                  , d: 'Online storage, sync, and web apps' },
+  { a: 'Printer types'                    , d: 'Laser versus inkjet, default printer, and connections' },
+  { a: 'Credential management'            , d: 'Separate personal and professional identities and password managers' },
+  { a: 'Search filtering'                 , d: 'Key terms, filters, and judging credibility and bias' },
+  { a: 'Online forms'                     , d: 'Collecting and storing responses' },
+  { a: 'Track changes'                    , d: 'Suggesting, accepting, and rejecting edits' },
+  { a: 'File compression'                 , d: 'Zipping files to share or store' },
+  { a: 'Versioning'                       , d: 'Saving and restoring earlier versions' },
+  { a: 'Digital payments'                 , d: 'Online payments, in-app purchases, and streaming' },
+  { a: 'Coauthoring'                      , d: 'Editing a shared file together' },
+  { a: 'Video conference etiquette'       , d: 'Mute, camera, and webinar conduct' },
+  { a: 'Device encryption'                , d: 'Protecting data on devices and portable media' },
+];

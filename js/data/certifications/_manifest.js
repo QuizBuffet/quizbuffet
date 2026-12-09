@@ -82,6 +82,7 @@ export const order = [
   'its-python',
   'its-software-development',
   'mos-word',
+  'mos-excel',
   'bar-exam-mbe',
   'mpre',
   'medical-billing-coding',

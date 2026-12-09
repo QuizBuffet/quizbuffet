@@ -3217,6 +3217,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "mos-excel",
+    "name": "Microsoft Office Specialist: Excel Associate",
+    "code": "MO-210",
+    "vendor": "Microsoft",
+    "category": "IT Foundations",
+    "tagline": "Microsoft's certification for core Excel skills, delivered by Certiport",
+    "domains": [
+      {
+        "slug": "worksheets-and-workbooks",
+        "name": "Manage Worksheets and Workbooks",
+        "number": "1.0",
+        "weight": 27
+      },
+      {
+        "slug": "data-cells-and-ranges",
+        "name": "Manage Data Cells and Ranges",
+        "number": "2.0",
+        "weight": 27
+      },
+      {
+        "slug": "tables-and-table-data",
+        "name": "Manage Tables and Table Data",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "formulas-and-functions",
+        "name": "Perform Operations by using Formulas and Functions",
+        "number": "4.0",
+        "weight": 17
+      },
+      {
+        "slug": "charts",
+        "name": "Manage Charts",
+        "number": "5.0",
+        "weight": 17
+      }
+    ]
+  },
+  {
     "slug": "bar-exam-mbe",
     "name": "Bar Exam: Multistate Bar Examination (MBE)",
     "code": "MBE",

@@ -27,6 +27,7 @@ jobs:
         run: |
           SHORT_SHA=$(git rev-parse --short HEAD)
           sed -i "s/const CACHE = '[^']*'/const CACHE = 'qb-${SHORT_SHA}'/" sw.js
+          sed -i "s/\"version\":\"[^\"]*\"/\"version\":\"qb-${SHORT_SHA}\"/" data/build.json
           echo "Cache version set to qb-${SHORT_SHA}"
 
       - uses: actions/configure-pages@v4

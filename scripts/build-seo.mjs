@@ -2196,4 +2196,25 @@ if (ogPngCacheDirty) {
 updateHomeIndex(certifications);
 console.log(`  ✓ index.html (cert count + ItemList + FAQ + offerCount synced to ${certifications.length} live certs)`);
 
+// CSS cache-bust: the CDN sends style.min.css with max-age=14400, so without a changing URL a
+// returning visitor can run new page JS against a 4-hour-old stylesheet (seen 2026-12-09: the new
+// featured carousel and go-to-bottom button rendered unstyled on a phone). Stamp every HTML page,
+// generated and hand-built, with a content hash so the URL changes only when the CSS does.
+{
+  const cssV = crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'css', 'style.min.css'))).digest('hex').slice(0, 8);
+  const SKIP = new Set(['node_modules', '.git', 'docs', 'scripts', 'data', 'icons', 'js', 'css']);
+  let stamped = 0;
+  const walk = dir => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) { if (!SKIP.has(e.name) && !e.name.startsWith('.')) walk(path.join(dir, e.name)); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const f = path.join(dir, e.name), s = fs.readFileSync(f, 'utf8');
+      const t = s.replace(/\/css\/style\.min\.css(\?v=[0-9a-f]+)?"/g, `/css/style.min.css?v=${cssV}"`);
+      if (t !== s) { fs.writeFileSync(f, t); stamped++; }
+    }
+  };
+  walk(ROOT);
+  console.log(`  ✓ style.min.css?v=${cssV} stamped into ${stamped} HTML files`);
+}
+
 console.log(`\nGenerated ${generated} live cert pages + ${csGenerated} coming-soon stubs.`);

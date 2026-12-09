@@ -2014,13 +2014,6 @@ function updateHomeIndex(certs) {
     console.warn('  ! index.html has no home-cert-grid markers: static grid not injected');
   }
 
-  // 3b. "Just added": certs whose `added` go-live date is within the last 60 days of this
-  // build. js/pages/home/renderJustAdded.js re-renders it against the visitor's date.
-  const justAddedRegex = /(<!-- BEGIN home-just-added -->)[\s\S]*?(<!-- END home-just-added -->)/;
-  if (justAddedRegex.test(html)) {
-    html = html.replace(justAddedRegex, `$1${buildJustAddedHtml(certs)}$2`);
-  }
-
   // Site-wide 1200x630 OG image (J1 for the hand-built pages).
   writeOgImage(path.join(ROOT, 'icons', 'og', 'site.svg'), buildSiteOgSvg(n, grandTotal)).catch(e => console.warn('  ! site OG png', e.message));
   html = html.replace(/(property="og:image"\s+content=")[^"]+(")/, `$1${SITE}/icons/og/site.png$2`)
@@ -2030,18 +2023,6 @@ function updateHomeIndex(certs) {
   }
 
   writeClean(homePath, html);
-}
-
-// Live certs whose `added` date (the day they went live) is within 60 days of the build,
-// newest first. Empty string when none, so the home page shows no section at all.
-function buildJustAddedHtml(certs) {
-  const cutoff = Date.parse(`${TODAY}T00:00:00Z`) - 60 * 86400000;
-  const recent = certs
-    .filter(c => c.added && Date.parse(`${c.added}T00:00:00Z`) >= cutoff)
-    .sort((a, b) => b.added.localeCompare(a.added));
-  if (!recent.length) return '';
-  const items = recent.map(c => `<li><a href="/${c.slug}/">${htmlEscape(c.name)} practice test</a></li>`).join('');
-  return `<section class="home-cat"><h2 class="section-title">Just added</h2><ul class="home-cert-links">${items}</ul></section>`;
 }
 
 // Group live certs by category and emit plain links with question counts.

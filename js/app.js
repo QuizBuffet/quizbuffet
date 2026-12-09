@@ -18,7 +18,6 @@ const SHELLS = {
       <div id="hero"></div>
       <div id="home-sponsor"></div>
       <div id="featured"></div>
-      <div id="just-added"></div>
       <h2 class="section-title">All certifications</h2>
       <div id="total-badge"></div>
       <div id="cert-list"></div>

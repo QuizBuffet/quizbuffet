@@ -243,7 +243,6 @@ If hygiene issues or duplicates exist, fix in place: cleanup pass first (strip p
 ### Flip-live steps
 
 1. The cert should already be out of [data/coming-soon.json](data/coming-soon.json) (removed when work began). Confirm it's not there.
-1b. Set `added: 'YYYY-MM-DD'` (today, the go-live date) in [js/data/certifications/<slug>.js](js/data/certifications/). It drives the home page's "Just added" list (`renderJustAdded.js` at runtime, `buildJustAddedHtml()` in `build-seo.mjs` for the static copy), which shows certs added in the last 60 days and hides itself when none qualify. Never backdate it or bump it on a content edit: it is the day the cert went live, not a freshness stamp.
 1c. Append the slug to [_manifest.js](js/data/certifications/_manifest.js) in the position you want it to appear in the home cert list.
 2. Add `"<slug>": <total-question-count>` to [data/counts.json](data/counts.json) and update `total`, `liveCerts`, `comingSoonCerts`, `generatedAt`. (`build:seo` will also rewrite this file, but updating it first is a useful sanity check.)
 3. Run `npm run check:weights`. The script will flag any domain whose declared weight in the cert metadata doesn't match the actual share of questions on disk. The usual fix is to align the declared weights in [js/data/certifications/<slug>.js](js/data/certifications/) to the actual distribution. Re-run until it passes.

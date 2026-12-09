@@ -1409,8 +1409,7 @@ export const certifications = [
         "number": "3.0",
         "weight": 39
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "faa-private-pilot",
@@ -1480,8 +1479,7 @@ export const certifications = [
         "number": "10.0",
         "weight": 3
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "personal-trainer-nasm",
@@ -1906,8 +1904,7 @@ export const certifications = [
         "number": "4.0",
         "weight": 15
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "esthetics-combined-practice",
@@ -1929,8 +1926,7 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "esthetics-advanced-practice",
@@ -1952,8 +1948,7 @@ export const certifications = [
         "number": "2.0",
         "weight": 70
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "cosmetology-instructor-license",
@@ -1981,8 +1976,7 @@ export const certifications = [
         "number": "3.0",
         "weight": 34
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "hair-removal-license",
@@ -2004,8 +1998,7 @@ export const certifications = [
         "number": "2.0",
         "weight": 40
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "cpa-aud",
@@ -2311,8 +2304,7 @@ export const certifications = [
         "number": "3.0",
         "weight": 26
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "capm",
@@ -2346,8 +2338,7 @@ export const certifications = [
         "number": "4.0",
         "weight": 27
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "scrum-master-psm",
@@ -2375,8 +2366,7 @@ export const certifications = [
         "number": "3.0",
         "weight": 20
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "six-sigma-green-belt",
@@ -2422,8 +2412,7 @@ export const certifications = [
         "number": "6.0",
         "weight": 15
       }
-    ],
-    "added": "2026-12-05"
+    ]
   },
   {
     "slug": "six-sigma-black-belt",
@@ -2487,8 +2476,7 @@ export const certifications = [
         "number": "9.0",
         "weight": 4
       }
-    ],
-    "added": "2026-12-06"
+    ]
   },
   {
     "slug": "six-sigma-yellow-belt",
@@ -2528,8 +2516,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 17
       }
-    ],
-    "added": "2026-12-07"
+    ]
   },
   {
     "slug": "six-sigma-white-belt",
@@ -2563,8 +2550,7 @@ export const certifications = [
         "number": "4.0",
         "weight": 37
       }
-    ],
-    "added": "2026-12-07"
+    ]
   },
   {
     "slug": "its-html-css",
@@ -2610,8 +2596,7 @@ export const certifications = [
         "number": "6.0",
         "weight": 13
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "its-html5-app-development",
@@ -2651,8 +2636,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 40
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "its-java",
@@ -2692,8 +2676,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 14
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "its-javascript",
@@ -2733,8 +2716,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 15
       }
-    ],
-    "added": "2026-12-08"
+    ]
   },
   {
     "slug": "its-artificial-intelligence",
@@ -2780,8 +2762,7 @@ export const certifications = [
         "number": "6.0",
         "weight": 15
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "its-cloud-computing",
@@ -2821,8 +2802,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 14
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "its-computational-thinking",
@@ -2868,8 +2848,7 @@ export const certifications = [
         "number": "6.0",
         "weight": 16
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "its-cybersecurity",
@@ -2909,8 +2888,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 20
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "its-data-analytics",
@@ -2950,8 +2928,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 16
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "its-databases",
@@ -2991,8 +2968,7 @@ export const certifications = [
         "number": "5.0",
         "weight": 16
       }
-    ],
-    "added": "2026-12-09"
+    ]
   },
   {
     "slug": "medical-billing-coding",
@@ -3032,7 +3008,6 @@ export const certifications = [
         "number": "5.0",
         "weight": 10
       }
-    ],
-    "added": "2026-12-08"
+    ]
   }
 ];

@@ -1413,6 +1413,77 @@ export const certifications = [
     "added": "2026-12-08"
   },
   {
+    "slug": "faa-private-pilot",
+    "name": "FAA Private Pilot Certificate",
+    "code": "PPL",
+    "vendor": "FAA",
+    "category": "Aviation",
+    "tagline": "Foundational pilot certificate for personal flight",
+    "domains": [
+      {
+        "slug": "preflight-preparation",
+        "name": "Preflight Preparation",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "preflight-procedures",
+        "name": "Preflight Procedures",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "airport-operations",
+        "name": "Airport Operations",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "takeoffs-landings-go-arounds",
+        "name": "Takeoffs, Landings, and Go-Arounds",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "performance-ground-reference",
+        "name": "Performance and Ground Reference Maneuvers",
+        "number": "5.0",
+        "weight": 3
+      },
+      {
+        "slug": "navigation",
+        "name": "Navigation",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "slow-flight-stalls",
+        "name": "Slow Flight and Stalls",
+        "number": "7.0",
+        "weight": 7
+      },
+      {
+        "slug": "basic-instrument-maneuvers",
+        "name": "Basic Instrument Maneuvers",
+        "number": "8.0",
+        "weight": 5
+      },
+      {
+        "slug": "emergency-operations",
+        "name": "Emergency Operations",
+        "number": "9.0",
+        "weight": 7
+      },
+      {
+        "slug": "night-operations",
+        "name": "Night Operations",
+        "number": "10.0",
+        "weight": 3
+      }
+    ],
+    "added": "2026-12-08"
+  },
+  {
     "slug": "personal-trainer-nasm",
     "name": "Certified Personal Trainer (NASM-CPT)",
     "code": "NASM-CPT",

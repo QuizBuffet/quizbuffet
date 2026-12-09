@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PPL Practice Test (Coming Soon)</title>
-  <meta name="description" content="PPL practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <title>FAA Private Pilot Practice Test: 600+ Free Questions (PPL)</title>
+  <meta name="description" content="Free FAA Private Pilot practice test online: 600 exam-style questions across 10 domains with instant feedback and explanations. No signup. Covers the PPL">
   <link rel="canonical" href="https://quizbuffet.com/faa-private-pilot/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="PPL Practice Test (Coming Soon)">
-  <meta property="og:description" content="PPL practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta property="og:title"       content="FAA Private Pilot Practice Test: 600+ Free Questions (PPL)">
+  <meta property="og:description" content="Free FAA Private Pilot practice test online: 600 exam-style questions across 10 domains with instant feedback and explanations. No signup. Covers the PPL">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/faa-private-pilot.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/faa-private-pilot/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="PPL Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="PPL practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta name="twitter:title"       content="FAA Private Pilot Practice Test: 600+ Free Questions (PPL)">
+  <meta name="twitter:description" content="Free FAA Private Pilot practice test online: 600 exam-style questions across 10 domains with instant feedback and explanations. No signup. Covers the PPL">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/faa-private-pilot.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,27 @@
     },
     {
       "@type": "Course",
-      "name": "PPL Practice Test (Coming Soon)",
+      "name": "FAA Private Pilot Practice Test: 600+ Free Questions (PPL)",
       "courseCode": "PPL",
-      "description": "Private Pilot Certificate covers regulations, navigation, weather, aerodynamics, aircraft systems, performance and weight balance, and emergency procedures. Required for piloting most personal single-engine aircraft and a stepping stone toward commercial pilot training.",
+      "description": "The FAA Private Pilot Certificate (Airplane Single-Engine Land) lets you fly an airplane for personal use and carry passengers, sharing costs but not flying for hire, under 14 CFR Part 61. You earn it by passing the Private Pilot Airplane (PAR) knowledge test, then a practical test (checkride) with an examiner. Both follow the Private Pilot Airplane Airman Certification Standards (FAA-S-ACS-6C): regulations, airworthiness, weather, cross-country planning, airspace, performance and weight and balance, systems, and human factors, plus the knowledge behind every flight task from preflight to takeoffs, landings, navigation, stalls, emergencies, and night flying.",
       "url": "https://quizbuffet.com/faa-private-pilot/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-08",
+      "educationalCredentialAwarded": "FAA Private Pilot Certificate",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Preflight Preparation",
+        "Preflight Procedures",
+        "Airport Operations",
+        "Takeoffs, Landings, and Go-Arounds",
+        "Performance and Ground Reference Maneuvers",
+        "Navigation",
+        "Slow Flight and Stalls",
+        "Basic Instrument Maneuvers",
+        "Emergency Operations",
+        "Night Operations"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +177,245 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "FAA Private Pilot Certificate"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT10H"
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "FAA",
+          "sameAs": "https://en.wikipedia.org/wiki/Federal_Aviation_Administration"
+        },
+        {
+          "@type": "Thing",
+          "name": "Preflight Preparation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Preflight Procedures"
+        },
+        {
+          "@type": "Thing",
+          "name": "Airport Operations"
+        },
+        {
+          "@type": "Thing",
+          "name": "Takeoffs, Landings, and Go-Arounds"
+        },
+        {
+          "@type": "Thing",
+          "name": "Performance and Ground Reference Maneuvers"
+        },
+        {
+          "@type": "Thing",
+          "name": "Navigation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Slow Flight and Stalls"
+        },
+        {
+          "@type": "Thing",
+          "name": "Basic Instrument Maneuvers"
+        },
+        {
+          "@type": "Thing",
+          "name": "Emergency Operations"
+        },
+        {
+          "@type": "Thing",
+          "name": "Night Operations"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Preflight Preparation Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/preflight-preparation/",
+          "numberOfItems": 200,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Preflight Procedures Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/preflight-procedures/",
+          "numberOfItems": 50,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Airport Operations Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/airport-operations/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Takeoffs, Landings, and Go-Arounds Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/takeoffs-landings-go-arounds/",
+          "numberOfItems": 70,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Performance and Ground Reference Maneuvers Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/performance-ground-reference/",
+          "numberOfItems": 20,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Navigation Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/navigation/",
+          "numberOfItems": 70,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Slow Flight and Stalls Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/slow-flight-stalls/",
+          "numberOfItems": 40,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Basic Instrument Maneuvers Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/basic-instrument-maneuvers/",
+          "numberOfItems": 30,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Emergency Operations Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/emergency-operations/",
+          "numberOfItems": 40,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PPL Night Operations Questions",
+          "url": "https://quizbuffet.com/faa-private-pilot/night-operations/",
+          "numberOfItems": 20,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the private pilot written test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Private Pilot Airplane (PAR) knowledge test has 60 questions. You get 2.5 hours to finish it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What score do you need to pass the private pilot knowledge test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need at least 70 percent. Your test report lists the ACS codes of any questions you missed, and the examiner retests those areas on your checkride."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the private pilot written exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most students pass on the first try with solid prep, but the test is broad: regulations, airspace, weather reports and charts, sectional chart reading, weight and balance, performance charts, and aerodynamics. Weather products and chart questions are where most points are lost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How old do you have to be to get a private pilot certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can take the knowledge test at 15, but you must be 17 to receive the private pilot certificate for airplanes. You also need to read, speak, write, and understand English."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the private pilot knowledge test valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A passed knowledge test is good for 24 calendar months. You must pass the practical test (checkride) within that window or retake the written test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you fail the private pilot written test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need an endorsement from an authorized instructor stating that you received additional training in the areas you failed and are ready to retest. There is no fixed waiting period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many flight hours do you need for a private pilot certificate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least 40 hours under Part 61, including 20 hours with an instructor and 10 hours solo, with cross-country, night, and instrument training among them. Most students need more than the minimum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the private pilot certificate expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. To keep flying you need a current medical certificate or BasicMed and a flight review every 24 calendar months, plus 3 takeoffs and landings in the previous 90 days to carry passengers."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The PPL Study Guide",
+      "description": "Free FAA Private Pilot practice test online: 600 exam-style questions across 10 domains with instant feedback and explanations. No signup. Covers the PPL",
+      "url": "https://quizbuffet.com/faa-private-pilot/",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/faa-private-pilot.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/faa-private-pilot/"
+      }
     }
   ]
 }
@@ -175,126 +430,150 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> FAA Private Pilot Certificate</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #4</div>
-      <h1 class="cs-hero-title">FAA Private Pilot Certificate</h1>
-      <p class="cs-hero-meta"><strong>PPL</strong> · FAA · Aviation</p>
-      <p class="cs-hero-tagline">Foundational pilot certificate for personal flight</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>PPL</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="faa-private-pilot">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: FAA Private Pilot Certificate (PPL)">
-        <input type="hidden" name="cert_slug" value="faa-private-pilot">
-        <input type="hidden" name="cert_name" value="FAA Private Pilot Certificate">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20FAA%20Private%20Pilot%20Certificate%20(PPL)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Private Pilot Certificate covers regulations, navigation, weather, aerodynamics, aircraft systems, performance and weight balance, and emergency procedures. Required for piloting most personal single-engine aircraft and a stepping stone toward commercial pilot training.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=FAA%20PPL%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official FAA exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DPPL%2520FAA%2520Private%2520Pilot%2520Certificate" rel="sponsored noopener" target="_blank" data-cs-out="udemy">PPL courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=PPL%20FAA%20Private%20Pilot%20Certificate%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">PPL study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=PPL%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; FAA Private Pilot Certificate</nav>
+      <h1>FAA Private Pilot Practice Test and Practice Exam Questions (PPL)</h1>
+      <p>Free FAA Private Pilot practice test with <strong>600+ exam-style questions</strong> across 10 domains, organized like the real PPL exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The FAA Private Pilot Certificate (Airplane Single-Engine Land) lets you fly an airplane for personal use and carry passengers, sharing costs but not flying for hire, under 14 CFR Part 61. You earn it by passing the Private Pilot Airplane (PAR) knowledge test, then a practical test (checkride) with an examiner. Both follow the Private Pilot Airplane Airman Certification Standards (FAA-S-ACS-6C): regulations, airworthiness, weather, cross-country planning, airspace, performance and weight and balance, systems, and human factors, plus the knowledge behind every flight task from preflight to takeoffs, landings, navigation, stalls, emergencies, and night flying.</p>
+      <p><em>60 questions · 2.5 hours · 70% to pass · Built on FAA-S-ACS-6C areas of operation · Knowledge test at a PSI center, then a checkride with an examiner</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>60</td></tr>
+          <tr><th scope="row">Time limit</th><td>150 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>70%</td></tr>
+          <tr><th scope="row">Cost</th><td>Knowledge test fee set by PSI; practical test fee set by the examiner</td></tr>
+          <tr><th scope="row">Delivery</th><td>Knowledge test at a PSI testing center; practical test (oral and flight) with a Designated Pilot Examiner or FAA inspector</td></tr>
+          <tr><th scope="row">Validity</th><td>Certificate does not expire; a flight review every 24 calendar months keeps you current, and a passed knowledge test is good for 24 calendar months toward the practical test</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Age 15 to take the knowledge test with an instructor endorsement (or a home-study course); age 17, read, speak, write, and understand English, a medical certificate or BasicMed, and at least 40 hours of flight time for the certificate</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Retest after an endorsement from an authorized instructor who gave you additional training in the failed areas</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.faa.gov/training_testing/testing/acs" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/faa-private-pilot/preflight-preparation/"><strong>1.0 Preflight Preparation</strong>, 200 questions (33% of exam)</a></li>
+          <li><a href="/faa-private-pilot/preflight-procedures/"><strong>2.0 Preflight Procedures</strong>, 50 questions (8% of exam)</a></li>
+          <li><a href="/faa-private-pilot/airport-operations/"><strong>3.0 Airport Operations</strong>, 60 questions (10% of exam)</a></li>
+          <li><a href="/faa-private-pilot/takeoffs-landings-go-arounds/"><strong>4.0 Takeoffs, Landings, and Go-Arounds</strong>, 70 questions (12% of exam)</a></li>
+          <li><a href="/faa-private-pilot/performance-ground-reference/"><strong>5.0 Performance and Ground Reference Maneuvers</strong>, 20 questions (3% of exam)</a></li>
+          <li><a href="/faa-private-pilot/navigation/"><strong>6.0 Navigation</strong>, 70 questions (12% of exam)</a></li>
+          <li><a href="/faa-private-pilot/slow-flight-stalls/"><strong>7.0 Slow Flight and Stalls</strong>, 40 questions (7% of exam)</a></li>
+          <li><a href="/faa-private-pilot/basic-instrument-maneuvers/"><strong>8.0 Basic Instrument Maneuvers</strong>, 30 questions (5% of exam)</a></li>
+          <li><a href="/faa-private-pilot/emergency-operations/"><strong>9.0 Emergency Operations</strong>, 40 questions (7% of exam)</a></li>
+          <li><a href="/faa-private-pilot/night-operations/"><strong>10.0 Night Operations</strong>, 20 questions (3% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while PPL is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/faa-part-107/" data-cs-out="related">
-            <div class="cs-related-name">FAA Part 107 / 14 CFR Part 107</div>
-            <div class="cs-related-meta">Part 107 · FAA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/faa-airframe-powerplant/" data-cs-out="related">
-            <div class="cs-related-name">A&amp;P (Airframe and Powerplant) Mechanic</div>
-            <div class="cs-related-meta">FAA A&amp;P · FAA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "faa-private-pilot";
-        var code = "PPL";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "FAA Private Pilot Certificate" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DPPL%2520FAA%2520Private%2520Pilot%2520Certificate" rel="nofollow sponsored">PPL courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=faa+private+pilot+test+prep&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Private Pilot Test Prep on Amazon</a></li>
+          <li><a href="https://www.faa.gov/training_testing/testing/acs" rel="nofollow sponsored">FAA Private Pilot Airplane ACS (FAA-S-ACS-6C)</a></li>
+          <li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak" rel="nofollow sponsored">FAA Pilot&#39;s Handbook of Aeronautical Knowledge</a></li>
+          <li><a href="https://faa.psiexams.com/" rel="nofollow sponsored">PSI Exams: FAA Knowledge Testing</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's FAA Private Pilot Certificate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published PPL objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The PPL Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for FAA Private Pilot Certificate</p>
+      </header>
+
+      <h3 id="faa-private-pilot-why-it-matters">Why PPL matters in 2026</h3>
+      <p>FAA Private Pilot Certificate is one of the most recognized credentials issued by FAA, and 2026 hiring data continues to show PPL on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 10 distinct exam domains, with the largest weight on Preflight Preparation. For candidates competing in the FAA ecosystem, PPL is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="faa-private-pilot-who-should-take">Who should take PPL</h3>
+      <p>PPL is most useful for professionals working in or moving toward the FAA ecosystem. In short: Foundational pilot certificate for personal flight. If you are early in your career, PPL is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="faa-private-pilot-exam-structure">Exam structure and difficulty</h3>
+      <p>The FAA Private Pilot Certificate exam is organized into 10 domains, each weighted by the official FAA exam guide. The heaviest weighting is Preflight Preparation at <strong>33% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Night Operations at 3%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: 60 questions · 2.5 hours · 70% to pass · Built on FAA-S-ACS-6C areas of operation · Knowledge test at a PSI center, then a checkride with an examiner. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="faa-private-pilot-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for PPL:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official FAA exam guide for PPL and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="faa-private-pilot-career">Career outcomes and salary</h3>
+      <p>Holders of PPL in the US currently see compensation in the range of <strong>$45k to $150k</strong> per year, with median around <strong>$85k</strong>. Stepping stone to commercial pilot; not a standalone career Salary varies by region, employer size, and complementary skills, but the PPL credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: ZipRecruiter, BLS (Commercial Pilots), 2026.</span></p>
+
+      <h3 id="faa-private-pilot-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill PPL candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Preflight Preparation. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">PPL questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the private pilot written test?</h3>
+          <p>The Private Pilot Airplane (PAR) knowledge test has 60 questions. You get 2.5 hours to finish it.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What score do you need to pass the private pilot knowledge test?</h3>
+          <p>You need at least 70 percent. Your test report lists the ACS codes of any questions you missed, and the examiner retests those areas on your checkride.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the private pilot written exam?</h3>
+          <p>Most students pass on the first try with solid prep, but the test is broad: regulations, airspace, weather reports and charts, sectional chart reading, weight and balance, performance charts, and aerodynamics. Weather products and chart questions are where most points are lost.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How old do you have to be to get a private pilot certificate?</h3>
+          <p>You can take the knowledge test at 15, but you must be 17 to receive the private pilot certificate for airplanes. You also need to read, speak, write, and understand English.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is the private pilot knowledge test valid?</h3>
+          <p>A passed knowledge test is good for 24 calendar months. You must pass the practical test (checkride) within that window or retake the written test.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if you fail the private pilot written test?</h3>
+          <p>You need an endorsement from an authorized instructor stating that you received additional training in the areas you failed and are ready to retest. There is no fixed waiting period.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many flight hours do you need for a private pilot certificate?</h3>
+          <p>At least 40 hours under Part 61, including 20 hours with an instructor and 10 hours solo, with cross-country, night, and instrument training among them. Most students need more than the minimum.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does the private pilot certificate expire?</h3>
+          <p>No. To keep flying you need a current medical certificate or BasicMed and a flight review every 24 calendar months, plus 3 takeoffs and landings in the previous 90 days to carry passengers.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/faa-part-107/">
+            <div class="cert-related-vendor">FAA</div>
+            <div class="cert-related-name">FAA Part 107 / 14 CFR Part 107</div>
+            <div class="cert-related-code">Part 107</div>
+            <div class="cert-related-tag">The 14 CFR Part 107 Remote Pilot Certificate for commercial drone operations</div>
+          </a>
+          <a class="cert-related-card" href="/faa-airframe-powerplant/">
+            <div class="cert-related-vendor">FAA</div>
+            <div class="cert-related-name">A&amp;P (Airframe and Powerplant) Mechanic</div>
+            <div class="cert-related-code">FAA A&amp;P</div>
+            <div class="cert-related-tag">FAA certification for aircraft maintenance technicians</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-09-06">Published: September 6, 2026</time> · <time datetime="2026-12-08">Updated: December 8, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

@@ -3349,6 +3349,64 @@ export const certifications = [
     ]
   },
   {
+    "slug": "nextgen-bar-exam",
+    "name": "NextGen Uniform Bar Exam",
+    "code": "NextGen UBE",
+    "vendor": "NCBE",
+    "category": "Law",
+    "tagline": "NCBE's new bar exam that replaces the current Uniform Bar Exam by 2028",
+    "domains": [
+      {
+        "slug": "business-associations",
+        "name": "Business Associations and Relationships",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "civil-procedure",
+        "name": "Civil Procedure",
+        "number": "2.0",
+        "weight": 13
+      },
+      {
+        "slug": "constitutional-law",
+        "name": "Constitutional Law",
+        "number": "3.0",
+        "weight": 13
+      },
+      {
+        "slug": "contracts",
+        "name": "Contracts",
+        "number": "4.0",
+        "weight": 13
+      },
+      {
+        "slug": "criminal-law-and-procedure",
+        "name": "Criminal Law and Constitutional Protections of Accused Persons",
+        "number": "5.0",
+        "weight": 13
+      },
+      {
+        "slug": "evidence",
+        "name": "Evidence",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "real-property",
+        "name": "Real Property",
+        "number": "7.0",
+        "weight": 12
+      },
+      {
+        "slug": "torts",
+        "name": "Torts",
+        "number": "8.0",
+        "weight": 12
+      }
+    ]
+  },
+  {
     "slug": "mpre",
     "name": "Multistate Professional Responsibility Examination (MPRE)",
     "code": "MPRE",

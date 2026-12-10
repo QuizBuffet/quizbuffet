@@ -84,7 +84,7 @@ export const order = [
   'mos-word',
   'mos-excel',
   'mos-powerpoint',
-  'bar-exam-mbe',
+  'bar-exam-mbe','nextgen-bar-exam',
   'mpre',
   'medical-billing-coding',
   'agriscience-foundations',

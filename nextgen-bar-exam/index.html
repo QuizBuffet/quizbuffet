@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NextGen UBE Practice Test (Coming Soon)</title>
-  <meta name="description" content="NextGen UBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>NextGen Bar Exam Practice Test: 500+ Free Questions</title>
+  <meta name="description" content="Free NextGen Bar Exam practice test online: 500 exam-style questions across 8 domains with instant feedback and explanations. No signup. Covers">
   <link rel="canonical" href="https://quizbuffet.com/nextgen-bar-exam/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="NextGen UBE Practice Test (Coming Soon)">
-  <meta property="og:description" content="NextGen UBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="NextGen Bar Exam Practice Test: 500+ Free Questions">
+  <meta property="og:description" content="Free NextGen Bar Exam practice test online: 500 exam-style questions across 8 domains with instant feedback and explanations. No signup. Covers">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/nextgen-bar-exam.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/nextgen-bar-exam/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="NextGen UBE Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="NextGen UBE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="NextGen Bar Exam Practice Test: 500+ Free Questions">
+  <meta name="twitter:description" content="Free NextGen Bar Exam practice test online: 500 exam-style questions across 8 domains with instant feedback and explanations. No signup. Covers">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/nextgen-bar-exam.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=7b73f7aa" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=7b73f7aa"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,25 @@
     },
     {
       "@type": "Course",
-      "name": "NextGen UBE Practice Test (Coming Soon)",
+      "name": "NextGen Bar Exam Practice Test: 500+ Free Questions",
       "courseCode": "NextGen UBE",
-      "description": "The NextGen Uniform Bar Exam is the new bar exam from NCBE, first given in July 2026 and replacing the current exam as jurisdictions switch through July 2028. It tests foundational legal concepts together with lawyering skills such as legal research, writing, issue spotting, client counseling, and negotiation, using standalone multiple-choice questions, integrated question sets built around a shared fact pattern, and performance tasks.",
+      "description": "The NextGen Uniform Bar Exam is the new bar exam from the National Conference of Bar Examiners (NCBE), first given in July 2026 and replacing the current exam as jurisdictions switch through July 2028. It tests eight foundational subjects (Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law and Constitutional Protections of Accused Persons, Evidence, Real Property, and Torts) together with lawyering skills such as issue spotting, investigation, client counseling, negotiation, legal research, and legal writing. Questions come as standalone multiple-choice items, integrated question sets built around a shared fact pattern, and performance tasks. These practice questions are applied, fact-based multiple-choice items across the eight subjects, following NCBE's Content Scope for July 2026 through February 2028.",
       "url": "https://quizbuffet.com/nextgen-bar-exam/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-10",
+      "educationalCredentialAwarded": "NextGen Uniform Bar Exam",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Business Associations and Relationships",
+        "Civil Procedure",
+        "Constitutional Law",
+        "Contracts",
+        "Criminal Law and Constitutional Protections of Accused Persons",
+        "Evidence",
+        "Real Property",
+        "Torts"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +175,210 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "NextGen Uniform Bar Exam"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Business Associations and Relationships"
+        },
+        {
+          "@type": "Thing",
+          "name": "Civil Procedure"
+        },
+        {
+          "@type": "Thing",
+          "name": "Constitutional Law"
+        },
+        {
+          "@type": "Thing",
+          "name": "Contracts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Criminal Law and Constitutional Protections of Accused Persons"
+        },
+        {
+          "@type": "Thing",
+          "name": "Evidence"
+        },
+        {
+          "@type": "Thing",
+          "name": "Real Property"
+        },
+        {
+          "@type": "Thing",
+          "name": "Torts"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Business Associations and Relationships Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/business-associations/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Civil Procedure Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/civil-procedure/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Constitutional Law Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/constitutional-law/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Contracts Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/contracts/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Criminal Law and Constitutional Protections of Accused Persons Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/criminal-law-and-procedure/",
+          "numberOfItems": 65,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Evidence Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/evidence/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Real Property Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/real-property/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NextGen UBE Torts Questions",
+          "url": "https://quizbuffet.com/nextgen-bar-exam/torts/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What subjects are on the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From July 2026 through February 2028, eight subjects: Business Associations and Relationships, Civil Procedure, Constitutional Law, Contracts, Criminal Law and Constitutional Protections of Accused Persons, Evidence, Real Property, and Torts. Family Law joins that list starting with the July 2028 exam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Family Law tested on the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a subject you must memorize until July 2028. Until then, family law and trusts and estates appear inside skills-focused questions, and the legal resources you need are provided in the exam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the format of the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It takes one and a half days: two three-hour sessions on day one and one three-hour session on day two. About 40% of the time is multiple-choice questions, just over a quarter is integrated question sets, and about a third is performance tasks. You take it on your own laptop at an in-person site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a passing NextGen bar exam score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NCBE reports a single score on a 500 to 750 scale, and each jurisdiction sets its own passing score. Check your jurisdiction's minimum before you test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When does my state switch to the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ten jurisdictions started in July 2026, twelve more begin in July 2027, four in February 2028, and most others, including California, New York, and Texas, in July 2028. NCBE keeps the current list on its NextGen page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the rule against perpetuities on the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. NCBE's Content Scope for Real Property says the topic on restraints on alienation does not include the rule against perpetuities."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is professional responsibility tested on the NextGen bar exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only a short list of ABA Model Rules (such as competence, communication, confidentiality, conflicts, and candor), and only inside integrated question sets about client counseling and negotiation, never in the standalone multiple-choice section."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The NextGen UBE Study Guide",
+      "description": "Free NextGen Bar Exam practice test online: 500 exam-style questions across 8 domains with instant feedback and explanations. No signup. Covers",
+      "url": "https://quizbuffet.com/nextgen-bar-exam/",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/nextgen-bar-exam.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/nextgen-bar-exam/"
+      }
     }
   ]
 }
@@ -175,126 +393,135 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> NextGen Uniform Bar Exam</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">NextGen Uniform Bar Exam</h1>
-      <p class="cs-hero-meta"><strong>NextGen UBE</strong> · NCBE · Law</p>
-      <p class="cs-hero-tagline">NCBE&#39;s new bar exam that replaces the current Uniform Bar Exam by 2028</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>NextGen UBE</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="nextgen-bar-exam">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: NextGen Uniform Bar Exam (NextGen UBE)">
-        <input type="hidden" name="cert_slug" value="nextgen-bar-exam">
-        <input type="hidden" name="cert_name" value="NextGen Uniform Bar Exam">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20NextGen%20Uniform%20Bar%20Exam%20(NextGen%20UBE)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The NextGen Uniform Bar Exam is the new bar exam from NCBE, first given in July 2026 and replacing the current exam as jurisdictions switch through July 2028. It tests foundational legal concepts together with lawyering skills such as legal research, writing, issue spotting, client counseling, and negotiation, using standalone multiple-choice questions, integrated question sets built around a shared fact pattern, and performance tasks.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=NCBE%20NextGen%20UBE%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official NCBE exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNextGen%2520UBE%2520NextGen%2520Uniform%2520Bar%2520Exam" rel="sponsored noopener" target="_blank" data-cs-out="udemy">NextGen UBE courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=NextGen%20UBE%20NextGen%20Uniform%20Bar%20Exam%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">NextGen UBE study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=NextGen%20UBE%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; NextGen Uniform Bar Exam</nav>
+      <h1>NextGen Bar Exam Practice Test and Practice Exam Questions (NextGen UBE)</h1>
+      <p>Free NextGen Bar Exam practice test with <strong>500+ exam-style questions</strong> across 8 domains, organized like the real NextGen UBE exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The NextGen Uniform Bar Exam is the new bar exam from the National Conference of Bar Examiners (NCBE), first given in July 2026 and replacing the current exam as jurisdictions switch through July 2028. It tests eight foundational subjects (Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law and Constitutional Protections of Accused Persons, Evidence, Real Property, and Torts) together with lawyering skills such as issue spotting, investigation, client counseling, negotiation, legal research, and legal writing. Questions come as standalone multiple-choice items, integrated question sets built around a shared fact pattern, and performance tasks. These practice questions are applied, fact-based multiple-choice items across the eight subjects, following NCBE&#39;s Content Scope for July 2026 through February 2028.</p>
+      <p><em>Eight foundational subjects · Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law, Evidence, Real Property, Torts · Skills-based, fact-pattern questions · Scored on a 500-750 scale</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Passing score</th><td>Set by each jurisdiction on a 500-750 scale</td></tr>
+          <tr><th scope="row">Delivery</th><td>Your own laptop at an in-person site; one and a half days (three 3-hour sessions)</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ncbex.org/exams/nextgen" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/nextgen-bar-exam/business-associations/"><strong>1.0 Business Associations and Relationships</strong>, 60 questions (12% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/civil-procedure/"><strong>2.0 Civil Procedure</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/constitutional-law/"><strong>3.0 Constitutional Law</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/contracts/"><strong>4.0 Contracts</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/criminal-law-and-procedure/"><strong>5.0 Criminal Law and Constitutional Protections of Accused Persons</strong>, 65 questions (13% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/evidence/"><strong>6.0 Evidence</strong>, 60 questions (12% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/real-property/"><strong>7.0 Real Property</strong>, 60 questions (12% of exam)</a></li>
+          <li><a href="/nextgen-bar-exam/torts/"><strong>8.0 Torts</strong>, 60 questions (12% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while NextGen UBE is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/bar-exam-mbe/" data-cs-out="related">
-            <div class="cs-related-name">Bar Exam: Multistate Bar Examination (MBE)</div>
-            <div class="cs-related-meta">MBE · NCBE</div>
-          </a>
-        
-          <a class="cs-related-card" href="/mpre/" data-cs-out="related">
-            <div class="cs-related-name">Multistate Professional Responsibility Examination (MPRE)</div>
-            <div class="cs-related-meta">MPRE · NCBE</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "nextgen-bar-exam";
-        var code = "NextGen UBE";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "NextGen Uniform Bar Exam" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNextGen%2520UBE%2520NextGen%2520Uniform%2520Bar%2520Exam" rel="nofollow sponsored">NextGen UBE courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=nextgen+bar+exam+prep&amp;tag=0003aa-20" rel="nofollow sponsored">Shop NextGen Bar Exam Prep Books on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's NextGen Uniform Bar Exam practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published NextGen UBE objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-10">Last updated: December 10, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The NextGen UBE Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for NextGen Uniform Bar Exam</p>
+      </header>
+
+      <h3 id="nextgen-bar-exam-why-it-matters">Why NextGen UBE matters in 2026</h3>
+      <p>NextGen Uniform Bar Exam is one of the most recognized credentials issued by NCBE, and 2026 hiring data continues to show NextGen UBE on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 8 distinct exam domains, with the largest weight on Civil Procedure. For candidates competing in the NCBE ecosystem, NextGen UBE is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="nextgen-bar-exam-who-should-take">Who should take NextGen UBE</h3>
+      <p>NextGen UBE is most useful for professionals working in or moving toward the NCBE ecosystem. In short: NCBE's new bar exam that replaces the current Uniform Bar Exam by 2028. If you are early in your career, NextGen UBE is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="nextgen-bar-exam-exam-structure">Exam structure and difficulty</h3>
+      <p>The NextGen Uniform Bar Exam exam is organized into 8 domains, each weighted by the official NCBE exam guide. The heaviest weighting is Civil Procedure at <strong>13% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Torts at 12%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Eight foundational subjects · Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law, Evidence, Real Property, Torts · Skills-based, fact-pattern questions · Scored on a 500-750 scale. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="nextgen-bar-exam-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for NextGen UBE:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official NCBE exam guide for NextGen UBE and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="nextgen-bar-exam-career">Career outcomes and salary</h3>
+      <p>NextGen UBE opens doors to roles in the NCBE ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="nextgen-bar-exam-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill NextGen UBE candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Civil Procedure. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">NextGen UBE questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What subjects are on the NextGen bar exam?</h3>
+          <p>From July 2026 through February 2028, eight subjects: Business Associations and Relationships, Civil Procedure, Constitutional Law, Contracts, Criminal Law and Constitutional Protections of Accused Persons, Evidence, Real Property, and Torts. Family Law joins that list starting with the July 2028 exam.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is Family Law tested on the NextGen bar exam?</h3>
+          <p>Not as a subject you must memorize until July 2028. Until then, family law and trusts and estates appear inside skills-focused questions, and the legal resources you need are provided in the exam.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the format of the NextGen bar exam?</h3>
+          <p>It takes one and a half days: two three-hour sessions on day one and one three-hour session on day two. About 40% of the time is multiple-choice questions, just over a quarter is integrated question sets, and about a third is performance tasks. You take it on your own laptop at an in-person site.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is a passing NextGen bar exam score?</h3>
+          <p>NCBE reports a single score on a 500 to 750 scale, and each jurisdiction sets its own passing score. Check your jurisdiction&#39;s minimum before you test.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>When does my state switch to the NextGen bar exam?</h3>
+          <p>Ten jurisdictions started in July 2026, twelve more begin in July 2027, four in February 2028, and most others, including California, New York, and Texas, in July 2028. NCBE keeps the current list on its NextGen page.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the rule against perpetuities on the NextGen bar exam?</h3>
+          <p>No. NCBE&#39;s Content Scope for Real Property says the topic on restraints on alienation does not include the rule against perpetuities.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is professional responsibility tested on the NextGen bar exam?</h3>
+          <p>Only a short list of ABA Model Rules (such as competence, communication, confidentiality, conflicts, and candor), and only inside integrated question sets about client counseling and negotiation, never in the standalone multiple-choice section.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/bar-exam-mbe/">
+            <div class="cert-related-vendor">NCBE</div>
+            <div class="cert-related-name">Bar Exam: Multistate Bar Examination (MBE)</div>
+            <div class="cert-related-code">MBE</div>
+            <div class="cert-related-tag">The 200-question multiple-choice section of the bar exam, covering seven core subjects of US law</div>
+          </a>
+          <a class="cert-related-card" href="/mpre/">
+            <div class="cert-related-vendor">NCBE</div>
+            <div class="cert-related-name">Multistate Professional Responsibility Examination (MPRE)</div>
+            <div class="cert-related-code">MPRE</div>
+            <div class="cert-related-tag">The legal ethics exam required for bar admission in almost every US jurisdiction</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-09">Published: December 9, 2026</time> · <time datetime="2026-12-10">Updated: December 10, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

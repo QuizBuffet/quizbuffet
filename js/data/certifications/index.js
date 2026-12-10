@@ -3621,6 +3621,58 @@ export const certifications = [
     ]
   },
   {
+    "slug": "ic3-level-3",
+    "name": "IC3 Digital Literacy Level 3",
+    "code": "IC3 GS6 Level 3",
+    "vendor": "Certiport",
+    "category": "IT Foundations",
+    "tagline": "Certiport's IC3 Global Standard 6 Level 3 exam, covering an advanced understanding of digital literacy",
+    "domains": [
+      {
+        "slug": "technology-basics",
+        "name": "Technology Basics",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "digital-citizenship",
+        "name": "Digital Citizenship",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "information-management",
+        "name": "Information Management",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "content-creation",
+        "name": "Content Creation",
+        "number": "4.0",
+        "weight": 34
+      },
+      {
+        "slug": "communication",
+        "name": "Communication",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "collaboration",
+        "name": "Collaboration",
+        "number": "6.0",
+        "weight": 8
+      },
+      {
+        "slug": "safety-and-security",
+        "name": "Safety and Security",
+        "number": "7.0",
+        "weight": 10
+      }
+    ]
+  },
+  {
     "slug": "cisco-ccst-it-support",
     "name": "Cisco Certified Support Technician IT Support",
     "code": "100-140",

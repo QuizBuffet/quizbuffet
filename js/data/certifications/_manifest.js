@@ -92,4 +92,5 @@ export const order = [
   'ic3-level-2',
   'cisco-ccst-it-support',
   'cisco-ccst-cybersecurity',
+  'cisco-ccst-networking',
 ];

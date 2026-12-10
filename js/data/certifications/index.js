@@ -3706,5 +3706,51 @@ export const certifications = [
         "weight": 20
       }
     ]
+  },
+  {
+    "slug": "cisco-ccst-networking",
+    "name": "Cisco Certified Support Technician Networking",
+    "code": "100-150",
+    "vendor": "Cisco",
+    "category": "IT Foundations",
+    "tagline": "Cisco's entry-level networking certification: models, addressing, media, infrastructure, troubleshooting, and security",
+    "domains": [
+      {
+        "slug": "standards-and-concepts",
+        "name": "Standards and Concepts",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "addressing-and-subnet-formats",
+        "name": "Addressing and Subnet Formats",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "endpoints-and-media-types",
+        "name": "Endpoints and Media Types",
+        "number": "3.0",
+        "weight": 16
+      },
+      {
+        "slug": "infrastructure",
+        "name": "Infrastructure",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "diagnosing-problems",
+        "name": "Diagnosing Problems",
+        "number": "5.0",
+        "weight": 20
+      },
+      {
+        "slug": "security",
+        "name": "Security",
+        "number": "6.0",
+        "weight": 12
+      }
+    ]
   }
 ];

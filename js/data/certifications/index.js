@@ -945,6 +945,40 @@ export const certifications = [
     ]
   },
   {
+    "slug": "microsoft-sc-900",
+    "name": "Microsoft Security, Compliance, and Identity Fundamentals",
+    "code": "SC-900",
+    "vendor": "Microsoft",
+    "category": "Cloud",
+    "tagline": "Entry-level Microsoft security, compliance, and identity concepts across Entra, Defender, Sentinel, and Purview",
+    "domains": [
+      {
+        "slug": "security-compliance-identity-concepts",
+        "name": "Describe the concepts of security, compliance, and identity",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "microsoft-entra",
+        "name": "Describe the capabilities of Microsoft Entra",
+        "number": "2.0",
+        "weight": 28
+      },
+      {
+        "slug": "microsoft-security-solutions",
+        "name": "Describe the capabilities of Microsoft security solutions",
+        "number": "3.0",
+        "weight": 38
+      },
+      {
+        "slug": "microsoft-compliance-solutions",
+        "name": "Describe the capabilities of Microsoft compliance solutions",
+        "number": "4.0",
+        "weight": 22
+      }
+    ]
+  },
+  {
     "slug": "isc2-cissp",
     "name": "Certified Information Systems Security Professional",
     "code": "CISSP",

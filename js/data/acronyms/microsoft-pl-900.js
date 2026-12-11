@@ -1,0 +1,17 @@
+export const acronyms = [
+  { a: 'ALM',   d: 'Application lifecycle management' },
+  { a: 'DLP',   d: 'Data loss prevention (data policies for connectors)' },
+  { a: 'RPA',   d: 'Robotic process automation (desktop flows)' },
+  { a: 'MCP',   d: 'Model Context Protocol (tools for agents)' },
+  { a: 'Fx',    d: 'Power Fx, the low-code formula language' },
+  { a: 'CDS',   d: 'Common Data Service, the former name of Dataverse' },
+  { a: 'RBAC',  d: 'Role-based access control' },
+  { a: 'API',   d: 'Application programming interface' },
+  { a: 'UI',    d: 'User interface' },
+  { a: 'CoE',   d: 'Center of Excellence (governance starter kit)' },
+  { a: 'AI',    d: 'Artificial intelligence' },
+  { a: 'GA',    d: 'General availability' },
+  { a: 'SaaS',  d: 'Software as a service' },
+  { a: 'PPAC',  d: 'Power Platform admin center' },
+  { a: 'WCAG',  d: 'Web Content Accessibility Guidelines' },
+];

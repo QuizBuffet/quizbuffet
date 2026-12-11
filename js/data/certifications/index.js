@@ -877,6 +877,34 @@ export const certifications = [
     ]
   },
   {
+    "slug": "microsoft-ab-900",
+    "name": "Microsoft 365 Copilot and Agent Administration Fundamentals",
+    "code": "AB-900",
+    "vendor": "Microsoft",
+    "category": "Cloud",
+    "tagline": "Entry-level Microsoft 365 admin skills for Copilot, agents, security, and data governance",
+    "domains": [
+      {
+        "slug": "microsoft-365-core-features",
+        "name": "Identify the core features and objects of Microsoft 365 services",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "data-protection-and-governance",
+        "name": "Understand data protection and governance tasks for Microsoft 365 and Copilot",
+        "number": "2.0",
+        "weight": 39
+      },
+      {
+        "slug": "copilot-and-agent-administration",
+        "name": "Perform basic administrative tasks for Copilot and agents",
+        "number": "3.0",
+        "weight": 28
+      }
+    ]
+  },
+  {
     "slug": "isc2-cissp",
     "name": "Certified Information Systems Security Professional",
     "code": "CISSP",

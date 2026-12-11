@@ -25,7 +25,7 @@ export const order = [
   'aws-advanced-networking-specialty',
   'aws-solutions-architect-professional',
   'microsoft-az-900',
-  'microsoft-az-104','microsoft-ab-900',
+  'microsoft-az-104','microsoft-ab-900','microsoft-pl-900',
   'isc2-cissp',
   'itil-foundation',
   'osha-10-construction',

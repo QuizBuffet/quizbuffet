@@ -905,6 +905,46 @@ export const certifications = [
     ]
   },
   {
+    "slug": "microsoft-pl-900",
+    "name": "Microsoft Power Platform Fundamentals",
+    "code": "PL-900",
+    "vendor": "Microsoft",
+    "category": "Cloud",
+    "tagline": "Entry-level Power Apps, Power Automate, Dataverse, and Copilot Studio skills",
+    "domains": [
+      {
+        "slug": "business-value",
+        "name": "Describe the business value of Microsoft Power Platform",
+        "number": "1.0",
+        "weight": 8
+      },
+      {
+        "slug": "power-platform-environment",
+        "name": "Manage the Microsoft Power Platform environment",
+        "number": "2.0",
+        "weight": 23
+      },
+      {
+        "slug": "power-apps",
+        "name": "Demonstrate the capabilities of Power Apps",
+        "number": "3.0",
+        "weight": 23
+      },
+      {
+        "slug": "power-automate",
+        "name": "Demonstrate the capabilities of Power Automate",
+        "number": "4.0",
+        "weight": 23
+      },
+      {
+        "slug": "copilot-studio-agents",
+        "name": "Describe features and capabilities of agents in Microsoft Copilot Studio",
+        "number": "5.0",
+        "weight": 23
+      }
+    ]
+  },
+  {
     "slug": "isc2-cissp",
     "name": "Certified Information Systems Security Professional",
     "code": "CISSP",

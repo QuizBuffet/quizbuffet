@@ -108,3 +108,12 @@ Details the blueprint does not state (how Complete the Words gaps are formed, th
 - Correct-answer letters shuffled, about a quarter each, no letter more than 3 in a row. The correct option is not reliably the longest or shortest. No answer-shape giveaways. No "always"/"never" giveaways.
 - No em or en dashes. No emojis. Neutral wording about people where a pronoun is not needed.
 - Explanations are final text shown to users: say why the key is right and why each distractor is wrong, with no checking notes.
+
+## Teaching voice (owner direction)
+
+The practice test should teach like the best professor a test-taker ever had. That lives in the review, not in the questions:
+
+- Every explanation teaches the skill, not just the answer: what in the text or audio proves the key, the trap each distractor sets and why it tempts, and where it helps, one short habit to carry into the real test ("check which noun 'it' points back to before choosing").
+- Plain, direct, encouraging, second person. No lecturing, no filler, no praise for its own sake.
+- `complete-words` `note`, `build-sentence` `explanation`, and the writing and speaking `checklist` and `tips` name the grammar or reading pattern at work (for example "embedded questions keep statement word order").
+- Model answers for writing and speaking are followed by two or three sentences on what makes them strong, in a `why` field next to `model`.

@@ -8,5 +8,6 @@ export const certFull = {
       "label": "Shop SC-900 Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=sc-900+microsoft+security+compliance+identity&tag=0003aa-20"
     }
-  ]
+  ],
+  "udemyCourseUrl": "https://www.udemy.com/course/sc900-azure/"
 };

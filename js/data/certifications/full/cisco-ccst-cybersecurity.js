@@ -8,5 +8,6 @@ export const certFull = {
       "label": "Shop CCST Cybersecurity Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=cisco+ccst+cybersecurity+100-160&tag=0003aa-20"
     }
-  ]
+  ],
+  "udemyCourseUrl": "https://www.udemy.com/course/cisco-certified-support-technician-ccst-cybersecurity-t/"
 };

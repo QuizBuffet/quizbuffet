@@ -19,7 +19,7 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/cissp-domain-1-2/",
+  "udemyCourseUrl": "https://www.udemy.com/course/isc2-cissp-full-course-practice-exam/",
   "extraUdemyCourses": [
     {
       "label": "CISSP Domains 3-4 (Architecture & Network Security)",

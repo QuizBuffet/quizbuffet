@@ -5,5 +5,5 @@ export function toeflJumboHtml() {
           <p class="tf-kicker">English test prep</p>
           <p class="tf-title">Free full-length TOEFL iBT practice test</p>
           <p class="tf-note">The 2026 format: all four sections and 120 items, with explanations that teach you why each answer is right.</p>
-          <a class="tf-btn" href="/toefl/">Take the TOEFL practice test</a>`;
+          <a class="cert-hero-cta cert-hero-cta-primary" href="/toefl/">Take the TOEFL practice test <span aria-hidden="true">→</span></a>`;
 }

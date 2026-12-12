@@ -54,7 +54,7 @@ export function buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHt
       <p>${htmlEscape(a)}</p>`).join('');
   const body = `
     <section class="cs-about">
-      <p><a class="toefl-btn toefl-btn-main" href="/toefl/practice-test/" style="display:inline-block;text-decoration:none">Start the practice test</a></p>
+      <p><a class="cert-hero-cta cert-hero-cta-primary" href="/toefl/practice-test/">Start the practice test <span aria-hidden="true">→</span></a></p>
       <h2>What the 2026 TOEFL iBT looks like</h2>
       <p>Since January 21, 2026, the TOEFL iBT has four sections taken in this order: Reading, Listening, Writing, and Speaking. Most tasks are short and practical, such as filling in the missing letters of words in a paragraph, answering questions about an email or a notice, choosing the best reply to something you hear, putting word groups in order to build a sentence, writing a short email, and repeating sentences out loud.</p>
       <p>This practice test follows that structure at full length: 120 items in about 90 minutes.</p>

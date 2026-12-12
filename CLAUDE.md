@@ -269,7 +269,7 @@ Only after every check passes is the cert deploy-ready.
 
 | Command | What it does |
 |---|---|
-| `npm start` | Local static server (note: `npx serve -s .` SPA-fallback mode serves `index.html`'s bytes for every path, which is fine for testing client-side routing/rendering but means you cannot verify a specific generated file's own `<head>` tags this way — use `npx serve .` (no `-s`) or `curl` a literal path instead, matching how GitHub Pages actually serves files) |
+| `npm start` | Local static server (`npx serve .`, no `-s`): serves each generated file as GitHub Pages does and falls back to `404.html` for unknown paths. Do not add `-s`: SPA-fallback mode returns `index.html`'s bytes for every path, so `/toefl/`, `/about/` and other static pages reload in a loop between the home page and an unstyled page |
 | `npm run build:certs` | Regenerates `js/data/certifications/index.js` (light) and `js/data/certifications/full/<slug>.js` (heavy, one per cert) from the per-cert metadata files |
 | `npm run build:css` | Minifies `css/style.css` → `css/style.min.css` (the file the site actually serves) |
 | `npm run build:seo` | Runs `build:certs` + `build:css`, then regenerates per-cert HTML, per-domain HTML, OG PNGs, sitemap, feed, llms.txt, `data/build.json` (SW version + build date for the footer stamp), and `data/counts.json` |
@@ -300,6 +300,32 @@ The whole block (both `gtag('consent','default',...)` calls, the `qb_consent` re
 4. `404.html` — gets the same **region-split consent-default block** (so consent state is consistent even if a visitor lands on a 404 first), but deliberately **not** the Ads `config`/conversion-event lines — an error page is not a conversion point.
 
 The banner UI is `js/components/consent/renderConsent.js` (shown only where `needsConsent()` judges the visitor to be in the EEA/UK/CH, by timezone and browser language; elsewhere the head grants analytics and ad measurement by default and no banner renders), rendered from `js/app.js`'s idle callback. Accept → `gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'})` + `localStorage.qb_consent='granted'`; Decline → stays at whatever the region-based default already was (EEA/UK: denied; elsewhere: ad consent and analytics are already granted by default and no banner renders). **The banner's Accept action never grants `ad_personalization`** — only `analytics_storage`, `ad_storage`, and `ad_user_data`. Outside the EEA/UK, `ad_personalization` is granted by the region-split *default* (same as `ad_storage`/`ad_user_data`, per the region-split above); inside the EEA/UK it stays denied permanently, banner or no banner, unless a future change explicitly decides otherwise. Net effect: nothing on this site is currently used to build remarketing or personalized-ad audiences for EEA/UK visitors. `/privacy/` is the policy page (footer-linked; registered in `buildSitemap()` so it survives `build:seo`) and has a "reset cookie choice" control that also revokes `ad_storage`/`ad_user_data` immediately (not just on next load). If you add a new hand-built top-level page that loads gtag, copy `buildConsentGtagBlock()`'s output verbatim (and decide, as with `404.html`, whether it should carry the Ads config/conversion lines).
+
+---
+
+## Languages (one file per language, never an un-updated page)
+
+Every string a visitor reads lives in a dictionary, one file per language: `js/i18n/en.js` is the source, and each other language is exactly one file beside it (`js/i18n/fr.js`, ...) with the same keys. Adding a language means adding one file. How it works, how to add a language, and how a cert declares its `lang`/`country` are in [docs/I18N.md](docs/I18N.md).
+
+`data/i18n-lock.json` records, for every language and key, a hash of the English text that translation was made from. That is how the repo knows a translation is out of date, so **never hand-edit the lock**.
+
+Rules, every time visitor-facing wording changes:
+
+1. **Change `en.js` first, then every other language file in the same commit.** Never hard-code a visitor-facing string in a component or in `build-seo.mjs`; add a key.
+2. **Run `npm run check:i18n`.** It fails, naming the language and key, when a key is missing from any language, when a template's variables or plural forms differ, when the English changed and a translation was not revisited, or when a value contains an em or en dash.
+3. **After actually updating a language's translations, run `node scripts/check-i18n.mjs --accept <lang>`** (or `--accept <lang>:key1,key2`) to record them as current. Never run `--accept` to silence the check without revisiting the translation; that is exactly the un-updated page this section exists to prevent.
+4. **Then `npm run build:seo`**, so every page in every language is regenerated from the updated dictionaries, and `npm run audit`.
+5. If you cannot write a translation you trust, do not ship the English change: say so and stop. A page that mixes languages, or a translated page that says something the English no longer says, is worse than a late change.
+
+Do not report a wording change done until `check:i18n` passes with no stale keys in any language.
+
+How to use the dictionaries:
+
+- Read strings with `t(key, vars)` from `js/i18n/t.js`. Values are whole sentences with `{named}` variables; never join translated fragments. Plurals are `{ one, other }` entries chosen on `vars.count`. Format numbers, percentages, and dates with `fmtNum`, `fmtPct`, `fmtDate`, not `toLocaleString`.
+- A cert declares `lang` (BCP 47, default `'en'`) and `country` (ISO 3166 alpha-2, optional) in its metadata. Locale is `lang-country` (`fr-CD`), falling back to `lang`. A cert with neither renders exactly as before.
+- Language files: no em or en dashes, no emojis, formal address. French uses a narrow no-break space before `: ; ! ? %` and inside guillemets. Do not put an eliding article or preposition right before a variable.
+- A non-English cert's metadata, acronyms, services, and questions are written natively in that language against the official programme of that country's exam. Never translate English items. The `difficulty` field stays one of the four English values.
+- **Status:** the dictionaries, lock, and check exist; the pages do not read from them yet (see "What is not wired yet" in docs/I18N.md). Once they do, English pages must stay byte-identical: diff the generated output against a baseline build after any change to how the build uses the dictionaries.
 
 ---
 

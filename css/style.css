@@ -5721,3 +5721,105 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(3px); }
 }
+
+/* ── TOEFL practice test (/toefl/practice-test/, js/toefl/) ─────────────────── */
+#toefl-app { max-width: 860px; margin: 0 auto 40px; font-size: 16px; line-height: 1.6; color: var(--text); }
+.toefl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toefl-panel { margin: 8px 0 20px; }
+.toefl-h { font-size: clamp(18px, 4.4vw, 21px); margin: 18px 0 10px; }
+.toefl-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 15px; }
+.toefl-table th, .toefl-table td { padding: 9px 10px 9px 0; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.toefl-table thead th { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+.toefl-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
+.toefl-btn { min-height: 44px; padding: 10px 18px; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
+.toefl-btn:hover { border-color: var(--text); }
+.toefl-btn-main { background: var(--btn-bg); color: #fff; border-color: var(--btn-bg); }
+.toefl-btn-main:hover { background: var(--btn-hover); }
+.toefl-btn:disabled { opacity: .5; cursor: default; }
+.toefl-link-btn { background: none; border: none; padding: 6px 4px; color: var(--link); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; min-height: 36px; }
+.toefl-muted { color: var(--text-muted); font-size: 14px; }
+.toefl-note { background: var(--featured-bg); border-left: 3px solid var(--featured-border); padding: 10px 12px; font-size: 15px; }
+.toefl-status { font-weight: 600; }
+.toefl-help { color: var(--text-mid); font-size: 15px; }
+.toefl-bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-mid); }
+.toefl-clock { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text); }
+.toefl-clock-low { color: #c0392b; }
+.toefl-nav { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 8px; }
+.toefl-nav .toefl-next { margin-left: auto; }
+.toefl-kind { font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); margin: 16px 0 6px; }
+.toefl-title { font-size: 18px; margin: 0 0 8px; }
+.toefl-split { display: grid; gap: 18px; }
+@media (min-width: 820px) { .toefl-split { grid-template-columns: 1fr 1fr; align-items: start; } .toefl-split .toefl-text { position: sticky; top: 52px; } }
+.toefl-text p { margin: 0 0 10px; }
+.toefl-doc { border: 1px solid var(--border-mid); padding: 12px 14px; background: var(--surface); }
+.toefl-passage { line-height: 2.1; }
+.toefl-gap { font: inherit; font-size: 16px; padding: 0 2px; margin: 0 1px; border: none; border-bottom: 2px solid var(--text-mid); background: var(--subtle); letter-spacing: .08em; }
+.toefl-gap:focus { outline: 2px solid var(--link); background: var(--bg); }
+.toefl-q { border: none; padding: 0; margin: 0 0 18px; }
+.toefl-q legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.toefl-opt { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; border: 1px solid var(--border); margin: 0 0 6px; cursor: pointer; }
+.toefl-opt:has(input:checked) { border-color: var(--text); background: var(--subtle); }
+.toefl-opt input { margin-top: 5px; flex: none; }
+.toefl-audio { margin: 8px 0 18px; }
+.toefl-script p { margin: 0 0 6px; }
+.toefl-who { font-weight: 700; }
+.toefl-context, .toefl-build { font-size: 17px; }
+.toefl-build { line-height: 2.4; }
+.toefl-slot { display: inline-block; width: 70px; height: 1.4em; border-bottom: 2px solid var(--text-mid); vertical-align: middle; }
+.toefl-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.toefl-chunk { min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); font: inherit; font-size: 16px; cursor: pointer; }
+.toefl-chunk-placed { background: var(--subtle); border-color: var(--text); }
+.toefl-points { margin: 4px 0 10px 20px; }
+.toefl-mailhead { border-top: 1px solid var(--border); padding-top: 8px; }
+.toefl-post { border-left: 3px solid var(--border-mid); padding: 4px 0 4px 12px; margin: 10px 0; }
+.toefl-post p { margin: 4px 0 0; }
+.toefl-post-prof { border-left-color: var(--text); }
+.toefl-write-bar { display: flex; justify-content: space-between; font-size: 14px; color: var(--text-mid); margin: 12px 0 4px; }
+.toefl-textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.5; padding: 10px; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); }
+.toefl-textarea[readonly] { background: var(--subtle); }
+.toefl-setting { font-style: italic; color: var(--text-mid); }
+.toefl-said { font-size: 18px; font-weight: 600; }
+.toefl-rec audio, .toefl-rv audio { display: block; width: 100%; max-width: 420px; margin: 6px 0; }
+.toefl-toggle { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.toefl-jump a { margin: 0 2px; }
+.toefl-review { margin-top: 26px; border-top: 2px solid var(--text); }
+.toefl-rv-task { margin: 18px 0 26px; }
+.toefl-rv-h { font-size: 16px; margin: 0 0 8px; }
+.toefl-rv-sub { font-weight: 400; color: var(--text-mid); }
+.toefl-rv { border: 1px solid var(--border); border-left-width: 4px; padding: 12px 14px; margin: 0 0 12px; }
+.toefl-rv-right { border-left-color: var(--accent); }
+.toefl-rv-wrong { border-left-color: #c0392b; }
+.toefl-rv-self { border-left-color: var(--border-mid); }
+.toefl-only-wrong .toefl-rv-right { display: none; }
+.toefl-rv-q { font-weight: 600; margin: 0 0 8px; }
+.toefl-rv-mark { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-right: 6px; color: var(--text-muted); }
+.toefl-rv-right > .toefl-rv-q .toefl-rv-mark { color: var(--accent-text); }
+.toefl-rv-wrong > .toefl-rv-q .toefl-rv-mark { color: #c0392b; }
+.toefl-rv-opts { list-style: none; margin: 0; padding: 0; }
+.toefl-rv-opts li { padding: 8px 10px; margin: 0 0 6px; border: 1px solid var(--border-sub); }
+.toefl-rv-opts li.is-key { background: var(--correct-bg); border-color: var(--accent); }
+.toefl-rv-opts li.is-chosen { background: var(--wrong-bg); border-color: #e0a0a0; }
+.toefl-rv-opt { margin: 0; }
+.toefl-rv-why { margin: 4px 0 0; color: var(--text-mid); font-size: 15px; }
+.toefl-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 6px; border: 1px solid var(--border-mid); margin-left: 4px; white-space: nowrap; }
+.toefl-tag-key { border-color: var(--accent); color: var(--accent-text); }
+.toefl-rv-line { margin: 4px 0; }
+.toefl-rv-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--text-muted); margin: 12px 0 4px; }
+.toefl-rv-text { white-space: pre-wrap; border: 1px solid var(--border); padding: 10px 12px; background: var(--surface); }
+.toefl-rv-model { background: var(--correct-bg); border-color: var(--accent); }
+.toefl-rv-source { margin: 0 0 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); }
+.toefl-rv-source summary { cursor: pointer; color: var(--link); }
+.toefl-checklist { margin: 4px 0 0; padding-left: 4px; list-style: none; }
+.toefl-checklist li { margin: 4px 0; }
+.toefl-g-ok { color: var(--accent-text); font-weight: 700; }
+.toefl-g-bad { color: #c0392b; }
+.toefl-g-key { color: var(--link); font-weight: 700; margin-left: 2px; }
+.toefl-rv-key-legend { font-size: 13px; color: var(--text-muted); }
+.toefl-sections { width: 100%; max-width: 640px; }
+/* Home page TOEFL banner: same size and place as the New Year banner (.ny), permanent, no motion */
+.tf-jumbo { max-width: 760px; margin: 20px auto 0; padding: 22px 20px 22px; text-align: center; border-radius: 18px; border: 1px solid rgba(120, 180, 220, 0.45); background: linear-gradient(135deg, #12324a 0%, #164563 55%, #1d5a7e 100%); color: #e6f1f8; box-shadow: 0 12px 32px rgba(18, 50, 74, 0.28); }
+.tf-kicker { margin: 0 0 4px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9fd0ec; }
+.tf-title { margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; color: #fff; }
+.tf-note { margin: 0 auto 16px; max-width: 560px; font-size: 15px; color: #d4e7f3; }
+.tf-btn { display: inline-block; min-height: 44px; box-sizing: border-box; padding: 11px 22px; border-radius: 999px; background: #fff; color: #12324a; font-weight: 700; text-decoration: none; }
+.tf-btn:hover { background: #e6f1f8; }

@@ -1,6 +1,7 @@
 // Entry point for the home route: wires search input to cert list filter
 import { renderHero } from './renderHero.js';
 import { renderNewYear } from '../../components/newYear/renderNewYear.js';
+import { renderToeflJumbo } from '../../components/toefl/renderToeflJumbo.js';
 import { renderFeatured } from './renderFeatured.js';
 import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
@@ -36,6 +37,7 @@ export async function init() {
 
   renderComingSoonMarquee(comingSoon);
   renderNewYear();
+  renderToeflJumbo();
   const list = filter => renderCertList(certifications, comingSoon, filter);
   renderHero(comingSoon, filter => searchHome(filter, list));
   renderHomeSponsor();

@@ -3,6 +3,8 @@
 //   toefl/practice-test/index.html   short intro plus the #toefl-app mount for js/toefl/
 // Both go through buildStaticPageHtml, so they carry buildConsentGtagBlock() verbatim, the
 // send_page_view:false config, and the data-coming-soon static mode (#seo-static never hidden).
+// eagerJs:false keeps classList.add('js') out of the head (CLAUDE.md #seo-static rule); the test
+// page's initToeflTest adds it after its first real write to #toefl-app.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -82,7 +84,7 @@ export function buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHt
   writeClean(path.join(ROOT, 'toefl', 'index.html'), buildStaticPageHtml({
     url, title, desc, jsonLd: ld, h1: 'Free TOEFL iBT Practice Test (2026 Format)',
     tagline: 'All four sections at full length, 120 items, with explanations that teach. No account, no paywall.',
-    bodyHtml: body, breadcrumbHtml: crumbs('TOEFL'),
+    bodyHtml: body, breadcrumbHtml: crumbs('TOEFL'), eagerJs: false,
   }));
 
   // Practice test page: short static intro, then the app.
@@ -104,6 +106,6 @@ export function buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHt
   writeClean(path.join(ROOT, 'toefl', 'practice-test', 'index.html'), buildStaticPageHtml({
     url: tUrl, title: tTitle, desc: tDesc, jsonLd: tLd, h1: 'TOEFL iBT Practice Test',
     bodyHtml: tBody, breadcrumbHtml: crumbs('<a href="/toefl/">TOEFL</a>', 'Practice test'),
-    afterScripts: '<script type="module" src="/js/toefl/initToeflTest.js"></script>',
+    afterScripts: '<script type="module" src="/js/toefl/initToeflTest.js"></script>', eagerJs: false,
   }));
 }

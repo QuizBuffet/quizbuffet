@@ -1666,7 +1666,7 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
-function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '' }) {
+function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true }) {
   const ogImage = `${SITE}/icons/og/site.png`;
   return `<!DOCTYPE html>
 <html lang="en" data-coming-soon="1">
@@ -1702,7 +1702,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 

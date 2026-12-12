@@ -21,6 +21,8 @@ async function initToeflTest() {
   const active = SECTIONS.find(s => ctx.state.sections[s] && ctx.state.sections[s].status === 'active');
   if (active) renderScreen(ctx, active);
   else renderMenu(ctx);
+  // First real content is in #toefl-app now; mark JS as running (CLAUDE.md #seo-static rule).
+  document.documentElement.classList.add('js');
 }
 
 initToeflTest();

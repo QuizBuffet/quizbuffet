@@ -65,6 +65,7 @@ export function buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHt
       <p>Each section runs on its own countdown, and time running out ends the section, just like the real test. Listening scripts are read aloud by your browser's built-in voice and play once. In Speaking you answer out loud and your browser records you, so you can play your answer back next to a model answer. Your progress and everything you type are saved in your browser, so a refresh does not lose your place.</p>
       <p>When a section ends you get a full review: the answer you chose, the right answer, an explanation for every option, and the listening scripts. Writing and Speaking come with model answers, a note on why each model works, and a checklist to grade your own response.</p>
       <p>The content is written at the top of the real test's range on purpose. If you can handle this, the real test should feel easier.</p>
+      <p>ETS's published blueprint gives only the total time for each section. The 7 minutes for the email, 10 minutes for the academic discussion, and 45 seconds for each interview answer follow current test prep guidance.</p>
     </section>
     <section class="cs-about cert-faq">
       <h2>TOEFL practice test FAQ</h2>${faqHtml}

@@ -81,11 +81,11 @@ Details the blueprint does not state (how Complete the Words gaps are formed, th
 ### speaking.json
 
 ```json
-{"type":"listen-repeat","id":"s1","scenario":"...","sentences":[{"id":"s1a","text":"..."}]}
+{"type":"listen-repeat","id":"s1","scenario":"...","sentences":[{"id":"s1a","text":"...","seconds":8}]}
 {"type":"interview","id":"s2","scenario":"...","questions":[{"id":"s2a","text":"...","seconds":45,"model":"A strong spoken answer, as text.","tips":["..."]}]}
 ```
 
-- `listen-repeat`: 7 sentences on one scenario, rising from about 6 words to about 20, adding clauses as they go.
+- `listen-repeat`: 7 sentences on one scenario, rising from about 6 words to about 20, adding clauses as they go. `seconds` is the time allowed to repeat each sentence (8 to 12, longer for longer sentences).
 - `interview`: 4 questions on one topic, moving from a personal fact to opinion to a harder "why / what if" question.
 
 ## Pages and code (engine owner)

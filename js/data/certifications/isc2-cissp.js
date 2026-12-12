@@ -28,7 +28,7 @@ export const cert = {
     { q: 'Is a free CISSP practice test enough to prepare?',
       a: 'Practice questions are one part of a broader study plan, useful for finding weak domains and getting comfortable with how CISSP phrases scenario-based questions, but most candidates pair them with the official ISC2 study guide or a structured course given the breadth of the exam.' },
   ],
-  udemyCourseUrl: 'https://www.udemy.com/course/cissp-domain-1-2/',
+  udemyCourseUrl: 'https://www.udemy.com/course/isc2-cissp-full-course-practice-exam/',
   extraUdemyCourses: [
     { label: 'CISSP Domains 3-4 (Architecture & Network Security)', url: 'https://www.udemy.com/course/cissp-domain-3-4/' },
     { label: 'CISSP Domains 5-6 (IAM & Security Assessment)',       url: 'https://www.udemy.com/course/cissp-domain-5-6/' },

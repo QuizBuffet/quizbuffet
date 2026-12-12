@@ -20,9 +20,10 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // file that js/pages/certification/initCertification.js and js/components/certPreview/
 // certPreview.js import by slug, mirroring the existing acronyms/services lazy-load pattern.
 const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains'];
-// Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js) or the
+// Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
+// results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.
-const FULL_FIELDS = ['about', 'details', 'officialSources', 'affiliates', 'udemyCourseUrl', 'extraUdemyCourses'];
+const FULL_FIELDS = ['about', 'details', 'officialSources', 'affiliates', 'udemyCourseUrl', 'extraUdemyCourses', 'studyNextLab'];
 // exam, faq, guide, seoName/seoTitle/seoH1/seoDescription are read only by
 // scripts/build-seo.mjs at build time, which imports the per-cert source files directly,
 // so they are never duplicated into a browser-facing bundle at all.

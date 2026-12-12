@@ -6,6 +6,7 @@ import { saveSessionHistory } from '../../storage/saveSessionHistory.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
+import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
   const failedIds = new Set(JSON.parse(sessionStorage.getItem(`qbs_${domainSlug}_failed`) || '[]'));
@@ -52,7 +53,9 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     ${continueBtn}
     ${retakeFailedBtn}
     ${retakePassedBtn}
-    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">← Back</a>`;
+    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">← Back</a>
+    <div id="study-next"></div>`;
+  if (cert) mountStudyNext(document.getElementById('study-next'), cert);
   document.getElementById('answers').innerHTML = '';
   document.getElementById('explanation').innerHTML = '';
 

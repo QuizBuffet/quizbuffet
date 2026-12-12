@@ -656,12 +656,14 @@ function buildCertHtml(cert) {
   const udemyAffs = [{
     label: cert.udemyCourseUrl
       ? `Top-rated ${cert.code} course on Udemy`
-      : `${cert.code} courses on Udemy`,
+      : `${cert.name.replace(/\s*\([^)]*\)$/, '')} courses on Udemy`, // same label as udemyCourseLink.js
     url: udemyForCert(cert),
   }];
   (cert.extraUdemyCourses || []).filter(c => c && c.url && c.label).forEach(c => {
     udemyAffs.push({ label: c.label, url: udemyDeepLink(c.url) });
   });
+  // Optional hands-on lab link (cert.studyNextLab), same order as affiliateLinksHTML.js.
+  if (cert.studyNextLab && cert.studyNextLab.url && cert.studyNextLab.label) udemyAffs.push(cert.studyNextLab);
   const affiliateHtml = [...udemyAffs, ...(cert.affiliates || []).filter(a => a.url)].map(a =>
     `<li><a href="${htmlEscape(a.url)}" rel="nofollow sponsored">${htmlEscape(a.label)}</a></li>`
   ).join('\n          ');

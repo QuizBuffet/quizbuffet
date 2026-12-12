@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'microsoft-sc-900',
+  udemyCourseUrl: 'https://www.udemy.com/course/sc900-azure/',
   name: 'Microsoft Security, Compliance, and Identity Fundamentals',
   seoName: 'SC-900 Security, Compliance, and Identity',
   code: 'SC-900',

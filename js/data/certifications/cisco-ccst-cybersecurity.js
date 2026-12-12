@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'cisco-ccst-cybersecurity',
+  udemyCourseUrl: 'https://www.udemy.com/course/cisco-certified-support-technician-ccst-cybersecurity-t/',
   name: 'Cisco Certified Support Technician Cybersecurity',
   seoName: 'Cisco CCST Cybersecurity',
   code: '100-160',

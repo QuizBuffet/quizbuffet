@@ -2,7 +2,7 @@
 import { refresh } from '../../router/hashRouter.js';
 import { resetDomain } from '../../storage/resetDomain.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
-import { affiliateLinksHTML } from '../../components/affiliates/affiliateLinksHTML.js';
+import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
@@ -33,7 +33,8 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     ${retakePassedBtn}
     <button class="next-btn" id="start-fresh" style="margin-top:8px">Start Fresh</button>
     <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">← Back</a>
-    ${affiliateLinksHTML(certMeta)}`;
+    <div id="study-next"></div>`;
+  if (certMeta) mountStudyNext(document.getElementById('study-next'), certMeta.slug);
   document.getElementById('answers').innerHTML = '';
   document.getElementById('explanation').innerHTML = '';
 

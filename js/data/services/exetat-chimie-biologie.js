@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Mole', d: "Unité de quantité de matière, environ 6,02·10²³ entités" },
+  { a: 'Masse molaire', d: "Masse d'une mole d'une substance, en g/mol" },
+  { a: 'Liaison covalente', d: "Mise en commun d'électrons entre deux atomes" },
+  { a: 'Oxydoréduction', d: "Réaction où des électrons passent d'un réducteur à un oxydant" },
+  { a: 'Alcane', d: "Hydrocarbure saturé de formule générale CₙH₂ₙ₊₂" },
+  { a: 'Groupe fonctionnel', d: "Groupe d'atomes qui donne à une molécule organique ses propriétés, par exemple -OH ou -COOH" },
+  { a: 'Concentration molaire', d: 'Quantité de soluté par litre de solution, en mol/L' },
+  { a: 'Titrage', d: "Dosage d'une solution par une autre de concentration connue" },
+  { a: 'Mitose', d: 'Division cellulaire qui donne deux cellules identiques à la cellule mère' },
+  { a: 'Méiose', d: 'Division qui produit les gamètes, avec la moitié des chromosomes' },
+  { a: 'Photosynthèse', d: "Fabrication de matière organique par les plantes à partir de CO₂, d'eau et de lumière" },
+  { a: 'Allèle', d: "Version d'un gène" },
+  { a: 'Sélection naturelle', d: 'Survie et reproduction plus fréquentes des individus les mieux adaptés' },
+  { a: 'Écosystème', d: "Ensemble formé par un milieu et les êtres vivants qui l'habitent" },
+  { a: 'Roche sédimentaire', d: 'Roche formée par le dépôt et la consolidation de sédiments' },
+];

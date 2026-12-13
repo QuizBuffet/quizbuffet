@@ -6,6 +6,7 @@ import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { fmtPct } from '../../i18n/fmtPct.js';
 import { fmtDate } from '../../i18n/fmtDate.js';
+import { flagHTML } from '../../components/flag/flagHTML.js';
 
 // "Last updated" byline: emits ISO date for <time datetime> attribute and a
 // human-readable display version. Both represent the same day so Google's byline
@@ -63,7 +64,7 @@ export function renderCertHeader(cert, totalQ) {
     <section class="cert-hero">
       <div class="cert-hero-main">
         <div class="cert-hero-vendor">${cert.vendor}</div>
-        <h1 class="cert-hero-title">${cert.name}</h1>
+        <h1 class="cert-hero-title">${flagHTML(cert.country)}${cert.name}</h1>
         <div class="cert-hero-meta">
           <span class="cert-hero-code">${cert.code}</span>
           ${cert.tagline ? `<span class="cert-hero-tagline">${cert.tagline}</span>` : ''}

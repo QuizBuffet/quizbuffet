@@ -16,6 +16,7 @@ import { fmtPct } from '../js/i18n/fmtPct.js';
 import { fmtDate } from '../js/i18n/fmtDate.js';
 import { ogLocale } from '../js/i18n/ogLocale.js';
 import { certLocale } from '../js/i18n/certLocale.js';
+import { flagHTML } from '../js/components/flag/flagHTML.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://quizbuffet.com';
@@ -792,7 +793,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
-      <h1>${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: htmlEscape(cert.code) })}</h1>
+      <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: htmlEscape(cert.code) })}</h1>
       <p>${T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: htmlEscape(cert.code) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
@@ -1140,7 +1141,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; <a href="/${cert.slug}/">${htmlEscape(cert.name)}</a> &rsaquo; ${htmlEscape(domain.name)}</nav>
-      <h1>${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: htmlEscape(cert.code) })}</h1>
+      <h1>${flagHTML(cert.country, certLang(cert))}${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: htmlEscape(cert.code) })}</h1>
       ${cert.domains.length > 1 ? `<nav class="seo-domain-pills" aria-label="${T('seo.domain.pillsAria', { code: htmlEscape(cert.code) })}">
           ${domainPillsHtml}
       </nav>` : ''}

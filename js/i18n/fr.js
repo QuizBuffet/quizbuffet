@@ -11,6 +11,8 @@ export default {
   'common.backToAllCerts': '← Retour à toutes les certifications',
   'common.weightOfExam': '{pct} de l’examen',
   'common.comingSoon': 'Bientôt disponible',
+  // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
+  'country.CD': 'RD Congo',
   'common.udemyTopRated': 'Cours {code} le mieux noté sur Udemy',
   'common.udemyCourses': 'Cours {name} sur Udemy',
   'common.affiliateDisclosure': 'Liens affiliés\u202f: nous pouvons percevoir une petite commission, sans frais supplémentaires pour vous.',

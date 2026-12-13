@@ -3,6 +3,7 @@ import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/lo
 import { attachCertPreview } from '../../components/certPreview/certPreview.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
+import { flagHTML } from '../../components/flag/flagHTML.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';
@@ -31,7 +32,7 @@ function renderLiveCard(c) {
   return `
     <a href="/${c.slug}/" class="cert-card" data-cert-item="${c.slug}" data-cat="${cat}">
       <div class="cert-card-col cert-card-col-l">
-        <div class="cert-card-name">${c.name}</div>
+        <div class="cert-card-name">${flagHTML(c.country)}${c.name}</div>
         <div class="cert-card-meta">${c.code}${c.vendor ? ` · ${c.vendor}` : ''}</div>
         <div class="cert-card-salary" data-salary="${c.slug}"></div>
       </div>

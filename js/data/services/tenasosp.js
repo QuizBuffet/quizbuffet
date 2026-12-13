@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Nombres et opérations',   d: 'Entiers naturels et relatifs, décimaux, fractions, puissances, divisibilité, nombres premiers' },
+  { a: 'Proportionnalité',        d: 'Règle de trois, pourcentages, échelles' },
+  { a: 'Calcul littéral',         d: 'Expressions littérales, factorisation, identités remarquables, équations du premier degré' },
+  { a: 'Géométrie',               d: 'Droites, angles, triangles, quadrilatères, cercles, aires et volumes' },
+  { a: 'Statistique',             d: 'Tableaux, diagrammes, moyennes' },
+  { a: 'Cellule et monde vivant', d: 'Microscope, cellule, tissu, organe, appareil, organisme' },
+  { a: 'Plantes',                 d: 'Racine, tige, feuille, fleur, fruit, graine, nutrition et classification des végétaux' },
+  { a: 'Corps humain',            d: 'Squelette, muscles, nutrition, hygiène' },
+  { a: 'Animaux',                 d: 'Invertébrés, insectes, vertébrés et leur classification' },
+  { a: 'Matière',                 d: 'États physiques, corps purs et mélanges, eau, air, combustion' },
+  { a: 'Grandeurs et mesures',    d: 'Longueur, masse, temps, température, surface, volume, vitesse' },
+  { a: 'Électricité',             d: 'Électrisation, circuit, matériel, effets du courant, sécurité' },
+  { a: 'Forces et machines',      d: 'Force, poids, équilibre, leviers, poulies' },
+  { a: 'Technologie',             d: "Construction d'une maison, conservation des aliments, vêtements, métiers et outils" },
+  { a: 'Informatique',            d: 'Ordinateur, Windows, fichiers, Internet, messagerie, Word, Excel' },
+];

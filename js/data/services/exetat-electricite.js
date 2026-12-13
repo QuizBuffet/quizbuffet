@@ -1,0 +1,17 @@
+export const services = [
+  { a: "Loi d'Ohm", d: "Relation U = R·I entre la tension, la résistance et l'intensité" },
+  { a: 'Lois de Kirchhoff', d: "Lois des nœuds et des mailles pour calculer les courants et les tensions d'un réseau" },
+  { a: 'Induction électromagnétique', d: "Apparition d'une f.é.m. dans un conducteur soumis à un flux magnétique variable" },
+  { a: 'Valeur efficace', d: 'Valeur du courant continu qui produirait le même effet thermique que le courant alternatif' },
+  { a: 'Facteur de puissance', d: 'Rapport entre la puissance active et la puissance apparente (cos φ)' },
+  { a: 'Puissance réactive', d: 'Puissance échangée par les bobines et les condensateurs, en voltampères réactifs (var)' },
+  { a: 'Montage étoile', d: "Couplage triphasé où chaque enroulement est relié entre une phase et le neutre" },
+  { a: 'Montage triangle', d: 'Couplage triphasé où chaque enroulement est relié entre deux phases' },
+  { a: 'Transformateur', d: "Machine statique qui modifie la tension et l'intensité d'un courant alternatif" },
+  { a: 'Moteur asynchrone', d: "Moteur à courant alternatif dont le rotor tourne un peu moins vite que le champ tournant" },
+  { a: 'Glissement', d: "Écart relatif entre la vitesse du champ tournant et celle du rotor d'un moteur asynchrone" },
+  { a: 'Disjoncteur', d: 'Appareil qui coupe automatiquement un circuit en cas de surcharge ou de court-circuit' },
+  { a: 'Mise à la terre', d: "Liaison des masses métalliques à la terre pour protéger les personnes" },
+  { a: 'Multimètre', d: "Appareil qui mesure la tension, l'intensité et la résistance" },
+  { a: 'Diode', d: "Composant qui laisse passer le courant dans un seul sens" },
+];

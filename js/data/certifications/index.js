@@ -4001,5 +4001,42 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "tenasosp",
+    "name": "TENASOSP : Test national de sélection et d'orientation scolaire et professionnelle",
+    "code": "TENASOSP",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour la 7e et la 8e année de l'Éducation de base en RD Congo : mathématiques, sciences de la vie et de la Terre, sciences physiques, technologie et informatique",
+    "domains": [
+      {
+        "slug": "mathematiques",
+        "name": "Mathématiques",
+        "weight": 30
+      },
+      {
+        "slug": "sciences-de-la-vie-et-de-la-terre",
+        "name": "Sciences de la vie et de la Terre",
+        "weight": 24
+      },
+      {
+        "slug": "sciences-physiques",
+        "name": "Sciences physiques",
+        "weight": 22
+      },
+      {
+        "slug": "technologie",
+        "name": "Technologie",
+        "weight": 12
+      },
+      {
+        "slug": "informatique",
+        "name": "Technologies de l'information et de la communication",
+        "weight": 12
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

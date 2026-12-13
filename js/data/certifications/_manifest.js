@@ -98,4 +98,5 @@ export const order = [
   'exetat',
   'exetat-pedagogie-generale',
   'exetat-chimie-biologie',
+  'exetat-math-physique',
 ];

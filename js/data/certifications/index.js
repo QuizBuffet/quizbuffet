@@ -4211,5 +4211,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-petrochimie",
+    "name": "EXETAT : Pétrochimie",
+    "code": "EXETAT-PC",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Pétrochimie de l'Examen d'État en RD Congo : géologie pétrolière, forage et production, raffinage, polymères, laboratoire et sécurité",
+    "domains": [
+      {
+        "slug": "geologie-petroliere",
+        "name": "Géologie pétrolière",
+        "weight": 18
+      },
+      {
+        "slug": "exploration-forage-et-production",
+        "name": "Exploration, forage et production",
+        "weight": 20
+      },
+      {
+        "slug": "raffinage-et-produits-petroliers",
+        "name": "Raffinage et produits pétroliers",
+        "weight": 25
+      },
+      {
+        "slug": "petrochimie-et-polymeres",
+        "name": "Pétrochimie et polymères",
+        "weight": 15
+      },
+      {
+        "slug": "laboratoire-de-chimie",
+        "name": "Laboratoire de chimie",
+        "weight": 12
+      },
+      {
+        "slug": "hydraulique-securite-et-environnement",
+        "name": "Hydraulique, sécurité et environnement",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

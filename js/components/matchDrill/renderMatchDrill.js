@@ -1,5 +1,7 @@
 // Generic matching game: pick N items, show N + EXTRA choices (definitions/purposes).
 // Used by both Acronym Match and Service Match. Each item is {a, d}: term and what to match it to.
+import { t } from '../../i18n/t.js';
+
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -10,6 +12,7 @@ function shuffle(arr) {
 
 const ROUND = 5;
 const EXTRA = 5;
+const HINT_KEYS = { acronym: 'drill.hintAcronym', service: 'drill.hintService', term: 'drill.hintTerm' };
 
 // Lazy-init shared AudioContext. iOS Safari requires the first node to be created
 // inside a user-gesture handler, which is the case here (every play() is inside a click).
@@ -80,6 +83,9 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
   let selected = null;
   let wrongThisRound = 0;
   let score = { rounds: 0, perfect: 0 };
+  const hintKey = HINT_KEYS[hintNoun] || HINT_KEYS.term;
+  const leftHint = () => t(hintKey, { count: ROUND - matched.size });
+  const pickedHint = () => t('drill.matchHint', { term: targets[selected].a });
 
   function loadRound() {
     if (poolIdx + ROUND > pool.length) { shuffle(pool); poolIdx = 0; }
@@ -103,16 +109,13 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
     if (done) {
       return `
         <div class="acr-wrap">
-          <p class="acr-result">${wrongThisRound === 0 ? '★ Perfect round!' : '✓ Round complete'}</p>
-          <p class="acr-score-line">${score.perfect} perfect · ${score.rounds} round${score.rounds !== 1 ? 's' : ''}</p>
-          <button class="random-btn" data-next>Next round →</button>
+          <p class="acr-result">${wrongThisRound === 0 ? t('drill.perfect') : t('drill.complete')}</p>
+          <p class="acr-score-line">${t('drill.perfectCount', { count: score.perfect })} · ${t('drill.roundCount', { count: score.rounds })}</p>
+          <button class="random-btn" data-next>${t('drill.next')}</button>
         </div>`;
     }
 
-    const remaining = ROUND - matched.size;
-    const hint = selected !== null
-      ? `Match <strong>${targets[selected].a}</strong>: choose its match below`
-      : `${remaining} left · tap a ${hintNoun}, then its match`;
+    const hint = selected !== null ? pickedHint() : leftHint();
 
     const termBtns = targets.map((t, i) => {
       const cls = matched.has(i) ? ' matched' : selected === i ? ' selected' : '';
@@ -145,9 +148,7 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
         el.querySelectorAll('.acr-term').forEach(b => {
           b.classList.toggle('selected', parseInt(b.dataset.i) === selected && !matched.has(parseInt(b.dataset.i)));
         });
-        el.querySelector('.acr-hint').innerHTML = selected !== null
-          ? `Match <strong>${targets[selected].a}</strong>: choose its match below`
-          : `${ROUND - matched.size} left · tap a ${hintNoun}, then its match`;
+        el.querySelector('.acr-hint').innerHTML = selected !== null ? pickedHint() : leftHint();
       });
     });
 
@@ -171,8 +172,7 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
             if (wrongThisRound === 0) score.perfect++;
             render();
           } else {
-            el.querySelector('.acr-hint').innerHTML =
-              `${ROUND - matched.size} left · tap a ${hintNoun}, then its match`;
+            el.querySelector('.acr-hint').innerHTML = leftHint();
           }
         } else {
           playWrong(soundProfile);

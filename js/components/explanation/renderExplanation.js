@@ -1,5 +1,6 @@
 // Shows why each answer is correct or wrong after the user submits an answer
 import { formatQuizText } from '../../utils/formatQuizText.js';
+import { t } from '../../i18n/t.js';
 
 export function renderExplanation(question, onNext) {
   const items = question.answers.map(a => {
@@ -13,13 +14,13 @@ export function renderExplanation(question, onNext) {
       </div>`;
   }).join('');
 
-  const subject = encodeURIComponent(`QuizBuffet - Question report: ${question.id}`);
-  const body    = encodeURIComponent(`Question ID: ${question.id}\n\nIssue:\n`);
-  const report  = `<a class="report-link" href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">Report this question</a>`;
+  const subject = encodeURIComponent(t('quiz.reportSubject', { id: question.id }));
+  const body    = encodeURIComponent(t('quiz.reportBody', { id: question.id }));
+  const report  = `<a class="report-link" href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">${t('quiz.report')}</a>`;
 
   const el = document.getElementById('explanation');
   el.innerHTML =
-    `<button class="next-btn" id="next-btn">Next Question →</button>
+    `<button class="next-btn" id="next-btn">${t('quiz.next')}</button>
      <div class="explanation">${items}</div>
      ${report}`;
 

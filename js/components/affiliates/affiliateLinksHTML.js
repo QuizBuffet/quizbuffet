@@ -3,6 +3,7 @@ import { udemyDeepLink } from './udemyDeepLink.js';
 import { udemyCourseLink } from './udemyCourseLink.js';
 import { labLink } from './labLink.js';
 import { studyLinkHTML } from './studyLinkHTML.js';
+import { t } from '../../i18n/t.js';
 
 export function affiliateLinksHTML(cert) {
   if (!cert) return '';
@@ -12,10 +13,10 @@ export function affiliateLinksHTML(cert) {
 
   return `
     <div class="affiliate-section">
-      <div class="affiliate-title">Recommended Study Resources</div>
+      <div class="affiliate-title">${t('aff.title')}</div>
       <div class="affiliate-links">
         ${links.map(studyLinkHTML).join('')}
       </div>
-      <p class="affiliate-disclosure">Affiliate links: we may earn a small commission at no extra cost to you.</p>
+      <p class="affiliate-disclosure">${t('common.affiliateDisclosure')}</p>
     </div>`;
 }

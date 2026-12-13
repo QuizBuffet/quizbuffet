@@ -1,6 +1,7 @@
 import { getFlaggedQuestions } from '../../storage/getFlaggedQuestions.js';
 import { toggleFlag } from '../../storage/toggleFlag.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
+import { t } from '../../i18n/t.js';
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,9 +13,10 @@ function codeBlock(code) {
 
 export function renderQuestion(question, onAnswer, storageKey) {
   const diff = question.difficulty || '';
-  const badge       = diff ? `<span class="badge-difficulty badge-${diff}">${diff}</span>` : '';
+  const diffLabel   = ['easy', 'medium', 'medium-hard', 'hard'].includes(diff) ? t(`difficulty.${diff}`) : diff;
+  const badge       = diff ? `<span class="badge-difficulty badge-${diff}">${diffLabel}</span>` : '';
   const domainBadge = question._domainName ? `<span class="badge-domain">${question._domainName}</span>` : '';
-  const objBadge    = question.objective   ? `<span class="badge-objective">Obj. ${question.objective}</span>` : '';
+  const objBadge    = question.objective   ? `<span class="badge-objective">${t('quiz.objective', { objective: question.objective })}</span>` : '';
   const flagged = storageKey && getFlaggedQuestions(storageKey).includes(question.id);
 
   document.getElementById('question').innerHTML =
@@ -22,14 +24,14 @@ export function renderQuestion(question, onAnswer, storageKey) {
       <div class="question-badges">${domainBadge}${objBadge}${badge}</div>
       <div class="question-header-right">
         <span class="question-id">#${question.id}</span>
-        <button class="flag-btn${flagged ? ' flagged' : ''}" id="flag-btn" title="Flag for review" aria-label="${flagged ? 'Unflag question' : 'Flag question for review'}" aria-pressed="${flagged}">&#9873;</button>
+        <button class="flag-btn${flagged ? ' flagged' : ''}" id="flag-btn" title="${t('quiz.flagTitle')}" aria-label="${flagged ? t('quiz.unflagAria') : t('quiz.flagAria')}" aria-pressed="${flagged}">&#9873;</button>
       </div>
     </div>
     <p class="question-text">${formatQuizText(question.text)}</p>
     ${codeBlock(question.code)}`;
 
   document.getElementById('answers').innerHTML = question.answers
-    .map(a => `<button class="answer-btn" data-id="${a.id}" aria-label="Answer ${a.id.toUpperCase()}: ${escapeHtml(a.text)}">
+    .map(a => `<button class="answer-btn" data-id="${a.id}" aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: escapeHtml(a.text) })}">
       <span>${a.id.toUpperCase()}. ${formatQuizText(a.text)}${a.code ? `<pre class="q-code q-code-answer">${escapeHtml(a.code)}</pre>` : ''}</span>
       <kbd class="answer-key">${a.id.toUpperCase()}</kbd>
     </button>`)
@@ -44,7 +46,7 @@ export function renderQuestion(question, onAnswer, storageKey) {
       const nowFlagged = toggleFlag(storageKey, question.id);
       const btn = document.getElementById('flag-btn');
       btn.classList.toggle('flagged', nowFlagged);
-      btn.setAttribute('aria-label', nowFlagged ? 'Unflag question' : 'Flag question for review');
+      btn.setAttribute('aria-label', nowFlagged ? t('quiz.unflagAria') : t('quiz.flagAria'));
       btn.setAttribute('aria-pressed', nowFlagged);
     });
   }

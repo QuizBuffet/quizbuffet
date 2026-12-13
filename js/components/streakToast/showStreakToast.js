@@ -1,31 +1,19 @@
-function correctMessage(n) {
-  if (n === 5)  return "5 in a row. You're locked in.";
-  if (n === 10) return "10 straight. This is mastery.";
-  if (n === 15) return "15 in a row. You're built different.";
-  if (n === 20) return "20 correct. Absolute focus.";
-  if (n === 25) return "25 in a row. The exam has no chance.";
-  if (n === 30) return "30 straight. Dedication personified.";
-  if (n === 35) return "35 in a row. Unstoppable.";
-  if (n === 40) return "40 correct. That's legendary.";
-  if (n === 50) return "50 in a row. You ARE the exam.";
-  if (n % 10 === 0) return `${n} in a row. Unstoppable.`;
-  return `${n} in a row. Keep pushing.`;
-}
+import { t } from '../../i18n/t.js';
 
-function wrongMessage(n) {
-  if (n === 5)  return "Tough stretch. Slow down and read carefully.";
-  if (n === 10) return "Take a breath. Re-read the explanations.";
-  if (n === 15) return "Hard ones now = easy ones on exam day.";
-  if (n === 20) return "These are making you stronger. Stay in it.";
-  if (n === 25) return "Step back: understanding beats memorization.";
-  if (n % 10 === 0) return `${n} wrong in a row. Every wrong answer is information. Use it.`;
-  return `${n} wrong in a row. Don't rush. The answer is in there.`;
+const CORRECT_MILESTONES = [5, 10, 15, 20, 25, 30, 35, 40, 50];
+const WRONG_MILESTONES = [5, 10, 15, 20, 25];
+
+// Fixed lines at the milestones, a tens line, then the generic line (all in js/i18n).
+function streakMessage(n, type) {
+  const fixed = type === 'correct' ? CORRECT_MILESTONES : WRONG_MILESTONES;
+  if (fixed.includes(n)) return t(`streak.${type}.${n}`);
+  return t(`streak.${type}.${n % 10 === 0 ? 'tens' : 'other'}`, { n });
 }
 
 let timer = null;
 
 export function showStreakToast(streak, type) {
-  const msg = type === 'correct' ? correctMessage(streak) : wrongMessage(streak);
+  const msg = streakMessage(streak, type === 'correct' ? 'correct' : 'wrong');
 
   let el = document.getElementById('streak-toast');
   if (!el) {

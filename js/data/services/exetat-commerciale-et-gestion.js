@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Partie double', d: 'Principe selon lequel toute opération est inscrite au débit d\'un compte et au crédit d\'un autre' },
+  { a: 'Bilan', d: "Tableau qui présente, à une date donnée, ce que l'entreprise possède (actif) et ce qu'elle doit (passif)" },
+  { a: 'Compte de résultat', d: "Tableau des charges et des produits d'un exercice, qui donne le bénéfice ou la perte" },
+  { a: 'Journal', d: "Livre où les opérations sont enregistrées dans l'ordre chronologique" },
+  { a: 'Grand livre', d: "Ensemble des comptes de l'entreprise, alimenté à partir du journal" },
+  { a: 'Amortissement', d: "Constatation de la perte de valeur d'une immobilisation due à l'usage ou au temps" },
+  { a: 'Coût de revient', d: "Total des coûts supportés pour produire et vendre un bien" },
+  { a: 'Seuil de rentabilité', d: "Chiffre d'affaires à partir duquel l'entreprise ne fait plus de perte" },
+  { a: 'Intérêt composé', d: "Intérêt calculé sur le capital augmenté des intérêts déjà acquis" },
+  { a: 'Escompte', d: "Avance d'argent par une banque sur un effet de commerce non encore échu, contre une retenue" },
+  { a: 'Loi de l\'offre et de la demande', d: "Le prix s'ajuste pour équilibrer la quantité offerte et la quantité demandée" },
+  { a: 'Inflation', d: 'Hausse générale et durable des prix' },
+  { a: 'Impôt direct', d: "Impôt payé directement par celui qui le supporte, comme l'impôt sur les revenus" },
+  { a: "Budget de l'État", d: "Acte qui prévoit et autorise les recettes et les dépenses de l'État pour une année" },
+  { a: 'Lettre de change', d: "Effet de commerce par lequel un créancier ordonne à son débiteur de payer une somme à une date donnée" },
+];

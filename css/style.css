@@ -5492,19 +5492,6 @@ html, body {
 @keyframes ny-snow-slow { to { background-position: -40px 220px; } }
 @keyframes ny-bulb      { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
 
-/* Christmas lights hanging under the sticky nav on every page (season only) */
-.nav-lights {
-  position: absolute;
-  top: 100%; left: 0; right: 0;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-}
-/* Not over the Coming Soon bar: the home page has its own lights on the banner */
-body:has(#cs-marquee) .nav-lights { display: none; }
-
 /* Christmas lights strung along the top edge of the banner */
 .ny { padding-top: 40px; }
 .ny-lights {

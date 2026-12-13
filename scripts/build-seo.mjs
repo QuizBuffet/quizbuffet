@@ -147,7 +147,12 @@ function writeClean(file, text) {
 
 // Trim a string to <= maxLen, breaking at the last whitespace before the cut.
 // Drops a trailing ellipsis only if we actually trimmed mid-content.
-function clipText(s, maxLen) {
+// Trailing words a clipped snippet must not end on, per language (English is the default).
+const DANGLING = {
+  en: /\s+(?:and|or|but|with|the|a|an|of|to|for|in|on|at|by|so)$/i,
+  fr: /\s+(?:et|ou|mais|avec|sans|le|la|les|de|des|du|à|au|aux|en|pour|par|sur|un|une|dans)$/i,
+};
+function clipText(s, maxLen, lang = 'en') {
   s = String(s).trim();
   if (s.length <= maxLen) return s;
   const cut = s.slice(0, maxLen);
@@ -155,7 +160,7 @@ function clipText(s, maxLen) {
   let out = (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-—]+$/, '').trim();
   // Drop a dangling trailing conjunction/preposition/article so the snippet
   // doesn't read as cut off (e.g. "...instant feedback and").
-  out = out.replace(/\s+(?:and|or|but|with|the|a|an|of|to|for|in|on|at|by|so)$/i, '').trim();
+  out = out.replace(DANGLING[lang] || DANGLING.en, '').trim();
   return out;
 }
 
@@ -587,8 +592,8 @@ function buildCertHtml(cert) {
     ? clipText(cert.seoTitle, 60)
     : clipText(titleTiers.find(t => t.length <= 60) || titleTiers[titleTiers.length - 1], 60);
   const desc = total > 0
-    ? clipText(squash(cert, cert.seoDescription || T('seo.cert.desc', { name: seoName, total: N(total), domains: N(cert.domains.length), code: cert.code })), 155)
-    : clipText(squash(cert, T('seo.cert.descSoon', { name: seoName, domains: N(cert.domains.length) })), 155);
+    ? clipText(squash(cert, cert.seoDescription || T('seo.cert.desc', { name: seoName, total: N(total), domains: N(cert.domains.length), code: cert.code })), 155, certLang(cert))
+    : clipText(squash(cert, T('seo.cert.descSoon', { name: seoName, domains: N(cert.domains.length) })), 155, certLang(cert));
 
   // JSON-LD: WebPage + Course + FAQPage + Breadcrumb
   const jsonLd = {
@@ -936,8 +941,8 @@ async function buildDomainHtml(cert, domain, questions) {
     ? clipText(domain.seoTitle, 60)
     : (domainTiers.find(s => s.length <= 60) || T('seo.domain.titleFallback', { domain: clipText(domain.name, 54).replace(/[,;:]+$/, '') }));
   const desc = count > 0
-    ? clipText(squash(cert, T(domain.weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), count: N(count) })), 155)
-    : clipText(squash(cert, T(domain.weight ? 'seo.domain.descSoon' : 'seo.domain.descSoonNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), cert: shortName })), 155);
+    ? clipText(squash(cert, T(domain.weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), count: N(count) })), 155, certLang(cert))
+    : clipText(squash(cert, T(domain.weight ? 'seo.domain.descSoon' : 'seo.domain.descSoonNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), cert: shortName })), 155, certLang(cert));
 
   // Up to 8 sample questions, mixed difficulty, for static content (G2).
   const sample = pickMixedSample(questions, 8);
@@ -1297,7 +1302,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   const ogImage = `${SITE}/icons/og/${cert.slug}.png`;
   const shortName = cert.name.replace(/^AWS Certified |^Microsoft |^CompTIA |^Cisco /i, '').replace(/–|—/g, '-').trim();
   const fullTitle = clipText(T('seo.soon.title', { code: cert.code }), 60);
-  const desc = clipText(squash(cert, T('seo.soon.desc', { code: cert.code })), 155);
+  const desc = clipText(squash(cert, T('seo.soon.desc', { code: cert.code })), 155, certLang(cert));
 
   const jsonLd = {
     '@context': 'https://schema.org',

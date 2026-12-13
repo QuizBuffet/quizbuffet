@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Roche mère', d: 'Roche riche en matière organique où se forment les hydrocarbures' },
+  { a: 'Roche réservoir', d: 'Roche poreuse et perméable qui contient le pétrole ou le gaz' },
+  { a: 'Piège pétrolier', d: "Structure géologique qui empêche les hydrocarbures de remonter jusqu'à la surface" },
+  { a: 'Porosité', d: "Part du volume d'une roche occupée par des vides" },
+  { a: 'Boue de forage', d: 'Fluide injecté dans le puits pour refroidir le trépan, remonter les déblais et tenir les parois' },
+  { a: 'Trépan', d: "Outil placé au bout du train de tiges qui creuse la roche" },
+  { a: 'Distillation fractionnée', d: "Séparation du pétrole brut en coupes selon leur température d'ébullition" },
+  { a: 'Craquage', d: 'Cassure de grosses molécules d\'hydrocarbures en molécules plus petites' },
+  { a: "Indice d'octane", d: "Mesure de la résistance d'une essence à l'auto-allumage" },
+  { a: 'Polymérisation', d: "Réaction qui enchaîne de petites molécules (monomères) en longues chaînes (polymères)" },
+  { a: 'Monomère', d: "Petite molécule qui sert de motif de base à un polymère, comme l'éthylène" },
+  { a: 'Titrage', d: "Dosage d'une solution par une autre de concentration connue" },
+  { a: 'Densité', d: "Rapport entre la masse volumique d'un corps et celle de l'eau" },
+  { a: 'Pression hydrostatique', d: "Pression exercée par une colonne de liquide, qui augmente avec la profondeur" },
+  { a: 'Marée noire', d: 'Pollution des côtes ou de la mer par une nappe de pétrole' },
+];

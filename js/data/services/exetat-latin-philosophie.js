@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Déclinaison', d: "Ensemble des formes que prend un nom latin selon son cas, son genre et son nombre" },
+  { a: 'Conjugaison', d: "Ensemble des formes d'un verbe selon le temps, le mode, la voix et la personne" },
+  { a: 'Ablatif absolu', d: "Proposition participiale à l'ablatif, qui exprime une circonstance" },
+  { a: 'Hexamètre dactylique', d: "Vers de six pieds de la poésie épique latine, celui de l'Énéide" },
+  { a: 'Scansion', d: "Découpage d'un vers en pieds selon la longueur des syllabes" },
+  { a: 'Syllogisme', d: "Raisonnement qui tire une conclusion de deux prémisses" },
+  { a: 'Induction', d: "Raisonnement qui va des cas particuliers à une loi générale" },
+  { a: 'Déduction', d: "Raisonnement qui va du général au particulier" },
+  { a: 'Épistémologie', d: "Étude critique des sciences, de leurs méthodes et de leur valeur" },
+  { a: 'Maïeutique', d: "Méthode de Socrate qui aide l'interlocuteur à découvrir la vérité par ses questions" },
+  { a: 'Cogito', d: "« Je pense, donc je suis », première certitude de Descartes" },
+  { a: 'Impératif catégorique', d: "Chez Kant, loi morale qui commande sans condition" },
+  { a: 'Ethnophilosophie', d: "Courant qui cherche une philosophie dans les traditions et la langue d'un peuple" },
+  { a: 'Métaphysique', d: "Partie de la philosophie qui étudie l'être, les causes premières et ce qui dépasse l'expérience" },
+  { a: 'Esthétique', d: 'Partie de la philosophie qui étudie le beau et l\'art' },
+];

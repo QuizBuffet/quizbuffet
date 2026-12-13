@@ -1,0 +1,17 @@
+export const acronyms = [
+  { a: 'EXETAT', d: "Examen d'État, examen national de fin d'études secondaires" },
+  { a: 'RDC', d: 'République démocratique du Congo' },
+  { a: 'TENASOSP', d: "Test national de sélection et d'orientation scolaire et professionnelle (fin de 8e année)" },
+  { a: 'ENAFEP', d: "Examen national de fin d'études primaires" },
+  { a: 'ONU', d: 'Organisation des Nations unies' },
+  { a: 'UA', d: 'Union africaine' },
+  { a: 'SADC', d: "Communauté de développement de l'Afrique australe" },
+  { a: 'PIB', d: 'Produit intérieur brut' },
+  { a: 'ADN', d: 'Acide désoxyribonucléique' },
+  { a: 'PGCD', d: 'Plus grand commun diviseur' },
+  { a: 'PPCM', d: 'Plus petit commun multiple' },
+  { a: 'SI', d: "Système international d'unités" },
+  { a: 'pH', d: "Potentiel hydrogène, mesure de l'acidité d'une solution" },
+  { a: 'COD', d: "Complément d'objet direct" },
+  { a: 'COI', d: "Complément d'objet indirect" },
+];

@@ -1,0 +1,17 @@
+export const services = [
+  { a: "Diplôme d'État", d: "Titre délivré au candidat admis à l'Examen d'État" },
+  { a: 'Humanités', d: "Les quatre dernières années du secondaire, après l'Éducation de base" },
+  { a: 'Session ordinaire', d: "Les journées d'épreuves écrites : culture générale, sciences, options et langues" },
+  { a: 'Hors session', d: 'Épreuves passées avant la session ordinaire : dissertation, oral, pratique professionnelle' },
+  { a: 'Culture générale', d: "Épreuve commune qui porte notamment sur l'histoire, la géographie et l'éducation civique" },
+  { a: 'Dissertation', d: 'Texte argumenté écrit sur un sujet donné' },
+  { a: 'Fonction', d: 'Relation qui associe à chaque valeur de x une seule image' },
+  { a: 'Dérivée', d: "Nombre qui mesure la pente de la courbe d'une fonction en un point" },
+  { a: 'Mole', d: 'Unité de quantité de matière en chimie' },
+  { a: 'Cellule', d: 'Unité de base de tout être vivant' },
+  { a: 'Hérédité', d: 'Transmission des caractères des parents aux descendants' },
+  { a: 'Indépendance', d: 'Le Congo devient un État indépendant le 30 juin 1960' },
+  { a: 'Constitution', d: "Loi fondamentale qui organise l'État et garantit les droits des citoyens" },
+  { a: 'Relief', d: "Ensemble des formes de la surface de la Terre : plaines, plateaux, montagnes" },
+  { a: 'Present perfect', d: "Temps anglais formé avec have ou has et le participe passé" },
+];

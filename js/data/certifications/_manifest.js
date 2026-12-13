@@ -95,4 +95,5 @@ export const order = [
   'cisco-ccst-networking',
   'enafep',
   'tenasosp',
+  'exetat',
 ];

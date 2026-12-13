@@ -1,4 +1,6 @@
 // Difficulty filter: persists choice to localStorage so it survives across visits
+import { t } from '../../i18n/t.js';
+
 const KEY = 'qb_difficulty';
 const LEVELS = ['easy', 'medium', 'hard'];
 
@@ -11,9 +13,9 @@ export function renderDifficultyPicker() {
   function render() {
     const current = localStorage.getItem(KEY);
     const btns = LEVELS.map(l =>
-      `<button class="ssp-btn${current === l ? ' active' : ''}" data-val="${l}">${l[0].toUpperCase() + l.slice(1)}</button>`
+      `<button class="ssp-btn${current === l ? ' active' : ''}" data-val="${l}">${t(`difficulty.pick.${l}`)}</button>`
     ).join(' · ');
-    el.innerHTML = `<span class="ssp-label">Difficulty:</span> ${btns} · <button class="ssp-btn${!current ? ' active' : ''}" data-val="">All</button>`;
+    el.innerHTML = `<span class="ssp-label">${t('difficulty.label')}</span> ${btns} · <button class="ssp-btn${!current ? ' active' : ''}" data-val="">${t('common.all')}</button>`;
 
     el.querySelectorAll('.ssp-btn').forEach(btn => {
       btn.addEventListener('click', () => {

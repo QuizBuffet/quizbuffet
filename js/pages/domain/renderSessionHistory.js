@@ -1,7 +1,10 @@
 import { getSessionHistory } from '../../storage/getSessionHistory.js';
+import { t } from '../../i18n/t.js';
+import { fmtPct } from '../../i18n/fmtPct.js';
+import { fmtDate } from '../../i18n/fmtDate.js';
 
 function fmt(ts) {
-  return new Date(ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  return fmtDate(new Date(ts), 'short');
 }
 
 export function renderSessionHistory(storageKey) {
@@ -17,9 +20,9 @@ export function renderSessionHistory(storageKey) {
       <span class="sh-date">${fmt(ts)}</span>
       <span class="sh-score">${pass}/${total}</span>
       <span class="sh-bar-wrap"><span class="sh-bar" style="width:${pct}%"></span></span>
-      <span class="sh-pct">${pct}%</span>
+      <span class="sh-pct">${fmtPct(pct)}</span>
     </div>`;
   }).join('');
 
-  el.innerHTML = `<h3 class="sh-title">Session History</h3>${rows}`;
+  el.innerHTML = `<h3 class="sh-title">${t('domain.historyTitle')}</h3>${rows}`;
 }

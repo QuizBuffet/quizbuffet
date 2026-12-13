@@ -13,6 +13,7 @@ import { renderSessionHistory } from './renderSessionHistory.js';
 import { renderWeakSpots } from './renderWeakSpots.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
+import { t } from '../../i18n/t.js';
 
 export async function init() {
   renderAd('ad-top');
@@ -25,7 +26,7 @@ export async function init() {
   const quizUrl    = `/${certSlug}/${domainSlug}/quiz/`;
 
   if (!certMeta || !domainMeta) {
-    document.getElementById('domain-header').innerHTML = `<p>Domain not found. <a href="${certBack}">← Back</a></p>`;
+    document.getElementById('domain-header').innerHTML = `<p>${t('domain.notFound')} <a href="${certBack}">${t('common.back')}</a></p>`;
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
     document.documentElement.classList.add('js');
@@ -36,21 +37,19 @@ export async function init() {
 
   const questions = await loadDomain(certSlug, domainSlug, certMeta);
 
-  setMeta(
-    `${domainMeta.name}: ${certMeta.name} (${certMeta.code}) Free Practice Test`,
-    `${questions.length} free ${domainMeta.name} practice questions for ${certMeta.name} (${certMeta.code}). Instant feedback, progress tracking, and explanations: no account needed.`
-  );
+  const vars = { domain: domainMeta.name, name: certMeta.name, code: certMeta.code, count: questions.length };
+  setMeta(t('domain.metaTitle', vars), t('domain.metaDesc', vars));
   setJsonLd({
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': ['Quiz', 'LearningResource'],
-        'name': `${domainMeta.name}: ${certMeta.name} Free Practice Quiz`,
-        'description': `${questions.length} free ${domainMeta.name} practice questions for the ${certMeta.name} (${certMeta.code}) exam. Instant feedback, progress tracking, and explanations.`,
+        'name': t('domain.ldName', vars),
+        'description': t('domain.ldDesc', vars),
         'url': `https://quizbuffet.com/${certSlug}/${domainSlug}/`,
         'numberOfQuestions': questions.length,
         'educationalLevel': 'Professional',
-        'learningResourceType': 'Practice Quiz',
+        'learningResourceType': t('domain.ldType'),
         'teaches': domainMeta.name,
         'about': [
           { '@type': 'Thing', 'name': certMeta.name },
@@ -58,12 +57,12 @@ export async function init() {
         ],
         'provider': { '@type': 'EducationalOrganization', 'name': 'QuizBuffet', 'url': 'https://quizbuffet.com' },
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
-        'keywords': `${domainMeta.name}, ${certMeta.name}, ${certMeta.code}, free practice test, exam questions`,
+        'keywords': t('domain.ldKeywords', vars),
       },
       {
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://quizbuffet.com/' },
+          { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': 'https://quizbuffet.com/' },
           { '@type': 'ListItem', 'position': 2, 'name': certMeta.name, 'item': `https://quizbuffet.com/${certSlug}/` },
           { '@type': 'ListItem', 'position': 3, 'name': domainMeta.name, 'item': `https://quizbuffet.com/${certSlug}/${domainSlug}/` },
         ],

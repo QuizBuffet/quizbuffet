@@ -1,4 +1,5 @@
 import { getErrorCounts } from '../../storage/getErrorCounts.js';
+import { t } from '../../i18n/t.js';
 
 export function renderWeakSpots(storageKey, questions) {
   const el = document.getElementById('weak-spots');
@@ -23,7 +24,7 @@ export function renderWeakSpots(storageKey, questions) {
     </div>`;
   }).join('');
 
-  el.innerHTML = `<h3 class="ws-title">Weak Spots</h3>
-    <p class="ws-sub">Questions you keep missing</p>
+  el.innerHTML = `<h3 class="ws-title">${t('domain.weakTitle')}</h3>
+    <p class="ws-sub">${t('domain.weakSub')}</p>
     ${rows}`;
 }

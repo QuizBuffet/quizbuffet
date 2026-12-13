@@ -3,6 +3,7 @@ import { navigate, refresh } from '../../router/hashRouter.js';
 import { resetDomain } from '../../storage/resetDomain.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { getFlaggedQuestions } from '../../storage/getFlaggedQuestions.js';
+import { t } from '../../i18n/t.js';
 
 export function renderDomainActions(storageKey, prog, questions, quizUrl) {
   const el = document.getElementById('domain-actions');
@@ -15,22 +16,22 @@ export function renderDomainActions(storageKey, prog, questions, quizUrl) {
 
   let html = '';
   if (notStarted) {
-    html = `<a href="${quizUrl}" class="domain-action-btn domain-action-primary">Start Quiz →</a>`;
+    html = `<a href="${quizUrl}" class="domain-action-btn domain-action-primary">${t('domain.startQuiz')}</a>`;
   } else if (prog.completed) {
     html = `
-      <button class="domain-action-btn domain-action-primary" id="retake-all-btn" aria-label="Retake all ${totalCount} questions">Retake All (${totalCount})</button>
-      <button class="domain-action-btn domain-action-danger" id="start-fresh-btn" aria-label="Reset all progress for this domain and start over">Start Fresh</button>`;
+      <button class="domain-action-btn domain-action-primary" id="retake-all-btn" aria-label="${t('domain.retakeAllAria', { count: totalCount })}">${t('domain.retakeAll', { count: totalCount })}</button>
+      <button class="domain-action-btn domain-action-danger" id="start-fresh-btn" aria-label="${t('domain.startFreshAria')}">${t('domain.startFresh')}</button>`;
   } else {
-    html = `<a href="${quizUrl}" class="domain-action-btn domain-action-primary" id="continue-btn">Continue →</a>`;
-    if (failed.length)   html += `<button class="domain-action-btn" id="retake-failed-btn" aria-label="Retake ${failed.length} questions you got wrong">Retake Failed (${failed.length})</button>`;
-    if (correct.length)  html += `<button class="domain-action-btn" id="retake-passed-btn" aria-label="Retake ${correct.length} questions you got right">Retake Passed (${correct.length})</button>`;
-    html += `<button class="domain-action-btn domain-action-danger" id="start-fresh-btn" aria-label="Reset all progress for this domain and start over">Start Fresh</button>`;
+    html = `<a href="${quizUrl}" class="domain-action-btn domain-action-primary" id="continue-btn">${t('domain.continue')}</a>`;
+    if (failed.length)   html += `<button class="domain-action-btn" id="retake-failed-btn" aria-label="${t('domain.retakeFailedAria', { count: failed.length })}">${t('domain.retakeFailed', { count: failed.length })}</button>`;
+    if (correct.length)  html += `<button class="domain-action-btn" id="retake-passed-btn" aria-label="${t('domain.retakePassedAria', { count: correct.length })}">${t('domain.retakePassed', { count: correct.length })}</button>`;
+    html += `<button class="domain-action-btn domain-action-danger" id="start-fresh-btn" aria-label="${t('domain.startFreshAria')}">${t('domain.startFresh')}</button>`;
   }
 
   const flagged = getFlaggedQuestions(storageKey);
   const flaggedInDomain = flagged.filter(id => questions.some(q => q.id === id));
   if (flaggedInDomain.length) {
-    html += `<button class="domain-action-btn domain-action-flag" id="review-flagged-btn">Review Flagged (${flaggedInDomain.length})</button>`;
+    html += `<button class="domain-action-btn domain-action-flag" id="review-flagged-btn">${t('domain.reviewFlagged', { count: flaggedInDomain.length })}</button>`;
   }
 
   el.innerHTML = `<div class="domain-actions-row">${html}</div>`;
@@ -80,7 +81,7 @@ export function renderDomainActions(storageKey, prog, questions, quizUrl) {
   );
 
   document.getElementById('start-fresh-btn')?.addEventListener('click', () => {
-    if (!confirm('Reset all progress for this domain? This cannot be undone.')) return;
+    if (!confirm(t('domain.resetConfirm'))) return;
     resetDomain(storageKey);
     refresh();
   });

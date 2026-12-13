@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Polynôme', d: 'Somme de termes de la forme a·xⁿ, où n est un entier naturel' },
+  { a: 'Discriminant', d: "Nombre b² - 4ac qui indique le nombre de solutions réelles d'une équation du second degré" },
+  { a: 'Limite', d: "Valeur dont une fonction s'approche quand la variable tend vers un nombre ou vers l'infini" },
+  { a: 'Dérivée', d: "Nombre qui mesure la pente de la courbe d'une fonction en un point" },
+  { a: 'Primitive', d: 'Fonction dont la dérivée est la fonction donnée' },
+  { a: 'Cercle trigonométrique', d: 'Cercle de rayon 1 centré à l\'origine, qui sert à définir sinus et cosinus' },
+  { a: 'Probabilité', d: 'Nombre entre 0 et 1 qui mesure la chance qu\'un événement se produise' },
+  { a: 'Vecteur', d: 'Grandeur définie par une direction, un sens et une norme' },
+  { a: 'Force', d: "Action capable de modifier le mouvement d'un corps ou de le déformer, en newtons" },
+  { a: 'Énergie cinétique', d: 'Énergie due au mouvement, égale à ½·m·v²' },
+  { a: 'Quantité de chaleur', d: "Énergie échangée par transfert thermique, en joules" },
+  { a: "Loi d'Ohm", d: "Relation U = R·I entre la tension, la résistance et l'intensité" },
+  { a: 'Fréquence', d: "Nombre d'oscillations par seconde, en hertz" },
+  { a: 'Réfraction', d: "Changement de direction de la lumière quand elle passe d'un milieu à un autre" },
+  { a: 'Lentille convergente', d: 'Lentille qui fait converger les rayons parallèles en un foyer' },
+];

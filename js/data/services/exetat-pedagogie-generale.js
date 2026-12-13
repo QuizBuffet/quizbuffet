@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Psychologie', d: 'Science qui étudie le comportement et les processus mentaux' },
+  { a: 'Perception', d: 'Fonction par laquelle on organise et interprète les informations reçues par les sens' },
+  { a: 'Mémoire', d: "Capacité d'encoder, de conserver et de rappeler des informations" },
+  { a: 'Motivation', d: "Ensemble des forces qui poussent une personne à agir et à persévérer" },
+  { a: 'Stade sensori-moteur', d: 'Premier stade du développement selon Piaget, de la naissance à environ 2 ans' },
+  { a: 'Puberté', d: "Période de transformations physiques qui marque le début de l'adolescence" },
+  { a: 'Pédagogie', d: "Science et art de l'éducation des enfants" },
+  { a: 'Méthode active', d: "Méthode où l'élève construit ses savoirs en agissant plutôt qu'en écoutant seulement" },
+  { a: 'Didactique', d: "Étude de l'enseignement et de l'apprentissage d'une discipline donnée" },
+  { a: 'Objectif pédagogique', d: "Énoncé de ce que l'élève doit être capable de faire à la fin d'un apprentissage" },
+  { a: 'Fiche de préparation', d: "Document où l'enseignant planifie le déroulement d'une leçon" },
+  { a: 'Évaluation formative', d: "Évaluation faite pendant l'apprentissage pour aider l'élève à progresser" },
+  { a: 'Évaluation sommative', d: "Évaluation faite à la fin d'une période pour faire le bilan des acquis" },
+  { a: 'Inspection scolaire', d: "Service chargé de contrôler et d'accompagner le travail des écoles et des enseignants" },
+];

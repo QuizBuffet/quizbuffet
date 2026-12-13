@@ -4090,5 +4090,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-pedagogie-generale",
+    "name": "EXETAT : Pédagogie générale",
+    "code": "EXETAT-PG",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Pédagogie générale de l'Examen d'État en RD Congo : psychologie, pédagogie, didactique et organisation scolaire",
+    "domains": [
+      {
+        "slug": "psychologie-generale",
+        "name": "Psychologie générale",
+        "weight": 20
+      },
+      {
+        "slug": "psychologie-de-l-enfant-et-de-l-adolescent",
+        "name": "Psychologie de l'enfant et de l'adolescent",
+        "weight": 18
+      },
+      {
+        "slug": "pedagogie-generale",
+        "name": "Pédagogie générale",
+        "weight": 20
+      },
+      {
+        "slug": "didactique-generale",
+        "name": "Didactique générale",
+        "weight": 18
+      },
+      {
+        "slug": "didactique-des-disciplines",
+        "name": "Didactique des disciplines",
+        "weight": 14
+      },
+      {
+        "slug": "organisation-et-legislation-scolaires",
+        "name": "Organisation et législation scolaires",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

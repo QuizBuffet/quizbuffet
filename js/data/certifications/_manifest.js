@@ -96,4 +96,5 @@ export const order = [
   'enafep',
   'tenasosp',
   'exetat',
+  'exetat-pedagogie-generale',
 ];

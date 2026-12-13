@@ -8,6 +8,10 @@ import { getCursor, setCursor, CURSORS } from '../../utils/cursorPref.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
+import { t } from '../../i18n/t.js';
+import { getLang } from '../../i18n/getLang.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
+import { fmtDate } from '../../i18n/fmtDate.js';
 
 async function loadBuild() {
   try {
@@ -22,18 +26,16 @@ function formatBuildDate(iso) {
   // iso is YYYY-MM-DD; render as "May 14, 2026" in the user's locale-leaning shape.
   const d = new Date(iso + 'T00:00:00');
   if (isNaN(d)) return iso;
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return fmtDate(d, 'long');
 }
 
-const SWATCHES = [
-  { id: 'buffet',   label: 'Buffet'         },
-  { id: 'navy',     label: 'Midnight Navy'  },
-  { id: 'terminal', label: 'Terminal Green' },
-  { id: 'amber',    label: 'Indigo Amber'   },
-  { id: 'classic',  label: 'Classic'        },
-  { id: 'pink',     label: 'Plush Pink'     },
-  { id: 'neon',     label: 'Neon'           },
-];
+const SWATCHES = ['buffet', 'navy', 'terminal', 'amber', 'classic', 'pink', 'neon'];
+
+// English keeps its original line breaks; the dictionary stores the note on one line.
+const PRIVACY_NOTE_EN = `<strong>Your privacy:</strong> no accounts and no sign-ups. Your progress is saved only in your browser.
+          We use Google Analytics to count visits and see which questions people find hard;
+          it is never tied to your name or email, and we load no ad trackers.
+          <a href="/privacy/">How analytics and consent work</a>.`;
 
 export async function renderFooter() {
   const el = document.getElementById('footer');
@@ -44,9 +46,9 @@ export async function renderFooter() {
   // Only certs that are live (have questions); fall back to all registered if counts fails.
   const perCert = counts?.perCert;
   const live = perCert ? certifications.filter(c => perCert[c.slug] > 0) : certifications;
-  const questions = counts?.total ? counts.total.toLocaleString() : 'Thousands of';
+  const questions = counts?.total ? fmtNum(counts.total) : t('footer.thousandsOf');
   const buildStamp = build.version
-    ? `${build.version} · updated ${formatBuildDate(build.builtAt)}`
+    ? t('footer.buildStamp', { version: build.version, date: formatBuildDate(build.builtAt) })
     : '';
 
   const groups = new Map();
@@ -63,7 +65,7 @@ export async function renderFooter() {
       .map(c => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join('');
     const hub = cat.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
     return `<div class="footer-cat">
-      <a class="footer-cat-title" href="/practice-tests/${hub}/">${cat}<span class="footer-cat-count">${groups.get(cat).length}</span></a>
+      <a class="footer-cat-title" href="/practice-tests/${hub}/">${cat === 'Other' ? t('footer.catOther') : cat}<span class="footer-cat-count">${groups.get(cat).length}</span></a>
       <ul>${links}</ul></div>`;
   }).join('');
 
@@ -77,68 +79,67 @@ export async function renderFooter() {
         <div class="footer-hero">
           <div class="footer-hero-text">
             <div class="footer-brand"><img src="/favicon-32x32.png" width="30" height="30" alt="" class="footer-brand-img">QuizBuffet</div>
-            <p class="footer-tagline">Built for anyone grinding toward a cert. Free practice tests, no account, no paywall.</p>
+            <p class="footer-tagline">${t('footer.tagline')}</p>
           </div>
           <div class="footer-stats">
-            <div class="footer-stat"><span class="footer-stat-num">${questions}</span><span class="footer-stat-lbl">questions</span></div>
-            <div class="footer-stat"><span class="footer-stat-num">${live.length}</span><span class="footer-stat-lbl">certifications</span></div>
-            <div class="footer-stat"><span class="footer-stat-num">$0</span><span class="footer-stat-lbl">forever</span></div>
+            <div class="footer-stat"><span class="footer-stat-num">${questions}</span><span class="footer-stat-lbl">${t('footer.statQuestions')}</span></div>
+            <div class="footer-stat"><span class="footer-stat-num">${live.length}</span><span class="footer-stat-lbl">${t('footer.statCerts')}</span></div>
+            <div class="footer-stat"><span class="footer-stat-num">$0</span><span class="footer-stat-lbl">${t('footer.statForever')}</span></div>
           </div>
         </div>
 
-        <nav class="footer-cats" aria-label="All certifications">${catHtml}</nav>
+        <nav class="footer-cats" aria-label="${t('footer.allCertsAria')}">${catHtml}</nav>
 
         <div class="footer-soon">
           <span class="footer-soon-dot" aria-hidden="true"></span>
-          <span>${comingSoon.length} more certifications in development. <a href="/">See what's coming &rarr;</a></span>
-          <a class="footer-rss-btn" href="/feed.xml" title="Subscribe via RSS to get new cert launches in your reader">
+          <span>${t('footer.soonCount', { count: comingSoon.length })} <a href="/">${t('footer.soonLink')}</a></span>
+          <a class="footer-rss-btn" href="/feed.xml" title="${t('footer.rssTitle')}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A19.56 19.56 0 0 1 23.56 24h-2.83A16.73 16.73 0 0 0 4 7.27V4.44zm0 5.66a13.9 13.9 0 0 1 13.9 13.9h-2.83A11.07 11.07 0 0 0 4 12.93V10.1z"/></svg>
-            <span>RSS feed</span>
+            <span>${t('footer.rss')}</span>
           </a>
-          <span class="footer-soon-hint">Get notified when new certs go live.</span>
+          <span class="footer-soon-hint">${t('footer.soonHint')}</span>
         </div>
 
         <div class="footer-links">
-          <a href="/practice-tests/">Categories</a>
-          <a href="/guides/">Study guides</a>
-          <a href="/about/">About</a>
-          <a href="/privacy/">Privacy &amp; cookies</a>
-          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet" class="footer-link-primary">Contact us &rarr;</a>
+          <a href="/practice-tests/">${t('footer.linkCategories')}</a>
+          <a href="/guides/">${t('footer.linkGuides')}</a>
+          <a href="/about/">${t('footer.linkAbout')}</a>
+          <a href="/privacy/">${t('footer.linkPrivacy')}</a>
+          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet" class="footer-link-primary">${t('footer.linkContact')}</a>
         </div>
 
         <p class="footer-note">
-          <strong>Your privacy:</strong> no accounts and no sign-ups. Your progress is saved only in your browser.
-          We use Google Analytics to count visits and see which questions people find hard;
-          it is never tied to your name or email, and we load no ad trackers.
-          <a href="/privacy/">How analytics and consent work</a>.
+          ${getLang() === 'en' ? PRIVACY_NOTE_EN : t('footer.privacyNote')}
         </p>
 
         <div class="footer-prefs">
           <div class="footer-prefs-row">
-            <span class="footer-prefs-label">Theme</span>
-            <button class="settings-toggle" id="footer-theme-toggle">${getTheme() === 'dark' ? 'Light' : 'Dark'}</button>
+            <span class="footer-prefs-label">${t('nav.theme')}</span>
+            <button class="settings-toggle" id="footer-theme-toggle">${getTheme() === 'dark' ? t('nav.themeLight') : t('nav.themeDark')}</button>
           </div>
           <div class="footer-prefs-row">
-            <span class="footer-prefs-label">Sound</span>
-            <button class="settings-toggle" id="footer-sound-toggle">${getSoundEnabled() ? '🔊 On' : '🔇 Off'}</button>
+            <span class="footer-prefs-label">${t('nav.sound')}</span>
+            <button class="settings-toggle" id="footer-sound-toggle">${getSoundEnabled() ? `🔊 ${t('nav.soundOn')}` : `🔇 ${t('nav.soundOff')}`}</button>
           </div>
           <div class="footer-prefs-row">
-            <span class="footer-prefs-label">Color</span>
-            <div class="color-swatches">${SWATCHES.map(({ id, label }) =>
-              `<button class="color-swatch swatch-${id}${getColorTheme() === id ? ' active' : ''}" data-c="${id}" title="${label}" aria-label="${label} theme"></button>`
-            ).join('')}</div>
+            <span class="footer-prefs-label">${t('nav.color')}</span>
+            <div class="color-swatches">${SWATCHES.map(id => {
+              const label = t(`swatch.${id}`);
+              return `<button class="color-swatch swatch-${id}${getColorTheme() === id ? ' active' : ''}" data-c="${id}" title="${label}" aria-label="${t('nav.swatchAria', { label })}"></button>`;
+            }).join('')}</div>
           </div>
           <div class="footer-prefs-row footer-prefs-cursor">
-            <span class="footer-prefs-label">Cursor</span>
-            <div class="cursor-picker">${CURSORS.map(({ id, icon, label }) =>
-              `<button class="cursor-opt${getCursor() === id ? ' active' : ''}" data-cur="${id}" aria-label="${label} cursor" title="${label}">${icon}</button>`
-            ).join('')}</div>
+            <span class="footer-prefs-label">${t('nav.cursor')}</span>
+            <div class="cursor-picker">${CURSORS.map(({ id, icon }) => {
+              const label = t(`cursor.${id}`);
+              return `<button class="cursor-opt${getCursor() === id ? ' active' : ''}" data-cur="${id}" aria-label="${t('nav.cursorAria', { label })}" title="${label}">${icon}</button>`;
+            }).join('')}</div>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>&copy; ${year} QuizBuffet, an <a href="https://artivicolab.com/" rel="noopener">Artivico Lab</a> project. Not affiliated with any certification body; all trademarks belong to their owners.</span>
-          ${buildStamp ? `<span class="footer-build" title="Service worker cache version and last build date">${buildStamp}</span>` : ''}
+          <span>${t('footer.legal', { year })}</span>
+          ${buildStamp ? `<span class="footer-build" title="${t('footer.buildTitle')}">${buildStamp}</span>` : ''}
         </div>
 
       </div>
@@ -147,16 +148,17 @@ export async function renderFooter() {
   document.getElementById('footer-theme-toggle').addEventListener('click', () => {
     const next = getTheme() === 'dark' ? 'light' : 'dark';
     applyTheme(next);
-    document.getElementById('footer-theme-toggle').textContent = next === 'dark' ? 'Light' : 'Dark';
+    const label = next === 'dark' ? t('nav.themeLight') : t('nav.themeDark');
+    document.getElementById('footer-theme-toggle').textContent = label;
     const navToggle = document.getElementById('theme-toggle');
-    if (navToggle) navToggle.textContent = next === 'dark' ? 'Light' : 'Dark';
+    if (navToggle) navToggle.textContent = label;
   });
 
   document.getElementById('footer-sound-toggle').addEventListener('click', () => {
     const on = toggleSound();
     const btn = document.getElementById('footer-sound-toggle');
-    btn.textContent = on ? '🔊 On' : '🔇 Off';
-    btn.setAttribute('aria-label', on ? 'Mute' : 'Unmute');
+    btn.textContent = on ? `🔊 ${t('nav.soundOn')}` : `🔇 ${t('nav.soundOff')}`;
+    btn.setAttribute('aria-label', on ? t('nav.mute') : t('nav.unmute'));
   });
 
   el.querySelectorAll('.color-swatch').forEach(btn => {

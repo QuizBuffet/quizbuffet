@@ -93,4 +93,5 @@ export const order = [
   'cisco-ccst-it-support',
   'cisco-ccst-cybersecurity',
   'cisco-ccst-networking',
+  'enafep',
 ];

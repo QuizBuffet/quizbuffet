@@ -9,6 +9,13 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
 import { toeflJumboHtml } from '../js/components/toefl/toeflJumboHtml.js';
+import { t } from '../js/i18n/t.js';
+import { loadLang } from '../js/i18n/loadLang.js';
+import { fmtNum } from '../js/i18n/fmtNum.js';
+import { fmtPct } from '../js/i18n/fmtPct.js';
+import { fmtDate } from '../js/i18n/fmtDate.js';
+import { ogLocale } from '../js/i18n/ogLocale.js';
+import { certLocale } from '../js/i18n/certLocale.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://quizbuffet.com';
@@ -23,6 +30,23 @@ const certifications = await Promise.all(
   CERT_ORDER.map(async slug => (await import(pathToFileURL(path.join(CERTS_DIR, `${slug}.js`)).href)).cert)
 );
 const TODAY = new Date().toISOString().slice(0, 10);
+
+// i18n (docs/I18N.md): a cert with lang other than 'en' gets its page text from
+// js/i18n/<lang>.js. English output is unchanged: raw numbers, '25%', en-US dates,
+// whitespace squashed with \s (other languages keep their narrow no-break spaces).
+const certLang = cert => String(cert?.lang || 'en').toLowerCase();
+const isEnCert = cert => certLang(cert) === 'en';
+const numFor = (cert, n) => (isEnCert(cert) ? String(n) : fmtNum(n, certLocale(cert)));
+const pctFor = (cert, n) => (isEnCert(cert) ? `${n}%` : fmtPct(n, certLocale(cert)));
+const squash = (cert, s) => String(s).trim().replace(isEnCert(cert) ? /\s+/g : /[ \t\r\n]+/g, ' ');
+const htmlLangFor = cert => (isEnCert(cert) ? 'en' : certLocale(cert));
+const inLanguageFor = cert => (isEnCert(cert) ? 'en-US' : certLocale(cert));
+const ogLocaleMeta = cert => (isEnCert(cert) ? '' : `\n  <meta property="og:locale"      content="${ogLocale(certLang(cert), cert.country)}">`);
+// Single-quoted JS string literal for the inline coming-soon script (same escaping as before).
+const jsStr = s => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
+for (const lang of new Set(certifications.map(certLang))) {
+  if (lang !== 'en' && !(await loadLang(lang))) throw new Error(`No dictionary js/i18n/${lang}.js`);
+}
 // QuizBuffet is an Artivico Lab project. Declaring the parent on every Organization node
 // ties the two entities together for Google (see TODO S2).
 const PARENT_ORG = { '@type': 'Organization', 'name': 'Artivico Lab', 'alternateName': 'ArtivicoLab', 'url': 'https://artivicolab.com/' };
@@ -31,7 +55,8 @@ const ORG = { '@type': 'Organization', 'name': 'QuizBuffet', 'url': SITE, 'paren
 // Human-readable display version of an ISO date (e.g. "May 13, 2026"). Must represent the
 // SAME calendar date as its input so Google's byline pipeline can match the visible byline
 // to the JSON-LD dateModified/datePublished.
-function displayDate(iso) {
+function displayDate(iso, cert) {
+  if (!isEnCert(cert)) return fmtDate(new Date(`${iso}T00:00:00Z`), 'long', certLocale(cert), { timeZone: 'UTC' });
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   });
@@ -93,11 +118,11 @@ async function writeOgImage(svgPath, svg) {
 // D4: only claim "Last updated" when that is still true within a normal recrawl window;
 // an old, untouched page reads as more honest (and less like a manipulated freshness
 // signal) labeled by when it was first published instead.
-function bylineHtml(modified, publishedIso) {
+function bylineHtml(modified, publishedIso, cert) {
   const ageDays = (Date.parse(TODAY) - Date.parse(modified)) / 86400000;
-  const label = ageDays <= 365 ? 'Last updated' : 'Published';
   const shown = ageDays <= 365 ? modified : publishedIso;
-  return `<time datetime="${shown}">${label}: ${displayDate(shown)}</time>`;
+  const key = ageDays <= 365 ? 'seo.bylineUpdated' : 'seo.bylinePublished';
+  return `<time datetime="${shown}">${t(key, { date: displayDate(shown, cert) }, certLang(cert))}</time>`;
 }
 
 // Site style rule (CLAUDE.md): no em-dashes or en-dashes anywhere in rendered pages.
@@ -379,8 +404,8 @@ function buildOgSvg(cert) {
   <text x="60" y="180" font-family="Nunito, system-ui, sans-serif" font-size="48" fill="#ffffff" font-weight="600" opacity="0.85">QuizBuffet</text>
   ${titleSvg}
   <text x="60" y="${codeY}" font-family="Nunito, system-ui, sans-serif" font-size="48" fill="#ffffff" opacity="0.85">${htmlEscape(cert.code)}</text>
-  <text x="60" y="540" font-family="Nunito, system-ui, sans-serif" font-size="40" fill="#ffffff" opacity="0.95" font-weight="600">Free Practice Test</text>
-  <text x="60" y="590" font-family="Nunito, system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.8">Domain-by-domain quizzes · No account needed</text>
+  <text x="60" y="540" font-family="Nunito, system-ui, sans-serif" font-size="40" fill="#ffffff" opacity="0.95" font-weight="600">${htmlEscape(t('og.certLine', {}, certLang(cert)))}</text>
+  <text x="60" y="590" font-family="Nunito, system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.8">${htmlEscape(t('og.certSub', {}, certLang(cert)))}</text>
 </svg>`;
 }
 
@@ -404,62 +429,46 @@ function buildCertGuideSections(cert) {
   const heaviest = sortedDomains[0];
   const lightest = sortedDomains[sortedDomains.length - 1];
   const sal = SALARIES[cert.slug];
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const N = n => numFor(cert, n);
+  const P = n => pctFor(cert, n);
 
-  const whyItMatters = g.whyItMatters || (
-    `${cert.name} is one of the most recognized credentials issued by ${cert.vendor}, ` +
-    `and ${year} hiring data continues to show ${cert.code} on job postings as either required ` +
-    `or strongly preferred for the roles it targets. The certification validates that you can ` +
-    `apply real working knowledge, not just recall facts, across ${cert.domains.length} distinct ` +
-    `exam domains${heaviest ? `, with the largest weight on ${heaviest.name}` : ''}. For candidates competing in the ${cert.vendor} ecosystem, ${cert.code} is a ` +
-    `clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.`
-  );
+  const whyItMatters = g.whyItMatters || T(heaviest ? 'guide.why' : 'guide.whyNoHeaviest', {
+    name: cert.name, vendor: cert.vendor, year, code: cert.code, domains: N(cert.domains.length), heaviest: heaviest?.name,
+  });
 
   const whoShouldTake = g.whoShouldTake || (
-    `${cert.code} is most useful for professionals working in or moving toward the ${cert.vendor} ecosystem. ` +
-    `${cert.tagline ? `In short: ${cert.tagline.replace(/\.$/, '')}. ` : ''}` +
-    `If you are early in your career, ${cert.code} is one of the fastest credentials to add to a résumé that recruiters actively screen for. ` +
-    `If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. ` +
-    `If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.`
+    `${T('guide.whoLead', { code: cert.code, vendor: cert.vendor })} ` +
+    `${cert.tagline ? `${T('guide.whoInShort', { tagline: cert.tagline.replace(/\.$/, '') })} ` : ''}` +
+    T('guide.whoBody', { code: cert.code })
   );
 
   const examStructure = g.examStructure || (
-    `The ${cert.name} exam is organized into ${cert.domains.length} domains, each weighted by the official ${cert.vendor} ` +
-    `exam guide. The heaviest weighting is ${heaviest.name} at <strong>${heaviest.weight}% of the exam</strong>, so that is where you ` +
-    `should spend the most preparation time. ${lightest && lightest !== heaviest ? `The lightest is ${lightest.name} at ${lightest.weight}%, ` +
-    `meaning you can dedicate roughly proportional review time without over-investing. ` : ''}` +
-    `${cert.details ? `<br><br>Format details: ${cert.details}. ` : ''}` +
-    `Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.`
+    `${T('guide.examLead', { name: cert.name, domains: N(cert.domains.length), vendor: cert.vendor, heaviest: heaviest.name, pct: P(heaviest.weight) })} ` +
+    `${lightest && lightest !== heaviest ? `${T('guide.examLightest', { lightest: lightest.name, pct: P(lightest.weight) })} ` : ''}` +
+    `${cert.details ? `${T('guide.examDetails', { details: cert.details })} ` : ''}` +
+    T('guide.examOutro')
   );
 
-  const studyPlan = g.studyPlan || (
-    `A practical four-step plan for ${cert.code}:`
-  );
+  const studyPlan = g.studyPlan || T('guide.plan', { code: cert.code });
   const studyPlanSteps = g.studyPlanSteps || [
-    `Read the official ${cert.vendor} exam guide for ${cert.code} and write down every sub-objective. This becomes your study checklist.`,
-    `Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.`,
-    `When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.`,
-    `Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.`,
+    T('guide.planStep1', { vendor: cert.vendor, code: cert.code }),
+    T('guide.planStep2'),
+    T('guide.planStep3'),
+    T('guide.planStep4'),
   ];
 
   const salarySource = sal?.sources?.length
-    ? ` <span class="cert-salary-source">Source: ${htmlEscape(sal.sources.join(', '))}${sal.lastUpdated ? `, ${sal.lastUpdated.slice(0, 4)}` : ''}.</span>`
+    ? ` <span class="cert-salary-source">${T(sal.lastUpdated ? 'guide.careerSource' : 'guide.careerSourceNoYear', { sources: htmlEscape(sal.sources.join(', ')), year: sal.lastUpdated?.slice(0, 4) })}</span>`
     : '';
   const career = (g.career ? g.career + salarySource : null) || (sal ? (
-    `Holders of ${cert.code} in the US currently see compensation in the range of ` +
-    `<strong>${fmtUsd(sal.salary.low)} to ${fmtUsd(sal.salary.high)}</strong> per year, with median around <strong>${fmtUsd(sal.salary.mid)}</strong>. ` +
+    `${T('guide.careerLead', { code: cert.code, low: fmtUsd(sal.salary.low), high: fmtUsd(sal.salary.high), mid: fmtUsd(sal.salary.mid) })} ` +
     `${sal.notes ? sal.notes + ' ' : ''}` +
-    `Salary varies by region, employer size, and complementary skills, but the ${cert.code} credential consistently lifts the floor of what you can negotiate against.` +
-    `${sal.sources?.length ? ` <span class="cert-salary-source">Source: ${htmlEscape(sal.sources.join(', '))}${sal.lastUpdated ? `, ${sal.lastUpdated.slice(0, 4)}` : ''}.</span>` : ''}`
-  ) : (
-    `${cert.code} opens doors to roles in the ${cert.vendor} ecosystem where the certification appears as a hiring filter. ` +
-    `Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.`
-  ));
+    T('guide.careerOutro', { code: cert.code }) +
+    salarySource
+  ) : T('guide.careerNoSalary', { code: cert.code, vendor: cert.vendor }));
 
-  const pitfalls = g.pitfalls || (
-    `The three traps that kill ${cert.code} candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when ` +
-    `the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam ` +
-    `by neglecting ${heaviest.name}. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.`
-  );
+  const pitfalls = g.pitfalls || T('guide.pitfalls', { code: cert.code, heaviest: heaviest.name });
 
   return {
     whyItMatters, whoShouldTake, examStructure,
@@ -471,32 +480,34 @@ function buildCertGuideSections(cert) {
 function buildCertGuideHtml(cert) {
   const s = buildCertGuideSections(cert);
   const slug = cert.slug;
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const code = htmlEscape(cert.code);
   return `
     <section class="cert-guide">
       <header class="cert-guide-header">
-        <h2 class="cert-section-title">The ${htmlEscape(cert.code)} Guide</h2>
-        <p class="cert-guide-subtitle">Everything you need to know before sitting for ${htmlEscape(cert.name)}</p>
+        <h2 class="cert-section-title">${T('guide.title', { code })}</h2>
+        <p class="cert-guide-subtitle">${T('guide.subtitle', { name: htmlEscape(cert.name) })}</p>
       </header>
 
-      <h3 id="${slug}-why-it-matters">Why ${htmlEscape(cert.code)} matters in ${new Date().getFullYear()}</h3>
+      <h3 id="${slug}-why-it-matters">${T('guide.whyTitle', { code, year: new Date().getFullYear() })}</h3>
       <p>${s.whyItMatters}</p>
 
-      <h3 id="${slug}-who-should-take">Who should take ${htmlEscape(cert.code)}</h3>
+      <h3 id="${slug}-who-should-take">${T('guide.whoTitle', { code })}</h3>
       <p>${s.whoShouldTake}</p>
 
-      <h3 id="${slug}-exam-structure">Exam structure and difficulty</h3>
+      <h3 id="${slug}-exam-structure">${T('guide.examTitle')}</h3>
       <p>${s.examStructure}</p>
 
-      <h3 id="${slug}-study-plan">How to prepare</h3>
+      <h3 id="${slug}-study-plan">${T('guide.planTitle')}</h3>
       <p>${s.studyPlan}</p>
       <ol class="cert-guide-steps">
         ${s.studyPlanSteps.map(step => `<li>${step}</li>`).join('\n        ')}
       </ol>
 
-      <h3 id="${slug}-career">Career outcomes and salary</h3>
+      <h3 id="${slug}-career">${T('guide.careerTitle')}</h3>
       <p>${s.career}</p>
 
-      <h3 id="${slug}-pitfalls">Common pitfalls</h3>
+      <h3 id="${slug}-pitfalls">${T('guide.pitfallsTitle')}</h3>
       <p>${s.pitfalls}</p>
     </section>`;
 }
@@ -513,11 +524,14 @@ function buildFaqHtml(cert, faq) {
         </div>`).join('');
   return `
       <section class="cert-faq">
-        <h2 class="cert-section-title">${htmlEscape(cert.code)} questions, answered</h2>${items}
+        <h2 class="cert-section-title">${t('seo.cert.faqTitle', { code: htmlEscape(cert.code) }, certLang(cert))}</h2>${items}
       </section>`;
 }
 
 function buildCertHtml(cert) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const N = n => numFor(cert, n);
+  const P = n => pctFor(cert, n);
   // Count questions per domain
   let total = 0;
   const domainData = cert.domains.map(dom => {
@@ -559,20 +573,22 @@ function buildCertHtml(cert) {
   const codeTag = norm(seoName).includes(norm(cert.code)) ? '' : ` (${htmlEscape(cert.code)})`;
   // Title tiers: never let clipText cut into "Practice Test". Try the full form, then drop
   // the code, then the count, then fall back to the exam code as the lead.
-  const titleLeadName = `${seoName} Practice Test`.length <= 60 ? seoName : cert.code;
+  // Tiers are measured on the final string of the cert's language.
+  const titleLeadName = T('seo.cert.titleBare', { name: seoName }).length <= 60 ? seoName : cert.code;
+  const tl = { name: titleLeadName, total: N(total), code: htmlEscape(cert.code) };
   const titleTiers = total > 0
-    ? [`${titleLeadName} Practice Test: ${total}+ Free Questions${codeTag}`,
-       `${titleLeadName} Practice Test: ${total}+ Free Questions`,
-       `${titleLeadName} Practice Test: Free Questions`,
-       `${titleLeadName} Free Practice Test`,
-       `${titleLeadName} Practice Test`]
-    : [`${titleLeadName} Practice Test (Coming Soon)`, `${titleLeadName} Practice Test`];
+    ? [T(codeTag ? 'seo.cert.titleFull' : 'seo.cert.titleCount', tl),
+       T('seo.cert.titleCount', tl),
+       T('seo.cert.titleFree', tl),
+       T('seo.cert.titleShort', tl),
+       T('seo.cert.titleBare', tl)]
+    : [T('seo.cert.titleSoon', tl), T('seo.cert.titleBare', tl)];
   const fullTitle = cert.seoTitle
     ? clipText(cert.seoTitle, 60)
     : clipText(titleTiers.find(t => t.length <= 60) || titleTiers[titleTiers.length - 1], 60);
   const desc = total > 0
-    ? clipText((cert.seoDescription || `Free ${seoName} practice test online: ${total} exam-style questions across ${cert.domains.length} domains with instant feedback and explanations. No signup. Covers the ${cert.code} exam.`).trim().replace(/\s+/g, ' '), 155)
-    : clipText(`${seoName} practice test, coming soon. Test yourself across ${cert.domains.length} exam domains with instant feedback and explanations. No signup, no email.`.trim().replace(/\s+/g, ' '), 155);
+    ? clipText(squash(cert, cert.seoDescription || T('seo.cert.desc', { name: seoName, total: N(total), domains: N(cert.domains.length), code: cert.code })), 155)
+    : clipText(squash(cert, T('seo.cert.descSoon', { name: seoName, domains: N(cert.domains.length) })), 155);
 
   // JSON-LD: WebPage + Course + FAQPage + Breadcrumb
   const jsonLd = {
@@ -581,8 +597,8 @@ function buildCertHtml(cert) {
       {
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': `${cert.name} Practice Test`, 'item': url },
+          { '@type': 'ListItem', 'position': 1, 'name': T('common.home'), 'item': `${SITE}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': T('seo.crumbCert', { name: cert.name }), 'item': url },
         ],
       },
       {
@@ -591,10 +607,10 @@ function buildCertHtml(cert) {
         'courseCode': cert.code,
         'description': cert.about || desc,
         'url': url,
-        'inLanguage': 'en-US',
+        'inLanguage': inLanguageFor(cert),
         'dateModified': modified,
         'educationalCredentialAwarded': cert.name,
-        'learningResourceType': 'Practice Test',
+        'learningResourceType': T('seo.cert.ldType'),
         'isAccessibleForFree': true,
         'teaches': cert.domains.map(d => d.name),
         'provider': ORG,
@@ -615,7 +631,7 @@ function buildCertHtml(cert) {
         // hierarchy that helps Google decide which sub-pages to surface as sitelinks.
         'hasPart': domainData.filter(d => d.count > 0).map(d => ({
           '@type': 'Quiz',
-          'name': `Free ${cert.code} ${d.name} Questions`,
+          'name': T('seo.cert.ldPart', { code: cert.code, domain: d.name }),
           'url': `${SITE}/${cert.slug}/${d.slug}/`,
           'numberOfItems': d.count,
           'isAccessibleForFree': true,
@@ -632,12 +648,12 @@ function buildCertHtml(cert) {
       }] : []),
       {
         '@type': 'Article',
-        'headline': `The ${cert.code} Study Guide`,
+        'headline': T('seo.cert.ldHeadline', { code: cert.code }),
         'description': desc,
         'url': url,
         'datePublished': publishedDate,
         'dateModified': modified,
-        'inLanguage': 'en-US',
+        'inLanguage': inLanguageFor(cert),
         'image': ogImage,
         'author': ORG,
         'publisher': { ...ORG, 'logo': { '@type': 'ImageObject', 'url': `${SITE}/favicon-96x96.png` } },
@@ -649,7 +665,10 @@ function buildCertHtml(cert) {
   // Static SEO content (visible to crawlers; hidden by CSS once JS loads)
   const domainListHtml = domainData.map(d => {
     const num = d.number ? `${d.number} ` : '';
-    return `<li><a href="/${cert.slug}/${d.slug}/"><strong>${htmlEscape(num + d.name)}</strong>${d.count ? `, ${d.count} questions` : ''}${d.weight ? ` (${d.weight}% of exam)` : ''}</a></li>`;
+    const name = htmlEscape(num + d.name);
+    const key = d.count && d.weight ? 'seo.cert.domainItemBoth' : d.count ? 'seo.cert.domainItemCount' : d.weight ? 'seo.cert.domainItemWeight' : '';
+    const item = key ? T(key, { name, count: N(d.count), pct: P(d.weight) }) : `<strong>${name}</strong>`;
+    return `<li><a href="/${cert.slug}/${d.slug}/">${item}</a></li>`;
   }).join('\n          ');
 
   // Inject Udemy affiliates alongside whatever each cert defines in its metadata.
@@ -657,8 +676,8 @@ function buildCertHtml(cert) {
   // cert.extraUdemyCourses → additional courses (e.g. domain-specific). Both auto-wrapped in trk link.
   const udemyAffs = [{
     label: cert.udemyCourseUrl
-      ? `Top-rated ${cert.code} course on Udemy`
-      : `${cert.name.replace(/\s*\([^)]*\)$/, '')} courses on Udemy`, // same label as udemyCourseLink.js
+      ? T('common.udemyTopRated', { code: cert.code })
+      : T('common.udemyCourses', { name: cert.name.replace(/\s*\([^)]*\)$/, '') }), // same label as udemyCourseLink.js
     url: udemyForCert(cert),
   }];
   (cert.extraUdemyCourses || []).filter(c => c && c.url && c.label).forEach(c => {
@@ -671,7 +690,7 @@ function buildCertHtml(cert) {
   ).join('\n          ');
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${htmlLangFor(cert)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -688,7 +707,7 @@ function buildCertHtml(cert) {
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type"   content="image/png">
-  <meta property="og:url"         content="${url}">
+  <meta property="og:url"         content="${url}">${ogLocaleMeta(cert)}
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="${htmlEscape(fullTitle)}">
@@ -758,58 +777,58 @@ ${JSON.stringify(jsonLd, null, 2)}
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">${T('seo.skip')}</a>
   <noscript>
     <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
-      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+      ${T('seo.noscript')}
     </div>
   </noscript>
-  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
   <main id="main-content">
     <section id="seo-static">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
-      <h1>${cert.seoH1 ? htmlEscape(cert.seoH1) : `${htmlEscape(seoName)} Practice Test and Practice Exam Questions${codeTag}`}</h1>
-      <p>Free ${htmlEscape(seoName)} practice test with <strong>${total}+ exam-style questions</strong> across ${cert.domains.length} domains, organized like the real ${htmlEscape(cert.code)} exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
+      <h1>${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: htmlEscape(cert.code) })}</h1>
+      <p>${T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: htmlEscape(cert.code) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
-      ${cert.exam ? `<h2>Exam at a Glance</h2>
+      ${cert.exam ? `<h2>${T('seo.cert.examTitle')}</h2>
       <table class="cert-exam-table">
         <tbody>
           ${[
-            ['Questions', cert.exam.questions],
-            ['Time limit', cert.exam.minutes ? `${cert.exam.minutes} minutes` : null],
-            ['Passing score', cert.exam.passing],
-            ['Cost', cert.exam.cost],
-            ['Delivery', cert.exam.delivery],
-            ['Validity', cert.exam.validity],
-            ['Prerequisites', cert.exam.prerequisites],
-            ['Retake policy', cert.exam.retake],
+            [T('seo.cert.examQuestions'), cert.exam.questions],
+            [T('seo.cert.examTime'), cert.exam.minutes ? T('seo.cert.examMinutes', { count: N(cert.exam.minutes) }) : null],
+            [T('seo.cert.examPassing'), cert.exam.passing],
+            [T('seo.cert.examCost'), cert.exam.cost],
+            [T('seo.cert.examDelivery'), cert.exam.delivery],
+            [T('seo.cert.examValidity'), cert.exam.validity],
+            [T('seo.cert.examPrereq'), cert.exam.prerequisites],
+            [T('seo.cert.examRetake'), cert.exam.retake],
           ].filter(([, v]) => v != null && v !== '').map(([label, value]) =>
             `<tr><th scope="row">${htmlEscape(label)}</th><td>${htmlEscape(String(value))}</td></tr>`
           ).join('\n          ')}
         </tbody>
       </table>
-      ${cert.exam.source ? `<p class="cert-exam-source">Source: <a href="${htmlEscape(cert.exam.source)}" rel="noopener" target="_blank">official exam page</a></p>` : ''}` : ''}
-      <h2>Exam Domains</h2>
+      ${cert.exam.source ? `<p class="cert-exam-source">${T('seo.cert.examSource', { url: htmlEscape(cert.exam.source) })}</p>` : ''}` : ''}
+      <h2>${T('seo.cert.domainsTitle')}</h2>
       <ul>
           ${domainListHtml}
       </ul>
-      ${affiliateHtml ? `<h2>Study Resources</h2>
+      ${affiliateHtml ? `<h2>${T('seo.cert.resourcesTitle')}</h2>
       <ul>
           ${affiliateHtml}
       </ul>` : ''}
-      <h2>About This Practice Test</h2>
-      <p>QuizBuffet's ${htmlEscape(cert.name)} practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
-      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ${htmlEscape(cert.code)} objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline">${bylineHtml(modified, publishedDate)}</p>
+      <h2>${T('seo.cert.aboutTitle')}</h2>
+      <p>${T('seo.cert.aboutP1', { name: htmlEscape(cert.name) })}</p>
+      <p>${T('seo.cert.aboutP2')}</p>
+      <p class="cert-trust">${T('seo.trust', { code: htmlEscape(cert.code) })}</p>
+      <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
     <div id="app"></div>
     <article class="cert-guide-content">
       ${buildCertGuideHtml(cert)}
       ${cert.faq ? buildFaqHtml(cert, faq) : ''}
       ${related.length ? `<section class="cert-related">
-        <h2>Related Practice Tests</h2>
+        <h2>${T('seo.cert.relatedTitle')}</h2>
         <div class="cert-related-grid">
           ${related.map(r => `<a class="cert-related-card" href="/${r.slug}/">
             <div class="cert-related-vendor">${htmlEscape(r.vendor || '')}</div>
@@ -820,8 +839,8 @@ ${JSON.stringify(jsonLd, null, 2)}
         </div>
       </section>` : ''}
       <p class="cert-byline cert-guide-byline">
-        <time datetime="${publishedDate}">Published: ${displayDate(publishedDate)}</time>${modified !== publishedDate ? ` · <time datetime="${modified}">Updated: ${displayDate(modified)}</time>` : ''}
-        · By <span>QuizBuffet Editorial</span>
+        <time datetime="${publishedDate}">${T('seo.bylinePublished', { date: displayDate(publishedDate, cert) })}</time>${modified !== publishedDate ? ` · <time datetime="${modified}">${T('seo.bylineUpdatedShort', { date: displayDate(modified, cert) })}</time>` : ''}
+        · ${T('seo.bylineBy')}
       </p>
     </article>
   </main>
@@ -867,12 +886,15 @@ function buildDomainOgSvg(cert, domain) {
   <text x="60" y="160" font-family="Nunito, system-ui, sans-serif" font-size="44" fill="#ffffff" font-weight="600" opacity="0.85">QuizBuffet · ${htmlEscape(cert.code)}</text>
   ${titleSvg}
   <text x="60" y="${certNameY}" font-family="Nunito, system-ui, sans-serif" font-size="36" fill="#ffffff" opacity="0.85">${htmlEscape(clipText(cert.name, 58))}</text>
-  <text x="60" y="540" font-family="Nunito, system-ui, sans-serif" font-size="40" fill="#ffffff" opacity="0.95" font-weight="600">Free Domain Practice Quiz</text>
-  <text x="60" y="590" font-family="Nunito, system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.8">Instant feedback · No signup</text>
+  <text x="60" y="540" font-family="Nunito, system-ui, sans-serif" font-size="40" fill="#ffffff" opacity="0.95" font-weight="600">${htmlEscape(t('og.domainLine', {}, certLang(cert)))}</text>
+  <text x="60" y="590" font-family="Nunito, system-ui, sans-serif" font-size="28" fill="#ffffff" opacity="0.8">${htmlEscape(t('og.domainSub', {}, certLang(cert)))}</text>
 </svg>`;
 }
 
 async function buildDomainHtml(cert, domain, questions) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const N = n => numFor(cert, n);
+  const P = n => pctFor(cert, n);
   const services = await loadServices(cert.slug);
   const keyTerms = services.length ? pickKeyTerms(services, domainSearchWords(domain, questions)) : [];
   const count = questions.length;
@@ -898,23 +920,24 @@ async function buildDomainHtml(cert, domain, questions) {
   // domain "AED Operation" would otherwise read "CPR and AED AED Operation").
   const leadWords = titleLead.trim().split(/\s+/);
   const domainWords = domain.name.trim().split(/\s+/);
-  const titleBody = leadWords[leadWords.length - 1].toLowerCase() === domainWords[0].toLowerCase()
-    ? `${titleLead} ${domainWords.slice(1).join(' ')}`.trim()
-    : `${titleLead} ${domain.name}`;
-  const titleNoCount = `${titleBody} Practice Quiz`;
-  const titleWithCount = `${titleNoCount} (${count} Questions)`;
+  // Only English puts the two side by side; other languages separate them ("Quiz ... {cert} : {domain}").
+  const titleRest = isEnCert(cert) && leadWords[leadWords.length - 1].toLowerCase() === domainWords[0].toLowerCase()
+    ? domainWords.slice(1).join(' ')
+    : domain.name;
+  const titleNoCount = titleRest ? T('seo.domain.title', { cert: titleLead, domain: titleRest }) : T('seo.domain.titleBare', { domain: titleLead });
+  const titleWithCount = titleRest ? T('seo.domain.titleCount', { cert: titleLead, domain: titleRest, count: N(count) }) : `${titleNoCount} (${count} Questions)`;
   // Tiers: with count, without count, code as lead, domain name alone. Never cut "Practice Quiz".
-  const codeNoCount = `${cert.code} ${domain.name} Practice Quiz`;
-  const bareNoCount = `${domain.name} Practice Quiz`;
+  const codeNoCount = T('seo.domain.title', { cert: cert.code, domain: domain.name });
+  const bareNoCount = T('seo.domain.titleBare', { domain: domain.name });
   const domainTiers = count > 0
-    ? [titleWithCount, titleNoCount, `${codeNoCount} (${count} Questions)`, codeNoCount, bareNoCount]
+    ? [titleWithCount, titleNoCount, T('seo.domain.titleCount', { cert: cert.code, domain: domain.name, count: N(count) }), codeNoCount, bareNoCount]
     : [titleNoCount, codeNoCount, bareNoCount];
   const fullTitle = domain.seoTitle
     ? clipText(domain.seoTitle, 60)
-    : (domainTiers.find(t => t.length <= 60) || `${clipText(domain.name, 54).replace(/[,;:]+$/, '')} Quiz`);
+    : (domainTiers.find(s => s.length <= 60) || T('seo.domain.titleFallback', { domain: clipText(domain.name, 54).replace(/[,;:]+$/, '') }));
   const desc = count > 0
-    ? clipText(`Test yourself on ${cert.code} ${domain.name}${domain.weight ? ` (${domain.weight}% of the exam)` : ''}. ${count} free questions with instant feedback and explanations. No signup, no email needed.`.trim().replace(/\s+/g, ' '), 155)
-    : clipText(`${cert.code} ${domain.name} practice quiz, coming soon${domain.weight ? ` (${domain.weight}% of the exam)` : ''}. Test yourself with instant feedback once it's live. Part of the ${shortName} practice test.`.trim().replace(/\s+/g, ' '), 155);
+    ? clipText(squash(cert, T(domain.weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), count: N(count) })), 155)
+    : clipText(squash(cert, T(domain.weight ? 'seo.domain.descSoon' : 'seo.domain.descSoonNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), cert: shortName })), 155);
 
   // Up to 8 sample questions, mixed difficulty, for static content (G2).
   const sample = pickMixedSample(questions, 8);
@@ -925,8 +948,8 @@ async function buildDomainHtml(cert, domain, questions) {
       {
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': `${cert.name} Practice Test`, 'item': `${SITE}/${cert.slug}/` },
+          { '@type': 'ListItem', 'position': 1, 'name': T('common.home'), 'item': `${SITE}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': T('seo.crumbCert', { name: cert.name }), 'item': `${SITE}/${cert.slug}/` },
           { '@type': 'ListItem', 'position': 3, 'name': domain.name, 'item': url },
         ],
       },
@@ -937,11 +960,11 @@ async function buildDomainHtml(cert, domain, questions) {
         'description': desc,
         'url': url,
         'image': ogImage,
-        'inLanguage': 'en-US',
+        'inLanguage': inLanguageFor(cert),
         'dateModified': modified,
         'about': { '@type': 'Thing', 'name': domain.name },
-        'educationalLevel': 'Professional certification',
-        'learningResourceType': 'Practice Quiz',
+        'educationalLevel': T('seo.domain.ldLevel'),
+        'learningResourceType': T('seo.domain.ldType'),
         'isAccessibleForFree': true,
         'numberOfItems': count,
         // Names the parent certification so Google can connect the quiz to the credential
@@ -953,7 +976,7 @@ async function buildDomainHtml(cert, domain, questions) {
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
         'isPartOf': {
           '@type': 'Course',
-          'name': `Free ${cert.code} Practice Test`,
+          'name': T('seo.domain.ldCourse', { code: cert.code }),
           'url': `${SITE}/${cert.slug}/`,
         },
       },
@@ -1009,7 +1032,7 @@ async function buildDomainHtml(cert, domain, questions) {
   }).join('\n      ');
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${htmlLangFor(cert)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1026,7 +1049,7 @@ async function buildDomainHtml(cert, domain, questions) {
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type"   content="image/png">
-  <meta property="og:url"         content="${url}">
+  <meta property="og:url"         content="${url}">${ogLocaleMeta(cert)}
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="${htmlEscape(fullTitle)}">
@@ -1102,41 +1125,41 @@ ${JSON.stringify(jsonLd, null, 2)}
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">${T('seo.skip')}</a>
   <noscript>
     <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
-      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+      ${T('seo.noscript')}
     </div>
   </noscript>
-  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
   <main id="main-content">
     <section id="seo-static">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/${cert.slug}/">${htmlEscape(cert.name)}</a> &rsaquo; ${htmlEscape(domain.name)}</nav>
-      <h1>${domain.seoH1 ? htmlEscape(domain.seoH1) : `${htmlEscape(domNum + domain.name)} ${htmlEscape(cert.code)} Practice Quiz`}</h1>
-      ${cert.domains.length > 1 ? `<nav class="seo-domain-pills" aria-label="${htmlEscape(cert.code)} domains">
+      <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; <a href="/${cert.slug}/">${htmlEscape(cert.name)}</a> &rsaquo; ${htmlEscape(domain.name)}</nav>
+      <h1>${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: htmlEscape(cert.code) })}</h1>
+      ${cert.domains.length > 1 ? `<nav class="seo-domain-pills" aria-label="${T('seo.domain.pillsAria', { code: htmlEscape(cert.code) })}">
           ${domainPillsHtml}
       </nav>` : ''}
-      <p><strong>${count} exam-style questions</strong>${domain.weight ? ` covering <strong>${domain.weight}% of the ${htmlEscape(cert.code)} exam</strong>` : ''}. Instant feedback on every answer, progress tracking, no signup required.</p>
-      <p>This domain is part of the <a href="/${cert.slug}/">${htmlEscape(cert.name)} practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
-      ${sampleHtml ? `<h2>Sample Questions</h2>
+      <p>${T(domain.weight ? 'seo.domain.intro' : 'seo.domain.introNoWeight', { count: N(count), pct: P(domain.weight), code: htmlEscape(cert.code) })}</p>
+      <p>${T('seo.domain.partOf', { url: `/${cert.slug}/`, name: htmlEscape(cert.name) })}</p>
+      ${sampleHtml ? `<h2>${T('seo.domain.sampleTitle')}</h2>
       ${sampleHtml}` : ''}
-      ${keyTerms.length ? `<h2>Key Terms in This Domain</h2>
+      ${keyTerms.length ? `<h2>${T('seo.domain.termsTitle')}</h2>
       <ul class="seo-key-terms">
-          ${keyTerms.map(t => `<li><strong>${htmlEscape(t.a)}:</strong> ${htmlEscape(t.d)}</li>`).join('\n          ')}
+          ${keyTerms.map(k => `<li><strong>${htmlEscape(k.a)}:</strong> ${htmlEscape(k.d)}</li>`).join('\n          ')}
       </ul>` : ''}
       <section class="seo-share">
-        <h2>Link to this quiz</h2>
-        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <h2>${T('seo.domain.shareTitle')}</h2>
+        <p>${T('seo.domain.shareBody')}</p>
         <p><code class="seo-share-url">${htmlEscape(url)}</code></p>
-        <p><code class="seo-share-snippet">&lt;a href="${htmlEscape(url)}"&gt;${htmlEscape(seoName)} ${htmlEscape(domain.name)} practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="${htmlEscape(url)}"&gt;${T('seo.domain.shareAnchor', { name: htmlEscape(seoName), domain: htmlEscape(domain.name) })}&lt;/a&gt;</code></p>
       </section>
-      ${otherDomainsHtml ? `<h2>Other ${htmlEscape(cert.code)} Domains</h2>
+      ${otherDomainsHtml ? `<h2>${T('seo.domain.othersTitle', { code: htmlEscape(cert.code) })}</h2>
       <ul>
           ${otherDomainsHtml}
       </ul>` : ''}
-      <p><a href="/${cert.slug}/">&larr; Back to ${htmlEscape(cert.code)} practice test overview</a></p>
-      <p class="cert-trust">Questions are written against the published ${htmlEscape(cert.code)} objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline">${bylineHtml(modified, publishedDate)}</p>
+      <p><a href="/${cert.slug}/">${T('seo.domain.backLink', { code: htmlEscape(cert.code) })}</a></p>
+      <p class="cert-trust">${T('seo.trust', { code: htmlEscape(cert.code) })}</p>
+      <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
     <div id="app"></div>
   </main>
@@ -1165,14 +1188,16 @@ function buildComingSoonOgSvg(cert) {
     `<text x="60" y="${titleStartY + i * lineGap}" font-family="Nunito, system-ui, sans-serif" font-size="${fontSize}" fill="#ffffff" font-weight="700">${htmlEscape(line)}</text>`
   ).join('\n  ');
   const codeY = titleStartY + (titleLines.length - 1) * lineGap + 70;
+  const badge = t('og.soonBadge', {}, certLang(cert));
+  const badgeW = isEnCert(cert) ? 380 : Math.max(380, Math.round(badge.length * 24) + 40);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${bg}"/>
   <text x="60" y="180" font-family="Nunito, system-ui, sans-serif" font-size="48" fill="#ffffff" font-weight="600" opacity="0.85">QuizBuffet</text>
   ${titleSvg}
   <text x="60" y="${codeY}" font-family="Nunito, system-ui, sans-serif" font-size="40" fill="#ffffff" opacity="0.85">${htmlEscape(cert.code)}</text>
-  <rect x="60" y="450" width="380" height="80" rx="12" fill="#ffd24a"/>
-  <text x="80" y="505" font-family="Nunito, system-ui, sans-serif" font-size="42" fill="#222222" font-weight="700">Coming Soon</text>
-  <text x="60" y="585" font-family="Nunito, system-ui, sans-serif" font-size="26" fill="#ffffff" opacity="0.8">Practice test in development · Free when launched</text>
+  <rect x="60" y="450" width="${badgeW}" height="80" rx="12" fill="#ffd24a"/>
+  <text x="80" y="505" font-family="Nunito, system-ui, sans-serif" font-size="42" fill="#222222" font-weight="700">${htmlEscape(badge)}</text>
+  <text x="60" y="585" font-family="Nunito, system-ui, sans-serif" font-size="26" fill="#ffffff" opacity="0.8">${htmlEscape(t('og.soonSub', {}, certLang(cert)))}</text>
 </svg>`;
 }
 
@@ -1267,11 +1292,12 @@ function amazonSearch(query) {
 }
 
 function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
   const url = `${SITE}/${cert.slug}/`;
   const ogImage = `${SITE}/icons/og/${cert.slug}.png`;
   const shortName = cert.name.replace(/^AWS Certified |^Microsoft |^CompTIA |^Cisco /i, '').replace(/–|—/g, '-').trim();
-  const fullTitle = clipText(`${cert.code} Practice Test (Coming Soon)`, 60);
-  const desc = clipText(`${cert.code} practice test, coming soon to QuizBuffet. Soon you'll be able to test yourself on every exam domain with instant feedback and explanations. No signup, no email.`.trim().replace(/\s+/g, ' '), 155);
+  const fullTitle = clipText(T('seo.soon.title', { code: cert.code }), 60);
+  const desc = clipText(squash(cert, T('seo.soon.desc', { code: cert.code })), 155);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -1279,8 +1305,8 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
       {
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': `${cert.name} Practice Test`, 'item': url },
+          { '@type': 'ListItem', 'position': 1, 'name': T('common.home'), 'item': `${SITE}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': T('seo.crumbCert', { name: cert.name }), 'item': url },
         ],
       },
       {
@@ -1296,7 +1322,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   };
 
   return `<!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="${htmlLangFor(cert)}" data-coming-soon="1">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1313,7 +1339,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type"   content="image/png">
-  <meta property="og:url"         content="${url}">
+  <meta property="og:url"         content="${url}">${ogLocaleMeta(cert)}
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="${htmlEscape(fullTitle)}">
@@ -1383,13 +1409,13 @@ ${JSON.stringify(jsonLd, null, 2)}
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">${T('seo.skip')}</a>
   <noscript>
     <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
-      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+      ${T('seo.noscript')}
     </div>
   </noscript>
-  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
   <main id="main-content">
     <section id="seo-static" class="container container-cs">
     ${(() => {
@@ -1397,57 +1423,57 @@ ${JSON.stringify(jsonLd, null, 2)}
       const amazonUrl = amazonSearch(`${cert.code} ${cert.name} study guide exam prep`);
       const udemyUrl = udemyForCert(cert);
       const udemyLabel = cert.udemyCourseUrl
-        ? `Top-rated ${cert.code} course on Udemy`
-        : `${cert.code} courses on Udemy`;
+        ? T('common.udemyTopRated', { code: cert.code })
+        : T('seo.soon.resUdemy', { code: cert.code });
       const vendorSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(cert.vendor + ' ' + cert.code + ' official exam guide')}`;
-      const escSubj = encodeURIComponent(`Notify me: ${cert.name} (${cert.code})`);
+      const escSubj = encodeURIComponent(T('seo.soon.mailSubject', { name: cert.name, code: cert.code }));
       const escMail = `mailto:artivicolab@gmail.com?subject=${escSubj}`;
 
       return `
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> ${htmlEscape(cert.name)}</nav>
+    <nav class="cs-breadcrumb" aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> <span aria-hidden="true">›</span> ${htmlEscape(cert.name)}</nav>
 
     <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #${priority}</div>
+      <div class="cs-hero-tag">${T('seo.soon.heroTag', { priority })}</div>
       <h1 class="cs-hero-title">${htmlEscape(cert.name)}</h1>
       <p class="cs-hero-meta"><strong>${htmlEscape(cert.code)}</strong> · ${htmlEscape(cert.vendor)}${cert.category ? ` · ${htmlEscape(cert.category)}` : ''}</p>
       ${cert.tagline ? `<p class="cs-hero-tagline">${htmlEscape(cert.tagline)}</p>` : ''}
     </section>
 
     <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>${htmlEscape(cert.code)}</strong> practice questions go live. One email when it ships, no spam.</p>
+      <h2 id="cs-notify-h">${T('seo.soon.notifyTitle')}</h2>
+      <p class="cs-notify-pitch">${T('seo.soon.notifyPitch', { code: htmlEscape(cert.code) })}</p>
       <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="${htmlEscape(cert.slug)}">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: ${htmlEscape(cert.name)} (${htmlEscape(cert.code)})">
+        <input type="hidden" name="_subject" value="${T('seo.soon.notifySubject', { name: htmlEscape(cert.name), code: htmlEscape(cert.code) })}">
         <input type="hidden" name="cert_slug" value="${htmlEscape(cert.slug)}">
         <input type="hidden" name="cert_name" value="${htmlEscape(cert.name)}">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
+        <input type="email" name="email" id="cs-notify-email" required placeholder="${T('seo.soon.emailPlaceholder')}" aria-label="${T('seo.soon.emailAria')}" autocomplete="email">
+        <button type="submit" class="cs-notify-btn">${T('seo.soon.notifyBtn')} <span aria-hidden="true">→</span></button>
       </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="${escMail}">artivicolab@gmail.com</a></p>
+      <p class="cs-notify-fallback">${T('seo.soon.notifyFallback')} <a href="${escMail}">artivicolab@gmail.com</a></p>
       <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
     </section>
 
     ${cert.about ? `
     <section class="cs-about">
-      <h2>About this certification</h2>
+      <h2>${T('seo.soon.aboutTitle')}</h2>
       <p>${htmlEscape(cert.about)}</p>
     </section>
     ` : ''}
 
     <section class="cs-resources">
-      <h2>Free study resources</h2>
+      <h2>${T('seo.soon.resourcesTitle')}</h2>
       <ul class="cs-resource-list">
-        <li><a href="${vendorSearchUrl}" rel="noopener" target="_blank" data-cs-out="vendor">Official ${htmlEscape(cert.vendor)} exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="${udemyUrl}" rel="sponsored noopener" target="_blank" data-cs-out="udemy">${htmlEscape(udemyLabel)}</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="${amazonUrl}" rel="sponsored noopener" target="_blank" data-cs-out="amazon">${htmlEscape(cert.code)} study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cert.code + ' exam prep')}" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+        <li><a href="${vendorSearchUrl}" rel="noopener" target="_blank" data-cs-out="vendor">${T('seo.soon.resVendor', { vendor: htmlEscape(cert.vendor) })}</a> <span class="cs-resource-meta">${T('seo.soon.resSearch')}</span></li>
+        <li><a href="${udemyUrl}" rel="sponsored noopener" target="_blank" data-cs-out="udemy">${htmlEscape(udemyLabel)}</a> <span class="cs-resource-meta">${T('seo.soon.resAffiliate')}</span></li>
+        <li><a href="${amazonUrl}" rel="sponsored noopener" target="_blank" data-cs-out="amazon">${T('seo.soon.resAmazon', { code: htmlEscape(cert.code) })}</a> <span class="cs-resource-meta">${T('seo.soon.resAffiliate')}</span></li>
+        <li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(cert.code + ' exam prep')}" rel="noopener" target="_blank" data-cs-out="youtube">${T('seo.soon.resYoutube')}</a></li>
       </ul>
     </section>
 
     ${related.length ? `
     <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while ${htmlEscape(cert.code)} is built out.</p>
+      <h2>${T('seo.soon.relatedTitle')}</h2>
+      <p class="cs-related-pitch">${T('seo.soon.relatedPitch', { code: htmlEscape(cert.code) })}</p>
       <div class="cs-related-grid">
         ${related.map(r => `
           <a class="cs-related-card" href="/${r.slug}/" data-cs-out="related">
@@ -1459,7 +1485,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     </section>
     ` : ''}
 
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
+    <p class="cs-back"><a href="/">${T('common.backToAllCerts')}</a></p>
 
     <script>
       (function () {
@@ -1479,8 +1505,10 @@ ${JSON.stringify(jsonLd, null, 2)}
             if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
               e.preventDefault();
               var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + ${JSON.stringify(cert.name)} + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\\n\\nEmail: ' + email + '\\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\\'ll add you to the list.';
+              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + ${isEnCert(cert)
+                ? `encodeURIComponent('Notify me: ' + ${JSON.stringify(cert.name)} + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\\n\\nEmail: ' + email + '\\nCert: ' + slug);`
+                : `encodeURIComponent(${jsStr(T('seo.soon.mailSubject', { name: cert.name, code: cert.code }))}) + '&body=' + encodeURIComponent(${jsStr(T('seo.soon.mailBody', { slug: cert.slug })).replace('{email}', "' + email + '")});`}
+              if (status) status.textContent = ${jsStr(T('seo.soon.statusMail'))};
               return;
             }
             // Async submit to Formspree so we can show inline confirmation
@@ -1489,14 +1517,14 @@ ${JSON.stringify(jsonLd, null, 2)}
             fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
               .then(function (r) {
                 if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\\'ll email you when this launches.';
+                  if (status) status.textContent = ${jsStr(T('seo.soon.statusThanks'))};
                   form.reset();
                 } else {
-                  if (status) status.textContent = 'Couldn\\'t submit. Email us directly at artivicolab@gmail.com.';
+                  if (status) status.textContent = ${jsStr(T('seo.soon.statusFail', { email: 'artivicolab@gmail.com' }))};
                 }
               })
               .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
+                if (status) status.textContent = ${jsStr(T('seo.soon.statusNetwork', { email: 'artivicolab@gmail.com' }))};
               });
           });
         }

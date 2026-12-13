@@ -18,13 +18,17 @@ const comingSoon = JSON.parse(readFileSync(join(ROOT, 'data/coming-soon.json'), 
 const CERTS_DIR = join(ROOT, 'js/data/certifications');
 const { order: liveSlugs } = await import(pathToFileURL(join(CERTS_DIR, '_manifest.js')).href);
 const knownSlugs = new Set(liveSlugs);
+// Certs that declare a country are national school exams: US salary and price figures do not apply.
+const countrySlugs = new Set();
 for (const file of readdirSync(CERTS_DIR).filter(f => f.endsWith('.js') && !f.startsWith('_'))) {
   const mod = await import(pathToFileURL(join(CERTS_DIR, file)).href);
   if (mod.cert?.slug) knownSlugs.add(mod.cert.slug);
+  if (mod.cert?.slug && mod.cert.country) countrySlugs.add(mod.cert.slug);
 }
 
+comingSoon.forEach(c => { if (c.country) countrySlugs.add(c.slug); });
 const csSlugs = comingSoon.map(c => c.slug);
-const expectedSlugs = new Set([...liveSlugs, ...csSlugs]);
+const expectedSlugs = new Set([...liveSlugs, ...csSlugs].filter(s => !countrySlugs.has(s)));
 const haveSlugs = new Set(Object.keys(salaries).filter(k => !k.startsWith('_')));
 
 const missing = [...expectedSlugs].filter(s => !haveSlugs.has(s));
@@ -32,8 +36,8 @@ const orphaned = [...haveSlugs].filter(s => !expectedSlugs.has(s) && !knownSlugs
 
 // Live certs with no usable data/pricing.json entry (same test as getPricingEntry): the savings line is hidden for them.
 const pricing = JSON.parse(readFileSync(join(ROOT, 'data/pricing.json'), 'utf8'));
-const noPricing = liveSlugs.filter(s => typeof pricing[s]?.practice_usd !== 'number');
-const liveNoSalary = liveSlugs.filter(s => !salaries[s]?.salary);
+const noPricing = liveSlugs.filter(s => !countrySlugs.has(s) && typeof pricing[s]?.practice_usd !== 'number');
+const liveNoSalary = liveSlugs.filter(s => !countrySlugs.has(s) && !salaries[s]?.salary);
 
 const now = new Date();
 const staleMs = STALE_MONTHS * 30 * 24 * 60 * 60 * 1000;
@@ -66,7 +70,7 @@ const log = (label, items, isError = false) => {
   }
 };
 
-console.log(`Salary check, ${liveSlugs.length} live + ${csSlugs.length} coming-soon = ${expectedSlugs.size} certs expected\n`);
+console.log(`Salary check, ${liveSlugs.length} live + ${csSlugs.length} coming-soon = ${expectedSlugs.size} certs expected (${countrySlugs.size} national exams with a country exempt)\n`);
 console.log(`  Coverage:       ${haveSlugs.size}/${expectedSlugs.size} certs in salaries.json`);
 console.log(`  Has salary:     ${haveSlugs.size - noSalary.length}/${haveSlugs.size}`);
 console.log(`  Has collar:     ${haveSlugs.size - noCollar.length}/${haveSlugs.size}`);

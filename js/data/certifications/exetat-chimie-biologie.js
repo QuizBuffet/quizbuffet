@@ -6,7 +6,7 @@ export const cert = {
   seoName: 'EXETAT Chimie-Biologie',
   seoTitle: 'EXETAT Chimie-Biologie : questions gratuites, RDC',
   seoH1: "EXETAT Chimie-Biologie : questions d'entraînement gratuites",
-  seoDescription: "Option Chimie-Biologie de l'Examen d'État en RDC : questions gratuites et corrigées en chimie minérale et organique, solutions, biologie, génétique et écologie.",
+  seoDescription: "Option Chimie-Biologie de l'Examen d'État en RDC : questions gratuites et corrigées en chimie générale et organique, biologie, génétique et écologie.",
   code: 'EXETAT-CB',
   vendor: "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
   category: 'National Exams',

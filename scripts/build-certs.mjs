@@ -19,7 +19,8 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // Everything else is only ever read on the cert's own page, so it moves to a per-slug lazy
 // file that js/pages/certification/initCertification.js and js/components/certPreview/
 // certPreview.js import by slug, mirroring the existing acronyms/services lazy-load pattern.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains'];
+// lang/country (absent on English certs) pick the interface language for that cert's pages.
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country'];
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
 // results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.

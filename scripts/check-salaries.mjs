@@ -4,7 +4,7 @@
 
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STALE_MONTHS = 12;
@@ -12,13 +12,15 @@ const STALE_MONTHS = 12;
 const salaries = JSON.parse(readFileSync(join(ROOT, 'data/salaries.json'), 'utf8'));
 const comingSoon = JSON.parse(readFileSync(join(ROOT, 'data/coming-soon.json'), 'utf8'));
 
-// Live cert slugs
-const certFiles = readdirSync(join(ROOT, 'js/data/certifications'))
-  .filter(f => f.endsWith('.js') && f !== 'index.js' && !f.startsWith('_'));
-const liveSlugs = [];
-for (const file of certFiles.sort()) {
-  const mod = await import(join(ROOT, 'js/data/certifications', file));
-  liveSlugs.push(mod.cert.slug);
+// Live certs are the ones in _manifest.js (same source as build-seo). Other files in the folder are
+// scaffolds not yet live, or generated/helper modules with no `cert` export: those only count as
+// known slugs, so a salary entry written ahead of launch is not reported as orphaned.
+const CERTS_DIR = join(ROOT, 'js/data/certifications');
+const { order: liveSlugs } = await import(pathToFileURL(join(CERTS_DIR, '_manifest.js')).href);
+const knownSlugs = new Set(liveSlugs);
+for (const file of readdirSync(CERTS_DIR).filter(f => f.endsWith('.js') && !f.startsWith('_'))) {
+  const mod = await import(pathToFileURL(join(CERTS_DIR, file)).href);
+  if (mod.cert?.slug) knownSlugs.add(mod.cert.slug);
 }
 
 const csSlugs = comingSoon.map(c => c.slug);
@@ -26,7 +28,12 @@ const expectedSlugs = new Set([...liveSlugs, ...csSlugs]);
 const haveSlugs = new Set(Object.keys(salaries).filter(k => !k.startsWith('_')));
 
 const missing = [...expectedSlugs].filter(s => !haveSlugs.has(s));
-const orphaned = [...haveSlugs].filter(s => !expectedSlugs.has(s));
+const orphaned = [...haveSlugs].filter(s => !expectedSlugs.has(s) && !knownSlugs.has(s));
+
+// Live certs with no usable data/pricing.json entry (same test as getPricingEntry): the savings line is hidden for them.
+const pricing = JSON.parse(readFileSync(join(ROOT, 'data/pricing.json'), 'utf8'));
+const noPricing = liveSlugs.filter(s => typeof pricing[s]?.practice_usd !== 'number');
+const liveNoSalary = liveSlugs.filter(s => !salaries[s]?.salary);
 
 const now = new Date();
 const staleMs = STALE_MONTHS * 30 * 24 * 60 * 60 * 1000;
@@ -70,6 +77,8 @@ log('Orphaned entries (in salaries.json but cert no longer exists)', orphaned, t
 log('Missing collar classification', noCollar, true);
 log('Salary not yet curated', noSalary);
 log('Never updated (lastUpdated is null)', noUpdate);
+log('Live certs with no salary numbers (missing entry or salary not curated)', liveNoSalary);
+log('Live certs with no pricing entry (data/pricing.json)', noPricing);
 log(`Stale (>${STALE_MONTHS} months old, refresh from Payscale/Glassdoor/BLS)`, stale);
 
 if (!noSalary.length && !noUpdate.length && !stale.length && !missing.length && !orphaned.length && !noCollar.length) {

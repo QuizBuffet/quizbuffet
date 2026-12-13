@@ -1,11 +1,13 @@
 // Dashboard-style domain cards: number badge, progress bar (real %), state-driven CTA.
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { loadDomain } from '../../loader/loadDomain.js';
+import { t } from '../../i18n/t.js';
+import { fmtPct } from '../../i18n/fmtPct.js';
 
 function cardState(prog, attempted) {
-  if (prog.completed) return { tone: 'done',  cta: 'Review →' };
-  if (attempted > 0)  return { tone: 'busy',  cta: 'Resume →' };
-  return                       { tone: 'new',   cta: 'Start →'  };
+  if (prog.completed) return { tone: 'done',  cta: t('cert.cardReview') };
+  if (attempted > 0)  return { tone: 'busy',  cta: t('cert.cardResume') };
+  return                       { tone: 'new',   cta: t('cert.cardStart')  };
 }
 
 export function renderCertDomainList(cert) {
@@ -24,12 +26,12 @@ export function renderCertDomainList(cert) {
       <a href="${url}" class="dcard dcard-${tone}" data-domain-key="${key}">
         <div class="dcard-head">
           <span class="dcard-num">${num}</span>
-          <span class="dcard-weight">${d.weight}% of exam</span>
+          <span class="dcard-weight">${t('common.weightOfExam', { pct: fmtPct(d.weight) })}</span>
         </div>
         <div class="dcard-title">${d.name}</div>
         <div class="dcard-progress" aria-hidden="true">
           <div class="dcard-bar"><div class="dcard-bar-fill" data-fill-key="${key}" style="width:0%"></div></div>
-          <div class="dcard-meta" data-meta-key="${key}">${prog.completed ? 'Completed' : (attempted ? `${prog.correct.length} correct so far` : 'Not started')}</div>
+          <div class="dcard-meta" data-meta-key="${key}">${prog.completed ? t('cert.cardCompleted') : (attempted ? t('cert.cardCorrectSoFar', { count: prog.correct.length }) : t('cert.cardNotStarted'))}</div>
         </div>
         <div class="dcard-cta">${cta}</div>
       </a>`;
@@ -49,14 +51,14 @@ export function renderCertDomainList(cert) {
 
       if (prog.completed) {
         fill.style.width = '100%';
-        meta.textContent = `${total} questions · ${prog.failed.length} missed`;
+        meta.textContent = t('cert.cardDoneMeta', { total, missed: prog.failed.length });
         return;
       }
       const pct = total ? Math.round((attempted / total) * 100) : 0;
       fill.style.width = `${pct}%`;
       meta.textContent = attempted
-        ? `${attempted} / ${total} · ${prog.correct.length} correct`
-        : `${total} questions`;
+        ? t('cert.cardBusyMeta', { attempted, total, correct: prog.correct.length })
+        : t('cert.cardNewMeta', { count: total });
     });
   });
 

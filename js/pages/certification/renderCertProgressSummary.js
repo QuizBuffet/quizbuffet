@@ -1,6 +1,8 @@
 // Weak Spots strip: shows up to 3 domains with lowest accuracy.
 // Only renders if the user has answered at least one question on this cert.
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
+import { t } from '../../i18n/t.js';
+import { fmtPct } from '../../i18n/fmtPct.js';
 
 export function renderCertProgressSummary(cert) {
   const el = document.getElementById('progress-summary');
@@ -24,8 +26,8 @@ export function renderCertProgressSummary(cert) {
   el.innerHTML = `
     <section class="cert-weak">
       <div class="cert-weak-head">
-        <span class="cert-weak-label">Weak spots</span>
-        <span class="cert-weak-hint">Drill these first</span>
+        <span class="cert-weak-label">${t('cert.weakTitle')}</span>
+        <span class="cert-weak-hint">${t('cert.weakHint')}</span>
       </div>
       <div class="cert-weak-list">
         ${weak.map(s => {
@@ -34,7 +36,7 @@ export function renderCertProgressSummary(cert) {
           return `
             <a class="cert-weak-card cert-weak-${tone}" href="/${cert.slug}/${s.domain.slug}/">
               <div class="cert-weak-name">${s.domain.name}</div>
-              <div class="cert-weak-meta"><strong>${pct}%</strong> accuracy · ${s.failed} wrong of ${s.attempted}</div>
+              <div class="cert-weak-meta">${t('cert.weakMeta', { pct: fmtPct(pct), wrong: s.failed, attempted: s.attempted })}</div>
             </a>`;
         }).join('')}
       </div>

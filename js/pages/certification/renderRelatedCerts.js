@@ -1,5 +1,6 @@
 // "After this, try these": up to 3 same-vendor or same-category live certs.
 import { certifications } from '../../data/certifications/index.js';
+import { t } from '../../i18n/t.js';
 
 export function renderRelatedCerts(cert) {
   const el = document.getElementById('cert-related');
@@ -12,7 +13,7 @@ export function renderRelatedCerts(cert) {
 
   el.innerHTML = `
     <section class="cert-related">
-      <h2 class="cert-section-title">After ${cert.code}, try these</h2>
+      <h2 class="cert-section-title">${t('cert.relatedTitle', { code: cert.code })}</h2>
       <div class="cert-related-grid">
         ${picks.map(c => `
           <a class="cert-related-card" href="/${c.slug}/">

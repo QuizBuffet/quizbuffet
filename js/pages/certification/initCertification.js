@@ -18,6 +18,7 @@ import { affiliateLinksHTML } from '../../components/affiliates/affiliateLinksHT
 import { renderSalaryPanel } from '../../components/salary/renderSalaryPanel.js';
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
+import { t } from '../../i18n/t.js';
 
 export async function init() {
   renderAd('ad-top');
@@ -31,28 +32,28 @@ export async function init() {
 
     if (comingSoon) {
       setMeta(
-        `${comingSoon.name} (${comingSoon.code}) Free Practice Test: Coming Soon`,
-        `${comingSoon.name} (${comingSoon.code}) free practice test is coming soon. ${comingSoon.tagline || ''}`
+        t('cert.soonMetaTitle', { name: comingSoon.name, code: comingSoon.code }),
+        t('cert.soonMetaDesc', { name: comingSoon.name, code: comingSoon.code, tagline: comingSoon.tagline || '' })
       );
       document.getElementById('cert-header').innerHTML = `
         <h1 style="text-align:center;margin:1.5rem 0 0.25rem;">${comingSoon.name}</h1>
         <p style="text-align:center;color:var(--text-muted);margin:0 0 1.25rem;">${comingSoon.code} · ${comingSoon.vendor}</p>
         <div style="background:var(--surface,#f9f9f9);border:1px solid var(--border,#ddd);padding:1.25rem;border-radius:8px;max-width:40rem;margin:0 auto;">
-          <div style="font-weight:700;font-size:1.15rem;margin-bottom:0.5rem;">📚 Coming Soon</div>
+          <div style="font-weight:700;font-size:1.15rem;margin-bottom:0.5rem;">📚 ${t('common.comingSoon')}</div>
           <p style="margin:0 0 0.75rem;">${comingSoon.tagline || ''}</p>
           ${comingSoon.about ? `<p style="font-size:0.95rem;color:var(--text-muted);margin:0 0 0.75rem;">${comingSoon.about}</p>` : ''}
           <p class="cert-header-price" data-price="${comingSoon.slug}" style="margin:0.75rem 0 0;"></p>
-          <p style="margin:1rem 0 0;"><a href="/" class="btn">← Back to all certifications</a></p>
+          <p style="margin:1rem 0 0;"><a href="/" class="btn">${t('common.backToAllCerts')}</a></p>
         </div>`;
       loadPricing().then(pricing => {
         const slot = document.querySelector('[data-price]');
         if (!slot) return;
         const entry = getPricingEntry(pricing, slot.dataset.price);
         if (!entry) { slot.remove(); return; }
-        slot.innerHTML = `<span class="cert-header-price-other">Other practice tests: ${formatPrice(entry.practice_usd)}</span> · <strong class="cert-header-price-us">Free when ready</strong>`;
+        slot.innerHTML = `<span class="cert-header-price-other">${t('cert.priceOther', { price: formatPrice(entry.practice_usd) })}</span> · <strong class="cert-header-price-us">${t('cert.priceFreeWhenReady')}</strong>`;
       });
     } else {
-      document.getElementById('cert-header').innerHTML = '<p>Certification not found. <a href="/">← Home</a></p>';
+      document.getElementById('cert-header').innerHTML = `<p>${t('cert.notFound')} <a href="/">${t('cert.notFoundHome')}</a></p>`;
     }
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
@@ -99,18 +100,16 @@ export async function init() {
 
     renderCertHeader(certFull, totalQ);
     renderCertFAQ(certFull, totalQ);
-    setMeta(
-      `${cert.name} (${cert.code}) Free Practice Test`,
-      `Free ${cert.name} (${cert.code}) practice test: ${totalQ}+ exam questions across ${cert.domains.length} domains. No account needed. Track progress domain-by-domain until you're ready to pass.`
-    );
+    const vars = { name: cert.name, code: cert.code, total: totalQ, domains: cert.domains.length };
+    setMeta(t('cert.metaTitle', vars), t('cert.metaDesc', vars));
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Course',
-          'name': `${cert.name} (${cert.code}) Free Practice Test`,
+          'name': t('cert.metaTitle', vars),
           'courseCode': cert.code,
-          'description': certFull.about || `Free ${cert.name} exam practice questions organized by domain. Quiz yourself on every topic until you're ready to pass.`,
+          'description': certFull.about || t('cert.ldDescFallback', vars),
           'url': `https://quizbuffet.com/${cert.slug}/`,
           'provider': { '@type': 'EducationalOrganization', 'name': 'QuizBuffet', 'url': 'https://quizbuffet.com' },
           'educationalLevel': 'Professional',
@@ -118,15 +117,15 @@ export async function init() {
           'hasCourseInstance': {
             '@type': 'CourseInstance',
             'courseMode': 'online',
-            'courseWorkload': `${totalQ}+ questions across ${cert.domains.length} exam domains`,
+            'courseWorkload': t('cert.ldWorkload', vars),
           },
           'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
-          'keywords': `${cert.name}, ${cert.code}, free practice test, exam questions, certification prep, quiz`,
+          'keywords': t('cert.ldKeywords', vars),
         },
         {
           '@type': 'BreadcrumbList',
           'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://quizbuffet.com/' },
+            { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': 'https://quizbuffet.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': cert.name, 'item': `https://quizbuffet.com/${cert.slug}/` },
           ],
         },
@@ -135,18 +134,18 @@ export async function init() {
           'mainEntity': [
             {
               '@type': 'Question',
-              'name': `What is ${cert.name}?`,
+              'name': t('cert.ldFaqWhatQ', vars),
               'acceptedAnswer': { '@type': 'Answer', 'text': certFull.about },
             },
             {
               '@type': 'Question',
-              'name': `How many questions are on the ${cert.name} (${cert.code}) exam?`,
+              'name': t('cert.ldFaqCountQ', vars),
               'acceptedAnswer': { '@type': 'Answer', 'text': certFull.details },
             },
             {
               '@type': 'Question',
-              'name': `Is this ${cert.name} practice test free?`,
-              'acceptedAnswer': { '@type': 'Answer', 'text': `Yes, all ${totalQ}+ practice questions are completely free. No account or sign-up required.` },
+              'name': t('cert.ldFaqFreeQ', vars),
+              'acceptedAnswer': { '@type': 'Answer', 'text': t('cert.ldFaqFreeA', vars) },
             },
           ],
         },

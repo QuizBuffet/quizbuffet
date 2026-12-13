@@ -1,11 +1,12 @@
 import { navigate } from '../../router/hashRouter.js';
+import { t } from '../../i18n/t.js';
 
 export function renderMixQuizBtn(cert) {
   const el = document.getElementById('mix-quiz');
   if (!el) return;
 
   const url = `/${cert.slug}/mix/`;
-  el.innerHTML = `<button class="mix-quiz-btn" id="mix-quiz-btn">⇄ Mixed Quiz: all domains</button>`;
+  el.innerHTML = `<button class="mix-quiz-btn" id="mix-quiz-btn">${t('cert.mixBtn')}</button>`;
 
   document.getElementById('mix-quiz-btn').addEventListener('click', () => {
     // Clear any stale mixed session so a fresh shuffle starts

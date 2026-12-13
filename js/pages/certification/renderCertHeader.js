@@ -2,6 +2,10 @@
 // Reads progress from localStorage so the ring shows real % complete.
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
+import { t } from '../../i18n/t.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
+import { fmtPct } from '../../i18n/fmtPct.js';
+import { fmtDate } from '../../i18n/fmtDate.js';
 
 // "Last updated" byline: emits ISO date for <time datetime> attribute and a
 // human-readable display version. Both represent the same day so Google's byline
@@ -10,7 +14,7 @@ function buildIsoToday() {
   return new Date().toISOString().slice(0, 10);
 }
 function buildDisplayToday() {
-  return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  return fmtDate(new Date(), 'long');
 }
 
 function computeOverallProgress(cert) {
@@ -42,7 +46,7 @@ function progressRingSvg(pct) {
       <circle class="cert-ring-fill" cx="62" cy="62" r="${r}"
               stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"
               transform="rotate(-90 62 62)" />
-      <text class="cert-ring-pct" x="62" y="62" text-anchor="middle" dominant-baseline="central">${pct}%</text>
+      <text class="cert-ring-pct" x="62" y="62" text-anchor="middle" dominant-baseline="central">${fmtPct(pct)}</text>
     </svg>`;
 }
 
@@ -52,8 +56,8 @@ export function renderCertHeader(cert, totalQ) {
 
   const { domainsDone, totalCorrect, domainsPct } = computeOverallProgress(cert);
   const hasProgress = domainsDone > 0 || totalCorrect > 0;
-  const primaryCtaLabel = hasProgress ? 'Continue practicing' : 'Start mix quiz';
-  const totalQuestionsLabel = totalQ ? totalQ.toLocaleString() : '…';
+  const primaryCtaLabel = hasProgress ? t('cert.ctaContinue') : t('cert.ctaStart');
+  const totalQuestionsLabel = totalQ ? fmtNum(totalQ) : '…';
 
   el.innerHTML = `
     <section class="cert-hero">
@@ -67,15 +71,15 @@ export function renderCertHeader(cert, totalQ) {
         <div class="cert-hero-stats">
           <div class="cert-stat">
             <div class="cert-stat-value">${totalQuestionsLabel}</div>
-            <div class="cert-stat-label">Practice questions</div>
+            <div class="cert-stat-label">${t('cert.statQuestions')}</div>
           </div>
           <div class="cert-stat">
             <div class="cert-stat-value">${cert.domains.length}</div>
-            <div class="cert-stat-label">Exam domains</div>
+            <div class="cert-stat-label">${t('cert.statDomains')}</div>
           </div>
           <div class="cert-stat">
             <div class="cert-stat-value">${domainsDone}/${cert.domains.length}</div>
-            <div class="cert-stat-label">Domains complete</div>
+            <div class="cert-stat-label">${t('cert.statComplete')}</div>
           </div>
         </div>
         <div class="cert-hero-cta-row">
@@ -85,16 +89,16 @@ export function renderCertHeader(cert, totalQ) {
       </div>
       <div class="cert-hero-ring">
         ${progressRingSvg(domainsPct)}
-        <div class="cert-ring-caption">${hasProgress ? 'Your progress' : 'Get started'}</div>
+        <div class="cert-ring-caption">${hasProgress ? t('cert.ringProgress') : t('cert.ringStart')}</div>
       </div>
     </section>
     <section class="cert-about">
-      <h2 class="cert-section-title">About this certification</h2>
+      <h2 class="cert-section-title">${t('cert.aboutTitle')}</h2>
       ${cert.about ? `<p class="cert-about-lead">${cert.about}</p>` : ''}
-      ${cert.details ? `<p class="cert-about-details"><strong>Exam format:</strong> ${cert.details}</p>` : ''}
+      ${cert.details ? `<p class="cert-about-details"><strong>${t('cert.examFormat')}</strong> ${cert.details}</p>` : ''}
       ${Array.isArray(cert.officialSources) && cert.officialSources.length ? `
-      <p class="cert-about-details"><strong>Official sources:</strong> ${cert.officialSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener nofollow">${s.label}</a>`).join(' · ')}</p>` : ''}
-      <p class="cert-byline"><time datetime="${buildIsoToday()}">Last updated: ${buildDisplayToday()}</time></p>
+      <p class="cert-about-details"><strong>${t('cert.officialSources')}</strong> ${cert.officialSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener nofollow">${s.label}</a>`).join(' · ')}</p>` : ''}
+      <p class="cert-byline"><time datetime="${buildIsoToday()}">${t('cert.lastUpdated', { date: buildDisplayToday() })}</time></p>
     </section>`;
 
   loadPricing().then(pricing => {
@@ -102,6 +106,6 @@ export function renderCertHeader(cert, totalQ) {
     if (!slot) return;
     const entry = getPricingEntry(pricing, slot.dataset.price);
     if (!entry) { slot.remove(); return; }
-    slot.innerHTML = `<span class="cert-header-price-other">Other practice tests: ${formatPrice(entry.practice_usd)}</span> · <strong class="cert-header-price-us">Free on QuizBuffet</strong>`;
+    slot.innerHTML = `<span class="cert-header-price-other">${t('cert.priceOther', { price: formatPrice(entry.practice_usd) })}</span> · <strong class="cert-header-price-us">${t('cert.priceFreeHere')}</strong>`;
   });
 }

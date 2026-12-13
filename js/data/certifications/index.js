@@ -4132,5 +4132,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-chimie-biologie",
+    "name": "EXETAT : Chimie-Biologie",
+    "code": "EXETAT-CB",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Chimie-Biologie de l'Examen d'État en RD Congo : chimie générale, organique et des solutions, biologie, génétique et écologie",
+    "domains": [
+      {
+        "slug": "chimie-generale-et-minerale",
+        "name": "Chimie générale et minérale",
+        "weight": 22
+      },
+      {
+        "slug": "chimie-organique",
+        "name": "Chimie organique",
+        "weight": 20
+      },
+      {
+        "slug": "chimie-des-solutions-et-analyse",
+        "name": "Chimie des solutions et analyse",
+        "weight": 18
+      },
+      {
+        "slug": "biologie-cellulaire-et-physiologie",
+        "name": "Biologie cellulaire et physiologie",
+        "weight": 20
+      },
+      {
+        "slug": "genetique-et-evolution",
+        "name": "Génétique et évolution",
+        "weight": 10
+      },
+      {
+        "slug": "ecologie-et-geologie",
+        "name": "Écologie et géologie",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

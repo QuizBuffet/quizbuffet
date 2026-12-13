@@ -7,6 +7,7 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
+import { t } from '../../i18n/t.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
   const failedIds = new Set(JSON.parse(sessionStorage.getItem(`qbs_${domainSlug}_failed`) || '[]'));
@@ -30,7 +31,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     const domainTag = q._domainName ? `<span class="result-domain">${q._domainName}</span>` : '';
     return `
       <div class="result-item">
-        <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? 'Pass' : 'Fail'}</span>
+        <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? t('results.pass') : t('results.fail')}</span>
         <span class="result-question">${domainTag}${formatQuizText(q.text)}</span>
       </div>`;
   }).join('');
@@ -38,22 +39,22 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
   const passedList = queue.filter(q => !failedIds.has(q.id)).map(q => q.id);
 
   const continueBtn = remaining > 0
-    ? `<button class="next-btn" id="continue-btn" style="margin-bottom:8px">Continue: ${remaining} question${remaining !== 1 ? 's' : ''} remaining →</button>`
+    ? `<button class="next-btn" id="continue-btn" style="margin-bottom:8px">${t('results.continue', { count: remaining })}</button>`
     : '';
   const retakeFailedBtn = failedList.length
-    ? `<button class="next-btn" id="retake-failed-btn" style="margin-bottom:8px">Retake Failed (${failedList.length})</button>`
+    ? `<button class="next-btn" id="retake-failed-btn" style="margin-bottom:8px">${t('results.retakeFailed', { count: failedList.length })}</button>`
     : '';
   const retakePassedBtn = passedList.length
-    ? `<button class="next-btn" id="retake-passed-btn" style="margin-bottom:8px">Retake Passed (${passedList.length})</button>`
+    ? `<button class="next-btn" id="retake-passed-btn" style="margin-bottom:8px">${t('results.retakePassed', { count: passedList.length })}</button>`
     : '';
 
   document.getElementById('question').innerHTML = `
-    <p class="quiz-meta" style="margin-bottom:12px">${passCount} correct &middot; ${failedList.length} wrong &middot; ${queue.length} total</p>
+    <p class="quiz-meta" style="margin-bottom:12px">${t('results.summary', { correct: passCount, wrong: failedList.length, total: queue.length })}</p>
     <div class="results-list">${rows}</div>
     ${continueBtn}
     ${retakeFailedBtn}
     ${retakePassedBtn}
-    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">← Back</a>
+    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">${t('common.back')}</a>
     <div id="study-next"></div>`;
   if (cert) mountStudyNext(document.getElementById('study-next'), cert);
   document.getElementById('answers').innerHTML = '';

@@ -3,6 +3,7 @@ import { renderQuestion } from '../../components/question/renderQuestion.js';
 import { renderResults } from './renderResults.js';
 import { handleAnswer } from './handleAnswer.js';
 import { startTimer } from '../../utils/questionTimer.js';
+import { t } from '../../i18n/t.js';
 
 export function loadNextQuestion(queue, index, domainSlug, domainName, backLink, totalCount) {
   if (index >= queue.length) {
@@ -12,8 +13,8 @@ export function loadNextQuestion(queue, index, domainSlug, domainName, backLink,
 
   const remaining = queue.length - index;
   document.getElementById('quiz-meta').innerHTML =
-    `<span>${domainName} · ${remaining} question${remaining !== 1 ? 's' : ''} remaining</span>
-     <span class="kbd-hint">1-4 or A, D to answer · Enter / Space to advance</span>`;
+    `<span>${t('quiz.remaining', { name: domainName, count: remaining })}</span>
+     <span class="kbd-hint">${t('quiz.kbdHint')}</span>`;
 
   document.getElementById('explanation').innerHTML = '';
 

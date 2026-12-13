@@ -16,6 +16,7 @@ import { renderResults } from './renderResults.js';
 import { loadNextQuestion } from './loadNextQuestion.js';
 import { certifications } from '../../data/certifications/index.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
+import { t } from '../../i18n/t.js';
 
 export async function init() {
   renderAd('ad-top');
@@ -27,7 +28,7 @@ export async function init() {
   const certMeta = certifications.find(c => c.slug === certSlug);
 
   if (!domainSlug) {
-    document.getElementById('question').innerHTML = `<p>No domain selected. <a href="/">← Back</a></p>`;
+    document.getElementById('question').innerHTML = `<p>${t('quiz.noDomain')} <a href="/">${t('common.back')}</a></p>`;
     return;
   }
 
@@ -46,16 +47,16 @@ export async function init() {
   // ── Mixed-domain mode ──────────────────────────────────────────────────────
   if (domainSlug === '__mix__') {
     const backLink = certSlug ? `/${certSlug}/` : '/';
-    const mixName  = certMeta ? `${certMeta.name} Mix` : 'Mixed Quiz';
-    setMeta(mixName, `Free mixed practice test across all ${certMeta?.name || ''} domains. No account needed: instant feedback on every question.`);
+    const mixName  = certMeta ? t('quiz.mixName', { name: certMeta.name }) : t('quiz.mixed');
+    setMeta(mixName, t('quiz.mixMetaDesc', { name: certMeta?.name || '' }));
     const allQ  = await loadAllDomains(certMeta);
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Quiz',
-          'name': `${mixName} Free Practice Quiz`,
-          'description': `Free mixed practice test covering all ${certMeta?.name || ''} exam domains. Randomized questions with instant feedback.`,
+          'name': t('quiz.mixLdName', { name: mixName }),
+          'description': t('quiz.mixLdDesc', { name: certMeta?.name || '' }),
           'url': `https://quizbuffet.com/${certSlug}/mix/`,
           'numberOfQuestions': allQ.length,
           'educationalLevel': 'Professional',
@@ -65,9 +66,9 @@ export async function init() {
         {
           '@type': 'BreadcrumbList',
           'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://quizbuffet.com/' },
+            { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': 'https://quizbuffet.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': certMeta?.name, 'item': `https://quizbuffet.com/${certSlug}/` },
-            { '@type': 'ListItem', 'position': 3, 'name': 'Mixed Quiz', 'item': `https://quizbuffet.com/${certSlug}/mix/` },
+            { '@type': 'ListItem', 'position': 3, 'name': t('quiz.mixed'), 'item': `https://quizbuffet.com/${certSlug}/mix/` },
           ],
         },
       ],
@@ -77,7 +78,7 @@ export async function init() {
     // Re-show results screen if user navigates back to a finished session
     const screen = sessionStorage.getItem(`qbs_${storageKey}_screen`);
     if (screen === 'results') {
-      document.getElementById('quiz-meta').textContent = `${mixName} · Session results`;
+      document.getElementById('quiz-meta').textContent = t('quiz.sessionResults', { name: mixName });
       const sessionIds = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}_session_ids`) || '[]');
       const sessionQueue = sessionIds.filter(id => qMap[id]).map(id => qMap[id]);
       renderResults(sessionQueue, storageKey, backLink, 0);
@@ -99,7 +100,7 @@ export async function init() {
     }
 
     if (!queue.length) {
-      document.getElementById('question').innerHTML = `<p style="padding:12px 0">No questions available. <a href="${backLink}">← Back</a></p>`;
+      document.getElementById('question').innerHTML = `<p style="padding:12px 0">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
       return;
     }
 
@@ -127,26 +128,24 @@ export async function init() {
   const questions = await loadDomain(certSlug, domainSlug, certMeta);
 
   if (!questions.length) {
-    const subject = encodeURIComponent(`QuizBuffet - Missing questions: ${certSlug} / ${domainSlug}`);
-    const body    = encodeURIComponent(`Hi,\n\nNo questions loaded for:\nCert: ${certSlug}\nDomain: ${domainSlug}\n`);
+    const subject = encodeURIComponent(t('quiz.reportMissingSubject', { cert: certSlug, domain: domainSlug }));
+    const body    = encodeURIComponent(t('quiz.reportMissingBody', { cert: certSlug, domain: domainSlug }));
     document.getElementById('question').innerHTML =
-      `<p style="padding:12px 0">No questions available for this domain yet.</p>
-       <p style="padding:4px 0;font-size:15px"><a href="${backLink}">← Back</a> &nbsp;·&nbsp; <a href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">Report missing content</a></p>`;
+      `<p style="padding:12px 0">${t('quiz.noQuestionsYet')}</p>
+       <p style="padding:4px 0;font-size:15px"><a href="${backLink}">${t('common.back')}</a> &nbsp;·&nbsp; <a href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">${t('quiz.reportMissing')}</a></p>`;
     return;
   }
 
   if (domainMeta) {
-    setMeta(
-      `${domainMeta.name}: ${certMeta?.name} (${certMeta?.code}) Practice`,
-      `Free ${certMeta?.name}: ${domainMeta.name} practice quiz. ${questions.length} exam-style questions with instant feedback. No account needed.`
-    );
+    const vars = { domain: domainMeta.name, name: certMeta?.name, code: certMeta?.code, count: questions.length };
+    setMeta(t('quiz.metaTitle', vars), t('quiz.metaDesc', vars));
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Quiz',
-          'name': `${domainMeta.name}: ${certMeta?.name} Free Practice Quiz`,
-          'description': `Free ${domainMeta.name} practice quiz for the ${certMeta?.name} (${certMeta?.code}) exam. ${questions.length} questions with instant feedback and explanations.`,
+          'name': t('quiz.ldName', vars),
+          'description': t('quiz.ldDesc', vars),
           'url': `https://quizbuffet.com/${certSlug}/${domainSlug}/quiz/`,
           'numberOfQuestions': questions.length,
           'educationalLevel': 'Professional',
@@ -157,10 +156,10 @@ export async function init() {
         {
           '@type': 'BreadcrumbList',
           'itemListElement': [
-            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://quizbuffet.com/' },
+            { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': 'https://quizbuffet.com/' },
             { '@type': 'ListItem', 'position': 2, 'name': certMeta?.name, 'item': `https://quizbuffet.com/${certSlug}/` },
             { '@type': 'ListItem', 'position': 3, 'name': domainMeta.name, 'item': `https://quizbuffet.com/${certSlug}/${domainSlug}/` },
-            { '@type': 'ListItem', 'position': 4, 'name': 'Quiz', 'item': `https://quizbuffet.com/${certSlug}/${domainSlug}/quiz/` },
+            { '@type': 'ListItem', 'position': 4, 'name': t('quiz.crumbQuiz'), 'item': `https://quizbuffet.com/${certSlug}/${domainSlug}/quiz/` },
           ],
         },
       ],
@@ -170,14 +169,14 @@ export async function init() {
   const prog = getDomainProgress(storageKey);
 
   if (prog.completed) {
-    document.getElementById('quiz-meta').textContent = `${domainName} · Completed`;
+    document.getElementById('quiz-meta').textContent = t('quiz.completed', { name: domainName });
     renderDomainComplete(questions, prog.failed, storageKey, backLink, certMeta);
     return;
   }
 
   const screen = sessionStorage.getItem(`qbs_${storageKey}_screen`);
   if (screen === 'results') {
-    document.getElementById('quiz-meta').textContent = `${domainName} · Session results`;
+    document.getElementById('quiz-meta').textContent = t('quiz.sessionResults', { name: domainName });
     const sessionIds = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}_session_ids`) || '[]');
     const map = Object.fromEntries(questions.map(q => [q.id, q]));
     const sessionQueue = sessionIds.filter(id => map[id]).map(id => map[id]);
@@ -201,7 +200,7 @@ export async function init() {
   }
 
   if (!queue.length) {
-    document.getElementById('question').innerHTML = `<p style="padding:12px 0">No questions remaining. <a href="${backLink}">← Back</a></p>`;
+    document.getElementById('question').innerHTML = `<p style="padding:12px 0">${t('quiz.noneRemaining')} <a href="${backLink}">${t('common.back')}</a></p>`;
     return;
   }
 

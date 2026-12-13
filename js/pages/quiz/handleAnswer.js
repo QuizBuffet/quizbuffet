@@ -14,6 +14,7 @@ import { playCorrect, playWrong } from '../../utils/playSound.js';
 import { stopTimer } from '../../utils/questionTimer.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
+import { t } from '../../i18n/t.js';
 
 // Fires answered_10 once per browser session, the first time the visitor crosses 10
 // answered questions (any domain): the "actually studying" engagement milestone.
@@ -48,8 +49,8 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     btn.disabled = true;
     const isCorrect = btn.dataset.id === question.correct;
     const isChosen  = btn.dataset.id === chosen;
-    if (isCorrect) { btn.classList.add('correct'); btn.setAttribute('aria-label', `${btn.dataset.id.toUpperCase()}: Correct answer`); }
-    else if (isChosen) { btn.classList.add('wrong'); btn.setAttribute('aria-label', `${btn.dataset.id.toUpperCase()}: Incorrect`); }
+    if (isCorrect) { btn.classList.add('correct'); btn.setAttribute('aria-label', t('quiz.correctAria', { letter: btn.dataset.id.toUpperCase() })); }
+    else if (isChosen) { btn.classList.add('wrong'); btn.setAttribute('aria-label', t('quiz.incorrectAria', { letter: btn.dataset.id.toUpperCase() })); }
   });
 
   saveWrongAnswer(domainSlug, question.id, chosen);

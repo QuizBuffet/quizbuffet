@@ -4,6 +4,7 @@ import { resetDomain } from '../../storage/resetDomain.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
+import { t } from '../../i18n/t.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
   const failedSet  = new Set(failedIds);
@@ -14,25 +15,25 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     const ok = !failedSet.has(q.id);
     return `
       <div class="result-item">
-        <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? 'Pass' : 'Fail'}</span>
+        <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? t('results.pass') : t('results.fail')}</span>
         <span class="result-question">${formatQuizText(q.text)}</span>
       </div>`;
   }).join('');
 
   const retakeFailedBtn = failedIds.length
-    ? `<button class="next-btn" id="retake-failed-btn" style="margin-bottom:8px">Retake Failed (${failedIds.length})</button>`
+    ? `<button class="next-btn" id="retake-failed-btn" style="margin-bottom:8px">${t('results.retakeFailed', { count: failedIds.length })}</button>`
     : '';
   const retakePassedBtn = passedIds.length
-    ? `<button class="next-btn" id="retake-passed-btn" style="margin-bottom:8px">Retake Passed (${passedIds.length})</button>`
+    ? `<button class="next-btn" id="retake-passed-btn" style="margin-bottom:8px">${t('results.retakePassed', { count: passedIds.length })}</button>`
     : '';
 
   document.getElementById('question').innerHTML = `
-    <p class="quiz-meta" style="margin-bottom:12px">Domain complete &middot; ${passCount} correct &middot; ${failedIds.length} wrong &middot; ${questions.length} total</p>
+    <p class="quiz-meta" style="margin-bottom:12px">${t('results.completeSummary', { correct: passCount, wrong: failedIds.length, total: questions.length })}</p>
     <div class="results-list">${rows}</div>
     ${retakeFailedBtn}
     ${retakePassedBtn}
-    <button class="next-btn" id="start-fresh" style="margin-top:8px">Start Fresh</button>
-    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">← Back</a>
+    <button class="next-btn" id="start-fresh" style="margin-top:8px">${t('results.startFresh')}</button>
+    <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">${t('common.back')}</a>
     <div id="study-next"></div>`;
   if (certMeta) mountStudyNext(document.getElementById('study-next'), certMeta.slug);
   document.getElementById('answers').innerHTML = '';

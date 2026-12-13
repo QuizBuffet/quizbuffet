@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Semi-conducteur', d: "Matériau, comme le silicium, dont la conductivité se situe entre celle d'un conducteur et celle d'un isolant" },
+  { a: 'Jonction PN', d: "Contact entre une zone dopée P et une zone dopée N, base de la diode" },
+  { a: 'Diode Zener', d: 'Diode conçue pour conduire en inverse à une tension précise, utilisée pour stabiliser une tension' },
+  { a: 'Transistor bipolaire', d: "Composant à trois électrodes (base, collecteur, émetteur) qui amplifie ou commute un courant" },
+  { a: 'Redressement', d: 'Transformation d\'un courant alternatif en courant de sens unique' },
+  { a: 'Filtrage', d: "Lissage d'une tension redressée, souvent par un condensateur" },
+  { a: 'Gain', d: "Rapport entre le signal de sortie et le signal d'entrée d'un amplificateur" },
+  { a: 'Oscillateur', d: 'Circuit qui produit un signal périodique sans signal d\'entrée' },
+  { a: 'Multivibrateur', d: 'Circuit qui produit ou met en forme des signaux rectangulaires' },
+  { a: 'Oscilloscope', d: "Appareil qui affiche la forme d'un signal électrique en fonction du temps" },
+  { a: 'Porte logique', d: 'Circuit qui réalise une fonction logique comme ET, OU ou NON' },
+  { a: 'Système binaire', d: 'Numération en base 2, avec les seuls chiffres 0 et 1' },
+  { a: 'Bascule', d: "Circuit logique qui mémorise un bit" },
+  { a: 'Modulation', d: "Modification d'une onde porteuse pour transporter un signal" },
+  { a: 'Antenne', d: "Dispositif qui émet ou capte les ondes radioélectriques" },
+];

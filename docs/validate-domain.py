@@ -5,6 +5,11 @@ Validate a single domain JSON file against CLAUDE.md's flip-live quality bar.
 Usage:
   python3 docs/validate-domain.py data/certifications/<cert>/<domain>.json
   python3 docs/validate-domain.py data/certifications/<cert>/         # all domains
+  python3 docs/validate-domain.py <path> --lang fr                     # override the language
+
+The language comes from the cert metadata (lang in js/data/certifications/<cert>.js,
+default 'en'). For a non-English cert the English-only checks (broken acronyms,
+stem-stitching, capitalized question word after a comma) are skipped.
 
 Catches every recurring failure class we've seen in 300-question batches:
 double-wrap, schema fields missing, cert-name mismatch, name mismatch with
@@ -38,7 +43,21 @@ STEM_STITCH = re.compile(r'^(?:Which\s+(?:action|statement|approach|option)\s+be
 MID_CAP_Q = re.compile(r',\s+(Which|What|How|Why|When|Where|Who)\s')
 
 
-def validate(path):
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LANG_FIELD = re.compile(r"^\s*lang:\s*['\"]([A-Za-z-]+)['\"]", re.M)
+
+
+def cert_lang(slug):
+    """Language of a cert from its metadata file; 'en' when the field or file is absent."""
+    meta = os.path.join(REPO, 'js', 'data', 'certifications', f'{slug}.js')
+    try:
+        m = LANG_FIELD.search(open(meta, 'r', encoding='utf-8').read())
+    except OSError:
+        return 'en'
+    return m.group(1).lower() if m else 'en'
+
+
+def validate(path, lang=None):
     """Return (errors, summary_dict)."""
     if not os.path.exists(path):
         return [f'file not found: {path}'], None
@@ -50,6 +69,10 @@ def validate(path):
         d = json.loads(raw)
     except json.JSONDecodeError as e:
         return [f'invalid JSON: {e}'], None
+
+    if lang is None:
+        lang = cert_lang(d.get('cert') or os.path.basename(os.path.dirname(os.path.abspath(path))))
+    english = lang == 'en'
 
     canon = json.dumps(d, separators=(',', ':'), ensure_ascii=False)
     if raw.strip() != canon:
@@ -129,17 +152,18 @@ def validate(path):
                 if templated_expls <= 3:
                     errs.append(f'Q{qid}.{k}: templated prefix "{sv[:50]}…"')
 
-        # Hygiene
+        # Hygiene (the acronym, stitching and question-word checks are English-only)
         text = str(q.get('text', ''))
-        all_text_fields = [text] + [a.get('text', '') for a in answers] + [str(v) for v in expl.values()]
-        for src in all_text_fields:
-            for tok in BROKEN_ACR.findall(src):
-                if tok not in ACRONYM_WHITELIST:
-                    broken_acr_set.add((qid, tok))
-        if STEM_STITCH.search(text):
-            errs.append(f'Q{qid}: stem-stitching detected')
-        if MID_CAP_Q.search(text):
-            errs.append(f'Q{qid}: capitalized question word after comma')
+        if english:
+            all_text_fields = [text] + [a.get('text', '') for a in answers] + [str(v) for v in expl.values()]
+            for src in all_text_fields:
+                for tok in BROKEN_ACR.findall(src):
+                    if tok not in ACRONYM_WHITELIST:
+                        broken_acr_set.add((qid, tok))
+            if STEM_STITCH.search(text):
+                errs.append(f'Q{qid}: stem-stitching detected')
+            if MID_CAP_Q.search(text):
+                errs.append(f'Q{qid}: capitalized question word after comma')
 
         # Stem & answer uniqueness
         first_ten = ' '.join(text.lower().split()[:10])
@@ -192,11 +216,20 @@ def validate(path):
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    lang = None
+    if '--lang' in args:
+        i = args.index('--lang')
+        if i + 1 >= len(args):
+            print(__doc__)
+            sys.exit(2)
+        lang = args[i + 1].lower()
+        del args[i:i + 2]
+    if len(args) != 1:
         print(__doc__)
         sys.exit(2)
 
-    target = sys.argv[1]
+    target = args[0]
     if os.path.isdir(target):
         paths = sorted(glob.glob(os.path.join(target, '*.json')))
     else:
@@ -204,7 +237,7 @@ def main():
 
     total_errs = 0
     for p in paths:
-        errs, summary = validate(p)
+        errs, summary = validate(p, lang)
         name = os.path.basename(p)
         status = '✓' if not errs else '✗'
         if summary and not summary['questions']:

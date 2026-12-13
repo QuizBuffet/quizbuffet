@@ -4038,5 +4038,57 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat",
+    "name": "EXETAT : Examen d'État",
+    "code": "EXETAT",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'Examen d'État en RD Congo : français, anglais, mathématiques, histoire, géographie, éducation civique et sciences",
+    "domains": [
+      {
+        "slug": "francais",
+        "name": "Français",
+        "weight": 16
+      },
+      {
+        "slug": "anglais",
+        "name": "Anglais",
+        "weight": 12
+      },
+      {
+        "slug": "mathematiques",
+        "name": "Mathématiques",
+        "weight": 16
+      },
+      {
+        "slug": "histoire",
+        "name": "Histoire",
+        "weight": 12
+      },
+      {
+        "slug": "geographie",
+        "name": "Géographie",
+        "weight": 12
+      },
+      {
+        "slug": "education-civique-et-morale",
+        "name": "Éducation civique et morale",
+        "weight": 8
+      },
+      {
+        "slug": "physique-et-chimie",
+        "name": "Physique et chimie",
+        "weight": 14
+      },
+      {
+        "slug": "biologie",
+        "name": "Biologie",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

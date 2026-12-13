@@ -3964,5 +3964,42 @@ export const certifications = [
         "weight": 12
       }
     ]
+  },
+  {
+    "slug": "enafep",
+    "name": "ENAFEP : Examen national de fin d'études primaires",
+    "code": "ENAFEP",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'examen de fin de 6e année primaire en RD Congo : français, mathématiques, sciences, histoire, géographie et éducation civique",
+    "domains": [
+      {
+        "slug": "francais",
+        "name": "Français",
+        "weight": 30
+      },
+      {
+        "slug": "mathematiques",
+        "name": "Mathématiques",
+        "weight": 30
+      },
+      {
+        "slug": "sciences-et-technologie",
+        "name": "Sciences et technologie",
+        "weight": 16
+      },
+      {
+        "slug": "histoire-et-geographie",
+        "name": "Histoire et géographie",
+        "weight": 16
+      },
+      {
+        "slug": "education-civique-et-morale",
+        "name": "Éducation civique et morale",
+        "weight": 8
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

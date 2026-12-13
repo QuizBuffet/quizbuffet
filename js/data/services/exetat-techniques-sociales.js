@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Socialisation', d: "Processus par lequel une personne apprend les normes et les valeurs de son groupe" },
+  { a: 'Famille élargie', d: "Famille qui réunit plusieurs générations et des parents collatéraux" },
+  { a: 'Clan', d: "Groupe de familles qui se reconnaissent un ancêtre commun" },
+  { a: 'Exode rural', d: "Départ des habitants des campagnes vers les villes" },
+  { a: 'Personnalité', d: "Ensemble des traits qui rendent une personne unique et stable dans ses conduites" },
+  { a: 'Besoin', d: "Manque ressenti qui pousse une personne à agir pour le combler" },
+  { a: 'Conformisme', d: "Tendance à adopter les opinions et les conduites du groupe" },
+  { a: 'Contrat de travail', d: "Accord par lequel un travailleur met son activité au service d'un employeur contre un salaire" },
+  { a: 'Sécurité sociale', d: "Système qui protège les personnes contre les risques comme la maladie, les accidents du travail et la vieillesse" },
+  { a: 'Budget familial', d: "Prévision des recettes et des dépenses d'un ménage" },
+  { a: 'Hygiène', d: "Ensemble des pratiques qui préservent la santé" },
+  { a: 'Malnutrition', d: "État dû à une alimentation insuffisante ou mal équilibrée" },
+  { a: 'Enquête sociale', d: "Recueil d'informations sur la situation d'une personne ou d'une famille pour l'aider" },
+  { a: 'Développement communautaire', d: "Démarche où une communauté s'organise pour améliorer elle-même ses conditions de vie" },
+  { a: 'Animation sociale', d: "Action qui mobilise un groupe autour d'activités et de projets communs" },
+];

@@ -97,4 +97,5 @@ export const order = [
   'tenasosp',
   'exetat',
   'exetat-pedagogie-generale',
+  'exetat-chimie-biologie',
 ];

@@ -4174,5 +4174,42 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-math-physique",
+    "name": "EXETAT : Math-Physique",
+    "code": "EXETAT-MP",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Math-Physique de l'Examen d'État en RD Congo : algèbre, analyse, géométrie, mécanique, électricité et optique",
+    "domains": [
+      {
+        "slug": "algebre",
+        "name": "Algèbre",
+        "weight": 20
+      },
+      {
+        "slug": "analyse",
+        "name": "Analyse",
+        "weight": 20
+      },
+      {
+        "slug": "geometrie-trigonometrie-et-probabilites",
+        "name": "Géométrie, trigonométrie et probabilités",
+        "weight": 20
+      },
+      {
+        "slug": "mecanique-et-chaleur",
+        "name": "Mécanique et chaleur",
+        "weight": 20
+      },
+      {
+        "slug": "electricite-ondes-et-optique",
+        "name": "Électricité, ondes et optique",
+        "weight": 20
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

@@ -1,0 +1,17 @@
+export const services = [
+  { a: 'Accueil', d: 'Réception des visiteurs et des appels, première image du service' },
+  { a: 'Agenda', d: 'Outil où le secrétaire planifie les rendez-vous et les échéances' },
+  { a: 'Courrier arrivée', d: 'Lettres et documents reçus, enregistrés avant leur distribution' },
+  { a: 'Registre du courrier', d: "Cahier où chaque pièce reçue ou envoyée est inscrite avec un numéro d'ordre" },
+  { a: 'Classement alphabétique', d: 'Rangement des dossiers selon l\'ordre des lettres de l\'alphabet' },
+  { a: 'Classement chronologique', d: 'Rangement des documents selon leur date' },
+  { a: 'Archives', d: "Documents conservés après usage, pour leur valeur de preuve ou d'information" },
+  { a: 'Lettre administrative', d: "Lettre échangée entre services de l'administration ou avec les usagers" },
+  { a: 'Note de service', d: "Document interne qui transmet une consigne ou une information au personnel" },
+  { a: 'Compte rendu', d: "Texte qui rapporte fidèlement le déroulement d'une réunion ou d'un événement" },
+  { a: 'Traitement de texte', d: 'Logiciel pour saisir, mettre en forme et imprimer des documents' },
+  { a: 'Tableur', d: 'Logiciel de calcul organisé en lignes, colonnes et cellules' },
+  { a: 'Publipostage', d: "Fusion d'une lettre type avec une liste d'adresses pour produire des envois personnalisés" },
+  { a: 'Secret professionnel', d: "Obligation de ne pas divulguer les informations connues dans l'exercice de son travail" },
+  { a: 'Déontologie', d: 'Ensemble des règles et devoirs qui encadrent une profession' },
+];

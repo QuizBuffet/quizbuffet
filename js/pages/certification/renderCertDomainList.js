@@ -44,6 +44,8 @@ export function renderCertDomainList(cert) {
 
     loadDomain(cert.slug, d.slug, cert).then(questions => {
       const total = questions.length;
+      // A domain with no questions yet is hidden rather than offered as an empty quiz.
+      if (!total) { el.querySelector(`[data-domain-key="${key}"]`)?.remove(); fillEmptyGridCells(el); return; }
       const attempted = prog.correct.length + prog.failed.length;
       const fill = el.querySelector(`[data-fill-key="${key}"]`);
       const meta = el.querySelector(`[data-meta-key="${key}"]`);

@@ -66,11 +66,13 @@ for (const cert of certifications) {
   if (DASH_RE.test(certHtml)) failures.push(`${cert.slug}/index.html: contains an em-dash or en-dash`);
 
   // 6. dateModified === TODAY when the underlying source is actually older (stale-freshness regression).
+  // Same source as build-seo's cert dateModified: the later of the question data and the metadata.
   const certJsPath = `js/data/certifications/${cert.slug}.js`;
-  const realCertDate = gitDate(certJsPath);
+  const certDataPath = `data/certifications/${cert.slug}`;
+  const realCertDate = [gitDate(certJsPath), gitDate(certDataPath)].sort().pop();
   const dateModMatches = [...certHtml.matchAll(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]);
   if (dateModMatches.some(d => d === TODAY) && realCertDate !== TODAY) {
-    failures.push(`${cert.slug}/index.html: dateModified is TODAY (${TODAY}) but ${certJsPath} last changed ${realCertDate}`);
+    failures.push(`${cert.slug}/index.html: dateModified is TODAY (${TODAY}) but ${certJsPath} and ${certDataPath} last changed ${realCertDate}`);
   }
 
   for (const dom of cert.domains) {

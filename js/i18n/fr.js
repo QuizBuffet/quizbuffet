@@ -62,6 +62,11 @@ export default {
   'nav.noAnswers': 'aucune réponse pour l’instant',
   'nav.backToTop': 'Haut de page',
   'nav.goToBottom': 'Bas de page',
+  // Bottom quick-search bar (js/components/quickSearch/)
+  'search.label': 'Rechercher un examen',
+  'search.placeholder': 'Rechercher un examen',
+  'search.results': 'Résultats de la recherche',
+  'search.none': 'Aucun examen trouvé.',
   'swatch.buffet': 'Buffet',
   'swatch.navy': 'Bleu nuit',
   'swatch.terminal': 'Vert terminal',

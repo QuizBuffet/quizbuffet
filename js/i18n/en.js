@@ -61,6 +61,11 @@ export default {
   'nav.noAnswers': 'no answers yet',
   'nav.backToTop': 'Back to top',
   'nav.goToBottom': 'Go to bottom',
+  // Bottom quick-search bar (js/components/quickSearch/)
+  'search.label': 'Search exams',
+  'search.placeholder': 'Search exams',
+  'search.results': 'Search results',
+  'search.none': 'No exams found.',
   'swatch.buffet': 'Buffet',
   'swatch.navy': 'Midnight Navy',
   'swatch.terminal': 'Terminal Green',

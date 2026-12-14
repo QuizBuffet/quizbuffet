@@ -3,6 +3,7 @@ import { renderNav } from './components/nav/renderNav.js';
 import { renderFooter } from './components/footer/renderFooter.js';
 import { renderBackToTop } from './components/backToTop/renderBackToTop.js';
 import { renderConsent } from './components/consent/renderConsent.js';
+import { renderQuickSearch } from './components/quickSearch/renderQuickSearch.js';
 import { checkInactivityReset } from './storage/checkInactivityReset.js';
 import { loadComingSoon } from './data/comingSoon/loadComingSoon.js';
 import { STATIC_PAGES as STATIC_PAGE_SEGMENTS } from './data/staticPages.js';
@@ -125,7 +126,7 @@ function applyRouteLang(page) {
   const cert = ['cert', 'domain', 'quiz'].includes(page) ? certifications.find(c => c.slug === slug) : null;
   const lang = cert?.lang || 'en';
   const apply = () => {
-    if (setLang(lang, cert?.country) && chromeRendered) { renderFooter(); renderBackToTop(); renderConsent(); }
+    if (setLang(lang, cert?.country) && chromeRendered) { renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); }
   };
   if (lang === 'en') { apply(); return null; }
   return loadLang(lang).then(apply);
@@ -216,7 +217,7 @@ route();
 // Footer + back-to-top are below the fold, defer to idle so they don't compete
 // with the initial render and break up the main-thread task budget.
 const idle = window.requestIdleCallback || (cb => setTimeout(cb, 200));
-idle(() => { chromeRendered = true; renderFooter(); renderBackToTop(); renderConsent(); });
+idle(() => { chromeRendered = true; renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); });
 
 // Set of coming-soon slugs: loaded once. Clicks to these URLs do a NATIVE
 // navigation, not a pushState, so the static rich coming-soon HTML loads

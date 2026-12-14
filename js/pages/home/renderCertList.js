@@ -3,6 +3,7 @@ import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/lo
 import { attachCertPreview } from '../../components/certPreview/certPreview.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
+import { certMatches } from '../../utils/certMatches.js';
 import { flagHTML } from '../../components/flag/flagHTML.js';
 
 function categoryOf(cert, isLive) {
@@ -191,11 +192,7 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   if (!el) return;
 
   const f = filter.trim().toLowerCase();
-  const matches = c =>
-    c.name.toLowerCase().includes(f) ||
-    (c.code || '').toLowerCase().includes(f) ||
-    (c.vendor || '').toLowerCase().includes(f) ||
-    (categoryOf(c, true) || categoryOf(c, false) || '').toLowerCase().includes(f);
+  const matches = c => certMatches(c, f);
 
   const liveSorted = [...live].sort((a, b) => a.name.localeCompare(b.name));
   const liveFiltered = f ? liveSorted.filter(matches) : liveSorted;

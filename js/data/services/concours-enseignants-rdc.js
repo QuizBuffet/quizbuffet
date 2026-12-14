@@ -1,0 +1,15 @@
+export const services = [
+  { a: 'Lecture et compréhension',  d: "Apprendre à lire, déchiffrer, comprendre un texte et en dégager l'idée principale" },
+  { a: 'Production écrite',         d: 'Faire écrire les élèves : phrase, paragraphe, lettre, récit, et corriger leurs textes' },
+  { a: 'Grammaire et orthographe',  d: 'Nature et fonction des mots, accords, conjugaison des temps usuels' },
+  { a: 'Langues congolaises',       d: 'Kiswahili, lingala, kikongo et tshiluba, langues d\'enseignement des premières années' },
+  { a: 'Bilinguisme',               d: 'Passage de la langue congolaise au français comme langue d\'enseignement' },
+  { a: 'Numération et calcul',      d: 'Nombres entiers, décimaux, fractions, les quatre opérations et le calcul mental' },
+  { a: 'Mesures et géométrie',      d: 'Longueurs, masses, capacités, durées, monnaie, figures planes, périmètres et aires' },
+  { a: 'Sciences et technologie',   d: "Le vivant, le corps humain, la santé, l'environnement, la matière et l'énergie" },
+  { a: 'Univers social',            d: "Histoire, géographie et éducation civique de la RDC et du monde" },
+  { a: 'Arts et éducation physique', d: 'Dessin, chant, musique, travaux manuels, jeux et activités sportives' },
+  { a: 'Programmes',                d: 'Programme national du primaire, compétences visées et planification des leçons' },
+  { a: 'Gestion de classe',         d: 'Organisation de la classe, discipline, classes nombreuses et différenciation' },
+  { a: 'Évaluation',                d: 'Évaluation diagnostique, formative et sommative, notation et remédiation' },
+];

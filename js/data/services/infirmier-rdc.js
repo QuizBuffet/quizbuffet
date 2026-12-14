@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Anatomie et physiologie',  d: "Structure et fonctionnement des grands appareils du corps humain" },
+  { a: 'Pathologie',               d: 'Signes, causes et évolution des maladies courantes' },
+  { a: 'Signes vitaux',            d: 'Température, pouls, respiration et tension artérielle : prise et interprétation' },
+  { a: 'Soins de base',            d: "Hygiène du malade, alimentation, mobilisation et prévention des escarres" },
+  { a: 'Injections et perfusions', d: 'Voies intramusculaire, sous-cutanée et intraveineuse, calcul de débit' },
+  { a: 'Urgences',                 d: 'Premiers gestes devant une hémorragie, un choc, une brûlure ou un arrêt respiratoire' },
+  { a: 'Soins chirurgicaux',       d: 'Préparation opératoire, pansements, asepsie et surveillance après opération' },
+  { a: 'Santé maternelle',         d: "Consultation prénatale, accouchement, suites de couches et planification familiale" },
+  { a: "Santé de l'enfant",        d: 'Croissance, vaccination, nutrition et maladies courantes du jeune enfant' },
+  { a: 'Maladies transmissibles',  d: 'Paludisme, tuberculose, VIH, choléra et autres maladies, prévention et lutte' },
+  { a: 'Santé publique',           d: 'Soins de santé primaires, éducation pour la santé, hygiène du milieu' },
+  { a: 'Pharmacologie',            d: 'Classes de médicaments, posologie, effets indésirables et calcul de doses' },
+  { a: 'Hygiène hospitalière',     d: 'Lavage des mains, stérilisation, déchets médicaux et infections nosocomiales' },
+  { a: 'Éthique et gestion',       d: "Déontologie infirmière, secret professionnel, gestion d'une unité de soins" },
+];

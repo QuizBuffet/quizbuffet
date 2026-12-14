@@ -1,0 +1,17 @@
+export const acronyms = [
+  { a: 'RDC',   d: 'République démocratique du Congo' },
+  { a: 'ITM',   d: 'Institut technique médical, qui forme les infirmiers A2' },
+  { a: 'IEM',   d: "Institut d'enseignement médical" },
+  { a: 'A2',    d: "Niveau du diplôme d'infirmier délivré en fin d'études secondaires médicales" },
+  { a: 'PEV',   d: 'Programme élargi de vaccination' },
+  { a: 'CPN',   d: 'Consultation prénatale' },
+  { a: 'CPS',   d: 'Consultation préscolaire' },
+  { a: 'SRO',   d: 'Solution de réhydratation orale' },
+  { a: 'TA',    d: 'Tension artérielle' },
+  { a: 'IM',    d: 'Injection intramusculaire' },
+  { a: 'IV',    d: 'Injection intraveineuse' },
+  { a: 'VIH',   d: "Virus de l'immunodéficience humaine" },
+  { a: 'TB',    d: 'Tuberculose' },
+  { a: 'OMS',   d: 'Organisation mondiale de la santé' },
+  { a: 'PCIME', d: "Prise en charge intégrée des maladies de l'enfant" },
+];

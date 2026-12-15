@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Body Piercing Practice Test (Coming Soon)</title>
-  <meta name="description" content="Body Piercing practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <title>Body Piercing License Exam: Free NIC Practice Test Questions</title>
+  <meta name="description" content="Free body piercing license practice test: 200 NIC-style questions on infection control, anatomy, jewelry, and piercing procedure, with explanations. No">
   <link rel="canonical" href="https://quizbuffet.com/body-piercing-license/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="Body Piercing Practice Test (Coming Soon)">
-  <meta property="og:description" content="Body Piercing practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta property="og:title"       content="Body Piercing License Exam: Free NIC Practice Test Questions">
+  <meta property="og:description" content="Free body piercing license practice test: 200 NIC-style questions on infection control, anatomy, jewelry, and piercing procedure, with explanations. No">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/body-piercing-license.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/body-piercing-license/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Body Piercing Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="Body Piercing practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta name="twitter:title"       content="Body Piercing License Exam: Free NIC Practice Test Questions">
+  <meta name="twitter:description" content="Free body piercing license practice test: 200 NIC-style questions on infection control, anatomy, jewelry, and piercing procedure, with explanations. No">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/body-piercing-license.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=ac24baee" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=ac24baee"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,19 @@
     },
     {
       "@type": "Course",
-      "name": "Body Piercing Practice Test (Coming Soon)",
+      "name": "Body Piercing License Exam: Free NIC Practice Test Questions",
       "courseCode": "Body Piercing",
-      "description": "A Body Piercing License authorizes piercing of the ear cartilage, nose, lip, tongue, navel, nipple, and other body sites for compensation. Most states use the NIC (National-Interstate Council of State Boards of Cosmetology) National Body Piercing Theory Examination, a 110-item (100 weighted), 90-minute written exam, paired with a hands-on practical. The theory blueprint covers two domains: scientific concepts (microbiology, infection control levels and methods, Standard Precautions, blood exposure and needle-stick procedures, anatomy and physiology, skin histology, anomalies and disorders, jewelry materials, 55%) and piercing procedures and services (client consultation and consent, outcomes and complications, tools and equipment, jewelry suitability, skin prep and placement marking, piercing technique, jewelry changes and stretching, aftercare, 45%). References include Milady, the APP Procedure Manual, the Body Art Model Code, and The Piercing Bible.",
+      "description": "A Body Piercing License authorizes piercing of the ear cartilage, nose, lip, tongue, navel, nipple, and other body sites for compensation. States that test with NIC (National-Interstate Council of State Boards of Cosmetology) use the National Body Piercing Theory Examination, a 110-item (100 weighted), 90-minute written exam, which a state may pair with the NIC hands-on practical. The theory blueprint covers two domains: Scientific Concepts (microbiology, infection control levels and methods, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, anatomy and physiology, skin histology, anomalies and disorders, jewelry materials, 55%) and Piercing Procedures and Services (client consultation and consent, outcomes and complications, tools and equipment, jewelry suitability, skin prep and placement marking, piercing technique, jewelry changes and stretching, aftercare, 45%). The practical has four sections built around a simulated nostril piercing: work area set up, skin preparation and marking, the simulated piercing and conclusion, and breakdown with set up for a new client. References are Milady Standard Advanced Esthetics Fundamentals and Milady Foundations, with the APP Procedure Manual, the Body Art Model Code, and The Piercing Bible as supplements.",
       "url": "https://quizbuffet.com/body-piercing-license/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-15",
+      "educationalCredentialAwarded": "Body Piercing License",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Scientific Concepts",
+        "Piercing Procedures and Services"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +169,152 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Body Piercing License"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT3H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Scientific Concepts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Piercing Procedures and Services"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free Body Piercing Scientific Concepts Questions",
+          "url": "https://quizbuffet.com/body-piercing-license/scientific-concepts/",
+          "numberOfItems": 110,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Body Piercing Piercing Procedures and Services Questions",
+          "url": "https://quizbuffet.com/body-piercing-license/piercing-procedures-and-services/",
+          "numberOfItems": 90,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the body piercing license exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC National Body Piercing Theory Examination has two domains. Scientific Concepts (55%) covers microbiology, infection control, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, anatomy, skin, disorders, and jewelry materials. Piercing Procedures and Services (45%) covers consultation and consent, complications, tools, jewelry suitability, skin prep, marking, piercing, jewelry changes and stretching, and aftercare."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are on the body piercing exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The theory exam has 110 items. 100 of them are weighted and count toward your score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the body piercing theory exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get 90 minutes for the NIC theory exam."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score for the body piercing exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC bulletin does not print a passing score. Check with the state board or agency that licenses you, or with its exam provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a hands-on part to the body piercing exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC also publishes a National Body Piercing Practical Examination, and your state decides whether you take it. It has four sections: Work Area Set Up (20 minutes), Skin Preparation and Marking (10 minutes), Simulated Nostril Piercing Procedure and Conclusion (untimed), and Breakdown and New Client Set Up (15 minutes). The piercing is simulated, and you are told not to touch the needle to the model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need to bring to the body piercing practical exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You bring your own closeable supply kit. The bulletin requires containers labeled \"To be disinfected,\" \"Sharps\" (OSHA approved), and \"Trash,\" plus real EPA-registered disinfectant wipes with the manufacturer's label showing bactericidal, fungicidal, and virucidal properties. Disinfectant and aerosol sprays are not allowed. The suggested supply list calls for needles, jewelry, and implements that are packaged and sterile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What books is the body piercing exam based on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC lists Milady Standard Advanced Esthetics Fundamentals and Milady Foundations as standard references. The supplemental references are the APP Procedure Manual, the NEHA Body Art Model Code, and The Piercing Bible by Elayne Angel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you bring a phone or notes into the exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The bulletin prohibits phones, watches of any kind, tablets, other electronic or recording devices, printed materials, and handwritten notes, along with bags, coats, and hats."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The Body Piercing Study Guide",
+      "description": "Free body piercing license practice test: 200 NIC-style questions on infection control, anatomy, jewelry, and piercing procedure, with explanations. No",
+      "url": "https://quizbuffet.com/body-piercing-license/",
+      "datePublished": "2026-05-18",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/body-piercing-license.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/body-piercing-license/"
+      }
     }
   ]
 }
@@ -175,126 +329,133 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Body Piercing License</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #31</div>
-      <h1 class="cs-hero-title">Body Piercing License</h1>
-      <p class="cs-hero-meta"><strong>Body Piercing</strong> · State Boards · Body Art</p>
-      <p class="cs-hero-tagline">State-licensed credential for body piercing, sterilization, anatomy, jewelry, and safe procedure technique</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>Body Piercing</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="body-piercing-license">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Body Piercing License (Body Piercing)">
-        <input type="hidden" name="cert_slug" value="body-piercing-license">
-        <input type="hidden" name="cert_name" value="Body Piercing License">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Body%20Piercing%20License%20(Body%20Piercing)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>A Body Piercing License authorizes piercing of the ear cartilage, nose, lip, tongue, navel, nipple, and other body sites for compensation. Most states use the NIC (National-Interstate Council of State Boards of Cosmetology) National Body Piercing Theory Examination, a 110-item (100 weighted), 90-minute written exam, paired with a hands-on practical. The theory blueprint covers two domains: scientific concepts (microbiology, infection control levels and methods, Standard Precautions, blood exposure and needle-stick procedures, anatomy and physiology, skin histology, anomalies and disorders, jewelry materials, 55%) and piercing procedures and services (client consultation and consent, outcomes and complications, tools and equipment, jewelry suitability, skin prep and placement marking, piercing technique, jewelry changes and stretching, aftercare, 45%). References include Milady, the APP Procedure Manual, the Body Art Model Code, and The Piercing Bible.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=State%20Boards%20Body%20Piercing%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official State Boards exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DBody%2520Piercing%2520Body%2520Piercing%2520License" rel="sponsored noopener" target="_blank" data-cs-out="udemy">Body Piercing courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=Body%20Piercing%20Body%20Piercing%20License%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">Body Piercing study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=Body%20Piercing%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Body Piercing License</nav>
+      <h1>Body Piercing License Practice Test and Practice Exam Questions</h1>
+      <p>Free Body Piercing License practice test with <strong>200+ exam-style questions</strong> across 2 domains, organized like the real Body Piercing exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>A Body Piercing License authorizes piercing of the ear cartilage, nose, lip, tongue, navel, nipple, and other body sites for compensation. States that test with NIC (National-Interstate Council of State Boards of Cosmetology) use the National Body Piercing Theory Examination, a 110-item (100 weighted), 90-minute written exam, which a state may pair with the NIC hands-on practical. The theory blueprint covers two domains: Scientific Concepts (microbiology, infection control levels and methods, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, anatomy and physiology, skin histology, anomalies and disorders, jewelry materials, 55%) and Piercing Procedures and Services (client consultation and consent, outcomes and complications, tools and equipment, jewelry suitability, skin prep and placement marking, piercing technique, jewelry changes and stretching, aftercare, 45%). The practical has four sections built around a simulated nostril piercing: work area set up, skin preparation and marking, the simulated piercing and conclusion, and breakdown with set up for a new client. References are Milady Standard Advanced Esthetics Fundamentals and Milady Foundations, with the APP Procedure Manual, the Body Art Model Code, and The Piercing Bible as supplements.</p>
+      <p><em>NIC National Body Piercing Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 55%, Piercing Procedures and Services 45% · Separate hands-on practical where the state requires it · Passing score not printed in the NIC bulletin</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>110 (100 weighted)</td></tr>
+          <tr><th scope="row">Time limit</th><td>90 minutes</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.nictesting.org/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/body-piercing-license/scientific-concepts/"><strong>1.0 Scientific Concepts</strong>, 110 questions (55% of exam)</a></li>
+          <li><a href="/body-piercing-license/piercing-procedures-and-services/"><strong>2.0 Piercing Procedures and Services</strong>, 90 questions (45% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while Body Piercing is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "body-piercing-license";
-        var code = "Body Piercing";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Body Piercing License" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DBody%2520Piercing%2520Body%2520Piercing%2520License" rel="nofollow sponsored">Body Piercing License courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=the+piercing+bible+body+piercing&amp;tag=0003aa-20" rel="nofollow sponsored">Shop The Piercing Bible and Body Piercing Study Guides on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Body Piercing License practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published Body Piercing objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The Body Piercing Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Body Piercing License</p>
+      </header>
+
+      <h3 id="body-piercing-license-why-it-matters">Why Body Piercing matters in 2026</h3>
+      <p>Body Piercing License is one of the most recognized credentials issued by State Boards, and 2026 hiring data continues to show Body Piercing on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 2 distinct exam domains, with the largest weight on Scientific Concepts. For candidates competing in the State Boards ecosystem, Body Piercing is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="body-piercing-license-who-should-take">Who should take Body Piercing</h3>
+      <p>Body Piercing is most useful for professionals working in or moving toward the State Boards ecosystem. In short: State-licensed credential for body piercing, sterilization, anatomy, jewelry, and safe procedure technique. If you are early in your career, Body Piercing is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="body-piercing-license-exam-structure">Exam structure and difficulty</h3>
+      <p>The Body Piercing License exam is organized into 2 domains, each weighted by the official State Boards exam guide. The heaviest weighting is Scientific Concepts at <strong>55% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Piercing Procedures and Services at 45%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: NIC National Body Piercing Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 55%, Piercing Procedures and Services 45% · Separate hands-on practical where the state requires it · Passing score not printed in the NIC bulletin. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="body-piercing-license-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for Body Piercing:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official State Boards exam guide for Body Piercing and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="body-piercing-license-career">Career outcomes and salary</h3>
+      <p>Holders of Body Piercing in the US currently see compensation in the range of <strong>$31k to $89k</strong> per year, with median around <strong>$52k</strong>. Body piercer; commission-based Salary varies by region, employer size, and complementary skills, but the Body Piercing credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: ZipRecruiter, BLS, 2026.</span></p>
+
+      <h3 id="body-piercing-license-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill Body Piercing candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Scientific Concepts. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">Body Piercing questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the body piercing license exam?</h3>
+          <p>The NIC National Body Piercing Theory Examination has two domains. Scientific Concepts (55%) covers microbiology, infection control, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, anatomy, skin, disorders, and jewelry materials. Piercing Procedures and Services (45%) covers consultation and consent, complications, tools, jewelry suitability, skin prep, marking, piercing, jewelry changes and stretching, and aftercare.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the body piercing exam?</h3>
+          <p>The theory exam has 110 items. 100 of them are weighted and count toward your score.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is the body piercing theory exam?</h3>
+          <p>You get 90 minutes for the NIC theory exam.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score for the body piercing exam?</h3>
+          <p>The NIC bulletin does not print a passing score. Check with the state board or agency that licenses you, or with its exam provider.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is there a hands-on part to the body piercing exam?</h3>
+          <p>NIC also publishes a National Body Piercing Practical Examination, and your state decides whether you take it. It has four sections: Work Area Set Up (20 minutes), Skin Preparation and Marking (10 minutes), Simulated Nostril Piercing Procedure and Conclusion (untimed), and Breakdown and New Client Set Up (15 minutes). The piercing is simulated, and you are told not to touch the needle to the model.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What do you need to bring to the body piercing practical exam?</h3>
+          <p>You bring your own closeable supply kit. The bulletin requires containers labeled &quot;To be disinfected,&quot; &quot;Sharps&quot; (OSHA approved), and &quot;Trash,&quot; plus real EPA-registered disinfectant wipes with the manufacturer&#39;s label showing bactericidal, fungicidal, and virucidal properties. Disinfectant and aerosol sprays are not allowed. The suggested supply list calls for needles, jewelry, and implements that are packaged and sterile.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What books is the body piercing exam based on?</h3>
+          <p>NIC lists Milady Standard Advanced Esthetics Fundamentals and Milady Foundations as standard references. The supplemental references are the APP Procedure Manual, the NEHA Body Art Model Code, and The Piercing Bible by Elayne Angel.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you bring a phone or notes into the exam?</h3>
+          <p>No. The bulletin prohibits phones, watches of any kind, tablets, other electronic or recording devices, printed materials, and handwritten notes, along with bags, coats, and hats.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cosmetology-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Cosmetology License</div>
+            <div class="cert-related-code">Cosmetology</div>
+            <div class="cert-related-tag">State-licensed credential for hair, skin, and nail services</div>
+          </a>
+          <a class="cert-related-card" href="/micropigmentation/">
+            <div class="cert-related-vendor">NIC</div>
+            <div class="cert-related-name">Advanced Practice Micropigmentation</div>
+            <div class="cert-related-code">Micropigmentation</div>
+            <div class="cert-related-tag">NIC national theory exam for permanent makeup, paramedical, and cosmetic tattoo procedures</div>
+          </a>
+          <a class="cert-related-card" href="/barber-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Barber License</div>
+            <div class="cert-related-code">Barber</div>
+            <div class="cert-related-tag">State-licensed credential for haircutting, shaving, and chemical hair services</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-05-18">Published: May 18, 2026</time> · <time datetime="2026-12-15">Updated: December 15, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

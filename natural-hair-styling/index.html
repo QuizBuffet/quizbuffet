@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Natural Hair Practice Test (Coming Soon)</title>
-  <meta name="description" content="Natural Hair practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <title>Natural Hair Styling License Exam: Free NIC Practice Test</title>
+  <meta name="description" content="Free practice questions for the NIC National Natural Hair Styling Theory exam: infection control, hair and scalp science, braiding, locks, twists,">
   <link rel="canonical" href="https://quizbuffet.com/natural-hair-styling/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="Natural Hair Practice Test (Coming Soon)">
-  <meta property="og:description" content="Natural Hair practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta property="og:title"       content="Natural Hair Styling License Exam: Free NIC Practice Test">
+  <meta property="og:description" content="Free practice questions for the NIC National Natural Hair Styling Theory exam: infection control, hair and scalp science, braiding, locks, twists,">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/natural-hair-styling.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/natural-hair-styling/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Natural Hair Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="Natural Hair practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta name="twitter:title"       content="Natural Hair Styling License Exam: Free NIC Practice Test">
+  <meta name="twitter:description" content="Free practice questions for the NIC National Natural Hair Styling Theory exam: infection control, hair and scalp science, braiding, locks, twists,">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/natural-hair-styling.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=ac24baee" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=ac24baee"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,19 @@
     },
     {
       "@type": "Course",
-      "name": "Natural Hair Practice Test (Coming Soon)",
+      "name": "Natural Hair Styling License Exam: Free NIC Practice Test",
       "courseCode": "Natural Hair",
-      "description": "Natural Hair Styling covers braiding, locking, twisting, and natural hair care without chemical services. Required in many states for braiders; reduced-hour alternative to full Cosmetology and a key license for protective-style specialists.",
+      "description": "Natural Hair Styling covers braiding, locking, twisting, and natural hair care without chemical services. Licensing rules differ from state to state, so check with your state board. These questions follow the National Natural Hair Styling Theory Examination developed by NIC (National-Interstate Council of State Boards of Cosmetology). It covers two areas: Scientific Concepts (infection control and safety, blood exposure procedures, government agency rules, hair and scalp structure, the hair growth cycle, hair and scalp disorders, and the basic chemistry and pH of products) and Natural Hair Care and Services (client consultation and records, tools and extension materials, braid removal, detangling, shampooing and conditioning, cutting, wet and thermal styling, twists, locks, single braids, cornrows, knots, and braid and sew-in extensions). The questions also cover what the NIC practical examination checks: work area set up, visible and invisible cornrows, individual braid extensions, the horizontal braid and sew-in weft, the blood exposure procedure, and the additional flat iron styling section.",
       "url": "https://quizbuffet.com/natural-hair-styling/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-15",
+      "educationalCredentialAwarded": "Natural Hair Styling and Braiding License",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Scientific Concepts",
+        "Natural Hair Care and Services"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +169,152 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Natural Hair Styling and Braiding License"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT3H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Scientific Concepts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Natural Hair Care and Services"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free Natural Hair Scientific Concepts Questions",
+          "url": "https://quizbuffet.com/natural-hair-styling/scientific-concepts/",
+          "numberOfItems": 90,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Natural Hair Natural Hair Care and Services Questions",
+          "url": "https://quizbuffet.com/natural-hair-styling/natural-hair-care-and-services/",
+          "numberOfItems": 110,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the natural hair styling license exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC National Natural Hair Styling Theory exam has two areas. Scientific Concepts (45%) covers infection control and safety, anatomy and physiology of the hair and scalp, and the basic chemistry of products. Natural Hair Care and Services (55%) covers client consultation, materials and tools, hair care services such as detangling and shampooing, and design procedures such as twists, locks, braids, cornrows, knots, and extensions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are on the natural hair styling exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 85 items, and 75 of them are weighted and count toward your score."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the natural hair styling theory exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC bulletin allows 90 minutes for the theory examination."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC bulletin does not print a passing score. Check with your state board or its examination provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you have to do in the natural hair styling practical exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC practical has eight core sections: work area and client preparation for a first client, an extension to a visible cornrow braid, an invisible cornrow braid, an extension to an individual braid, set up for a second client, a horizontal braid for a sew-in, a sew-in weft attachment and shaping, and a blood exposure procedure. NIC also offers flat iron styling as an additional section. Check with your state regulatory agency or examination vendor to find out which sections your state requires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the natural hair styling exam cover chemical services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The theory outline has no section on performing chemical services, but it expects you to recognize the effect of chemical processing on natural hair, chemical reactions such as overexposure and chemical burns, and the pH scale."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What books is the exam based on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC lists Milady Standard Natural Hair Care and Braiding and an OSHA page on biological hazards as standard references. Cosmetology Career Concepts, Milady Standard Cosmetology, and Pivot Point Fundamentals: Cosmetology are supplemental references."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you bring a phone or notes into the exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The NIC bulletin prohibits phones, watches of any kind, other electronic devices, printed materials, and handwritten notes, along with bags, coats, and hats."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The Natural Hair Study Guide",
+      "description": "Free practice questions for the NIC National Natural Hair Styling Theory exam: infection control, hair and scalp science, braiding, locks, twists,",
+      "url": "https://quizbuffet.com/natural-hair-styling/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/natural-hair-styling.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/natural-hair-styling/"
+      }
     }
   ]
 }
@@ -175,126 +329,134 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Natural Hair Styling and Braiding License</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #16</div>
-      <h1 class="cs-hero-title">Natural Hair Styling and Braiding License</h1>
-      <p class="cs-hero-meta"><strong>Natural Hair</strong> · State Boards · Beauty</p>
-      <p class="cs-hero-tagline">Braiding and natural hair specialty (no chemicals)</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>Natural Hair</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="natural-hair-styling">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Natural Hair Styling and Braiding License (Natural Hair)">
-        <input type="hidden" name="cert_slug" value="natural-hair-styling">
-        <input type="hidden" name="cert_name" value="Natural Hair Styling and Braiding License">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Natural%20Hair%20Styling%20and%20Braiding%20License%20(Natural%20Hair)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Natural Hair Styling covers braiding, locking, twisting, and natural hair care without chemical services. Required in many states for braiders; reduced-hour alternative to full Cosmetology and a key license for protective-style specialists.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=State%20Boards%20Natural%20Hair%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official State Boards exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNatural%2520Hair%2520Natural%2520Hair%2520Styling%2520and%2520Braiding%2520License" rel="sponsored noopener" target="_blank" data-cs-out="udemy">Natural Hair courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=Natural%20Hair%20Natural%20Hair%20Styling%20and%20Braiding%20License%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">Natural Hair study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=Natural%20Hair%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Natural Hair Styling and Braiding License</nav>
+      <h1>Natural Hair Styling and Braiding License Practice Test and Practice Exam Questions</h1>
+      <p>Free Natural Hair Styling and Braiding License practice test with <strong>200+ exam-style questions</strong> across 2 domains, organized like the real Natural Hair exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Natural Hair Styling covers braiding, locking, twisting, and natural hair care without chemical services. Licensing rules differ from state to state, so check with your state board. These questions follow the National Natural Hair Styling Theory Examination developed by NIC (National-Interstate Council of State Boards of Cosmetology). It covers two areas: Scientific Concepts (infection control and safety, blood exposure procedures, government agency rules, hair and scalp structure, the hair growth cycle, hair and scalp disorders, and the basic chemistry and pH of products) and Natural Hair Care and Services (client consultation and records, tools and extension materials, braid removal, detangling, shampooing and conditioning, cutting, wet and thermal styling, twists, locks, single braids, cornrows, knots, and braid and sew-in extensions). The questions also cover what the NIC practical examination checks: work area set up, visible and invisible cornrows, individual braid extensions, the horizontal braid and sew-in weft, the blood exposure procedure, and the additional flat iron styling section.</p>
+      <p><em>NIC National Natural Hair Styling Theory exam · 85 items (75 weighted) · 90 minutes · Scientific Concepts 45%, Natural Hair Care and Services 55%</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>85 (75 weighted)</td></tr>
+          <tr><th scope="row">Time limit</th><td>90 minutes</td></tr>
+          <tr><th scope="row">Delivery</th><td>In a testing environment, through your state&#39;s official examination provider</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.nictesting.org/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/natural-hair-styling/scientific-concepts/"><strong>1.0 Scientific Concepts</strong>, 90 questions (45% of exam)</a></li>
+          <li><a href="/natural-hair-styling/natural-hair-care-and-services/"><strong>2.0 Natural Hair Care and Services</strong>, 110 questions (55% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while Natural Hair is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cosmetology-license/" data-cs-out="related">
-            <div class="cs-related-name">Cosmetology License</div>
-            <div class="cs-related-meta">Cosmetology · State Boards</div>
-          </a>
-        
-          <a class="cs-related-card" href="/micropigmentation/" data-cs-out="related">
-            <div class="cs-related-name">Advanced Practice Micropigmentation</div>
-            <div class="cs-related-meta">Micropigmentation · NIC</div>
-          </a>
-        
-          <a class="cs-related-card" href="/barber-license/" data-cs-out="related">
-            <div class="cs-related-name">Barber License</div>
-            <div class="cs-related-meta">Barber · State Boards</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "natural-hair-styling";
-        var code = "Natural Hair";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Natural Hair Styling and Braiding License" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNatural%2520Hair%2520Natural%2520Hair%2520Styling%2520and%2520Braiding%2520License" rel="nofollow sponsored">Natural Hair Styling and Braiding License courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=milady+natural+hair+care+and+braiding&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Natural Hair Care and Braiding Study Guides on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Natural Hair Styling and Braiding License practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published Natural Hair objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The Natural Hair Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Natural Hair Styling and Braiding License</p>
+      </header>
+
+      <h3 id="natural-hair-styling-why-it-matters">Why Natural Hair matters in 2026</h3>
+      <p>Natural Hair Styling and Braiding License is one of the most recognized credentials issued by State Boards, and 2026 hiring data continues to show Natural Hair on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 2 distinct exam domains, with the largest weight on Natural Hair Care and Services. For candidates competing in the State Boards ecosystem, Natural Hair is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="natural-hair-styling-who-should-take">Who should take Natural Hair</h3>
+      <p>Natural Hair is most useful for professionals working in or moving toward the State Boards ecosystem. In short: Braiding and natural hair specialty (no chemicals). If you are early in your career, Natural Hair is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="natural-hair-styling-exam-structure">Exam structure and difficulty</h3>
+      <p>The Natural Hair Styling and Braiding License exam is organized into 2 domains, each weighted by the official State Boards exam guide. The heaviest weighting is Natural Hair Care and Services at <strong>55% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Scientific Concepts at 45%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: NIC National Natural Hair Styling Theory exam · 85 items (75 weighted) · 90 minutes · Scientific Concepts 45%, Natural Hair Care and Services 55%. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="natural-hair-styling-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for Natural Hair:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official State Boards exam guide for Natural Hair and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="natural-hair-styling-career">Career outcomes and salary</h3>
+      <p>Holders of Natural Hair in the US currently see compensation in the range of <strong>$29k to $62k</strong> per year, with median around <strong>$41k</strong>. Braider/natural-hair specialist Salary varies by region, employer size, and complementary skills, but the Natural Hair credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: ZipRecruiter, BLS, 2026.</span></p>
+
+      <h3 id="natural-hair-styling-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill Natural Hair candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Natural Hair Care and Services. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">Natural Hair questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the natural hair styling license exam?</h3>
+          <p>The NIC National Natural Hair Styling Theory exam has two areas. Scientific Concepts (45%) covers infection control and safety, anatomy and physiology of the hair and scalp, and the basic chemistry of products. Natural Hair Care and Services (55%) covers client consultation, materials and tools, hair care services such as detangling and shampooing, and design procedures such as twists, locks, braids, cornrows, knots, and extensions.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the natural hair styling exam?</h3>
+          <p>There are 85 items, and 75 of them are weighted and count toward your score.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is the natural hair styling theory exam?</h3>
+          <p>The NIC bulletin allows 90 minutes for the theory examination.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score?</h3>
+          <p>The NIC bulletin does not print a passing score. Check with your state board or its examination provider.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What do you have to do in the natural hair styling practical exam?</h3>
+          <p>The NIC practical has eight core sections: work area and client preparation for a first client, an extension to a visible cornrow braid, an invisible cornrow braid, an extension to an individual braid, set up for a second client, a horizontal braid for a sew-in, a sew-in weft attachment and shaping, and a blood exposure procedure. NIC also offers flat iron styling as an additional section. Check with your state regulatory agency or examination vendor to find out which sections your state requires.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does the natural hair styling exam cover chemical services?</h3>
+          <p>The theory outline has no section on performing chemical services, but it expects you to recognize the effect of chemical processing on natural hair, chemical reactions such as overexposure and chemical burns, and the pH scale.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What books is the exam based on?</h3>
+          <p>NIC lists Milady Standard Natural Hair Care and Braiding and an OSHA page on biological hazards as standard references. Cosmetology Career Concepts, Milady Standard Cosmetology, and Pivot Point Fundamentals: Cosmetology are supplemental references.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you bring a phone or notes into the exam?</h3>
+          <p>No. The NIC bulletin prohibits phones, watches of any kind, other electronic devices, printed materials, and handwritten notes, along with bags, coats, and hats.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cosmetology-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Cosmetology License</div>
+            <div class="cert-related-code">Cosmetology</div>
+            <div class="cert-related-tag">State-licensed credential for hair, skin, and nail services</div>
+          </a>
+          <a class="cert-related-card" href="/micropigmentation/">
+            <div class="cert-related-vendor">NIC</div>
+            <div class="cert-related-name">Advanced Practice Micropigmentation</div>
+            <div class="cert-related-code">Micropigmentation</div>
+            <div class="cert-related-tag">NIC national theory exam for permanent makeup, paramedical, and cosmetic tattoo procedures</div>
+          </a>
+          <a class="cert-related-card" href="/barber-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Barber License</div>
+            <div class="cert-related-code">Barber</div>
+            <div class="cert-related-tag">State-licensed credential for haircutting, shaving, and chemical hair services</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-15">Published: December 15, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

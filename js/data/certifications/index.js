@@ -4626,5 +4626,115 @@ export const certifications = [
     ],
     "country": "US",
     "bankWeights": true
+  },
+  {
+    "slug": "ear-piercing-license",
+    "name": "Ear Piercing Specialty License",
+    "code": "Ear Piercing",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Limited license for ear-only piercing",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 55
+      },
+      {
+        "slug": "piercing-procedures-services",
+        "name": "Piercing Procedures and Services",
+        "number": "2.0",
+        "weight": 45
+      }
+    ]
+  },
+  {
+    "slug": "body-piercing-license",
+    "name": "Body Piercing License",
+    "code": "Body Piercing",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State-licensed credential for body piercing, sterilization, anatomy, jewelry, and safe procedure technique",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 55
+      },
+      {
+        "slug": "piercing-procedures-and-services",
+        "name": "Piercing Procedures and Services",
+        "number": "2.0",
+        "weight": 45
+      }
+    ]
+  },
+  {
+    "slug": "eyelash-eyebrow-technician",
+    "name": "Eyelash and Eyebrow Technician License",
+    "code": "Lash Tech",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Specialty license for lash extensions, lifts, tinting, and brow services",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 55
+      },
+      {
+        "slug": "eyebrow-and-eyelash-services",
+        "name": "Eyebrow and Eyelash Services",
+        "number": "2.0",
+        "weight": 45
+      }
+    ]
+  },
+  {
+    "slug": "blow-dry-styling",
+    "name": "Blow Dry Styling License",
+    "code": "Blow Dry",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Limited license for blow-out salons (no cutting, no chemicals)",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 35
+      },
+      {
+        "slug": "hair-care-and-services",
+        "name": "Hair Care and Services",
+        "number": "2.0",
+        "weight": 65
+      }
+    ]
+  },
+  {
+    "slug": "natural-hair-styling",
+    "name": "Natural Hair Styling and Braiding License",
+    "code": "Natural Hair",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Braiding and natural hair specialty (no chemicals)",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 45
+      },
+      {
+        "slug": "natural-hair-care-and-services",
+        "name": "Natural Hair Care and Services",
+        "number": "2.0",
+        "weight": 55
+      }
+    ]
   }
 ];

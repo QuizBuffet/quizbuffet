@@ -12,7 +12,7 @@ function buildCertData(cert) {
     const prog = getDomainProgress(`${cert.slug}--${d.slug}`);
     const answered = prog.correct.length + prog.failed.length;
     const accuracy = answered ? prog.correct.length / answered : 0;
-    return { name: d.name, slug: d.slug, weight: d.weight || 0, answered, accuracy };
+    return { name: d.name, slug: d.slug, weight: cert.bankWeights ? 0 : (d.weight || 0), answered, accuracy };
   });
   const totalAnswered = domains.reduce((s, d) => s + d.answered, 0);
   return { cert, domains, totalAnswered };

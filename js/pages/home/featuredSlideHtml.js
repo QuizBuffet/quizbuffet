@@ -1,5 +1,7 @@
 // One featured-cert slide. All slides stay in the DOM stacked in one grid cell (see .fc-stage),
 // so the card is always as tall as its tallest slide and rotating never moves the page.
+import { t } from '../../i18n/t.js';
+
 const TOP_DOMAINS = 4;
 
 export function featuredSlideHtml(cert, on) {
@@ -25,7 +27,7 @@ export function featuredSlideHtml(cert, on) {
         <a href="/${cert.slug}/" class="fc-cta">Start practicing <span aria-hidden="true">→</span></a>
       </div>
       <div class="fc-side">
-        <p class="fc-side-title">Heaviest exam domains</p>
+        <p class="fc-side-title">${cert.bankWeights ? t('home.featuredBankTitle') : 'Heaviest exam domains'}</p>
         <ul class="fc-rows">${rows}</ul>
         ${more > 0 ? `<p class="fc-more">+${more} more on the cert page</p>` : ''}
       </div>

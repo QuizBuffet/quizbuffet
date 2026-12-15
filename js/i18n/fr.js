@@ -11,6 +11,7 @@ export default {
   'common.backToAllCerts': '← Retour à toutes les certifications',
   'common.weightOfExam': '{pct} de l’examen',
   'common.comingSoon': 'Bientôt disponible',
+  'home.featuredBankTitle': 'Sections les plus fournies',
   // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
   'country.CD': 'RD Congo',
   'country.US': 'États-Unis',
@@ -156,6 +157,8 @@ export default {
   'cert.learnTitle': 'Ce que couvre {code}',
   'cert.learnLead': 'L’examen {name} est organisé en {domains} domaines, pondérés selon le programme officiel. Nos tests d’entraînement suivent la même répartition\u202f: le temps passé ici reflète donc celui que vous passerez le jour de l’examen.',
   'cert.learnDesc': 'Entraînez-vous sur le domaine «\u202f{domain}\u202f» avec des questions conçues sur le modèle de l’examen {code}.',
+  'cert.learnLeadBank': 'Nos questions d’entraînement pour {name} sont réparties en {domains} sections. Le test réel ne pondère pas les sections\u202f: travaillez donc chacune d’entre elles.',
+  'cert.learnDescBank': 'Entraînez-vous sur la section «\u202f{domain}\u202f» avec des questions préparées pour le test {code}.',
   'cert.learnLink': 'Travailler ce domaine →',
   'cert.relatedTitle': 'Après {code}, découvrez aussi',
 
@@ -223,6 +226,7 @@ export default {
   'domain.ldType': 'Quiz d’entraînement',
   'domain.ldKeywords': '{domain}, {name}, {code}, test d’entraînement gratuit, questions d’examen',
   'domain.headerMeta': '{number} &middot; {pct} de l’examen &middot; {code}',
+  'domain.headerMetaNoWeight': '{number} &middot; {code}',
   'domain.notStarted': { one: '{count} question &middot; Pas encore commencé', other: '{count} questions &middot; Pas encore commencé' },
   'domain.statCorrect': { one: '{count} bonne réponse', other: '{count} bonnes réponses' },
   'domain.statWrong': { one: '{count} erreur', other: '{count} erreurs' },

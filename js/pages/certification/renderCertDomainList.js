@@ -26,7 +26,7 @@ export function renderCertDomainList(cert) {
       <a href="${url}" class="dcard dcard-${tone}" data-domain-key="${key}">
         <div class="dcard-head">
           <span class="dcard-num">${num}</span>
-          <span class="dcard-weight">${t('common.weightOfExam', { pct: fmtPct(d.weight) })}</span>
+          ${cert.bankWeights ? '' : `<span class="dcard-weight">${t('common.weightOfExam', { pct: fmtPct(d.weight) })}</span>`}
         </div>
         <div class="dcard-title">${d.name}</div>
         <div class="dcard-progress" aria-hidden="true">

@@ -20,7 +20,9 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // file that js/pages/certification/initCertification.js and js/components/certPreview/
 // certPreview.js import by slug, mirroring the existing acronyms/services lazy-load pattern.
 // lang/country (absent on English certs) pick the interface language for that cert's pages.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country'];
+// bankWeights (set on a bank whose domain weights are our own section shares, not official exam
+// weights) makes the cert, domain, home and progress views drop the "X% of exam" wording.
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights'];
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
 // results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.

@@ -10,6 +10,8 @@ export default {
   'common.backToAllCerts': '← Back to all certifications',
   'common.weightOfExam': '{pct} of exam',
   'common.comingSoon': 'Coming Soon',
+  // Home featured card, bankWeights certs: the percentages are shares of our question bank
+  'home.featuredBankTitle': 'Largest practice sections',
   // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
   'country.CD': 'DR Congo',
   'country.US': 'United States',
@@ -155,6 +157,9 @@ export default {
   'cert.learnTitle': 'What {code} covers',
   'cert.learnLead': "The {name} exam is organized into {domains} domains weighted by the official exam guide. Our practice tests follow the same breakdown, so the time you spend here mirrors the time you'll spend on exam day.",
   'cert.learnDesc': 'Practice {domain} questions modeled on the real {code} exam.',
+  // bankWeights certs: the sections are our own grouping, the real test has no section weights
+  'cert.learnLeadBank': 'Our {name} practice questions are grouped into {domains} sections. The real test has no section weights, so work through every section.',
+  'cert.learnDescBank': 'Practice {domain} questions for the {code} test.',
   'cert.learnLink': 'Drill this domain →',
   'cert.relatedTitle': 'After {code}, try these',
 
@@ -222,6 +227,7 @@ export default {
   'domain.ldType': 'Practice Quiz',
   'domain.ldKeywords': '{domain}, {name}, {code}, free practice test, exam questions',
   'domain.headerMeta': '{number} &middot; {pct} of exam &middot; {code}',
+  'domain.headerMetaNoWeight': '{number} &middot; {code}',
   'domain.notStarted': { one: '{count} questions &middot; Not started yet', other: '{count} questions &middot; Not started yet' },
   'domain.statCorrect': { one: '{count} correct', other: '{count} correct' },
   'domain.statWrong': { one: '{count} wrong', other: '{count} wrong' },

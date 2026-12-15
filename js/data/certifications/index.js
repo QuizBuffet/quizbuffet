@@ -4624,6 +4624,7 @@ export const certifications = [
         "weight": 7
       }
     ],
-    "country": "US"
+    "country": "US",
+    "bankWeights": true
   }
 ];

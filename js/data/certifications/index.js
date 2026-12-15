@@ -4416,5 +4416,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-secretariat-administration",
+    "name": "EXETAT : Secrétariat-Administration",
+    "code": "EXETAT-SA",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Secrétariat-Administration de l'Examen d'État en RD Congo : organisation du bureau, courrier et archives, correspondance, informatique et déontologie",
+    "domains": [
+      {
+        "slug": "organisation-du-bureau-et-gestion-du-temps",
+        "number": "1.0",
+        "name": "Organisation du bureau, accueil et gestion du temps",
+        "weight": 20
+      },
+      {
+        "slug": "courrier-classement-et-archives",
+        "number": "2.0",
+        "name": "Courrier, classement et archives",
+        "weight": 20
+      },
+      {
+        "slug": "correspondance-administrative",
+        "number": "3.0",
+        "name": "Correspondance commerciale et administrative",
+        "weight": 20
+      },
+      {
+        "slug": "informatique-et-bureautique",
+        "number": "4.0",
+        "name": "Informatique et bureautique",
+        "weight": 27
+      },
+      {
+        "slug": "deontologie-et-gestion-de-la-bureautique",
+        "number": "5.0",
+        "name": "Déontologie, personnel et gestion de la bureautique",
+        "weight": 13
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

@@ -109,4 +109,9 @@ export const order = [
   'infirmier-rdc',
   'concours-enseignants-rdc',
   'us-citizenship-test',
+  'ear-piercing-license',
+  'body-piercing-license',
+  'eyelash-eyebrow-technician',
+  'blow-dry-styling',
+  'natural-hair-styling',
 ];

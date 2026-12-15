@@ -9,6 +9,8 @@ export const cert = {
   tagline: 'Certiport\'s entry-level certification for writing and debugging JavaScript in the browser',
   about: 'The Certiport Information Technology Specialist (ITS) JavaScript certification shows you can read and write syntactically correct JavaScript that solves a given problem in the browser. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Operators, Methods, and Keywords (arithmetic and assignment operators, best practices, internal and external scripts, try and catch, and the Browser Object Model), Variables, Data Types, and Functions (primitives, type conversion, arrays, objects and the Date object, Math functions, and scope), Decisions and Loops, the Document Object Model (the DOM tree, events, output, and creating and changing elements), and HTML Forms (reading and setting form values, input validation, and form submission).',
   details: 'Five objective areas · Operators, Methods, and Keywords, Variables, Data Types, and Functions, Decisions and Loops, Document Object Model, HTML Forms · Browser JavaScript · Certiport IT Specialist exam',
+  exam: { cost: '$133 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)', delivery: 'Certiport Authorized Testing Center, in person or remotely proctored',
+    source: 'https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233' },
   faq: [
     { q: 'What is on the ITS JavaScript exam?',
       a: 'Five objective areas: JavaScript Operators, Methods, and Keywords; Variables, Data Types, and Functions; Decisions and Loops; the Document Object Model; and HTML Forms.' },

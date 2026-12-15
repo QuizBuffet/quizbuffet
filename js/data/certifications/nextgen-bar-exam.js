@@ -26,6 +26,7 @@ export const cert = {
   ],
   exam: {
     passing: 'Set by each jurisdiction on a 500-750 scale',
+    cost: 'Application fee set by each jurisdiction, plus a $149 NCBE technology fee',
     delivery: 'Your own laptop at an in-person site; one and a half days (three 3-hour sessions)',
     source: 'https://www.ncbex.org/exams/nextgen' },
   affiliates: [

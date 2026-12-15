@@ -8,7 +8,7 @@ export const cert = {
   tagline: 'Entry-level Microsoft 365 admin skills for Copilot, agents, security, and data governance',
   about: 'Microsoft 365 Copilot and Agent Administration Fundamentals (AB-900) is a beginner-level Microsoft certification for administrators who manage Microsoft 365 with Copilot and agents. It covers the core objects and admin centers of Microsoft 365 (licenses, Exchange, SharePoint, Teams), security basics in Microsoft Entra ID and Defender XDR (Zero Trust, authentication, conditional access, SSO, PIM), data protection and governance with Microsoft Purview (sensitivity labels, DLP, retention, Insider Risk Management, DSPM for AI), how Copilot reaches data through Microsoft Graph and permissions, oversharing controls in SharePoint, and day-to-day administration of Copilot licenses, pay-as-you-go billing, usage reports, and agents.',
   details: '45 minutes · Pass score 700 · Three skill areas: Microsoft 365 core features and security, data protection and governance, Copilot and agent administration',
-  exam: { minutes: 45, passing: '700 of 1000',
+  exam: { minutes: 45, passing: '700 of 1000', cost: '$99 (US; varies by country)',
     delivery: 'Pearson VUE (students can also schedule through Certiport)',
     prerequisites: 'None required; familiarity with Microsoft 365 admin centers recommended',
     retake: '24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months',

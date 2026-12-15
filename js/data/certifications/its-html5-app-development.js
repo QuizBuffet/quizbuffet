@@ -9,6 +9,8 @@ export const cert = {
   tagline: 'Certiport\'s certification for building client apps with HTML5, CSS3, and JavaScript',
   about: 'The Certiport Information Technology Specialist (ITS) HTML5 Application Development certification shows you can build client applications with HTML5, CSS3, and JavaScript ES6. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Application Lifecycle Management (lifecycle stages, debugging, and testing), Graphics and Animation (canvas, SVG, transforms, transitions, keyframes, and CSS filters), Forms (datalist, fieldset, meter, output, and input validation), Layouts (content flow, responsive design, flexbox, and CSS grid), and JavaScript Coding (classes, data access with JSON and XML, events, JavaScript APIs, and application state).',
   details: 'Five objective areas · Application Lifecycle Management, Graphics and Animation, Forms, Layouts, JavaScript Coding · HTML5, CSS3, and JavaScript ES6 · Certiport IT Specialist exam',
+  exam: { cost: '$133 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)', delivery: 'Certiport Authorized Testing Center, in person or remotely proctored',
+    source: 'https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233' },
   faq: [
     { q: 'What is on the ITS HTML5 Application Development exam?',
       a: 'Five objective areas: Application Lifecycle Management, Graphics and Animation, Forms, Layouts, and JavaScript Coding, all built on HTML5, CSS3, and JavaScript ES6.' },

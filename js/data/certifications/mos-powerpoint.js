@@ -22,7 +22,7 @@ export const cert = {
     { q: 'Does the MOS PowerPoint certification expire?',
       a: 'Microsoft Learn lists a renewal frequency of 60 months (five years) for the PowerPoint Associate certification, so plan to recertify on a current exam after that.' },
   ],
-  exam: { minutes: 50, passing: '700 of 1000 (scaled)', delivery: 'Certiport, performance-based tasks in PowerPoint',
+  exam: { minutes: 50, passing: '700 of 1000 (scaled)', cost: '$104 per exam voucher, $120 with a retake (Certiport US store; testing centers may add a proctoring fee)', delivery: 'Certiport, performance-based tasks in PowerPoint',
     validity: '60-month renewal frequency, per Microsoft Learn', prerequisites: 'None; about 150 hours of PowerPoint experience recommended',
     retake: '24 hours after a first failed attempt; longer waits after later attempts',
     source: 'https://learn.microsoft.com/en-us/credentials/certifications/mos-powerpoint-associate-m365-apps/' },

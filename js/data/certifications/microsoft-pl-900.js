@@ -8,7 +8,7 @@ export const cert = {
   tagline: 'Entry-level Power Apps, Power Automate, Dataverse, and Copilot Studio skills',
   about: 'Microsoft Power Platform Fundamentals (PL-900) is Microsoft\'s beginner certification for people starting to build business solutions with low-code tools. It covers the business value of Power Platform, Microsoft Dataverse (tables, columns, relationships, forms, views, and business logic with Power Fx), environments, security, governance, monitoring, and pipelines, Power Apps (canvas apps, model-driven apps, plan agents, code apps, and building apps with AI), Power Automate (cloud and desktop flows, connectors, triggers, actions, and AI-built flows), and agents in Microsoft Copilot Studio (knowledge sources, tools including MCP servers, channels, monitoring, and evaluation). These practice questions follow the skills measured as of December 18, 2026.',
   details: '45 minutes · Pass score 700 · Five skill areas: business value, environment and Dataverse, Power Apps, Power Automate, Copilot Studio agents',
-  exam: { minutes: 45, passing: '700 of 1000',
+  exam: { minutes: 45, passing: '700 of 1000', cost: '$99 (US; varies by country)',
     delivery: 'Pearson VUE (students can also schedule through Certiport)',
     prerequisites: 'None required',
     retake: '24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months',

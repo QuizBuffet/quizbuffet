@@ -9,6 +9,8 @@ export const cert = {
   tagline: 'Certiport\'s entry-level certification for HTML5 and CSS web page skills',
   about: 'The Certiport Information Technology Specialist (ITS) HTML and CSS certification shows you can build and style standards-based web pages. The exam objectives cover six areas: HTML Fundamentals (metadata and well-formed markup), CSS Fundamentals (style sheet types, precedence, and rule sets), Document Structure using HTML (tables, semantic elements, links, and forms), Multimedia Presentation using HTML (images, video, and audio), Webpage Styling using CSS (positioning, text, backgrounds and borders, and responsive layout), and Accessibility, Readability, and Testing.',
   details: 'Six objective areas · HTML Fundamentals, CSS Fundamentals, Document Structure, Multimedia, Webpage Styling, Accessibility and Testing · Certiport IT Specialist exam',
+  exam: { cost: '$133 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)', delivery: 'Certiport Authorized Testing Center, in person or remotely proctored',
+    source: 'https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233' },
   faq: [
     { q: 'What is on the ITS HTML and CSS exam?',
       a: 'Six objective areas: HTML Fundamentals, CSS Fundamentals, Document Structure using HTML, Multimedia Presentation using HTML, Webpage Styling using CSS, and Accessibility, Readability, and Testing.' },

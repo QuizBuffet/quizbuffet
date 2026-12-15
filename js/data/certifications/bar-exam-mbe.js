@@ -24,6 +24,7 @@ export const cert = {
   ],
   exam: { questions: '200 (175 scored, 25 unscored)', minutes: 360,
     passing: 'No separate MBE pass mark; each jurisdiction sets a passing total score (260 to 280 in UBE jurisdictions)',
+    cost: 'Set by each jurisdiction as part of its bar exam application fee',
     delivery: 'Given by each jurisdiction as part of its bar exam',
     source: 'https://www.ncbex.org/exams/mbe' },
   affiliates: [

@@ -9,7 +9,7 @@ export const cert = {
   tagline: 'Entry-level Microsoft security, compliance, and identity concepts across Entra, Defender, Sentinel, and Purview',
   about: 'Microsoft Security, Compliance, and Identity Fundamentals (SC-900) is a beginner-level Microsoft certification for anyone who wants to understand how Microsoft secures identities, clouds, and data. It covers core concepts (shared responsibility, defense in depth, Zero Trust, encryption, governance, risk, and compliance, authentication and federation), Microsoft Entra ID (identity types, hybrid identity, MFA, Conditional Access, roles, ID Governance, PIM, and ID Protection), Azure infrastructure security (DDoS Protection, Azure Firewall, WAF, NSGs, Bastion, Key Vault), Microsoft Defender for Cloud, Microsoft Sentinel, the Microsoft Defender XDR family, and Microsoft Purview compliance tools (Compliance Manager, sensitivity labels, DLP, retention, records management, Insider Risk Management, eDiscovery, and Audit).',
   details: '45 minutes · Pass score 700 · Four skill areas: security, compliance, and identity concepts, Microsoft Entra, Microsoft security solutions, Microsoft compliance solutions',
-  exam: { minutes: 45, passing: '700 of 1000',
+  exam: { minutes: 45, passing: '700 of 1000', cost: '$99 (US; varies by country)',
     delivery: 'Pearson VUE (students can also schedule through Certiport)',
     prerequisites: 'None required; general familiarity with networking and cloud computing helps',
     retake: '24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months',

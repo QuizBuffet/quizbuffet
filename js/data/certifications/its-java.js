@@ -9,6 +9,8 @@ export const cert = {
   tagline: 'Certiport\'s entry-level certification for writing, debugging, and maintaining Java code',
   about: 'The Certiport Information Technology Specialist (ITS) Java certification shows you can write, debug, and maintain well-formed, well-documented Java code. It targets students and entry-level developers working with Java SE 6 or later, and Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Java Fundamentals (main, console input and output with Scanner, variable scope, and Javadoc comments), Data Types, Variables, and Expressions (primitives and wrappers, strings, arrays and collections, casting and parsing, and operator precedence), Flow Control (branching and loops), Object-Oriented Programming (classes, constructors, access modifiers, static members, overloading, and inheritance), and Code Compilation and Debugging (syntax, logic, and runtime errors, stack traces, and exception handling).',
   details: 'Five objective areas · Java Fundamentals, Data Types, Variables, and Expressions, Flow Control, Object-Oriented Programming, Code Compilation and Debugging · Java SE 6 or later · Certiport IT Specialist exam',
+  exam: { cost: '$133 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)', delivery: 'Certiport Authorized Testing Center, in person or remotely proctored',
+    source: 'https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233' },
   faq: [
     { q: 'What is on the ITS Java exam?',
       a: 'Five objective areas: Java Fundamentals, Data Types, Variables, and Expressions, Flow Control Implementation, Object-Oriented Programming, and Code Compilation and Debugging.' },

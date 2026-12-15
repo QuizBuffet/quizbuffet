@@ -1,7 +1,7 @@
 export const services = [
   { a: 'Infection Control',        d: 'How disease spreads, cleaning, disinfection, sterilization, and cross-contamination' },
   { a: 'Blood Exposure Procedure', d: 'Stop, glove, clean with antiseptic, cover, and dispose of contaminated supplies' },
-  { a: 'Government Agencies',      d: 'CDC, OSHA, EPA, and state board requirements' },
+  { a: 'Government Agencies',      d: 'CDC, OSHA, and EPA requirements' },
   { a: 'Anatomy and Physiology',   d: 'Hair, scalp, skin, bones and muscles of the head, face, and neck, and body systems' },
   { a: 'Skin and Hair Disorders',  d: 'Signs, symptoms, and which conditions prohibit a service' },
   { a: 'Product Chemistry',        d: 'The pH scale, product ingredients, chemical interactions, and overexposure' },

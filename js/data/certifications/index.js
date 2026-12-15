@@ -4253,5 +4253,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-commerciale-et-gestion",
+    "name": "EXETAT : Commerciale et gestion",
+    "code": "EXETAT-CG",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Commerciale et gestion de l'Examen d'État en RD Congo : comptabilité, mathématiques financières, économie, droit, fiscalité et commerce",
+    "domains": [
+      {
+        "slug": "comptabilite-generale",
+        "name": "Comptabilité générale",
+        "weight": 26
+      },
+      {
+        "slug": "comptabilite-analytique",
+        "name": "Comptabilité analytique et gestion financière",
+        "weight": 14
+      },
+      {
+        "slug": "mathematiques-financieres",
+        "name": "Mathématiques financières",
+        "weight": 14
+      },
+      {
+        "slug": "economie",
+        "name": "Économie politique et économie du développement",
+        "weight": 16
+      },
+      {
+        "slug": "droit-et-fiscalite",
+        "name": "Droit, fiscalité et finances publiques",
+        "weight": 16
+      },
+      {
+        "slug": "organisation-et-commerce",
+        "name": "Organisation des entreprises, techniques commerciales et banque",
+        "weight": 14
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

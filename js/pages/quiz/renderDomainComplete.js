@@ -4,6 +4,7 @@ import { resetDomain } from '../../storage/resetDomain.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
+import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
@@ -34,8 +35,10 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     ${retakePassedBtn}
     <button class="next-btn" id="start-fresh" style="margin-top:8px">${t('results.startFresh')}</button>
     <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">${t('common.back')}</a>
+    <div id="share-whatsapp"></div>
     <div id="study-next"></div>`;
   if (certMeta) mountStudyNext(document.getElementById('study-next'), certMeta.slug);
+  if (certMeta) renderWhatsappShare(document.getElementById('share-whatsapp'), 'results', certMeta.slug, domainSlug.slice(certMeta.slug.length + 2), { correct: passCount, answered: questions.length });
   document.getElementById('answers').innerHTML = '';
   document.getElementById('explanation').innerHTML = '';
 

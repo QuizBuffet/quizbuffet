@@ -13,6 +13,7 @@ import { renderSessionHistory } from './renderSessionHistory.js';
 import { renderWeakSpots } from './renderWeakSpots.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
+import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 
 export async function init() {
@@ -81,5 +82,6 @@ export async function init() {
   renderDomainActions(storageKey, prog, questions, quizUrl);
   renderSessionHistory(storageKey);
   renderWeakSpots(storageKey, questions);
+  renderWhatsappShare(document.getElementById('domain-share'), 'domain', certSlug, domainSlug);
   renderAd('ad-bottom');
 }

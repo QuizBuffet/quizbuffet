@@ -45,6 +45,7 @@ const SHELLS = () => ({
       <div id="cert-faq"></div>
       <div id="affiliates"></div>
       <div id="cert-related"></div>
+      <div id="cert-share"></div>
     </main>`,
 
   domain: `
@@ -56,6 +57,7 @@ const SHELLS = () => ({
       <div id="domain-actions"></div>
       <div id="session-history"></div>
       <div id="weak-spots"></div>
+      <div id="domain-share"></div>
     </main>`,
 
   quiz: `

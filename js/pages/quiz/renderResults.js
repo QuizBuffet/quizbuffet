@@ -7,6 +7,7 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
+import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
@@ -55,8 +56,10 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     ${retakeFailedBtn}
     ${retakePassedBtn}
     <a href="${backLink}" class="next-btn" style="text-align:center;text-decoration:none;display:block;margin-top:8px">${t('common.back')}</a>
+    <div id="share-whatsapp"></div>
     <div id="study-next"></div>`;
   if (cert) mountStudyNext(document.getElementById('study-next'), cert);
+  renderWhatsappShare(document.getElementById('share-whatsapp'), 'results', cert, domain, { correct: passCount, answered: queue.length });
   document.getElementById('answers').innerHTML = '';
   document.getElementById('explanation').innerHTML = '';
 

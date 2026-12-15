@@ -18,6 +18,7 @@ import { affiliateLinksHTML } from '../../components/affiliates/affiliateLinksHT
 import { renderSalaryPanel } from '../../components/salary/renderSalaryPanel.js';
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
+import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 
 export async function init() {
@@ -86,6 +87,7 @@ export async function init() {
       .catch(() => {});
     renderCertFAQ(cert, null);
     renderRelatedCerts(cert);
+    renderWhatsappShare(document.getElementById('cert-share'), 'cert', cert.slug);
 
     // Fetch all domain counts in parallel: loadDomain caches results for the quiz
     const [full, counts] = await Promise.all([

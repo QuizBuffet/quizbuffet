@@ -288,6 +288,11 @@ export default {
   'results.retakePassed': 'Retake Passed ({count})',
   'results.startFresh': 'Start Fresh',
 
+  // Share links (WhatsApp): the text is the message the visitor sends
+  'share.whatsapp': 'Share on WhatsApp',
+  'share.scoreText': 'I scored {correct}/{answered} on {name} practice questions on QuizBuffet. Try it: {url}',
+  'share.pageText': 'Practice {name} questions free on QuizBuffet: {url}',
+
   // Streak toasts
   'streak.correct.5': "5 in a row. You're locked in.",
   'streak.correct.10': '10 straight. This is mastery.',

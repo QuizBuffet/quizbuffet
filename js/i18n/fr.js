@@ -67,6 +67,8 @@ export default {
   'search.placeholder': 'Rechercher un examen',
   'search.results': 'Résultats de la recherche',
   'search.none': 'Aucun examen trouvé.',
+  // Shown in place of the question count for an exam with its own section (js/data/certifications/extraExams.js)
+  'exam.fullLengthTest': 'Test d’entraînement complet',
   'swatch.buffet': 'Buffet',
   'swatch.navy': 'Bleu nuit',
   'swatch.terminal': 'Vert terminal',

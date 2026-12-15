@@ -10,6 +10,7 @@ import { searchHome } from './searchHome.js';
 import { renderAd } from '../../components/ad/renderAd.js';
 import { renderTotalBadge } from '../../components/totalBadge/renderTotalBadge.js';
 import { certifications } from '../../data/certifications/index.js';
+import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { initFloatingEmoji } from '../../components/floatingEmoji/floatingEmoji.js';
@@ -38,7 +39,10 @@ export async function init() {
   renderComingSoonMarquee(comingSoon);
   renderNewYear();
   renderToeflJumbo();
-  const list = filter => renderCertList(certifications, comingSoon, filter);
+  // The list also carries the exams that have their own section (TOEFL); everything else on the
+  // page (featured, counts, random domain) stays on the manifest certs only.
+  const exams = [...certifications, ...EXTRA_EXAMS];
+  const list = filter => renderCertList(exams, comingSoon, filter);
   renderHero(comingSoon, filter => searchHome(filter, list));
   renderHomeSponsor();
   renderFeatured(null, certifications);

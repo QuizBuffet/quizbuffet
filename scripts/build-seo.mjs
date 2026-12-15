@@ -9,6 +9,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
 import { toeflJumboHtml } from '../js/components/toefl/toeflJumboHtml.js';
+import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
 import { loadLang } from '../js/i18n/loadLang.js';
 import { fmtNum } from '../js/i18n/fmtNum.js';
@@ -1581,6 +1582,9 @@ ${liveLines}
 ## Coming soon
 ${comingLines}
 
+## Other practice tests
+${EXTRA_EXAMS.map(e => `- [${e.name} (${e.vendor})](${SITE}${e.href}): ${e.tagline}. ${t(e.labelKey, {}, 'en')}, free, no account.`).join('\n')}
+
 ## Study hubs
 - [CPA Exam: all 6 sections](${SITE}/cpa/): hub linking the 3 Core (AUD, FAR, REG) and 3 Discipline (BAR, ISC, TCP) CPA section practice tests.
 
@@ -1627,7 +1631,12 @@ Site: ${SITE}
 QuizBuffet provides free practice tests for high-demand certifications across IT, cybersecurity, cloud, healthcare, trades, transportation, and finance. All content is browser-based: no signup, no tracking of personal data. Progress is stored in localStorage.
 
 ${sections}
+${EXTRA_EXAMS.map(e => `## ${e.name}
+Vendor: ${e.vendor}
+URL: ${SITE}${e.href}
 
+${e.tagline}. ${t(e.labelKey, {}, 'en')}, free, no account.
+`).join('\n')}
 ## Coming soon (in priority order)
 ${csList}
 `;
@@ -1652,16 +1661,22 @@ function buildRssFeed(comingSoon) {
 
   const csItems = comingSoon.slice(0, 10).map((cert, i) => ({ cert, total: 0, soon: true, rank: i + 1 }));
 
-  const items = [...liveItems, ...csItems].map(({ cert, total, soon, rank, pub }) => {
-    const url = `${SITE}/${cert.slug}/`;
+  // Exams with their own section (js/data/certifications/extraExams.js): dated by `added`.
+  const extraItems = EXTRA_EXAMS.map(cert => ({ cert, total: 0, soon: false, pub: cert.added }));
+  const liveAll = [...liveItems, ...extraItems].sort((a, b) => b.pub.localeCompare(a.pub));
+
+  const items = [...liveAll, ...csItems].map(({ cert, total, soon, rank, pub }) => {
+    const url = cert.href ? `${SITE}${cert.href}` : `${SITE}/${cert.slug}/`;
     // Skip the "(CODE)" suffix when the name already ends with it, e.g. "Basic Life Support (BLS)".
     const label = cert.name.includes(`(${cert.code})`) ? cert.name : `${cert.name} (${cert.code})`;
     const title = soon
       ? `${label}, coming soon`
+      : cert.labelKey ? `${cert.name}: free ${t(cert.labelKey, {}, 'en').toLowerCase()}`
       : `${label}: ${total} free practice questions`;
     const lead = cert.tagline ? `${cert.tagline.replace(/[.!?]$/, '')}. ` : '';
     const desc = soon
       ? `${lead}Free practice test in development${rank ? ` (priority #${rank})` : ''}.`
+      : cert.labelKey ? `${lead}Free, no account needed.`
       : `${lead}${total} questions across ${cert.domains.length} domains. Free, no account needed.`;
     // D1: each item's real first-publish date, not the build timestamp — every item
     // reading as "just published" on every rebuild is exactly the freshness-signal
@@ -1851,13 +1866,15 @@ function buildCategoryPages(certs, perCert) {
     <section class="cs-about">
       <p>Every practice test on QuizBuffet is free, organized by the official exam domains, and explains every answer. Pick a category to see the certifications it covers.</p>
       <ul class="cat-cert-list">${written.sort((a, b) => b.count - a.count || a.cat.localeCompare(b.cat)).map(w => `
-        <li class="cat-cert"><a href="/practice-tests/${w.slug}/"><strong>${htmlEscape(w.cat)}</strong> practice tests</a> <span class="cat-cert-meta">${w.count} certification${w.count === 1 ? '' : 's'} · ${w.total.toLocaleString()} questions</span></li>`).join('')}
+        <li class="cat-cert"><a href="/practice-tests/${w.slug}/"><strong>${htmlEscape(w.cat)}</strong> practice tests</a> <span class="cat-cert-meta">${w.count} certification${w.count === 1 ? '' : 's'} · ${w.total.toLocaleString()} questions</span></li>`).join('')}${EXTRA_EXAMS.map(e => `
+        <li class="cat-cert"><a href="${e.href}"><strong>${htmlEscape(e.name)}</strong> practice test</a> <span class="cat-cert-meta">${htmlEscape(e.category)} · ${htmlEscape(e.vendor)} · ${htmlEscape(t(e.labelKey, {}, 'en'))}</span></li>`).join('')}
       </ul>
     </section>`;
   const idxLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', 'itemListElement': [ { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE}/` }, { '@type': 'ListItem', 'position': 2, 'name': 'Practice Tests by Category', 'item': idxUrl } ] },
     { '@type': 'CollectionPage', 'name': idxTitle, 'description': idxDesc, 'url': idxUrl, 'publisher': ORG,
-      'mainEntity': { '@type': 'ItemList', 'itemListElement': written.map((w, i) => ({ '@type': 'ListItem', 'position': i + 1, 'name': `${w.cat} Practice Tests`, 'url': w.url })) } } ] };
+      'mainEntity': { '@type': 'ItemList', 'itemListElement': [...written.map(w => ({ name: `${w.cat} Practice Tests`, url: w.url })), ...EXTRA_EXAMS.map(e => ({ name: `${e.name} Practice Test`, url: `${SITE}${e.href}` }))]
+        .map((x, i) => ({ '@type': 'ListItem', 'position': i + 1, 'name': x.name, 'url': x.url })) } } ] };
   fs.mkdirSync(path.join(ROOT, 'practice-tests'), { recursive: true });
   writeClean(path.join(ROOT, 'practice-tests', 'index.html'), buildStaticPageHtml({ url: idxUrl, title: idxTitle, desc: idxDesc, jsonLd: idxLd, h1: 'Practice Tests by Category', tagline: `${certs.length} certifications across ${written.length} categories.`, bodyHtml: idxBody,
     breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Practice Tests</nav>` }));
@@ -2023,11 +2040,12 @@ function updateHomeIndex(certs) {
     }
     // Full ItemList
     if (node['@type'] === 'ItemList') {
-      node.itemListElement = sorted.map((c, i) => ({
+      // Live certs plus the exams with their own section (extraExams.js), one alphabetical list.
+      node.itemListElement = [...sorted, ...EXTRA_EXAMS].sort((a, b) => a.name.localeCompare(b.name)).map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        name: (c.seoName || c.name).includes(`(${c.code})`) ? `${c.seoName || c.name} Practice Test` : `${c.seoName || c.name} Practice Test (${c.code})`,
-        url: `${SITE}/${c.slug}/`,
+        name: c.href || (c.seoName || c.name).includes(`(${c.code})`) ? `${c.seoName || c.name} Practice Test` : `${c.seoName || c.name} Practice Test (${c.code})`,
+        url: c.href ? `${SITE}${c.href}` : `${SITE}/${c.slug}/`,
       }));
     }
   }
@@ -2078,17 +2096,25 @@ function buildHomeCertGrid(certs) {
     if (!groups.has(cat)) groups.set(cat, []);
     groups.get(cat).push(c);
   }
-  const order = ['Cybersecurity', 'Cloud', 'Networking', 'IT Foundations', 'Data & AI', 'IT Service Management', 'Project Management', 'Healthcare', 'Safety', 'Transportation', 'Aviation', 'Real Estate', 'Mortgage', 'Accounting', 'Finance', 'Fitness', 'Beauty', 'Trades'];
+  // Categories that have a hub page under /practice-tests/ (every category with a live cert).
+  const hubCats = new Set(groups.keys());
+  // Exams with their own section (extraExams.js): listed like a cert, linked to their own page.
+  for (const e of EXTRA_EXAMS) {
+    if (!groups.has(e.category)) groups.set(e.category, []);
+    groups.get(e.category).push(e);
+  }
+  const order = ['Cybersecurity', 'Cloud', 'Networking', 'IT Foundations', 'Data & AI', 'IT Service Management', 'Project Management', 'Healthcare', 'Safety', 'Transportation', 'Aviation', 'Real Estate', 'Mortgage', 'Accounting', 'Finance', 'Fitness', 'Beauty', 'Trades', 'Language'];
   const cats = [...groups.keys()].sort((a, b) => {
     const ia = order.indexOf(a), ib = order.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
   });
   return cats.map(cat => `        <section class="home-cat">
-          <h3 class="home-cat-title"><a href="/practice-tests/${categorySlug(cat)}/">${htmlEscape(cat)} practice tests</a></h3>
+          <h3 class="home-cat-title">${hubCats.has(cat) ? `<a href="/practice-tests/${categorySlug(cat)}/">${htmlEscape(cat)} practice tests</a>` : `${htmlEscape(cat)} practice tests`}</h3>
           <ul class="home-cert-links">
 ${groups.get(cat).map(c => {
     const n = perCert[c.slug];
     const name = c.seoName || c.name;
+    if (c.href) return `            <li><a href="${c.href}">${htmlEscape(name)} practice test</a> <span class="home-cert-count">${htmlEscape(t(c.labelKey, {}, 'en'))}</span></li>`;
     return `            <li><a href="/${c.slug}/">${htmlEscape(name)} practice test</a>${n ? ` <span class="home-cert-count">${n.toLocaleString()} questions</span>` : ''}</li>`;
   }).join('\n')}
           </ul>
@@ -2116,7 +2142,9 @@ function buildCertCoverageText(sortedCerts) {
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : parts[0];
   return `QuizBuffet covers ${sortedCerts.length} live certifications in ${cats.length} categories: ${list}. ` +
     `That includes CompTIA, AWS, Microsoft Azure, Cisco, ISC2, PMI, the CPA exam, OSHA, and state licensing exams. ` +
-    `Browse every one by category on the Categories page. More are in development.`;
+    `Browse every one by category on the Categories page. ` +
+    EXTRA_EXAMS.map(e => `There is also a free ${t(e.labelKey, {}, 'en').toLowerCase()} for the ${e.name}. `).join('') +
+    `More are in development.`;
 }
 
 // Main

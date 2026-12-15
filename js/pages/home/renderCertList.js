@@ -5,6 +5,7 @@ import { loadCounts } from '../../data/counts/loadCounts.js';
 import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
 import { certMatches } from '../../utils/certMatches.js';
 import { flagHTML } from '../../components/flag/flagHTML.js';
+import { t } from '../../i18n/t.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';
@@ -31,7 +32,7 @@ function groupByCategory(certs, isLive) {
 function renderLiveCard(c) {
   const cat = LIVE_CATEGORY[c.slug] || c.category || 'Other';
   return `
-    <a href="/${c.slug}/" class="cert-card" data-cert-item="${c.slug}" data-cat="${cat}">
+    <a href="${c.href || `/${c.slug}/`}" class="cert-card" data-cert-item="${c.slug}" data-cat="${cat}">
       <div class="cert-card-col cert-card-col-l">
         <div class="cert-card-name">${flagHTML(c.country)}${c.name}</div>
         <div class="cert-card-meta">${c.code}${c.vendor ? ` · ${c.vendor}` : ''}</div>
@@ -40,7 +41,7 @@ function renderLiveCard(c) {
       <div class="cert-card-col cert-card-col-r">
         <span class="cert-card-cat">${cat}</span>
         <div class="cert-card-price" data-price="${c.slug}"></div>
-        <div class="cert-card-footer" data-cert-count="${c.slug}">…</div>
+        ${c.labelKey ? `<div class="cert-card-footer">${t(c.labelKey)}</div>` : `<div class="cert-card-footer" data-cert-count="${c.slug}">…</div>`}
       </div>
     </a>`;
 }

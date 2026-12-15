@@ -66,6 +66,8 @@ export default {
   'search.placeholder': 'Search exams',
   'search.results': 'Search results',
   'search.none': 'No exams found.',
+  // Shown in place of the question count for an exam with its own section (js/data/certifications/extraExams.js)
+  'exam.fullLengthTest': 'Full-length practice test',
   'swatch.buffet': 'Buffet',
   'swatch.navy': 'Midnight Navy',
   'swatch.terminal': 'Terminal Green',

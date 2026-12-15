@@ -1,6 +1,7 @@
 // Site footer: every live cert by full name grouped by category (internal links for SEO),
 // a short accurate privacy note, display preferences, and one legal line.
 import { certifications } from '../../data/certifications/index.js';
+import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
 import { getTheme, applyTheme } from '../../utils/applyTheme.js';
 import { getColorTheme, applyColorTheme } from '../../utils/applyColorTheme.js';
 import { getSoundEnabled, toggleSound } from '../../utils/soundPref.js';
@@ -52,7 +53,7 @@ export async function renderFooter() {
     : '';
 
   const groups = new Map();
-  for (const c of live) {
+  for (const c of [...live, ...EXTRA_EXAMS]) {
     const cat = LIVE_CATEGORY[c.slug] || c.category || 'Other';
     if (!groups.has(cat)) groups.set(cat, []);
     groups.get(cat).push(c);
@@ -62,10 +63,12 @@ export async function renderFooter() {
   const catHtml = cats.map(cat => {
     const links = groups.get(cat)
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map(c => `<li><a href="/${c.slug}/">${c.name}</a></li>`).join('');
-    const hub = cat.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
+      .map(c => `<li><a href="${c.href || `/${c.slug}/`}">${c.name}</a></li>`).join('');
+    // A category made only of exams with their own section has no hub page: link the exam itself.
+    const own = groups.get(cat).every(c => c.href) ? groups.get(cat)[0].href : '';
+    const hub = own || `/practice-tests/${cat.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}/`;
     return `<div class="footer-cat">
-      <a class="footer-cat-title" href="/practice-tests/${hub}/">${cat === 'Other' ? t('footer.catOther') : cat}<span class="footer-cat-count">${groups.get(cat).length}</span></a>
+      <a class="footer-cat-title" href="${hub}">${cat === 'Other' ? t('footer.catOther') : cat}<span class="footer-cat-count">${groups.get(cat).length}</span></a>
       <ul>${links}</ul></div>`;
   }).join('');
 

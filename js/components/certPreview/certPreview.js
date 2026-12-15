@@ -6,6 +6,7 @@ import { loadSalaries, getSalaryEntry, formatFullUSD, collarLabel } from '../../
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
+import { t } from '../../i18n/t.js';
 
 const SHOW_DELAY = 250;
 const HIDE_DELAY = 120;     // grace period after mouseleave (covers card-to-card transitions)
@@ -72,7 +73,8 @@ async function buildContent(slug, certs) {
   const live = certs.find(c => c.slug === slug);
   const [{ salaries, counts, comingSoon, pricing }, full] = await Promise.all([
     fetchData(),
-    live ? loadFull(slug) : Promise.resolve({}),
+    // An exam with its own section (extraExams.js) has no full/<slug>.js to fetch.
+    live && !live.labelKey ? loadFull(slug) : Promise.resolve({}),
   ]);
   const cs   = !live ? comingSoon.find(c => c.slug === slug) : null;
   const cert = live ? { ...live, ...full } : cs;
@@ -87,7 +89,9 @@ async function buildContent(slug, certs) {
   const collar = sal ? collarLabel(sal.collar) : null;
 
   const stats = [];
-  if (isLive) {
+  if (cert.labelKey) {
+    stats.push(`<span class="cert-preview-stat">${t(cert.labelKey)}</span>`);
+  } else if (isLive) {
     stats.push(`<span class="cert-preview-stat"><strong>${cert.domains.length}</strong> domains</span>`);
     if (qcount) stats.push(`<span class="cert-preview-stat"><strong>${qcount.toLocaleString()}</strong> practice questions</span>`);
   } else {

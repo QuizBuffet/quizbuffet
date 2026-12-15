@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'NIC',  d: 'National-Interstate Council of State Boards of Cosmetology' },
+  { a: 'CIB',  d: 'Candidate Information Bulletin' },
+  { a: 'EPA',  d: 'Environmental Protection Agency (registers disinfectants)' },
+  { a: 'OSHA', d: 'Occupational Safety and Health Administration' },
+  { a: 'SDS',  d: 'Safety Data Sheet' },
+  { a: 'PPE',  d: 'Personal protective equipment' },
+  { a: 'HBV',  d: 'Hepatitis B virus' },
+  { a: 'HIV',  d: 'Human immunodeficiency virus' },
+  { a: 'MRSA', d: 'Methicillin-resistant Staphylococcus aureus' },
+  { a: 'UV',   d: 'Ultraviolet (light used to cure gels)' },
+  { a: 'LED',  d: 'Light-emitting diode (lamp used to cure gels)' },
+  { a: 'EMA',  d: 'Ethyl methacrylate (monomer used in acrylic liquid)' },
+  { a: 'MMA',  d: 'Methyl methacrylate (monomer not suitable for use on nails)' },
+  { a: 'pH',   d: 'Potential hydrogen (scale of acidity and alkalinity)' },
+  { a: 'AHA',  d: 'Alpha hydroxy acid (exfoliating ingredient)' },
+  { a: 'CTS',  d: 'Carpal tunnel syndrome' },
+];

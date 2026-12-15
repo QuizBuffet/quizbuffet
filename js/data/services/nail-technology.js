@@ -1,0 +1,18 @@
+export const services = [
+  { a: 'Infection Control',        d: 'How infections spread, cleaning, disinfection, sterilization, and single-use versus multi-use items' },
+  { a: 'Blood Exposure Procedure', d: 'Gloves, antiseptic, an absorbent secured dressing, and disposal of contaminated supplies' },
+  { a: 'Chemical Safety',          d: 'Safety Data Sheets, storage, ventilation, and ergonomics' },
+  { a: 'Nail Structure',           d: 'Matrix, nail bed, nail plate, lunula, cuticle, eponychium, hyponychium, and free edge' },
+  { a: 'Hand and Foot Anatomy',    d: 'Bones, muscles, and joints of the arms, hands, legs, and feet' },
+  { a: 'Nail and Skin Disorders',  d: 'Signs and causes of conditions, and which ones prohibit a service' },
+  { a: 'Product Chemistry',        d: 'Monomers, polymers, polymerization, adhesion, solvents, and overexposure' },
+  { a: 'Client Consultation',      d: 'Intake form, nail and skin analysis, contraindications, and service choice' },
+  { a: 'Work Area Preparation',    d: 'Disinfecting the station, hand sanitation, labeled products, and set up of supplies' },
+  { a: 'Nail Service Tools',       d: 'Equipment, implements, supplies, and products, and how to use them safely' },
+  { a: 'Manicure and Pedicure',    d: 'Shaping, soaking, cuticle care, buffing, massage movements, and polish application' },
+  { a: 'Add-On Services',          d: 'Paraffin, exfoliation, and thermal treatments' },
+  { a: 'Nail Tips',                d: 'Full-well tip sizing, attachment, trimming, and blending' },
+  { a: 'Acrylic Nails',            d: 'Sculptured nails on a form, monomer and polymer, maintenance, and removal' },
+  { a: 'Gels and Powder Dip',      d: 'Soft, hard, and hybrid gels, curing, and dip systems' },
+  { a: 'Post-Service',             d: 'Aftercare advice, and cleaning and disinfecting after each client' },
+];

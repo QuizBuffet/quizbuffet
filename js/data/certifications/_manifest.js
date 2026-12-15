@@ -118,4 +118,6 @@ export const order = [
   'electrology',
   'barber-styling',
   'hair-design',
+  'nail-technology',
+  'esthetician-license',
 ];

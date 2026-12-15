@@ -12,7 +12,24 @@ export default {
   'common.comingSoon': 'Coming Soon',
   // Home featured card, bankWeights certs: the percentages are shares of our question bank
   'home.featuredBankTitle': 'Largest practice sections',
-  // Home featured-test banner (js/components/featuredTest/, which test: js/data/featuredTest.js)
+  // Home banner slot (js/components/homeBanner/, which slides and in what order: js/data/homeSlides.js)
+  'home.banner.label': 'Featured tests',
+  'home.banner.goTo': 'Show slide {n} of {total}: {title}',
+  'home.banner.toefl.kicker': 'English test prep',
+  'home.banner.toefl.title': 'Free full-length TOEFL iBT practice test',
+  'home.banner.toefl.note': 'The 2026 format: all four sections, 120 items, every answer explained.',
+  'home.banner.toefl.cta': 'Take the TOEFL practice test',
+  'home.banner.ny.kicker': 'From all of us at QuizBuffet',
+  'home.banner.ny.kickerXmas': 'Merry Christmas from QuizBuffet',
+  'home.banner.ny.title': 'Happy New Year!',
+  'home.banner.ny.d': 'days',
+  'home.banner.ny.h': 'hours',
+  'home.banner.ny.m': 'minutes',
+  'home.banner.ny.s': 'seconds',
+  'home.banner.ny.note': 'until {year}. Make it the year you pass.',
+  'home.banner.ny.welcome': 'Welcome to {year}',
+  'home.banner.ny.wish': 'Wishing you a great year and a passing score on every exam.',
+  // Stars-and-stripes slide of the home banner (U.S. Citizenship Test)
   'home.featuredTest.title': 'U.S. Citizenship Test',
   'home.featuredTest.sub': 'Practice the 2025 civics test: all 128 official questions, 300 practice questions, free',
   'home.featuredTest.cta': 'Start practicing',

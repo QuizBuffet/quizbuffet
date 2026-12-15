@@ -49,9 +49,10 @@ export function startSnowDrift(banner) {
     const rect = banner.getBoundingClientRect();
     const sx = window.scrollX, sy = window.scrollY;
 
-    // Spawn along the banner's bottom edge while it is visible, scaled to its width
+    // Spawn along the banner's bottom edge while it is visible (and the slide showing in the
+    // home banner slot, see initHomeBanner.js), scaled to its width
     // so the density matches the snow inside the banner.
-    const visible = rect.bottom > -40 && rect.top < h && !document.hidden;
+    const visible = rect.bottom > -40 && rect.top < h && !document.hidden && banner.classList.contains('is-current');
     LAYERS.forEach((L, li) => {
       acc[li] += dt * (visible ? L.rate * rect.width / 760 : 0);
       while (acc[li] >= 1 && flakes.length < MAX) {

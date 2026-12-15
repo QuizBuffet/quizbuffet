@@ -8,8 +8,8 @@ export const cert = {
   vendor: 'State Boards',
   category: 'Beauty',
   tagline: 'State license for permanent hair removal with an electric needle',
-  about: 'Electrology is permanent hair removal using a fine probe to deliver an electric current to individual hair follicles. States that test it use the NIC (National-Interstate Council of State Boards of Cosmetology) National Electrology Theory Examination, often with the NIC National Electrology Practical Examination. The theory exam covers two areas: Scientific Concepts (infection control and safety, government agencies, skin and hair anatomy, the nervous, muscular, circulatory, and endocrine systems, skin and hair disorders, and basic electricity) and Electrology Procedures and Services (consultation, contraindications, how hair removal methods differ, client records, equipment and implements, galvanic, thermolysis, and blend procedures, probe selection and insertion, cataphoresis, and aftercare). The practical exam has seven sections: work area set up, thermolysis, set up for a new client, blend, galvanic, cataphoresis, and a blood exposure procedure.',
-  details: 'NIC National Electrology Theory exam · 85 items (75 weighted) · 90 minutes · Scientific Concepts 45%, Procedures and Services 55% · State-specific passing score',
+  about: 'Electrology is permanent hair removal using a fine probe to deliver an electric current to individual hair follicles. States that test with NIC (National-Interstate Council of State Boards of Cosmetology) use its National Electrology Theory Examination, and some add the NIC National Electrology Practical Examination. The theory exam covers two areas: Scientific Concepts (infection control and safety, government agencies, skin and hair anatomy, the nervous, muscular, circulatory, and endocrine systems, skin and hair disorders, and basic electricity) and Electrology Procedures and Services (consultation, contraindications, how hair removal methods differ, client records, equipment and implements, galvanic, thermolysis, and blend procedures, probe selection and insertion, cataphoresis, and aftercare). The practical exam has seven sections: work area set up, thermolysis, set up for a new client, blend, galvanic, cataphoresis, and a blood exposure procedure.',
+  details: 'NIC National Electrology Theory exam · 85 items (75 weighted) · 90 minutes · Scientific Concepts 45%, Procedures and Services 55%',
   exam: { questions: '85 (75 weighted)', minutes: 90, delivery: 'Your state board or its examination provider, plus a separate practical exam where required', source: 'https://www.nictesting.org/' },
   faq: [
     { q: 'What is on the electrology license exam?',
@@ -19,9 +19,9 @@ export const cert = {
     { q: 'How long is the electrology theory exam?',
       a: 'You get 90 minutes for the NIC National Electrology Theory Examination.' },
     { q: 'What is the passing score?',
-      a: 'NIC does not print one in its bulletin. Your state board sets the passing score, so check with your board or its examination provider.' },
+      a: 'NIC does not print a passing score in its bulletin. Check with your state board or its examination provider.' },
     { q: 'What do you do in the electrology practical exam?',
-      a: 'The NIC practical has seven sections: work area preparation and set up (15 minutes), thermolysis on the upper lip (10 minutes plus 5 to conclude), set up for a new client (15 minutes), the blend method on the leg (10 minutes), the galvanic method on the arm (10 minutes), cataphoresis on the galvanic area (5 minutes), and a blood exposure procedure (10 minutes). Not every state requires the practical.' },
+      a: 'The NIC practical has seven sections: work area preparation and set up (15 minutes), thermolysis on the upper lip (10 minutes plus 5 to conclude), set up for a new client (15 minutes), the blend method on the leg (10 minutes), the galvanic method on the arm (10 minutes), cataphoresis on the galvanic area (5 minutes), and a blood exposure procedure (10 minutes). Check with your state board whether it requires the practical.' },
     { q: 'What do I need to bring to the electrology practical exam?',
       a: 'You bring one live model and your own kit, including a machine labeled in English by the manufacturer that can do thermolysis, galvanic, blend, and cataphoresis, a magnifying device, a light source, prepackaged probes, tweezers, gloves, EPA-registered disinfectant wipes, hand sanitizer, a first aid kit, and containers labeled for items to be disinfected, soiled linens, and trash. Sharps containers are provided on site.' },
     { q: 'What is the difference between galvanic, thermolysis, and blend?',
@@ -31,7 +31,6 @@ export const cert = {
   ],
   officialSources: [
     { label: 'NIC (nictesting.org)',     url: 'https://www.nictesting.org/' },
-    { label: 'Prov CIB Selection App',   url: 'https://apps.provexam.online/sample-apps/cib_selection_app/' },
   ],
   affiliates: [
     { provider: 'amazon', label: 'Shop Electrology Study Guides on Amazon', url: 'https://www.amazon.com/s?k=milady+electrology+and+hair+removal&tag=0003aa-20' },

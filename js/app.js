@@ -10,7 +10,7 @@ import { STATIC_PAGES as STATIC_PAGE_SEGMENTS } from './data/staticPages.js';
 import { sendPageView } from './analytics/sendPageView.js';
 import { certifications } from './data/certifications/index.js';
 import { t } from './i18n/t.js';
-import { featuredTestHtml } from './components/featuredTest/featuredTestHtml.js';
+import { homeBannerHtml } from './components/homeBanner/homeBannerHtml.js';
 import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
 
@@ -20,9 +20,7 @@ checkInactivityReset();
 const SHELLS = () => ({
   home: `
     <div id="cs-marquee"></div>
-    <main class="container container-home">${featuredTestHtml()}
-      <div id="new-year" hidden></div>
-      <section id="toefl-jumbo"></section>
+    <main class="container container-home">${homeBannerHtml()}
       <div id="hero"></div>
       <div id="home-sponsor"></div>
       <div id="featured"></div>

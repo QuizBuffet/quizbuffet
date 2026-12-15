@@ -117,4 +117,5 @@ export const order = [
   'permanent-makeup-license',
   'electrology',
   'barber-styling',
+  'hair-design',
 ];

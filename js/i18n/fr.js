@@ -89,6 +89,17 @@ export default {
   'search.placeholder': 'Rechercher un examen',
   'search.results': 'Résultats de la recherche',
   'search.none': 'Aucun examen trouvé.',
+  // Pull-out side tab with the owner's sister sites (js/components/promoTab/, js/data/promoSites.js)
+  'promo.tab': 'Nos autres sites',
+  'promo.aria': 'Nos autres sites',
+  'promo.title': 'Également créés par nous',
+  'promo.note': 'Deux autres sites gratuits des créateurs de QuizBuffet.',
+  'promo.close': 'Fermer',
+  'promo.newTab': '(s’ouvre dans un nouvel onglet)',
+  'promo.btwinus.desc': 'Chat anonyme et chiffré via un lien. Sans compte. Sans serveur. Sans historique.',
+  'promo.btwinus.meta': 'En français, en anglais et en lingala',
+  'promo.offlinepixels.desc': 'Outils gratuits pour images, PDF et fichiers, exécutés entièrement dans votre navigateur. Vos fichiers ne quittent jamais votre appareil.',
+  'promo.offlinepixels.meta': 'Sans téléversement, sans inscription',
   // Shown in place of the question count for an exam with its own section (js/data/certifications/extraExams.js)
   'exam.fullLengthTest': 'Test d’entraînement complet',
   'swatch.buffet': 'Buffet',

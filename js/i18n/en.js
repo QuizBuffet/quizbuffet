@@ -91,6 +91,17 @@ export default {
   'search.placeholder': 'Search exams',
   'search.results': 'Search results',
   'search.none': 'No exams found.',
+  // Pull-out side tab with the owner's sister sites (js/components/promoTab/, js/data/promoSites.js)
+  'promo.tab': 'More from us',
+  'promo.aria': 'Our other sites',
+  'promo.title': 'Also made by us',
+  'promo.note': 'Two free sister sites from the makers of QuizBuffet.',
+  'promo.close': 'Close',
+  'promo.newTab': '(opens in a new tab)',
+  'promo.btwinus.desc': 'Anonymous encrypted chat via a link. No account. No server. No history.',
+  'promo.btwinus.meta': 'In English, French and Lingala',
+  'promo.offlinepixels.desc': 'Free image, PDF, and file tools that run entirely in your browser. Your files never leave your device.',
+  'promo.offlinepixels.meta': 'No uploads, no sign up',
   // Shown in place of the question count for an exam with its own section (js/data/certifications/extraExams.js)
   'exam.fullLengthTest': 'Full-length practice test',
   'swatch.buffet': 'Buffet',

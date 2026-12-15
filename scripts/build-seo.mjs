@@ -1715,8 +1715,7 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
-function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true }) {
-  const ogImage = `${SITE}/icons/og/site.png`;
+function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '' }) {
   return `<!DOCTYPE html>
 <html lang="en" data-coming-soon="1">
 <head>
@@ -1734,7 +1733,8 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <meta property="og:image"       content="${ogImage}">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type"   content="image/png">
+  <meta property="og:image:type"   content="image/png">${ogImageAlt ? `
+  <meta property="og:image:alt"    content="${htmlEscape(ogImageAlt)}">` : ''}
   <meta property="og:url"         content="${url}">
 
   <meta name="twitter:card"        content="summary_large_image">
@@ -2198,7 +2198,7 @@ for (let i = 0; i < comingSoon.length; i++) {
   const guidesBuilt = loadGuides();
   buildGuidePages(guidesBuilt, certifications);
   console.log(`  ✓ practice-tests/ (${cats.length} category pages) + guides/ (${guidesBuilt.length} guides)`);
-  buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean });
+  await buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, writeOgImage });
   console.log('  ✓ toefl/ + toefl/practice-test/');
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),

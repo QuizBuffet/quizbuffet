@@ -11,7 +11,7 @@ export function renderBetween(ctx, done, next) {
   ctx.root.innerHTML = `
     <div class="toefl-panel">
       <h2 class="toefl-h">${SECTION_NAMES[done]} is finished${st.timedOut ? ' (time ran out)' : ''}.</h2>
-      <p>Next is ${SECTION_NAMES[next]}: ${sectionCount(d)} items in ${d.minutes} minutes. Take a short break if you need one. The clock starts when you tap Start.</p>
+      <p>Next is ${SECTION_NAMES[next]}: ${sectionCount(d)} items in ${d.minutes} minutes. Take a short break if you need one (the real test has no scheduled breaks). The clock starts when you tap Start.</p>
       <p class="toefl-actions">
         <button type="button" class="toefl-btn toefl-btn-main toefl-start">Start ${SECTION_NAMES[next]}</button>
         <button type="button" class="toefl-btn toefl-results">Review ${SECTION_NAMES[done]} first</button>

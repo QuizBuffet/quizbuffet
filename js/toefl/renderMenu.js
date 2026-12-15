@@ -27,7 +27,7 @@ export function renderMenu(ctx) {
         ${anyDone ? '<button type="button" class="toefl-btn toefl-results">Results and review</button>' : ''}
         ${anyStarted ? '<button type="button" class="toefl-link-btn toefl-reset">Start over</button>' : ''}
       </p>
-      <p class="toefl-muted">The full test runs the sections in order with a break between each. Progress and typed answers are saved in this browser, so a refresh does not lose them.</p>
+      <p class="toefl-muted">The full test runs the sections in order. You can pause between sections, but the real test has no scheduled breaks. Progress and typed answers are saved in this browser, so a refresh does not lose them.</p>
     </div>`;
   const open = (s, mode) => {
     if (!secs[s] || secs[s].status !== 'active') return startSection(ctx, s, mode);

@@ -1,4 +1,6 @@
 // Updates the New Year countdown once. Returns false when there is nothing left to tick.
+import { t } from '../../i18n/t.js';
+
 export function tickNewYear(el) {
   const now = new Date();
   const year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
@@ -7,13 +9,14 @@ export function tickNewYear(el) {
 
   if (ms <= 0) {
     q('clock').hidden = true;
-    q('kicker').textContent = `Welcome to ${year}`;
-    q('note').textContent = 'Wishing you a great year and a passing score on every exam.';
+    q('kicker').textContent = t('home.banner.ny.welcome', { year });
+    q('note').textContent = t('home.banner.ny.wish');
     return false;
   }
 
   const xmas = now.getMonth() === 11 && now.getDate() <= 25;
-  q('kicker').textContent = xmas ? 'Merry Christmas from QuizBuffet' : 'From all of us at QuizBuffet';
+  q('kicker').textContent = t(xmas ? 'home.banner.ny.kickerXmas' : 'home.banner.ny.kicker');
+  q('note').textContent = t('home.banner.ny.note', { year });
 
   const s = Math.floor(ms / 1000);
   const pad = n => String(n).padStart(2, '0');

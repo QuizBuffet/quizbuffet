@@ -9,8 +9,7 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
-import { toeflJumboHtml } from '../js/components/toefl/toeflJumboHtml.js';
-import { featuredTestHtml } from '../js/components/featuredTest/featuredTestHtml.js';
+import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
 import { loadLang } from '../js/i18n/loadLang.js';
@@ -2221,12 +2220,10 @@ function updateHomeIndex(certs) {
     ).join('\n');
     html = html.replace(faqRegex, `$1\n${items}\n          $2`);
   }
-  // Permanent TOEFL banner: same markup as js/components/toefl/toeflJumboHtml.js (the in-app home).
-  html = html.replace(/(<!-- BEGIN toefl-jumbo -->)[\s\S]*?(<!-- END toefl-jumbo -->)/, `$1${toeflJumboHtml()}\n          $2`);
-
-  // Featured-test banner: same markup as the in-app home shell (js/components/featuredTest/);
-  // empty between the markers when js/data/featuredTest.js features nothing.
-  html = html.replace(/(<!-- BEGIN featured-test -->)[\s\S]*?(<!-- END featured-test -->)/, (m, a, b) => `${a}${featuredTestHtml()}\n        ${b}`);
+  // Home banner slot: same markup as the in-app home shell (js/components/homeBanner/), plus the
+  // inline script that reveals the dated slides before first paint. Empty between the markers
+  // when js/data/homeSlides.js lists no slide.
+  html = html.replace(/(<!-- BEGIN home-banner -->)[\s\S]*?(<!-- END home-banner -->)/, (m, a, b) => `${a}${homeBannerHtml({ inlineScript: true })}\n        ${b}`);
 
   // 3. Static, crawlable cert grid inside #cert-list (S2/E1). The SPA replaces it with the
   // richer card grid on hydrate; the static markup is what Googlebot and no-JS readers get.

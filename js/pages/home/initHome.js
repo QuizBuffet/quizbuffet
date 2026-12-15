@@ -1,7 +1,7 @@
 // Entry point for the home route: wires search input to cert list filter
 import { renderHero } from './renderHero.js';
 import { renderNewYear } from '../../components/newYear/renderNewYear.js';
-import { renderToeflJumbo } from '../../components/toefl/renderToeflJumbo.js';
+import { initHomeBanner } from '../../components/homeBanner/initHomeBanner.js';
 import { renderFeatured } from './renderFeatured.js';
 import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
@@ -37,8 +37,8 @@ export async function init() {
   const comingSoon = await loadComingSoon();
 
   renderComingSoonMarquee(comingSoon);
+  initHomeBanner();
   renderNewYear();
-  renderToeflJumbo();
   // The list also carries the exams that have their own section (TOEFL); everything else on the
   // page (featured, counts, random domain) stays on the manifest certs only.
   const exams = [...certifications, ...EXTRA_EXAMS];

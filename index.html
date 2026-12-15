@@ -96,12 +96,17 @@
     #nav{min-height:88px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
-    /* Featured-test banner: its box and colors before style.min.css arrives (no flash, no shift). */
-    .usj{display:block;max-width:980px;margin:20px auto 0;min-height:300px;border-radius:18px;background:#14275a;color:#fff;text-align:center}
+    /* Home banner slot: its box, one slide wide, before style.min.css arrives (no flash, no shift).
+       :where() keeps these at zero specificity, so the stylesheet wins whichever loads last. */
+    :where(.hb){position:relative;max-width:980px;height:256px;margin:20px auto 0;border-radius:18px;overflow:hidden;background:#14275a}
+    :where(.hb-track){display:flex;height:100%}
+    :where(.hb-slide){flex:0 0 100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px 30px;overflow:hidden;text-align:center;text-decoration:none;color:#fff}
+    .hb-slide[hidden],.hb-dots[hidden]{display:none}
+    @media (min-width:720px){:where(.hb){height:280px}}
     #home-sponsor{min-height:64px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){.usj{min-height:260px}#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
     /* Inlined bg-dots.css: small, render-blocking otherwise. */
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
@@ -986,31 +991,48 @@
     <div id="app"><!-- Pre-rendered home shell + hero so LCP fires on the static markup, not after JS hydrates. build-seo.mjs keeps hero-stat counts in sync. -->
       <div id="cs-marquee"></div>
       <main class="container container-home">
-        <!-- BEGIN featured-test -->
-        <a class="usj" id="featured-test" href="/us-citizenship-test/">
-          <span class="usj-band" aria-hidden="true"></span>
-          <span class="usj-body">
-            <strong class="usj-title">U.S. Citizenship Test</strong>
+        <!-- BEGIN home-banner -->
+        <section class="hb" id="home-banner" aria-roledescription="carousel" aria-label="Featured tests">
+          <div class="hb-track">
+          <a class="hb-slide hb-usj" href="/us-citizenship-test/">
+            <span class="usj-band" aria-hidden="true"></span>
+            <strong class="hb-title usj-title">U.S. Citizenship Test</strong>
             <span class="usj-sub">Practice the 2025 civics test: all 128 official questions, 300 practice questions, free</span>
-            <span class="usj-cta">Start practicing <span aria-hidden="true">→</span></span>
+            <span class="hb-cta usj-cta">Start practicing <span aria-hidden="true">→</span></span>
             <span class="usj-note">Not affiliated with USCIS</span>
-          </span>
-        </a>
-        <!-- END featured-test -->
-        <section id="new-year" class="ny" aria-label="Happy New Year" hidden><!-- Seasonal banner (Dec 1 to Jan 7; Christmas greeting through Dec 25). The inline script reveals and fills it before first paint; renderNewYear.js ticks it. -->
-          <div class="xmas-lights ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="ny-kicker" data-ny="kicker">From all of us at QuizBuffet</p>
-          <p class="ny-title">Happy New Year!</p>
-          <div class="ny-clock" data-ny="clock"><div class="ny-unit"><span class="ny-num" data-ny="d">00</span><span class="ny-lbl">days</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="h">00</span><span class="ny-lbl">hours</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="m">00</span><span class="ny-lbl">minutes</span></div><span class="ny-sep" aria-hidden="true">:</span><div class="ny-unit"><span class="ny-num" data-ny="s">00</span><span class="ny-lbl">seconds</span></div></div>
-          <p class="ny-note" data-ny="note">until <span data-ny="year">2027</span>. Make it the year you pass.</p>
+          </a>
+          <a class="hb-slide hb-tf" href="/toefl/">
+            <span class="tf-kicker">English test prep</span>
+            <strong class="hb-title tf-title">Free full-length TOEFL iBT practice test</strong>
+            <span class="tf-note">The 2026 format: all four sections, 120 items, every answer explained.</span>
+            <span class="hb-cta tf-cta">Take the TOEFL practice test <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hb-slide ny" href="#cert-list" data-from="12-01" data-to="01-07" hidden>
+            <span class="xmas-lights ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="ny-kicker" data-ny="kicker">From all of us at QuizBuffet</span>
+            <strong class="hb-title ny-title">Happy New Year!</strong>
+            <span class="ny-clock" data-ny="clock"><span class="ny-unit"><span class="ny-num" data-ny="d">00</span><span class="ny-lbl">days</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="h">00</span><span class="ny-lbl">hours</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="m">00</span><span class="ny-lbl">minutes</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="s">00</span><span class="ny-lbl">seconds</span></span></span>
+            <span class="ny-note" data-ny="note">until 2027. Make it the year you pass.</span>
+          </a>
+          </div>
+          <div class="hb-dots" hidden></div>
         </section>
-        <script>(function(){var n=new Date(),m=n.getMonth();if(m!==11&&!(m===0&&n.getDate()<=7))return;var el=document.getElementById('new-year'),y=m===11?n.getFullYear()+1:n.getFullYear(),s=Math.max(0,Math.floor((new Date(y,0,1)-n)/1000)),p=function(v){return(v<10?'0':'')+v},q=function(k){return el.querySelector('[data-ny="'+k+'"]')};q('year').textContent=y;if(m===11&&n.getDate()<=25)q('kicker').textContent='Merry Christmas from QuizBuffet';q('d').textContent=p(Math.floor(s/86400));q('h').textContent=p(Math.floor(s/3600)%24);q('m').textContent=p(Math.floor(s/60)%60);q('s').textContent=p(s%60);el.hidden=false;}());</script>
-        <section id="toefl-jumbo" class="tf-jumbo" aria-label="TOEFL practice test"><!-- BEGIN toefl-jumbo -->
-          <p class="tf-kicker">English test prep</p>
-          <p class="tf-title">Free full-length TOEFL iBT practice test</p>
-          <p class="tf-note">The 2026 format: all four sections and 120 items, with explanations that teach you why each answer is right.</p>
-          <a class="cert-hero-cta cert-hero-cta-primary" href="/toefl/">Take the TOEFL practice test <span aria-hidden="true">→</span></a>
-          <!-- END toefl-jumbo --></section>
+        <script>(function revealDatedSlides(root, now) {
+  if (!root) return;
+  now = now || new Date();
+  var pad = function (v) { return (v < 10 ? '0' : '') + v; };
+  var md = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  var ymd = now.getFullYear() + '-' + md;
+  var list = root.querySelectorAll('[data-from],[data-until]');
+  for (var i = 0; i < list.length; i++) {
+    var from = list[i].getAttribute('data-from');
+    var to = list[i].getAttribute('data-to') || '12-31';
+    var until = list[i].getAttribute('data-until');
+    var inSeason = !from || (from <= to ? md >= from && md <= to : md >= from || md <= to);
+    list[i].hidden = !(inSeason && (!until || ymd <= until));
+  }
+})(document.getElementById('home-banner'));</script>
+        <!-- END home-banner -->
         <div id="hero">
           <section class="hero">
             <div class="hero-inner">

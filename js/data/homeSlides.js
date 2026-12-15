@@ -1,0 +1,14 @@
+// The slides of the one banner slot at the top of the home page, in the order they show.
+// Reorder: move a line. Remove a slide: delete its line. Hide the whole slot: leave the list empty.
+// look picks the template in js/components/homeBanner/ (and its strings in js/i18n/en.js):
+//   'stars-and-stripes' (U.S. Citizenship Test), 'toefl', 'countdown' (New Year).
+// href is where a click on the slide goes.
+// Optional dates, checked in the visitor's browser, so a slide drops out with no new build:
+//   from / to: 'MM-DD', a season that returns every year (it may run over New Year);
+//   until: 'YYYY-MM-DD', the last day the slide shows at all.
+// Run `npm run build:seo` after a change so the static index.html follows.
+export const HOME_SLIDES = [
+  { look: 'stars-and-stripes', href: '/us-citizenship-test/' },
+  { look: 'toefl', href: '/toefl/' },
+  { look: 'countdown', href: '#cert-list', from: '12-01', to: '01-07' },
+];

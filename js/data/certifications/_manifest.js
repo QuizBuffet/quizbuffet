@@ -100,4 +100,5 @@ export const order = [
   'exetat-chimie-biologie',
   'exetat-math-physique',
   'exetat-petrochimie',
+  'exetat-commerciale-et-gestion',
 ];

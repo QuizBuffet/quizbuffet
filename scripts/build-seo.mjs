@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
+import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { toeflJumboHtml } from '../js/components/toefl/toeflJumboHtml.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
@@ -381,6 +382,14 @@ function buildSiteOgSvg(certCount, questionCount) {
 }
 
 function buildOgSvg(cert) {
+  // Per-cert card design: a cert that sets ogCard in its metadata gets that design for its
+  // own card and its domain cards (see buildDomainOgSvg). Every other cert falls through.
+  if (cert.ogCard === 'stars-and-stripes') {
+    return starsAndStripesOgSvg({
+      brand: 'QuizBuffet', titleLines: [cert.ogTitle || cert.name], titleSize: 92, sub: cert.ogSub || cert.code,
+      line: t('og.certLine', {}, certLang(cert)), foot: t('og.certSub', {}, certLang(cert)),
+    });
+  }
   // Simple text-on-color OG image, 1200x630
   const palette = {
     'comptia-security-plus':   '#0b6e4f',
@@ -864,6 +873,14 @@ ${JSON.stringify(jsonLd, null, 2)}
 }
 
 function buildDomainOgSvg(cert, domain) {
+  if (cert.ogCard === 'stars-and-stripes') {
+    const big = domain.name.length <= 22;
+    return starsAndStripesOgSvg({
+      brand: `QuizBuffet · ${cert.ogTitle || cert.name}`,
+      titleLines: big ? [domain.name] : wrapOgTitle(domain.name, 28), titleSize: big ? 84 : 64, sub: cert.ogSub || cert.code,
+      line: t('og.domainLine', {}, certLang(cert)), foot: t('og.domainSub', {}, certLang(cert)),
+    });
+  }
   const palette = {
     'comptia-security-plus':   '#0b6e4f',
     'comptia-network-plus':    '#1f4287',

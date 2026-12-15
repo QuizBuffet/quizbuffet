@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: 'USCIS',  d: 'U.S. Citizenship and Immigration Services, the agency that gives the naturalization test' },
+  { a: 'DHS',    d: 'U.S. Department of Homeland Security, the department USCIS belongs to' },
+  { a: 'N-400',  d: 'Form N-400, Application for Naturalization, the form you file to apply for U.S. citizenship' },
+  { a: 'LPR',    d: 'Lawful permanent resident, a person who holds a Green Card' },
+  { a: 'INA',    d: 'Immigration and Nationality Act, the federal law that sets the requirements for naturalization' },
+  { a: 'ISO',    d: 'Immigration Services Officer, the USCIS officer who runs your interview and asks the test questions' },
+  { a: '65/20',  d: 'Special consideration for applicants age 65 or older with 20 or more years as a lawful permanent resident: 10 questions from the 20 marked with an asterisk, 6 correct to pass' },
+  { a: 'M-1778', d: 'USCIS publication number of the official list, 128 Civics Questions and Answers (2025 version)' },
+  { a: 'U.S.',   d: 'United States' },
+  { a: 'D.C.',   d: 'District of Columbia, as in Washington, D.C., the capital of the United States' },
+  { a: 'WWI',    d: 'World War I, a war the United States fought in the 1900s' },
+  { a: 'WWII',   d: 'World War II, a war the United States fought in the 1900s' },
+  { a: 'USSR',   d: 'The Soviet Union, the main rival of the United States during the Cold War' },
+  { a: 'IC',     d: 'Integrated circuit, one of the American innovations named on the official list' },
+];

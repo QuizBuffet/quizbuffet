@@ -12,6 +12,7 @@ export default {
   'common.comingSoon': 'Coming Soon',
   // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
   'country.CD': 'DR Congo',
+  'country.US': 'United States',
   'common.udemyTopRated': 'Top-rated {code} course on Udemy',
   'common.udemyCourses': '{name} courses on Udemy',
   'common.affiliateDisclosure': 'Affiliate links: we may earn a small commission at no extra cost to you.',

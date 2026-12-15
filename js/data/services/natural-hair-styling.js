@@ -1,0 +1,16 @@
+export const services = [
+  { a: 'Infection Control',        d: 'How infection spreads, cleaning, disinfection, sterilization, and avoiding cross-contamination' },
+  { a: 'Blood Exposure',           d: 'Steps to follow when you or a client bleeds during a service' },
+  { a: 'Government Agencies',      d: 'OSHA, EPA, and FDA requirements' },
+  { a: 'Hair and Scalp Structure', d: 'Follicle, papilla, bulb, cuticle, cortex, medulla, and the scalp' },
+  { a: 'Hair Growth Cycle',        d: 'Anagen, catagen, and telogen phases' },
+  { a: 'Hair and Scalp Disorders', d: 'Traction alopecia, dandruff, tinea, pediculosis, and other conditions' },
+  { a: 'Product Chemistry',        d: 'Shampoos, conditioners, rinses, the pH scale, and chemical damage' },
+  { a: 'Consultation',             d: 'Hair and scalp analysis, texture, density, porosity, elasticity, and client records' },
+  { a: 'Tools and Materials',      d: 'Combs, brushes, shears, blunt needle and thread, dryers, irons, and extension fibers' },
+  { a: 'Hair Care Services',       d: 'Braid removal, detangling, shampooing, rinsing, and conditioning' },
+  { a: 'Twists, Locks, and Knots', d: 'Two-strand twists, lock stages and methods, and knot styles' },
+  { a: 'Braids and Cornrows',      d: 'Single braids, visible and invisible cornrows, tension, and parting' },
+  { a: 'Extensions',               d: 'Adding fiber to braids, the horizontal braid, and sew-in weft attachment' },
+  { a: 'Thermal Styling',          d: 'Blow drying, pressing, and safe flat iron use' },
+];

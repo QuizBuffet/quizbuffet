@@ -114,4 +114,7 @@ export const order = [
   'eyelash-eyebrow-technician',
   'blow-dry-styling',
   'natural-hair-styling',
+  'permanent-makeup-license',
+  'electrology',
+  'barber-styling',
 ];

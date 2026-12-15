@@ -6,6 +6,7 @@ export const cert = {
   code: 'Permanent Makeup',
   vendor: 'State Boards',
   category: 'Beauty',
+  added: '2026-12-15',
   tagline: 'Cosmetic-tattoo license for brows, eyeliner, and lips',
   about: 'Permanent Makeup is cosmetic tattooing of brows (microblading, powder, ombré), eyeliner, and lip color. In some states this is a distinct license from Micropigmentation; in others they are combined. States that test it nationally use the NIC (National-Interstate Council of State Boards of Cosmetology) National Permanent Makeup Theory Examination. It covers two areas: Scientific Concepts (microbiology, levels and methods of infection control, Standard Precautions, blood exposure and needle stick procedures, Safety Data Sheets, basic anatomy, skin histology, skin conditions and disorders, and product chemistry) and Permanent Makeup Services (client consultation and informed consent, skin typing, contraindications, outcomes and complications, pre-application procedures, tools and pigments, manual and machine application methods, lining, shading, microblading, color theory, and aftercare).',
   details: 'NIC National Permanent Makeup Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 45%, Permanent Makeup Services 55% · State-specific passing score',

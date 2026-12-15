@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'NIC',  d: 'National-Interstate Council of State Boards of Cosmetology, author of the National Ear Piercing Theory Examination' },
+  { a: 'CIB',  d: 'Candidate Information Bulletin, the NIC document that lists exam content, instructions, and references' },
+  { a: 'EPA',  d: 'Environmental Protection Agency (registers disinfectants)' },
+  { a: 'OSHA', d: 'Occupational Safety and Health Administration (workplace safety, Bloodborne Pathogens Standard)' },
+  { a: 'CDC',  d: 'Centers for Disease Control and Prevention (Standard Precautions, needle stick guidance)' },
+  { a: 'SDS',  d: 'Safety Data Sheet, the 16-section hazard document kept for every chemical product' },
+  { a: 'PPE',  d: 'Personal Protective Equipment, such as gloves and eye protection' },
+  { a: 'BBP',  d: 'Bloodborne Pathogens, disease-causing organisms carried in blood' },
+  { a: 'HBV',  d: 'Hepatitis B Virus' },
+  { a: 'HCV',  d: 'Hepatitis C Virus' },
+  { a: 'HIV',  d: 'Human Immunodeficiency Virus' },
+  { a: 'EO',   d: 'Ethylene Oxide, a gas used to sterilize prepackaged items that cannot take steam heat' },
+  { a: 'APP',  d: 'Association of Professional Piercers, publisher of the APP Procedure Manual' },
+  { a: 'NEHA', d: 'National Environmental Health Association, publisher of the Body Art Model Code' },
+  { a: 'BAMC', d: 'Body Art Model Code' },
+  { a: 'ASTM', d: 'ASTM International, the standards body behind implant-grade metal designations such as F136 titanium' },
+];

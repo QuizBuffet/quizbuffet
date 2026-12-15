@@ -1,0 +1,18 @@
+export const services = [
+  { a: 'Microbiology',            d: 'Bacteria, viruses, and fungi, and how infections spread' },
+  { a: 'Levels of Infection Control', d: 'Cleaning, sanitation, disinfection, and sterilization, and when each applies' },
+  { a: 'Autoclave',               d: 'Steam under pressure that sterilizes needles, jewelry, and tools' },
+  { a: 'EPA-Registered Disinfectant', d: 'Chemical agent labeled bactericidal, virucidal, fungicidal, or tuberculocidal for hard surfaces' },
+  { a: 'Cross-Contamination',     d: 'Moving contaminants from one surface or person to another, and how single-use supplies and dispensing prevent it' },
+  { a: 'Standard Precautions',    d: 'Treating all blood and body fluids as if they are infectious' },
+  { a: 'Blood Exposure',          d: 'Steps to follow after contact with blood, including a needle stick' },
+  { a: 'Safety Data Sheets',      d: 'Hazard, handling, and first aid information for each chemical product' },
+  { a: 'Skin of the Ear',         d: 'Epidermis, dermis, cartilage, and the glands of the lobe and ear canal' },
+  { a: 'Conditions and Disorders', d: 'Infection, contact dermatitis, keloids, hypertrophic scarring, and other anomalies' },
+  { a: 'Jewelry Materials',       d: 'Implant-grade titanium and steel, solid gold, niobium, and why nickel causes reactions' },
+  { a: 'Client Consultation',     d: 'Informed consent, client records, expectations, and contraindications' },
+  { a: 'Tools and Equipment',     d: 'Forceps, needles, receiving tubes, hemostats, calipers, and their care' },
+  { a: 'Piercing Procedure',      d: 'Skin preparation, marking, tissue support, piercing, and jewelry insertion' },
+  { a: 'Jewelry Changes',         d: 'Downsizing, reinsertion, and gradual stretching with an insertion taper' },
+  { a: 'Aftercare',               d: 'Cleaning, healing times, and warning signs for lobe and cartilage piercings' },
+];

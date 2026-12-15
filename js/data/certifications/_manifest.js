@@ -104,4 +104,5 @@ export const order = [
   'exetat-electricite',
   'exetat-electronique',
   'exetat-techniques-sociales',
+  'exetat-secretariat-administration',
 ];

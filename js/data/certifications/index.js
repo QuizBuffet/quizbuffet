@@ -4458,5 +4458,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-latin-philosophie",
+    "name": "EXETAT : Latin-Philosophie",
+    "code": "EXETAT-LP",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Latin-Philosophie de l'Examen d'État en RD Congo : latin, logique, psychologie, histoire de la philosophie, morale et métaphysique",
+    "domains": [
+      {
+        "slug": "latin-langue-et-grammaire",
+        "number": "1.0",
+        "name": "Latin : langue et grammaire",
+        "weight": 28
+      },
+      {
+        "slug": "latin-auteurs-metrique-et-civilisation",
+        "number": "2.0",
+        "name": "Latin : auteurs, métrique et civilisation",
+        "weight": 20
+      },
+      {
+        "slug": "logique-psychologie-et-epistemologie",
+        "number": "3.0",
+        "name": "Logique, psychologie et épistémologie",
+        "weight": 15
+      },
+      {
+        "slug": "histoire-de-la-philosophie",
+        "number": "4.0",
+        "name": "Histoire de la philosophie et philosophie africaine",
+        "weight": 17
+      },
+      {
+        "slug": "morale-politique-metaphysique-esthetique",
+        "number": "5.0",
+        "name": "Morale, politique, métaphysique et esthétique",
+        "weight": 20
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

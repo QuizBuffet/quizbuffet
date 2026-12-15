@@ -4542,5 +4542,42 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "concours-enseignants-rdc",
+    "name": "Concours de recrutement des enseignants du primaire (RDC)",
+    "code": "CRE-PRIM",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Préparation au concours : questions avec corrigés sur les matières de la formation initiale des enseignants du primaire en RD Congo : français, langues congolaises, mathématiques, sciences, univers social et pédagogie",
+    "domains": [
+      {
+        "slug": "francais-lecture-ecriture",
+        "name": "Français, lecture et production écrite",
+        "weight": 20
+      },
+      {
+        "slug": "langues-congolaises-et-bilinguisme",
+        "name": "Langues congolaises et didactique du bilinguisme",
+        "weight": 20
+      },
+      {
+        "slug": "mathematiques-et-sciences-du-primaire",
+        "name": "Mathématiques et sciences",
+        "weight": 25
+      },
+      {
+        "slug": "univers-social-arts-et-education-physique",
+        "name": "Univers social, arts et éducation physique",
+        "weight": 18
+      },
+      {
+        "slug": "gestion-de-classe-evaluation-et-programmes",
+        "name": "Programmes, gestion de classe et évaluation",
+        "weight": 17
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

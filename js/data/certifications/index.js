@@ -4295,5 +4295,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-electricite",
+    "name": "EXETAT : Électricité",
+    "code": "EXETAT-EL",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Électricité de l'Examen d'État en RD Congo : électrotechnique, courant alternatif, machines, installations, mesures et électronique",
+    "domains": [
+      {
+        "slug": "electrotechnique-courant-continu",
+        "name": "Électrotechnique : courant continu et électromagnétisme",
+        "weight": 20
+      },
+      {
+        "slug": "courant-alternatif",
+        "name": "Courant alternatif monophasé et triphasé",
+        "weight": 16
+      },
+      {
+        "slug": "machines-electriques",
+        "name": "Machines électriques",
+        "weight": 24
+      },
+      {
+        "slug": "installations-electriques-et-securite",
+        "name": "Installations électriques, appareillage et sécurité",
+        "weight": 18
+      },
+      {
+        "slug": "mesures-electriques",
+        "name": "Mesures électriques",
+        "weight": 10
+      },
+      {
+        "slug": "applications-et-electronique",
+        "name": "Applications électriques et électronique de base",
+        "weight": 12
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

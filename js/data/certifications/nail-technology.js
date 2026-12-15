@@ -31,7 +31,7 @@ export const cert = {
   ],
   officialSources: [
     { label: 'NIC (nictesting.org)', url: 'https://www.nictesting.org/' },
-    { label: 'NIC Candidate Information Bulletins', url: 'https://apps.provexam.online/sample-apps/cib_selection_app/' },
+    { label: 'NIC Examination Information', url: 'https://nictesting.org/examination-information/' },
   ],
   affiliates: [
     { provider: 'amazon', label: 'Shop Nail Technology Study Guides on Amazon', url: 'https://www.amazon.com/s?k=milady+standard+nail+technology&tag=0003aa-20' },

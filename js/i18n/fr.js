@@ -389,12 +389,12 @@ export default {
   'guide.pitfalls': 'Trois pièges font échouer les candidats à {code}\u202f: (1) apprendre des sigles par cœur au lieu de s’exercer à appliquer les notions à des cas concrets, alors que l’examen repose sur des mises en situation et non sur du vocabulaire. (2) Délaisser le domaine le plus pondéré parce qu’il paraît moins intéressant\u202f: négliger «\u202f{heaviest}\u202f» peut suffire à faire échouer tout l’examen. (3) Ne pas chronométrer ses séances d’entraînement, alors que l’examen se déroule en temps limité et que la gestion du temps est une compétence à part entière. Entraînez-vous en temps limité pendant les deux dernières semaines de préparation.',
 
   // Build: domain quiz page
-  'seo.domain.title': 'Quiz d’entraînement {cert}\u202f: {domain}',
-  'seo.domain.titleCount': { one: 'Quiz d’entraînement {cert}\u202f: {domain} ({count} question)', other: 'Quiz d’entraînement {cert}\u202f: {domain} ({count} questions)' },
-  'seo.domain.titleBare': 'Quiz d’entraînement\u202f: {domain}',
+  'seo.domain.title': 'Exercices corrigés {cert}\u202f: {domain}',
+  'seo.domain.titleCount': { one: 'Exercices corrigés {cert}\u202f: {domain} ({count} question)', other: 'Exercices corrigés {cert}\u202f: {domain} ({count} questions)' },
+  'seo.domain.titleBare': 'Exercices corrigés\u202f: {domain}',
   'seo.domain.titleFallback': 'Quiz\u202f: {domain}',
-  'seo.domain.desc': { one: 'Testez-vous sur le domaine «\u202f{domain}\u202f» de l’examen {code} ({pct} de l’examen). {count} question gratuite avec correction immédiate et explications. Sans inscription, sans adresse e-mail.', other: 'Testez-vous sur le domaine «\u202f{domain}\u202f» de l’examen {code} ({pct} de l’examen). {count} questions gratuites avec correction immédiate et explications. Sans inscription, sans adresse e-mail.' },
-  'seo.domain.descNoWeight': { one: 'Testez-vous sur le domaine «\u202f{domain}\u202f» de l’examen {code}. {count} question gratuite avec correction immédiate et explications. Sans inscription, sans adresse e-mail.', other: 'Testez-vous sur le domaine «\u202f{domain}\u202f» de l’examen {code}. {count} questions gratuites avec correction immédiate et explications. Sans inscription, sans adresse e-mail.' },
+  'seo.domain.desc': { one: 'Exercices corrigés du domaine «\u202f{domain}\u202f», examen {code} ({pct} de l’examen)\u202f: {count} question gratuite avec réponse expliquée, sans inscription.', other: 'Exercices corrigés du domaine «\u202f{domain}\u202f», examen {code} ({pct} de l’examen)\u202f: {count} questions gratuites avec réponses expliquées, sans inscription.' },
+  'seo.domain.descNoWeight': { one: 'Exercices corrigés du domaine «\u202f{domain}\u202f», examen {code}\u202f: {count} question gratuite avec réponse expliquée, sans inscription.', other: 'Exercices corrigés du domaine «\u202f{domain}\u202f», examen {code}\u202f: {count} questions gratuites avec réponses expliquées, sans inscription.' },
   'seo.domain.descSoon': 'Quiz d’entraînement {code}, domaine «\u202f{domain}\u202f» ({pct} de l’examen)\u202f: bientôt disponible. Vous pourrez vous tester avec correction immédiate dès sa mise en ligne. Ce quiz fait partie du test d’entraînement {cert}.',
   'seo.domain.descSoonNoWeight': 'Quiz d’entraînement {code}, domaine «\u202f{domain}\u202f»\u202f: bientôt disponible. Vous pourrez vous tester avec correction immédiate dès sa mise en ligne. Ce quiz fait partie du test d’entraînement {cert}.',
   'seo.domain.ldLevel': 'Certification professionnelle',

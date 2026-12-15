@@ -105,4 +105,5 @@ export const order = [
   'exetat-electronique',
   'exetat-techniques-sociales',
   'exetat-secretariat-administration',
+  'exetat-latin-philosophie',
 ];

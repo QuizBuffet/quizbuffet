@@ -1,5 +1,6 @@
 export const acronyms = [
-  { a: 'NIC',   d: 'National-Interstate Council of State Boards of Cosmetology, author of the National Body Piercing Theory Examination used by most state boards.' },
+  { a: 'NIC',   d: 'National-Interstate Council of State Boards of Cosmetology, author of the National Body Piercing Theory and Practical Examinations.' },
+  { a: 'CIB',   d: 'Candidate Information Bulletin: the NIC document that sets out exam content, domain percentages, and references.' },
   { a: 'APP',   d: 'Association of Professional Piercers: publishes the APP Procedure Manual and industry safe-piercing standards referenced by the NIC exam.' },
   { a: 'BAMC',  d: 'Body Art Model Code: model regulation published by NEHA for tattoo and body-piercing establishments; a primary NIC reference.' },
   { a: 'NEHA',  d: 'National Environmental Health Association: publisher of the Body Art Model Code (BAMC).' },
@@ -9,8 +10,8 @@ export const acronyms = [
   { a: 'EO',    d: 'Ethylene Oxide: a gas sterilization method (in addition to steam autoclaving) listed under infection-control methods.' },
   { a: 'SDS',   d: 'Safety Data Sheet: 16-section standardized chemical-hazard document required for every chemical used in the studio under OSHA HazCom 2012.' },
   { a: 'BBP',   d: 'Bloodborne Pathogens: infectious microorganisms in human blood (HIV, HBV, HCV); central to piercing infection control.' },
-  { a: 'HIV',   d: 'Human Immunodeficiency Virus: bloodborne pathogen; one reason single-use needles are mandatory and never reused.' },
-  { a: 'HBV',   d: 'Hepatitis B Virus: highly transmissible bloodborne pathogen; vaccination recommended for piercers.' },
+  { a: 'HIV',   d: 'Human Immunodeficiency Virus: bloodborne pathogen that attacks the immune system; one reason piercing needles are single-use.' },
+  { a: 'HBV',   d: 'Hepatitis B Virus: highly transmissible bloodborne pathogen; a vaccine exists, and OSHA requires employers to offer it to workers with occupational exposure.' },
   { a: 'HCV',   d: 'Hepatitis C Virus: bloodborne pathogen with no vaccine; reinforces single-use sharps and sterilized implements.' },
   { a: 'PPE',   d: 'Personal Protective Equipment: gloves, eye protection, and barriers used to prevent exposure to blood and body fluids during piercing.' },
   { a: 'PEP',   d: 'Post-Exposure Prophylaxis: medical treatment started after a needle-stick or blood exposure incident, per CDC guidance.' },

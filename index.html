@@ -98,11 +98,12 @@
     #hero{min-height:360px}
     /* Home banner slot: its box, one slide wide, before style.min.css arrives (no flash, no shift).
        :where() keeps these at zero specificity, so the stylesheet wins whichever loads last. */
-    :where(.hb){position:relative;max-width:980px;height:256px;margin:20px auto 0;border-radius:18px;overflow:hidden;background:#14275a}
+    :where(.hb){position:relative;max-width:980px;height:256px;margin:20px auto 0;border-radius:14px;overflow:hidden;background:#101f52}
     :where(.hb-track){display:flex;height:100%}
-    :where(.hb-slide){flex:0 0 100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px 30px;overflow:hidden;text-align:center;text-decoration:none;color:#fff}
+    :where(.hb-slide){flex:0 0 100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px 40px;overflow:hidden;text-align:center;text-decoration:none;color:#fff}
+    :where(.hb-art){display:none}
     .hb-slide[hidden],.hb-dots[hidden]{display:none}
-    @media (min-width:720px){:where(.hb){height:280px}}
+    @media (min-width:720px){:where(.hb){height:304px}}
     #home-sponsor{min-height:64px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
@@ -995,24 +996,28 @@
         <section class="hb" id="home-banner" aria-roledescription="carousel" aria-label="Featured tests">
           <div class="hb-track">
           <a class="hb-slide hb-usj" href="/us-citizenship-test/">
-            <span class="usj-band" aria-hidden="true"></span>
-            <strong class="hb-title usj-title">U.S. Citizenship Test</strong>
-            <span class="usj-sub">Practice the 2025 civics test: all 128 official questions, 300 practice questions, free</span>
-            <span class="hb-cta usj-cta">Start practicing <span aria-hidden="true">→</span></span>
-            <span class="usj-note">Not affiliated with USCIS</span>
+            <span class="hb-art usj-sky" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="hb-art usj-sheen" aria-hidden="true"><i></i></span>
+            <span class="hb-art usj-glints" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+            <span class="hb-art usj-ribbon" aria-hidden="true"><i></i></span>
+            <strong class="hb-title usj-title">U.S. Citizenship Test<span class="usj-spark" aria-hidden="true"><b></b><b></b><b></b></span></strong>
+            <span class="hb-sub usj-sub">Practice the 2025 civics test: all 128 official questions, 300 practice questions, free</span>
+            <span class="hb-cta usj-cta">Start practicing <span class="hb-arrow" aria-hidden="true">→</span></span>
+            <span class="hb-note usj-note">Not affiliated with USCIS</span>
           </a>
           <a class="hb-slide hb-tf" href="/toefl/">
-            <span class="tf-kicker">English test prep</span>
+            <span class="hb-art tf-art" aria-hidden="true"></span>
+            <span class="hb-kicker tf-kicker">English test prep</span>
             <strong class="hb-title tf-title">Free full-length TOEFL iBT practice test</strong>
-            <span class="tf-note">The 2026 format: all four sections, 120 items, every answer explained.</span>
-            <span class="hb-cta tf-cta">Take the TOEFL practice test <span aria-hidden="true">→</span></span>
+            <span class="hb-sub tf-note">The 2026 format: all four sections, 120 items, every answer explained.</span>
+            <span class="hb-cta tf-cta">Take the TOEFL practice test <span class="hb-arrow" aria-hidden="true">→</span></span>
           </a>
           <a class="hb-slide ny" href="#cert-list" data-from="12-01" data-to="01-07" hidden>
-            <span class="xmas-lights ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-            <span class="ny-kicker" data-ny="kicker">From all of us at QuizBuffet</span>
+            <span class="hb-art xmas-lights ny-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hb-kicker ny-kicker" data-ny="kicker">From all of us at QuizBuffet</span>
             <strong class="hb-title ny-title">Happy New Year!</strong>
             <span class="ny-clock" data-ny="clock"><span class="ny-unit"><span class="ny-num" data-ny="d">00</span><span class="ny-lbl">days</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="h">00</span><span class="ny-lbl">hours</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="m">00</span><span class="ny-lbl">minutes</span></span><span class="ny-sep" aria-hidden="true">:</span><span class="ny-unit"><span class="ny-num" data-ny="s">00</span><span class="ny-lbl">seconds</span></span></span>
-            <span class="ny-note" data-ny="note">until 2027. Make it the year you pass.</span>
+            <span class="hb-sub ny-note" data-ny="note">until 2027. Make it the year you pass.</span>
           </a>
           </div>
           <div class="hb-dots" hidden></div>

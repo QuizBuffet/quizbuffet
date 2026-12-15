@@ -5640,56 +5640,118 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 
 /* ── Home banner slot (js/components/homeBanner/, slides listed in js/data/homeSlides.js) ──
    ONE box at the top of the home page: same width, height, radius and margins for every slide
-   at every breakpoint (256px tall under 720px, 280px from there). The slides sit side by side
+   at every breakpoint (256px tall under 720px, 304px from there). The slides sit side by side
    in a scroll-snap track, so a swipe works with no JS; initHomeBanner.js adds the dots and the
    auto-advance. index.html inlines the box and the one-slide-wide track for first paint.
-   Each slide is one link and keeps its own look: .hb-usj (stars and stripes), .hb-tf (TOEFL),
-   .ny (New Year countdown with lights and snow). Plain CSS shapes, no image request. */
-.hb { position: relative; max-width: 980px; height: 256px; margin: 20px auto 0; overflow: hidden; border-radius: 18px; background: #14275a; box-shadow: 0 12px 32px rgba(20, 39, 90, 0.28); }
-.hb::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: inherit; pointer-events: none; }
+   Every slide is one link built from the same parts, in the same places: .hb-art (decoration,
+   behind), .hb-kicker, .hb-title, .hb-sub, .hb-cta, .hb-note. Each keeps its own colours:
+   .hb-usj (stars and stripes), .hb-tf (TOEFL), .ny (New Year countdown with lights and snow).
+   Plain CSS and inline SVG, no image request. Everything that moves animates transform or
+   opacity only, and only on the slide that shows while the slot is on screen (see the pause
+   rule at the end of this block). */
+.hb { position: relative; max-width: 980px; height: 256px; margin: 20px auto 0; overflow: hidden; isolation: isolate; border-radius: 14px; background: #101f52; box-shadow: 0 1px 2px rgba(10, 18, 50, 0.2), 0 16px 30px -16px rgba(10, 18, 50, 0.6); }
+.hb::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: inherit; pointer-events: none; }
+[data-theme="dark"] .hb { box-shadow: 0 16px 30px -16px #000; }
+[data-theme="dark"] .hb::after { border-color: rgba(255, 255, 255, 0.24); }
 .hb-track { display: flex; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
 .hb-track::-webkit-scrollbar { display: none; }
 .hb-slide, .hb-slide:hover, .hb-slide:visited { color: #fff; text-decoration: none; }
-.hb-slide { position: relative; flex: 0 0 100%; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 12px 30px; overflow: hidden; text-align: center; scroll-snap-align: start; scroll-snap-stop: always; }
+.hb-slide { position: relative; flex: 0 0 100%; box-sizing: border-box; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px 16px 40px; overflow: hidden; font-family: Nunito, system-ui, sans-serif; text-align: center; scroll-snap-align: start; scroll-snap-stop: always; }
 .hb-slide[hidden], .hb-dots[hidden] { display: none; }
 .hb-slide > * { display: block; position: relative; z-index: 1; max-width: 100%; }
-.hb-slide:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 18px; }
-.hb-cta { display: inline-block; box-sizing: border-box; min-height: 40px; margin-top: 10px; padding: 9px 22px; border-radius: 999px; background: #fff; font-family: Nunito, system-ui, sans-serif; font-weight: 700; font-size: clamp(14px, 4.4vw, 16px); line-height: 22px; }
-.hb-dots { position: absolute; left: 0; right: 0; bottom: 5px; z-index: 3; display: flex; justify-content: center; pointer-events: none; }
-.hb-dot { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
-.hb-dot::before { content: ''; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 4px; background: rgba(255, 255, 255, 0.5); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); transition: width 0.2s, background 0.2s; }
-.hb-dot[aria-current="true"]::before { width: 18px; background: #fff; }
-.hb-dot:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 8px; }
+.hb-slide > .hb-art { position: absolute; inset: 0; z-index: 0; max-width: none; pointer-events: none; }
+.hb-slide:focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 14px; }
+.hb-kicker { font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; }
+.hb-title { margin-top: 5px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(21px, 6.7vw, 28px); line-height: 1.14; text-wrap: balance; }
+.hb-sub { max-width: 31em; margin-top: 7px; font-size: 14px; line-height: 1.4; text-wrap: balance; }
+.hb-cta { display: inline-block; box-sizing: border-box; min-height: 40px; margin-top: 12px; padding: 9px 22px; border-radius: 999px; background: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6); font-weight: 700; font-size: clamp(14px, 4.3vw, 16px); line-height: 22px; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+.hb-arrow { display: inline-block; transition: transform 0.2s; }
+.hb-note { margin-top: 7px; font-size: 12px; line-height: 1.3; }
+@media (hover: hover) {
+  .hb-slide:hover .hb-cta { transform: translateY(-1px); }
+  .hb-slide:hover .hb-arrow { transform: translateX(3px); }
+}
+/* Dots: one dark capsule at the foot, readable over any slide. Each dot is a 28 x 44 target. */
+.hb-dots { position: absolute; left: 50%; bottom: 8px; z-index: 3; display: flex; height: 20px; padding: 0 4px; border-radius: 10px; background: rgba(9, 16, 48, 0.9); transform: translateX(-50%); }
+.hb-dot { position: relative; width: 28px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hb-dot::after { content: ''; position: absolute; inset: -16px 0 -8px; }
+.hb-dot::before { content: ''; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 4px; background: rgba(255, 255, 255, 0.55); transition: width 0.25s, background-color 0.25s; }
+.hb-dot[aria-current="true"]::before { width: 20px; background: #fff; }
+@media (hover: hover) { .hb-dot:hover::before { background: #fff; } }
+.hb-dot:focus-visible { outline: 2px solid #fff; outline-offset: -1px; border-radius: 10px; }
 
-/* Slide: U.S. Citizenship Test, in the look of the share card (scripts/og-stars-and-stripes.mjs):
-   navy field, a band of white stars and red and white stripes on top, three thin stripes at the foot. */
-.hb-usj { padding-top: 40px; padding-bottom: 36px; background: #14275a linear-gradient(#b22234 0 3px, #fff 3px 6px, #b22234 6px 9px) left bottom / 100% 9px no-repeat; font-family: Nunito, system-ui, sans-serif; }
-.hb-usj .usj-band { position: absolute; left: 0; right: 0; top: 0; height: 28px; max-width: none; background: repeating-linear-gradient(180deg, #b22234 0 14.2857%, #fff 14.2857% 28.5714%); }
-.usj-band::before, .usj-band::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 104px; background: #14275a; }
-.usj-band::after { left: 5px; width: 93.333px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg fill='%23fff'%3E%3Cpolygon points='7.0,2.0 8.2,5.8 12.2,5.8 9.0,8.1 10.2,11.9 7.0,9.6 3.8,11.9 5.0,8.1 1.8,5.8 5.8,5.8'/%3E%3Cpolygon points='21.0,16.0 22.2,19.8 26.2,19.8 23.0,22.1 24.2,25.9 21.0,23.6 17.8,25.9 19.0,22.1 15.8,19.8 19.8,19.8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 18.667px 18.667px; }
-.usj-title { font-weight: 700; font-size: clamp(24px, 7.4vw, 30px); line-height: 1.08; letter-spacing: -0.01em; }
-.usj-sub { margin-top: 6px; font-size: 14px; line-height: 1.35; color: #e9edf7; text-wrap: balance; }
+/* Slide: U.S. Citizenship Test. One flag composition: a navy field lit from above, a tidy
+   offset grid of five-point stars that fades behind the words, and the red and white stripes
+   as a ribbon waving along the foot. No seal, no eagle, no official mark.
+   --u is the star grid's column step; the grid is centred on the slide. */
+.hb-usj { --u: 15px; --v: calc(var(--u) * 0.86667); padding-top: 46px; padding-bottom: 50px; background: #0e1c4b radial-gradient(120% 95% at 50% 0%, #2a4aa3 0%, #1a3079 42%, #0d1a47 100%); }
+.usj-sky { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 36px, rgba(0, 0, 0, 0.15) 62px, rgba(0, 0, 0, 0.1) 100%); mask-image: linear-gradient(180deg, #000 0, #000 36px, rgba(0, 0, 0, 0.15) 62px, rgba(0, 0, 0, 0.1) 100%); }
+.usj-sky i, .usj-glints { position: absolute; top: 9px; bottom: 0; left: 50%; width: calc(var(--u) * 48); margin-left: calc(var(--u) * -24); }
+.usj-sky i { background-size: calc(var(--u) * 6) calc(var(--v) * 4); animation: usj-twinkle 2.9s ease-in-out infinite; }
+.usj-sky i:nth-child(1) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 52'%3E%3Cg fill='%23fff'%3E%3Cpolygon points='7.5,2.0 8.6,5.0 11.8,5.1 9.2,7.1 10.1,10.1 7.5,8.3 4.9,10.1 5.8,7.1 3.2,5.1 6.4,5.0'/%3E%3Cpolygon points='82.5,15.0 83.6,18.0 86.8,18.1 84.2,20.1 85.1,23.1 82.5,21.3 79.9,23.1 80.8,20.1 78.2,18.1 81.4,18.0'/%3E%3Cpolygon points='37.5,28.0 38.6,31.0 41.8,31.1 39.2,33.1 40.1,36.1 37.5,34.3 34.9,36.1 35.8,33.1 33.2,31.1 36.4,31.0'/%3E%3Cpolygon points='22.5,41.0 23.6,44.0 26.8,44.1 24.2,46.1 25.1,49.1 22.5,47.3 19.9,49.1 20.8,46.1 18.2,44.1 21.4,44.0'/%3E%3C/g%3E%3C/svg%3E"); }
+.usj-sky i:nth-child(2) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 52'%3E%3Cg fill='%23fff'%3E%3Cpolygon points='67.5,2.0 68.6,5.0 71.8,5.1 69.2,7.1 70.1,10.1 67.5,8.3 64.9,10.1 65.8,7.1 63.2,5.1 66.4,5.0'/%3E%3Cpolygon points='52.5,15.0 53.6,18.0 56.8,18.1 54.2,20.1 55.1,23.1 52.5,21.3 49.9,23.1 50.8,20.1 48.2,18.1 51.4,18.0'/%3E%3Cpolygon points='7.5,28.0 8.6,31.0 11.8,31.1 9.2,33.1 10.1,36.1 7.5,34.3 4.9,36.1 5.8,33.1 3.2,31.1 6.4,31.0'/%3E%3Cpolygon points='52.5,41.0 53.6,44.0 56.8,44.1 54.2,46.1 55.1,49.1 52.5,47.3 49.9,49.1 50.8,46.1 48.2,44.1 51.4,44.0'/%3E%3C/g%3E%3C/svg%3E"); animation-duration: 3.7s; animation-delay: -1.3s; }
+.usj-sky i:nth-child(3) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 52'%3E%3Cg fill='%23fff'%3E%3Cpolygon points='37.5,2.0 38.6,5.0 41.8,5.1 39.2,7.1 40.1,10.1 37.5,8.3 34.9,10.1 35.8,7.1 33.2,5.1 36.4,5.0'/%3E%3Cpolygon points='22.5,15.0 23.6,18.0 26.8,18.1 24.2,20.1 25.1,23.1 22.5,21.3 19.9,23.1 20.8,20.1 18.2,18.1 21.4,18.0'/%3E%3Cpolygon points='67.5,28.0 68.6,31.0 71.8,31.1 69.2,33.1 70.1,36.1 67.5,34.3 64.9,36.1 65.8,33.1 63.2,31.1 66.4,31.0'/%3E%3Cpolygon points='82.5,41.0 83.6,44.0 86.8,44.1 84.2,46.1 85.1,49.1 82.5,47.3 79.9,49.1 80.8,46.1 78.2,44.1 81.4,44.0'/%3E%3C/g%3E%3C/svg%3E"); animation-duration: 4.6s; animation-delay: -3.1s; }
+/* Glints: a bright four-point flash that opens and closes on one star of the grid
+   (--c column, --r row), each at its own moment. */
+.hb-slide > .usj-glints { inset: 9px auto 0 50%; }
+.usj-glints b, .usj-spark b { position: absolute; width: calc(var(--u) * 1.9); height: calc(var(--u) * 1.9); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff6d8' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23ffe7a3' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23ffe7a3' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='24' cy='24' r='15' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M24 0C24.9 15.5 32.5 23.1 48 24C32.5 24.9 24.9 32.5 24 48C23.1 32.5 15.5 24.9 0 24C15.5 23.1 23.1 15.5 24 0Z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; animation: usj-glint 5.2s ease-in-out infinite; }
+.usj-glints b { left: calc(var(--u) * var(--c)); top: calc(var(--v) * var(--r)); margin: calc(var(--u) * -0.52) 0 0 calc(var(--u) * -0.45); }
+.usj-glints b:nth-child(1) { --c: 15; --r: 1; animation-delay: -0.4s; }
+.usj-glints b:nth-child(2) { --c: 18; --r: 0; animation-delay: -2.9s; animation-duration: 6.1s; }
+.usj-glints b:nth-child(3) { --c: 20; --r: 2; animation-delay: -1.6s; }
+.usj-glints b:nth-child(4) { --c: 22; --r: 0; animation-delay: -4.4s; animation-duration: 4.3s; }
+.usj-glints b:nth-child(5) { --c: 25; --r: 1; animation-delay: -3.3s; }
+.usj-glints b:nth-child(6) { --c: 28; --r: 0; animation-delay: -0.9s; animation-duration: 6.1s; }
+.usj-glints b:nth-child(7) { --c: 30; --r: 2; animation-delay: -2.2s; animation-duration: 4.3s; }
+.usj-glints b:nth-child(8) { --c: 32; --r: 0; animation-delay: -4.9s; }
+.usj-glints b:nth-child(9) { --c: 23; --r: 1; animation-delay: -5.4s; animation-duration: 6.1s; }
+.usj-glints b:nth-child(10) { --c: 26; --r: 2; animation-delay: -3.8s; animation-duration: 4.3s; }
+/* Sheen: every 9 seconds a slanted band of light crosses the slide, under the words. The band
+   is a moving window (.usj-sheen i) over a still sheet of glitter (.usj-sheen i::before, moved
+   the opposite way), so the specks light up where the band passes and stay put. */
+.usj-sheen { overflow: hidden; }
+.usj-sheen i { position: absolute; top: -10%; left: 0; width: 34%; height: 120%; overflow: hidden; background: linear-gradient(90deg, rgba(255, 246, 220, 0) 0%, rgba(255, 246, 220, 0.2) 50%, rgba(255, 246, 220, 0) 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 50%, transparent 100%); transform: translateX(-160%) skewX(-16deg); animation: usj-sheen 9s linear infinite; }
+.usj-sheen i::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 400%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 83'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='0.0' cy='76.4' r='0.81' fill='%23ffe9a8'/%3E%3Ccircle cx='20.4' cy='60.5' r='1.03'/%3E%3Ccircle cx='31.9' cy='62.4' r='1.23'/%3E%3Ccircle cx='52.7' cy='56.8' r='1.12'/%3E%3Ccircle cx='79.2' cy='20.1' r='0.89' fill='%23ffe9a8'/%3E%3Ccircle cx='68.7' cy='57.9' r='0.60'/%3E%3Ccircle cx='66.3' cy='38.8' r='1.38'/%3E%3Ccircle cx='78.3' cy='10.2' r='1.01'/%3E%3Ccircle cx='89.5' cy='57.1' r='1.13' fill='%23ffe9a8'/%3E%3Ccircle cx='56.0' cy='75.7' r='1.37'/%3E%3Ccircle cx='36.1' cy='27.8' r='1.30'/%3E%3Ccircle cx='32.2' cy='12.7' r='0.82'/%3E%3Ccircle cx='41.6' cy='24.5' r='1.39' fill='%23ffe9a8'/%3E%3Ccircle cx='54.1' cy='60.5' r='1.34'/%3E%3Ccircle cx='5.7' cy='22.7' r='1.05'/%3E%3Ccircle cx='49.4' cy='35.0' r='0.72'/%3E%3Ccircle cx='88.2' cy='4.6' r='0.88' fill='%23ffe9a8'/%3E%3Ccircle cx='33.4' cy='55.1' r='1.38'/%3E%3Ccircle cx='49.9' cy='13.7' r='0.92'/%3E%3Ccircle cx='27.5' cy='30.2' r='0.93'/%3E%3Ccircle cx='32.3' cy='44.1' r='1.10' fill='%23ffe9a8'/%3E%3Ccircle cx='22.6' cy='75.2' r='0.96'/%3E%3Ccircle cx='83.7' cy='52.7' r='1.12'/%3E%3Ccircle cx='50.1' cy='41.9' r='1.17'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 97px 83px; transform: translateX(40%); animation: usj-dust 9s linear infinite; }
+/* Stripes: a ribbon twice as long as two wave lengths, slid left by exactly that much, forever. */
+.hb-slide > .usj-ribbon { top: auto; height: 42px; }
+.usj-ribbon i { position: absolute; top: 0; bottom: 0; left: 0; width: 1400px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='500' y2='0' spreadMethod='repeat'%3E%3Cstop offset='0' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='.3' stop-color='%23000' stop-opacity='.2'/%3E%3Cstop offset='.5' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='.78' stop-color='%23fff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke-width='16.6'%3E%3Cpath d='M-20,8 H0 Q125,-14 250,8 T500,8 T750,8 T1000,8 T1250,8 T1500,8 T1750,8 T2000,8 H2020' stroke='%23050b26' stroke-opacity='.4' stroke-width='10'/%3E%3Cpath d='M-20,98 H0 Q125,76 250,98 T500,98 T750,98 T1000,98 T1250,98 T1500,98 T1750,98 T2000,98 H2020' stroke='%23b22234' stroke-width='44'/%3E%3Cpath d='M-20,20 H0 Q125,-2 250,20 T500,20 T750,20 T1000,20 T1250,20 T1500,20 T1750,20 T2000,20 H2020' stroke='%23b22234'/%3E%3Cpath d='M-20,36 H0 Q125,14 250,36 T500,36 T750,36 T1000,36 T1250,36 T1500,36 T1750,36 T2000,36 H2020' stroke='%23f6f3ee'/%3E%3Cpath d='M-20,52 H0 Q125,30 250,52 T500,52 T750,52 T1000,52 T1250,52 T1500,52 T1750,52 T2000,52 H2020' stroke='%23b22234'/%3E%3Cpath d='M-20,68 H0 Q125,46 250,68 T500,68 T750,68 T1000,68 T1250,68 T1500,68 T1750,68 T2000,68 H2020' stroke='%23f6f3ee'/%3E%3Cg stroke='url(%23s)'%3E%3Cpath d='M-20,20 H0 Q125,-2 250,20 T500,20 T750,20 T1000,20 T1250,20 T1500,20 T1750,20 T2000,20 H2020'/%3E%3Cpath d='M-20,36 H0 Q125,14 250,36 T500,36 T750,36 T1000,36 T1250,36 T1500,36 T1750,36 T2000,36 H2020'/%3E%3Cpath d='M-20,52 H0 Q125,30 250,52 T500,52 T750,52 T1000,52 T1250,52 T1500,52 T1750,52 T2000,52 H2020'/%3E%3Cpath d='M-20,68 H0 Q125,46 250,68 T500,68 T750,68 T1000,68 T1250,68 T1500,68 T1750,68 T2000,68 H2020'/%3E%3Cpath d='M-20,98 H0 Q125,76 250,98 T500,98 T750,98 T1000,98 T1250,98 T1500,98 T1750,98 T2000,98 H2020' stroke-width='44'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; animation: usj-wave 16s linear infinite; }
+/* The hero's title runs a step larger than its siblings' under 720px: it is one short line. */
+.usj-title { font-size: clamp(23px, 7.4vw, 31px); text-shadow: 0 2px 14px rgba(6, 12, 40, 0.75); }
+.usj-spark b { --u: 11px; animation-duration: 9s; }
+.usj-spark b:nth-child(1) { left: -0.5em; top: -0.5em; animation-delay: 0.5s; }
+.usj-spark b:nth-child(2) { right: -0.72em; top: -0.42em; animation-delay: 1.6s; }
+.usj-spark b:nth-child(3) { left: 57%; bottom: -0.32em; --u: 8px; animation-delay: 1.1s; }
+.usj-sub { color: #e6ebf8; text-shadow: 0 1px 8px rgba(6, 12, 40, 0.7); }
 .usj-cta { color: #14275a; }
 @media (hover: hover) { .hb-usj:hover .usj-cta { background: #b22234; color: #fff; } }
-.usj-note { margin-top: 6px; font-size: 12px; line-height: 1.3; color: #d3daec; }
+.usj-note { color: #cdd6ee; }
+@keyframes usj-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.22; } }
+@keyframes usj-glint {
+  0%, 18%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  9% { opacity: 1; transform: scale(1) rotate(24deg); }
+}
+@keyframes usj-sheen { 0% { transform: translateX(-160%) skewX(-16deg); } 34%, 100% { transform: translateX(340%) skewX(-16deg); } }
+@keyframes usj-dust { 0% { transform: translateX(40%); } 34%, 100% { transform: translateX(-85%); } }
+@keyframes usj-wave { to { transform: translateX(-50%); } }
 
-/* Slide: TOEFL practice test, in the blue of the /toefl/ section. */
-.hb-tf { background: linear-gradient(135deg, #12324a 0%, #164563 55%, #1d5a7e 100%); }
-.tf-kicker { font-size: 12px; line-height: 1.3; letter-spacing: 0.2em; text-transform: uppercase; color: #9fd0ec; }
-.tf-title { margin-top: 4px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(22px, 6.4vw, 26px); line-height: 1.15; text-wrap: balance; }
-.tf-note { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #d4e7f3; text-wrap: balance; }
-.tf-cta { margin-top: 12px; padding-left: 16px; padding-right: 16px; color: #12324a; }
-@media (hover: hover) { .hb-tf:hover .tf-cta { background: #cfe6f4; } }
+/* Slide: TOEFL practice test, in the blue of the /toefl/ section, with faint sound rings. */
+.hb-tf { background: #123a55 radial-gradient(120% 95% at 50% 0%, #26739c 0%, #17506f 42%, #0f3048 100%); }
+.tf-art::before, .tf-art::after { content: ''; position: absolute; right: -70px; bottom: -70px; width: 300px; height: 300px; border-radius: 50%; background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.16) 0 1.5px, transparent 1.5px 22px); -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%); mask-image: radial-gradient(circle, #000 0%, transparent 70%); }
+.tf-art::after { right: auto; bottom: auto; left: -90px; top: -110px; }
+.tf-kicker { color: #a9d8f2; }
+.tf-note { color: #dcecf6; }
+.tf-cta { padding-left: 18px; padding-right: 18px; color: #0f3048; }
+@media (hover: hover) { .hb-tf:hover .tf-cta { background: #d3e9f6; } }
 
 /* Slide: New Year countdown (js/components/newYear/), in season Dec 1 to Jan 7 (js/data/homeSlides.js).
    Snow falls inside the slide (::before, ::after); a string of lights hangs along the top edge. */
-.ny { padding-top: 32px; background: linear-gradient(135deg, #16203b 0%, #1f2a4e 55%, #2a3a66 100%); }
+.ny { padding-top: 34px; background: #16203b radial-gradient(120% 95% at 50% 0%, #34467c 0%, #212d54 42%, #141c36 100%); }
 .ny, .ny:hover, .ny:visited { color: #f3e6c4; }
 .ny::before,
 .ny::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -140px 0 0;
   pointer-events: none;
   background-image:
     radial-gradient(circle at 10% 20%, #fff 0 1.5px, transparent 2.5px),
@@ -5698,26 +5760,22 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
     radial-gradient(circle at 85% 80%, #fff 0 1.5px, transparent 2.5px),
     radial-gradient(circle at 75% 10%, #fff 0 1px,   transparent 2px);
   background-size: 140px 140px;
-  opacity: 0.75;
+  opacity: 0.7;
   animation: ny-snow 11s linear infinite;
 }
 .ny::after {
+  inset: -220px 0 0;
   background-image:
     radial-gradient(circle at 20% 50%, #fff 0 2px,   transparent 3px),
     radial-gradient(circle at 55% 15%, #fff 0 1.5px, transparent 2.5px),
     radial-gradient(circle at 80% 60%, #fff 0 2px,   transparent 3px);
   background-size: 220px 220px;
-  opacity: 0.5;
+  opacity: 0.45;
   animation: ny-snow-slow 17s linear infinite;
 }
-.ny-kicker { font-size: 11px; line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; color: #d4b15a; }
+.ny-kicker { color: #dcb963; }
 .ny-title {
-  margin-top: 2px;
-  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
-  font-weight: 600;
-  font-size: clamp(26px, 7.4vw, 30px);
-  line-height: 1.15;
   background: linear-gradient(90deg, #c89a3d 0%, #fff3d0 25%, #d4b15a 50%, #fff3d0 75%, #c89a3d 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -5725,7 +5783,7 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
   color: transparent;
   animation: ny-shine 7s linear infinite;
 }
-.hb-slide > .ny-clock { display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin-top: 8px; }
+.hb-slide > .ny-clock { display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin-top: 10px; }
 .hb-slide > .ny-clock[hidden] { display: none; }
 .ny-unit { display: flex; flex-direction: column; align-items: center; width: 58px; }
 .ny-num {
@@ -5734,26 +5792,26 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
   width: 100%;
   padding: 8px 4px;
   border-radius: 10px;
-  border: 1px solid rgba(212, 177, 90, 0.4);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 50%, rgba(255, 255, 255, 0.05) 50% 100%);
+  border: 1px solid rgba(212, 177, 90, 0.45);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0 50%, rgba(255, 255, 255, 0.06) 50% 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.25);
   font-family: 'Playfair Display', Georgia, serif;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums lining-nums;
   font-weight: 600;
   font-size: 26px;
   line-height: 1;
   color: #fff;
 }
-.ny-lbl { margin-top: 5px; font-size: 10px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #d4b15a; }
-.ny-sep { display: none; padding-top: 8px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1; color: #d4b15a; opacity: 0.7; }
-.ny-note { margin-top: 10px; font-size: 14px; line-height: 1.35; color: #e9dcb8; }
+.ny-lbl { margin-top: 5px; font-weight: 700; font-size: 10px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #dcb963; }
+.ny-sep { display: none; padding-top: 8px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1; color: #dcb963; opacity: 0.7; }
+.ny-note { margin-top: 10px; color: #efe2bd; }
 @keyframes ny-shine   { to { background-position: -200% 0; } }
-@keyframes ny-snow      { to { background-position: 30px 140px; } }
-@keyframes ny-snow-slow { to { background-position: -40px 220px; } }
-@keyframes ny-bulb      { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; box-shadow: none; } }
+@keyframes ny-snow      { to { transform: translateY(140px); } }
+@keyframes ny-snow-slow { to { transform: translateY(220px); } }
+@keyframes ny-bulb      { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
 /* Christmas lights strung along the top edge of the countdown slide */
-.hb-slide > .ny-lights { position: absolute; top: 0; left: 50%; max-width: none; transform: translateX(-50%); display: flex; pointer-events: none; }
+.hb-slide > .ny-lights { inset: 0 auto auto 50%; transform: translateX(-50%); display: flex; }
 .xmas-lights i {
   position: relative;
   display: block;
@@ -5789,34 +5847,65 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 .xmas-lights i:nth-child(3n)::after   { animation-duration: 2.1s; }
 
 @media (min-width: 720px) {
-  .hb { height: 280px; }
-  .hb-slide { padding: 16px 32px 32px; }
-  .hb-cta { min-height: 44px; margin-top: 14px; padding: 10px 30px; font-size: 18px; line-height: 24px; }
-  .hb-usj { padding-top: 54px; padding-bottom: 38px; }
-  .hb-usj .usj-band { height: 42px; }
-  .usj-band::before { width: 152px; }
-  .usj-band::after { left: 6px; width: 140px; background-size: 28px 28px; }
-  .usj-title { font-size: 44px; }
-  .usj-sub { margin-top: 8px; font-size: clamp(16px, 2.2vw, 18px); }
-  .usj-note { margin-top: 8px; }
-  .tf-title { font-size: 38px; }
-  .tf-note { margin-top: 10px; font-size: 17px; }
-  .tf-cta { margin-top: 16px; padding-left: 30px; padding-right: 30px; }
-  .ny { padding-top: 34px; }
-  .ny-kicker { font-size: 12px; letter-spacing: 0.2em; }
-  .ny-title { font-size: 40px; }
-  .hb-slide > .ny-clock { gap: 10px; margin-top: 10px; }
+  .hb { height: 304px; }
+  .hb-slide { padding: 24px 32px 44px; }
+  .hb-kicker { font-size: 12px; letter-spacing: 0.2em; }
+  .hb-title, .usj-title { margin-top: 6px; font-size: 44px; }
+  .hb-sub { margin-top: 10px; font-size: 17px; }
+  .hb-cta { min-height: 46px; margin-top: 18px; padding: 11px 30px; font-size: 18px; line-height: 24px; }
+  .hb-note { margin-top: 10px; font-size: 13px; }
+  .hb-dots { bottom: 10px; }
+  .hb-usj { --u: 22px; padding-top: 30px; padding-bottom: 66px; }
+  .usj-sky { -webkit-mask-image: radial-gradient(ellipse 36% 60% at 50% 54%, rgba(0, 0, 0, 0.07) 66%, #000 128%); mask-image: radial-gradient(ellipse 36% 60% at 50% 54%, rgba(0, 0, 0, 0.07) 66%, #000 128%); }
+  .usj-glints b:nth-child(1) { --c: 3; --r: 1; }
+  .usj-glints b:nth-child(2) { --c: 4; --r: 6; }
+  .usj-glints b:nth-child(3) { --c: 10; --r: 0; }
+  .usj-glints b:nth-child(4) { --c: 12; --r: 2; }
+  .usj-glints b:nth-child(5) { --c: 16; --r: 0; }
+  .usj-glints b:nth-child(6) { --c: 31; --r: 1; }
+  .usj-glints b:nth-child(7) { --c: 35; --r: 1; }
+  .usj-glints b:nth-child(8) { --c: 37; --r: 3; }
+  .usj-glints b:nth-child(9) { --c: 44; --r: 8; }
+  .usj-glints b:nth-child(10) { --c: 45; --r: 1; }
+  .hb-slide > .usj-ribbon { height: 58px; }
+  .usj-ribbon i { width: 2400px; animation-duration: 22s; }
+  .usj-spark b { --u: 16px; }
+  .usj-spark b:nth-child(3) { --u: 11px; }
+  .tf-art::before, .tf-art::after { width: 520px; height: 520px; right: -120px; bottom: -200px; }
+  .tf-art::after { right: auto; bottom: auto; left: -160px; top: -240px; }
+  .tf-title { max-width: 15em; }
+  .tf-note { max-width: none; }
+  .tf-cta { padding-left: 30px; padding-right: 30px; }
+  .ny { padding-top: 40px; }
+  .hb-slide > .ny-clock { gap: 10px; margin-top: 14px; }
   .ny-unit { width: 72px; }
   .ny-num { padding: 10px 6px; font-size: 34px; }
   .ny-lbl { font-size: 11px; letter-spacing: 0.16em; }
   .ny-sep { display: block; padding-top: 10px; }
-  .ny-note { margin-top: 12px; font-size: 15px; }
+  .ny-note { margin-top: 12px; }
   .xmas-lights i { width: 46px; }
 }
+/* Nothing animates on a slide that is not the one showing, or while the slot is off screen. */
+.hb.is-away .hb-slide *,
+.hb.is-away .hb-slide::before,
+.hb.is-away .hb-slide::after,
+.hb.is-away .hb-slide *::before,
+.hb.is-away .hb-slide *::after,
+.hb-track:has(> .is-current) > .hb-slide:not(.is-current) *,
+.hb-track:has(> .is-current) > .hb-slide:not(.is-current)::before,
+.hb-track:has(> .is-current) > .hb-slide:not(.is-current)::after,
+.hb-track:has(> .is-current) > .hb-slide:not(.is-current) *::before,
+.hb-track:has(> .is-current) > .hb-slide:not(.is-current) *::after { animation-play-state: paused; }
+/* Reduced motion: the same picture, held still, with a few stars caught mid-glint. */
 @media (prefers-reduced-motion: reduce) {
   .hb-track { scroll-behavior: auto; }
-  .hb-dot::before { transition: none; }
+  .hb-dot::before, .hb-cta, .hb-arrow { transition: none; }
+  .usj-sky i, .usj-glints b, .usj-spark b, .usj-sheen i, .usj-sheen i::before, .usj-ribbon i,
   .ny-title, .ny::before, .ny::after, .xmas-lights i::after { animation: none; }
+  .usj-sheen { display: none; }
+  .usj-sky i:nth-child(2) { opacity: 0.7; }
+  .usj-sky i:nth-child(3) { opacity: 0.45; }
+  .usj-glints b:nth-child(3n+1), .usj-spark b:nth-child(2) { opacity: 0.95; transform: scale(0.85) rotate(12deg); }
 }
 
 /* ── Bottom quick-search bar (js/components/quickSearch/) ───────────────────────

@@ -9,9 +9,9 @@ export function countdownSlideHtml() {
     `<span class="ny-unit"><span class="ny-num" data-ny="${key}">00</span><span class="ny-lbl">${t(`home.banner.ny.${key}`)}</span></span>`;
   const sep = '<span class="ny-sep" aria-hidden="true">:</span>';
   return `
-            <span class="xmas-lights ny-lights" aria-hidden="true">${'<i></i>'.repeat(22)}</span>
-            <span class="ny-kicker" data-ny="kicker">${t('home.banner.ny.kicker')}</span>
+            <span class="hb-art xmas-lights ny-lights" aria-hidden="true">${'<i></i>'.repeat(22)}</span>
+            <span class="hb-kicker ny-kicker" data-ny="kicker">${t('home.banner.ny.kicker')}</span>
             <strong class="hb-title ny-title">${t('home.banner.ny.title')}</strong>
             <span class="ny-clock" data-ny="clock">${unit('d')}${sep}${unit('h')}${sep}${unit('m')}${sep}${unit('s')}</span>
-            <span class="ny-note" data-ny="note">${t('home.banner.ny.note', { year })}</span>`;
+            <span class="hb-sub ny-note" data-ny="note">${t('home.banner.ny.note', { year })}</span>`;
 }

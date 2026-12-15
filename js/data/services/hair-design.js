@@ -14,5 +14,5 @@ export const services = [
   { a: 'Hair Enhancements',     d: 'Wigs, hairpieces, and hair additions' },
   { a: 'Hair Color',            d: 'Virgin and retouch applications, lightening, foiling, formulation, and correction' },
   { a: 'Chemical Texture',      d: 'Hydroxide and thio relaxers, keratin services, and alkaline and acid waves' },
-  { a: 'Practical Exam Procedures', d: 'Set-up, labeling, draping, timed sections, and the three disposal containers' },
+  { a: 'Practical Exam Procedures', d: 'Disinfectant wipes, manufacturer labels, the supply kit, and the three disposal containers' },
 ];

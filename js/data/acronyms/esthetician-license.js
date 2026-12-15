@@ -4,7 +4,7 @@ export const acronyms = [
   { a: 'EPA',  d: 'Environmental Protection Agency (registers disinfectants)' },
   { a: 'OSHA', d: 'Occupational Safety and Health Administration (bloodborne pathogens and hazard communication standards)' },
   { a: 'SDS',  d: 'Safety Data Sheet' },
-  { a: 'FDA',  d: 'Food and Drug Administration (regulates cosmetics)' },
+  { a: 'FDA',  d: 'Food and Drug Administration (regulates cosmetics and drugs, including sunscreens)' },
   { a: 'PPE',  d: 'Personal protective equipment, such as gloves and eye protection' },
   { a: 'HBV',  d: 'Hepatitis B virus' },
   { a: 'HIV',  d: 'Human immunodeficiency virus' },

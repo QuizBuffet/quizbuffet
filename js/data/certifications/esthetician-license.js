@@ -7,8 +7,8 @@ export const cert = {
   vendor: 'NIC',
   category: 'Beauty',
   tagline: 'State-licensed credential for professional skin care services',
-  about: 'The Esthetician License is required in every U.S. state to perform professional skin care services for compensation, facials, hair removal, makeup, skin analysis, chemical exfoliation, and body treatments. State exams typically follow the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Theory blueprint, which has two areas: Scientific Concepts (microbiology, infection control, safety and blood exposure procedures, anatomy and physiology, skin histology, skin disorders and diseases, hair structure and growth, and basic chemistry) and Skin Care and Services (consultation and skin analysis, cleansing, steaming, exfoliation, massage, extraction, masks, concluding a facial, electrical equipment, makeup, hair removal, lash and brow services, body treatments, and advanced topics such as microdermabrasion). Many states also give the NIC practical or written practical exam, so this bank covers its sections too: work area set up, basic facial, eyebrow waxing and tweezing, facial makeup, and the blood exposure procedure.',
-  details: 'NIC National Esthetics Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 55%, Skin Care and Services 45% · State-specific passing score · Practical or written practical exam where the state requires it',
+  about: 'The Esthetician License is required in every U.S. state to perform professional skin care services for compensation, facials, hair removal, makeup, skin analysis, chemical exfoliation, and body treatments. Many state exams use the NIC (National-Interstate Council of State Boards of Cosmetology) National Esthetics Theory blueprint, which has two areas: Scientific Concepts (microbiology, infection control, safety and blood exposure procedures, anatomy and physiology, skin histology, skin disorders and diseases, hair structure and growth, and basic chemistry) and Skin Care and Services (consultation and skin analysis, cleansing, steaming, exfoliation, massage, extraction, masks, concluding a facial, electrical equipment, makeup, hair removal, lash and brow services, body treatments, and advanced topics such as microdermabrasion). Your state may also give the NIC practical or written practical exam, so this bank covers the knowledge behind its sections too: work area set up and infection control, basic facial, eyebrow waxing and tweezing, facial makeup, and the blood exposure procedure.',
+  details: 'NIC National Esthetics Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 55%, Skin Care and Services 45% · Check your state board for the passing score · Practical or written practical exam where the state requires it',
   exam: { questions: '110 (100 weighted)', minutes: 90, source: 'https://www.nictesting.org/' },
   faq: [
     { q: 'What is on the esthetician state board exam?',
@@ -18,11 +18,11 @@ export const cert = {
     { q: 'What is on the esthetics practical exam?',
       a: 'The NIC practical has six core sections: work area preparation and set up (10 minutes), client preparation and basic facial (25 minutes), work area and new client preparation (15 minutes), eyebrow hair removal with simulated soft wax and tweezing (untimed), facial makeup (20 minutes), and the blood exposure procedure (10 minutes). Your state may add sections such as eyelash enhancement, hard wax, or particle microdermabrasion.' },
     { q: 'What is the esthetics written practical exam?',
-      a: 'Some states give a written practical in place of a hands-on one. The NIC version has 50 items, 40 of them weighted, and asks about the same six sections as the hands-on practical. Facial (23%), makeup (22%), and blood exposure (20%) carry the most weight.' },
+      a: 'NIC also publishes a written practical exam, and your state decides whether you take it. It has 50 items, 40 of them weighted, a 90-minute limit, and asks about the same six sections as the hands-on practical. Facial (23%), makeup (22%), and blood exposure (20%) carry the most weight.' },
     { q: 'What do I need in my kit for the esthetics practical?',
       a: 'NIC asks for hand sanitizer and EPA-registered disinfectant wipes in their original manufacturer containers, a first aid kit, and three containers labeled for items to be disinfected, soiled linens, and trash. All supplies must be labeled in English. Disinfectant and aerosol sprays are not allowed.' },
     { q: 'What is the passing score for the esthetician exam?',
-      a: 'NIC does not publish one passing score. Each state board sets its own, so check your state board or its testing vendor.' },
+      a: 'The NIC candidate bulletins do not print a passing score. Check with your state board or its testing vendor for the score you need.' },
     { q: 'What books is the esthetics exam based on?',
       a: 'NIC lists Milady Standard Esthetics Fundamentals and Foundations and Pivot Point Fundamentals: Esthetics as standard references, with Milady Standard Advanced Esthetics and The Epidermal Cell Therapy Skillsbook as supplements.' },
   ],
@@ -31,7 +31,7 @@ export const cert = {
   ],
   officialSources: [
     { label: 'NIC (nictesting.org)',                     url: 'https://www.nictesting.org/' },
-    { label: 'NIC Candidate Information Bulletins',      url: 'https://www.nictesting.org/examinations/' },
+    { label: 'NIC examination information and candidate bulletins', url: 'https://nictesting.org/examination-information/' },
   ],
   domains: [
     { slug: 'scientific-concepts',     name: 'Scientific Concepts',     number: '1.0', weight: 55 },

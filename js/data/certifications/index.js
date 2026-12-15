@@ -3971,7 +3971,7 @@ export const certifications = [
     "code": "ENAFEP",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'examen de fin de 6e année primaire en RD Congo : français, mathématiques, sciences, histoire, géographie et éducation civique",
+    "tagline": "Exercices et questions avec réponses pour préparer l'ENAFEP (ex-TENAFEP), l'examen de fin de 6e année primaire en RD Congo : français, mathématiques, sciences, histoire, géographie et éducation civique",
     "domains": [
       {
         "slug": "francais",
@@ -4008,7 +4008,7 @@ export const certifications = [
     "code": "TENASOSP",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour la 7e et la 8e année de l'Éducation de base en RD Congo : mathématiques, sciences de la vie et de la Terre, sciences physiques, technologie et informatique",
+    "tagline": "Exercices corrigés pour préparer le TENASOSP en 7e et en 8e année de l'Éducation de base en RD Congo : mathématiques, sciences de la vie et de la Terre, sciences physiques, technologie et informatique",
     "domains": [
       {
         "slug": "mathematiques",
@@ -4045,7 +4045,7 @@ export const certifications = [
     "code": "EXETAT",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'Examen d'État en RD Congo : français, anglais, mathématiques, histoire, géographie, éducation civique et sciences",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'Examen d'État (EXETAT) en RD Congo : français, anglais, mathématiques, histoire, géographie, éducation civique et sciences",
     "domains": [
       {
         "slug": "francais",
@@ -4097,7 +4097,7 @@ export const certifications = [
     "code": "EXETAT-PG",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Pédagogie générale de l'Examen d'État en RD Congo : psychologie, pédagogie, didactique et organisation scolaire",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Pédagogie générale de l'Examen d'État en RD Congo : psychologie, pédagogie, didactique et organisation scolaire",
     "domains": [
       {
         "slug": "psychologie-generale",
@@ -4139,7 +4139,7 @@ export const certifications = [
     "code": "EXETAT-CB",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Chimie-Biologie de l'Examen d'État en RD Congo : chimie générale, organique et des solutions, biologie, génétique et écologie",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Chimie-Biologie de l'Examen d'État en RD Congo : chimie générale, organique et des solutions, biologie, génétique et écologie",
     "domains": [
       {
         "slug": "chimie-generale-et-minerale",
@@ -4181,7 +4181,7 @@ export const certifications = [
     "code": "EXETAT-MP",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Math-Physique de l'Examen d'État en RD Congo : algèbre, analyse, géométrie, mécanique, électricité et optique",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Math-Physique de l'Examen d'État en RD Congo : algèbre, analyse, géométrie, mécanique, électricité et optique",
     "domains": [
       {
         "slug": "algebre",
@@ -4218,7 +4218,7 @@ export const certifications = [
     "code": "EXETAT-PC",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Pétrochimie de l'Examen d'État en RD Congo : géologie pétrolière, forage et production, raffinage, polymères, laboratoire et sécurité",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Pétrochimie de l'Examen d'État en RD Congo : géologie pétrolière, forage et production, raffinage, polymères, laboratoire et sécurité",
     "domains": [
       {
         "slug": "geologie-petroliere",
@@ -4260,7 +4260,7 @@ export const certifications = [
     "code": "EXETAT-CG",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Commerciale et gestion de l'Examen d'État en RD Congo : comptabilité, mathématiques financières, économie, droit, fiscalité et commerce",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Commerciale et gestion de l'Examen d'État en RD Congo : comptabilité, mathématiques financières, économie, droit, fiscalité et commerce",
     "domains": [
       {
         "slug": "comptabilite-generale",
@@ -4302,7 +4302,7 @@ export const certifications = [
     "code": "EXETAT-EL",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Électricité de l'Examen d'État en RD Congo : électrotechnique, courant alternatif, machines, installations, mesures et électronique",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Électricité de l'Examen d'État en RD Congo : électrotechnique, courant alternatif, machines, installations, mesures et électronique",
     "domains": [
       {
         "slug": "electrotechnique-courant-continu",
@@ -4344,7 +4344,7 @@ export const certifications = [
     "code": "EXETAT-ELN",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Électronique de l'Examen d'État en RD Congo : composants, alimentations, amplification, oscillateurs, électronique numérique, radio et télévision",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Électronique de l'Examen d'État en RD Congo : composants, alimentations, amplification, oscillateurs, électronique numérique, radio et télévision",
     "domains": [
       {
         "slug": "composants-et-semi-conducteurs",
@@ -4381,7 +4381,7 @@ export const certifications = [
     "code": "EXETAT-SS",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Techniques sociales de l'Examen d'État en RD Congo : sociologie, psychologie, droit social, économie familiale et travail social",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Techniques sociales de l'Examen d'État en RD Congo : sociologie, psychologie, droit social, économie familiale et travail social",
     "domains": [
       {
         "slug": "sociologie",
@@ -4423,7 +4423,7 @@ export const certifications = [
     "code": "EXETAT-SA",
     "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
     "category": "National Exams",
-    "tagline": "Questions d'entraînement pour l'option Secrétariat-Administration de l'Examen d'État en RD Congo : organisation du bureau, courrier et archives, correspondance, informatique et déontologie",
+    "tagline": "Items d'entraînement avec corrigés pour préparer l'option Secrétariat-Administration de l'Examen d'État en RD Congo : organisation du bureau, courrier et archives, correspondance, informatique et déontologie",
     "domains": [
       {
         "slug": "organisation-du-bureau-et-gestion-du-temps",

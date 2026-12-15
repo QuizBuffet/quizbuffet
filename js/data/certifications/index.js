@@ -4579,5 +4579,51 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "us-citizenship-test",
+    "name": "U.S. Citizenship Test",
+    "code": "Civics 2025",
+    "vendor": "USCIS",
+    "category": "National Exams",
+    "tagline": "Practice for the 2025 naturalization civics test, built on the 128 official civics questions",
+    "domains": [
+      {
+        "slug": "principles-of-american-government",
+        "name": "Principles of American Government",
+        "weight": 12
+      },
+      {
+        "slug": "system-of-government",
+        "name": "System of Government",
+        "weight": 37
+      },
+      {
+        "slug": "rights-and-responsibilities",
+        "name": "Rights and Responsibilities",
+        "weight": 8
+      },
+      {
+        "slug": "colonial-period-and-independence",
+        "name": "Colonial Period and Independence",
+        "weight": 13
+      },
+      {
+        "slug": "the-1800s",
+        "name": "The 1800s",
+        "weight": 8
+      },
+      {
+        "slug": "recent-american-history",
+        "name": "Recent American History",
+        "weight": 15
+      },
+      {
+        "slug": "symbols-and-holidays",
+        "name": "Symbols and Holidays",
+        "weight": 7
+      }
+    ],
+    "country": "US"
   }
 ];

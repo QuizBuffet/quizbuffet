@@ -1,0 +1,18 @@
+export const services = [
+  { a: 'Infection Control',        d: 'How disease spreads, cleaning, disinfection, sterilization, and preventing cross contamination' },
+  { a: 'Single-Use and Multi-Use Tools', d: 'Which items are discarded after one client and which are cleaned and disinfected' },
+  { a: 'Blood Exposure',           d: 'Steps to follow when you or a client bleeds during a service' },
+  { a: 'Government Agencies',      d: 'OSHA standards, Safety Data Sheets, and EPA-registered disinfectants' },
+  { a: 'Hair and Scalp Structure', d: 'Follicle, bulb, papilla, cuticle, cortex, medulla, and the growth cycle' },
+  { a: 'Hair and Scalp Disorders', d: 'Dandruff, tinea, pediculosis, alopecia, and other conditions and their signs' },
+  { a: 'Head and Neck Anatomy',    d: 'Muscles, joints, nerves, and blood vessels involved in shampooing and massage' },
+  { a: 'Consultation and Analysis', d: 'Texture, density, porosity, elasticity, contraindications, and client records' },
+  { a: 'Tools',                    d: 'Brushes, combs, blow dryers, irons, towels, drapes, and neck strips' },
+  { a: 'Shampooing and Conditioning', d: 'Product choice, pH, water temperature, and procedure' },
+  { a: 'Scalp Treatments and Massage', d: 'Treatments for normal, dry, and oily scalps and basic massage movements' },
+  { a: 'Draping',                  d: 'Protecting the client for shampoo and styling services' },
+  { a: 'Wet Styling',              d: 'Blow dry styling, brush control, tension, and directing airflow' },
+  { a: 'Thermal Styling',          d: 'Flat ironing, thermal curling, curl bases, and testing iron temperature' },
+  { a: 'Hair Enhancements',        d: 'Clip ins, wiglets, and hair pieces' },
+  { a: 'Balance and Design',       d: 'Face shapes, profiles, proportion, and design principles' },
+];

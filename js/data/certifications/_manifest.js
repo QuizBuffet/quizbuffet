@@ -108,4 +108,5 @@ export const order = [
   'exetat-latin-philosophie',
   'infirmier-rdc',
   'concours-enseignants-rdc',
+  'us-citizenship-test',
 ];

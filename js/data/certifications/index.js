@@ -4836,5 +4836,85 @@ export const certifications = [
         "weight": 55
       }
     ]
+  },
+  {
+    "slug": "nail-technology",
+    "name": "Nail Technology License",
+    "code": "Nail Tech",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State license for manicures, pedicures, and nail enhancements",
+    "domains": [
+      {
+        "slug": "infection-control-and-safety",
+        "name": "Infection Control and Safety Practices",
+        "number": "1.0",
+        "weight": 15
+      },
+      {
+        "slug": "anatomy-and-physiology",
+        "name": "Anatomy and Physiology",
+        "number": "2.0",
+        "weight": 15
+      },
+      {
+        "slug": "chemistry-of-nail-products",
+        "name": "Chemistry of Nail Products",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "pre-service-process",
+        "name": "Pre-Service Process",
+        "number": "4.0",
+        "weight": 5
+      },
+      {
+        "slug": "nail-service-tools",
+        "name": "Nail Service Tools",
+        "number": "5.0",
+        "weight": 13
+      },
+      {
+        "slug": "manicure-and-pedicure-services",
+        "name": "Manicure and Pedicure Services",
+        "number": "6.0",
+        "weight": 18
+      },
+      {
+        "slug": "nail-enhancement-services",
+        "name": "Nail Enhancement Services",
+        "number": "7.0",
+        "weight": 20
+      },
+      {
+        "slug": "post-service-procedures",
+        "name": "Post-Service Procedures",
+        "number": "8.0",
+        "weight": 4
+      }
+    ]
+  },
+  {
+    "slug": "esthetician-license",
+    "name": "Esthetician License",
+    "code": "Esthetician",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State-licensed credential for professional skin care services",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 55
+      },
+      {
+        "slug": "skin-care-and-services",
+        "name": "Skin Care and Services",
+        "number": "2.0",
+        "weight": 45
+      }
+    ]
   }
 ];

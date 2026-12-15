@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hair Designer Practice Test (Coming Soon)</title>
-  <meta name="description" content="Hair Designer practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <title>Hair Design License Exam: Free NIC Practice Test Questions</title>
+  <meta name="description" content="Free hair design license practice test online: 300 NIC-style hair designer theory and practical questions with explanations. Instant feedback, no signup.">
   <link rel="canonical" href="https://quizbuffet.com/hair-design/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="Hair Designer Practice Test (Coming Soon)">
-  <meta property="og:description" content="Hair Designer practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta property="og:title"       content="Hair Design License Exam: Free NIC Practice Test Questions">
+  <meta property="og:description" content="Free hair design license practice test online: 300 NIC-style hair designer theory and practical questions with explanations. Instant feedback, no signup.">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/hair-design.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/hair-design/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Hair Designer Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="Hair Designer practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations">
+  <meta name="twitter:title"       content="Hair Design License Exam: Free NIC Practice Test Questions">
+  <meta name="twitter:description" content="Free hair design license practice test online: 300 NIC-style hair designer theory and practical questions with explanations. Instant feedback, no signup.">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/hair-design.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=791f7df3" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=791f7df3"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,19 @@
     },
     {
       "@type": "Course",
-      "name": "Hair Designer Practice Test (Coming Soon)",
+      "name": "Hair Design License Exam: Free NIC Practice Test Questions",
       "courseCode": "Hair Designer",
-      "description": "Hair Designer covers hair cutting, blow-out, thermal styling, and braiding without chemical services. Reduced hour requirements compared to full Cosmetology, often used as a stepping stone or specialization.",
+      "description": "Hair Designer (also called hair design or hairstylist) is a hair-only license: it covers hair cutting, blow-drying, thermal styling, braiding, wigs and hair additions, hair color, chemical waving, and relaxing, without the skin care and nail services of a full Cosmetology license. Each state sets its own training hours and decides whether it offers this license. NIC (National-Interstate Council of State Boards of Cosmetology) publishes the National Hair Design examinations that state boards can use. The theory exam covers two areas: Scientific Concepts (infection control and safety, blood exposure procedures, OSHA and EPA requirements, hair and scalp anatomy and disorders, muscles, nerves and circulation of the head, basic chemistry, and the pH scale) and Hair Care and Services (client consultation and preliminary tests, tools and their safe use, shampooing, scalp treatments and draping, haircutting, wet, thermal and natural styling, wigs and hair additions, design principles, hair color, relaxers, and chemical waving). Where a state requires it, a practical or written practical exam tests the same services as timed, step-by-step procedures.",
       "url": "https://quizbuffet.com/hair-design/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-15",
+      "educationalCredentialAwarded": "Hair Designer License",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Scientific Concepts",
+        "Hair Care and Services"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +169,152 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Hair Designer License"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT5H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Scientific Concepts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Hair Care and Services"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free Hair Designer Scientific Concepts Questions",
+          "url": "https://quizbuffet.com/hair-design/scientific-concepts/",
+          "numberOfItems": 135,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free Hair Designer Hair Care and Services Questions",
+          "url": "https://quizbuffet.com/hair-design/hair-care-and-services/",
+          "numberOfItems": 165,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the hair design license exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC National Hair Design Theory exam has two areas. Scientific Concepts (45%) covers infection control and safety, blood exposure procedures, OSHA and EPA requirements, hair and scalp anatomy and disorders, and basic chemistry including the pH scale. Hair Care and Services (55%) covers client consultation, tools, shampooing and scalp care, draping, haircutting, styling, wigs and hair additions, hair color, relaxers, and chemical waving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions are on the hair design theory exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 110 items, and 100 of them count toward your score. You get 90 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score for the hair design exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC does not print one in its candidate bulletins. Your state board sets the passing score, so check with the board or its testing vendor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the hair design exam include chemical services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The NIC outline includes hair color, lightening, chemical relaxing, and chemical waving, and the practical exam has sections for chemical waving, a predisposition and strand test, foil highlighting, a color retouch, and a virgin relaxer application. It does not cover skin care or nail services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is on the hair design practical exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NIC practical has 10 core sections: work area and client preparation (15 minutes), thermal curling (10), haircutting with razor and shears (35), work area and new client preparation (15), chemical waving (20), predisposition and strand test (10), foil highlighting (15), hair color retouch (10), virgin relaxer application (15), and a blood exposure procedure (10). Your state may add blow dry styling or roller placement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the hair design written practical exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a written test about the practical procedures, and your state board decides which NIC exams it requires. The NIC Hair Design Written Practical has 70 items, 60 of them scored, with 90 minutes allowed, and it asks about the same 10 practical sections, such as the order of steps, safe tool use, and where used items go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need to bring to the hair design practical exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You bring your own closeable kit with clean, disinfected supplies labeled in English. NIC lists universal supplies as hand sanitizer, disinfectant, a first aid kit, and three containers labeled for items to be disinfected, soiled linens, and trash. The disinfectant must be EPA-registered wipes that are bactericidal, fungicidal, and virucidal, since sprays and aerosols are not allowed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What books is the hair design exam based on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIC lists Milady Standard Cosmetology and Foundations (14th edition) and Pivot Point Fundamentals: Cosmetology (2nd edition) as its standard references, with the earlier editions of both and Salon Fundamentals Cosmetology as supplements."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The Hair Designer Study Guide",
+      "description": "Free hair design license practice test online: 300 NIC-style hair designer theory and practical questions with explanations. Instant feedback, no signup.",
+      "url": "https://quizbuffet.com/hair-design/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/hair-design.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/hair-design/"
+      }
     }
   ]
 }
@@ -175,126 +329,134 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Hair Designer License</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #14</div>
-      <h1 class="cs-hero-title">Hair Designer License</h1>
-      <p class="cs-hero-meta"><strong>Hair Designer</strong> · State Boards · Beauty</p>
-      <p class="cs-hero-tagline">Cutting and styling specialty without chemical services</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>Hair Designer</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="hair-design">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Hair Designer License (Hair Designer)">
-        <input type="hidden" name="cert_slug" value="hair-design">
-        <input type="hidden" name="cert_name" value="Hair Designer License">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Hair%20Designer%20License%20(Hair%20Designer)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Hair Designer covers hair cutting, blow-out, thermal styling, and braiding without chemical services. Reduced hour requirements compared to full Cosmetology, often used as a stepping stone or specialization.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=State%20Boards%20Hair%20Designer%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official State Boards exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DHair%2520Designer%2520Hair%2520Designer%2520License" rel="sponsored noopener" target="_blank" data-cs-out="udemy">Hair Designer courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=Hair%20Designer%20Hair%20Designer%20License%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">Hair Designer study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=Hair%20Designer%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Hair Designer License</nav>
+      <h1>Hair Designer License Practice Test and Practice Exam Questions</h1>
+      <p>Free Hair Designer License practice test with <strong>300+ exam-style questions</strong> across 2 domains, organized like the real Hair Designer exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Hair Designer (also called hair design or hairstylist) is a hair-only license: it covers hair cutting, blow-drying, thermal styling, braiding, wigs and hair additions, hair color, chemical waving, and relaxing, without the skin care and nail services of a full Cosmetology license. Each state sets its own training hours and decides whether it offers this license. NIC (National-Interstate Council of State Boards of Cosmetology) publishes the National Hair Design examinations that state boards can use. The theory exam covers two areas: Scientific Concepts (infection control and safety, blood exposure procedures, OSHA and EPA requirements, hair and scalp anatomy and disorders, muscles, nerves and circulation of the head, basic chemistry, and the pH scale) and Hair Care and Services (client consultation and preliminary tests, tools and their safe use, shampooing, scalp treatments and draping, haircutting, wet, thermal and natural styling, wigs and hair additions, design principles, hair color, relaxers, and chemical waving). Where a state requires it, a practical or written practical exam tests the same services as timed, step-by-step procedures.</p>
+      <p><em>NIC National Hair Design Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 45%, Hair Care and Services 55% · State-specific passing score</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>110 (100 weighted)</td></tr>
+          <tr><th scope="row">Time limit</th><td>90 minutes</td></tr>
+          <tr><th scope="row">Delivery</th><td>Written theory exam given by your state board or its testing vendor; a practical or written practical exam where the state requires one</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://nictesting.org/examination-information/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/hair-design/scientific-concepts/"><strong>1.0 Scientific Concepts</strong>, 135 questions (45% of exam)</a></li>
+          <li><a href="/hair-design/hair-care-and-services/"><strong>2.0 Hair Care and Services</strong>, 165 questions (55% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while Hair Designer is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cosmetology-license/" data-cs-out="related">
-            <div class="cs-related-name">Cosmetology License</div>
-            <div class="cs-related-meta">Cosmetology · State Boards</div>
-          </a>
-        
-          <a class="cs-related-card" href="/micropigmentation/" data-cs-out="related">
-            <div class="cs-related-name">Advanced Practice Micropigmentation</div>
-            <div class="cs-related-meta">Micropigmentation · NIC</div>
-          </a>
-        
-          <a class="cs-related-card" href="/barber-license/" data-cs-out="related">
-            <div class="cs-related-name">Barber License</div>
-            <div class="cs-related-meta">Barber · State Boards</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "hair-design";
-        var code = "Hair Designer";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Hair Designer License" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DHair%2520Designer%2520Hair%2520Designer%2520License" rel="nofollow sponsored">Hair Designer License courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=milady+standard+cosmetology&amp;tag=0003aa-20" rel="nofollow sponsored">Shop Milady Standard Cosmetology Textbooks on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Hair Designer License practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published Hair Designer objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The Hair Designer Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Hair Designer License</p>
+      </header>
+
+      <h3 id="hair-design-why-it-matters">Why Hair Designer matters in 2026</h3>
+      <p>Hair Designer License is one of the most recognized credentials issued by State Boards, and 2026 hiring data continues to show Hair Designer on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 2 distinct exam domains, with the largest weight on Hair Care and Services. For candidates competing in the State Boards ecosystem, Hair Designer is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="hair-design-who-should-take">Who should take Hair Designer</h3>
+      <p>Hair Designer is most useful for professionals working in or moving toward the State Boards ecosystem. In short: Hair-only license: cutting, styling, color, and chemical texture services. If you are early in your career, Hair Designer is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="hair-design-exam-structure">Exam structure and difficulty</h3>
+      <p>The Hair Designer License exam is organized into 2 domains, each weighted by the official State Boards exam guide. The heaviest weighting is Hair Care and Services at <strong>55% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Scientific Concepts at 45%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: NIC National Hair Design Theory exam · 110 items (100 weighted) · 90 minutes · Scientific Concepts 45%, Hair Care and Services 55% · State-specific passing score. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="hair-design-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for Hair Designer:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official State Boards exam guide for Hair Designer and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="hair-design-career">Career outcomes and salary</h3>
+      <p>Holders of Hair Designer in the US currently see compensation in the range of <strong>$30k to $69k</strong> per year, with median around <strong>$44k</strong>. Cut/style specialty, no chemicals Salary varies by region, employer size, and complementary skills, but the Hair Designer credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: ZipRecruiter, BLS, 2026.</span></p>
+
+      <h3 id="hair-design-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill Hair Designer candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Hair Care and Services. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">Hair Designer questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the hair design license exam?</h3>
+          <p>The NIC National Hair Design Theory exam has two areas. Scientific Concepts (45%) covers infection control and safety, blood exposure procedures, OSHA and EPA requirements, hair and scalp anatomy and disorders, and basic chemistry including the pH scale. Hair Care and Services (55%) covers client consultation, tools, shampooing and scalp care, draping, haircutting, styling, wigs and hair additions, hair color, relaxers, and chemical waving.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the hair design theory exam?</h3>
+          <p>There are 110 items, and 100 of them count toward your score. You get 90 minutes.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score for the hair design exam?</h3>
+          <p>NIC does not print one in its candidate bulletins. Your state board sets the passing score, so check with the board or its testing vendor.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does the hair design exam include chemical services?</h3>
+          <p>Yes. The NIC outline includes hair color, lightening, chemical relaxing, and chemical waving, and the practical exam has sections for chemical waving, a predisposition and strand test, foil highlighting, a color retouch, and a virgin relaxer application. It does not cover skin care or nail services.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is on the hair design practical exam?</h3>
+          <p>The NIC practical has 10 core sections: work area and client preparation (15 minutes), thermal curling (10), haircutting with razor and shears (35), work area and new client preparation (15), chemical waving (20), predisposition and strand test (10), foil highlighting (15), hair color retouch (10), virgin relaxer application (15), and a blood exposure procedure (10). Your state may add blow dry styling or roller placement.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the hair design written practical exam?</h3>
+          <p>It is a written test about the practical procedures, and your state board decides which NIC exams it requires. The NIC Hair Design Written Practical has 70 items, 60 of them scored, with 90 minutes allowed, and it asks about the same 10 practical sections, such as the order of steps, safe tool use, and where used items go.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What do you need to bring to the hair design practical exam?</h3>
+          <p>You bring your own closeable kit with clean, disinfected supplies labeled in English. NIC lists universal supplies as hand sanitizer, disinfectant, a first aid kit, and three containers labeled for items to be disinfected, soiled linens, and trash. The disinfectant must be EPA-registered wipes that are bactericidal, fungicidal, and virucidal, since sprays and aerosols are not allowed.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What books is the hair design exam based on?</h3>
+          <p>NIC lists Milady Standard Cosmetology and Foundations (14th edition) and Pivot Point Fundamentals: Cosmetology (2nd edition) as its standard references, with the earlier editions of both and Salon Fundamentals Cosmetology as supplements.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cosmetology-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Cosmetology License</div>
+            <div class="cert-related-code">Cosmetology</div>
+            <div class="cert-related-tag">State-licensed credential for hair, skin, and nail services</div>
+          </a>
+          <a class="cert-related-card" href="/micropigmentation/">
+            <div class="cert-related-vendor">NIC</div>
+            <div class="cert-related-name">Advanced Practice Micropigmentation</div>
+            <div class="cert-related-code">Micropigmentation</div>
+            <div class="cert-related-tag">NIC national theory exam for permanent makeup, paramedical, and cosmetic tattoo procedures</div>
+          </a>
+          <a class="cert-related-card" href="/barber-license/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Barber License</div>
+            <div class="cert-related-code">Barber</div>
+            <div class="cert-related-tag">State-licensed credential for haircutting, shaving, and chemical hair services</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-15">Published: December 15, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

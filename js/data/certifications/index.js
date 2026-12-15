@@ -4814,5 +4814,27 @@ export const certifications = [
         "weight": 15
       }
     ]
+  },
+  {
+    "slug": "hair-design",
+    "name": "Hair Designer License",
+    "code": "Hair Designer",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Hair-only license: cutting, styling, color, and chemical texture services",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 45
+      },
+      {
+        "slug": "hair-care-and-services",
+        "name": "Hair Care and Services",
+        "number": "2.0",
+        "weight": 55
+      }
+    ]
   }
 ];

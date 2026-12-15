@@ -6,11 +6,11 @@ export const cert = {
   seoDescription: 'Free ear piercing license practice test: 100 NIC-style theory questions on infection control, ear anatomy, jewelry, piercing steps, and aftercare. No signup.',
   code: 'Ear Piercing',
   vendor: 'State Boards',
-  category: 'Body Art',
+  category: 'Beauty',
   tagline: 'Limited license for ear-only piercing',
-  about: 'Ear Piercing licenses authorize ear-lobe (and sometimes cartilage) piercing in salons, mall kiosks, and retail. Lower training hours than full Body Piercing because of the limited scope. Required in many states even at retail jewelry stores. States that test it can use the NIC (National-Interstate Council of State Boards of Cosmetology) National Ear Piercing Theory Examination, a 60-item (50 weighted), 60-minute written exam with no practical section. Its outline has two domains: Scientific Concepts (microbiology, levels and methods of infection control, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, basic anatomy, the skin and glands of the ear, conditions and disorders, and jewelry materials, 55%) and Piercing Procedures and Services (consultation, informed consent and records, contraindications, outcomes and complications, tools and jewelry, workstation setup, skin preparation, marking, piercing and jewelry insertion, jewelry changes and stretching, and aftercare, 45%).',
+  about: 'Ear Piercing licenses authorize ear-lobe (and sometimes cartilage) piercing in salons, mall kiosks, and retail. The scope is narrower than a full Body Piercing license, and whether a license is required, and for which settings, is set by each state. States that test it can use the NIC (National-Interstate Council of State Boards of Cosmetology) National Ear Piercing Theory Examination, a 60-item (50 weighted), 60-minute theory exam. Its outline has two domains: Scientific Concepts (microbiology, levels and methods of infection control, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, basic anatomy, the skin and glands of the ear, conditions and disorders, and jewelry materials, 55%) and Piercing Procedures and Services (consultation, informed consent and records, contraindications, outcomes and complications, tools and jewelry, workstation setup, skin preparation, marking, piercing and jewelry insertion, jewelry changes and stretching, and aftercare, 45%).',
   details: 'NIC National Ear Piercing Theory exam · 60 items (50 weighted) · 60 minutes · Scientific Concepts 55%, Piercing Procedures and Services 45% · State-specific passing score',
-  exam: { questions: '60 (50 weighted)', minutes: 60, delivery: 'Written theory exam in a proctored testing environment (no practical section)', source: 'https://www.nictesting.org/' },
+  exam: { questions: '60 (50 weighted)', minutes: 60, delivery: 'Administered in a testing environment', source: 'https://www.nictesting.org/' },
   faq: [
     { q: 'What is on the ear piercing license exam?',
       a: 'The NIC National Ear Piercing Theory Examination has two domains. Scientific Concepts (55%) covers microbiology, infection control, Standard Precautions, blood exposure and needle stick procedures, first aid, Safety Data Sheets, anatomy, the skin of the ear, disorders, and jewelry materials. Piercing Procedures and Services (45%) covers consultation, consent and records, contraindications, complications, tools and jewelry, the piercing steps, jewelry changes and stretching, and aftercare.' },
@@ -21,7 +21,7 @@ export const cert = {
     { q: 'What is the passing score for the ear piercing exam?',
       a: 'The NIC bulletin does not print one. Your state board sets the passing score, so check with the board or the exam provider in your state.' },
     { q: 'Is there a practical exam for the ear piercing license?',
-      a: 'NIC publishes only a theory examination for ear piercing. Your state may still add its own training, apprenticeship, or inspection requirements, so confirm with your state board.' },
+      a: 'The NIC bulletin this practice test follows covers the National Ear Piercing Theory Examination only and does not describe a practical section. Your state may still add its own practical, training, apprenticeship, or inspection requirements, so confirm with your state board.' },
     { q: 'What books is the ear piercing exam based on?',
       a: 'NIC lists Milady Standard Advanced Esthetics Fundamentals and Milady Foundations as standard references. The supplemental references are the APP Procedure Manual, the NEHA Body Art Model Code and its Annex, and The Piercing Bible by Elayne Angel.' },
     { q: 'What can you bring into the ear piercing exam room?',
@@ -34,7 +34,7 @@ export const cert = {
   ],
   officialSources: [
     { label: 'NIC (nictesting.org)',     url: 'https://www.nictesting.org/' },
-    { label: 'Prov CIB Selection App',   url: 'https://apps.provexam.online/sample-apps/cib_selection_app/' },
+    { label: 'Association of Professional Piercers', url: 'https://safepiercing.org/' },
     { label: 'NEHA Body Art Model Code', url: 'https://www.neha.org/body-art-model-code' },
   ],
   domains: [

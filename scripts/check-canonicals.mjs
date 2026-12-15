@@ -17,6 +17,14 @@
 // cert metadata), so the audit catches orphaned or stale generated files
 // too, not just the pages the data layer currently expects.
 //
+// SPA route shells (<slug>/<domain>/quiz/, <slug>/mix/, progress/: build-seo's
+// buildSpaShellHtml, marked <html data-shell="1">) are the one deliberate exception to
+// rule 2. They are checked by their own rule instead, not skipped: a shell must be
+// noindex, carry exactly one canonical, and that canonical must be its parent page
+// (quiz -> the domain page, mix -> the cert page; progress -> itself), which must exist
+// and must not be a shell. A page without the marker never gets this treatment, and a
+// shell that loses its noindex is reported, so the rule for real pages is not weakened.
+//
 // Usage: node scripts/check-canonicals.mjs
 // Exit code 0 if clean, 1 if any finding was reported.
 
@@ -65,7 +73,20 @@ for (const top of listDirs(ROOT)) {
     const subDir = join(topDir, sub);
     if (!hasIndexHtml(subDir)) continue;
     pages.push({ relPath: join(top, sub, 'index.html'), type: 'domain' });
+    // One level deeper only the quiz route shell exists.
+    if (hasIndexHtml(join(subDir, 'quiz'))) pages.push({ relPath: join(top, sub, 'quiz', 'index.html'), type: 'domain' });
   }
+}
+
+const SHELL_RE = /<html\b[^>]*\bdata-shell="1"/i;
+const NOINDEX_RE = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i;
+
+// Where a shell's canonical must point: the page one level up, except progress (itself).
+function shellParentUrl(relPath) {
+  const segments = relPath.split(sep);
+  segments.pop();
+  if (segments.length > 1) segments.pop();
+  return `${SITE}/${segments.join('/')}/`;
 }
 
 pages.sort((a, b) => a.relPath.localeCompare(b.relPath));
@@ -93,7 +114,23 @@ for (const page of pages) {
   const absPath = join(ROOT, page.relPath);
   const html = readFileSync(absPath, 'utf8');
   const tags = html.match(CANONICAL_TAG_RE) || [];
-  const expected = expectedUrl(page.relPath);
+  const isShell = SHELL_RE.test(html);
+  if (isShell) page.type = 'shell';
+  const expected = isShell ? shellParentUrl(page.relPath) : expectedUrl(page.relPath);
+  if (isShell) {
+    if (!NOINDEX_RE.test(html)) {
+      addFinding('critical', page.relPath, 'SPA route shell is not noindex (a shell with a canonical to another page must stay out of the index)', null);
+    }
+    const parentRel = join(...expected.slice(SITE.length + 1).split('/').filter(Boolean), 'index.html');
+    if (expected !== expectedUrl(page.relPath)) {
+      let parentHtml = null;
+      try { parentHtml = readFileSync(join(ROOT, parentRel), 'utf8'); } catch {}
+      if (parentHtml === null) addFinding('critical', page.relPath, `SPA route shell has no parent page at ${parentRel}`, null);
+      else if (SHELL_RE.test(parentHtml)) addFinding('critical', page.relPath, `SPA route shell's parent ${parentRel} is itself a shell`, null);
+    }
+  } else if (page.relPath.split(sep).length > 3) {
+    addFinding('high', page.relPath, 'Page at quiz-route depth is not a SPA route shell (missing data-shell="1")', null);
+  }
 
   if (tags.length === 0) {
     addFinding('critical', page.relPath, 'No <link rel="canonical"> tag found (expected exactly one)', null);
@@ -134,9 +171,13 @@ for (const page of pages) {
 
     // Self-referential exact-match check.
     if (href !== expected) {
-      addFinding('high', page.relPath, `Canonical is not self-referential, expected "${expected}" but found "${href}"`, href);
+      addFinding('high', page.relPath, isShell
+        ? `SPA route shell canonical must be its parent page, expected "${expected}" but found "${href}"`
+        : `Canonical is not self-referential, expected "${expected}" but found "${href}"`, href);
     }
 
+    // A shell pointing at its parent is not a second owner of that URL.
+    if (isShell && href !== expectedUrl(page.relPath)) continue;
     // Track for cross-page collision detection.
     if (!canonicalOwners.has(href)) canonicalOwners.set(href, []);
     canonicalOwners.get(href).push(page.relPath);
@@ -156,11 +197,11 @@ for (const [url, owners] of canonicalOwners) {
 const severityRank = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 findings.sort((a, b) => severityRank[a.severity] - severityRank[b.severity]);
 
-console.log(`Checked ${pages.length} generated pages (${pages.filter(p => p.type === 'cert').length} cert landing + ${pages.filter(p => p.type === 'domain').length} domain quiz pages).`);
+console.log(`Checked ${pages.length} generated pages (${pages.filter(p => p.type === 'cert').length} cert landing + ${pages.filter(p => p.type === 'domain').length} domain quiz pages + ${pages.filter(p => p.type === 'shell').length} noindex SPA route shells).`);
 console.log(`Distinct canonical URLs declared: ${canonicalOwners.size}`);
 
 if (findings.length === 0) {
-  console.log(`\nAll ${pages.length} pages: exactly one canonical tag, self-referential, unique, and consistent with https://quizbuffet.com/ (matches robots.txt / sitemap.xml). No issues found.`);
+  console.log(`\nAll ${pages.length} pages: exactly one canonical tag, self-referential (shells: noindex, canonical to their parent page), unique, and consistent with https://quizbuffet.com/ (matches robots.txt / sitemap.xml). No issues found.`);
   process.exit(0);
 }
 

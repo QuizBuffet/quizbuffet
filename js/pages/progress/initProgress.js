@@ -3,9 +3,10 @@ import { renderStorageView } from './renderStorageView.js';
 import { renderResetButtons } from './renderResetButtons.js';
 import { renderCertRadars } from './renderCertRadars.js';
 import { setMeta } from '../../components/meta/setMeta.js';
+import { t } from '../../i18n/t.js';
 
 export function init() {
-  setMeta('Your Progress', 'Track your quiz scores and progress across all certification domains on QuizBuffet.', { noindex: true });
+  setMeta(t('progress.metaTitle'), t('progress.metaDesc'), { noindex: true });
 
   function render() {
     renderStorageStats();

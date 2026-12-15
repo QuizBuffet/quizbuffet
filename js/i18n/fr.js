@@ -245,6 +245,10 @@ export default {
   'domain.weakTitle': 'Points faibles',
   'domain.weakSub': 'Les questions qui vous résistent',
 
+  // Progress page: title and description (js/pages/progress/initProgress.js and the /progress/ shell in build-seo)
+  'progress.metaTitle': 'Votre progression',
+  'progress.metaDesc': 'Suivez vos scores aux quiz et votre progression dans tous les domaines de certification sur QuizBuffet.',
+
   // Quiz
   'quiz.noDomain': 'Aucun domaine sélectionné.',
   'quiz.mixName': '{name}\u202f: quiz mixte',

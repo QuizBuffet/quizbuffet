@@ -14,6 +14,11 @@
 //   - <slug>/<domain-slug>/index.html for every domain of every live cert
 //   - <slug>/index.html            for every entry in data/coming-soon.json
 //
+// The noindex SPA route shells (<slug>/<domain>/quiz/, <slug>/mix/, progress/) are not
+// in this set on purpose: they are not indexable, so their titles cannot compete. Any
+// expected page that turns out to be a shell (data-shell="1") is reported as an error,
+// since it would mean a real page was overwritten by one.
+//
 // Run: node scripts/check-seo-duplicates.mjs
 // Exit code 0 if no exact duplicates, 1 if any exact duplicates found.
 
@@ -96,6 +101,11 @@ for (const p of pages) {
     continue;
   }
   const html = readFileSync(p.filePath, 'utf8');
+  if (/<html\b[^>]*\bdata-shell="1"/i.test(html)) {
+    missing++;
+    console.error(`  ! expected a real page but found a noindex SPA route shell: ${p.filePath}`);
+    continue;
+  }
   const title = extractTitle(html);
   const description = extractDescription(html) ? decodeEntities(extractDescription(html)) : null;
   records.push({ ...p, title, description });

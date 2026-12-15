@@ -29,6 +29,33 @@ function gitDate(relPath) {
   } catch { return TODAY; }
 }
 
+// SPA route shells (build-seo's buildSpaShellHtml): the quiz, mixed-quiz and progress routes
+// get a real file so a shared link carries the parent page's card instead of a 404. Each must
+// be noindex, canonical to its parent, use the parent's exact og:image, and stay unlisted.
+const LISTINGS = ['sitemap.xml', 'feed.xml', 'llms.txt', 'llms-full.txt']
+  .map(f => { try { return [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]; } catch { return [f, '']; } });
+const metaOf = (html, re) => (html.match(re) || [])[1] || '';
+const ogImageOf = html => metaOf(html, /property="og:image"\s+content="([^"]+)"/);
+function auditShell(rel, canonical, parentHtml) {
+  const file = path.join(ROOT, rel, 'index.html');
+  if (!fs.existsSync(file)) { failures.push(`${rel}: no SPA route shell (a shared link to it would 404 with no card)`); return; }
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/<html\b[^>]*\bdata-shell="1"/.test(html)) failures.push(`${rel}/index.html: not marked data-shell="1"`);
+  if (!/name="robots" content="noindex,follow"/.test(html)) failures.push(`${rel}/index.html: shell is not noindex,follow`);
+  if (metaOf(html, /rel="canonical" href="([^"]+)"/) !== canonical) failures.push(`${rel}/index.html: canonical is not ${canonical}`);
+  const img = ogImageOf(html);
+  if (!img || (parentHtml !== null && img !== ogImageOf(parentHtml))) failures.push(`${rel}/index.html: og:image differs from the parent page's card`);
+  if (img !== metaOf(html, /name="twitter:image"\s+content="([^"]+)"/)) failures.push(`${rel}/index.html: twitter:image differs from og:image`);
+  if (img && !fs.existsSync(path.join(ROOT, img.replace('https://quizbuffet.com/', '')))) failures.push(`${rel}/index.html: og:image file missing (${img})`);
+  if (!/<div id="app"><\/div>/.test(html) || !/src="\/js\/app\.js"/.test(html)) failures.push(`${rel}/index.html: shell has no #app mount or app.js`);
+  if (/id="seo-static"/.test(html)) failures.push(`${rel}/index.html: shell must not carry #seo-static`);
+  if (DASH_RE.test(html)) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
+  for (const [name, text] of LISTINGS) {
+    if (text.includes(`quizbuffet.com/${rel}/`)) failures.push(`${name}: lists the noindex shell /${rel}/`);
+  }
+}
+let shellsAudited = 0;
+
 const CERTS_DIR = path.join(ROOT, 'js', 'data', 'certifications');
 const { order } = await import(pathToFileURL(path.join(CERTS_DIR, '_manifest.js')).href);
 const certifications = await Promise.all(
@@ -65,6 +92,8 @@ for (const cert of certifications) {
   // 5. Em-dash in generated HTML (cert page).
   if (DASH_RE.test(certHtml)) failures.push(`${cert.slug}/index.html: contains an em-dash or en-dash`);
 
+  auditShell(`${cert.slug}/mix`, `https://quizbuffet.com/${cert.slug}/`, certHtml); shellsAudited++;
+
   // 6. dateModified === TODAY when the underlying source is actually older (stale-freshness regression).
   // Same source as build-seo's cert dateModified: the later of the question data and the metadata.
   const certJsPath = `js/data/certifications/${cert.slug}.js`;
@@ -86,6 +115,8 @@ for (const cert of certifications) {
 
     if (DASH_RE.test(domHtml)) failures.push(`${cert.slug}/${dom.slug}/index.html: contains an em-dash or en-dash`);
 
+    auditShell(`${cert.slug}/${dom.slug}/quiz`, `https://quizbuffet.com/${cert.slug}/${dom.slug}/`, domHtml); shellsAudited++;
+
     const domJsonPath = `data/certifications/${cert.slug}/${dom.slug}.json`;
     const realDomDate = gitDate(domJsonPath);
     const domDateMods = [...domHtml.matchAll(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]);
@@ -95,7 +126,9 @@ for (const cert of certifications) {
   }
 }
 
-console.log(`Audited ${certifications.length} live certs.\n`);
+auditShell('progress', 'https://quizbuffet.com/progress/', null); shellsAudited++;
+
+console.log(`Audited ${certifications.length} live certs and ${shellsAudited} noindex SPA route shells.\n`);
 
 if (warnings.length) {
   console.log(`=== ${warnings.length} warning(s) (known content gaps, out of scope per TODO.md; not build-blocking) ===`);

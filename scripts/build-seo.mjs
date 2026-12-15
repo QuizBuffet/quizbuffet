@@ -1182,6 +1182,136 @@ ${JSON.stringify(jsonLd, null, 2)}
 `;
 }
 
+// ---------------------------------------------------------------------------
+// SPA route shells (share previews). The quiz routes (/<slug>/<domain>/quiz/, /<slug>/mix/)
+// and /progress/ are SPA-only: without a real file GitHub Pages answers them with 404.html
+// (HTTP 404, no og tags), so a link copied from the address bar mid-quiz shares with no card.
+// Each shell is a small static page: head with the parent page's OG card, noindex, a
+// canonical to the parent (quiz) or to itself (progress), and an empty #app the SPA boots
+// into. <html data-shell="1"> tells keepStaticHead() to leave this head alone on first load
+// and tells the check scripts the non-self canonical is on purpose. Never listed in
+// sitemap.xml, feed.xml or the llms files. No #seo-static, so no html.js class either.
+// ---------------------------------------------------------------------------
+const dedupeParens = s => String(s).replace(/\(([^)]+)\)\s*\(\1\)/g, '($1)');
+function buildSpaShellHtml({ cert = null, url, canonical, title, desc, ogImage, ogAlt }) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const full = /QuizBuffet/.test(title) ? dedupeParens(title) : `${dedupeParens(title)} | QuizBuffet`;
+  desc = dedupeParens(desc);
+  return `<!DOCTYPE html>
+<html lang="${htmlLangFor(cert)}" data-shell="1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${htmlEscape(full)}</title>
+  <meta name="description" content="${htmlEscape(desc)}">
+  <link rel="canonical" href="${canonical}">
+  <meta name="robots" content="noindex,follow">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="${htmlEscape(full)}">
+  <meta property="og:description" content="${htmlEscape(desc)}">
+  <meta property="og:image"       content="${ogImage}">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:image:alt"    content="${htmlEscape(ogAlt)}">
+  <meta property="og:url"         content="${url}">
+  <meta property="og:locale"      content="${ogLocale(certLang(cert), cert?.country)}">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="${htmlEscape(full)}">
+  <meta name="twitter:description" content="${htmlEscape(desc)}">
+  <meta name="twitter:image"       content="${ogImage}">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="theme-color" content="#333333">
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  ${buildConsentGtagBlock()}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <link rel="stylesheet" href="/css/style.min.css">
+  <style>
+    #app{min-height:100vh}
+    #nav{min-height:88px}
+    @media (max-width:720px){#nav{min-height:140px}}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">${T('seo.skip')}</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      ${T('seo.noscript')}
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
+  <main id="main-content">
+    <div id="app"></div>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
+`;
+}
+
+// /<slug>/<domain>/quiz/: same title and description the SPA sets on this route
+// (quiz.metaTitle / quiz.metaDesc), the domain page's card, canonical to the domain page.
+function buildDomainQuizShellHtml(cert, domain, count) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  const vars = { domain: domain.name, name: cert.name, code: cert.code, count: numFor(cert, count) };
+  return buildSpaShellHtml({
+    cert,
+    url: `${SITE}/${cert.slug}/${domain.slug}/quiz/`,
+    canonical: `${SITE}/${cert.slug}/${domain.slug}/`,
+    title: T('quiz.metaTitle', vars),
+    desc: count > 0 ? T('quiz.metaDesc', vars) : T('quiz.mixMetaDesc', { name: cert.name }),
+    ogImage: `${SITE}/icons/og/${cert.slug}-${domain.slug}.png`,
+    ogAlt: `${cert.name}: ${domain.name}`,
+  });
+}
+
+// /<slug>/mix/: the cert-wide mixed quiz, the cert page's card, canonical to the cert page.
+function buildMixQuizShellHtml(cert) {
+  const T = (key, vars) => t(key, vars, certLang(cert));
+  return buildSpaShellHtml({
+    cert,
+    url: `${SITE}/${cert.slug}/mix/`,
+    canonical: `${SITE}/${cert.slug}/`,
+    title: T('quiz.mixName', { name: cert.name }),
+    desc: T('quiz.mixMetaDesc', { name: cert.name }),
+    ogImage: `${SITE}/icons/og/${cert.slug}.png`,
+    ogAlt: cert.name,
+  });
+}
+
+// /progress/: per-browser page with no parent that says the same thing, so the canonical is
+// its own URL (noindex keeps it out of the index); the site card.
+function buildProgressShellHtml() {
+  return buildSpaShellHtml({
+    url: `${SITE}/progress/`,
+    canonical: `${SITE}/progress/`,
+    title: t('progress.metaTitle', {}, 'en'),
+    desc: t('progress.metaDesc', {}, 'en'),
+    ogImage: `${SITE}/icons/og/site.png`,
+    ogAlt: 'QuizBuffet',
+  });
+}
+
 function buildComingSoonOgSvg(cert) {
   const bg = '#444444';
   // Several coming-soon names run long ("Electrician License (Apprentice / Journeyman /
@@ -2153,6 +2283,7 @@ const perCertCounts = {};
 const perDomainCounts = {};
 let grandTotal = 0;
 let domainGenerated = 0;
+let shellGenerated = 0;
 for (const cert of certifications) {
   const dir = path.join(ROOT, cert.slug);
   fs.mkdirSync(dir, { recursive: true });
@@ -2170,7 +2301,14 @@ for (const cert of certifications) {
     writeClean(path.join(domDir, 'index.html'), await buildDomainHtml(cert, dom, qs));
     await writeOgImage(path.join(ROOT, 'icons', 'og', `${cert.slug}-${dom.slug}.svg`), buildDomainOgSvg(cert, dom));
     domainGenerated++;
+    fs.mkdirSync(path.join(domDir, 'quiz'), { recursive: true });
+    writeClean(path.join(domDir, 'quiz', 'index.html'), buildDomainQuizShellHtml(cert, dom, qs.length));
+    shellGenerated++;
   }
+  if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
+  fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
+  writeClean(path.join(dir, 'mix', 'index.html'), buildMixQuizShellHtml(cert));
+  shellGenerated++;
   perCertCounts[cert.slug] = n;
   perDomainCounts[cert.slug] = domMap;
   grandTotal += n;
@@ -2178,6 +2316,10 @@ for (const cert of certifications) {
   generated++;
 }
 console.log(`  ✓ ${domainGenerated} domain pages generated`);
+fs.mkdirSync(path.join(ROOT, 'progress'), { recursive: true });
+writeClean(path.join(ROOT, 'progress', 'index.html'), buildProgressShellHtml());
+shellGenerated++;
+console.log(`  ✓ ${shellGenerated} noindex SPA route shells (domain quiz, mixed quiz, progress)`);
 
 const comingSoon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'coming-soon.json'), 'utf8'));
 let csGenerated = 0;

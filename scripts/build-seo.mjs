@@ -46,6 +46,10 @@ const htmlLangFor = cert => (isEnCert(cert) ? 'en' : certLocale(cert));
 const inLanguageFor = cert => (isEnCert(cert) ? 'en-US' : certLocale(cert));
 const ogLocaleMeta = cert => (isEnCert(cert) ? '' : `\n  <meta property="og:locale"      content="${ogLocale(certLang(cert), cert.country)}">`);
 // Single-quoted JS string literal for the inline coming-soon script (same escaping as before).
+// cert.bankWeights: the domain weights are each section's share of our question bank, not an
+// official exam weighting (the weights stay in the metadata for check:weights), so pages take
+// the existing no-weight wording instead of "X% of the exam".
+const examWeight = (cert, d) => (cert.bankWeights ? 0 : d.weight);
 const jsStr = s => `'${String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n')}'`;
 for (const lang of new Set(certifications.map(certLang))) {
   if (lang !== 'en' && !(await loadLang(lang))) throw new Error(`No dictionary js/i18n/${lang}.js`);
@@ -498,32 +502,36 @@ function buildCertGuideHtml(cert) {
   const slug = cert.slug;
   const T = (key, vars) => t(key, vars, certLang(cert));
   const code = htmlEscape(cert.code);
+  // A heading set in cert.guide (title, subtitle, whyTitle, whoTitle, examTitle, planTitle,
+  // careerTitle, pitfallsTitle) replaces the certification-worded default, for banks that are
+  // not a professional credential (a civics test has no "career outcomes and salary").
+  const H = (key, vars) => (cert.guide?.[key] ? htmlEscape(cert.guide[key]) : T(`guide.${key}`, vars));
   return `
     <section class="cert-guide">
       <header class="cert-guide-header">
-        <h2 class="cert-section-title">${T('guide.title', { code })}</h2>
-        <p class="cert-guide-subtitle">${T('guide.subtitle', { name: htmlEscape(cert.name) })}</p>
+        <h2 class="cert-section-title">${H('title', { code })}</h2>
+        <p class="cert-guide-subtitle">${H('subtitle', { name: htmlEscape(cert.name) })}</p>
       </header>
 
-      <h3 id="${slug}-why-it-matters">${T('guide.whyTitle', { code, year: new Date().getFullYear() })}</h3>
+      <h3 id="${slug}-why-it-matters">${H('whyTitle', { code, year: new Date().getFullYear() })}</h3>
       <p>${s.whyItMatters}</p>
 
-      <h3 id="${slug}-who-should-take">${T('guide.whoTitle', { code })}</h3>
+      <h3 id="${slug}-who-should-take">${H('whoTitle', { code })}</h3>
       <p>${s.whoShouldTake}</p>
 
-      <h3 id="${slug}-exam-structure">${T('guide.examTitle')}</h3>
+      <h3 id="${slug}-exam-structure">${H('examTitle')}</h3>
       <p>${s.examStructure}</p>
 
-      <h3 id="${slug}-study-plan">${T('guide.planTitle')}</h3>
+      <h3 id="${slug}-study-plan">${H('planTitle')}</h3>
       <p>${s.studyPlan}</p>
       <ol class="cert-guide-steps">
         ${s.studyPlanSteps.map(step => `<li>${step}</li>`).join('\n        ')}
       </ol>
 
-      <h3 id="${slug}-career">${T('guide.careerTitle')}</h3>
+      <h3 id="${slug}-career">${H('careerTitle')}</h3>
       <p>${s.career}</p>
 
-      <h3 id="${slug}-pitfalls">${T('guide.pitfallsTitle')}</h3>
+      <h3 id="${slug}-pitfalls">${H('pitfallsTitle')}</h3>
       <p>${s.pitfalls}</p>
     </section>`;
 }
@@ -682,8 +690,9 @@ function buildCertHtml(cert) {
   const domainListHtml = domainData.map(d => {
     const num = d.number ? `${d.number} ` : '';
     const name = htmlEscape(num + d.name);
-    const key = d.count && d.weight ? 'seo.cert.domainItemBoth' : d.count ? 'seo.cert.domainItemCount' : d.weight ? 'seo.cert.domainItemWeight' : '';
-    const item = key ? T(key, { name, count: N(d.count), pct: P(d.weight) }) : `<strong>${name}</strong>`;
+    const w = examWeight(cert, d);
+    const key = d.count && w ? 'seo.cert.domainItemBoth' : d.count ? 'seo.cert.domainItemCount' : w ? 'seo.cert.domainItemWeight' : '';
+    const item = key ? T(key, { name, count: N(d.count), pct: P(w) }) : `<strong>${name}</strong>`;
     return `<li><a href="/${cert.slug}/${d.slug}/">${item}</a></li>`;
   }).join('\n          ');
 
@@ -804,7 +813,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
       <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: htmlEscape(cert.code) })}</h1>
-      <p>${T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: htmlEscape(cert.code) })}</p>
+      <p>${cert.seoIntro ? htmlEscape(cert.seoIntro) : T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: htmlEscape(cert.code) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
       ${cert.exam ? `<h2>${T('seo.cert.examTitle')}</h2>
@@ -959,9 +968,10 @@ async function buildDomainHtml(cert, domain, questions) {
   const fullTitle = domain.seoTitle
     ? clipText(domain.seoTitle, 60)
     : (domainTiers.find(s => s.length <= 60) || T('seo.domain.titleFallback', { domain: clipText(domain.name, 54).replace(/[,;:]+$/, '') }));
+  const weight = examWeight(cert, domain);
   const desc = count > 0
-    ? clipText(squash(cert, T(domain.weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), count: N(count) })), 155, certLang(cert))
-    : clipText(squash(cert, T(domain.weight ? 'seo.domain.descSoon' : 'seo.domain.descSoonNoWeight', { code: cert.code, domain: domain.name, pct: P(domain.weight), cert: shortName })), 155, certLang(cert));
+    ? clipText(squash(cert, T(weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(weight), count: N(count) })), 155, certLang(cert))
+    : clipText(squash(cert, T(weight ? 'seo.domain.descSoon' : 'seo.domain.descSoonNoWeight', { code: cert.code, domain: domain.name, pct: P(weight), cert: shortName })), 155, certLang(cert));
 
   // Up to 8 sample questions, mixed difficulty, for static content (G2).
   const sample = pickMixedSample(questions, 8);
@@ -987,7 +997,7 @@ async function buildDomainHtml(cert, domain, questions) {
         'inLanguage': inLanguageFor(cert),
         'dateModified': modified,
         'about': { '@type': 'Thing', 'name': domain.name },
-        'educationalLevel': T('seo.domain.ldLevel'),
+        'educationalLevel': cert.educationalLevel || T('seo.domain.ldLevel'),
         'learningResourceType': T('seo.domain.ldType'),
         'isAccessibleForFree': true,
         'numberOfItems': count,
@@ -1163,7 +1173,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       ${cert.domains.length > 1 ? `<nav class="seo-domain-pills" aria-label="${T('seo.domain.pillsAria', { code: htmlEscape(cert.code) })}">
           ${domainPillsHtml}
       </nav>` : ''}
-      <p>${T(domain.weight ? 'seo.domain.intro' : 'seo.domain.introNoWeight', { count: N(count), pct: P(domain.weight), code: htmlEscape(cert.code) })}</p>
+      <p>${T(weight ? 'seo.domain.intro' : 'seo.domain.introNoWeight', { count: N(count), pct: P(weight), code: htmlEscape(cert.code) })}</p>
       <p>${T('seo.domain.partOf', { url: `/${cert.slug}/`, name: htmlEscape(cert.name) })}</p>
       ${sampleHtml ? `<h2>${T('seo.domain.sampleTitle')}</h2>
       ${sampleHtml}` : ''}
@@ -1751,7 +1761,7 @@ function buildLlmsFullTxt(comingSoon) {
     const total = c.domains.reduce((s, d) => s + loadDomainQuestions(c.slug, d.slug).length, 0);
     const domainLines = c.domains.map(d => {
       const count = loadDomainQuestions(c.slug, d.slug).length;
-      return `- ${d.number ? d.number + ' ' : ''}${d.name}${d.weight ? ` (${d.weight}% of exam)` : ''}${count ? `: ${count} questions` : ''}`;
+      return `- ${d.number ? d.number + ' ' : ''}${d.name}${examWeight(c, d) ? ` (${d.weight}% of exam)` : ''}${count ? `: ${count} questions` : ''}`;
     }).join('\n');
     const faq = pickFaqQuestions(c, 6);
     const faqLines = faq.map(f => `**Q: ${f.question}**\nA: ${f.answer}`).join('\n\n');

@@ -1,0 +1,18 @@
+export const services = [
+  { a: 'Infection Control',        d: 'How infections spread, cleaning, disinfection, sterilization, and avoiding cross-contamination' },
+  { a: 'Blood Exposure',           d: 'Steps to follow when a client or the electrologist bleeds during a service' },
+  { a: 'Government Agencies',      d: 'CDC, OSHA, EPA, and FDA roles' },
+  { a: 'Skin Structure',           d: 'Epidermis, dermis, subcutaneous layer, glands, and nerve endings' },
+  { a: 'Hair Structure and Growth', d: 'Follicle, papilla, bulb, matrix, and the anagen, catagen, and telogen phases' },
+  { a: 'Body Systems',             d: 'Nervous, muscular, circulatory, and endocrine systems and how hormones drive hair growth' },
+  { a: 'Skin and Hair Disorders',  d: 'Hirsutism, hypertrichosis, folliculitis, ingrown hairs, and lesions to refer' },
+  { a: 'Basic Electricity',        d: 'Volts, amps, ohms, watts, conductors, insulators, direct and alternating current' },
+  { a: 'Galvanic Electrolysis',    d: 'Direct current that makes lye in the follicle, with the client holding the positive electrode' },
+  { a: 'Thermolysis',              d: 'High-frequency alternating current that destroys the follicle with heat' },
+  { a: 'Blend Method',             d: 'Galvanic and high-frequency current together, so heat speeds up the lye' },
+  { a: 'Consultation',             d: 'Skin and hair analysis, contraindications, hair removal methods compared, and client records' },
+  { a: 'Equipment and Implements', d: 'Epilator, magnification, light, probes, tweezers, gloves, and antiseptic' },
+  { a: 'Probe Insertion',          d: 'Probe size, depth, and angle that follow the direction of hair growth' },
+  { a: 'Cataphoresis and Aftercare', d: 'Positive pole after treatment, home care instructions, and follow-up' },
+  { a: 'Practical Exam Sections',  d: 'Set up, thermolysis, new client set up, blend, galvanic, cataphoresis, and blood exposure' },
+];

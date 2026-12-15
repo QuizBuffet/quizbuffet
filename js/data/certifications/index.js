@@ -4736,5 +4736,83 @@ export const certifications = [
         "weight": 55
       }
     ]
+  },
+  {
+    "slug": "permanent-makeup-license",
+    "name": "Permanent Makeup License",
+    "code": "Permanent Makeup",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Cosmetic-tattoo license for brows, eyeliner, and lips",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 45
+      },
+      {
+        "slug": "permanent-makeup-services",
+        "name": "Permanent Makeup Services",
+        "number": "2.0",
+        "weight": 55
+      }
+    ]
+  },
+  {
+    "slug": "electrology",
+    "name": "Electrology License (Permanent Hair Removal)",
+    "code": "Electrology",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "State license for permanent hair removal with an electric needle",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 45
+      },
+      {
+        "slug": "electrology-services",
+        "name": "Electrology Procedures and Services",
+        "number": "2.0",
+        "weight": 55
+      }
+    ]
+  },
+  {
+    "slug": "barber-styling",
+    "name": "Barber Styling License",
+    "code": "Barber Styling",
+    "vendor": "State Boards",
+    "category": "Beauty",
+    "tagline": "Barber and limited cosmetology hybrid for chemical hair services",
+    "domains": [
+      {
+        "slug": "scientific-concepts",
+        "name": "Scientific Concepts",
+        "number": "1.0",
+        "weight": 35
+      },
+      {
+        "slug": "implements-and-equipment",
+        "name": "Implements and Equipment Used in Barbering",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "hair-care-services",
+        "name": "Hair Care Services",
+        "number": "3.0",
+        "weight": 40
+      },
+      {
+        "slug": "facial-hair-and-skin-care-services",
+        "name": "Facial Hair and Skin Care Services",
+        "number": "4.0",
+        "weight": 15
+      }
+    ]
   }
 ];

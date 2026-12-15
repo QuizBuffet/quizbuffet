@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { toeflJumboHtml } from '../js/components/toefl/toeflJumboHtml.js';
+import { featuredTestHtml } from '../js/components/featuredTest/featuredTestHtml.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
 import { loadLang } from '../js/i18n/loadLang.js';
@@ -2222,6 +2223,10 @@ function updateHomeIndex(certs) {
   }
   // Permanent TOEFL banner: same markup as js/components/toefl/toeflJumboHtml.js (the in-app home).
   html = html.replace(/(<!-- BEGIN toefl-jumbo -->)[\s\S]*?(<!-- END toefl-jumbo -->)/, `$1${toeflJumboHtml()}\n          $2`);
+
+  // Featured-test banner: same markup as the in-app home shell (js/components/featuredTest/);
+  // empty between the markers when js/data/featuredTest.js features nothing.
+  html = html.replace(/(<!-- BEGIN featured-test -->)[\s\S]*?(<!-- END featured-test -->)/, (m, a, b) => `${a}${featuredTestHtml()}\n        ${b}`);
 
   // 3. Static, crawlable cert grid inside #cert-list (S2/E1). The SPA replaces it with the
   // richer card grid on hydrate; the static markup is what Googlebot and no-JS readers get.

@@ -12,6 +12,11 @@ export default {
   'common.comingSoon': 'Coming Soon',
   // Home featured card, bankWeights certs: the percentages are shares of our question bank
   'home.featuredBankTitle': 'Largest practice sections',
+  // Home featured-test banner (js/components/featuredTest/, which test: js/data/featuredTest.js)
+  'home.featuredTest.title': 'U.S. Citizenship Test',
+  'home.featuredTest.sub': 'Practice the 2025 civics test: all 128 official questions, 300 practice questions, free',
+  'home.featuredTest.cta': 'Start practicing',
+  'home.featuredTest.note': 'Not affiliated with USCIS',
   // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
   'country.CD': 'DR Congo',
   'country.US': 'United States',

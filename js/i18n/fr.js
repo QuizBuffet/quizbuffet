@@ -12,6 +12,10 @@ export default {
   'common.weightOfExam': '{pct} de l’examen',
   'common.comingSoon': 'Bientôt disponible',
   'home.featuredBankTitle': 'Sections les plus fournies',
+  'home.featuredTest.title': 'Test de citoyenneté américaine',
+  'home.featuredTest.sub': 'Préparez le test d’éducation civique 2025 : les 128 questions officielles, 300 questions d’entraînement, gratuit',
+  'home.featuredTest.cta': 'Commencer l’entraînement',
+  'home.featuredTest.note': 'Site non affilié à l’USCIS',
   // Country name, alt text of the flag before a cert's name (js/components/flag/flagHTML.js)
   'country.CD': 'RD Congo',
   'country.US': 'États-Unis',

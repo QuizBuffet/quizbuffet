@@ -4337,5 +4337,84 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "exetat-electronique",
+    "name": "EXETAT : Électronique",
+    "code": "EXETAT-ELN",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Électronique de l'Examen d'État en RD Congo : composants, alimentations, amplification, oscillateurs, électronique numérique, radio et télévision",
+    "domains": [
+      {
+        "slug": "composants-et-semi-conducteurs",
+        "name": "Composants et semi-conducteurs",
+        "weight": 20
+      },
+      {
+        "slug": "alimentations-et-amplification",
+        "name": "Alimentations et amplification",
+        "weight": 20
+      },
+      {
+        "slug": "oscillateurs-impulsions-et-mesures",
+        "name": "Oscillateurs, impulsions et mesures",
+        "weight": 20
+      },
+      {
+        "slug": "electronique-numerique",
+        "name": "Électronique numérique",
+        "weight": 20
+      },
+      {
+        "slug": "radio-television-et-applications",
+        "name": "Radio, télévision et applications",
+        "weight": 20
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
+  },
+  {
+    "slug": "exetat-techniques-sociales",
+    "name": "EXETAT : Techniques sociales (option Sociale)",
+    "code": "EXETAT-SS",
+    "vendor": "Ministère de l'Éducation nationale et Nouvelle Citoyenneté (RDC)",
+    "category": "National Exams",
+    "tagline": "Questions d'entraînement pour l'option Techniques sociales de l'Examen d'État en RD Congo : sociologie, psychologie, droit social, économie familiale et travail social",
+    "domains": [
+      {
+        "slug": "sociologie",
+        "number": "1.0",
+        "name": "Sociologie générale et africaine",
+        "weight": 23
+      },
+      {
+        "slug": "psychologie",
+        "number": "2.0",
+        "name": "Psychologie générale, sociale et appliquée",
+        "weight": 20
+      },
+      {
+        "slug": "droit-social",
+        "number": "3.0",
+        "name": "Droit et législation sociale",
+        "weight": 23
+      },
+      {
+        "slug": "economie-familiale-et-hygiene",
+        "number": "4.0",
+        "name": "Économie familiale, hygiène et santé",
+        "weight": 17
+      },
+      {
+        "slug": "travail-social",
+        "number": "5.0",
+        "name": "Travail social et développement communautaire",
+        "weight": 17
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

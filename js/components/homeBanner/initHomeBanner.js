@@ -14,6 +14,11 @@ export function initHomeBanner() {
   const root = document.getElementById('home-banner');
   if (!root) return;
   revealDatedSlides(root);
+  // The slide art only animates while the slot is on screen (css: .hb.is-away pauses it).
+  if (!root.dataset.watched && 'IntersectionObserver' in window) {
+    root.dataset.watched = '1';
+    new IntersectionObserver(entries => root.classList.toggle('is-away', !entries[entries.length - 1].isIntersecting)).observe(root);
+  }
   const track = root.querySelector('.hb-track');
   const dots = root.querySelector('.hb-dots');
   const slides = [...track.children].filter(s => !s.hidden);
@@ -71,6 +76,6 @@ export function initHomeBanner() {
   if (still) return;
   timer = setInterval(() => {
     if (!root.isConnected) return stop();
-    if (!waiting && !document.hidden) go(current + 1);
+    if (!waiting && !document.hidden && !root.classList.contains('is-away')) go(current + 1);
   }, EVERY_MS);
 }

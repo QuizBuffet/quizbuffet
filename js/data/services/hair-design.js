@@ -1,0 +1,18 @@
+export const services = [
+  { a: 'Infection Control',     d: 'How infections spread, cleaning, disinfection, sterilization, and single-use versus multi-use items' },
+  { a: 'Blood Exposure',        d: 'Steps to follow when you or a client bleeds during a service' },
+  { a: 'Government Agencies',   d: 'OSHA and EPA requirements, Safety Data Sheets, and disinfectant labels' },
+  { a: 'Hair and Scalp Structure', d: 'Follicle, papilla, bulb, cuticle, cortex, medulla, and the growth cycle' },
+  { a: 'Hair and Scalp Disorders', d: 'Alopecia, pediculosis, tinea, dandruff, and conditions that prohibit service' },
+  { a: 'Head Anatomy',          d: 'Muscles, joints, nerves, and blood supply of the head' },
+  { a: 'Basic Chemistry',       d: 'Ingredients, chemical reactions, overexposure, and the pH scale' },
+  { a: 'Client Consultation',   d: 'Hair and scalp analysis, contraindications, predisposition and strand tests, and client records' },
+  { a: 'Tools',                 d: 'Shears, razors, combs, brushes, irons, blow dryers, clippers, and how to use and disinfect them' },
+  { a: 'Shampooing and Scalp Care', d: 'Shampooing, conditioning, scalp treatments, scalp massage, and draping' },
+  { a: 'Haircutting',           d: 'Sectioning, elevation, guidelines, and safe use of razor and shears' },
+  { a: 'Hair Styling',          d: 'Wet styling, roller placement, blow drying, thermal curling, and braiding' },
+  { a: 'Hair Enhancements',     d: 'Wigs, hairpieces, and hair additions' },
+  { a: 'Hair Color',            d: 'Virgin and retouch applications, lightening, foiling, formulation, and correction' },
+  { a: 'Chemical Texture',      d: 'Hydroxide and thio relaxers, keratin services, and alkaline and acid waves' },
+  { a: 'Practical Exam Procedures', d: 'Set-up, labeling, draping, timed sections, and the three disposal containers' },
+];

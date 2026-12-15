@@ -290,7 +290,7 @@ export default {
   'results.startFresh': 'Repartir de zéro',
 
   // Share links (WhatsApp): the text is the message the visitor sends
-  'share.whatsapp': 'Partager sur WhatsApp',
+  'share.whatsapp': 'Partagez sur WhatsApp',
   'share.scoreText': 'J’ai eu {correct}/{answered} en {name} sur QuizBuffet. Essayez\u202f: {url}',
   'share.pageText': '{name}. Questions gratuites pour réviser sur QuizBuffet\u202f: {url}',
 

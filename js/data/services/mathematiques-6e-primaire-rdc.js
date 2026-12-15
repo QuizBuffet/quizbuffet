@@ -1,0 +1,17 @@
+export const services = [
+  { a: "Grands nombres",                d: "Lire, écrire, comparer et décomposer les nombres entiers et décimaux" },
+  { a: "Valeur relative",               d: "Valeur d'un chiffre selon sa place dans le nombre" },
+  { a: "Chiffres romains",              d: "Lire et écrire les nombres avec I, V, X, L, C, D et M" },
+  { a: "Divisibilité",                  d: "Reconnaître un nombre divisible par 2, 3, 4, 5, 9, 10 ou 25" },
+  { a: "PGCD et PPCM",                  d: "Plus grand commun diviseur et plus petit commun multiple de deux nombres" },
+  { a: "Fractions",                     d: "Numérateur et dénominateur, simplification, comparaison, fractions décimales" },
+  { a: "Opérations sur les fractions",  d: "Addition, soustraction, multiplication, division, fraction d'une quantité" },
+  { a: "Calcul rapide",                 d: "Multiplier par 25 ou par 100, compenser, utiliser les parenthèses, carré et cube" },
+  { a: "Mesures de grandeurs",          d: "Longueurs, masses, capacités, aires, mesures agraires et durées, avec les conversions" },
+  { a: "Périmètre et aire",             d: "Carré, rectangle, triangle, trapèze, losange et disque" },
+  { a: "Solides et volumes",            d: "Cube, parallélépipède rectangle et cylindre, lien entre volume et capacité" },
+  { a: "Moyenne",                       d: "Somme des valeurs divisée par leur nombre" },
+  { a: "Règle de trois",                d: "Passer par la valeur d'une unité pour trouver une quantité proportionnelle" },
+  { a: "Pourcentages",                  d: "Calculer un pourcentage, une remise, ou retrouver le total" },
+  { a: "Problèmes",                     d: "Prix d'achat, prix de vente, bénéfice et perte, partages, mélanges, intérêt, échelles, intervalles, tare" },
+];

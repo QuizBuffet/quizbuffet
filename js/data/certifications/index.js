@@ -4500,5 +4500,47 @@ export const certifications = [
     ],
     "lang": "fr",
     "country": "CD"
+  },
+  {
+    "slug": "infirmier-rdc",
+    "name": "Jury national : Infirmier (diplôme A2)",
+    "code": "JN-INF",
+    "vendor": "Ministère de la Santé (RDC)",
+    "category": "National Exams",
+    "tagline": "Préparation au jury national : questions avec corrigés pour les finalistes infirmiers des ITM et IEM en RD Congo : anatomie, soins infirmiers, urgences, santé de la mère et de l'enfant, santé publique et pharmacologie",
+    "domains": [
+      {
+        "slug": "anatomie-physiologie-et-pathologie",
+        "name": "Anatomie, physiologie et pathologie",
+        "weight": 18
+      },
+      {
+        "slug": "soins-infirmiers-fondamentaux",
+        "name": "Soins infirmiers fondamentaux",
+        "weight": 20
+      },
+      {
+        "slug": "soins-medicaux-et-chirurgicaux",
+        "name": "Soins médicaux, chirurgicaux et urgences",
+        "weight": 20
+      },
+      {
+        "slug": "sante-mere-enfant",
+        "name": "Santé de la mère et de l'enfant",
+        "weight": 17
+      },
+      {
+        "slug": "sante-publique-et-maladies-transmissibles",
+        "name": "Santé publique et maladies transmissibles",
+        "weight": 15
+      },
+      {
+        "slug": "pharmacologie-ethique-et-gestion",
+        "name": "Pharmacologie, hygiène hospitalière, éthique et gestion",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "country": "CD"
   }
 ];

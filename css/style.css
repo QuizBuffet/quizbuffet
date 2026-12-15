@@ -5870,3 +5870,29 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 .qs-hit-code { flex: none; font-size: 13px; color: var(--text-muted); }
 .qs-empty { margin: 0; padding: 12px; color: var(--text-muted); font-size: 15px; }
 body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
+
+/* Home exam cards: compact and even. Empty optional rows (salary, price)
+   take no space, spare row height collects at the bottom of the card, and
+   hover/focus changes colour only, never position or size. */
+.container-home .cert-card {
+  padding: 10px 14px;
+  gap: 2px 12px;
+  min-height: 0;
+  align-content: start;
+  align-items: start;
+}
+.container-home .cert-card-col { gap: 3px; }
+.container-home .cert-card-salary { min-height: 0; padding: 2px 8px; }
+.container-home .cert-card-price { min-height: 0; }
+.container-home .cert-card-salary:empty,
+.container-home .cert-card-price:empty { display: none; }
+.cert-card:not(.cert-coming-soon):hover,
+.cert-card:not(.cert-coming-soon):focus-visible,
+.cert-card:not(.cert-coming-soon):active,
+.container-home .cert-card:not(.cert-coming-soon):hover { transform: none; }
+@media (max-width: 720px) {
+  .container-home .cert-card { padding: 10px 12px; gap: 2px; }
+  .container-home .cert-card-col-r { gap: 3px; margin-top: 3px; padding-top: 5px; }
+  .container-home .cert-card-col-l { padding-left: 0; }
+  .container-home .cert-card.cert-coming-soon { padding-top: 22px; }
+}

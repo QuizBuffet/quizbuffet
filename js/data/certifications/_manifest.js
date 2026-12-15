@@ -106,4 +106,5 @@ export const order = [
   'exetat-techniques-sociales',
   'exetat-secretariat-administration',
   'exetat-latin-philosophie',
+  'infirmier-rdc',
 ];

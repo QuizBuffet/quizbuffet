@@ -17,6 +17,8 @@ export const services = [
   { a: "Weather and the water cycle", d: "General Science: evaporation, condensation, and precipitation, fronts, and the layers of the atmosphere" },
   { a: "The solar system", d: "General Science: the order of the planets, the sun as a star, and what causes days, seasons, and moon phases" },
   { a: "Nutrition and health", d: "General Science: the roles of proteins, carbohydrates, fats, vitamins, and minerals, and how diseases are caused and prevented" },
+  { a: "Waves, sound, and light", d: "General Science: wavelength, frequency, the speed of sound and light, and reflection and refraction" },
+  { a: "Elements, compounds, and mixtures", d: "General Science: telling elements, compounds, and mixtures apart, and common chemical formulas such as H2O and CO2" },
 
   // 2.0 Arithmetic Reasoning (AR)
   { a: "Rates over time", d: "Arithmetic Reasoning: scaling a rate to a new time period, such as tire rotations per minute over half an hour" },
@@ -36,6 +38,8 @@ export const services = [
   { a: "Elapsed time and schedules", d: "Arithmetic Reasoning: finding start times, end times, and durations across hours and days" },
   { a: "Mixtures and combined quantities", d: "Arithmetic Reasoning: mixing items with different prices or strengths to reach a total amount or cost" },
   { a: "Simple probability", d: "Arithmetic Reasoning: the chance of an event as a fraction of equally likely outcomes, such as drawing a colored item" },
+  { a: "Fractions in word problems", d: "Arithmetic Reasoning: adding, subtracting, and taking a fraction of an amount, such as what remains after using part of a supply" },
+  { a: "Scale and map distances", d: "Arithmetic Reasoning: converting between a scale drawing or map and real distances" },
 
   // 3.0 Word Knowledge (WK)
   { a: "Synonyms for verbs", d: "Word Knowledge: choosing the word that most nearly means an action word, such as antagonize meaning provoke" },
@@ -54,6 +58,9 @@ export const services = [
   { a: "Words for feelings and attitudes", d: "Word Knowledge: vocabulary for emotions and attitudes, such as apprehensive, indifferent, or elated" },
   { a: "Words for character traits", d: "Word Knowledge: vocabulary for behavior and personality, such as candid, frugal, or meticulous" },
   { a: "Words for movement and change", d: "Word Knowledge: vocabulary for physical motion and change, such as quiver meaning shake" },
+  { a: "Words for size and amount", d: "Word Knowledge: vocabulary for size, quantity, and extent, such as ample, meager, or vast" },
+  { a: "Words for speech and communication", d: "Word Knowledge: vocabulary for ways of speaking and writing, such as concise, verbose, or reticent" },
+  { a: "Words for agreement and conflict", d: "Word Knowledge: vocabulary for cooperation and opposition, such as concur, defy, or reconcile" },
 
   // 4.0 Paragraph Comprehension (PC)
   { a: "Stated details", d: "Paragraph Comprehension: finding a fact stated directly in a passage, answering an according to the passage question" },
@@ -69,9 +76,7 @@ export const services = [
   { a: "Tone and mood", d: "Paragraph Comprehension: identifying the attitude of the author or the feeling a passage creates" },
   { a: "Fact and opinion", d: "Paragraph Comprehension: telling a statement that can be checked from a statement of belief or judgment" },
   { a: "Unsupported answers", d: "Paragraph Comprehension: rejecting choices that go beyond, overstate, or reverse what a passage says" },
-  { a: "Comparison and contrast", d: "Paragraph Comprehension: identifying how a passage shows two things are alike or different" },
   { a: "Supporting evidence", d: "Paragraph Comprehension: finding the detail in a passage that best supports a claim" },
-  { a: "Summarizing", d: "Paragraph Comprehension: choosing the most accurate short restatement of a passage" },
 
   // 5.0 Mathematics Knowledge (MK)
   { a: "Exponents and square roots", d: "Mathematics Knowledge: rules for powers, perfect squares, and simplifying square roots" },
@@ -91,6 +96,8 @@ export const services = [
   { a: "Scientific notation", d: "Mathematics Knowledge: writing very large and very small numbers in scientific notation and computing with them" },
   { a: "Quadratic equations", d: "Mathematics Knowledge: solving quadratics by factoring and finding their roots" },
   { a: "Slope and the coordinate plane", d: "Mathematics Knowledge: plotting points, finding slope, and reading the equation of a line" },
+  { a: "Properties of polygons and circles", d: "Mathematics Knowledge: interior angle sums of polygons, and radius, diameter, chord, and arc of a circle" },
+  { a: "Systems of equations", d: "Mathematics Knowledge: solving two linear equations in two variables by substitution or elimination" },
 
   // 6.0 Electronics Information (EI)
   { a: "Ohm's law", d: "Electronics Information: using voltage = current x resistance to find current through a resistor" },
@@ -111,6 +118,7 @@ export const services = [
   { a: "Schematic symbols", d: "Electronics Information: recognizing symbols for a battery, resistor, capacitor, switch, ground, and lamp" },
   { a: "Magnetism and electromagnetism", d: "Electronics Information: magnetic poles, electromagnets, and how motors and generators use magnetic fields" },
   { a: "Wire size and resistance", d: "Electronics Information: how wire gauge, length, and material affect resistance and current capacity" },
+  { a: "Frequency and AC waveforms", d: "Electronics Information: frequency in hertz, cycles, and peak versus effective voltage of an AC sine wave" },
 
   // 7.0 Auto Information (AI)
   { a: "Suspension and shock absorbers", d: "Auto Information: shock absorbers connect the axle to the chassis and damp spring motion, along with springs and struts" },
@@ -127,8 +135,6 @@ export const services = [
   { a: "Brake system", d: "Auto Information: hydraulic brakes, master cylinder, disc and drum brakes, and anti-lock braking" },
   { a: "Steering and wheel alignment", d: "Auto Information: steering linkage, power steering, and camber, caster, and toe" },
   { a: "Exhaust and emissions", d: "Auto Information: the exhaust manifold, catalytic converter, muffler, and emission controls" },
-  { a: "Tires and wheels", d: "Auto Information: tire pressure, tread wear patterns, and tire size markings" },
-  { a: "Diagnosing engine symptoms", d: "Auto Information: tying smoke color, knocking, misfires, and warning lights to their likely causes" },
 
   // 8.0 Shop Information (SI)
   { a: "Sanding and abrasives", d: "Shop Information: sanding blocks that prevent high spots and ridges, and sandpaper grit numbers" },
@@ -140,12 +146,10 @@ export const services = [
   { a: "Wrenches and sockets", d: "Shop Information: open-end, box-end, adjustable, pipe, Allen, and torque wrenches and socket sets" },
   { a: "Pliers and cutters", d: "Shop Information: slip-joint, needle-nose, locking, and lineman's pliers, and wire cutters" },
   { a: "Measuring and layout tools", d: "Shop Information: tape measures, framing and try squares, levels, plumb bobs, and calipers" },
-  { a: "Planes, chisels, and files", d: "Shop Information: smoothing wood with planes, shaping with chisels, and filing metal or wood with files and rasps" },
   { a: "Drills and bits", d: "Shop Information: twist, spade, masonry, and countersink bits, and drill presses" },
   { a: "Nails, bolts, and fasteners", d: "Shop Information: nail types and penny sizes, bolts, nuts, washers, rivets, and anchors" },
   { a: "Welding and soldering", d: "Shop Information: joining metal by welding, brazing, and soldering, and the tools and flux each uses" },
   { a: "Wood joints and adhesives", d: "Shop Information: butt, miter, dado, rabbet, and dovetail joints, and wood glue" },
-  { a: "Lumber and materials", d: "Shop Information: nominal versus actual lumber sizes, hardwood and softwood, and plywood" },
   { a: "Shop safety", d: "Shop Information: eye and hearing protection, guards, and safe handling of power and hand tools" },
 
   // 9.0 Mechanical Comprehension (MC)
@@ -166,6 +170,8 @@ export const services = [
   { a: "Belts and pulley drives", d: "Mechanical Comprehension: how pulley diameters set speed and how crossed belts reverse direction" },
   { a: "Cams, cranks, and linkages", d: "Mechanical Comprehension: turning rotary motion into back-and-forth motion and the reverse" },
   { a: "Structural forces", d: "Mechanical Comprehension: tension, compression, and how triangles and supports make structures rigid" },
+  { a: "Mechanical advantage", d: "Mechanical Comprehension: comparing output force to input force and the trade-off between force and distance in any machine" },
+  { a: "Heat and thermal expansion", d: "Mechanical Comprehension: how materials expand when heated and contract when cooled, and how heat moves by conduction, convection, and radiation" },
 
   // 10.0 Assembling Objects (AO): picture-based on the real test, adapted here to described shapes
   { a: "Matching labeled connection points", d: "Assembling Objects: joining parts so that points with the same letter touch, as the connector items on the test require" },
@@ -182,4 +188,9 @@ export const services = [
   { a: "Relative piece sizes", d: "Assembling Objects: ruling out options where a piece has grown, shrunk, or changed proportions" },
   { a: "Orientation of a marked point", d: "Assembling Objects: tracking where a marked corner or point ends up after a piece is turned" },
   { a: "Elimination strategy", d: "Assembling Objects: checking each option against piece count, shape, size, and connection points to rule out wrong figures" },
+  { a: "Spotting small differences", d: "Assembling Objects: finding the one notch, curve, or corner that makes a nearly identical answer figure wrong" },
+  { a: "Shape assembly item format", d: "Assembling Objects: shape assembly items show loose pieces, and the answer is the figure those pieces form when fit together" },
+  { a: "Splitting a shape into pieces", d: "Assembling Objects: working backward from a finished shape to the set of pieces it could be cut into" },
+  { a: "Gaps and overlaps", d: "Assembling Objects: ruling out a figure whose pieces leave a gap or overlap one another" },
+  { a: "Symmetry of pieces", d: "Assembling Objects: symmetrical pieces look the same after some turns or flips, while asymmetrical pieces do not" },
 ];

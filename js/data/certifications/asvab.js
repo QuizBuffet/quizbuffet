@@ -46,8 +46,8 @@ export const cert = {
     { slug: 'mathematics-knowledge',    name: 'Mathematics Knowledge',    number: '5.0',  weight: 11 },
     { slug: 'electronics-information',  name: 'Electronics Information',  number: '6.0',  weight: 11 },
     { slug: 'auto-information',         name: 'Auto Information',         number: '7.0',  weight: 8 },
-    { slug: 'shop-information',         name: 'Shop Information',         number: '8.0',  weight: 7 },
+    { slug: 'shop-information',         name: 'Shop Information',         number: '8.0',  weight: 8 },
     { slug: 'mechanical-comprehension', name: 'Mechanical Comprehension', number: '9.0',  weight: 11 },
-    { slug: 'assembling-objects',       name: 'Assembling Objects',       number: '10.0', weight: 11 },
+    { slug: 'assembling-objects',       name: 'Assembling Objects',       number: '10.0', weight: 10 },
   ],
 };

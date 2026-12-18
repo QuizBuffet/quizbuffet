@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: "IELTS", d: "International English Language Testing System, the four-skill English test in Academic and General Training versions (Test Format and Scoring)" },
+  { a: "IDP",   d: "IDP Education, one of the three organisations that jointly own IELTS, with the British Council and Cambridge University Press and Assessment (Test Format and Scoring)" },
+  { a: "TRF",   d: "Test Report Form, the official IELTS results document showing your four skill bands and overall band (Test Format and Scoring)" },
+  { a: "OSR",   d: "One Skill Retake, the option to resit one skill once within 60 days of a full IELTS on computer test, at participating centres (Test Format and Scoring)" },
+  { a: "UKVI",  d: "UK Visas and Immigration, the UK government body that accepts IELTS for UKVI for some visa applications (Test Format and Scoring)" },
+  { a: "CEFR",  d: "Common European Framework of Reference for Languages, the A1 to C2 scale that organisations sometimes compare IELTS bands with (Test Format and Scoring)" },
+  { a: "TA",    d: "Task Achievement, the first Writing Task 1 criterion: covering the requirements of the task, such as an overview of the data or every bullet point of the letter (Academic Writing Task 1, General Training Writing Task 1)" },
+  { a: "TR",    d: "Task Response, the first Writing Task 2 criterion: addressing every part of the prompt with a clear, developed position (Writing Task 2)" },
+  { a: "CC",    d: "Coherence and Cohesion, the Writing criterion for logical organisation, paragraphing, and linking, reference, and substitution (Academic Writing Task 1, General Training Writing Task 1, Writing Task 2)" },
+  { a: "LR",    d: "Lexical Resource, the Writing and Speaking criterion for range, precision, collocation, and spelling or word formation (Writing, Speaking, Grammar and Vocabulary)" },
+  { a: "GRA",   d: "Grammatical Range and Accuracy, the Writing and Speaking criterion for variety of structures and how error-free they are (Writing, Speaking, Grammar and Vocabulary)" },
+  { a: "FC",    d: "Fluency and Coherence, the Speaking criterion for keeping going without effort and linking ideas logically (Speaking)" },
+  { a: "NG",    d: "Not Given, the answer in True/False/Not Given and Yes/No/Not Given items when the text neither confirms nor contradicts the statement (Academic Reading, General Training Reading)" },
+];

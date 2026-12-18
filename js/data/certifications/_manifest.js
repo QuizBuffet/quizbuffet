@@ -33,6 +33,7 @@ export const order = [
   'forklift-certification',
   'cdl-class-a',
   'california-dmv-permit-test',
+  'california-dmv-permit-test-es',
   'real-estate-license',
   'nmls-mlo',
   'faa-part-107',

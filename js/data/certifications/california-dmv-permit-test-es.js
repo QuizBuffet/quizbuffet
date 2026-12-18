@@ -1,6 +1,7 @@
 export const cert = {
   slug: 'california-dmv-permit-test-es',
   lang: 'es',
+  added: '2026-12-18',
   country: 'US',
   name: 'Examen del permiso del DMV de California (en español)',
   seoName: 'Examen del DMV de California en español',
@@ -74,14 +75,14 @@ export const cert = {
     { provider: 'amazon', label: 'Guías de estudio del examen del DMV de California en español en Amazon', url: 'https://www.amazon.com/s?k=examen+dmv+california+en+espanol&tag=0003aa-20' },
   ],
   domains: [
-    { slug: 'permisos-licencias-y-examenes',                        name: 'Permisos, licencias y exámenes',                         number: '1.0', weight: 10 },
+    { slug: 'permisos-licencias-y-examenes',                        name: 'Permisos, licencias y exámenes',                         number: '1.0', weight: 12 },
     { slug: 'control-del-vehiculo-senales-y-luces',                 name: 'Control del vehículo, señales y luces',                  number: '2.0', weight: 8 },
-    { slug: 'carriles-vueltas-y-rebasar',                           name: 'Carriles, vueltas y rebasar',                            number: '3.0', weight: 13 },
+    { slug: 'carriles-vueltas-y-rebasar',                           name: 'Carriles, vueltas y rebasar',                            number: '3.0', weight: 11 },
     { slug: 'estacionamiento-y-paradas-policiales',                 name: 'Estacionamiento y paradas policiales',                   number: '4.0', weight: 10 },
     { slug: 'semaforos-senales-y-preferencia-de-paso',              name: 'Semáforos, señales y preferencia de paso',               number: '5.0', weight: 14 },
-    { slug: 'compartir-la-via',                                     name: 'Compartir la vía',                                       number: '6.0', weight: 10 },
+    { slug: 'compartir-la-via',                                     name: 'Compartir la vía',                                       number: '6.0', weight: 11 },
     { slug: 'limites-de-velocidad-zonas-especiales-e-infracciones', name: 'Límites de velocidad, zonas especiales e infracciones',   number: '7.0', weight: 10 },
-    { slug: 'manejo-seguro-condiciones-viales-y-emergencias',       name: 'Manejo seguro, condiciones viales y emergencias',        number: '8.0', weight: 16 },
-    { slug: 'alcohol-drogas-seguro-y-choques',                      name: 'Alcohol, drogas, seguro y choques',                      number: '9.0', weight: 9 },
+    { slug: 'manejo-seguro-condiciones-viales-y-emergencias',       name: 'Manejo seguro, condiciones viales y emergencias',        number: '8.0', weight: 13 },
+    { slug: 'alcohol-drogas-seguro-y-choques',                      name: 'Alcohol, drogas, seguro y choques',                      number: '9.0', weight: 11 },
   ],
 };

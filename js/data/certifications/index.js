@@ -1380,6 +1380,73 @@ export const certifications = [
     "bankWeights": true
   },
   {
+    "slug": "california-dmv-permit-test-es",
+    "name": "Examen del permiso del DMV de California (en español)",
+    "code": "CA DMV",
+    "vendor": "Departamento de Vehículos Motorizados de California",
+    "category": "Driver's License",
+    "tagline": "Practique en español para el examen teórico del permiso de instrucción de California, con base en el manual gratuito del estado",
+    "domains": [
+      {
+        "slug": "permisos-licencias-y-examenes",
+        "name": "Permisos, licencias y exámenes",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "control-del-vehiculo-senales-y-luces",
+        "name": "Control del vehículo, señales y luces",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "carriles-vueltas-y-rebasar",
+        "name": "Carriles, vueltas y rebasar",
+        "number": "3.0",
+        "weight": 11
+      },
+      {
+        "slug": "estacionamiento-y-paradas-policiales",
+        "name": "Estacionamiento y paradas policiales",
+        "number": "4.0",
+        "weight": 10
+      },
+      {
+        "slug": "semaforos-senales-y-preferencia-de-paso",
+        "name": "Semáforos, señales y preferencia de paso",
+        "number": "5.0",
+        "weight": 14
+      },
+      {
+        "slug": "compartir-la-via",
+        "name": "Compartir la vía",
+        "number": "6.0",
+        "weight": 11
+      },
+      {
+        "slug": "limites-de-velocidad-zonas-especiales-e-infracciones",
+        "name": "Límites de velocidad, zonas especiales e infracciones",
+        "number": "7.0",
+        "weight": 10
+      },
+      {
+        "slug": "manejo-seguro-condiciones-viales-y-emergencias",
+        "name": "Manejo seguro, condiciones viales y emergencias",
+        "number": "8.0",
+        "weight": 13
+      },
+      {
+        "slug": "alcohol-drogas-seguro-y-choques",
+        "name": "Alcohol, drogas, seguro y choques",
+        "number": "9.0",
+        "weight": 11
+      }
+    ],
+    "lang": "es",
+    "country": "US",
+    "bankWeights": true
+  },
+  {
     "slug": "real-estate-license",
     "name": "Georgia Real Estate Salesperson License",
     "code": "Real Estate License",

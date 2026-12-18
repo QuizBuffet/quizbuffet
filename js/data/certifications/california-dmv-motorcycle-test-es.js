@@ -1,6 +1,7 @@
 export const cert = {
   slug: 'california-dmv-motorcycle-test-es',
   lang: 'es',
+  added: '2026-12-18',
   country: 'US',
   name: 'Examen de motocicleta del DMV de California (en español)',
   seoName: 'Examen de motocicleta del DMV de California en español',
@@ -76,13 +77,13 @@ export const cert = {
   ],
   domains: [
     { slug: 'vehiculos-de-dos-ruedas-y-licencias',          name: 'Vehículos de dos ruedas y licencias',          number: '1.0', weight: 16 },
-    { slug: 'equipo-protector-y-la-motocicleta',            name: 'Equipo protector y la motocicleta',            number: '2.0', weight: 13 },
-    { slug: 'control-basico-de-la-motocicleta',             name: 'Control básico de la motocicleta',             number: '3.0', weight: 6 },
+    { slug: 'equipo-protector-y-la-motocicleta',            name: 'Equipo protector y la motocicleta',            number: '2.0', weight: 12 },
+    { slug: 'control-basico-de-la-motocicleta',             name: 'Control básico de la motocicleta',             number: '3.0', weight: 9 },
     { slug: 'ubicacion-en-el-carril-y-distancia',           name: 'Ubicación en el carril y distancia',           number: '4.0', weight: 10 },
-    { slug: 'estrategia-ver-intersecciones-y-visibilidad',  name: 'Estrategia VER, intersecciones y visibilidad',  number: '5.0', weight: 16 },
-    { slug: 'evitar-choques-y-superficies-peligrosas',      name: 'Evitar choques y superficies peligrosas',      number: '6.0', weight: 12 },
-    { slug: 'problemas-mecanicos-y-emergencias',            name: 'Problemas mecánicos y emergencias',            number: '7.0', weight: 7 },
-    { slug: 'pasajeros-carga-y-caravanas',                  name: 'Pasajeros, carga y caravanas',                  number: '8.0', weight: 10 },
-    { slug: 'alcohol-fatiga-seguro-y-leyes',                name: 'Alcohol, fatiga, seguro y leyes',              number: '9.0', weight: 10 },
+    { slug: 'estrategia-ver-intersecciones-y-visibilidad',  name: 'Estrategia VER, intersecciones y visibilidad',  number: '5.0', weight: 12 },
+    { slug: 'evitar-choques-y-superficies-peligrosas',      name: 'Evitar choques y superficies peligrosas',      number: '6.0', weight: 10 },
+    { slug: 'problemas-mecanicos-y-emergencias',            name: 'Problemas mecánicos y emergencias',            number: '7.0', weight: 8 },
+    { slug: 'pasajeros-carga-y-caravanas',                  name: 'Pasajeros, carga y caravanas',                  number: '8.0', weight: 11 },
+    { slug: 'alcohol-fatiga-seguro-y-leyes',                name: 'Alcohol, fatiga, seguro y leyes',              number: '9.0', weight: 12 },
   ],
 };

@@ -1,6 +1,6 @@
 export const acronyms = [
   { a: "DMV",        d: "Departamento de Vehículos Motorizados de California, la agencia que emite permisos y licencias de motociclista y aplica los exámenes teóricos y de maniobras" },
-  { a: "DL 665 SP",  d: "Número de formulario del “Manual del motociclista de California” en español, que complementa el “Manual del automovilista de California”" },
+  { a: "DL 665",     d: "Número de formulario del “Manual del motociclista de California”, que el DMV publica también en español y que complementa el “Manual del automovilista de California”" },
   { a: "VC",         d: "Código de vehículos de California (Vehicle Code); el DMV, la policía y las cortes se rigen por su lenguaje completo y exacto" },
   { a: "Clase M1",   d: "Licencia para operar cualquier motocicleta de dos ruedas, ciclomotor, patín motorizado y todos los vehículos de la Clase M2" },
   { a: "Clase M2",   d: "Licencia para operar una bicicleta motorizada, una motoneta (moped) o un patín motorizado" },

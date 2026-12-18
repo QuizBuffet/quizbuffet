@@ -1315,6 +1315,71 @@ export const certifications = [
     ]
   },
   {
+    "slug": "california-dmv-permit-test",
+    "name": "California DMV Permit Test",
+    "code": "CA DMV",
+    "vendor": "California Department of Motor Vehicles",
+    "category": "Driver's License",
+    "tagline": "Practice for the California learner's permit knowledge test, based on the state's free driver handbook",
+    "domains": [
+      {
+        "slug": "permits-licenses-and-testing",
+        "name": "Permits, Licenses, and Testing",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "vehicle-control-signals-and-lights",
+        "name": "Vehicle Control, Signals, and Lights",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "lanes-turns-and-passing",
+        "name": "Lanes, Turns, and Passing",
+        "number": "3.0",
+        "weight": 13
+      },
+      {
+        "slug": "parking-and-law-enforcement-stops",
+        "name": "Parking and Law Enforcement Stops",
+        "number": "4.0",
+        "weight": 10
+      },
+      {
+        "slug": "traffic-signals-signs-and-right-of-way",
+        "name": "Traffic Signals, Signs, and Right-of-Way",
+        "number": "5.0",
+        "weight": 14
+      },
+      {
+        "slug": "sharing-the-road",
+        "name": "Sharing the Road",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "speed-limits-special-zones-and-violations",
+        "name": "Speed Limits, Special Zones, and Violations",
+        "number": "7.0",
+        "weight": 10
+      },
+      {
+        "slug": "safe-driving-road-conditions-and-emergencies",
+        "name": "Safe Driving, Road Conditions, and Emergencies",
+        "number": "8.0",
+        "weight": 16
+      },
+      {
+        "slug": "alcohol-drugs-insurance-and-collisions",
+        "name": "Alcohol, Drugs, Insurance, and Collisions",
+        "number": "9.0",
+        "weight": 9
+      }
+    ],
+    "bankWeights": true
+  },
+  {
     "slug": "real-estate-license",
     "name": "Georgia Real Estate Salesperson License",
     "code": "Real Estate License",
@@ -1860,6 +1925,65 @@ export const certifications = [
         "weight": 14
       }
     ]
+  },
+  {
+    "slug": "nclex-rn-fr",
+    "name": "NCLEX-RN : infirmier(ère) autorisé(e) (en français)",
+    "code": "NCLEX-RN",
+    "vendor": "NCSBN",
+    "category": "Healthcare",
+    "tagline": "Questions d'entraînement NCLEX-RN en français avec corrigés, réparties selon les huit catégories de besoins des clients du plan d'examen 2026 du NCSBN : gestion des soins, sécurité, pharmacologie, jugement clinique et plus",
+    "domains": [
+      {
+        "slug": "gestion-des-soins",
+        "number": "1.0",
+        "name": "Gestion des soins",
+        "weight": 18
+      },
+      {
+        "slug": "securite-et-prevention-et-controle-des-infections",
+        "number": "2.0",
+        "name": "Sécurité et prévention et contrôle des infections",
+        "weight": 13
+      },
+      {
+        "slug": "promotion-et-maintien-de-la-sante",
+        "number": "3.0",
+        "name": "Promotion et maintien de la santé",
+        "weight": 9
+      },
+      {
+        "slug": "integrite-psychosociale",
+        "number": "4.0",
+        "name": "Intégrité psychosociale",
+        "weight": 9
+      },
+      {
+        "slug": "soins-de-base-et-confort",
+        "number": "5.0",
+        "name": "Soins de base et confort",
+        "weight": 9
+      },
+      {
+        "slug": "therapies-pharmacologiques-et-parenterales",
+        "number": "6.0",
+        "name": "Thérapies pharmacologiques et parentérales",
+        "weight": 16
+      },
+      {
+        "slug": "reduction-du-risque-potentiel",
+        "number": "7.0",
+        "name": "Réduction du risque potentiel",
+        "weight": 12
+      },
+      {
+        "slug": "adaptation-physiologique",
+        "number": "8.0",
+        "name": "Adaptation physiologique",
+        "weight": 14
+      }
+    ],
+    "lang": "fr"
   },
   {
     "slug": "cosmetology-license",

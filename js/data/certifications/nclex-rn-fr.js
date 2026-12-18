@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'nclex-rn-fr',
+  added: '2026-12-18',
   lang: 'fr',
   name: 'NCLEX-RN : infirmier(ère) autorisé(e) (en français)',
   seoName: 'NCLEX-RN en français',

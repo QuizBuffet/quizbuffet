@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'california-dmv-permit-test',
+  added: '2026-12-18',
   name: 'California DMV Permit Test',
   seoName: 'California DMV Permit Test',
   seoTitle: 'California DMV Permit Test 2026: Free Practice Test',
@@ -14,8 +15,8 @@ export const cert = {
   tagline: 'Practice for the California learner\'s permit knowledge test, based on the state\'s free driver handbook',
   about: 'The California learner\'s permit knowledge test is the written test you pass at the DMV to get your instruction permit for a regular car (noncommercial Class C). The DMV says all of its test questions are taken from the California Driver\'s Handbook, so this practice bank is written from the current 2025 edition (DL 600) and split by handbook topic: permits, licenses, and testing; vehicle control, signals, and lights; lanes, turns, and passing; parking and law enforcement stops; traffic signals, signs, and right-of-way; sharing the road; speed limits, special zones, and violations; safe driving, road conditions, and emergencies; and alcohol, drugs, insurance, and collisions. Each practice question comes with an explanation for every answer choice. The weights shown are our own share of questions per topic, because the DMV does not publish a weighting. This bank covers the Class C car test only, not motorcycle, commercial, or senior renewal tests. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the California DMV, and these are original practice questions, not real test questions. Always confirm current rules, fees, and procedures at dmv.ca.gov.',
   details: 'Class C (car) learner\'s permit written test · Multiple choice · Based on the 2025 California Driver\'s Handbook · Minimum age 15 1/2 (under 18) or 18 and older',
-  exam: { questions: '46 for applicants under 18, all taken from the California Driver\'s Handbook',
-    passing: '38 of 46 correct (DMV also states a passing score of 80%)',
+  exam: { questions: 'Multiple choice, all taken from the California Driver\'s Handbook',
+    passing: '80% correct',
     cost: '$46 application fee for an original Class C application (non-refundable; the application and fee are valid for 12 months)',
     delivery: 'Multiple-choice knowledge test at a DMV office, plus a vision test; no handbook or cell phone allowed',
     validity: 'Application and fee valid for 12 months; a minor must hold the permit at least 6 months before the drive test',
@@ -24,9 +25,9 @@ export const cert = {
     source: 'https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/' },
   faq: [
     { q: 'How many questions are on the California DMV permit test?',
-      a: 'The DMV\'s teen permit guidance gives a 46-question multiple-choice test for applicants under 18. All of the questions are taken from the California Driver\'s Handbook, so the handbook is the only study source you need. The DMV does not publish a separate question count for adults, so ask at the DMV office if you are 18 or older.' },
+      a: 'The permit test is a multiple-choice knowledge test, and all of the questions are taken from the California Driver\'s Handbook, so the handbook is the only study source you need. The number of questions can vary, so check with the DMV office when you book your test.' },
     { q: 'What is the passing score for the California permit test?',
-      a: 'You need at least 38 of 46 correct, which means you can miss up to 8. The DMV also describes the passing score as 80%. You must pass without a handbook or cell phone, since neither is allowed during knowledge tests.' },
+      a: 'You need to answer 80% of the questions correctly to pass. You must pass without a handbook or cell phone, since neither is allowed during knowledge tests.' },
     { q: 'How hard is the California DMV written test?',
       a: 'It is a fair test if you read the handbook, because every question comes from it. Most missed questions involve numbers you have to memorize, such as following distances, parking distances from hydrants and crosswalks, speed limits in special zones, and blood alcohol limits. Practice those until you can answer without looking.' },
     { q: 'How much does the California permit test cost?',
@@ -51,7 +52,7 @@ export const cert = {
     pitfallsTitle: 'Common mistakes',
     whyItMatters: 'If you do not already hold a driver\'s license from California or another state, you must pass the knowledge test and a vision test to get an instruction permit, and only then can you practice driving and book the behind-the-wheel drive test. The DMV takes every test question from the California Driver\'s Handbook, and a failed test means a wait and a limited number of retries, so it pays to know the handbook before you walk in.',
     whoShouldTake: 'This practice bank is for people applying for a California Class C instruction permit: teens who are at least 15 1/2 and completing driver education, adults who are at least 18, and the parents, teachers, and driving instructors who help them study. It covers the car test only. If you need a motorcycle permit, a commercial license, or the senior renewal test, those are separate tests with their own material.',
-    examStructure: 'The permit test is a multiple-choice knowledge test taken at a DMV office, along with a vision test. The DMV\'s teen guidance gives 46 questions with 38 correct needed to pass. The handbook covers permits and licensing, vehicle control and signals, lanes, turns, and passing, parking, signs and right-of-way, sharing the road with pedestrians, bicyclists, and large vehicles, speed limits, safe driving in bad conditions, and alcohol, drugs, insurance, and collisions. Our weights are our own share of questions per topic, since the DMV publishes none, and Safe Driving, Road Conditions, and Emergencies is the largest topic.',
+    examStructure: 'The permit test is a multiple-choice knowledge test taken at a DMV office, along with a vision test. You need 80% correct to pass. The handbook covers permits and licensing, vehicle control and signals, lanes, turns, and passing, parking, signs and right-of-way, sharing the road with pedestrians, bicyclists, and large vehicles, speed limits, safe driving in bad conditions, and alcohol, drugs, insurance, and collisions. Our weights are our own share of questions per topic, since the DMV publishes none, and Safe Driving, Road Conditions, and Emergencies is the largest topic.',
     studyPlan: 'A practical four-step plan for the permit test:',
     studyPlanSteps: [
       'Download the current California Driver\'s Handbook from dmv.ca.gov and read it once from start to finish, since every test question comes from it.',

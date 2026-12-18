@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CA DMV Practice Test (Coming Soon)</title>
-  <meta name="description" content="CA DMV practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>California DMV Permit Test 2026: Free Practice Test</title>
+  <meta name="description" content="Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.">
   <link rel="canonical" href="https://quizbuffet.com/california-dmv-permit-test/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="CA DMV Practice Test (Coming Soon)">
-  <meta property="og:description" content="CA DMV practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="California DMV Permit Test 2026: Free Practice Test">
+  <meta property="og:description" content="Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/california-dmv-permit-test.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/california-dmv-permit-test/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="CA DMV Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="CA DMV practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="California DMV Permit Test 2026: Free Practice Test">
+  <meta name="twitter:description" content="Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/california-dmv-permit-test.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=d332a4e5" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=d332a4e5"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,26 @@
     },
     {
       "@type": "Course",
-      "name": "CA DMV Practice Test (Coming Soon)",
+      "name": "California DMV Permit Test 2026: Free Practice Test",
       "courseCode": "CA DMV",
-      "description": "The California learner's permit knowledge test covers traffic laws, road signs, safe driving practices, and the rules that apply to new and teen drivers. These practice questions are written from the state driver handbook and are split by topic. Always check the official handbook for the current rules, since states update them.",
+      "description": "The California learner's permit knowledge test is the written test you pass at the DMV to get your instruction permit for a regular car (noncommercial Class C). The DMV says all of its test questions are taken from the California Driver's Handbook, so this practice bank is written from the current 2025 edition (DL 600) and split by handbook topic: permits, licenses, and testing; vehicle control, signals, and lights; lanes, turns, and passing; parking and law enforcement stops; traffic signals, signs, and right-of-way; sharing the road; speed limits, special zones, and violations; safe driving, road conditions, and emergencies; and alcohol, drugs, insurance, and collisions. Each practice question comes with an explanation for every answer choice. The weights shown are our own share of questions per topic, because the DMV does not publish a weighting. This bank covers the Class C car test only, not motorcycle, commercial, or senior renewal tests. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the California DMV, and these are original practice questions, not real test questions. Always confirm current rules, fees, and procedures at dmv.ca.gov.",
       "url": "https://quizbuffet.com/california-dmv-permit-test/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-18",
+      "educationalCredentialAwarded": "California DMV Permit Test",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Permits, Licenses, and Testing",
+        "Vehicle Control, Signals, and Lights",
+        "Lanes, Turns, and Passing",
+        "Parking and Law Enforcement Stops",
+        "Traffic Signals, Signs, and Right-of-Way",
+        "Sharing the Road",
+        "Speed Limits, Special Zones, and Violations",
+        "Safe Driving, Road Conditions, and Emergencies",
+        "Alcohol, Drugs, Insurance, and Collisions"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +176,229 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "California DMV Permit Test"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT12H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Permits, Licenses, and Testing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Vehicle Control, Signals, and Lights"
+        },
+        {
+          "@type": "Thing",
+          "name": "Lanes, Turns, and Passing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Parking and Law Enforcement Stops"
+        },
+        {
+          "@type": "Thing",
+          "name": "Traffic Signals, Signs, and Right-of-Way"
+        },
+        {
+          "@type": "Thing",
+          "name": "Sharing the Road"
+        },
+        {
+          "@type": "Thing",
+          "name": "Speed Limits, Special Zones, and Violations"
+        },
+        {
+          "@type": "Thing",
+          "name": "Safe Driving, Road Conditions, and Emergencies"
+        },
+        {
+          "@type": "Thing",
+          "name": "Alcohol, Drugs, Insurance, and Collisions"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Permits, Licenses, and Testing Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/permits-licenses-and-testing/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Vehicle Control, Signals, and Lights Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/vehicle-control-signals-and-lights/",
+          "numberOfItems": 52,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Lanes, Turns, and Passing Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/lanes-turns-and-passing/",
+          "numberOfItems": 88,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Parking and Law Enforcement Stops Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/parking-and-law-enforcement-stops/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Traffic Signals, Signs, and Right-of-Way Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/traffic-signals-signs-and-right-of-way/",
+          "numberOfItems": 88,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Sharing the Road Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/sharing-the-road/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Speed Limits, Special Zones, and Violations Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/speed-limits-special-zones-and-violations/",
+          "numberOfItems": 68,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Safe Driving, Road Conditions, and Emergencies Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/safe-driving-road-conditions-and-emergencies/",
+          "numberOfItems": 112,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CA DMV Alcohol, Drugs, Insurance, and Collisions Questions",
+          "url": "https://quizbuffet.com/california-dmv-permit-test/alcohol-drugs-insurance-and-collisions/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the California DMV permit test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The permit test is a multiple-choice knowledge test, and all of the questions are taken from the California Driver's Handbook, so the handbook is the only study source you need. The number of questions can vary, so check with the DMV office when you book your test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score for the California permit test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need to answer 80% of the questions correctly to pass. You must pass without a handbook or cell phone, since neither is allowed during knowledge tests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the California DMV written test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a fair test if you read the handbook, because every question comes from it. Most missed questions involve numbers you have to memorize, such as following distances, parking distances from hydrants and crosswalks, speed limits in special zones, and blood alcohol limits. Practice those until you can answer without looking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the California permit test cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The DMV lists a $46 application fee for an original Class C application. The fee is non-refundable, and your application and fee are valid for 12 months after you apply. Fees change, so confirm the amount on the DMV licensing fees page before you go."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How old do you have to be to get a California learner's permit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you are under 18, you must be at least 15 1/2, complete a driver education program, and have a parent or guardian sign your application (both if they share joint custody). If you are 18 or older, you must be at least 18. Everyone needs proof of identity, two proofs of residency, and a social security number (exceptions may apply)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you fail the California permit test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get three attempts to pass before you must reapply. Minors must wait seven days to retake a failed knowledge test, not counting the day of the failure. If you fail all three attempts, your application is no longer valid and you start over with a new application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free California DMV practice test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every practice question on QuizBuffet is free, with instant feedback and an explanation for each answer, no account or email required. The DMV also posts free sample knowledge tests on its website, and the handbook itself is free to download."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need to bring to take the California permit test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bring your proof of identity, two proofs of residency, and your social security number, plus your driver education certificate and a parent or guardian signature if you are under 18. You also pay the application fee and pass a vision test, and tests are not available at DMV offices after 4:30 p.m."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The CA DMV Study Guide",
+      "description": "Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.",
+      "url": "https://quizbuffet.com/california-dmv-permit-test/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/california-dmv-permit-test.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/california-dmv-permit-test/"
+      }
     }
   ]
 }
@@ -175,126 +413,145 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> California DMV Permit Test</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">California DMV Permit Test</h1>
-      <p class="cs-hero-meta"><strong>CA DMV</strong> · California Department of Motor Vehicles · Driver&#39;s License</p>
-      <p class="cs-hero-tagline">Practice for the California learner&#39;s permit knowledge test, based on the state&#39;s free driver handbook</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>CA DMV</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="california-dmv-permit-test">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: California DMV Permit Test (CA DMV)">
-        <input type="hidden" name="cert_slug" value="california-dmv-permit-test">
-        <input type="hidden" name="cert_name" value="California DMV Permit Test">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20California%20DMV%20Permit%20Test%20(CA%20DMV)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The California learner&#39;s permit knowledge test covers traffic laws, road signs, safe driving practices, and the rules that apply to new and teen drivers. These practice questions are written from the state driver handbook and are split by topic. Always check the official handbook for the current rules, since states update them.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=California%20Department%20of%20Motor%20Vehicles%20CA%20DMV%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official California Department of Motor Vehicles exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCA%2520DMV%2520California%2520DMV%2520Permit%2520Test" rel="sponsored noopener" target="_blank" data-cs-out="udemy">CA DMV courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=CA%20DMV%20California%20DMV%20Permit%20Test%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">CA DMV study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=CA%20DMV%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; California DMV Permit Test</nav>
+      <h1>California DMV Permit Test: Free 2026 Practice Test and Written Test Prep</h1>
+      <p>Free practice for the California DMV learner&#39;s permit written test (Class C, car), built from the current California Driver&#39;s Handbook. Questions are split into 9 handbook topics, from road signs and right-of-way to parking, speed limits, and DUI laws, with an explanation for every answer. Instant feedback, no account.</p>
+      <p>The California learner&#39;s permit knowledge test is the written test you pass at the DMV to get your instruction permit for a regular car (noncommercial Class C). The DMV says all of its test questions are taken from the California Driver&#39;s Handbook, so this practice bank is written from the current 2025 edition (DL 600) and split by handbook topic: permits, licenses, and testing; vehicle control, signals, and lights; lanes, turns, and passing; parking and law enforcement stops; traffic signals, signs, and right-of-way; sharing the road; speed limits, special zones, and violations; safe driving, road conditions, and emergencies; and alcohol, drugs, insurance, and collisions. Each practice question comes with an explanation for every answer choice. The weights shown are our own share of questions per topic, because the DMV does not publish a weighting. This bank covers the Class C car test only, not motorcycle, commercial, or senior renewal tests. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the California DMV, and these are original practice questions, not real test questions. Always confirm current rules, fees, and procedures at dmv.ca.gov.</p>
+      <p><em>Class C (car) learner&#39;s permit written test · Multiple choice · Based on the 2025 California Driver&#39;s Handbook · Minimum age 15 1/2 (under 18) or 18 and older</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>Multiple choice, all taken from the California Driver&#39;s Handbook</td></tr>
+          <tr><th scope="row">Passing score</th><td>80% correct</td></tr>
+          <tr><th scope="row">Cost</th><td>$46 application fee for an original Class C application (non-refundable; the application and fee are valid for 12 months)</td></tr>
+          <tr><th scope="row">Delivery</th><td>Multiple-choice knowledge test at a DMV office, plus a vision test; no handbook or cell phone allowed</td></tr>
+          <tr><th scope="row">Validity</th><td>Application and fee valid for 12 months; a minor must hold the permit at least 6 months before the drive test</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Age 15 1/2 to under 18 (driver education and a parent or guardian signature) or 18 and older; proof of identity, two proofs of residency, and a social security number</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Three attempts per application; minors wait 7 days after a failed attempt; after three failures you must reapply</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/california-dmv-permit-test/permits-licenses-and-testing/"><strong>1.0 Permits, Licenses, and Testing</strong>, 76 questions</a></li>
+          <li><a href="/california-dmv-permit-test/vehicle-control-signals-and-lights/"><strong>2.0 Vehicle Control, Signals, and Lights</strong>, 52 questions</a></li>
+          <li><a href="/california-dmv-permit-test/lanes-turns-and-passing/"><strong>3.0 Lanes, Turns, and Passing</strong>, 88 questions</a></li>
+          <li><a href="/california-dmv-permit-test/parking-and-law-enforcement-stops/"><strong>4.0 Parking and Law Enforcement Stops</strong>, 72 questions</a></li>
+          <li><a href="/california-dmv-permit-test/traffic-signals-signs-and-right-of-way/"><strong>5.0 Traffic Signals, Signs, and Right-of-Way</strong>, 88 questions</a></li>
+          <li><a href="/california-dmv-permit-test/sharing-the-road/"><strong>6.0 Sharing the Road</strong>, 72 questions</a></li>
+          <li><a href="/california-dmv-permit-test/speed-limits-special-zones-and-violations/"><strong>7.0 Speed Limits, Special Zones, and Violations</strong>, 68 questions</a></li>
+          <li><a href="/california-dmv-permit-test/safe-driving-road-conditions-and-emergencies/"><strong>8.0 Safe Driving, Road Conditions, and Emergencies</strong>, 112 questions</a></li>
+          <li><a href="/california-dmv-permit-test/alcohol-drugs-insurance-and-collisions/"><strong>9.0 Alcohol, Drugs, Insurance, and Collisions</strong>, 72 questions</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while CA DMV is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "california-dmv-permit-test";
-        var code = "CA DMV";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "California DMV Permit Test" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCA%2520DMV%2520California%2520DMV%2520Permit%2520Test" rel="nofollow sponsored">California DMV Permit Test courses on Udemy</a></li>
+          <li><a href="https://www.amazon.com/s?k=california+dmv+permit+test+study+guide&amp;tag=0003aa-20" rel="nofollow sponsored">Shop California Driver Handbook Study Guides on Amazon</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's California DMV Permit Test practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published CA DMV objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-18">Last updated: December 18, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The California Permit Test Guide</h2>
+        <p class="cert-guide-subtitle">What to know about the California DMV written test before you go</p>
+      </header>
+
+      <h3 id="california-dmv-permit-test-why-it-matters">Why the permit test matters</h3>
+      <p>If you do not already hold a driver's license from California or another state, you must pass the knowledge test and a vision test to get an instruction permit, and only then can you practice driving and book the behind-the-wheel drive test. The DMV takes every test question from the California Driver's Handbook, and a failed test means a wait and a limited number of retries, so it pays to know the handbook before you walk in.</p>
+
+      <h3 id="california-dmv-permit-test-who-should-take">Who takes the permit test</h3>
+      <p>This practice bank is for people applying for a California Class C instruction permit: teens who are at least 15 1/2 and completing driver education, adults who are at least 18, and the parents, teachers, and driving instructors who help them study. It covers the car test only. If you need a motorcycle permit, a commercial license, or the senior renewal test, those are separate tests with their own material.</p>
+
+      <h3 id="california-dmv-permit-test-exam-structure">Test format and difficulty</h3>
+      <p>The permit test is a multiple-choice knowledge test taken at a DMV office, along with a vision test. You need 80% correct to pass. The handbook covers permits and licensing, vehicle control and signals, lanes, turns, and passing, parking, signs and right-of-way, sharing the road with pedestrians, bicyclists, and large vehicles, speed limits, safe driving in bad conditions, and alcohol, drugs, insurance, and collisions. Our weights are our own share of questions per topic, since the DMV publishes none, and Safe Driving, Road Conditions, and Emergencies is the largest topic.</p>
+
+      <h3 id="california-dmv-permit-test-study-plan">How to study for the permit test</h3>
+      <p>A practical four-step plan for the permit test:</p>
+      <ol class="cert-guide-steps">
+        <li>Download the current California Driver's Handbook from dmv.ca.gov and read it once from start to finish, since every test question comes from it.</li>
+        <li>Work through the practice quizzes on this page one topic at a time, starting with Safe Driving, Road Conditions, and Emergencies, the largest topic.</li>
+        <li>Memorize the numbers: distances, speed limits, blood alcohol limits, and time limits for reporting, because the test often asks for the exact figure.</li>
+        <li>Before test day, collect your documents, your parent or guardian signature if you are under 18, and the fee, and plan to arrive well before 4:30 p.m.</li>
+      </ol>
+
+      <h3 id="california-dmv-permit-test-career">What passing the permit test means</h3>
+      <p>Passing the permit test earns you an instruction permit, the first step toward a California driver's license. A driver under 18 then needs to hold the permit for at least 6 months, complete driver education and training, and practice 50 hours with a licensed adult at least 25, 10 of them at night, before taking the behind-the-wheel drive test.</p>
+
+      <h3 id="california-dmv-permit-test-pitfalls">Common mistakes</h3>
+      <p>Three common mistakes: (1) Studying an old handbook or another state's rules. Use the current California edition, since rules and numbers change. (2) Learning the ideas but not the numbers. Questions often hinge on a distance, a speed, or a time limit. (3) Showing up unprepared. You need the right documents, a parent or guardian signature if you are under 18, and enough time before the 4:30 p.m. cutoff, because every failed attempt counts against your three tries.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">CA DMV questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the California DMV permit test?</h3>
+          <p>The permit test is a multiple-choice knowledge test, and all of the questions are taken from the California Driver&#39;s Handbook, so the handbook is the only study source you need. The number of questions can vary, so check with the DMV office when you book your test.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score for the California permit test?</h3>
+          <p>You need to answer 80% of the questions correctly to pass. You must pass without a handbook or cell phone, since neither is allowed during knowledge tests.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the California DMV written test?</h3>
+          <p>It is a fair test if you read the handbook, because every question comes from it. Most missed questions involve numbers you have to memorize, such as following distances, parking distances from hydrants and crosswalks, speed limits in special zones, and blood alcohol limits. Practice those until you can answer without looking.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the California permit test cost?</h3>
+          <p>The DMV lists a $46 application fee for an original Class C application. The fee is non-refundable, and your application and fee are valid for 12 months after you apply. Fees change, so confirm the amount on the DMV licensing fees page before you go.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How old do you have to be to get a California learner&#39;s permit?</h3>
+          <p>If you are under 18, you must be at least 15 1/2, complete a driver education program, and have a parent or guardian sign your application (both if they share joint custody). If you are 18 or older, you must be at least 18. Everyone needs proof of identity, two proofs of residency, and a social security number (exceptions may apply).</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if you fail the California permit test?</h3>
+          <p>You get three attempts to pass before you must reapply. Minors must wait seven days to retake a failed knowledge test, not counting the day of the failure. If you fail all three attempts, your application is no longer valid and you start over with a new application.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is there a free California DMV practice test?</h3>
+          <p>Yes. Every practice question on QuizBuffet is free, with instant feedback and an explanation for each answer, no account or email required. The DMV also posts free sample knowledge tests on its website, and the handbook itself is free to download.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What do you need to bring to take the California permit test?</h3>
+          <p>Bring your proof of identity, two proofs of residency, and your social security number, plus your driver education certificate and a parent or guardian signature if you are under 18. You also pay the application fee and pass a vision test, and tests are not available at DMV offices after 4:30 p.m.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-18">Published: December 18, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

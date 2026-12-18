@@ -158,6 +158,7 @@ function writeClean(file, text) {
 const DANGLING = {
   en: /\s+(?:and|or|but|with|the|a|an|of|to|for|in|on|at|by|so)$/i,
   fr: /\s+(?:et|ou|mais|avec|sans|le|la|les|de|des|du|à|au|aux|en|pour|par|sur|un|une|dans)$/i,
+  es: /\s+(?:y|e|o|u|pero|con|sin|el|la|los|las|lo|de|del|a|al|en|para|por|sobre|un|una|unos|unas|que)$/i,
 };
 function clipText(s, maxLen, lang = 'en') {
   s = String(s).trim();

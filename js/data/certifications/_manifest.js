@@ -41,6 +41,7 @@ export const order = [
   'cpr-aed',
   'quickbooks-proadvisor',
   'bls',
+  'nclex-rn',
   'cosmetology-license',
   'micropigmentation',
   'barber-license',

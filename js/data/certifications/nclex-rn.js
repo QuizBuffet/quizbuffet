@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'nclex-rn',
+  added: '2026-12-18',
   name: 'NCLEX-RN (Registered Nurse)',
   seoName: 'NCLEX-RN',
   seoTitle: 'NCLEX-RN Practice Questions: Free, With Rationales',

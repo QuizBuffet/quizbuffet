@@ -1804,6 +1804,64 @@ export const certifications = [
     ]
   },
   {
+    "slug": "nclex-rn",
+    "name": "NCLEX-RN (Registered Nurse)",
+    "code": "NCLEX-RN",
+    "vendor": "NCSBN",
+    "category": "Healthcare",
+    "tagline": "Free NCLEX-RN practice questions with rationales, built on the 2026 test plan and Next Gen NCLEX clinical judgment",
+    "domains": [
+      {
+        "slug": "management-of-care",
+        "name": "Management of Care",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "safety-and-infection-prevention-and-control",
+        "name": "Safety and Infection Prevention and Control",
+        "number": "2.0",
+        "weight": 13
+      },
+      {
+        "slug": "health-promotion-and-maintenance",
+        "name": "Health Promotion and Maintenance",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "psychosocial-integrity",
+        "name": "Psychosocial Integrity",
+        "number": "4.0",
+        "weight": 9
+      },
+      {
+        "slug": "basic-care-and-comfort",
+        "name": "Basic Care and Comfort",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "pharmacological-and-parenteral-therapies",
+        "name": "Pharmacological and Parenteral Therapies",
+        "number": "6.0",
+        "weight": 16
+      },
+      {
+        "slug": "reduction-of-risk-potential",
+        "name": "Reduction of Risk Potential",
+        "number": "7.0",
+        "weight": 12
+      },
+      {
+        "slug": "physiological-adaptation",
+        "name": "Physiological Adaptation",
+        "number": "8.0",
+        "weight": 14
+      }
+    ]
+  },
+  {
     "slug": "cosmetology-license",
     "name": "Cosmetology License",
     "code": "Cosmetology",

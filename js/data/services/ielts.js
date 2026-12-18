@@ -34,6 +34,8 @@ export const services = [
   { a: "Paraphrase between question and transcript", d: "Listening: recognising that the correct option says the same thing as the transcript in different words" },
   { a: "Main purpose of a talk", d: "Listening: identifying why a speaker is talking, such as to persuade, explain, or warn, from the whole transcript" },
   { a: "Word limits in completion items", d: "Listening: choosing the answer that fits an instruction like no more than two words and/or a number" },
+  { a: "Context and setting of a conversation", d: "Listening: working out where a conversation takes place and how the speakers are related from clues in the transcript" },
+  { a: "Cause and effect in lectures", d: "Listening: identifying reasons and results a lecturer links with because of, as a result, and this led to" },
 
   // 3.0 Academic Reading (Academic only; original passages)
   { a: "Main idea of a paragraph", d: "Academic Reading: identifying the central point of an original academic-style paragraph, as opposed to a supporting detail" },
@@ -52,6 +54,8 @@ export const services = [
   { a: "Hedging and certainty", d: "Academic Reading: telling a claim stated as fact from one stated as possible, likely, or disputed (may, suggests, it is claimed)" },
   { a: "Diagram and flow chart completion", d: "Academic Reading: selecting the label or stage that completes a described process or device, described in words" },
   { a: "Skimming and scanning strategy", d: "Academic Reading: choosing the efficient approach to a 60-minute, 40-question paper, such as reading questions first and scanning for names and numbers" },
+  { a: "Causal relationships in a passage", d: "Academic Reading: identifying what the passage says caused a result, and rejecting options that reverse cause and effect" },
+  { a: "Short-answer questions from the passage", d: "Academic Reading: picking the exact detail from a passage that answers a wh- question, as a 4-option item" },
 
   // 4.0 General Training Reading (General Training only; original texts)
   { a: "Notices and advertisements", d: "General Training Reading: finding facts in short everyday texts such as notices, advertisements, and leaflets (Section 1)" },
@@ -68,6 +72,8 @@ export const services = [
   { a: "Purpose of an everyday text", d: "General Training Reading: identifying whether a text is meant to inform, advertise, warn, or instruct" },
   { a: "Paraphrase in practical texts", d: "General Training Reading: recognising a correct answer that restates the text in different words" },
   { a: "Increasing difficulty across sections", d: "General Training Reading: how the three sections move from everyday to workplace to general interest texts, and pacing across them" },
+  { a: "Fees, prices, and eligibility rules", d: "General Training Reading: working out who qualifies and what it costs from discounts, age limits, and membership terms" },
+  { a: "Inference in practical texts", d: "General Training Reading: choosing what a notice or policy implies for a reader in a given situation" },
 
   // 5.0 Academic Writing Task 1 (Academic only)
   { a: "Task 1 visual types", d: "Academic Writing Task 1: what is asked for graphs, tables, charts, and diagrams, and that you describe the information in your own words" },
@@ -84,6 +90,7 @@ export const services = [
   { a: "Approximation and precision", d: "Academic Writing Task 1: using roughly, just over, and nearly correctly with figures, and units and percentages accurately" },
   { a: "Task Achievement descriptors", d: "Academic Writing Task 1: what separates bands 5, 6, and 7 on Task Achievement, such as mechanical detail versus a clear overview" },
   { a: "Task 1 timing and length", d: "Academic Writing Task 1: about 20 minutes and at least 150 words, leaving 40 minutes for Task 2" },
+  { a: "Proportion and fraction language", d: "Academic Writing Task 1: describing shares in pie charts and tables accurately (a third, the majority, just under a quarter)" },
 
   // 6.0 General Training Writing Task 1 (General Training only)
   { a: "Letter purpose", d: "General Training Writing Task 1: stating why you are writing clearly, such as to request, complain, apologise, or explain" },
@@ -100,6 +107,7 @@ export const services = [
   { a: "Polite indirect language", d: "General Training Writing Task 1: softening requests and complaints (I would be grateful if, I wonder whether)" },
   { a: "Paragraphing a letter", d: "General Training Writing Task 1: one paragraph per purpose or bullet point, in a logical order" },
   { a: "Task Achievement for letters", d: "General Training Writing Task 1: what the band descriptors say about purpose, bullet points, and tone at bands 5, 6, and 7" },
+  { a: "Suggestions and arrangements", d: "General Training Writing Task 1: proposing a plan, time, or solution in a letter with suitable phrasing for the reader" },
 
   // 7.0 Writing Task 2 (both versions)
   { a: "Task 2 question types", d: "Writing Task 2: opinion, discussion of two views, advantages and disadvantages, problem and solution, and two-part questions" },
@@ -118,6 +126,8 @@ export const services = [
   { a: "Memorised and copied language", d: "Writing Task 2: why memorised phrases and language lifted from the prompt are treated as limited evidence" },
   { a: "Task Response band differences", d: "Writing Task 2: what separates bands 5, 6, 7, and 8 on Task Response in the official descriptors" },
   { a: "Essay planning under time", d: "Writing Task 2: using about 40 minutes and at least 250 words, with a few minutes to plan and check" },
+  { a: "Hedging and qualifying claims", d: "Writing Task 2: avoiding over-generalisation with tends to, in many cases, and arguably, which the band 7 descriptor flags" },
+  { a: "Weak and circular reasoning", d: "Writing Task 2: spotting a supporting sentence that repeats the claim, overstates, or does not follow logically" },
 
   // 8.0 Speaking (both versions)
   { a: "Part 1 introduction and interview", d: "Speaking: answering familiar questions on home, work, study, and interests in 4 to 5 minutes, with short extended answers" },
@@ -135,6 +145,8 @@ export const services = [
   { a: "Asking for clarification", d: "Speaking: polite ways to ask the examiner to repeat or rephrase a question" },
   { a: "Average performance across parts", d: "Speaking: how the band reflects performance across all three parts, not the best or worst moment" },
   { a: "Staying on topic", d: "Speaking: keeping topic development relevant and coherent, as the higher Fluency and Coherence bands describe" },
+  { a: "Describing people, places, and experiences", d: "Speaking: narrative tenses and descriptive detail for a Part 2 talk about a person, place, or past event" },
+  { a: "Giving and justifying opinions", d: "Speaking: stating a view in Part 3 and supporting it with a reason, an example, and a consequence" },
 
   // 9.0 Grammar and Vocabulary (both versions)
   { a: "Academic collocations", d: "Grammar and Vocabulary: natural pairs such as conduct research, pose a threat, and play a role" },
@@ -153,4 +165,5 @@ export const services = [
   { a: "Sentence boundaries", d: "Grammar and Vocabulary: fixing run-on sentences, comma splices, and fragments" },
   { a: "Parallel structure", d: "Grammar and Vocabulary: keeping items in a list or comparison in the same grammatical form" },
   { a: "Formal versus informal vocabulary", d: "Grammar and Vocabulary: replacing informal words (a lot of, get, kids) with formal equivalents in essays" },
+  { a: "Modal verbs for degree of certainty", d: "Grammar and Vocabulary: must, might, could, and should have for certainty, possibility, and criticism of the past" },
 ];

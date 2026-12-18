@@ -1584,6 +1584,71 @@ export const certifications = [
     ]
   },
   {
+    "slug": "ielts",
+    "name": "IELTS (International English Language Testing System)",
+    "code": "IELTS",
+    "vendor": "British Council, IDP, and Cambridge University Press and Assessment",
+    "category": "English Language",
+    "tagline": "English test for study, work, and migration, Academic and General Training",
+    "domains": [
+      {
+        "slug": "test-format-and-scoring",
+        "name": "Test Format and Scoring",
+        "number": "1.0",
+        "weight": 11
+      },
+      {
+        "slug": "listening",
+        "name": "Listening",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "academic-reading",
+        "name": "Academic Reading",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "general-training-reading",
+        "name": "General Training Reading",
+        "number": "4.0",
+        "weight": 11
+      },
+      {
+        "slug": "academic-writing-task-1",
+        "name": "Academic Writing Task 1",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "general-training-writing-task-1",
+        "name": "General Training Writing Task 1",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "writing-task-2",
+        "name": "Writing Task 2",
+        "number": "7.0",
+        "weight": 12
+      },
+      {
+        "slug": "speaking",
+        "name": "Speaking",
+        "number": "8.0",
+        "weight": 11
+      },
+      {
+        "slug": "grammar-and-vocabulary",
+        "name": "Grammar and Vocabulary",
+        "number": "9.0",
+        "weight": 11
+      }
+    ],
+    "bankWeights": true
+  },
+  {
     "slug": "real-estate-license",
     "name": "Georgia Real Estate Salesperson License",
     "code": "Real Estate License",

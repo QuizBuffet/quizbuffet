@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IELTS Practice Test (Coming Soon)</title>
-  <meta name="description" content="IELTS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>IELTS Practice Test: 600+ Free Questions</title>
+  <meta name="description" content="Free IELTS practice test online: 600 exam-style questions across 9 domains with instant feedback and explanations. No signup. Covers the IELTS exam.">
   <link rel="canonical" href="https://quizbuffet.com/ielts/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="IELTS Practice Test (Coming Soon)">
-  <meta property="og:description" content="IELTS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="IELTS Practice Test: 600+ Free Questions">
+  <meta property="og:description" content="Free IELTS practice test online: 600 exam-style questions across 9 domains with instant feedback and explanations. No signup. Covers the IELTS exam.">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/ielts.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/ielts/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="IELTS Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="IELTS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="IELTS Practice Test: 600+ Free Questions">
+  <meta name="twitter:description" content="Free IELTS practice test online: 600 exam-style questions across 9 domains with instant feedback and explanations. No signup. Covers the IELTS exam.">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/ielts.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=d332a4e5" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=d332a4e5"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,26 @@
     },
     {
       "@type": "Course",
-      "name": "IELTS Practice Test (Coming Soon)",
+      "name": "IELTS Practice Test: 600+ Free Questions",
       "courseCode": "IELTS",
-      "description": "IELTS tests English in four parts: Listening, Reading, Writing, and Speaking. The Academic version is used for university study, and the General Training version for work and migration to countries such as the UK, Canada, Australia, and New Zealand. Results are reported as band scores from 1 to 9.",
+      "description": "IELTS (International English Language Testing System) is an English test jointly owned by the British Council, IDP, and Cambridge University Press and Assessment. It tests four skills: Listening, Reading, Writing, and Speaking. There are two versions. IELTS Academic is for university study and professional registration, and IELTS General Training is for work, training, and migration. Listening and Speaking are the same in both versions, while Reading and Writing differ: Academic Reading uses longer texts from books, journals, and magazines, and Academic Writing Task 1 asks you to describe a graph, table, chart, or diagram, while General Training Reading starts with everyday and workplace texts and General Training Writing Task 1 is a letter. Each skill gets a band score from 0 to 9 in whole and half bands, and the overall band is the average of the four, rounded to the nearest half band. This practice bank works through 4-option questions only: original short reading passages, Listening practice built on written transcripts in place of the audio, and questions on what the official Writing and Speaking band descriptors reward. It cannot test your hearing, your speaking, or your own writing; it covers understanding, the band descriptors, and choosing the stronger answer. Each domain says whether it applies to Academic, General Training, or both. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the British Council, IDP, or Cambridge University Press and Assessment, and these are original practice questions, not real IELTS test material. Always confirm current rules at ielts.org.",
       "url": "https://quizbuffet.com/ielts/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-18",
+      "educationalCredentialAwarded": "IELTS (International English Language Testing System)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Test Format and Scoring",
+        "Listening",
+        "Academic Reading",
+        "General Training Reading",
+        "Academic Writing Task 1",
+        "General Training Writing Task 1",
+        "Writing Task 2",
+        "Speaking",
+        "Grammar and Vocabulary"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +176,229 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "IELTS (International English Language Testing System)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT10H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Test Format and Scoring"
+        },
+        {
+          "@type": "Thing",
+          "name": "Listening"
+        },
+        {
+          "@type": "Thing",
+          "name": "Academic Reading"
+        },
+        {
+          "@type": "Thing",
+          "name": "General Training Reading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Academic Writing Task 1"
+        },
+        {
+          "@type": "Thing",
+          "name": "General Training Writing Task 1"
+        },
+        {
+          "@type": "Thing",
+          "name": "Writing Task 2"
+        },
+        {
+          "@type": "Thing",
+          "name": "Speaking"
+        },
+        {
+          "@type": "Thing",
+          "name": "Grammar and Vocabulary"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Test Format and Scoring Questions",
+          "url": "https://quizbuffet.com/ielts/test-format-and-scoring/",
+          "numberOfItems": 64,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Listening Questions",
+          "url": "https://quizbuffet.com/ielts/listening/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Academic Reading Questions",
+          "url": "https://quizbuffet.com/ielts/academic-reading/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS General Training Reading Questions",
+          "url": "https://quizbuffet.com/ielts/general-training-reading/",
+          "numberOfItems": 64,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Academic Writing Task 1 Questions",
+          "url": "https://quizbuffet.com/ielts/academic-writing-task-1/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS General Training Writing Task 1 Questions",
+          "url": "https://quizbuffet.com/ielts/general-training-writing-task-1/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Writing Task 2 Questions",
+          "url": "https://quizbuffet.com/ielts/writing-task-2/",
+          "numberOfItems": 72,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Speaking Questions",
+          "url": "https://quizbuffet.com/ielts/speaking/",
+          "numberOfItems": 68,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free IELTS Grammar and Vocabulary Questions",
+          "url": "https://quizbuffet.com/ielts/grammar-and-vocabulary/",
+          "numberOfItems": 68,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is the IELTS overall band score calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your overall band is the average of your four skill bands (Listening, Reading, Writing, and Speaking), rounded to the nearest half band. An average ending in .25 rounds up to the next half band, and one ending in .75 rounds up to the next whole band. For example, an average of 6.25 gives an overall band of 6.5, and an average of 6.125 gives 6.0."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between IELTS Academic and General Training?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Listening and Speaking are the same in both. Reading and Writing differ. IELTS Academic is for university study and professional registration: its texts come from books, journals, magazines, and newspapers, and Writing Task 1 asks you to describe a graph, table, chart, or diagram. IELTS General Training is for work, training, and migration: its Reading starts with everyday and workplace texts, and Writing Task 1 is a letter. Check which version your university, employer, or visa needs before you book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the IELTS test take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 2 hours and 45 minutes in total. Listening takes about 30 minutes, Reading 60 minutes, Writing 60 minutes, and Speaking 11 to 14 minutes. At the end of Listening you get 10 extra minutes to transfer your answers on the paper test, or 2 minutes to check them on computer. Your Speaking test may be on the same day as the other three skills or on a different day, depending on the test centre."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many questions do you need right for a band 7 in IELTS Reading and Listening?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Listening and Reading each have 40 questions, one mark each, and the score out of 40 is converted to a band. As a guide from ielts.org, about 30 out of 40 gives band 7 in Listening and in Academic Reading, while General Training Reading needs about 35 for band 7. The exact number varies slightly from one test version to another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Writing Task 2 count more than Task 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Task 2 contributes twice as much as Task 1 to your Writing score, so give it about 40 of your 60 minutes. Write at least 150 words for Task 1 and at least 250 words for Task 2, because an answer that is too short may not show enough language for the higher bands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long are IELTS results valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The IELTS partners recommend that a result shows your English ability for a maximum of two years, and most universities and agencies follow that. Each organisation sets its own rule, though, so check with the one you are applying to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I retake just one part of IELTS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with IELTS One Skill Retake, if your full test was IELTS on computer at a centre that offers it. You can resit any one of Listening, Reading, Writing, or Speaking, once per full test, within 60 days of your original test. Not every organisation accepts a One Skill Retake result, so check before you book."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you practice IELTS Speaking and Writing with multiple-choice questions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only part of the skill. This practice bank cannot test your hearing, your speaking, or the essays you write, and Listening questions use written transcripts instead of audio. Real Writing and Speaking are marked by trained examiners on your own essays and answers. What you can practice here is the judgment behind a high band: which answer covers the task, which paragraph is better organised, which word choice or sentence is more accurate, based on the official band descriptors. Pair it with timed writing and speaking practice, ideally with feedback from a teacher."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The IELTS Study Guide",
+      "description": "Free IELTS practice test online: 600 exam-style questions across 9 domains with instant feedback and explanations. No signup. Covers the IELTS exam.",
+      "url": "https://quizbuffet.com/ielts/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/ielts.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/ielts/"
+      }
     }
   ]
 }
@@ -175,126 +413,143 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> IELTS (International English Language Testing System)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">IELTS (International English Language Testing System)</h1>
-      <p class="cs-hero-meta"><strong>IELTS</strong> · British Council, IDP, and Cambridge University Press and Assessment · English Language</p>
-      <p class="cs-hero-tagline">English test for study, work, and migration, Academic and General Training</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>IELTS</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="ielts">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: IELTS (International English Language Testing System) (IELTS)">
-        <input type="hidden" name="cert_slug" value="ielts">
-        <input type="hidden" name="cert_name" value="IELTS (International English Language Testing System)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20IELTS%20(International%20English%20Language%20Testing%20System)%20(IELTS)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>IELTS tests English in four parts: Listening, Reading, Writing, and Speaking. The Academic version is used for university study, and the General Training version for work and migration to countries such as the UK, Canada, Australia, and New Zealand. Results are reported as band scores from 1 to 9.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=British%20Council%2C%20IDP%2C%20and%20Cambridge%20University%20Press%20and%20Assessment%20IELTS%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official British Council, IDP, and Cambridge University Press and Assessment exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DIELTS%2520IELTS%2520(International%2520English%2520Language%2520Testing%2520System)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">IELTS courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=IELTS%20IELTS%20(International%20English%20Language%20Testing%20System)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">IELTS study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=IELTS%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IELTS (International English Language Testing System)</nav>
+      <h1>IELTS Practice Test and Practice Exam Questions</h1>
+      <p>Free IELTS practice for both IELTS Academic and IELTS General Training: original reading passages, listening transcripts, and questions on what the Writing and Speaking band descriptors reward, in 9 sections, with an explanation for every answer. The real test includes audio, essays, and a face-to-face interview, so use these quizzes to sharpen your judgment between practice sessions. Instant feedback, no account.</p>
+      <p>IELTS (International English Language Testing System) is an English test jointly owned by the British Council, IDP, and Cambridge University Press and Assessment. It tests four skills: Listening, Reading, Writing, and Speaking. There are two versions. IELTS Academic is for university study and professional registration, and IELTS General Training is for work, training, and migration. Listening and Speaking are the same in both versions, while Reading and Writing differ: Academic Reading uses longer texts from books, journals, and magazines, and Academic Writing Task 1 asks you to describe a graph, table, chart, or diagram, while General Training Reading starts with everyday and workplace texts and General Training Writing Task 1 is a letter. Each skill gets a band score from 0 to 9 in whole and half bands, and the overall band is the average of the four, rounded to the nearest half band. This practice bank works through 4-option questions only: original short reading passages, Listening practice built on written transcripts in place of the audio, and questions on what the official Writing and Speaking band descriptors reward. It cannot test your hearing, your speaking, or your own writing; it covers understanding, the band descriptors, and choosing the stronger answer. Each domain says whether it applies to Academic, General Training, or both. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the British Council, IDP, or Cambridge University Press and Assessment, and these are original practice questions, not real IELTS test material. Always confirm current rules at ielts.org.</p>
+      <p><em>Listening, Reading, Writing, Speaking · Academic or General Training · Band scores 0 to 9 in half bands · Overall band is the average of the four skills, rounded to the nearest half band</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>Listening: 40 questions in 4 parts. Reading: 40 questions in 3 sections. Writing: 2 tasks (at least 150 and 250 words). Speaking: a 3-part interview with an examiner</td></tr>
+          <tr><th scope="row">Time limit</th><td>165 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>No pass or fail; each skill and the overall result get a band score from 0 to 9 in whole and half bands, and the overall band is the average of the four skills rounded to the nearest half band (an average ending in .25 rounds up to the next half band, and one ending in .75 rounds up to the next whole band). Each organisation sets the score it requires</td></tr>
+          <tr><th scope="row">Delivery</th><td>On paper or on computer at a test centre. Listening about 30 minutes (plus 10 minutes to transfer answers on paper, or 2 minutes to check answers on computer), Reading 60 minutes, Writing 60 minutes, Speaking 11 to 14 minutes face to face with an examiner, recorded; Speaking may be on the same day or a different day, depending on the test centre</td></tr>
+          <tr><th scope="row">Validity</th><td>The IELTS partners recommend that a result shows your English ability for a maximum of two years; each organisation decides what it accepts, so check with yours</td></tr>
+          <tr><th scope="row">Retake policy</th><td>IELTS One Skill Retake lets you resit any one skill once, within 60 days of a full IELTS on computer test, at participating centres only; acceptance varies by organisation</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/ielts/test-format-and-scoring/"><strong>1.0 Test Format and Scoring</strong>, 64 questions</a></li>
+          <li><a href="/ielts/listening/"><strong>2.0 Listening</strong>, 72 questions</a></li>
+          <li><a href="/ielts/academic-reading/"><strong>3.0 Academic Reading</strong>, 72 questions</a></li>
+          <li><a href="/ielts/general-training-reading/"><strong>4.0 General Training Reading</strong>, 64 questions</a></li>
+          <li><a href="/ielts/academic-writing-task-1/"><strong>5.0 Academic Writing Task 1</strong>, 60 questions</a></li>
+          <li><a href="/ielts/general-training-writing-task-1/"><strong>6.0 General Training Writing Task 1</strong>, 60 questions</a></li>
+          <li><a href="/ielts/writing-task-2/"><strong>7.0 Writing Task 2</strong>, 72 questions</a></li>
+          <li><a href="/ielts/speaking/"><strong>8.0 Speaking</strong>, 68 questions</a></li>
+          <li><a href="/ielts/grammar-and-vocabulary/"><strong>9.0 Grammar and Vocabulary</strong>, 68 questions</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while IELTS is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "ielts";
-        var code = "IELTS";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "IELTS (International English Language Testing System)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DIELTS%2520IELTS%2520(International%2520English%2520Language%2520Testing%2520System)" rel="nofollow sponsored">IELTS courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's IELTS (International English Language Testing System) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published IELTS objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-18">Last updated: December 18, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The IELTS Guide</h2>
+        <p class="cert-guide-subtitle">What to know about IELTS Academic and General Training before you book</p>
+      </header>
+
+      <h3 id="ielts-why-it-matters">Why IELTS matters</h3>
+      <p>Universities, employers, professional bodies, and immigration agencies use IELTS to check that you can study, work, or live in English. Each organisation sets the band it requires, often for the overall score and for each skill, so a single weak skill can hold back an application even when the overall band is high enough.</p>
+
+      <h3 id="ielts-who-should-take">Who takes IELTS</h3>
+      <p>This practice bank is for anyone preparing for IELTS Academic or IELTS General Training, and for the teachers who help them. Listening, Speaking, Writing Task 2, and Grammar and Vocabulary apply to both versions. Academic Reading and Academic Writing Task 1 are for Academic test takers, and General Training Reading and General Training Writing Task 1 are for General Training test takers, so pick the domains that match the version you are booking.</p>
+
+      <h3 id="ielts-exam-structure">Test format and scoring</h3>
+      <p>IELTS has four skills. Listening (about 30 minutes, 40 questions in 4 parts) and Speaking (11 to 14 minutes, 3 parts, face to face with an examiner) are the same in both versions. Reading (60 minutes, 40 questions in 3 sections) and Writing (60 minutes, 2 tasks) differ between Academic and General Training. Each skill gets a band from 0 to 9 in whole and half bands, and the overall band is the average of the four, rounded to the nearest half band. Our domain weights are our own share of questions, since the four real skills count equally toward the overall band.</p>
+
+      <h3 id="ielts-study-plan">How to prepare for IELTS</h3>
+      <p>A practical four-step plan for IELTS:</p>
+      <ol class="cert-guide-steps">
+        <li>Confirm whether your university, employer, or visa needs IELTS Academic or General Training, and the band it requires overall and for each skill.</li>
+        <li>Read the official Writing and Speaking band descriptors at ielts.org, then use the Writing and Speaking quizzes here to learn what each band rewards.</li>
+        <li>Work through the Reading and Listening quizzes one domain at a time, and note which question styles (headings, True, False, Not Given, completion) cost you marks.</li>
+        <li>Take full timed practice with the official sample tests, including real audio, handwritten or typed essays, and a spoken practice interview, before test day.</li>
+      </ol>
+
+      <h3 id="ielts-career">What your band score opens</h3>
+      <p>A band score is not a certificate you pass or fail. It is a level that you send to the organisations you are applying to. Universities, professional registration bodies, employers, and immigration agencies each publish the minimum overall band, and often the minimum band per skill, that they accept.</p>
+
+      <h3 id="ielts-pitfalls">Common mistakes</h3>
+      <p>Three common mistakes: (1) Booking the wrong version. Academic and General Training are not interchangeable, so check before you pay. (2) Treating Not Given as False in Reading. False means the text says the opposite; Not Given means the text does not say. (3) Writing too little or off the point. Task 2 counts twice as much as Task 1, and an answer that misses part of the prompt is limited on Task Response however good the English is.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">IELTS questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How is the IELTS overall band score calculated?</h3>
+          <p>Your overall band is the average of your four skill bands (Listening, Reading, Writing, and Speaking), rounded to the nearest half band. An average ending in .25 rounds up to the next half band, and one ending in .75 rounds up to the next whole band. For example, an average of 6.25 gives an overall band of 6.5, and an average of 6.125 gives 6.0.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the difference between IELTS Academic and General Training?</h3>
+          <p>Listening and Speaking are the same in both. Reading and Writing differ. IELTS Academic is for university study and professional registration: its texts come from books, journals, magazines, and newspapers, and Writing Task 1 asks you to describe a graph, table, chart, or diagram. IELTS General Training is for work, training, and migration: its Reading starts with everyday and workplace texts, and Writing Task 1 is a letter. Check which version your university, employer, or visa needs before you book.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long does the IELTS test take?</h3>
+          <p>About 2 hours and 45 minutes in total. Listening takes about 30 minutes, Reading 60 minutes, Writing 60 minutes, and Speaking 11 to 14 minutes. At the end of Listening you get 10 extra minutes to transfer your answers on the paper test, or 2 minutes to check them on computer. Your Speaking test may be on the same day as the other three skills or on a different day, depending on the test centre.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many questions do you need right for a band 7 in IELTS Reading and Listening?</h3>
+          <p>Listening and Reading each have 40 questions, one mark each, and the score out of 40 is converted to a band. As a guide from ielts.org, about 30 out of 40 gives band 7 in Listening and in Academic Reading, while General Training Reading needs about 35 for band 7. The exact number varies slightly from one test version to another.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does Writing Task 2 count more than Task 1?</h3>
+          <p>Yes. Task 2 contributes twice as much as Task 1 to your Writing score, so give it about 40 of your 60 minutes. Write at least 150 words for Task 1 and at least 250 words for Task 2, because an answer that is too short may not show enough language for the higher bands.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long are IELTS results valid?</h3>
+          <p>The IELTS partners recommend that a result shows your English ability for a maximum of two years, and most universities and agencies follow that. Each organisation sets its own rule, though, so check with the one you are applying to.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can I retake just one part of IELTS?</h3>
+          <p>Yes, with IELTS One Skill Retake, if your full test was IELTS on computer at a centre that offers it. You can resit any one of Listening, Reading, Writing, or Speaking, once per full test, within 60 days of your original test. Not every organisation accepts a One Skill Retake result, so check before you book.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you practice IELTS Speaking and Writing with multiple-choice questions?</h3>
+          <p>Only part of the skill. This practice bank cannot test your hearing, your speaking, or the essays you write, and Listening questions use written transcripts instead of audio. Real Writing and Speaking are marked by trained examiners on your own essays and answers. What you can practice here is the judgment behind a high band: which answer covers the task, which paragraph is better organised, which word choice or sentence is more accurate, based on the official band descriptors. Pair it with timed writing and speaking practice, ideally with feedback from a teacher.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-18">Published: December 18, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

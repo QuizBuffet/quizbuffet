@@ -36,6 +36,7 @@ export const order = [
   'california-dmv-permit-test-es',
   'california-dmv-motorcycle-test-es',
   'asvab',
+  'ielts',
   'real-estate-license',
   'nmls-mlo',
   'faa-part-107',

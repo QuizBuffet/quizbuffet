@@ -1447,6 +1447,76 @@ export const certifications = [
     "bankWeights": true
   },
   {
+    "slug": "asvab",
+    "name": "ASVAB (Armed Services Vocational Aptitude Battery)",
+    "code": "ASVAB",
+    "vendor": "U.S. Department of Defense",
+    "category": "Military",
+    "tagline": "Practice for every ASVAB subtest, from General Science to Assembling Objects",
+    "domains": [
+      {
+        "slug": "general-science",
+        "name": "General Science",
+        "number": "1.0",
+        "weight": 11
+      },
+      {
+        "slug": "arithmetic-reasoning",
+        "name": "Arithmetic Reasoning",
+        "number": "2.0",
+        "weight": 11
+      },
+      {
+        "slug": "word-knowledge",
+        "name": "Word Knowledge",
+        "number": "3.0",
+        "weight": 11
+      },
+      {
+        "slug": "paragraph-comprehension",
+        "name": "Paragraph Comprehension",
+        "number": "4.0",
+        "weight": 8
+      },
+      {
+        "slug": "mathematics-knowledge",
+        "name": "Mathematics Knowledge",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "electronics-information",
+        "name": "Electronics Information",
+        "number": "6.0",
+        "weight": 11
+      },
+      {
+        "slug": "auto-information",
+        "name": "Auto Information",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "shop-information",
+        "name": "Shop Information",
+        "number": "8.0",
+        "weight": 8
+      },
+      {
+        "slug": "mechanical-comprehension",
+        "name": "Mechanical Comprehension",
+        "number": "9.0",
+        "weight": 11
+      },
+      {
+        "slug": "assembling-objects",
+        "name": "Assembling Objects",
+        "number": "10.0",
+        "weight": 10
+      }
+    ]
+  },
+  {
     "slug": "real-estate-license",
     "name": "Georgia Real Estate Salesperson License",
     "code": "Real Estate License",

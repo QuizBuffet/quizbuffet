@@ -34,6 +34,7 @@ export const order = [
   'cdl-class-a',
   'california-dmv-permit-test',
   'california-dmv-permit-test-es',
+  'asvab',
   'real-estate-license',
   'nmls-mlo',
   'faa-part-107',

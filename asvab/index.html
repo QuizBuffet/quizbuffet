@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASVAB Practice Test (Coming Soon)</title>
-  <meta name="description" content="ASVAB practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>ASVAB Practice Test: 700+ Free Questions</title>
+  <meta name="description" content="Free ASVAB (Armed Services Vocational Aptitude Battery) practice test online: 700 exam-style questions across 10 domains with instant feedback">
   <link rel="canonical" href="https://quizbuffet.com/asvab/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="ASVAB Practice Test (Coming Soon)">
-  <meta property="og:description" content="ASVAB practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="ASVAB Practice Test: 700+ Free Questions">
+  <meta property="og:description" content="Free ASVAB (Armed Services Vocational Aptitude Battery) practice test online: 700 exam-style questions across 10 domains with instant feedback">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/asvab.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/asvab/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="ASVAB Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="ASVAB practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="ASVAB Practice Test: 700+ Free Questions">
+  <meta name="twitter:description" content="Free ASVAB (Armed Services Vocational Aptitude Battery) practice test online: 700 exam-style questions across 10 domains with instant feedback">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/asvab.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -91,19 +97,12 @@
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family. Domain, quiz, and coming-soon pages never render those classes and omit it.
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css?v=d332a4e5" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=d332a4e5"></noscript>
   <style>
@@ -121,6 +120,7 @@
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +145,27 @@
     },
     {
       "@type": "Course",
-      "name": "ASVAB Practice Test (Coming Soon)",
+      "name": "ASVAB Practice Test: 700+ Free Questions",
       "courseCode": "ASVAB",
-      "description": "The ASVAB is the aptitude test used for enlisting in the US military. It has nine sections: General Science, Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, Mathematics Knowledge, Electronics Information, Auto and Shop Information, Mechanical Comprehension, and Assembling Objects. Four of them (Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, and Mathematics Knowledge) make up the AFQT score, which decides whether you can enlist.",
+      "description": "The Armed Services Vocational Aptitude Battery (ASVAB) is the aptitude test the U.S. military uses to decide whether you can enlist and which military jobs you qualify for. It is also offered to high school and post-secondary students through the free ASVAB Career Exploration Program. The computer version, the CAT-ASVAB, has 10 subtests: General Science, Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, Mathematics Knowledge, Electronics Information, Auto Information, Shop Information, Mechanical Comprehension, and Assembling Objects. Four of them (Arithmetic Reasoning, Mathematics Knowledge, Paragraph Comprehension, and Word Knowledge) make up the AFQT score, reported as a percentile from 1 to 99, which is used to decide enlistment eligibility. This practice bank has one quiz per subtest, weighted by the number of scored questions each subtest has on the CAT-ASVAB, with an explanation for every answer. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the Department of Defense or any military service, and these are original practice questions, not real ASVAB test questions. Always confirm current rules with a recruiter or at officialasvab.com.",
       "url": "https://quizbuffet.com/asvab/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-18",
+      "educationalCredentialAwarded": "ASVAB (Armed Services Vocational Aptitude Battery)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "General Science",
+        "Arithmetic Reasoning",
+        "Word Knowledge",
+        "Paragraph Comprehension",
+        "Mathematics Knowledge",
+        "Electronics Information",
+        "Auto Information",
+        "Shop Information",
+        "Mechanical Comprehension",
+        "Assembling Objects"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +177,240 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "ASVAB (Armed Services Vocational Aptitude Battery)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT12H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "General Science"
+        },
+        {
+          "@type": "Thing",
+          "name": "Arithmetic Reasoning"
+        },
+        {
+          "@type": "Thing",
+          "name": "Word Knowledge"
+        },
+        {
+          "@type": "Thing",
+          "name": "Paragraph Comprehension"
+        },
+        {
+          "@type": "Thing",
+          "name": "Mathematics Knowledge"
+        },
+        {
+          "@type": "Thing",
+          "name": "Electronics Information"
+        },
+        {
+          "@type": "Thing",
+          "name": "Auto Information"
+        },
+        {
+          "@type": "Thing",
+          "name": "Shop Information"
+        },
+        {
+          "@type": "Thing",
+          "name": "Mechanical Comprehension"
+        },
+        {
+          "@type": "Thing",
+          "name": "Assembling Objects"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB General Science Questions",
+          "url": "https://quizbuffet.com/asvab/general-science/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Arithmetic Reasoning Questions",
+          "url": "https://quizbuffet.com/asvab/arithmetic-reasoning/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Word Knowledge Questions",
+          "url": "https://quizbuffet.com/asvab/word-knowledge/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Paragraph Comprehension Questions",
+          "url": "https://quizbuffet.com/asvab/paragraph-comprehension/",
+          "numberOfItems": 56,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Mathematics Knowledge Questions",
+          "url": "https://quizbuffet.com/asvab/mathematics-knowledge/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Electronics Information Questions",
+          "url": "https://quizbuffet.com/asvab/electronics-information/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Auto Information Questions",
+          "url": "https://quizbuffet.com/asvab/auto-information/",
+          "numberOfItems": 56,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Shop Information Questions",
+          "url": "https://quizbuffet.com/asvab/shop-information/",
+          "numberOfItems": 56,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Mechanical Comprehension Questions",
+          "url": "https://quizbuffet.com/asvab/mechanical-comprehension/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ASVAB Assembling Objects Questions",
+          "url": "https://quizbuffet.com/asvab/assembling-objects/",
+          "numberOfItems": 76,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the ASVAB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CAT-ASVAB, the computer version given at a MEPS, has 135 scored questions across 10 subtests. Most subtests have 15 scored questions, while Paragraph Comprehension, Auto Information, and Shop Information have 10 each. Some test takers also see unscored tryout questions, which make the session longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the ASVAB take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On average, the computer adaptive CAT-ASVAB takes about 2 hours. The paper and pencil version, given at only a handful of Military Entrance Test sites, takes 3 to 4 hours including administrative tasks and instructions. Each subtest has its own time limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a passing score on the ASVAB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single passing score. Your AFQT score, reported as a percentile from 1 to 99, is used to decide whether you can enlist in the Army, Navy, Air Force, or Marine Corps, and your scores across all subtests help decide which military jobs you qualify for. Ask a recruiter for the current minimum score of the service you want to join."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ASVAB subtests count toward the AFQT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four subtests make up the AFQT: Arithmetic Reasoning (AR), Mathematics Knowledge (MK), Paragraph Comprehension (PC), and Word Knowledge (WK). If enlisting is your main goal, those four deserve most of your study time. The other subtests still matter for job qualification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use a calculator on the ASVAB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You cannot use a calculator on the ASVAB, because the test measures your ability to do math without one. Practice your arithmetic and algebra by hand, using scratch paper, before test day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How soon can you retake the ASVAB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You must wait one calendar month after your initial test to retake it, and another calendar month before a second retest. After that, you must wait six calendar months between retests. The policy is the same whether your first test was a student test or an enlistment test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long are ASVAB scores good for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your scores may be used for enlistment for up to two years from the date of testing. Scores from the student version taken in high school are also valid for enlistment for up to two years, but scores earned in 10th grade cannot be used for enlistment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do you take the ASVAB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you are enlisting, you take the ASVAB at a Military Entrance Processing Station (MEPS) by computer, or at a satellite Military Entrance Test (MET) site if you do not live near a MEPS. Many high schools also give the ASVAB through the ASVAB Career Exploration Program, which is free of charge to participating schools. A recruiter can schedule your enlistment test."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The ASVAB Study Guide",
+      "description": "Free ASVAB (Armed Services Vocational Aptitude Battery) practice test online: 700 exam-style questions across 10 domains with instant feedback",
+      "url": "https://quizbuffet.com/asvab/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/asvab.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/asvab/"
+      }
     }
   ]
 }
@@ -175,126 +425,143 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> ASVAB (Armed Services Vocational Aptitude Battery)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">ASVAB (Armed Services Vocational Aptitude Battery)</h1>
-      <p class="cs-hero-meta"><strong>ASVAB</strong> · US Department of Defense · Military</p>
-      <p class="cs-hero-tagline">The military entrance test, with practice for every section</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong>ASVAB</strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="asvab">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: ASVAB (Armed Services Vocational Aptitude Battery) (ASVAB)">
-        <input type="hidden" name="cert_slug" value="asvab">
-        <input type="hidden" name="cert_name" value="ASVAB (Armed Services Vocational Aptitude Battery)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20ASVAB%20(Armed%20Services%20Vocational%20Aptitude%20Battery)%20(ASVAB)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The ASVAB is the aptitude test used for enlisting in the US military. It has nine sections: General Science, Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, Mathematics Knowledge, Electronics Information, Auto and Shop Information, Mechanical Comprehension, and Assembling Objects. Four of them (Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, and Mathematics Knowledge) make up the AFQT score, which decides whether you can enlist.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=US%20Department%20of%20Defense%20ASVAB%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official US Department of Defense exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DASVAB%2520ASVAB%2520(Armed%2520Services%2520Vocational%2520Aptitude%2520Battery)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">ASVAB courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=ASVAB%20ASVAB%20(Armed%20Services%20Vocational%20Aptitude%20Battery)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">ASVAB study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=ASVAB%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ASVAB (Armed Services Vocational Aptitude Battery)</nav>
+      <h1>ASVAB (Armed Services Vocational Aptitude Battery) Practice Test and Practice Exam Questions</h1>
+      <p>Free ASVAB (Armed Services Vocational Aptitude Battery) practice test with <strong>700+ exam-style questions</strong> across 10 domains, organized like the real ASVAB exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Armed Services Vocational Aptitude Battery (ASVAB) is the aptitude test the U.S. military uses to decide whether you can enlist and which military jobs you qualify for. It is also offered to high school and post-secondary students through the free ASVAB Career Exploration Program. The computer version, the CAT-ASVAB, has 10 subtests: General Science, Arithmetic Reasoning, Word Knowledge, Paragraph Comprehension, Mathematics Knowledge, Electronics Information, Auto Information, Shop Information, Mechanical Comprehension, and Assembling Objects. Four of them (Arithmetic Reasoning, Mathematics Knowledge, Paragraph Comprehension, and Word Knowledge) make up the AFQT score, reported as a percentile from 1 to 99, which is used to decide enlistment eligibility. This practice bank has one quiz per subtest, weighted by the number of scored questions each subtest has on the CAT-ASVAB, with an explanation for every answer. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the Department of Defense or any military service, and these are original practice questions, not real ASVAB test questions. Always confirm current rules with a recruiter or at officialasvab.com.</p>
+      <p><em>CAT-ASVAB: 10 subtests, 135 scored questions · Computer adaptive at a MEPS, paper and pencil at some MET sites · AFQT reported as a percentile from 1 to 99 · No calculator allowed</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>135 scored questions on the CAT-ASVAB across 10 subtests (15 each, except 10 each for Paragraph Comprehension, Auto Information, and Shop Information); unscored tryout questions may be added</td></tr>
+          <tr><th scope="row">Passing score</th><td>No single pass mark; your AFQT percentile (1 to 99), from the AR, MK, PC, and WK subtests, is used to decide enlistment eligibility</td></tr>
+          <tr><th scope="row">Delivery</th><td>Computer adaptive CAT-ASVAB at a Military Entrance Processing Station (about 2 hours on average), or paper and pencil at some Military Entrance Test sites (3 to 4 hours including instructions); no calculator</td></tr>
+          <tr><th scope="row">Validity</th><td>Scores may be used for enlistment for up to 2 years from the date of testing</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Wait one calendar month after the initial test, another month before a second retest, then six months between any later retests; the same policy applies to student and enlistment tests</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.officialasvab.com/applicants/faqs/" rel="noopener" target="_blank">official exam page</a></p>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/asvab/general-science/"><strong>1.0 General Science</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/arithmetic-reasoning/"><strong>2.0 Arithmetic Reasoning</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/word-knowledge/"><strong>3.0 Word Knowledge</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/paragraph-comprehension/"><strong>4.0 Paragraph Comprehension</strong>, 56 questions (8% of exam)</a></li>
+          <li><a href="/asvab/mathematics-knowledge/"><strong>5.0 Mathematics Knowledge</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/electronics-information/"><strong>6.0 Electronics Information</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/auto-information/"><strong>7.0 Auto Information</strong>, 56 questions (8% of exam)</a></li>
+          <li><a href="/asvab/shop-information/"><strong>8.0 Shop Information</strong>, 56 questions (8% of exam)</a></li>
+          <li><a href="/asvab/mechanical-comprehension/"><strong>9.0 Mechanical Comprehension</strong>, 76 questions (11% of exam)</a></li>
+          <li><a href="/asvab/assembling-objects/"><strong>10.0 Assembling Objects</strong>, 76 questions (10% of exam)</a></li>
       </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while ASVAB is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "asvab";
-        var code = "ASVAB";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "ASVAB (Armed Services Vocational Aptitude Battery)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DASVAB%2520ASVAB%2520(Armed%2520Services%2520Vocational%2520Aptitude%2520Battery)" rel="nofollow sponsored">ASVAB courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's ASVAB (Armed Services Vocational Aptitude Battery) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published ASVAB objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-18">Last updated: December 18, 2026</time></p>
     </section>
     <div id="app"></div>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The ASVAB Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for ASVAB (Armed Services Vocational Aptitude Battery)</p>
+      </header>
+
+      <h3 id="asvab-why-it-matters">Why ASVAB matters in 2026</h3>
+      <p>ASVAB (Armed Services Vocational Aptitude Battery) is one of the most recognized credentials issued by U.S. Department of Defense, and 2026 hiring data continues to show ASVAB on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 10 distinct exam domains, with the largest weight on General Science. For candidates competing in the U.S. Department of Defense ecosystem, ASVAB is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="asvab-who-should-take">Who should take ASVAB</h3>
+      <p>ASVAB is most useful for professionals working in or moving toward the U.S. Department of Defense ecosystem. In short: Practice for every ASVAB subtest, from General Science to Assembling Objects. If you are early in your career, ASVAB is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="asvab-exam-structure">Exam structure and difficulty</h3>
+      <p>The ASVAB (Armed Services Vocational Aptitude Battery) exam is organized into 10 domains, each weighted by the official U.S. Department of Defense exam guide. The heaviest weighting is General Science at <strong>11% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Shop Information at 8%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: CAT-ASVAB: 10 subtests, 135 scored questions · Computer adaptive at a MEPS, paper and pencil at some MET sites · AFQT reported as a percentile from 1 to 99 · No calculator allowed. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="asvab-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for ASVAB:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official U.S. Department of Defense exam guide for ASVAB and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="asvab-career">Career outcomes and salary</h3>
+      <p>ASVAB opens doors to roles in the U.S. Department of Defense ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="asvab-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill ASVAB candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting General Science. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title">ASVAB questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the ASVAB?</h3>
+          <p>The CAT-ASVAB, the computer version given at a MEPS, has 135 scored questions across 10 subtests. Most subtests have 15 scored questions, while Paragraph Comprehension, Auto Information, and Shop Information have 10 each. Some test takers also see unscored tryout questions, which make the session longer.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long does the ASVAB take?</h3>
+          <p>On average, the computer adaptive CAT-ASVAB takes about 2 hours. The paper and pencil version, given at only a handful of Military Entrance Test sites, takes 3 to 4 hours including administrative tasks and instructions. Each subtest has its own time limit.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is a passing score on the ASVAB?</h3>
+          <p>There is no single passing score. Your AFQT score, reported as a percentile from 1 to 99, is used to decide whether you can enlist in the Army, Navy, Air Force, or Marine Corps, and your scores across all subtests help decide which military jobs you qualify for. Ask a recruiter for the current minimum score of the service you want to join.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which ASVAB subtests count toward the AFQT?</h3>
+          <p>Four subtests make up the AFQT: Arithmetic Reasoning (AR), Mathematics Knowledge (MK), Paragraph Comprehension (PC), and Word Knowledge (WK). If enlisting is your main goal, those four deserve most of your study time. The other subtests still matter for job qualification.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you use a calculator on the ASVAB?</h3>
+          <p>No. You cannot use a calculator on the ASVAB, because the test measures your ability to do math without one. Practice your arithmetic and algebra by hand, using scratch paper, before test day.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How soon can you retake the ASVAB?</h3>
+          <p>You must wait one calendar month after your initial test to retake it, and another calendar month before a second retest. After that, you must wait six calendar months between retests. The policy is the same whether your first test was a student test or an enlistment test.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long are ASVAB scores good for?</h3>
+          <p>Your scores may be used for enlistment for up to two years from the date of testing. Scores from the student version taken in high school are also valid for enlistment for up to two years, but scores earned in 10th grade cannot be used for enlistment.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Where do you take the ASVAB?</h3>
+          <p>If you are enlisting, you take the ASVAB at a Military Entrance Processing Station (MEPS) by computer, or at a satellite Military Entrance Test (MET) site if you do not live near a MEPS. Many high schools also give the ASVAB through the ASVAB Career Exploration Program, which is free of charge to participating schools. A recruiter can schedule your enlistment test.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-18">Published: December 18, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

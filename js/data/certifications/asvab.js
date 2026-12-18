@@ -1,5 +1,6 @@
 export const cert = {
   slug: 'asvab',
+  added: '2026-12-18',
   name: 'ASVAB (Armed Services Vocational Aptitude Battery)',
   code: 'ASVAB',
   vendor: 'U.S. Department of Defense',

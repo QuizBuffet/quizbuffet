@@ -1,9 +1,9 @@
-// Shows or hides the side tab for the current view. Same rule as the quick-search pill
-// (syncQuickSearch.js): gone while a test is running (the SPA quiz route, first question
-// through results, and the TOEFL practice test) and while the cookie banner is open.
+// Shows or hides the side tab for the current view, by the shared side-UI rule
+// (js/utils/sideUiHidden.js, also used by the quick-search pill and the Roadmaps tab).
+import { sideUiHidden } from '../../utils/sideUiHidden.js';
+
 export function syncPromoTab() {
   const root = document.getElementById('promo-tab');
   if (!root) return;
-  const testing = document.body.dataset.page === 'quiz' || !!document.getElementById('toefl-app');
-  root.hidden = testing || !!document.getElementById('qb-consent');
+  root.hidden = sideUiHidden();
 }

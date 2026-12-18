@@ -1514,6 +1514,71 @@ export const certifications = [
     "bankWeights": true
   },
   {
+    "slug": "texas-dps-permit-test",
+    "name": "Texas DPS Permit Test",
+    "code": "TX DPS",
+    "vendor": "Texas Department of Public Safety",
+    "category": "Driver's License",
+    "tagline": "Practice for the Texas learner license knowledge test, based on the free Texas Driver Handbook",
+    "domains": [
+      {
+        "slug": "licenses-learner-license-and-gdl",
+        "name": "Licenses, Learner License, and the GDL Program",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "vehicle-equipment-registration-and-insurance",
+        "name": "Vehicle Equipment, Registration, and Insurance",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "right-of-way",
+        "name": "Right-of-Way",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "traffic-signals-signs-and-pavement-markings",
+        "name": "Traffic Signals, Signs, and Pavement Markings",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "signaling-passing-turning-and-parking",
+        "name": "Signaling, Passing, Turning, and Parking",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "speed-following-distance-and-highway-driving",
+        "name": "Speed, Following Distance, and Highway Driving",
+        "number": "6.0",
+        "weight": 9
+      },
+      {
+        "slug": "emergencies-road-conditions-and-safe-driving",
+        "name": "Emergencies, Road Conditions, and Safe Driving",
+        "number": "7.0",
+        "weight": 11
+      },
+      {
+        "slug": "sharing-the-road",
+        "name": "Sharing the Road",
+        "number": "8.0",
+        "weight": 10
+      },
+      {
+        "slug": "alcohol-drugs-and-crashes",
+        "name": "Alcohol, Drugs, and Crashes",
+        "number": "9.0",
+        "weight": 12
+      }
+    ],
+    "bankWeights": true
+  },
+  {
     "slug": "asvab",
     "name": "ASVAB (Armed Services Vocational Aptitude Battery)",
     "code": "ASVAB",

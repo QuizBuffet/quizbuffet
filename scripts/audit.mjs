@@ -128,6 +128,19 @@ for (const cert of certifications) {
 
 auditShell('progress', 'https://quizbuffet.com/progress/', null); shellsAudited++;
 
+// Roadmaps (data/roadmaps.json, scripts/build-roadmaps.mjs): every live cert sits in at least one
+// path, and the hub and every path page were generated.
+{
+  const roadmaps = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'roadmaps.json'), 'utf8'));
+  const inPath = new Set(roadmaps.flatMap(p => p.nodes.map(n => n.cert)));
+  for (const cert of certifications) if (!inPath.has(cert.slug)) failures.push(`${cert.slug}: live cert is in no roadmap path (add it to data/roadmaps.json)`);
+  for (const rel of ['roadmap', ...roadmaps.map(p => `roadmap/${p.slug}`)]) {
+    const f = path.join(ROOT, rel, 'index.html');
+    if (!fs.existsSync(f)) failures.push(`${rel}/index.html: not generated`);
+    else if (DASH_RE.test(fs.readFileSync(f, 'utf8'))) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
+  }
+}
+
 console.log(`Audited ${certifications.length} live certs and ${shellsAudited} noindex SPA route shells.\n`);
 
 if (warnings.length) {

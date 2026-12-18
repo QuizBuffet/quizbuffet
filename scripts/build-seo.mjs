@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
+import { buildRoadmapPages, loadRoadmaps, pathsByCert, pathName } from './build-roadmaps.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
@@ -33,6 +34,9 @@ const certifications = await Promise.all(
   CERT_ORDER.map(async slug => (await import(pathToFileURL(path.join(CERTS_DIR, `${slug}.js`)).href)).cert)
 );
 const TODAY = new Date().toISOString().slice(0, 10);
+// Roadmaps (scripts/build-roadmaps.mjs): cert slug -> path slugs, for the link on each cert page.
+const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
+let ROADMAP_URLS = [];
 
 // i18n (docs/I18N.md): a cert with lang other than 'en' gets its page text from
 // js/i18n/<lang>.js. English output is unchanged: raw numbers, '25%', en-US dates,
@@ -553,6 +557,14 @@ function buildFaqHtml(cert, faq) {
       </section>`;
 }
 
+// "Roadmaps with this test": links to every /roadmap/<path>/ that holds this cert.
+function roadmapLinksHtml(cert) {
+  const paths = ROADMAP_PATHS_BY_CERT.get(cert.slug) || [];
+  if (!paths.length) return '';
+  const lang = certLang(cert);
+  return `<p class="cert-roadmaps">${t('roadmap.certOnPaths', {}, lang)} ${paths.map(p => `<a href="/roadmap/${p}/">${htmlEscape(pathName(p, lang))}</a>`).join(', ')}</p>`;
+}
+
 function buildCertHtml(cert) {
   const T = (key, vars) => t(key, vars, certLang(cert));
   const N = n => numFor(cert, n);
@@ -864,6 +876,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           </a>`).join('\n          ')}
         </div>
       </section>` : ''}
+      ${roadmapLinksHtml(cert)}
       <p class="cert-byline cert-guide-byline">
         <time datetime="${publishedDate}">${T('seo.bylinePublished', { date: displayDate(publishedDate, cert) })}</time>${modified !== publishedDate ? ` · <time datetime="${modified}">${T('seo.bylineUpdatedShort', { date: displayDate(modified, cert) })}</time>` : ''}
         · ${T('seo.bylineBy')}
@@ -1873,7 +1886,7 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
-function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '' }) {
+function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '' }) {
   return `<!DOCTYPE html>
 <html lang="en" data-coming-soon="1">
 <head>
@@ -1929,7 +1942,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
+    <section id="seo-static" class="container container-cs${containerClass ? ` ${containerClass}` : ''}">
     ${breadcrumbHtml}
     <section class="cs-hero">
       <h1 class="cs-hero-title">${htmlEscape(h1)}</h1>
@@ -2109,6 +2122,7 @@ function buildSitemap(comingSoon) {
   const guideList = loadGuides();
   if (guideList.length) urls.push({ loc: `${SITE}/guides/`, priority: '0.6', changefreq: 'weekly', lastmod: lastCommitDate('content/guides') });
   for (const g of guideList) urls.push({ loc: `${SITE}/guides/${g.slug}/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(`content/guides/${g.slug}.json`) });
+  for (const loc of ROADMAP_URLS) urls.push({ loc, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('data/roadmaps.json'), lastCommitDate('scripts/build-roadmaps.mjs')) });
   for (const cert of certifications) {
     // Tally questions across all domains. Certs with zero questions are scaffolds,
     // the page carries noindex (see buildCertHtml) so don't advertise them in the sitemap.
@@ -2363,6 +2377,7 @@ for (let i = 0; i < comingSoon.length; i++) {
   csGenerated++;
 }
 
+const perCertCountsLive = perCertCounts;
 {
   let perCertCounts = {};
   try { perCertCounts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'counts.json'), 'utf8')).perCert || {}; } catch {}
@@ -2372,9 +2387,11 @@ for (let i = 0; i < comingSoon.length; i++) {
   console.log(`  ✓ practice-tests/ (${cats.length} category pages) + guides/ (${guidesBuilt.length} guides)`);
   await buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, writeOgImage });
   console.log('  ✓ toefl/ + toefl/practice-test/');
+  ROADMAP_URLS = buildRoadmapPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, perCert: perCertCountsLive });
+  console.log(`  ✓ roadmap/ (hub + ${ROADMAP_URLS.length - 1} path pages)`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),
-    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl'])};\n`);
+    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap'])};\n`);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(comingSoon));
 console.log(`  ✓ sitemap.xml`);

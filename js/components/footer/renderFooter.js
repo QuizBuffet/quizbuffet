@@ -106,6 +106,7 @@ export async function renderFooter() {
         <div class="footer-links">
           <a href="/practice-tests/">${t('footer.linkCategories')}</a>
           <a href="/guides/">${t('footer.linkGuides')}</a>
+          <a href="/roadmap/">${t('footer.linkRoadmaps')}</a>
           <a href="/about/">${t('footer.linkAbout')}</a>
           <a href="/privacy/">${t('footer.linkPrivacy')}</a>
           <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet" class="footer-link-primary">${t('footer.linkContact')}</a>

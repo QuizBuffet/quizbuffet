@@ -19,6 +19,7 @@ D. Authority and off-site (P2/P3)
 E. Process and maintenance (P3)
 L. Content: build out coming soon, then new certs (owner decision 2026-12-04)
 M. Open items from the 2026-12-18 session
+N. Next features: owner plan v21 (2026-12-18)
 F. Search Console page analysis (2026-09-06)
 G. Search Console country analysis (2026-09-06)
 H. Search Console device analysis (2026-09-06)
@@ -161,6 +162,22 @@ Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hu
 ### M5. Dash check
 - The CLAUDE.md dash grep only runs in zsh with `*.js` and `*.json` quoted. Fix the command in CLAUDE.md.
 - Many question JSON files under `data/certifications/` and `data/cybersecurity/` contain em or en dashes. The build's `noDash` cleans the output, but the sources break the style rule. Since question data is final, decide whether a mechanical dash-only pass is allowed.
+
+---
+
+## N. Next features: owner plan "QuizBuffet Career Roadmaps v21" (2026-12-18)
+
+Source: the owner's PDF "QuizBuffet Career Roadmaps v21.pdf" (Downloads). It overrides the visibility-only scope above for these features. Build in this order (plan section 12):
+
+1. "From QuizBuffet.com" line added to every copy of quiz content, with a link to that question carrying ?utm_source=copy (plan section 29). Do not block copying.
+2. Supercharge: test pages stay simple (one Start button, small Flashcards and "Make it social"); a Supercharge link opens the other modes, unlocked by playing, with "Unlock all" (section 25).
+3. Quiz Party, "Make it social": live play with friends over WebRTC, room code and QR, pass-the-phone fallback; build Sudden Death first and reuse it as the last-player-standing round (sections 18, 21, 30). Own name and look, nothing from TV shows.
+4. Daily challenge: same 10 questions for everyone by UTC date, share grid, streaks on the phone (section 19).
+5. Flashcard mode from the same JSON, spaced repetition on the phone (section 16).
+6. Embed widget: noindex /embed/<test>/ iframe plus a plain text backlink outside the iframe (section 14).
+7. Offline PWA: "Save this course" caches one test's JSON and the quiz engine (section 11).
+
+Also in the plan, not yet ordered: career roads with job titles at every stop and a "build a project" step, extending /roadmap/ (sections 1 to 6; job skills from O*NET, pay from BLS with the year shown); "What can I do with Python?" language pages; versus pages, about 20 pairs, only where both tests are live (section 15); "Report this question" as a GA4 event, no typed text (section 13); Word Scramble (20); teacher links (22); progress map and ready meter (23, 31); mode buttons and ?mode= URLs with canonical to the test page (24); "Beat my score" links (26); "Ask a friend" on WhatsApp per question (27); Listen mode with speechSynthesis (28); "How to book it" pages only for popular tests (17); copyright line in the footer (10). Every new GA4 event gets a row in the CLAUDE.md events table and a custom dimension (A1).
 
 ---
 

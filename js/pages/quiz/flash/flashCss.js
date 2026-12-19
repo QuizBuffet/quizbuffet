@@ -59,7 +59,6 @@ const CSS = `
 .flc-face .q-code { margin: 14px 0 0; font-size: calc(0.95rem * var(--flc-t)); }
 .flc-tap { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 0.95rem; color: var(--text-mid); }
 .flc-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; padding-inline: 12px; }
-.flc-letter { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 1.2rem; font-weight: 800; }
 .flc-kicker { margin: 0; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); }
 .flc-a { margin: 0; font-size: calc(1.25rem * var(--flc-t)); line-height: 1.35; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
 .flc-exp { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--border-mid); font-size: calc(1.1rem * (0.4 + 0.6 * var(--flc-t))); line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }

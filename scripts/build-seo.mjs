@@ -823,7 +823,7 @@ function buildCertHtml(cert) {
     #home-sponsor{min-height:64px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
@@ -1185,7 +1185,7 @@ async function buildDomainHtml(cert, domain, questions) {
     #home-sponsor{min-height:64px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
@@ -1309,7 +1309,7 @@ function buildSpaShellHtml({ cert = null, url, canonical, title, desc, ogImage, 
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
-    @media (max-width:720px){#nav{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:96px}}
   </style>
 </head>
 <body>
@@ -1613,7 +1613,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
     #home-sponsor{min-height:64px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:140px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px;animation:bg-pulse-a 5s ease-in-out infinite}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px;animation:bg-pulse-b 7s ease-in-out infinite}
@@ -1971,7 +1971,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
-  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:140px}}</style>
+  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}</style>
 
   <script type="application/ld+json" id="json-ld">
 ${JSON.stringify(jsonLd, null, 2)}

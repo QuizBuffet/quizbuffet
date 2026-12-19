@@ -36,4 +36,47 @@ export const cert = {
     { slug: 'cloud-technology-and-services',   name: 'Cloud Technology and Services',   number: '3.0', weight: 34 },
     { slug: 'billing-pricing-and-support',     name: 'Billing, Pricing, and Support',   number: '4.0', weight: 12 },
   ],
+  // How to book it (build-seo.mjs, /aws-cloud-practitioner/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "AWS Cloud Practitioner",
+    "checked": "2026-12-19",
+    "runBy": "Amazon Web Services (AWS). Exams are delivered through Pearson VUE.",
+    "register": "Sign in to your AWS Certification Account, choose Schedule New Exam, then Schedule with Pearson.",
+    "registerUrl": "https://aws.training/Certification",
+    "account": "An AWS Certification Account, which is separate from an AWS account. You sign in to it with an AWS Builder ID.",
+    "delivery": "At a Pearson VUE test center or online with a remote proctor (OnVUE).",
+    "id": "At a test center, two IDs: two primary, or one primary and one secondary. Online, one primary government-issued ID. The date of birth on your primary ID must match your AWS Certification Account.",
+    "reschedule": "Reschedule or cancel up to 24 hours before the appointment with no extra fee. Each appointment can be rescheduled twice at most.",
+    "retake": "After a failed attempt you wait 14 calendar days. There is no limit on attempts, but each one costs the full fee.",
+    "cost": "100 USD. Foreign exchange rates and taxes can apply.",
+    "steps": [
+      "Create an AWS Builder ID and sign in to your AWS Certification Account.",
+      "Choose Schedule New Exam.",
+      "Find AWS Certified Cloud Practitioner and choose Schedule with Pearson.",
+      "Pick a test center or online proctoring, a date and a time, then pay.",
+      "Check that the name and date of birth on your ID match your account."
+    ],
+    "sources": [
+      {
+        "name": "AWS: Certified Cloud Practitioner",
+        "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+      },
+      {
+        "name": "AWS Certification: Before testing",
+        "url": "https://aws.amazon.com/certification/policies/before-testing/"
+      },
+      {
+        "name": "AWS Certification: During testing",
+        "url": "https://aws.amazon.com/certification/policies/during-testing/"
+      },
+      {
+        "name": "AWS Certification: After testing",
+        "url": "https://aws.amazon.com/certification/policies/after-testing/"
+      },
+      {
+        "name": "AWS Certification FAQs",
+        "url": "https://aws.amazon.com/certification/faqs/"
+      }
+    ]
+  },
 };

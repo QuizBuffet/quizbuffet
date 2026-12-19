@@ -51,4 +51,43 @@ export const cert = {
     { slug: 'mechanical-comprehension', name: 'Mechanical Comprehension', number: '9.0',  weight: 11 },
     { slug: 'assembling-objects',       name: 'Assembling Objects',       number: '10.0', weight: 10 },
   ],
+  // How to book it (build-seo.mjs, /asvab/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "ASVAB",
+    "checked": "2026-12-19",
+    "runBy": "The US Department of Defense ASVAB program. For enlistment you test through a military recruiter, at a Military Entrance Processing Station (MEPS) or a Military Entrance Test (MET) site.",
+    "register": "You do not book it yourself. Find a recruiter with a service's official locator, and the recruiter sets up your test time.",
+    "registerUrl": "https://www.officialasvab.com/applicants/locations/",
+    "delivery": "On computer (CAT-ASVAB) at every MEPS, and on paper at most MET sites. A recruiter can also arrange the PiCAT, an unproctored online version, which you then confirm with a short proctored test.",
+    "id": "Bring valid identification, or you will not be admitted to the testing room.",
+    "reschedule": "Arrive on time: if you are late you are turned away and must reschedule.",
+    "retake": "Wait one calendar month after your first test and again before a second retest, then six months between any later retests.",
+    "steps": [
+      "Find a recruiter for the service you want with its official locator and your ZIP code.",
+      "The recruiter screens you and, once you qualify, schedules your ASVAB at a MEPS or MET site.",
+      "Arrive on time with valid identification. Calculators are not allowed."
+    ],
+    "sources": [
+      {
+        "name": "Official ASVAB: Where to take it",
+        "url": "https://www.officialasvab.com/applicants/locations/"
+      },
+      {
+        "name": "Official ASVAB: Fact sheet",
+        "url": "https://www.officialasvab.com/applicants/fact-sheet/"
+      },
+      {
+        "name": "Official ASVAB: FAQ",
+        "url": "https://www.officialasvab.com/applicants/faq/"
+      },
+      {
+        "name": "Official ASVAB: What to expect",
+        "url": "https://www.officialasvab.com/applicants/what-to-expect/"
+      },
+      {
+        "name": "Official ASVAB: Retest policy",
+        "url": "https://www.officialasvab.com/recruiters/asvab-retest-policy/"
+      }
+    ]
+  },
 };

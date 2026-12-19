@@ -98,6 +98,9 @@ export async function init() {
 
     renderCertHeader(certFull, totalQ);
     renderCertFAQ(certFull, totalQ);
+    import('../../components/embed/renderEmbedControl.js')
+      .then(m => m.renderEmbedControl(cert, totalQ))
+      .catch(() => {});
     const vars = { name: cert.name, code: cert.code, total: totalQ, domains: cert.domains.length };
     setMeta(t('cert.metaTitle', vars), t('cert.metaDesc', vars));
     setJsonLd({

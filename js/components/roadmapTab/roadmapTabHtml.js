@@ -23,6 +23,7 @@ export function roadmapTabHtml(open) {
       <ul class="rmt-list">${items}
       </ul>
       <a class="rmt-all" href="/roadmap/" data-path="all">${t('roadmap.tabAll')}</a>
+      <a class="rmt-all rmt-careers" href="/roadmap/careers/" data-path="careers">${t('roadmap.tabCareers')}</a>
     </div>
     <button type="button" class="rmt-label" aria-expanded="${open}" aria-controls="rmt-panel">
       <svg class="rmt-chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4L14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>

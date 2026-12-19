@@ -83,4 +83,45 @@ export const cert = {
     { slug: 'sharing-the-road',                             name: 'Sharing the Road',                                   number: '8.0', weight: 10 },
     { slug: 'alcohol-drugs-and-crashes',                    name: 'Alcohol, Drugs, and Crashes',                        number: '9.0', weight: 12 },
   ],
+  // How to book it (build-seo.mjs, /texas-dps-permit-test/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "Texas DPS Permit",
+    "checked": "2026-12-19",
+    "runBy": "The Texas Department of Public Safety (DPS), Driver License Division. You may take the knowledge test in the classroom part of driver education; if not, you take it at the driver license office.",
+    "register": "Book a driver license office visit with the DPS online appointment scheduler, up to six months ahead.",
+    "registerUrl": "https://www.txdpsscheduler.com",
+    "cost": "$16 for a new learner license under 18. It expires on your 18th birthday.",
+    "delivery": "In person at a DPS driver license office.",
+    "id": "Proof of identity (one primary document, or two secondary documents, or one secondary plus two supporting documents), proof of US citizenship or lawful presence, and two printed proofs of Texas residency, one showing at least 30 days in Texas. DPS checks your Social Security number electronically.",
+    "reschedule": "Use the appointment scheduler; your old appointment is cancelled once the new one is confirmed. Appointments are cancelled if you are 30 minutes late.",
+    "steps": [
+      "Be 15 to 17 and finish the first part of driver education classroom instruction (6 hours concurrent or 24 hours block).",
+      "Book an office visit with the DPS appointment scheduler.",
+      "Bring your identity, citizenship or lawful presence and residency documents, your driver education certificate, and a parent or guardian.",
+      "At the office, pay the $16 fee, have your photo taken and pass the vision exam.",
+      "Take the knowledge test there if you did not pass it in driver education."
+    ],
+    "sources": [
+      {
+        "name": "Texas DPS: Learner license (teen)",
+        "url": "https://www.dps.texas.gov/section/driver-license/texas-learners-license-teen"
+      },
+      {
+        "name": "Texas DPS: Driver license fees",
+        "url": "https://www.dps.texas.gov/section/driver-license/driver-license-fees"
+      },
+      {
+        "name": "Texas DPS: Appointments",
+        "url": "https://www.dps.texas.gov/section/driver-license/driver-license-services-appointments"
+      },
+      {
+        "name": "Texas DPS: Identification requirements",
+        "url": "https://www.dps.texas.gov/section/driver-license/identification-requirements"
+      },
+      {
+        "name": "Texas DPS: Residency requirement",
+        "url": "https://www.dps.texas.gov/section/driver-license/texas-residency-requirement-driver-licenses-and-id-cards"
+      }
+    ]
+  },
 };

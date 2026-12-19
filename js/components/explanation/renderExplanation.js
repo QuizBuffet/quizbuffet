@@ -2,6 +2,7 @@
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
+import { reportQuestionHtml } from '../reportQuestion/reportQuestionHtml.js';
 
 export function renderExplanation(question, onNext) {
   const items = question.answers.map(a => {
@@ -15,9 +16,7 @@ export function renderExplanation(question, onNext) {
       </div>`;
   }).join('');
 
-  const subject = encodeURIComponent(t('quiz.reportSubject', { id: question.id }));
-  const body    = encodeURIComponent(t('quiz.reportBody', { id: question.id }));
-  const report  = `<a class="report-link" href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">${t('quiz.report')}</a>`;
+  const report = reportQuestionHtml(question);
 
   const el = document.getElementById('explanation');
   el.innerHTML =

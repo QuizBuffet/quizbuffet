@@ -83,4 +83,41 @@ export const cert = {
     { slug: 'safe-driving-road-conditions-and-emergencies', name: 'Safe Driving, Road Conditions, and Emergencies', number: '8.0', weight: 16 },
     { slug: 'alcohol-drugs-insurance-and-collisions',       name: 'Alcohol, Drugs, Insurance, and Collisions',      number: '9.0', weight: 9 },
   ],
+  // How to book it (build-seo.mjs, /california-dmv-permit-test/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "California DMV Permit",
+    "checked": "2026-12-19",
+    "runBy": "The California Department of Motor Vehicles (DMV). You take the knowledge test at a DMV office.",
+    "register": "Fill in the online driver's license and ID card application, then make an appointment and visit a DMV office.",
+    "registerUrl": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/",
+    "cost": "$46 for an original application. The fee is not refundable, and the application and fee are valid for 12 months.",
+    "delivery": "At a DMV office, together with a vision test. Knowledge tests are not given after 4:30 p.m.",
+    "id": "Your California ID card, or proof of identity (original or certified copy) and proof of California residency. You also provide your Social Security number.",
+    "retake": "Three attempts to pass. After three failures on the same test, you reapply.",
+    "steps": [
+      "Check you qualify: at least 15 1/2; under 18 you also need driver education and a parent or guardian signature.",
+      "Fill in the online driver's license and ID card application.",
+      "Make an appointment and go to a DMV office before 4:30 p.m. with your identity and residency documents.",
+      "Pay the $46 fee, pass the vision test and have your photo taken.",
+      "Pass the knowledge test (80% correct). You have three tries."
+    ],
+    "sources": [
+      {
+        "name": "California DMV: Instruction permits",
+        "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/"
+      },
+      {
+        "name": "California DMV: Driver licenses",
+        "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/driver-licenses-dl/"
+      },
+      {
+        "name": "California DMV: Licensing fees",
+        "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/licensing-fees/"
+      },
+      {
+        "name": "California Driver Handbook: The testing process",
+        "url": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/the-testing-process/"
+      }
+    ]
+  },
 };

@@ -35,4 +35,47 @@ export const cert = {
     { slug: 'security-fundamentals',        name: 'Security Fundamentals',        number: '5.0', weight: 15 },
     { slug: 'automation-and-programmability', name: 'Automation and Programmability', number: '6.0', weight: 10 },
   ],
+  // How to book it (build-seo.mjs, /cisco-ccna/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "Cisco CCNA",
+    "checked": "2026-12-19",
+    "runBy": "Cisco owns the exam. Pearson VUE delivers it.",
+    "register": "Create a Cisco account, then schedule in the Cisco Certification Tracking System, which hands you to Pearson VUE to book and pay. In the US you can book up to six weeks ahead and as late as the same day.",
+    "registerUrl": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html",
+    "account": "A Cisco account on cisco.com, used with the Cisco Certification Tracking System. You get a CSCO ID when you register for an exam.",
+    "cost": "$300 USD for exam 200-301, or Cisco Learning Credits.",
+    "delivery": "In person at a Pearson VUE test center, or online with a live proctor (OnVUE).",
+    "id": "At a test center, two IDs that both carry your signature, one of them a government-issued photo ID. Online, a valid government-issued photo ID whose name exactly matches your booking.",
+    "reschedule": "Reschedule or cancel in the Cisco Certification Tracking System.",
+    "retake": "After a failed attempt, wait five calendar days, counted from the day after the attempt. After a pass, wait at least 180 days before taking the same exam number again.",
+    "steps": [
+      "Create your Cisco account on cisco.com.",
+      "Log in to the Cisco Certification Tracking System and choose exam 200-301 CCNA.",
+      "Pick a Pearson VUE test center or online proctoring, and a date.",
+      "Pay $300 with Pearson VUE, or use Cisco Learning Credits.",
+      "Bring the required ID on exam day."
+    ],
+    "sources": [
+      {
+        "name": "Cisco: CCNA",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html"
+      },
+      {
+        "name": "Cisco: Exams",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html"
+      },
+      {
+        "name": "Cisco: Exam policies",
+        "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/policies.html"
+      },
+      {
+        "name": "Pearson VUE: Cisco",
+        "url": "https://www.pearsonvue.com/us/en/cisco.html"
+      },
+      {
+        "name": "Pearson VUE: Cisco online exams",
+        "url": "https://www.pearsonvue.com/us/en/cisco/onvue.html"
+      }
+    ]
+  },
 };

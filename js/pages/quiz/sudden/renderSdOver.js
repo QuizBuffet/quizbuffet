@@ -7,6 +7,7 @@ import { saveRun } from './saveRun.js';
 import { getSuddenBest } from '../../../storage/getSuddenBest.js';
 import { renderWhatsappShare } from '../../../components/share/renderWhatsappShare.js';
 import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.js';
+import { reportQuestionHtml } from '../../../components/reportQuestion/reportQuestionHtml.js';
 import { formatQuizText } from '../../../utils/formatQuizText.js';
 import { modeLaunchUrl } from '../../../utils/modeLaunchUrl.js';
 import { splitStorageKey } from '../../../analytics/splitStorageKey.js';
@@ -51,6 +52,7 @@ export function renderSdOver(ctx) {
       <p class="question-text"${ref}>${formatQuizText(q.text)}</p>
       <p class="sd-line">${chosen ? t('sd.yourAnswer', { letter: chosen.id.toUpperCase() }) : t('sd.noAnswer')}</p>
       <div class="explanation"${ref}>${items}</div>
+      ${reportQuestionHtml(q)}
       <p class="sd-line">${t('sd.reviewNote', { domain: domainLink })}</p>`;
   }
 

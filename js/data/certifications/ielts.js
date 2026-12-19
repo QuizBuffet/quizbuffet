@@ -77,4 +77,45 @@ export const cert = {
     { slug: 'speaking',                        name: 'Speaking',                         number: '8.0', weight: 11 },
     { slug: 'grammar-and-vocabulary',          name: 'Grammar and Vocabulary',           number: '9.0', weight: 11 },
   ],
+  // How to book it (build-seo.mjs, /ielts/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "IELTS",
+    "checked": "2026-12-19",
+    "runBy": "IELTS is jointly owned by the British Council, IDP IELTS and Cambridge University Press & Assessment. You book and test through a local test centre.",
+    "register": "Use Book a test on ielts.org to find a test centre near you, then book with that centre.",
+    "registerUrl": "https://ielts.org/take-a-test/booking-your-test",
+    "cost": "Set locally: it depends on your country and test centre. Check the fee with the centre you book with.",
+    "delivery": "At a test centre, with Speaking face to face with an examiner. IELTS Online (from home) is for IELTS Academic only, in some countries. Tests for UK visas must be taken at an official test centre.",
+    "id": "Bring the same identification document you used when you booked. Without it you cannot take the test.",
+    "reschedule": "You can cancel any time before your test by telling your test centre. Any refund depends on when you cancel. Deadlines and fees for moving a date are set by your centre.",
+    "retake": "No waiting period: you can book again as soon as you are ready. One Skill Retake lets you resit one skill instead of the whole test.",
+    "steps": [
+      "Choose IELTS Academic (study, professional registration) or General Training (work, migration).",
+      "Use Book a test on ielts.org to find a test centre, or an online test if your country offers one.",
+      "Book with that centre and check its fee and cancellation terms.",
+      "On test day, bring the same ID document you used to book."
+    ],
+    "sources": [
+      {
+        "name": "IELTS: Booking your test",
+        "url": "https://ielts.org/take-a-test/booking-your-test"
+      },
+      {
+        "name": "IELTS: Cancellations, refunds and transfers",
+        "url": "https://ielts.org/take-a-test/booking-your-test/cancellations-refunds-remarks-transfers"
+      },
+      {
+        "name": "IELTS: On test day",
+        "url": "https://ielts.org/take-a-test/preparation-resources/on-test-day"
+      },
+      {
+        "name": "IELTS: Ways to take IELTS",
+        "url": "https://ielts.org/take-a-test/why-choose-ielts/ways-to-take-ielts"
+      },
+      {
+        "name": "IELTS: One Skill Retake",
+        "url": "https://ielts.org/take-a-test/booking-your-test/one-skill-retake"
+      }
+    ]
+  },
 };

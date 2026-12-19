@@ -7,14 +7,14 @@
 #seo-static h2 { font-size: 1.25rem; margin: 1.25rem 0 0.5rem; }
 #seo-static p { margin: 0.5rem 0; }
 #seo-static ul { margin: 0.5rem 0 0.5rem 1.25rem; }
-#seo-static a { color: #06c; }
+#seo-static a { color: var(--link, #06c); color: color-mix(in srgb, var(--link, #06c) 80%, var(--text, #333)); }
 html.js #seo-static { display: none; }
 html.js[data-coming-soon] #seo-static { display: block; }
 a, button, [role="button"] { cursor: pointer; }
 a:active, button:active { opacity: 0.75; }
 
 /* ── Accessibility ──────────────────────────────────────────────────────────── */
-.skip-link { position: absolute; top: -100px; left: 16px; background: var(--btn-bg,#333); color: #fff; padding: 8px 16px; font-size: 15px; font-weight: 600; text-decoration: none; z-index: 99999; transition: top 0.1s; }
+.skip-link { position: absolute; top: -100px; left: 16px; background: var(--btn-bg,#333); color: var(--btn-text, #fff); padding: 8px 16px; font-size: 15px; font-weight: 600; text-decoration: none; z-index: 99999; transition: top 0.1s; }
 .skip-link:focus { top: 16px; }
 :focus-visible { outline: 2px solid var(--link, #06c); outline-offset: 3px; }
 .color-swatch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -179,6 +179,7 @@ a:active, button:active { opacity: 0.75; }
   --track:           #2c4fa0;
   --btn-bg:          #c8a13c;
   --btn-hover:       #d4af3a;
+  --btn-text:        var(--bg);
   --featured-bg:     #122a6e;
   --featured-border: #3f60b0;
   --correct-bg:      #0d2014;
@@ -270,6 +271,7 @@ a:active, button:active { opacity: 0.75; }
   --track:           #2d6b48;
   --btn-bg:          #c8a13c;
   --btn-hover:       #d4af3a;
+  --btn-text:        var(--bg);
   --featured-bg:     #163d28;
   --featured-border: #3f8259;
   --correct-bg:      #0d2014;
@@ -357,7 +359,7 @@ a:active, button:active { opacity: 0.75; }
   --nav-track:       #16122a;
   --track:           #201c40;
   --btn-bg:          #b45309;
-  --btn-hover:       #d97706;
+  --btn-hover:       #92400e;
   --featured-bg:     #2d1a00;
   --featured-border: #4a2e00;
   --correct-bg:      #0a1f14;
@@ -542,7 +544,7 @@ a:active, button:active { opacity: 0.75; }
   --nav-track:       #4a1f3f;
   --track:           #6d2952;
   --btn-bg:          #d4307f;
-  --btn-hover:       #ec588f;
+  --btn-hover:       #b0246a;
   --featured-bg:     #3a1832;
   --featured-border: #8a3568;
   --correct-bg:      #142a20;
@@ -585,6 +587,7 @@ a:active, button:active { opacity: 0.75; }
   --track:           #3a1a70;
   --btn-bg:          #ff2ec8;
   --btn-hover:       #ff5cd6;
+  --btn-text:        var(--bg);
   --featured-bg:     #150828;
   --featured-border: #5e2cb8;
   --correct-bg:      #001a14;
@@ -640,6 +643,7 @@ a:active, button:active { opacity: 0.75; }
   --track:           #2a0e60;
   --btn-bg:          #ff2ec8;
   --btn-hover:       #ff5cd6;
+  --btn-text:        var(--bg);
   --featured-bg:     #0a0218;
   --featured-border: #4a1ea0;
   --correct-bg:      #001a14;
@@ -1096,6 +1100,7 @@ a:active, button:active { opacity: 0.75; }
   --track:           #2a3a66;
   --btn-bg:          #c89a3d;
   --btn-hover:       #d4b15a;
+  --btn-text:        var(--bg);
   --featured-bg:     #1a2440;
   --featured-border: #3d4970;
   --correct-bg:      #0d1a14;
@@ -2442,7 +2447,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 }
 .answer-btn span { flex: 1; }
 .answer-key {
-  font-family: inherit; font-size: 15px; color: var(--text-muted);
+  font-family: inherit; font-size: 15px; color: var(--text-mid); color: color-mix(in srgb, var(--text-mid) 75%, var(--text));
   border: 1px solid var(--border); background: var(--surface);
   padding: 1px 5px; border-radius: 2px; white-space: nowrap; flex-shrink: 0;
 }
@@ -2461,16 +2466,14 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 .explanation-wrong   { color: #c33; }
 .explanation small { display: block; color: var(--text-mid); margin-top: 4px; line-height: 1.6; font-size: clamp(15px, 4.0vw, 18px); }
 
-.next-btn { display: block; width: 100%; padding: 14px; background: var(--btn-bg); color: #fff; border: none; font-size: 16px; cursor: pointer; margin-top: 14px; min-height: 48px; }
+.next-btn { display: block; width: 100%; padding: 14px; background: var(--btn-bg); color: var(--btn-text, #fff); border: none; font-size: 16px; cursor: pointer; margin-top: 14px; min-height: 48px; }
 .next-btn:is(:hover, :active) { background: var(--btn-hover); }
-.report-link { display: block; text-align: right; font-size: 15px; color: var(--text-muted); margin-top: 6px; }
-.report-link:is(:hover, :active) { color: var(--link); }
 
 .not-found { text-align: center; padding: 80px 16px 48px; }
 .not-found-code { font-size: clamp(72px, 20vw, 120px); font-weight: bold; color: var(--border-mid); line-height: 1; margin-bottom: 16px; }
 .not-found-title { font-size: clamp(20px, 5vw, 28px); color: var(--text); margin-bottom: 10px; }
 .not-found-body { font-size: 15px; color: var(--text-mid); margin-bottom: 32px; }
-.not-found-btn { display: inline-block; padding: 10px 24px; background: var(--btn-bg); color: #fff; font-size: 15px; text-decoration: none !important; margin-bottom: 16px; }
+.not-found-btn { display: inline-block; padding: 10px 24px; background: var(--btn-bg); color: var(--btn-text, #fff); font-size: 15px; text-decoration: none !important; margin-bottom: 16px; }
 .not-found-btn::before, .not-found-btn::after { display: none !important; }
 .not-found-btn:is(:hover, :active) { background: var(--btn-hover); }
 .not-found-report { display: block; font-size: 15px; color: var(--text-muted); margin-top: 8px; }
@@ -2553,6 +2556,10 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 #mode-entry, #domain-actions { --sc-link: color-mix(in srgb, var(--link) 80%, var(--text)); }
 #mode-entry { margin: 0 0 18px; }
 .cert-hero-main #mode-entry { margin: 10px 0 0; }
+/* Phones: the fixed side tabs (Roadmaps left, More from us right, about 31px wide) sit over the
+   page edge; keep the mode pills, the Save this course row and the home saved box clear of them. */
+@media (max-width: 760px) { html #mode-entry, html #offline-save { padding-inline: 18px; } }
+@media (max-width: 800px) { html #home-saved { margin-inline: 18px; } }
 .domain-action-btn.mode-start { font-size: clamp(17px, 4.6vw, 20px); font-weight: 600; padding: 15px 18px; min-height: 56px; color: var(--sc-link); border-color: var(--sc-link); }
 /* The two pill buttons under Start ("Make it social", Supercharge): label in --text and subtitle in --text-mid on a faint --sc-link wash, measured 4.5:1 or better in all 14 variants; icons in --sc-link */
 .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 8px; }
@@ -5582,7 +5589,7 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 .fc-desc { margin: 0 0 14px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--text-mid); }
 .fc-facts { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
 .fc-facts b { color: var(--text); }
-.fc-cta { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--btn-bg); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none !important; }
+.fc-cta { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--btn-bg); color: var(--btn-text, #fff); font-size: 15px; font-weight: 600; text-decoration: none !important; }
 .fc-cta:is(:hover, :focus-visible) { background: var(--btn-hover); }
 .fc-side { min-width: 0; padding-left: clamp(20px, 3vw, 40px); border-left: 1px solid var(--border); }
 .fc-rows { list-style: none; margin: 0; padding: 0; }
@@ -5625,7 +5632,7 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 .toefl-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0; }
 .toefl-btn { min-height: 44px; padding: 10px 18px; border-radius: 8px; font-weight: 700; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; }
 .toefl-btn:hover { border-color: var(--text); }
-.toefl-btn-main { background: var(--btn-bg); color: #fff; border-color: var(--btn-bg); }
+.toefl-btn-main { background: var(--btn-bg); color: var(--btn-text, #fff); border-color: var(--btn-bg); }
 .toefl-btn-main:hover { background: var(--btn-hover); }
 /* #seo-static a sets link blue with ID weight; buttons that are links keep their own text color. */
 #seo-static a.toefl-btn { color: var(--text); }
@@ -6161,6 +6168,41 @@ body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
 }
 @keyframes rm-pulse { 0% { opacity: 0.75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.07); } }
 
+/* Career roads (beta): /roadmap/careers/ (scripts/build-careers.mjs). Static, no script, no motion.
+   Text is --text or --text-mid on --bg/--surface; links use the roadmap link mix above. */
+#seo-static.container-cr { max-width: 860px; }
+.container-cr .rm-intro, .container-cr .cr-notes, .container-cr .cr-sources, .container-cr .rm-others { max-width: 760px; }
+.cr-beta { display: inline-block; padding: 1px 8px; border: 1px solid var(--text); border-radius: 999px; font: 800 11px/1.5 Nunito, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); vertical-align: middle; }
+.cr-beta-line { font-size: 15px; color: var(--text); }
+.cr-see { font-size: 15px; color: var(--text); }
+.cr-ladder { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 0; padding: 0; }
+.cr-ladder li { font-size: 15px; font-weight: 700; }
+.cr-ladder li + li::before { content: '\203A'; margin: 0 10px; color: var(--text-mid); font-weight: 400; }
+.cr-steps { list-style: none; position: relative; margin: 24px 0 28px; padding: 0 0 0 26px; }
+.cr-steps::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: var(--border-mid); }
+.cr-step { position: relative; margin: 0 0 18px; padding: 14px 18px 12px; border: 1px solid var(--border-mid); border-radius: 12px; background: var(--surface); color: var(--text); }
+.cr-step::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+.cr-project { border-style: dashed; background: var(--bg); }
+.cr-project::before { background: var(--bg); box-shadow: inset 0 0 0 3px var(--accent), 0 0 0 3px var(--bg); }
+.cr-num { font: 800 12px/1.4 Nunito, system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-mid); }
+.cr-tag { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--text); color: var(--bg); letter-spacing: 0.06em; }
+.cr-title { font-size: 1.2rem; line-height: 1.3; }
+.cr-what { font-size: 16px; line-height: 1.55; }
+.cr-label { font-weight: 700; color: var(--text); }
+.cr-tests { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0; }
+.cr-tests li { padding: 3px 10px; border: 1px solid var(--border-mid); border-radius: 999px; background: var(--bg); font-size: 14px; }
+.cr-soon { color: var(--text-mid); }
+.cr-fact { font-size: 15px; line-height: 1.55; color: var(--text); }
+.cr-source-list { font-size: 14px; }
+.cr-hub-ladder { font-size: 14px; line-height: 1.45; color: var(--text-mid); }
+.cr-hub-section { max-width: 760px; margin: 8px 0 24px; }
+/* #seo-static (top of this file) sets h2, p, ul margins with ID weight: restate ours with it. */
+#seo-static .cr-ladder, #seo-static .cr-tests { margin: 8px 0; }
+#seo-static .cr-steps { margin: 24px 0 28px; }
+#seo-static .cr-step p { margin: 0 0 6px; }
+#seo-static .cr-step .cr-title { margin: 2px 0 6px; }
+#seo-static .cr-source-list { margin: 8px 0 12px 1.25rem; }
+
 /* Sudden Death (js/pages/quiz/sudden): theme tokens only. --sd-link is the theme link pulled 20% toward --text (as --sc-link), 4.5:1 or better in all 14 variants */
 body[data-mode="sudden-death"] { --sd-link: color-mix(in srgb, var(--link) 80%, var(--text)); }
 body[data-mode="sudden-death"] #quiz-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-mid); }
@@ -6297,3 +6339,7 @@ html.dl-lock, html.dl-lock body { overflow: hidden; }
 #seo-static.container-daily a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
 #seo-static.container-daily a.dl-exit, #seo-static.container-daily a.dl-chip { color: var(--text); }
 #seo-static.container-daily .dl-all-list { columns: 2 260px; }
+
+/* How to book it pages (scripts/build-booking.mjs) */
+#seo-static .book-steps{padding-left:1.6rem}
+#seo-static .book-steps li{margin:.3rem 0}

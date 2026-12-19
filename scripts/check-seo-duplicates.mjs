@@ -75,6 +75,13 @@ for (const cert of certifications) {
   }
 }
 
+// How to book it pages (scripts/build-booking.mjs), for the certs that have one.
+for (const cert of certifications) {
+  const filePath = join(ROOT, cert.slug, 'how-to-book', 'index.html');
+  if (!existsSync(filePath)) continue;
+  pages.push({ url: `/${cert.slug}/how-to-book/`, filePath, kind: 'booking', certSlug: cert.slug, certName: cert.name, domainSlug: null, domainName: null });
+}
+
 const comingSoonPath = join(ROOT, 'data', 'coming-soon.json');
 if (existsSync(comingSoonPath)) {
   const comingSoon = JSON.parse(readFileSync(comingSoonPath, 'utf8'));

@@ -34,6 +34,7 @@ export const order = [
   'cdl-class-a',
   'california-dmv-permit-test',
   'california-dmv-permit-test-es',
+  'california-dmv-motorcycle-test',
   'california-dmv-motorcycle-test-es',
   'texas-dps-permit-test',
   'asvab',

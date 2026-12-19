@@ -55,7 +55,12 @@ export async function initFlashcards(certMeta, domainSlug) {
     stepOf: () => ctx.root?.firstElementChild || null,
   });
   ctx.gs = gs;
+  gs.box.classList.add('flc-box');
   ctx.root = gs.box.querySelector('#flash');
+  ctx.root.addEventListener('scroll', e => {
+    const el = e.target;
+    if (el.matches?.('[data-fit]')) el.classList.toggle('flc-more', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+  }, true);
   const info = document.createElement('span');
   info.className = 'flc-info';
   info.setAttribute('role', 'status');
@@ -77,4 +82,5 @@ export async function initFlashcards(certMeta, domainSlug) {
   document.addEventListener('keydown', onKey);
   addEventListener('resize', onResize);
   ctx.show();
+  document.fonts?.ready.then(onResize);
 }

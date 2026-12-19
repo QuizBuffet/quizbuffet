@@ -79,6 +79,15 @@ for (const top of listDirs(ROOT)) {
   }
 }
 
+// Embed widget pages (embed/<slug>/, scripts/build-embed.mjs): /embed/ itself has no page, so they
+// are listed here. Marked data-shell="1" and checked by the shell rule: noindex, canonical to the
+// cert page /<slug>/.
+if (listDirs(ROOT).includes('embed')) {
+  for (const slug of listDirs(join(ROOT, 'embed'))) {
+    if (hasIndexHtml(join(ROOT, 'embed', slug))) pages.push({ relPath: join('embed', slug, 'index.html'), type: 'domain' });
+  }
+}
+
 const SHELL_RE = /<html\b[^>]*\bdata-shell="1"/i;
 const NOINDEX_RE = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i;
 
@@ -88,6 +97,7 @@ const TOP_SHELL_PARENT = { party: `${SITE}/` };
 function shellParentUrl(relPath) {
   const segments = relPath.split(sep);
   if (segments.length === 2 && TOP_SHELL_PARENT[segments[0]]) return TOP_SHELL_PARENT[segments[0]];
+  if (segments.length === 3 && segments[0] === 'embed') return `${SITE}/${segments[1]}/`;
   segments.pop();
   if (segments.length > 1) segments.pop();
   return `${SITE}/${segments.join('/')}/`;

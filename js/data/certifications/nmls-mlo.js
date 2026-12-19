@@ -40,4 +40,47 @@ export const cert = {
     { slug: 'mortgage-loan-origination-activities', name: 'Mortgage Loan Origination Activities', number: '4.0', weight: 27 },
     { slug: 'ethics',                            name: 'Ethics',                                 number: '5.0', weight: 18 },
   ],
+  // How to book it (build-seo.mjs, /nmls-mlo/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "NMLS SAFE MLO",
+    "checked": "2026-12-19",
+    "runBy": "NMLS, owned and operated by the State Regulatory Registry (SRR). Prometric delivers the test.",
+    "register": "In NMLS, create and pay for a SAFE MLO test enrollment window, accept the Candidate Agreement, then schedule with Prometric in NMLS, on Prometric's site, or by phone.",
+    "registerUrl": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_testoverview.html",
+    "account": "An individual NMLS account, which gives you your NMLS ID.",
+    "cost": "$110, paid in NMLS when you create the enrollment window (not at the test center). NMLS says the fee becomes $120 on March 1, 2027.",
+    "delivery": "Prometric test centers in the US, Puerto Rico and the US Virgin Islands. Online proctored testing is only for candidates approved for testing accommodations.",
+    "id": "One current, unexpired government-issued ID with your photo and signature. The name must match your NMLS account.",
+    "reschedule": "Cancel or reschedule with Prometric by 11:59 PM Eastern Time two calendar days before the appointment. A no-show closes your enrollment window and loses the fee.",
+    "retake": "Wait 30 calendar days after a failed attempt. After every third failed attempt, wait 180 calendar days.",
+    "steps": [
+      "Create your individual NMLS account.",
+      "Create and pay for a SAFE MLO test enrollment window. You then have 180 days to test.",
+      "Accept the Candidate Agreement in NMLS.",
+      "Schedule a Prometric appointment in NMLS, on Prometric's site, or by phone.",
+      "Arrive 30 minutes early with a current government photo ID that matches your NMLS name."
+    ],
+    "sources": [
+      {
+        "name": "NMLS MLO Testing Handbook: Test enrollment",
+        "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_testoverview.html"
+      },
+      {
+        "name": "NMLS MLO Testing Handbook: Scheduling",
+        "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_schedtest.html"
+      },
+      {
+        "name": "NMLS MLO Testing Handbook: Changing an appointment",
+        "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_changeappt.html"
+      },
+      {
+        "name": "NMLS MLO Testing Handbook: What to bring",
+        "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_whattobring.html"
+      },
+      {
+        "name": "NMLS MLO Testing Handbook: Retakes",
+        "url": "https://mortgage.nationwidelicensingsystem.org/knowledge/products/nmls/pubs/testingHbk/education/mlo_testing/mlo_test_guide/mlo_testing_hbk_retake.html"
+      }
+    ]
+  },
 };

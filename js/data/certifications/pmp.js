@@ -38,4 +38,39 @@ export const cert = {
     { slug: 'process',              name: 'Process',              number: '2.0', weight: 41 },
     { slug: 'business-environment', name: 'Business Environment', number: '3.0', weight: 26 },
   ],
+  // How to book it (build-seo.mjs, /pmp/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "PMP",
+    "checked": "2026-12-19",
+    "runBy": "The Project Management Institute (PMI). Pearson VUE delivers the exam.",
+    "register": "Apply online at PMI and pay the certification fee. PMI emails you a PMI Eligibility ID, which you use to schedule with Pearson VUE.",
+    "registerUrl": "https://www.pmi.org/certifications/project-management-pmp",
+    "account": "A PMI.org account (your myPMI dashboard), used to apply, follow an audit, and reschedule or cancel.",
+    "cost": "PMI says the fee depends on your membership status and region, and the member rate applies only if you join before you pay. Check the PMP page for the current amount.",
+    "delivery": "Online proctored or at a Pearson VUE test center.",
+    "id": "One valid, unexpired government-issued ID in English (Roman) characters or with an official English translation, with a clear photo and your signature. The name must match your scheduling notification exactly.",
+    "reschedule": "Log in to PMI.org and use Reschedule Exam or Cancel Exam. Within 30 days of the appointment a change costs US$70 plus taxes. Within 48 hours you cannot change it, and a no-show loses the whole exam fee.",
+    "retake": "Up to 3 attempts within your 1-year eligibility period; the second and third cost a retake fee. After 3 failed attempts you wait 1 year from your last exam before you can apply again.",
+    "steps": [
+      "Create a PMI.org account and complete the online PMP application with your education and experience.",
+      "If your application is picked for audit, send the requested documents within 90 days.",
+      "Pay the certification fee. PMI emails your PMI Eligibility ID.",
+      "Schedule an online or test center appointment with Pearson VUE using that ID (it can take up to 24 hours to show up there).",
+      "On exam day, check in 30 minutes early with an ID that matches your scheduling notification."
+    ],
+    "sources": [
+      {
+        "name": "PMI: PMP certification",
+        "url": "https://www.pmi.org/certifications/project-management-pmp"
+      },
+      {
+        "name": "PMI Certification Handbook (PDF)",
+        "url": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/generic-certification-handbook.pdf"
+      },
+      {
+        "name": "Pearson VUE: PMI",
+        "url": "https://home.pearsonvue.com/pmi"
+      }
+    ]
+  },
 };

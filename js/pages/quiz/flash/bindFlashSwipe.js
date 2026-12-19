@@ -1,5 +1,7 @@
-// Touch swipe on a flipped card: the card follows the finger; let go past FLASH.SWIPE_PX to the
-// right for Knew it, to the left for Didn't know, or short of it to snap back. Mouse drags are
+// Touch swipe on a flipped card: the card follows the finger, tints toward Knew it (right) or
+// Didn't know (left) and shows that label, fading in with the distance (--flc-sw, 0 to 1); let
+// go past FLASH.SWIPE_PX to the right for Knew it, to the left for Didn't know, or short of it
+// to snap back. Mouse drags are
 // left alone (text selection for copying). A drag marks the card so its click does not flip it.
 import { FLASH } from '../../../data/flashcards.js';
 import { t } from '../../../i18n/t.js';
@@ -14,6 +16,8 @@ export function bindFlashSwipe(drag, card, isFlipped, grade) {
     drag.classList.remove('flc-dragging');
     badge.textContent = '';
     badge.className = 'flc-badge';
+    delete drag.dataset.swipe;
+    drag.style.removeProperty('--flc-sw');
   };
   drag.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' || !isFlipped()) return;
@@ -31,8 +35,11 @@ export function bindFlashSwipe(drag, card, isFlipped, grade) {
     card.dataset.dragged = '1';
     drag.style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`;
     const far = Math.abs(dx) >= FLASH.SWIPE_PX;
-    badge.textContent = far ? t(dx > 0 ? 'flash.knew' : 'flash.didnt') : '';
-    badge.className = `flc-badge${far ? (dx > 0 ? ' flc-badge-yes' : ' flc-badge-no') : ''}`;
+    const yes = dx > 0;
+    drag.dataset.swipe = yes ? 'yes' : 'no';
+    drag.style.setProperty('--flc-sw', String(Math.min(1, Math.abs(dx) / FLASH.SWIPE_PX).toFixed(2)));
+    badge.textContent = t(yes ? 'flash.knew' : 'flash.didnt');
+    badge.className = `flc-badge${yes ? ' flc-badge-yes' : ' flc-badge-no'}${far ? ' flc-far' : ''}`;
   });
   const end = e => {
     if (!start || e.pointerId !== start.id) return;

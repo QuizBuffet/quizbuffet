@@ -50,4 +50,51 @@ export const cert = {
     { slug: 'security-operations',                   name: 'Security Operations',                   number: '7.0', weight: 13 },
     { slug: 'software-development-security',         name: 'Software Development Security',         number: '8.0', weight: 10 },
   ],
+  // How to book it (build-seo.mjs, /isc2-cissp/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "CISSP",
+    "checked": "2026-12-19",
+    "runBy": "ISC2 owns the exam. It is delivered at Pearson VUE test centers.",
+    "register": "Buy the exam in your ISC2 account, open Courses and Exams, click Schedule, then finish booking on the Pearson site.",
+    "registerUrl": "https://www.isc2.org/register-for-exam",
+    "account": "An ISC2 account (create one if you do not have one).",
+    "cost": "U.S. $749 (standard registration in the Americas). Pearson charges U.S. $50 to reschedule and U.S. $100 to cancel.",
+    "delivery": "At a Pearson VUE test center. ISC2 offers all its exams at Pearson testing centers worldwide.",
+    "id": "Two valid, unexpired IDs. The first and last name on your ID must exactly match the name you registered with.",
+    "reschedule": "Through Courses and Exams in your ISC2 account, finished on the Pearson site. No changes within 24 hours of the appointment.",
+    "retake": "Wait 30 test-free days after your first attempt, 60 after your second and 90 after your third or later attempt. Up to 4 attempts in 12 months.",
+    "steps": [
+      "Create or sign in to your ISC2 account and buy the CISSP exam.",
+      "In your account, open Courses and Exams and click Schedule next to the exam.",
+      "Enter your name exactly as it appears on your ID.",
+      "Book a Pearson test center date and time on the Pearson site.",
+      "Schedule and take the exam within 365 days of purchase."
+    ],
+    "sources": [
+      {
+        "name": "ISC2: Register for an exam",
+        "url": "https://www.isc2.org/register-for-exam"
+      },
+      {
+        "name": "ISC2: Exam pricing",
+        "url": "https://www.isc2.org/register-for-exam/isc2-exam-pricing"
+      },
+      {
+        "name": "ISC2: Schedule your exam",
+        "url": "https://www.isc2.org/exams/schedule-exam"
+      },
+      {
+        "name": "ISC2: Exam day",
+        "url": "https://www.isc2.org/exams/exam-day"
+      },
+      {
+        "name": "ISC2: After your exam",
+        "url": "https://www.isc2.org/exams/after-your-exam"
+      },
+      {
+        "name": "ISC2: CISSP",
+        "url": "https://www.isc2.org/certifications/cissp"
+      }
+    ]
+  },
 };

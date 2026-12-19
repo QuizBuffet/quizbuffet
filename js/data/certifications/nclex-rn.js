@@ -57,4 +57,51 @@ export const cert = {
     { slug: 'reduction-of-risk-potential',               name: 'Reduction of Risk Potential',                number: '7.0', weight: 12 },
     { slug: 'physiological-adaptation',                  name: 'Physiological Adaptation',                   number: '8.0', weight: 14 },
   ],
+  // How to book it (build-seo.mjs, /nclex-rn/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "NCLEX-RN",
+    "checked": "2026-12-19",
+    "runBy": "NCSBN owns the NCLEX. Pearson handles registration, payment, scheduling and testing. Your state board of nursing decides whether you are eligible.",
+    "register": "First apply for licensure with the board of nursing in the state where you want your license. Then register with Pearson online or by phone.",
+    "registerUrl": "https://www.nclex.com/register.page",
+    "account": "You register with Pearson using your nursing program code, an email address and a form of payment.",
+    "cost": "$200 for US licensure; from February 1, 2027 the US fee is $350. Changing your board or exam type after registering costs $50. Registration fees are never refunded, and retakes cost the same fee.",
+    "delivery": "Test center only, at any Pearson Professional testing location, year-round, wherever you are applying for licensure.",
+    "id": "One physical, unexpired, government-issued ID with a recent photo and your signature. Your first and last names must match your registration exactly.",
+    "reschedule": "Online or by phone at least one full business day (24 hours) before the appointment. A missed deadline or a no-show loses the exam fee.",
+    "retake": "You register again and pay again. The earliest new appointment is 45 days after your last attempt.",
+    "steps": [
+      "Apply for licensure with your state board of nursing.",
+      "Register with Pearson online or by phone and pay the fee.",
+      "Wait for your Authorization to Test (ATT) email, sent once the board makes you eligible.",
+      "Schedule a test center appointment within your ATT dates (about 90 days on average; they cannot be extended).",
+      "On exam day, bring an unexpired government photo ID whose name matches your registration."
+    ],
+    "sources": [
+      {
+        "name": "NCLEX: Register",
+        "url": "https://www.nclex.com/register.page"
+      },
+      {
+        "name": "NCLEX: Registration",
+        "url": "https://www.nclex.com/registration.page"
+      },
+      {
+        "name": "NCLEX: Fees and payment",
+        "url": "https://www.nclex.com/fees-payment.page"
+      },
+      {
+        "name": "NCLEX: Scheduling",
+        "url": "https://www.nclex.com/scheduling.page"
+      },
+      {
+        "name": "NCLEX: Acceptable ID",
+        "url": "https://www.nclex.com/acceptable-id.page"
+      },
+      {
+        "name": "NCLEX: FAQs",
+        "url": "https://www.nclex.com/faqs.page"
+      }
+    ]
+  },
 };

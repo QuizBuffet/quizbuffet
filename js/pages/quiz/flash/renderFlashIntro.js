@@ -1,4 +1,5 @@
-// Before a session: the deck counts, how flashcards work in four lines, and Start (every due
+// Before a session: the deck counts as three big tiles, how flashcards work in four numbered
+// steps (both centred in the space, text sized by fitFlash.js), and Start pinned at the bottom (every due
 // card first, then new ones, FLASH.SESSION at most), or "all caught up" with when the next
 // card comes back.
 import { FLASH } from '../../../data/flashcards.js';
@@ -22,17 +23,21 @@ export function renderFlashIntro(ctx) {
   const start = keys.length
     ? `<button type="button" class="flc-btn flc-main" id="flc-start">${t('flash.start', { count: keys.length, n: fmtNum(keys.length) })}</button>`
     : caughtUpHtml(c.next - today);
-  ctx.root.innerHTML = `<div class="flc flc-intro">
-    <h1 class="flc-h">${t('flash.title', { name: ctx.name })}</h1>
-    ${flashCountsHtml(c)}
-    <ul class="flc-how">
-      <li>${t('flash.how1')}</li>
-      <li>${t('flash.how2')}</li>
-      <li>${t('flash.how3')}</li>
-      <li>${t('flash.how4')}</li>
-    </ul>
-    ${start}
-    <p class="flc-line"><a href="${modeLaunchUrl('practice', ctx.certSlug, ctx.domainSlug)}">${t('flash.practice')}</a></p>
+  ctx.root.innerHTML = `<div class="flc flc-page flc-intro">
+    <div class="flc-in" data-fit><div class="flc-mid">
+      <h1 class="flc-h">${t('flash.title', { name: ctx.name })}</h1>
+      ${flashCountsHtml(c)}
+      <ol class="flc-how">
+        <li>${t('flash.how1')}</li>
+        <li>${t('flash.how2')}</li>
+        <li>${t('flash.how3')}</li>
+        <li>${t('flash.how4')}</li>
+      </ol>
+    </div></div>
+    <div class="flc-foot">
+      ${start}
+      <p class="flc-line"><a href="${modeLaunchUrl('practice', ctx.certSlug, ctx.domainSlug)}">${t('flash.practice')}</a></p>
+    </div>
   </div>`;
   const btn = ctx.root.querySelector('#flc-start');
   if (!btn) return;

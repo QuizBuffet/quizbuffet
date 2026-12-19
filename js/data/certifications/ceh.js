@@ -43,4 +43,50 @@ export const cert = {
     { slug: 'cloud-computing',                name: 'Cloud Computing',                                    number: '8.0', weight: 4  },
     { slug: 'cryptography',                   name: 'Cryptography',                                       number: '9.0', weight: 5  },
   ],
+  // How to book it (build-seo.mjs, /ceh/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "CEH",
+    "checked": "2026-12-19",
+    "runBy": "EC-Council. The CEH exam (312-50) is available at the ECC Exam Center and at Pearson VUE test centers.",
+    "register": "Take official EC-Council training, or send the eligibility application with a $100 fee and wait for approval. Then buy a CEH exam voucher and schedule with it.",
+    "registerUrl": "https://cert.eccouncil.org/application-process-eligibility.html",
+    "account": "ASPEN, EC-Council's student portal. To book at a Pearson VUE test center you also need a Pearson VUE account and an eligibility number from EC-Council.",
+    "cost": "A non-refundable $100 eligibility application fee if you skip official training (the training fee includes it). EC-Council says the voucher price varies by region and training partner. Moving a voucher to remote proctoring may cost a $100 upgrade.",
+    "delivery": "An EC-Council authorized testing center, EC-Council remote proctoring (book at least 3 days ahead), or a Pearson VUE test center.",
+    "id": "Bring proof of identity.",
+    "retake": "No wait before your second attempt. Before the third, fourth and fifth attempts you wait 14 days. At most 5 attempts in 12 months.",
+    "steps": [
+      "Take official EC-Council training, or send the eligibility application with the $100 fee.",
+      "Wait for approval (usually 5 to 10 business days). Approval is valid for 90 days.",
+      "Buy a CEH exam voucher. You then have 12 months to schedule and take the exam.",
+      "Schedule at the ECC Exam Center (test center or remote proctoring) or at a Pearson VUE test center with your eligibility number.",
+      "On exam day, bring proof of identity."
+    ],
+    "sources": [
+      {
+        "name": "EC-Council: Eligibility application process",
+        "url": "https://cert.eccouncil.org/application-process-eligibility.html"
+      },
+      {
+        "name": "EC-Council: Certified Ethical Hacker exam",
+        "url": "https://cert.eccouncil.org/certified-ethical-hacker.html"
+      },
+      {
+        "name": "EC-Council: Test centers",
+        "url": "https://cert.eccouncil.org/test-centers.html"
+      },
+      {
+        "name": "EC-Council: Certification FAQ",
+        "url": "https://cert.eccouncil.org/faq.html"
+      },
+      {
+        "name": "EC-Council: Exam retake policy",
+        "url": "https://cert.eccouncil.org/ec-council-exam-retake-policy.html"
+      },
+      {
+        "name": "Pearson VUE: EC-Council",
+        "url": "https://www.pearsonvue.com/us/en/eccouncil.html"
+      }
+    ]
+  },
 };

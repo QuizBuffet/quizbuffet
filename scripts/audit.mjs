@@ -129,20 +129,40 @@ for (const cert of certifications) {
 auditShell('progress', 'https://quizbuffet.com/progress/', null); shellsAudited++;
 auditShell('party', 'https://quizbuffet.com/', fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')); shellsAudited++;
 
+// Embed widget (scripts/build-embed.mjs): every live cert with questions has /embed/<slug>/ and its
+// pool; each page is noindex,follow, canonical to the cert page, loads js/embed (never the SPA)
+// and is listed nowhere. No og card: nobody shares an embed URL.
+let embedsAudited = 0;
+for (const cert of certifications) {
+  const pool = path.join(ROOT, 'data', 'embed', `${cert.slug}.json`);
+  const file = path.join(ROOT, 'embed', cert.slug, 'index.html');
+  const hasQs = cert.domains.some(d => (loadDomainQuestions(cert.slug, d.slug) || []).length);
+  if (!hasQs) continue;
+  if (!fs.existsSync(file) || !fs.existsSync(pool)) { failures.push(`embed/${cert.slug}: page or data/embed pool missing`); continue; }
+  const html = fs.readFileSync(file, 'utf8');
+  if (!/name="robots" content="noindex,follow"/.test(html)) failures.push(`embed/${cert.slug}/index.html: not noindex,follow`);
+  if (metaOf(html, /rel="canonical" href="([^"]+)"/) !== `https://quizbuffet.com/${cert.slug}/`) failures.push(`embed/${cert.slug}/index.html: canonical is not the cert page`);
+  if (!/src="\/js\/embed\/initEmbed\.js"/.test(html) || /js\/app\.js/.test(html)) failures.push(`embed/${cert.slug}/index.html: must load js/embed/initEmbed.js and not the SPA`);
+  if (DASH_RE.test(html)) failures.push(`embed/${cert.slug}/index.html: contains an em-dash or en-dash`);
+  for (const [name, text] of LISTINGS) if (text.includes(`quizbuffet.com/embed/`)) failures.push(`${name}: lists an embed page`);
+  embedsAudited++;
+}
+
 // Roadmaps (data/roadmaps.json, scripts/build-roadmaps.mjs): every live cert sits in at least one
-// path, and the hub and every path page were generated.
+// path, and the hub, every path page and every career road page (data/careers.json) were generated.
 {
   const roadmaps = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'roadmaps.json'), 'utf8'));
   const inPath = new Set(roadmaps.flatMap(p => p.nodes.map(n => n.cert)));
   for (const cert of certifications) if (!inPath.has(cert.slug)) failures.push(`${cert.slug}: live cert is in no roadmap path (add it to data/roadmaps.json)`);
-  for (const rel of ['roadmap', ...roadmaps.map(p => `roadmap/${p.slug}`)]) {
+  const careers = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'careers.json'), 'utf8'));
+  for (const rel of ['roadmap', ...roadmaps.map(p => `roadmap/${p.slug}`), 'roadmap/careers', ...careers.roads.map(r => `roadmap/careers/${r.slug}`)]) {
     const f = path.join(ROOT, rel, 'index.html');
     if (!fs.existsSync(f)) failures.push(`${rel}/index.html: not generated`);
     else if (DASH_RE.test(fs.readFileSync(f, 'utf8'))) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
   }
 }
 
-console.log(`Audited ${certifications.length} live certs and ${shellsAudited} noindex SPA route shells.\n`);
+console.log(`Audited ${certifications.length} live certs, ${shellsAudited} noindex SPA route shells and ${embedsAudited} embed pages.\n`);
 
 if (warnings.length) {
   console.log(`=== ${warnings.length} warning(s) (known content gaps, out of scope per TODO.md; not build-blocking) ===`);

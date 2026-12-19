@@ -7,7 +7,7 @@ export const cert = {
   tagline: 'Core security skills for IT professionals defending enterprise environments',
   about: 'Security+ certifies professionals who can assess enterprise security posture, monitor hybrid environments, operate within governance and compliance frameworks, and identify and respond to security incidents.',
   details: 'Maximum 90 questions · 90 minutes · Multiple-choice and performance-based · Recommended 2 years IT administration with security focus',
-  exam: { questions: 90, minutes: 90, passing: '750 of 900', cost: '~$404', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required; Network+ and 2 years of security-focused IT experience recommended', retake: 'No wait for first retake; 14-day wait after each subsequent attempt', source: 'https://www.comptia.org/en-us/certifications/security/' },
+  exam: { questions: 90, minutes: 90, passing: '750 of 900', cost: '$439 (USD list price)', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required; Network+ and 2 years of security-focused IT experience recommended', retake: 'No wait for first retake; 14-day wait after each subsequent attempt', source: 'https://www.comptia.org/en-us/certifications/security/' },
   faq: [
     { q: 'How hard is the Security+ SY0-701 exam?',
       a: 'It is a fair entry-level security exam, but it is broad. You face up to 90 multiple-choice and performance-based questions covering threats, cryptography, identity, and incident response. The performance-based questions trip people up most, so practice applying concepts, not just memorizing terms.' },
@@ -30,7 +30,7 @@ export const cert = {
     { q: 'Are these real SY0-701 exam questions?',
       a: 'No, and be wary of any site that claims otherwise. These are original, exam-style questions written to match the SY0-701 objectives and difficulty, not leaked or memorized real exam content ("exam dumps"), which violates CompTIA\'s candidate agreement and can get your certification revoked.' },
     { q: 'How much does the Security+ exam cost?',
-      a: "The SY0-701 voucher is $404 USD in the United States as of 2026, bought through the CompTIA store or an authorized partner. Retakes cost the same, and bundles with CertMaster study material are priced separately. Check CompTIA's store for the current rate in your country." },
+      a: "The SY0-701 voucher lists at $439 USD on CompTIA's site (checked December 2026), bought through the CompTIA store or an authorized partner. Retakes cost the same, and bundles with CertMaster study material are priced separately. Check CompTIA's store for the current rate in your country." },
   ],
   udemyCourseUrl: 'https://www.udemy.com/course/securityplus/',
   affiliates: [
@@ -45,4 +45,56 @@ export const cert = {
     { slug: 'security-operations',                        name: 'Security Operations',                        number: '4.0', weight: 28 },
     { slug: 'security-program-management-and-oversight',  name: 'Security Program Management and Oversight',  number: '5.0', weight: 20 },
   ],
+  // How to book it (build-seo.mjs, /comptia-security-plus/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "CompTIA Security+",
+    "checked": "2026-12-19",
+    "runBy": "CompTIA owns the exam. Pearson VUE delivers it.",
+    "account": "A CompTIA Central account. You schedule, reschedule and cancel from there, and the booking finishes on the Pearson VUE site.",
+    "delivery": "At a Pearson VUE test center or online with OnVUE (the booking steps are the same for both).",
+    "id": "Two original, unexpired IDs, one primary and one secondary. The first and last name you register with must match both IDs exactly. A US military ID works at a test center but not for OnVUE.",
+    "reschedule": "For a test center, reschedule or cancel at least one full business day (24 hours) before the appointment. For OnVUE, you can change it up to the start time. A later change or a missed appointment loses the exam fee.",
+    "retake": "No wait between your first and second attempt. Before a third or later attempt you wait at least 14 calendar days. You pay the full price every time; CompTIA offers no free or discounted retakes.",
+    "register": "Log in to CompTIA Central (or create an account), open Manage Exams, and book on the Pearson VUE site.",
+    "registerUrl": "https://www.comptia.org/en-us/resources/schedule-exam/",
+    "cost": "$439 for a Security+ (SY0-701) voucher, USD list price, one attempt. A voucher with Retake Assurance is $579. Vouchers are valid for 12 months after purchase.",
+    "steps": [
+      "Buy a Security+ voucher from CompTIA, or plan to pay by credit card while you schedule.",
+      "Log in to CompTIA Central, or create an account.",
+      "Open Manage Exams and choose exam SY0-701 on the Pearson VUE site.",
+      "Choose a Pearson VUE test center or OnVUE, then a date and time.",
+      "Pay with the voucher or a credit card and confirm.",
+      "On exam day, bring two unexpired IDs that match your registered name exactly."
+    ],
+    "sources": [
+      {
+        "name": "CompTIA Security+ (SY0-701)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v7/"
+      },
+      {
+        "name": "CompTIA: Schedule your exam",
+        "url": "https://www.comptia.org/en-us/resources/schedule-exam/"
+      },
+      {
+        "name": "CompTIA: Exam vouchers",
+        "url": "https://www.comptia.org/en-us/certifications/exam-vouchers/"
+      },
+      {
+        "name": "CompTIA: Candidate ID policy",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/candidate-id-policy/"
+      },
+      {
+        "name": "CompTIA: Candidate testing policies",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/candidate-testing-policies/"
+      },
+      {
+        "name": "CompTIA: Retake policy",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/comptia-certification-retake-policy/"
+      },
+      {
+        "name": "Pearson VUE: CompTIA",
+        "url": "https://www.pearsonvue.com/us/en/comptia.html"
+      }
+    ]
+  },
 };

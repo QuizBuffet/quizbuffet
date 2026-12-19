@@ -36,4 +36,60 @@ export const cert = {
     { slug: 'virtualization-and-cloud-computing',    name: 'Virtualization and Cloud Computing',    weight: 11 },
     { slug: 'hardware-and-network-troubleshooting',  name: 'Hardware and Network Troubleshooting',  weight: 29 },
   ],
+  // How to book it (build-seo.mjs, /comptia-a-plus-core-1/how-to-book/). Every fact checked on the vendor's own pages listed in sources; recheck by the date in checked plus 6 months.
+  booking: {
+    "name": "CompTIA A+ Core 1",
+    "checked": "2026-12-19",
+    "runBy": "CompTIA owns the exam. Pearson VUE delivers it. A+ needs two exams: Core 1 (220-1201) and Core 2 (220-1202).",
+    "account": "A CompTIA Central account. You schedule, reschedule and cancel from there, and the booking finishes on the Pearson VUE site.",
+    "delivery": "At a Pearson VUE test center or online with OnVUE (the booking steps are the same for both).",
+    "id": "Two original, unexpired IDs, one primary and one secondary. The first and last name you register with must match both IDs exactly. A US military ID works at a test center but not for OnVUE.",
+    "reschedule": "For a test center, reschedule or cancel at least one full business day (24 hours) before the appointment. For OnVUE, you can change it up to the start time. A later change or a missed appointment loses the exam fee.",
+    "retake": "No wait between your first and second attempt. Before a third or later attempt you wait at least 14 calendar days. You pay the full price every time; CompTIA offers no free or discounted retakes.",
+    "register": "Log in to CompTIA Central (or create an account), open Manage Exams, and book on the Pearson VUE site.",
+    "registerUrl": "https://www.comptia.org/en-us/resources/schedule-exam/",
+    "cost": "$274 for an A+ voucher, USD list price, good for one attempt at either Core 1 or Core 2, so the full certification takes two. A voucher with Retake Assurance is $359. Vouchers are valid for 12 months after purchase.",
+    "steps": [
+      "Buy an A+ voucher from CompTIA (one for Core 1 and one for Core 2), or plan to pay by credit card while you schedule.",
+      "Log in to CompTIA Central, or create an account.",
+      "Open Manage Exams and choose exam 220-1201 on the Pearson VUE site.",
+      "Choose a Pearson VUE test center or OnVUE, then a date and time.",
+      "Pay with the voucher or a credit card and confirm.",
+      "Book Core 2 (220-1202) the same way. You must pass both to earn A+."
+    ],
+    "sources": [
+      {
+        "name": "CompTIA A+",
+        "url": "https://www.comptia.org/en-us/certifications/a/"
+      },
+      {
+        "name": "CompTIA A+ Core 1 (220-1201)",
+        "url": "https://www.comptia.org/en-us/certifications/a/core-1-v15/"
+      },
+      {
+        "name": "CompTIA: Schedule your exam",
+        "url": "https://www.comptia.org/en-us/resources/schedule-exam/"
+      },
+      {
+        "name": "CompTIA: Exam vouchers",
+        "url": "https://www.comptia.org/en-us/certifications/exam-vouchers/"
+      },
+      {
+        "name": "CompTIA: Candidate ID policy",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/candidate-id-policy/"
+      },
+      {
+        "name": "CompTIA: Candidate testing policies",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/candidate-testing-policies/"
+      },
+      {
+        "name": "CompTIA: Retake policy",
+        "url": "https://www.comptia.org/en-us/resources/test-policies/comptia-certification-retake-policy/"
+      },
+      {
+        "name": "Pearson VUE: CompTIA",
+        "url": "https://www.pearsonvue.com/us/en/comptia.html"
+      }
+    ]
+  },
 };

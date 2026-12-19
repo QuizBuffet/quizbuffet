@@ -1447,6 +1447,73 @@ export const certifications = [
     "bankWeights": true
   },
   {
+    "slug": "california-dmv-motorcycle-test",
+    "name": "California DMV Motorcycle Test",
+    "code": "CA DMV M1",
+    "vendor": "California Department of Motor Vehicles",
+    "category": "Driver's License",
+    "tagline": "Practice for the California Class M1 motorcycle knowledge test, based on the state's free motorcycle handbook",
+    "domains": [
+      {
+        "slug": "two-wheel-vehicles-and-licensing",
+        "name": "Two-Wheel Vehicles and Licensing",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "protective-gear-and-the-motorcycle",
+        "name": "Protective Gear and the Motorcycle",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "basic-motorcycle-control",
+        "name": "Basic Motorcycle Control",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "lane-position-and-following-distance",
+        "name": "Lane Position and Following Distance",
+        "number": "4.0",
+        "weight": 10
+      },
+      {
+        "slug": "see-strategy-intersections-and-visibility",
+        "name": "SEE Strategy, Intersections, and Visibility",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "collision-avoidance-and-dangerous-surfaces",
+        "name": "Collision Avoidance and Dangerous Surfaces",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "mechanical-problems-and-emergencies",
+        "name": "Mechanical Problems and Emergencies",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "passengers-cargo-and-group-riding",
+        "name": "Passengers, Cargo, and Group Riding",
+        "number": "8.0",
+        "weight": 11
+      },
+      {
+        "slug": "alcohol-fatigue-insurance-and-the-law",
+        "name": "Alcohol, Fatigue, Insurance, and the Law",
+        "number": "9.0",
+        "weight": 12
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "bankWeights": true
+  },
+  {
     "slug": "california-dmv-motorcycle-test-es",
     "name": "Examen de motocicleta del DMV de California (en español)",
     "code": "CA DMV M1",

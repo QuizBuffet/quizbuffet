@@ -48,6 +48,7 @@ const SHELLS = () => ({
       <div id="affiliates"></div>
       <div id="cert-related"></div>
       <div id="cert-share"></div>
+      <div id="cert-embed"></div>
     </main>`,
 
   domain: `
@@ -145,7 +146,9 @@ async function route() {
   // If the SPA was pushed onto a static page URL (stale app.js, in-app link, back button),
   // load the real page instead of rendering a cert shell that says "not found".
   const firstSeg = location.pathname.split('/').filter(Boolean)[0];
-  if (firstSeg && STATIC_PAGES.has(firstSeg) && document.documentElement.dataset.comingSoon !== '1') {
+  // /<cert>/how-to-book/ is a static page too (scripts/build-booking.mjs).
+  const isBookPage = location.pathname.split('/').filter(Boolean)[1] === 'how-to-book';
+  if (firstSeg && (STATIC_PAGES.has(firstSeg) || isBookPage) && document.documentElement.dataset.comingSoon !== '1') {
     location.replace(location.pathname + location.search);
     return;
   }
@@ -270,6 +273,7 @@ document.addEventListener('click', e => {
   // navigate natively so the new rich page is shown, not the SPA placeholder.
   const firstSeg = url.pathname.split('/').filter(Boolean)[0];
   if (firstSeg && (COMING_SOON_SLUGS.has(firstSeg) || STATIC_PAGES.has(firstSeg))) return;
+  if (url.pathname.split('/').filter(Boolean)[1] === 'how-to-book') return;
 
   const dest = url.pathname + url.search;
   if (dest === location.pathname + location.search) return;

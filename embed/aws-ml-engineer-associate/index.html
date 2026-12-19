@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-shell="1" data-embed="aws-ml-engineer-associate" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS Certified Machine Learning Engineer Associate practice quiz | QuizBuffet</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://quizbuffet.com/aws-ml-engineer-associate/">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+  <style>
+    :root{--e-bg:#fff;--e-text:#1c1c1c;--e-mid:#4f4f4f;--e-line:#8a8a8a;--e-soft:#f3f3f1;--e-link:#0b57d0;--e-ok:#17602f;--e-okbg:#e9f5ec;--e-bad:#a11d1d;--e-badbg:#fbecec}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{display:flex;flex-direction:column;background:var(--e-bg);color:var(--e-text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    body{max-width:640px;margin:0 auto}
+    a{color:var(--e-link)}
+    .eb-top{display:flex;align-items:center;gap:.5rem;padding:.45rem .75rem;border-bottom:1px solid var(--e-line);font-size:.8rem;color:var(--e-mid)}
+    .eb-brand{font-weight:700;color:var(--e-text);text-decoration:none;white-space:nowrap}
+    .eb-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .eb-step{white-space:nowrap}
+    .eb-main{flex:1;overflow:auto;padding:.7rem .75rem}
+    .eb-q{margin:0 0 .65rem;font-weight:600;font-size:1rem}
+    .eb-q code,.eb-a code,.eb-exp code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--e-soft);padding:0 .2em;border-radius:3px}
+    .eb-ans{display:grid;gap:.4rem}
+    .eb-a{display:flex;gap:.5rem;align-items:flex-start;width:100%;min-height:44px;padding:.5rem .65rem;text-align:left;font:inherit;color:var(--e-text);background:var(--e-bg);border:1px solid var(--e-line);border-radius:8px;cursor:pointer}
+    .eb-a:hover:not(:disabled),.eb-a:focus-visible{border-color:var(--e-text);background:var(--e-soft)}
+    .eb-a:disabled{cursor:default}
+    .eb-a b{flex:none}
+    .eb-a.is-right{border:2px solid var(--e-ok);background:var(--e-okbg);color:var(--e-ok)}
+    .eb-a.is-wrong{border:2px solid var(--e-bad);background:var(--e-badbg);color:var(--e-bad)}
+    .eb-a.is-right *,.eb-a.is-wrong *{color:inherit}
+    .eb-verdict{margin:.7rem 0 .25rem;font-weight:700}
+    .eb-verdict.ok{color:var(--e-ok)}.eb-verdict.bad{color:var(--e-bad)}
+    .eb-exp{margin:0 0 .6rem;color:var(--e-text)}
+    .eb-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .eb-btn{min-height:44px;padding:.5rem 1rem;font:inherit;font-weight:700;color:var(--e-bg);background:var(--e-text);border:0;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+    .eb-link{min-height:44px;display:inline-flex;align-items:center;padding:0 .25rem;font:inherit;color:var(--e-link);background:none;border:0;text-decoration:underline;cursor:pointer}
+    .eb-report{font-size:.85rem;color:var(--e-mid)}
+    .eb-reasons{margin:.25rem 0 0;padding:.5rem .65rem;border:1px solid var(--e-line);border-radius:8px}
+    .eb-reasons p{margin:0 0 .25rem;font-size:.9rem}
+    .eb-score{font-size:1.25rem;font-weight:700;margin:.4rem 0 .8rem}
+    .eb-foot{padding:.4rem .75rem;border-top:1px solid var(--e-line);font-size:.85rem;text-align:center}
+    .eb-foot a{display:inline-block;padding:.35rem 0;font-weight:600}
+    :focus-visible{outline:2px solid var(--e-link);outline-offset:2px}
+  </style>
+  <script type="module" src="/js/embed/initEmbed.js"></script>
+</head>
+<body>
+  <div class="eb-top"><a class="eb-brand" href="/?utm_source=embed&amp;utm_medium=referral&amp;utm_campaign=embed_widget" target="_blank" rel="noopener">QuizBuffet</a><span class="eb-name">AWS Certified Machine Learning Engineer Associate</span><span class="eb-step" id="eb-step" aria-live="polite"></span></div>
+  <main class="eb-main" id="eb-main"><p>Loading the quiz...</p><noscript><p>This quiz needs JavaScript. Practice the full test free on QuizBuffet.</p></noscript></main>
+  <div class="eb-foot"><a id="eb-more" href="/aws-ml-engineer-associate/?utm_source=embed&amp;utm_medium=referral&amp;utm_campaign=embed_widget" target="_blank" rel="noopener">More practice questions at QuizBuffet</a></div>
+</body>
+</html>

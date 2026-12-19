@@ -48,7 +48,7 @@ export function roadmapTabCss() {
 #roadmap-tab .rmt-link:hover,#roadmap-tab .rmt-link:focus-visible,#roadmap-tab .rmt-all:hover,#roadmap-tab .rmt-all:focus-visible{text-shadow:none}
 .rmt-name{font-size:14px;font-weight:700;line-height:1.25}
 .rmt-count{flex:none;font-size:12px;color:var(--text-mid,#555)}
-.rmt-all{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--link,#06c);color:color-mix(in srgb,var(--link,#06c) 80%,var(--text,#333))}
+.rmt-all{display:inline-block;margin:10px 16px 0 0;font-size:14px;font-weight:700;color:var(--link,#06c);color:color-mix(in srgb,var(--link,#06c) 80%,var(--text,#333))}
 @media (prefers-reduced-motion:no-preference){
   .rmt-item{opacity:0;transform:translateX(-10px);transition:opacity .25s ease,transform .25s ease}
   .rmt-open .rmt-item{opacity:1;transform:none;transition-delay:calc(.12s + var(--i,0) * .03s)}}

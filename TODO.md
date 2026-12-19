@@ -149,13 +149,13 @@ Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hu
 
 ### M3. Contrast and small bugs found by the roadmap work
 - The "More from us" tab label's lower gradient stop measures about 4:1 for its white text, under AA 4.5:1 (cap it like the Roadmaps tab, oklch lightness .52).
-- `#seo-static a { color: #06c }` fails AA on dark themes on the other static pages (roadmap pages override it).
+- Fixed 2026-12-19: `#seo-static a` now uses `--link` mixed 20% toward `--text` (5.61:1 or better in all 14 variants; was 2.82:1 in terminal dark).
 - The promo drawer's max-height has no effect; only matters if its content grows.
-- The Security+ page requests `js/data/services/comptia-security-plus.js`, which does not exist (404 in the console).
-- Shared quiz styles under AA: `.next-btn` (white on gold, 2.58:1 in buffet dark; used by practice, Sudden Death and Quiz Party) and the `.answer-key` letters in some themes.
+- Fixed 2026-12-19: `js/data/services/comptia-security-plus.js` added (90 SY0-701 concepts). Still no concepts file (the cert page requests it and gets a 404, harmless): comptia-cloud-plus, comptia-itf-plus, comptia-cysa-plus, comptia-pentest-plus (no acronyms file either), comptia-a-plus-core-1, comptia-a-plus-core-2, comptia-network-plus, comptia-data-plus, cisco-ccna.
+- Fixed 2026-12-19: `.next-btn` (and `.not-found-btn`, `.fc-cta`, `.toefl-btn-main`, `.skip-link`) take `--btn-text` (white, or the theme `--bg` on the gold and neon buttons); amber dark and pink dark hovers go darker instead of lighter. `.answer-key` uses `--text-mid` mixed 25% toward `--text`. Lowest now 4.64:1 (pink dark Next), was 2.05:1.
 - Make it social online play: owner tested it on real phones on 2026-12-19 and it works. Still untested: the Metered TURN relay (off until the owner sends the app name and API key).
 - Long answers (some comptia-security-plus and ceh answers run 700 to 2,000 characters, some with em dashes) scroll in the game screen. Owner decision 2026-12-19: leave them as they are.
-- Phone: the left Roadmaps tab and right More from us tab cover the first letters of the mode pills, the save row and the home saved box at 390px. Fix the overlap.
+- Fixed 2026-12-19: below 760px `#mode-entry` and `#offline-save` get 18px side padding and `#home-saved` 18px side margin (below 800px), so the side tabs no longer cover them at 360, 390 and 430 px. Other page text still passes under the tabs while scrolling.
 
 ### M4. Texas DPS permit test
 - DL-7 (rev. January 2026) still says every vehicle is inspected yearly. The bank follows HB 3297 instead (no safety inspection for non-commercial vehicles since 2025-01-01, emissions test in 18 counties, $7.50 replacement fee). When DPS revises DL-7, recheck the vehicle domain (ids 145, 149, 164, 170, 174, 176, 182, 188, 194, 197, 202, 206, 207).

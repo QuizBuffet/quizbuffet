@@ -17,6 +17,7 @@ import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { initFloatingEmoji } from '../../components/floatingEmoji/floatingEmoji.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
 import { renderHomeSaved } from '../../offline/renderHomeSaved.js';
+import { renderHomeContinue } from '../../components/homeContinue/renderHomeContinue.js';
 
 export async function init() {
   setMeta(
@@ -48,6 +49,7 @@ export async function init() {
   renderHero(comingSoon, filter => searchHome(filter, list));
   initJumbotron();
   renderHomeSponsor();
+  renderHomeContinue();
   renderHomeSaved();
   renderFeatured(null, certifications);
   renderAd('ad-top');

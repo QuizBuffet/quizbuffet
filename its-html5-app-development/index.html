@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-html5-app-development/#sample-questions",
+      "name": "ITS HTML5 App Dev Sample Questions",
+      "url": "https://quizbuffet.com/its-html5-app-development/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist HTML5 Application Development"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A developer produces wireframes, a data model, and a page navigation map before writing any code. Which stage is this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Develop"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Deploy"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Maintain, since the plans will be revised throughout the app's life"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Design",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Design turns requirements into wireframes, architecture, and data models."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Adding `filter: grayscale(1)` to a container breaks a `position: fixed` child, which now scrolls with the container. Why?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Filters remove position: fixed from all children, so they scroll like static elements do"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Grayscale disables scrolling"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Fixed elements cannot be gray"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A filter other than none makes the element the containing block for fixed children",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Filtered ancestors become the reference box for fixed positioning."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Is `filter: grayscale(0.5);` the same as `filter: grayscale(50%);`?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "No, 0.5 means half a pixel"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "No, a number is invalid there"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "No, a bare number like 0.5 is read as 500 percent, a much stronger effect"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Yes, because filter functions accept a number or a percentage",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "0.5 and 50 percent are equivalent."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A field has `pattern=\"\\d{4}\"`. The user types 12345. Is it valid?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Yes, because the first four characters match"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Yes, because pattern only checks that digits are present"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "No, because a backslash sequence such as \\d is never allowed inside the pattern attribute"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "No, because pattern must match the entire value, and five digits is not four",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The browser anchors the pattern to the whole value."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which declaration makes a grid of rows: a 60px header row, a flexible middle row, and a 40px footer row?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`grid-template-rows: 60px, 1fr, 40px;`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`grid-template-columns: 60px 1fr 40px;`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`grid-rows: 60px auto 40px;`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "`grid-template-rows: 60px 1fr 40px;`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Rows are defined top to bottom."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Why do flex columns of different content lengths end up the same height by default?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The tallest column's content is copied to the others to even out their heights"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Flex items always share a fixed height of 100px"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Flex sets height: 100vh on items"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "align-items defaults to stretch, which stretches items to the line height",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "stretch fills the cross axis."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What happens when a class has no constructor?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The class cannot be instantiated"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A SyntaxError is thrown"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Instances get no properties at all, not even the ones from class fields"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A default one is used; in a subclass it passes all arguments to super",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "An empty or forwarding constructor is supplied."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which line is a valid class expression?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`const Shape = new class;`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`const Shape = { class area() { return 0; } };`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`const Shape = class() { area() { return 0; } };`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "`const Shape = class { area() { return 0; } };`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A class can be assigned like any value."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -351,8 +622,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist HTML5 Application Development</nav>
-      <h1>Certiport ITS HTML5 Application Development Practice Test and Practice Exam Questions (ITS HTML5 App Dev)</h1>
-      <p>Free Certiport ITS HTML5 Application Development practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS HTML5 App Dev exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>Certiport ITS HTML5 Application Development Practice Test and Practice Exam Questions (<span translate="no">ITS HTML5 App Dev</span>)</h1>
+      <p>Free Certiport ITS HTML5 Application Development practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS HTML5 App Dev</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) HTML5 Application Development certification shows you can build client applications with HTML5, CSS3, and JavaScript ES6. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Application Lifecycle Management (lifecycle stages, debugging, and testing), Graphics and Animation (canvas, SVG, transforms, transitions, keyframes, and CSS filters), Forms (datalist, fieldset, meter, output, and input validation), Layouts (content flow, responsive design, flexbox, and CSS grid), and JavaScript Coding (classes, data access with JSON and XML, events, JavaScript APIs, and application state).</p>
       <p><em>Five objective areas · Application Lifecycle Management, Graphics and Animation, Forms, Layouts, JavaScript Coding · HTML5, CSS3, and JavaScript ES6 · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS HTML5 App Dev Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/application-lifecycle-management/3">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/application-lifecycle-management/">1.0 Application Lifecycle Management</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A developer produces wireframes, a data model, and a page navigation map before writing any code. Which stage is this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Develop</li><li>B. Design</li><li>C. Deploy</li><li>D. Maintain, since the plans will be revised throughout the app&#39;s life</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Design</strong></p>
+          <p>Design turns requirements into wireframes, architecture, and data models.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/150">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/graphics-and-animation/">2.0 Graphics and Animation</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Adding `filter: grayscale(1)` to a container breaks a `position: fixed` child, which now scrolls with the container. Why?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Filters remove position: fixed from all children, so they scroll like static elements do</li><li>B. Grayscale disables scrolling</li><li>C. A filter other than none makes the element the containing block for fixed children</li><li>D. Fixed elements cannot be gray</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A filter other than none makes the element the containing block for fixed children</strong></p>
+          <p>Filtered ancestors become the reference box for fixed positioning.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/148">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/graphics-and-animation/">2.0 Graphics and Animation</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Is `filter: grayscale(0.5);` the same as `filter: grayscale(50%);`?</p>
+        
+        <ul class="seo-cq-choices"><li>A. No, 0.5 means half a pixel</li><li>B. No, a number is invalid there</li><li>C. No, a bare number like 0.5 is read as 500 percent, a much stronger effect</li><li>D. Yes, because filter functions accept a number or a percentage</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Yes, because filter functions accept a number or a percentage</strong></p>
+          <p>0.5 and 50 percent are equivalent.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/forms/178">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/forms/">3.0 Forms</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A field has `pattern=&quot;\d{4}&quot;`. The user types 12345. Is it valid?</p>
+        
+        <ul class="seo-cq-choices"><li>A. No, because pattern must match the entire value, and five digits is not four</li><li>B. Yes, because the first four characters match</li><li>C. Yes, because pattern only checks that digits are present</li><li>D. No, because a backslash sequence such as \d is never allowed inside the pattern attribute</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. No, because pattern must match the entire value, and five digits is not four</strong></p>
+          <p>The browser anchors the pattern to the whole value.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/293">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/layouts/">4.0 Layouts</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> Which declaration makes a grid of rows: a 60px header row, a flexible middle row, and a 40px footer row?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `grid-template-rows: 60px, 1fr, 40px;`</li><li>B. `grid-template-columns: 60px 1fr 40px;`</li><li>C. `grid-template-rows: 60px 1fr 40px;`</li><li>D. `grid-rows: 60px auto 40px;`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. `grid-template-rows: 60px 1fr 40px;`</strong></p>
+          <p>Rows are defined top to bottom.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/268">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/layouts/">4.0 Layouts</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Why do flex columns of different content lengths end up the same height by default?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The tallest column&#39;s content is copied to the others to even out their heights</li><li>B. align-items defaults to stretch, which stretches items to the line height</li><li>C. Flex items always share a fixed height of 100px</li><li>D. Flex sets height: 100vh on items</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. align-items defaults to stretch, which stretches items to the line height</strong></p>
+          <p>stretch fills the cross axis.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/340">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/javascript-coding/">5.0 JavaScript Coding</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> What happens when a class has no constructor?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The class cannot be instantiated</li><li>B. A SyntaxError is thrown</li><li>C. A default one is used; in a subclass it passes all arguments to super</li><li>D. Instances get no properties at all, not even the ones from class fields</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A default one is used; in a subclass it passes all arguments to super</strong></p>
+          <p>An empty or forwarding constructor is supplied.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/329">
+        <p class="seo-cq-dom"><a href="/its-html5-app-development/javascript-coding/">5.0 JavaScript Coding</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Which line is a valid class expression?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `const Shape = class { area() { return 0; } };`</li><li>B. `const Shape = new class;`</li><li>C. `const Shape = { class area() { return 0; } };`</li><li>D. `const Shape = class() { area() { return 0; } };`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. `const Shape = class { area() { return 0; } };`</strong></p>
+          <p>A class can be assigned like any value.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-html5-app-development/application-lifecycle-management/"><strong>1.0 Application Lifecycle Management</strong>, 50 questions (10% of exam)</a></li>
@@ -372,6 +725,45 @@
           <li><a href="/its-html5-app-development/layouts/"><strong>4.0 Layouts</strong>, 100 questions (20% of exam)</a></li>
           <li><a href="/its-html5-app-development/javascript-coding/"><strong>5.0 JavaScript Coding</strong>, 200 questions (40% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS HTML5 App Dev</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">HTML5</dt><dd>HyperText Markup Language, version 5</dd></div>
+        <div><dt translate="no">CSS3</dt><dd>Cascading Style Sheets, level 3 modules</dd></div>
+        <div><dt translate="no">ES6</dt><dd>ECMAScript 2015, the JavaScript edition that added classes, let/const, arrow functions, and modules</dd></div>
+        <div><dt translate="no">ALM</dt><dd>Application Lifecycle Management</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">DOM</dt><dd>Document Object Model</dd></div>
+        <div><dt translate="no">SVG</dt><dd>Scalable Vector Graphics</dd></div>
+        <div><dt translate="no">WOFF</dt><dd>Web Open Font Format</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">XML</dt><dd>Extensible Markup Language</dd></div>
+        <div><dt translate="no">AJAX</dt><dd>Asynchronous JavaScript and XML</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">URL</dt><dd>Uniform Resource Locator</dd></div>
+        <div><dt translate="no">RegEx</dt><dd>Regular expression, used by the pattern attribute</dd></div>
+        <div><dt translate="no">UI</dt><dd>User Interface</dd></div>
+        <div><dt translate="no">jQuery</dt><dd>A JavaScript library for DOM selection, events, and AJAX</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS HTML5 App Dev</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Lifecycle stages</dt><dd>Plan, design, develop, test, deploy, and maintain</dd></div>
+        <div><dt>Debugging and testing</dt><dd>Input validation errors, runtime errors, and breakpoints</dd></div>
+        <div><dt>Canvas</dt><dd>Drawing shapes, colors, and lines, plus translate, rotate, scale, and interactivity</dd></div>
+        <div><dt translate="no">SVG</dt><dd>Inline vs. referenced SVG, shapes, color, and filter effects</dd></div>
+        <div><dt>Transforms and animation</dt><dd>2-D and 3-D transforms, transitions, keyframes, shadows, gradients, and WOFF fonts</dd></div>
+        <div><dt>CSS filters</dt><dd>grayscale, blur, sepia, opacity, drop-shadow, and saturate</dd></div>
+        <div><dt>Form elements</dt><dd>datalist, fieldset, legend, meter, and output</dd></div>
+        <div><dt>Input validation</dt><dd>required, pattern, min/max, length, and input types</dd></div>
+        <div><dt>Content flow</dt><dd>Inline vs. block flow, float vs. absolute positioning, and overflow</dd></div>
+        <div><dt>Responsive design</dt><dd>Viewport, media queries, responsive images, picture, and background-size</dd></div>
+        <div><dt>Flexbox</dt><dd>flex-direction, flex-wrap, flex-flow, flex-basis, flex-grow, flex-shrink, order, and flex</dd></div>
+        <div><dt>CSS grid</dt><dd>Grid containers, items, templates, and gap</dd></div>
+        <div><dt>Classes</dt><dd>Instantiation, properties, methods, and inheritance with extends and super</dd></div>
+        <div><dt>Data access</dt><dd>fetch and XMLHttpRequest, JSON.parse and JSON.stringify, XML, and file load and save</dd></div>
+        <div><dt>Events</dt><dd>addEventListener, the Event object, gesture and touch events, bubbling, and capturing</dd></div>
+        <div><dt>JavaScript APIs</dt><dd>Geolocation, charting libraries, and jQuery</dd></div>
+        <div><dt>Application state</dt><dd>localStorage vs. sessionStorage and session vs. app state</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520HTML5%2520App%2520Dev%2520IT%2520Specialist%2520HTML5%2520Application%2520Development" rel="nofollow sponsored">IT Specialist HTML5 Application Development courses on Udemy</a></li>
@@ -380,7 +772,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist HTML5 Application Development practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS HTML5 App Dev objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS HTML5 App Dev</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +810,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS HTML5 App Dev questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS HTML5 App Dev</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS HTML5 Application Development exam?</h3>
           <p>Five objective areas: Application Lifecycle Management, Graphics and Animation, Forms, Layouts, and JavaScript Coding, all built on HTML5, CSS3, and JavaScript ES6.</p>
@@ -450,19 +842,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

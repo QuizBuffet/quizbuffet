@@ -3,6 +3,7 @@ export const cert = {
   name: 'AWS Certified Solutions Architect Associate',
   seoName: 'AWS Solutions Architect Associate',
   code: 'SAA-C03',
+  aliases: ['AWS SAA', 'SAA'],
   vendor: 'AWS',
   tagline: 'The most popular cloud certification for designing AWS workloads',
   about: 'AWS Certified Solutions Architect Associate (SAA-C03) validates the ability to design solutions on AWS that are secure, resilient, high-performing, and cost-optimized, based on the AWS Well-Architected Framework. Aimed at candidates with at least 1 year of hands-on experience designing cloud solutions on AWS.',

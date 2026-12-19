@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-java/#sample-questions",
+      "name": "ITS Java Sample Questions",
+      "url": "https://quizbuffet.com/its-java/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Java"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Two loops in one method each start with `for (int i = 0; ...)`. Does it compile?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "No; i is declared twice"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only if the second loop uses j"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only if i is also declared as a field of the class first"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Yes; the first i ends before the second is declared",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Each loop has its own i."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "`java T hi there` runs `for (String s : args) System.out.print(s.length());`. What is printed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`7`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`2 5`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`hithere`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "`25`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "hi has 2 characters and there has 5, printed with no separator."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does `System.out.println('a' + 'b' + \"\" + 'a' + 'b');` print?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`195195`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`ab195`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`abab`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "`195ab`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The first two chars add as ints (97 + 98); then the String forces joining."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does `l.add(\"a\"); l.add(\"c\"); l.add(1, \"b\"); System.out.println(l);` print for an empty ArrayList l?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Prints `[a, c, b]`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Prints `[b, a, c]`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Prints `[a, b]`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Prints `[a, b, c]`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "add(1, b) inserts at index 1 and shifts c right."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does `int x = 0; if (x == 0) x++; if (x == 1) x += 10; System.out.println(x);` print?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`10` is printed"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`0` is printed"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`1` is printed"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "`11` is printed",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The two ifs are separate, so both run in turn."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Given `class Address { String city; }` and `class Person { Address home; }`, what happens with `new Person().home.city = \"Rome\";`?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Compile error: home is not initialized before use"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A new Address is created automatically"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "city is set to Rome"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A NullPointerException is thrown at .city",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "home is null, so .city has no object."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Given `static void m(int x) { System.out.print(\"int\"); }` and `static void m(Object x) { System.out.print(\"Object\"); }`, what does `m(Integer.valueOf(5));` print?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Printed: `5`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Printed: `int`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Nothing; int and Object tie"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Printed: `Object`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Integer is an Object, a match found before unboxing is tried."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "javac reports `class Invoice is public, should be declared in a file named Invoice.java`. What is the fix?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Remove all imports"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Add a semicolon after the class"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Add a main method"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Rename the file to Invoice.java",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The file name must match the public class."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Java</nav>
       <h1>Certiport ITS Java Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Java practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Java exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Java practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Java</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Java certification shows you can write, debug, and maintain well-formed, well-documented Java code. It targets students and entry-level developers working with Java SE 6 or later, and Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Java Fundamentals (main, console input and output with Scanner, variable scope, and Javadoc comments), Data Types, Variables, and Expressions (primitives and wrappers, strings, arrays and collections, casting and parsing, and operator precedence), Flow Control (branching and loops), Object-Oriented Programming (classes, constructors, access modifiers, static members, overloading, and inheritance), and Code Compilation and Debugging (syntax, logic, and runtime errors, stack traces, and exception handling).</p>
       <p><em>Five objective areas · Java Fundamentals, Data Types, Variables, and Expressions, Flow Control, Object-Oriented Programming, Code Compilation and Debugging · Java SE 6 or later · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Java Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/50">
+        <p class="seo-cq-dom"><a href="/its-java/java-fundamentals/">1.0 Java Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Two loops in one method each start with `for (int i = 0; ...)`. Does it compile?</p>
+        
+        <ul class="seo-cq-choices"><li>A. No; i is declared twice</li><li>B. Only if the second loop uses j</li><li>C. Yes; the first i ends before the second is declared</li><li>D. Only if i is also declared as a field of the class first</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Yes; the first i ends before the second is declared</strong></p>
+          <p>Each loop has its own i.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/14">
+        <p class="seo-cq-dom"><a href="/its-java/java-fundamentals/">1.0 Java Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> `java T hi there` runs `for (String s : args) System.out.print(s.length());`. What is printed?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `7`</li><li>B. `2 5`</li><li>C. `25`</li><li>D. `hithere`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. `25`</strong></p>
+          <p>hi has 2 characters and there has 5, printed with no separator.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/135">
+        <p class="seo-cq-dom"><a href="/its-java/data-types-variables-expressions/">2.0 Data Types, Variables, and Expressions</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> What does `System.out.println(&#39;a&#39; + &#39;b&#39; + &quot;&quot; + &#39;a&#39; + &#39;b&#39;);` print?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `195ab`</li><li>B. `195195`</li><li>C. `ab195`</li><li>D. `abab`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. `195ab`</strong></p>
+          <p>The first two chars add as ints (97 + 98); then the String forces joining.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/156">
+        <p class="seo-cq-dom"><a href="/its-java/data-types-variables-expressions/">2.0 Data Types, Variables, and Expressions</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> What does `l.add(&quot;a&quot;); l.add(&quot;c&quot;); l.add(1, &quot;b&quot;); System.out.println(l);` print for an empty ArrayList l?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Prints `[a, c, b]`</li><li>B. Prints `[b, a, c]`</li><li>C. Prints `[a, b, c]`</li><li>D. Prints `[a, b]`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Prints `[a, b, c]`</strong></p>
+          <p>add(1, b) inserts at index 1 and shifts c right.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/flow-control/260">
+        <p class="seo-cq-dom"><a href="/its-java/flow-control/">3.0 Flow Control Implementation</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What does `int x = 0; if (x == 0) x++; if (x == 1) x += 10; System.out.println(x);` print?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `10` is printed</li><li>B. `11` is printed</li><li>C. `0` is printed</li><li>D. `1` is printed</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. `11` is printed</strong></p>
+          <p>The two ifs are separate, so both run in turn.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/425">
+        <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Given `class Address { String city; }` and `class Person { Address home; }`, what happens with `new Person().home.city = &quot;Rome&quot;;`?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Compile error: home is not initialized before use</li><li>B. A new Address is created automatically</li><li>C. A NullPointerException is thrown at .city</li><li>D. city is set to Rome</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A NullPointerException is thrown at .city</strong></p>
+          <p>home is null, so .city has no object.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/394">
+        <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Given `static void m(int x) { System.out.print(&quot;int&quot;); }` and `static void m(Object x) { System.out.print(&quot;Object&quot;); }`, what does `m(Integer.valueOf(5));` print?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Printed: `Object`</li><li>B. Printed: `5`</li><li>C. Printed: `int`</li><li>D. Nothing; int and Object tie</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Printed: `Object`</strong></p>
+          <p>Integer is an Object, a match found before unboxing is tried.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-java/compilation-and-debugging/461">
+        <p class="seo-cq-dom"><a href="/its-java/compilation-and-debugging/">5.0 Code Compilation and Debugging</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> javac reports `class Invoice is public, should be declared in a file named Invoice.java`. What is the fix?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Remove all imports</li><li>B. Add a semicolon after the class</li><li>C. Add a main method</li><li>D. Rename the file to Invoice.java</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Rename the file to Invoice.java</strong></p>
+          <p>The file name must match the public class.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-java/java-fundamentals/"><strong>1.0 Java Fundamentals</strong>, 80 questions (16% of exam)</a></li>
@@ -372,6 +725,40 @@
           <li><a href="/its-java/object-oriented-programming/"><strong>4.0 Object-Oriented Programming</strong>, 130 questions (26% of exam)</a></li>
           <li><a href="/its-java/compilation-and-debugging/"><strong>5.0 Code Compilation and Debugging</strong>, 70 questions (14% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Java</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ITS</dt><dd>Information Technology Specialist (Certiport certification program)</dd></div>
+        <div><dt translate="no">JDK</dt><dd>Java Development Kit: compiler, tools, and runtime for building Java programs</dd></div>
+        <div><dt translate="no">JRE</dt><dd>Java Runtime Environment: what runs compiled Java programs</dd></div>
+        <div><dt translate="no">JVM</dt><dd>Java Virtual Machine: executes Java bytecode</dd></div>
+        <div><dt translate="no">SE</dt><dd>Standard Edition (Java SE)</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">IDE</dt><dd>Integrated Development Environment</dd></div>
+        <div><dt translate="no">OOP</dt><dd>Object-Oriented Programming</dd></div>
+        <div><dt translate="no">javac</dt><dd>The Java compiler command</dd></div>
+        <div><dt translate="no">NPE</dt><dd>NullPointerException</dd></div>
+        <div><dt translate="no">IEEE 754</dt><dd>Floating-point standard behind float and double</dd></div>
+        <div><dt translate="no">LIFO</dt><dd>Last In, First Out (how a Stack works)</dd></div>
+        <div><dt translate="no">FIFO</dt><dd>First In, First Out</dd></div>
+        <div><dt translate="no">AI</dt><dd>Artificial Intelligence (generative AI as a debugging aid)</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Java</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>main Method</dt><dd>public static void main(String[] args), command-line arguments, and creating your own objects</dd></div>
+        <div><dt>Console I/O</dt><dd>System.out.print, println, printf, and reading input with Scanner</dd></div>
+        <div><dt>Variable Scope</dt><dd>Block, method, and class scope, shadowing, and local variable rules</dd></div>
+        <div><dt>Comments and Javadoc</dt><dd>Line, block, and Javadoc comments, and tags such as @param and @return</dd></div>
+        <div><dt>Primitive Types</dt><dd>byte, short, int, long, float, double, char, boolean, precision loss, and wrapper classes</dd></div>
+        <div><dt>Strings</dt><dd>Immutability, equals versus ==, concatenation, String methods, and String.format</dd></div>
+        <div><dt>Arrays and Collections</dt><dd>One- and two-dimensional arrays, ArrayList, Vector, Stack, LinkedList, and HashSet</dd></div>
+        <div><dt>Casting and Parsing</dt><dd>Widening and narrowing casts, autoboxing, Integer.parseInt, and String.valueOf</dd></div>
+        <div><dt>Operators</dt><dd>Arithmetic, integer division, modulus, compound assignment, increment, and precedence</dd></div>
+        <div><dt>Branching</dt><dd>if, else if, switch, fall-through, short-circuit logic, and nesting</dd></div>
+        <div><dt>Loops</dt><dd>while, do while, for, enhanced for, break, continue, and nested loops</dd></div>
+        <div><dt>Classes and Objects</dt><dd>Constructors, overloading, this, inheritance, overriding, and null references</dd></div>
+        <div><dt>Access and Static</dt><dd>private, protected, public, static fields and methods, static final constants, and encapsulation</dd></div>
+        <div><dt>Debugging and Exceptions</dt><dd>Syntax, logic, and runtime errors, stack traces, try, catch, finally, and exception types</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Java%2520IT%2520Specialist%2520Java" rel="nofollow sponsored">IT Specialist Java courses on Udemy</a></li>
@@ -380,7 +767,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Java practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Java objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Java</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +805,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Java questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Java</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Java exam?</h3>
           <p>Five objective areas: Java Fundamentals, Data Types, Variables, and Expressions, Flow Control Implementation, Object-Oriented Programming, and Code Compilation and Debugging.</p>
@@ -450,19 +837,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

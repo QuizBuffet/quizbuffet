@@ -48,7 +48,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 12
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "comptia-itf-plus",
@@ -87,7 +88,12 @@ export const certifications = [
         "name": "Security",
         "weight": 20
       }
-    ]
+    ],
+    "aliases": [
+      "ITF",
+      "IT Fundamentals"
+    ],
+    "pace": 48
   },
   {
     "slug": "comptia-cysa-plus-cs0-004",
@@ -116,7 +122,12 @@ export const certifications = [
         "name": "Reporting and Communication",
         "weight": 16
       }
-    ]
+    ],
+    "aliases": [
+      "CySA",
+      "Cybersecurity Analyst"
+    ],
+    "pace": 116
   },
   {
     "slug": "comptia-cysa-plus",
@@ -145,6 +156,10 @@ export const certifications = [
         "name": "Reporting and Communication",
         "weight": 17
       }
+    ],
+    "aliases": [
+      "CySA",
+      "Cybersecurity Analyst"
     ]
   },
   {
@@ -179,7 +194,12 @@ export const certifications = [
         "name": "Post-exploitation and Lateral Movement",
         "weight": 14
       }
-    ]
+    ],
+    "aliases": [
+      "PenTest",
+      "Pen Test Plus"
+    ],
+    "pace": 110
   },
   {
     "slug": "comptia-a-plus-core-1",
@@ -213,7 +233,12 @@ export const certifications = [
         "name": "Hardware and Network Troubleshooting",
         "weight": 29
       }
-    ]
+    ],
+    "aliases": [
+      "A+",
+      "A Plus"
+    ],
+    "pace": 60
   },
   {
     "slug": "comptia-a-plus-core-2",
@@ -242,7 +267,12 @@ export const certifications = [
         "name": "Operational Procedures",
         "weight": 21
       }
-    ]
+    ],
+    "aliases": [
+      "A+",
+      "A Plus"
+    ],
+    "pace": 60
   },
   {
     "slug": "comptia-network-plus",
@@ -281,7 +311,12 @@ export const certifications = [
         "number": "5.0",
         "weight": 24
       }
-    ]
+    ],
+    "aliases": [
+      "Net+",
+      "Network Plus"
+    ],
+    "pace": 60
   },
   {
     "slug": "comptia-security-plus",
@@ -320,7 +355,12 @@ export const certifications = [
         "number": "5.0",
         "weight": 20
       }
-    ]
+    ],
+    "aliases": [
+      "Sec+",
+      "Security Plus"
+    ],
+    "pace": 60
   },
   {
     "slug": "comptia-data-plus",
@@ -354,7 +394,8 @@ export const certifications = [
         "name": "Data Governance",
         "weight": 14
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "cisco-ccna",
@@ -399,7 +440,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 10
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "aws-cloud-practitioner",
@@ -432,7 +474,13 @@ export const certifications = [
         "number": "4.0",
         "weight": 12
       }
-    ]
+    ],
+    "aliases": [
+      "AWS CP",
+      "CCP",
+      "Cloud Practitioner"
+    ],
+    "pace": 83
   },
   {
     "slug": "aws-solutions-architect-associate",
@@ -465,7 +513,12 @@ export const certifications = [
         "number": "4.0",
         "weight": 20
       }
-    ]
+    ],
+    "aliases": [
+      "AWS SAA",
+      "SAA"
+    ],
+    "pace": 120
   },
   {
     "slug": "aws-ai-practitioner",
@@ -504,7 +557,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 14
       }
-    ]
+    ],
+    "pace": 83
   },
   {
     "slug": "aws-ml-engineer-associate",
@@ -537,7 +591,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 24
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "aws-genai-developer-professional",
@@ -576,7 +631,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 11
       }
-    ]
+    ],
+    "pace": 144
   },
   {
     "slug": "aws-cloudops-engineer-associate",
@@ -615,7 +671,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 18
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "aws-data-engineer-associate",
@@ -648,7 +705,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 18
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "aws-developer-associate",
@@ -681,7 +739,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 18
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "aws-devops-engineer-professional",
@@ -726,7 +785,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 17
       }
-    ]
+    ],
+    "pace": 144
   },
   {
     "slug": "aws-security-specialty",
@@ -771,7 +831,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 14
       }
-    ]
+    ],
+    "pace": 157
   },
   {
     "slug": "aws-advanced-networking-specialty",
@@ -804,7 +865,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 24
       }
-    ]
+    ],
+    "pace": 157
   },
   {
     "slug": "aws-solutions-architect-professional",
@@ -837,7 +899,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 20
       }
-    ]
+    ],
+    "pace": 144
   },
   {
     "slug": "microsoft-az-900",
@@ -864,7 +927,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 36
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "microsoft-az-104",
@@ -903,7 +967,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 19
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "microsoft-ab-900",
@@ -1062,7 +1127,11 @@ export const certifications = [
         "number": "8.0",
         "weight": 10
       }
-    ]
+    ],
+    "aliases": [
+      "CISSP"
+    ],
+    "pace": 72
   },
   {
     "slug": "itil-foundation",
@@ -1113,7 +1182,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 42
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "osha-10-construction",
@@ -1341,6 +1411,10 @@ export const certifications = [
         "number": "7.0",
         "weight": 9
       }
+    ],
+    "aliases": [
+      "Commercial Driver License",
+      "CDL test"
     ]
   },
   {
@@ -1406,7 +1480,12 @@ export const certifications = [
         "weight": 9
       }
     ],
-    "bankWeights": true
+    "bankWeights": true,
+    "aliases": [
+      "CA permit",
+      "California driving test",
+      "learner permit"
+    ]
   },
   {
     "slug": "california-dmv-permit-test-es",
@@ -1672,7 +1751,12 @@ export const certifications = [
         "weight": 12
       }
     ],
-    "bankWeights": true
+    "bankWeights": true,
+    "aliases": [
+      "TX permit",
+      "Texas driving test",
+      "learner permit"
+    ]
   },
   {
     "slug": "asvab",
@@ -1915,7 +1999,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 18
       }
-    ]
+    ],
+    "pace": 95
   },
   {
     "slug": "faa-part-107",
@@ -1978,7 +2063,12 @@ export const certifications = [
         "number": "9.0",
         "weight": 11
       }
-    ]
+    ],
+    "aliases": [
+      "drone license",
+      "drone pilot"
+    ],
+    "pace": 120
   },
   {
     "slug": "faa-airframe-powerplant",
@@ -2076,7 +2166,8 @@ export const certifications = [
         "number": "10.0",
         "weight": 3
       }
-    ]
+    ],
+    "pace": 150
   },
   {
     "slug": "personal-trainer-nasm",
@@ -2121,7 +2212,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 11
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "cpr-aed",
@@ -2354,7 +2446,12 @@ export const certifications = [
         "number": "8.0",
         "weight": 14
       }
-    ]
+    ],
+    "aliases": [
+      "NCLEX",
+      "RN exam"
+    ],
+    "pace": 120
   },
   {
     "slug": "nclex-rn-fr",
@@ -2413,7 +2510,8 @@ export const certifications = [
         "weight": 14
       }
     ],
-    "lang": "fr"
+    "lang": "fr",
+    "pace": 120
   },
   {
     "slug": "cosmetology-license",
@@ -2506,7 +2604,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 14
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "barber-no-chemical",
@@ -2539,7 +2638,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 18
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "tattoo-license",
@@ -2618,7 +2718,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 15
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "esthetics-combined-practice",
@@ -2640,7 +2741,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ]
+    ],
+    "pace": 77
   },
   {
     "slug": "esthetics-advanced-practice",
@@ -2662,7 +2764,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 70
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "cosmetology-instructor-license",
@@ -2690,7 +2793,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 34
       }
-    ]
+    ],
+    "pace": 64
   },
   {
     "slug": "hair-removal-license",
@@ -2961,7 +3065,8 @@ export const certifications = [
         "number": "9.0",
         "weight": 5
       }
-    ]
+    ],
+    "pace": 115
   },
   {
     "slug": "comptia-project-plus",
@@ -2990,7 +3095,8 @@ export const certifications = [
         "name": "Basics of IT and Governance",
         "weight": 21
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "pmp",
@@ -3018,7 +3124,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 26
       }
-    ]
+    ],
+    "pace": 80
   },
   {
     "slug": "capm",
@@ -3052,7 +3159,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 27
       }
-    ]
+    ],
+    "pace": 72
   },
   {
     "slug": "scrum-master-psm",
@@ -3080,7 +3188,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 20
       }
-    ]
+    ],
+    "pace": 45
   },
   {
     "slug": "six-sigma-green-belt",
@@ -3126,7 +3235,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 15
       }
-    ]
+    ],
+    "pace": 141
   },
   {
     "slug": "six-sigma-black-belt",
@@ -3190,7 +3300,8 @@ export const certifications = [
         "number": "9.0",
         "weight": 4
       }
-    ]
+    ],
+    "pace": 94
   },
   {
     "slug": "six-sigma-yellow-belt",
@@ -3230,7 +3341,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 17
       }
-    ]
+    ],
+    "pace": 92
   },
   {
     "slug": "six-sigma-white-belt",
@@ -3264,7 +3376,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 37
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "its-html-css",
@@ -4060,7 +4173,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 15
       }
-    ]
+    ],
+    "pace": 108
   },
   {
     "slug": "nextgen-bar-exam",
@@ -4200,7 +4314,8 @@ export const certifications = [
         "number": "12.0",
         "weight": 5
       }
-    ]
+    ],
+    "pace": 120
   },
   {
     "slug": "medical-billing-coding",
@@ -4240,7 +4355,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 10
       }
-    ]
+    ],
+    "pace": 135
   },
   {
     "slug": "agriscience-foundations",
@@ -5237,7 +5353,11 @@ export const certifications = [
       }
     ],
     "country": "US",
-    "bankWeights": true
+    "bankWeights": true,
+    "aliases": [
+      "civics test",
+      "naturalization test"
+    ]
   },
   {
     "slug": "ear-piercing-license",
@@ -5259,7 +5379,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ]
+    ],
+    "pace": 60
   },
   {
     "slug": "body-piercing-license",
@@ -5281,7 +5402,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "eyelash-eyebrow-technician",
@@ -5303,7 +5425,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "blow-dry-styling",
@@ -5325,7 +5448,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 65
       }
-    ]
+    ],
+    "pace": 90
   },
   {
     "slug": "natural-hair-styling",
@@ -5347,7 +5471,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 55
       }
-    ]
+    ],
+    "pace": 64
   },
   {
     "slug": "permanent-makeup-license",
@@ -5369,7 +5494,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 55
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "electrology",
@@ -5391,7 +5517,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 55
       }
-    ]
+    ],
+    "pace": 64
   },
   {
     "slug": "barber-styling",
@@ -5425,7 +5552,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 15
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "hair-design",
@@ -5447,7 +5575,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 55
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "nail-technology",
@@ -5505,7 +5634,8 @@ export const certifications = [
         "number": "8.0",
         "weight": 4
       }
-    ]
+    ],
+    "pace": 49
   },
   {
     "slug": "esthetician-license",
@@ -5527,6 +5657,7 @@ export const certifications = [
         "number": "2.0",
         "weight": 45
       }
-    ]
+    ],
+    "pace": 49
   }
 ];

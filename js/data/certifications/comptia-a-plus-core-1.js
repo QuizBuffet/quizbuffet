@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-a-plus-core-1',
   name: 'CompTIA A+ Core 1',
   code: '220-1201',
+  aliases: ['A+', 'A Plus'],
   vendor: 'CompTIA',
   tagline: 'Hardware, networking, and troubleshooting for IT support technicians',
   about: 'A+ Core 1 (220-1201) is the first of two exams required for the CompTIA A+ certification. It covers mobile devices, networking, hardware, virtualization, cloud computing, and hardware troubleshooting.',

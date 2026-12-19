@@ -3,6 +3,7 @@ import { toggleFlag } from '../../storage/toggleFlag.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
+import { orderedAnswers } from './orderedAnswers.js';
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,7 +13,9 @@ function codeBlock(code, ref) {
   return code ? `<pre class="q-code"${ref}>${escapeHtml(code)}</pre>` : '';
 }
 
-export function renderQuestion(question, onAnswer, storageKey) {
+// order: answer ids in display order (practice shuffles them, see choiceOrder.js); omitted means
+// the written order. Letters on screen follow the position; data-id stays the answer's own id.
+export function renderQuestion(question, onAnswer, storageKey, order) {
   const diff = question.difficulty || '';
   const diffLabel   = ['easy', 'medium', 'medium-hard', 'hard'].includes(diff) ? t(`difficulty.${diff}`) : diff;
   const badge       = diff ? `<span class="badge-difficulty badge-${diff}">${diffLabel}</span>` : '';
@@ -32,10 +35,10 @@ export function renderQuestion(question, onAnswer, storageKey) {
     <p class="question-text"${ref}>${formatQuizText(question.text)}</p>
     ${codeBlock(question.code, ref)}`;
 
-  document.getElementById('answers').innerHTML = question.answers
-    .map(a => `<button class="answer-btn" data-id="${a.id}"${ref} aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: escapeHtml(a.text) })}">
-      <span>${a.id.toUpperCase()}. ${formatQuizText(a.text)}${a.code ? `<pre class="q-code q-code-answer">${escapeHtml(a.code)}</pre>` : ''}</span>
-      <kbd class="answer-key">${a.id.toUpperCase()}</kbd>
+  document.getElementById('answers').innerHTML = orderedAnswers(question, order)
+    .map(a => `<button class="answer-btn" data-id="${a.id}" data-letter="${a.letter}"${ref} aria-label="${t('quiz.answerAria', { letter: a.letter, text: escapeHtml(a.text) })}">
+      <span><span translate="no">${a.letter}. </span>${formatQuizText(a.text)}${a.code ? `<pre class="q-code q-code-answer">${escapeHtml(a.code)}</pre>` : ''}</span>
+      <kbd class="answer-key" translate="no">${a.letter}</kbd>
     </button>`)
     .join('');
 

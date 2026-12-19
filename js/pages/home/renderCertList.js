@@ -3,7 +3,7 @@ import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/lo
 import { attachCertPreview } from '../../components/certPreview/certPreview.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCategory.js';
-import { certMatches } from '../../utils/certMatches.js';
+import { rankCerts } from '../../utils/search/rankCerts.js';
 import { flagHTML } from '../../components/flag/flagHTML.js';
 import { t } from '../../i18n/t.js';
 
@@ -193,7 +193,9 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   if (!el) return;
 
   const f = filter.trim().toLowerCase();
-  const matches = c => certMatches(c, f);
+  // One ranking over live and coming soon together, so typo-only hits drop out when anything matches outright.
+  const hit = f ? new Set(rankCerts([...live, ...comingSoon], f)) : null;
+  const matches = c => hit.has(c);
 
   const liveSorted = [...live].sort((a, b) => a.name.localeCompare(b.name));
   const liveFiltered = f ? liveSorted.filter(matches) : liveSorted;

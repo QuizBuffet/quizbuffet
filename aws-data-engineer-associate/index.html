@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -237,6 +237,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-data-engineer-associate/#sample-questions",
+      "name": "DEA-C01 Sample Questions",
+      "url": "https://quizbuffet.com/aws-data-engineer-associate/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified Data Engineer Associate"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Kinesis-triggered Lambda function needs higher throughput per shard. Which setting can help?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon EventBridge"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "AWS IAM"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Amazon CloudWatch Logs"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Parallelization factor on the event source mapping",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Parallelization factor increases concurrent processing per shard while preserving ordering at the partition-key level where applicable. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A pipeline must consume an API without overwhelming the source service. Which design should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "AWS PrivateLink"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Amazon MemoryDB for Redis"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "AWS CloudFormation"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Client-side throttling that stays within the provider's rate limits",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Client-side throttling controls request volume so the pipeline honors source API limits and avoids repeated failures. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A PostgreSQL application stores embeddings and needs approximate nearest neighbor search with HNSW. Which AWS database option fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon MSK"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Apache Avro"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Apache Iceberg"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Amazon Aurora PostgreSQL with a supported vector index extension",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Aurora PostgreSQL can support vector search patterns with appropriate extensions and HNSW-style indexing for embedding similarity use cases. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data engineer needs to discover partitions and schema for daily S3 folders. Which tool is appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "S3 Versioning"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Amazon Redshift Spectrum"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Amazon Kinesis Data Streams"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "AWS Glue crawler over the S3 path",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A Glue crawler can scan the S3 folder structure, infer partitions, and update the Data Catalog. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A query must summarize counts by customer segment and day. Which SQL clause is central?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon Redshift"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Amazon SageMaker Data Wrangler"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Amazon Managed Service for Apache Flink"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "GROUP BY customer segment and day",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "GROUP BY produces summaries at the selected segment and day grain. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data engineer needs a quick estimate of error rate in a massive dataset without scanning every row. Which technique applies?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "AWS Backup"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "AWS Transfer Family"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Amazon Q"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Random sampling",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Random sampling selects a subset of records to estimate quality characteristics without processing the entire dataset. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A non-secret pipeline configuration value such as environment name must be stored centrally. What is appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "S3 Access Points"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "S3 Lifecycle policies"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "IAM Access Analyzer"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Systems Manager Parameter Store String parameter",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A standard Parameter Store String parameter is suitable for centralized non-secret configuration values. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A CloudFormation stack deploys a data pipeline and needs permission to create Glue jobs and roles. What should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon Inspector"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "AWS Backup"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "IAM Access Analyzer"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "A CloudFormation service role with scoped deployment permissions",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A CloudFormation service role lets the stack perform approved resource actions while keeping deployment permissions controlled. This is the correct answer."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,8 +623,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Data Engineer Associate</nav>
-      <h1>AWS Data Engineer Associate Practice Test and Practice Exam Questions (DEA-C01)</h1>
-      <p>Free AWS Data Engineer Associate practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real DEA-C01 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS Data Engineer Associate Practice Test and Practice Exam Questions (<span translate="no">DEA-C01</span>)</h1>
+      <p>Free AWS Data Engineer Associate practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">DEA-C01</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Data Engineer Associate (DEA-C01) validates the ability to implement data pipelines and to monitor, troubleshoot, and optimize cost and performance issues. It covers data ingestion and transformation, data store choice and management, data cataloging and schema evolution, pipeline orchestration and automation, programming concepts, data quality and analysis, and data security, governance, and privacy on AWS.</p>
       <p><em>65 questions (50 scored + 15 unscored) · 130 minutes · Multiple-choice and multiple-response · Pass score 720/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -371,6 +642,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-data-engineer-associate/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">DEA-C01 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/134">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-ingestion-and-transformation/">1.0 Data Ingestion and Transformation</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A Kinesis-triggered Lambda function needs higher throughput per shard. Which setting can help?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon EventBridge</li><li>B. Parallelization factor on the event source mapping</li><li>C. AWS IAM</li><li>D. Amazon CloudWatch Logs</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Parallelization factor on the event source mapping</strong></p>
+          <p>Parallelization factor increases concurrent processing per shard while preserving ordering at the partition-key level where applicable. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/20">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-ingestion-and-transformation/">1.0 Data Ingestion and Transformation</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A pipeline must consume an API without overwhelming the source service. Which design should be used?</p>
+        
+        <ul class="seo-cq-choices"><li>A. AWS PrivateLink</li><li>B. Amazon MemoryDB for Redis</li><li>C. AWS CloudFormation</li><li>D. Client-side throttling that stays within the provider&#39;s rate limits</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Client-side throttling that stays within the provider&#39;s rate limits</strong></p>
+          <p>Client-side throttling controls request volume so the pipeline honors source API limits and avoids repeated failures. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/181">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A PostgreSQL application stores embeddings and needs approximate nearest neighbor search with HNSW. Which AWS database option fits?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon MSK</li><li>B. Apache Avro</li><li>C. Amazon Aurora PostgreSQL with a supported vector index extension</li><li>D. Apache Iceberg</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Amazon Aurora PostgreSQL with a supported vector index extension</strong></p>
+          <p>Aurora PostgreSQL can support vector search patterns with appropriate extensions and HNSW-style indexing for embedding similarity use cases. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/223">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A data engineer needs to discover partitions and schema for daily S3 folders. Which tool is appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. AWS Glue crawler over the S3 path</li><li>B. S3 Versioning</li><li>C. Amazon Redshift Spectrum</li><li>D. Amazon Kinesis Data Streams</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. AWS Glue crawler over the S3 path</strong></p>
+          <p>A Glue crawler can scan the S3 folder structure, infer partitions, and update the Data Catalog. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/360">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A query must summarize counts by customer segment and day. Which SQL clause is central?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon Redshift</li><li>B. Amazon SageMaker Data Wrangler</li><li>C. Amazon Managed Service for Apache Flink</li><li>D. GROUP BY customer segment and day</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. GROUP BY customer segment and day</strong></p>
+          <p>GROUP BY produces summaries at the selected segment and day grain. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/403">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A data engineer needs a quick estimate of error rate in a massive dataset without scanning every row. Which technique applies?</p>
+        
+        <ul class="seo-cq-choices"><li>A. AWS Backup</li><li>B. AWS Transfer Family</li><li>C. Random sampling</li><li>D. Amazon Q</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Random sampling</strong></p>
+          <p>Random sampling selects a subset of records to estimate quality characteristics without processing the entire dataset. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/439">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-security-and-governance/">4.0 Data Security and Governance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A non-secret pipeline configuration value such as environment name must be stored centrally. What is appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Systems Manager Parameter Store String parameter</li><li>B. S3 Access Points</li><li>C. S3 Lifecycle policies</li><li>D. IAM Access Analyzer</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Systems Manager Parameter Store String parameter</strong></p>
+          <p>A standard Parameter Store String parameter is suitable for centralized non-secret configuration values. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/424">
+        <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-security-and-governance/">4.0 Data Security and Governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A CloudFormation stack deploys a data pipeline and needs permission to create Glue jobs and roles. What should be used?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon Inspector</li><li>B. A CloudFormation service role with scoped deployment permissions</li><li>C. AWS Backup</li><li>D. IAM Access Analyzer</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. A CloudFormation service role with scoped deployment permissions</strong></p>
+          <p>A CloudFormation service role lets the stack perform approved resource actions while keeping deployment permissions controlled. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-data-engineer-associate/data-ingestion-and-transformation/"><strong>1.0 Data Ingestion and Transformation</strong>, 170 questions (34% of exam)</a></li>
@@ -378,6 +731,182 @@
           <li><a href="/aws-data-engineer-associate/data-operations-and-support/"><strong>3.0 Data Operations and Support</strong>, 110 questions (22% of exam)</a></li>
           <li><a href="/aws-data-engineer-associate/data-security-and-governance/"><strong>4.0 Data Security and Governance</strong>, 90 questions (18% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">DEA-C01</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">AWS</dt><dd>Amazon Web Services</dd></div>
+        <div><dt translate="no">CDK</dt><dd>Cloud Development Kit</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration / Continuous Delivery</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command Line Interface</dd></div>
+        <div><dt translate="no">CSV</dt><dd>Comma-Separated Values</dd></div>
+        <div><dt translate="no">DAX</dt><dd>DynamoDB Accelerator</dd></div>
+        <div><dt translate="no">DDL</dt><dd>Data Definition Language</dd></div>
+        <div><dt translate="no">DML</dt><dd>Data Manipulation Language</dd></div>
+        <div><dt translate="no">DMS</dt><dd>Database Migration Service</dd></div>
+        <div><dt translate="no">DPU</dt><dd>Data Processing Unit (AWS Glue)</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">ECR</dt><dd>Elastic Container Registry</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">EMR</dt><dd>Elastic MapReduce</dd></div>
+        <div><dt translate="no">ETL</dt><dd>Extract, Transform, Load</dd></div>
+        <div><dt translate="no">ELT</dt><dd>Extract, Load, Transform</dd></div>
+        <div><dt translate="no">HNSW</dt><dd>Hierarchical Navigable Small Worlds (vector index)</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IVF</dt><dd>Inverted File index (vector index)</dd></div>
+        <div><dt translate="no">JDBC</dt><dd>Java Database Connectivity</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">LLM</dt><dd>Large Language Model</dd></div>
+        <div><dt translate="no">MSK</dt><dd>Managed Streaming for Apache Kafka</dd></div>
+        <div><dt translate="no">MWAA</dt><dd>Managed Workflows for Apache Airflow</dd></div>
+        <div><dt translate="no">NoSQL</dt><dd>Non-relational Database</dd></div>
+        <div><dt translate="no">ODBC</dt><dd>Open Database Connectivity</dd></div>
+        <div><dt translate="no">OLAP</dt><dd>Online Analytical Processing</dd></div>
+        <div><dt translate="no">OLTP</dt><dd>Online Transaction Processing</dd></div>
+        <div><dt translate="no">ORC</dt><dd>Optimized Row Columnar (file format)</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">RDS</dt><dd>Relational Database Service</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">S3</dt><dd>Simple Storage Service</dd></div>
+        <div><dt translate="no">SAM</dt><dd>Serverless Application Model</dd></div>
+        <div><dt translate="no">SCT</dt><dd>Schema Conversion Tool</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSE</dt><dd>Server-Side Encryption</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time to Live</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">DEA-C01</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Amazon Athena</dt><dd>Serverless SQL query engine for data in S3 and federated sources</dd></div>
+        <div><dt>Amazon EMR</dt><dd>Managed Hadoop/Spark/Presto/Hive/Flink for big data processing</dd></div>
+        <div><dt>AWS Glue</dt><dd>Serverless ETL service for data preparation and integration</dd></div>
+        <div><dt>AWS Glue Data Catalog</dt><dd>Central technical metadata catalog for data lakes</dd></div>
+        <div><dt>AWS Glue crawlers</dt><dd>Automatically infer schemas and populate the Data Catalog</dd></div>
+        <div><dt>AWS Glue DataBrew</dt><dd>Visual data preparation tool with no-code transformations</dd></div>
+        <div><dt>AWS Glue Data Quality</dt><dd>Automatic data quality rule recommendations and enforcement</dd></div>
+        <div><dt>AWS Glue workflows</dt><dd>Orchestrate Glue jobs, crawlers, and triggers as a single ETL flow</dd></div>
+        <div><dt>AWS Lake Formation</dt><dd>Build, secure, and govern data lakes with fine-grained access</dd></div>
+        <div><dt>Amazon Kinesis Data Streams</dt><dd>Real-time streaming ingestion at scale</dd></div>
+        <div><dt>Amazon Kinesis Data Firehose</dt><dd>Stream loading service for delivering data to S3, Redshift, OpenSearch</dd></div>
+        <div><dt>Amazon Managed Service for Apache Flink</dt><dd>Real-time stream processing with Apache Flink</dd></div>
+        <div><dt>Amazon MSK</dt><dd>Fully managed Apache Kafka for high-throughput streaming</dd></div>
+        <div><dt>Amazon OpenSearch Service</dt><dd>Managed search/analytics with text and vector search</dd></div>
+        <div><dt>Amazon QuickSuite</dt><dd>Cloud-native BI service with generative-BI capabilities</dd></div>
+        <div><dt>Amazon SageMaker AI</dt><dd>End-to-end platform to build, train, and deploy ML models</dd></div>
+        <div><dt>Amazon SageMaker Catalog</dt><dd>Business data catalog for governed data sharing</dd></div>
+        <div><dt>Amazon SageMaker Unified Studio</dt><dd>Single environment for data, analytics, and AI workflows</dd></div>
+        <div><dt>Amazon SageMaker ML Lineage Tracking</dt><dd>Track data and model lineage across the ML lifecycle</dd></div>
+        <div><dt>Amazon SageMaker Data Wrangler</dt><dd>Visual tool to prepare, clean, and feature-engineer ML data</dd></div>
+        <div><dt>Amazon AppFlow</dt><dd>Bi-directional SaaS data integration without code</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Serverless event bus that routes, enriches, and delivers events</dd></div>
+        <div><dt>Amazon MWAA</dt><dd>Managed Apache Airflow for ML/data pipeline orchestration</dd></div>
+        <div><dt>Amazon SNS</dt><dd>Pub/sub messaging and notifications</dd></div>
+        <div><dt>Amazon SQS</dt><dd>Fully managed message queue for decoupled microservices</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Serverless workflow orchestration with visual state machines</dd></div>
+        <div><dt>AWS Batch</dt><dd>Batch computing service for running large numbers of jobs</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Resizable virtual machine compute</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute for event-driven data processing</dd></div>
+        <div><dt>AWS SAM</dt><dd>Framework to package and deploy serverless data pipelines</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private Docker container registry</dd></div>
+        <div><dt>Amazon ECS</dt><dd>Managed container orchestration</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes service</dd></div>
+        <div><dt>Amazon RDS</dt><dd>Managed relational database service</dd></div>
+        <div><dt>Amazon Aurora</dt><dd>High-performance MySQL/PostgreSQL-compatible managed database</dd></div>
+        <div><dt>Amazon Aurora PostgreSQL pgvector</dt><dd>Vector similarity search inside Aurora PostgreSQL</dd></div>
+        <div><dt>Amazon Redshift</dt><dd>Managed cloud data warehouse with columnar storage</dd></div>
+        <div><dt>Amazon Redshift Spectrum</dt><dd>Query S3 data directly from Redshift without loading</dd></div>
+        <div><dt>Amazon Redshift federated queries</dt><dd>Query live data from external databases from Redshift</dd></div>
+        <div><dt>Amazon Redshift materialized views</dt><dd>Precomputed result sets that auto-refresh for fast queries</dd></div>
+        <div><dt>Amazon DynamoDB</dt><dd>Managed key-value and document NoSQL database</dd></div>
+        <div><dt>Amazon DynamoDB Streams</dt><dd>Time-ordered change records for DynamoDB tables</dd></div>
+        <div><dt>Amazon DocumentDB</dt><dd>MongoDB-compatible document database</dd></div>
+        <div><dt>Amazon Keyspaces</dt><dd>Managed Apache Cassandra-compatible service</dd></div>
+        <div><dt>Amazon MemoryDB for Redis</dt><dd>Durable in-memory database with Redis API</dd></div>
+        <div><dt>Amazon Neptune</dt><dd>Managed graph database for highly connected datasets</dd></div>
+        <div><dt>Amazon S3</dt><dd>Object storage with virtually unlimited capacity</dd></div>
+        <div><dt>Amazon S3 Tables</dt><dd>Managed Apache Iceberg tables hosted on S3</dd></div>
+        <div><dt>Amazon S3 Glacier</dt><dd>Long-term archive storage with low cost</dd></div>
+        <div><dt>Amazon S3 Lifecycle policies</dt><dd>Automate object transitions and expiration for cost control</dd></div>
+        <div><dt>S3 Event Notifications</dt><dd>Trigger Lambda, SQS, or SNS on object create/update events</dd></div>
+        <div><dt>S3 Versioning</dt><dd>Keep multiple variants of objects to recover from overwrites</dd></div>
+        <div><dt>Amazon EBS</dt><dd>Block storage volumes for EC2 instances</dd></div>
+        <div><dt>Amazon EFS</dt><dd>Managed elastic file system shared across compute</dd></div>
+        <div><dt>AWS Backup</dt><dd>Centralized, policy-driven backup across AWS services</dd></div>
+        <div><dt>AWS DMS</dt><dd>Database migration and ongoing replication service</dd></div>
+        <div><dt>AWS DMS Schema Conversion</dt><dd>Convert source-database schemas to target-compatible schemas</dd></div>
+        <div><dt>AWS DataSync</dt><dd>Automated, accelerated data transfer to and from AWS</dd></div>
+        <div><dt>AWS Transfer Family</dt><dd>Managed SFTP, FTPS, and FTP into and out of S3 and EFS</dd></div>
+        <div><dt>AWS Snow Family</dt><dd>Petabyte-scale offline data transfer appliances</dd></div>
+        <div><dt>AWS Application Discovery Service</dt><dd>Inventory on-premises servers and applications for migration</dd></div>
+        <div><dt>AWS Application Migration Service</dt><dd>Lift-and-shift migrate physical, virtual, and cloud servers</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network in AWS</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS services and SaaS via interface endpoints</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global content delivery network for low-latency delivery</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>Highly available DNS web service</dd></div>
+        <div><dt>Amazon API Gateway</dt><dd>Create, publish, and monitor REST and WebSocket APIs at scale</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for AWS resources</dd></div>
+        <div><dt>IAM roles</dt><dd>Temporary-credential identities assumed by services or users</dd></div>
+        <div><dt>IAM policies</dt><dd>JSON documents that grant or deny permissions on resources</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed key management for encryption at rest and in transit</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Securely store and rotate credentials and API keys</dd></div>
+        <div><dt>AWS Systems Manager Parameter Store</dt><dd>Hierarchical secure storage for configuration data and secrets</dd></div>
+        <div><dt>Amazon Macie</dt><dd>Discover and protect sensitive data in S3 with ML</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall against common exploits and bots</dd></div>
+        <div><dt>AWS Shield</dt><dd>DDoS protection for AWS workloads</dd></div>
+        <div><dt>S3 Access Points</dt><dd>Named network endpoints with their own access policies for S3 buckets</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>AWS CDK</dt><dd>Infrastructure as code using familiar programming languages</dd></div>
+        <div><dt>AWS CLI</dt><dd>Unified command-line tool for interacting with AWS services</dd></div>
+        <div><dt>AWS CodeBuild</dt><dd>Managed build service for compiling code and running tests</dd></div>
+        <div><dt>AWS CodeDeploy</dt><dd>Automated application deployment to compute services</dd></div>
+        <div><dt>AWS CodePipeline</dt><dd>Continuous delivery service for application and infrastructure updates</dd></div>
+        <div><dt>Amazon Q</dt><dd>Generative-AI assistant for AWS operations and code</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Audit log of AWS API activity for governance</dd></div>
+        <div><dt>AWS CloudTrail Lake</dt><dd>Managed audit-data lake for centralized event queries</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, dashboards, and alarms for AWS resources</dd></div>
+        <div><dt>Amazon CloudWatch Logs</dt><dd>Centralized log collection, search, and retention</dd></div>
+        <div><dt>Amazon CloudWatch Logs Insights</dt><dd>Interactive log query and analytics tool</dd></div>
+        <div><dt>AWS Config</dt><dd>Track resource configuration changes and assess compliance</dd></div>
+        <div><dt>Amazon Managed Grafana</dt><dd>Fully managed Grafana for metrics dashboards</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operational hub for managing AWS resources at scale</dd></div>
+        <div><dt>AWS Well-Architected Tool</dt><dd>Review workloads against Well-Architected best practices</dd></div>
+        <div><dt>AWS Data Exchange</dt><dd>Find, subscribe to, and use third-party data sets in AWS</dd></div>
+        <div><dt>AWS Cost Explorer</dt><dd>Visualize and analyze AWS cost and usage</dd></div>
+        <div><dt>AWS Budgets</dt><dd>Set custom cost and usage thresholds with alerts</dd></div>
+        <div><dt>Amazon Bedrock</dt><dd>Fully managed access to foundation models from leading AI companies</dd></div>
+        <div><dt>Amazon Bedrock Knowledge Bases</dt><dd>Managed RAG retrieval over private data sources</dd></div>
+        <div><dt>Amazon Kendra</dt><dd>Intelligent enterprise search powered by ML</dd></div>
+        <div><dt>Apache Iceberg</dt><dd>Open table format for huge analytic datasets in data lakes</dd></div>
+        <div><dt>Apache Hive metastore</dt><dd>Schema/table metadata service for Hadoop ecosystems</dd></div>
+        <div><dt>Apache Parquet</dt><dd>Columnar file format optimized for analytic workloads</dd></div>
+        <div><dt>Apache ORC</dt><dd>Columnar file format from the Hive ecosystem</dd></div>
+        <div><dt>Apache Avro</dt><dd>Row-oriented binary format with embedded schema</dd></div>
+        <div><dt>Data lake</dt><dd>Centralized repository that stores raw structured and unstructured data at scale</dd></div>
+        <div><dt>Data warehouse</dt><dd>Analytics-optimized repository of structured data for BI</dd></div>
+        <div><dt>Data lakehouse</dt><dd>Architecture that combines data-lake storage with warehouse-style transactions and analytics</dd></div>
+        <div><dt translate="no">ETL</dt><dd>Extract from sources, transform on the fly, then load to destination</dd></div>
+        <div><dt translate="no">ELT</dt><dd>Extract and load to a destination first, then transform in place using its compute</dd></div>
+        <div><dt>Schema evolution</dt><dd>Safely changing schemas (adding/removing/renaming columns) over time</dd></div>
+        <div><dt>Partitioning</dt><dd>Physically splitting data by key (date, region, etc.) to speed up scans</dd></div>
+        <div><dt>Compression</dt><dd>Reduce storage and I/O cost using formats like Snappy, Gzip, Zstd</dd></div>
+        <div><dt>Vectorization</dt><dd>Converting data into numeric vectors for similarity search and ML</dd></div>
+        <div><dt>Vector index</dt><dd>Specialized index (e.g., HNSW, IVF) for fast similarity search</dd></div>
+        <div><dt translate="no">HNSW</dt><dd>Graph-based vector index with strong recall and speed tradeoffs</dd></div>
+        <div><dt translate="no">IVF</dt><dd>Clustered vector index that searches a subset of partitions</dd></div>
+        <div><dt>Replayability</dt><dd>Ability of an ingestion pipeline to reprocess historical events without data loss</dd></div>
+        <div><dt>Stateful transaction</dt><dd>A processing operation that depends on accumulated context across events</dd></div>
+        <div><dt>Stateless transaction</dt><dd>A processing operation whose output depends only on the current event</dd></div>
+        <div><dt>Volume / velocity / variety</dt><dd>Three Vs of data: size, rate of arrival, and structural diversity</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-data-engineer%2F" rel="nofollow sponsored">Top-rated DEA-C01 course on Udemy</a></li>
@@ -386,7 +915,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified Data Engineer Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published DEA-C01 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">DEA-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -424,7 +953,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">DEA-C01 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">DEA-C01</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the DEA-C01 exam?</h3>
           <p>65 questions total (50 scored, 15 unscored), multiple-choice and multiple-response, in 130 minutes.</p>
@@ -460,19 +989,19 @@
           <a class="cert-related-card" href="/comptia-data-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Data+</div>
-            <div class="cert-related-code">DA0-002</div>
+            <div class="cert-related-code" translate="no">DA0-002</div>
             <div class="cert-related-tag">Data acquisition, analysis, and governance for data-driven decision making</div>
           </a>
           <a class="cert-related-card" href="/aws-ai-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified AI Practitioner</div>
-            <div class="cert-related-code">AIF-C01</div>
+            <div class="cert-related-code" translate="no">AIF-C01</div>
             <div class="cert-related-tag">Foundational AI, ML, and generative-AI knowledge for the AWS Cloud</div>
           </a>
           <a class="cert-related-card" href="/aws-ml-engineer-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Machine Learning Engineer Associate</div>
-            <div class="cert-related-code">MLA-C01</div>
+            <div class="cert-related-code" translate="no">MLA-C01</div>
             <div class="cert-related-tag">Build, deploy, and operate ML solutions on AWS</div>
           </a>
         </div>

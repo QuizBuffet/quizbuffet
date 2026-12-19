@@ -56,7 +56,7 @@ function nodeHtml(n, i, start, esc) {
   const data = ` data-slug="${n.cert}"${n.next.length ? ` data-next="${n.next.join(' ')}"` : ''}${n.live ? ` data-domains="${n.domains.join(' ')}" data-total="${n.count}"` : ''}`;
   const inner = `${isStart ? `<span class="rm-badge">${t('roadmap.startHere')}</span>` : ''}
           <span class="rm-name"${langAttr(n)}>${esc(n.name)}</span>
-          <span class="rm-code">${esc(n.code)}</span>
+          <span class="rm-code" translate="no">${esc(n.code)}</span>
           <span class="rm-count">${n.live ? t('roadmap.questions', { count: n.count.toLocaleString('en-US') }) : t('roadmap.soon')}</span>`;
   const card = n.live
     ? `<a class="rm-card" href="/${n.cert}/">${inner}</a>`
@@ -89,7 +89,7 @@ function stepsHtml(rp, esc) {
       <h2>${t('roadmap.stepsTitle')}</h2>
       <ol class="rm-step-list">${ordered.map(n => `
         <li class="rm-step">
-          <p class="rm-step-head">${n.live ? `<a href="/${n.cert}/"${langAttr(n)}>${esc(n.name)}</a>` : `<span${langAttr(n)}>${esc(n.name)}</span>`} <span class="rm-step-meta">(${esc(n.code)}) · ${t(`roadmap.level.${n.level}`)} · ${n.live ? t('roadmap.questions', { count: n.count.toLocaleString('en-US') }) : t('roadmap.soon')}</span></p>${n.note ? `
+          <p class="rm-step-head">${n.live ? `<a href="/${n.cert}/"${langAttr(n)}>${esc(n.name)}</a>` : `<span${langAttr(n)}>${esc(n.name)}</span>`} <span class="rm-step-meta">(<span translate="no">${esc(n.code)}</span>) · ${t(`roadmap.level.${n.level}`)} · ${n.live ? t('roadmap.questions', { count: n.count.toLocaleString('en-US') }) : t('roadmap.soon')}</span></p>${n.note ? `
           <p class="rm-step-note">${esc(t(`roadmap.note.${n.note}`))}</p>` : ''}${n.next.length ? `
           <p class="rm-step-next">${t('roadmap.leadsTo', { list: n.next.map(s => `<span${langAttr(names.get(s))}>${esc(names.get(s).name)}</span>`).join(', ') })}</p>` : ''}
         </li>`).join('')}

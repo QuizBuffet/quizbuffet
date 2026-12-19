@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-networking/#sample-questions",
+      "name": "ITS Networking Sample Questions",
+      "url": "https://quizbuffet.com/its-networking/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Networking"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An admin wants VMs to share files with the Hyper-V host itself but never reach the physical LAN. Which virtual switch type should they create?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "External, bound to the host's network adapter"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A private switch"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "No switch, since VMs talk to the host by default"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "An internal switch",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "An internal switch connects VMs with each other and with the host, but not with the physical network."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Classic Token Ring networks were cabled with each station running to a central unit. What were their physical and logical topologies?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Physical ring, logical star"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Physical bus, logical mesh"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Physical mesh, logical bus with collisions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Physical star, logical ring",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Stations cabled to a central unit, while the token passed around in a ring."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Twenty laptops share one access point, and each gets far less throughput than the AP's rated speed. Why is this expected?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The AP uses fiber"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Laptops cannot use Wi-Fi 6"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Access points only allow one client"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Airtime is shared",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Clients share one radio channel and take turns; a Wi-Fi channel is a shared medium, unlike a dedicated switch port."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A router learned the routes shown from one routing protocol. Which next hop does it use for 10.50.4.8?\nDestination      Next hop       Metric\n0.0.0.0/0        198.51.100.1   1\n10.50.0.0/16     10.0.1.2       20\n10.50.0.0/16     10.0.2.2       45",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "10.0.2.2, since it has the higher metric"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Both next hops, split evenly between them"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "198.51.100.1"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "10.0.1.2, with the lower metric of 20",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Both routes match the same /16, so the router picks the one with the lower metric, 20."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does a dual stack host do?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Uses two network cards for redundancy"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Converts IPv4 into IPv6"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Uses only IPv6, turning IPv4 off completely on every interface"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Runs IPv4 and IPv6 at the same time",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A dual stack host has both protocols and uses whichever a destination supports."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "How many layers does the TCP/IP model have?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Seven, as in the OSI model"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Three layers"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Six layers total"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Four layers",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The TCP/IP model has Application, Transport, Internet, and Network Access layers."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which Linux command sends exactly 4 echo requests to 192.0.2.10?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ping -n 4 192.0.2.10"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "ping -t 4 192.0.2.10, using the TTL option"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "ping -l 4 192.0.2.10"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "ping -c 4 192.0.2.10",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "-c sets the count on Linux."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "On a Windows PC, arp -a shows the entries below. What should concern the technician?\nInterface: 192.168.1.40 --- 0xc\n  Internet Address      Physical Address      Type\n  192.168.1.1           a4-5e-60-11-22-33     dynamic\n  192.168.1.77          a4-5e-60-11-22-33     dynamic\n  192.168.1.255         ff-ff-ff-ff-ff-ff     static",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The broadcast entry is static"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Dynamic entries should never appear in the cache"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The cache has too few entries"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "The gateway and another host share one MAC",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Two IPs mapped to the same MAC, including the gateway, can mean ARP spoofing."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Networking</nav>
       <h1>Certiport ITS Networking Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Networking practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Networking exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Networking practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Networking</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Networking certification shows familiarity with general networking concepts and how to manage and troubleshoot a network in a small to medium business. Candidates should have some hands-on experience with Windows and Linux, TCP/IP, name resolution, networking services, and wired and wireless troubleshooting. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Networking Fundamentals (network types, unicast, multicast, and broadcast, virtualization, VPN, and Remote Desktop), Network Infrastructures (LANs, DMZs, VLANs, WAN links, Wi-Fi and Bluetooth standards, wireless security, and topologies), Network Hardware (switches, VLAN trunks, spanning tree, routers, routing tables, NAT port forwarding, QoS, and copper and fiber cabling), Protocols and Services (the OSI and TCP/IP models, IPv4 and subnetting, IPv6, well-known ports, DNS records, DHCP, NAT, and firewalls), and Troubleshooting (the troubleshooting process, cable testers, toners, TDR and OTDR, and Windows and Linux commands such as ping, ipconfig, tracert, nslookup, ip addr, and dig).</p>
       <p><em>Five objective areas · Networking Fundamentals, Network Infrastructures, Network Hardware, Protocols and Services, Troubleshooting · Windows and Linux tools · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,95 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Networking Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-networking/networking-fundamentals/34">
+        <p class="seo-cq-dom"><a href="/its-networking/networking-fundamentals/">1.0 Networking Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> An admin wants VMs to share files with the Hyper-V host itself but never reach the physical LAN. Which virtual switch type should they create?</p>
+        
+        <ul class="seo-cq-choices"><li>A. External, bound to the host&#39;s network adapter</li><li>B. A private switch</li><li>C. An internal switch</li><li>D. No switch, since VMs talk to the host by default</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. An internal switch</strong></p>
+          <p>An internal switch connects VMs with each other and with the host, but not with the physical network.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/network-infrastructures/151">
+        <p class="seo-cq-dom"><a href="/its-networking/network-infrastructures/">2.0 Network Infrastructures</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Classic Token Ring networks were cabled with each station running to a central unit. What were their physical and logical topologies?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Physical star, logical ring</li><li>B. Physical ring, logical star</li><li>C. Physical bus, logical mesh</li><li>D. Physical mesh, logical bus with collisions</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Physical star, logical ring</strong></p>
+          <p>Stations cabled to a central unit, while the token passed around in a ring.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/network-infrastructures/72">
+        <p class="seo-cq-dom"><a href="/its-networking/network-infrastructures/">2.0 Network Infrastructures</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Twenty laptops share one access point, and each gets far less throughput than the AP&#39;s rated speed. Why is this expected?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The AP uses fiber</li><li>B. Laptops cannot use Wi-Fi 6</li><li>C. Access points only allow one client</li><li>D. Airtime is shared</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Airtime is shared</strong></p>
+          <p>Clients share one radio channel and take turns; a Wi-Fi channel is a shared medium, unlike a dedicated switch port.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/network-hardware/213">
+        <p class="seo-cq-dom"><a href="/its-networking/network-hardware/">3.0 Network Hardware</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A router learned the routes shown from one routing protocol. Which next hop does it use for 10.50.4.8?</p>
+        <pre class="seo-cq-code">Destination      Next hop       Metric
+0.0.0.0/0        198.51.100.1   1
+10.50.0.0/16     10.0.1.2       20
+10.50.0.0/16     10.0.2.2       45</pre>
+        <ul class="seo-cq-choices"><li>A. 10.0.1.2, with the lower metric of 20</li><li>B. 10.0.2.2, since it has the higher metric</li><li>C. Both next hops, split evenly between them</li><li>D. 198.51.100.1</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. 10.0.1.2, with the lower metric of 20</strong></p>
+          <p>Both routes match the same /16, so the router picks the one with the lower metric, 20.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/protocols-and-services/320">
+        <p class="seo-cq-dom"><a href="/its-networking/protocols-and-services/">4.0 Protocols and Services</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What does a dual stack host do?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Uses two network cards for redundancy</li><li>B. Converts IPv4 into IPv6</li><li>C. Runs IPv4 and IPv6 at the same time</li><li>D. Uses only IPv6, turning IPv4 off completely on every interface</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Runs IPv4 and IPv6 at the same time</strong></p>
+          <p>A dual stack host has both protocols and uses whichever a destination supports.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/protocols-and-services/265">
+        <p class="seo-cq-dom"><a href="/its-networking/protocols-and-services/">4.0 Protocols and Services</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> How many layers does the TCP/IP model have?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Seven, as in the OSI model</li><li>B. Four layers</li><li>C. Three layers</li><li>D. Six layers total</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Four layers</strong></p>
+          <p>The TCP/IP model has Application, Transport, Internet, and Network Access layers.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/troubleshooting/483">
+        <p class="seo-cq-dom"><a href="/its-networking/troubleshooting/">5.0 Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Which Linux command sends exactly 4 echo requests to 192.0.2.10?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ping -n 4 192.0.2.10</li><li>B. ping -t 4 192.0.2.10, using the TTL option</li><li>C. ping -l 4 192.0.2.10</li><li>D. ping -c 4 192.0.2.10</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. ping -c 4 192.0.2.10</strong></p>
+          <p>-c sets the count on Linux.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-networking/troubleshooting/474">
+        <p class="seo-cq-dom"><a href="/its-networking/troubleshooting/">5.0 Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> On a Windows PC, arp -a shows the entries below. What should concern the technician?</p>
+        <pre class="seo-cq-code">Interface: 192.168.1.40 --- 0xc
+  Internet Address      Physical Address      Type
+  192.168.1.1           a4-5e-60-11-22-33     dynamic
+  192.168.1.77          a4-5e-60-11-22-33     dynamic
+  192.168.1.255         ff-ff-ff-ff-ff-ff     static</pre>
+        <ul class="seo-cq-choices"><li>A. The gateway and another host share one MAC</li><li>B. The broadcast entry is static</li><li>C. Dynamic entries should never appear in the cache</li><li>D. The cache has too few entries</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. The gateway and another host share one MAC</strong></p>
+          <p>Two IPs mapped to the same MAC, including the gateway, can mean ARP spoofing.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-networking/networking-fundamentals/"><strong>1.0 Networking Fundamentals</strong>, 60 questions (12% of exam)</a></li>
@@ -372,6 +732,64 @@
           <li><a href="/its-networking/protocols-and-services/"><strong>4.0 Protocols and Services</strong>, 170 questions (34% of exam)</a></li>
           <li><a href="/its-networking/troubleshooting/"><strong>5.0 Troubleshooting</strong>, 90 questions (18% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Networking</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">LAN</dt><dd>Local area network</dd></div>
+        <div><dt translate="no">WAN</dt><dd>Wide area network</dd></div>
+        <div><dt translate="no">WLAN</dt><dd>Wireless local area network</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual local area network</dd></div>
+        <div><dt translate="no">DMZ</dt><dd>Demilitarized zone (perimeter network)</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual private network</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things</dd></div>
+        <div><dt translate="no">DSL</dt><dd>Digital subscriber line</dd></div>
+        <div><dt translate="no">WEP</dt><dd>Wired Equivalent Privacy</dd></div>
+        <div><dt translate="no">WPA</dt><dd>Wi-Fi Protected Access</dd></div>
+        <div><dt translate="no">STP</dt><dd>Spanning Tree Protocol (also shielded twisted pair)</dd></div>
+        <div><dt translate="no">UTP</dt><dd>Unshielded twisted pair</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Media access control (hardware) address</dd></div>
+        <div><dt translate="no">QoS</dt><dd>Quality of service</dd></div>
+        <div><dt translate="no">EMI</dt><dd>Electromagnetic interference</dd></div>
+        <div><dt translate="no">OSI</dt><dd>Open Systems Interconnection model</dd></div>
+        <div><dt translate="no">TCP</dt><dd>Transmission Control Protocol</dd></div>
+        <div><dt translate="no">UDP</dt><dd>User Datagram Protocol</dd></div>
+        <div><dt translate="no">IP</dt><dd>Internet Protocol</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network address translation</dd></div>
+        <div><dt translate="no">PAT</dt><dd>Port address translation</dd></div>
+        <div><dt translate="no">DHCP</dt><dd>Dynamic Host Configuration Protocol</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">WINS</dt><dd>Windows Internet Name Service</dd></div>
+        <div><dt translate="no">FTP</dt><dd>File Transfer Protocol</dd></div>
+        <div><dt translate="no">SMTP</dt><dd>Simple Mail Transfer Protocol</dd></div>
+        <div><dt translate="no">IMAP</dt><dd>Internet Message Access Protocol</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell</dd></div>
+        <div><dt translate="no">TDR</dt><dd>Time-domain reflectometer</dd></div>
+        <div><dt translate="no">OTDR</dt><dd>Optical time-domain reflectometer</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Networking</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Network Concepts</dt><dd>Internet, intranet, extranet, client-server, peer-to-peer, and IoT</dd></div>
+        <div><dt>Transmission Types</dt><dd>Unicast, multicast, and broadcast</dd></div>
+        <div><dt>Virtualization</dt><dd>Hypervisors, virtual machines, and virtual switches</dd></div>
+        <div><dt>Remote Access</dt><dd>VPN and Remote Desktop</dd></div>
+        <div><dt>LANs and WANs</dt><dd>DMZ, VLANs, DSL, cable, satellite, cellular, and site-to-site links</dd></div>
+        <div><dt>Wireless</dt><dd>802.11 standards, Bluetooth, WEP, WPA, WPA2, WPA3, 802.1X, ad hoc, bridging, and interference</dd></div>
+        <div><dt>Topologies</dt><dd>Star, mesh, ring, bus, and logical vs physical</dd></div>
+        <div><dt>Switches</dt><dd>Access and trunk ports, VLANs, MAC tables, Layer 2 vs Layer 3, hubs, and spanning tree</dd></div>
+        <div><dt>Routers</dt><dd>Routing tables, static, dynamic, and default routes, port forwarding, QoS, and convergence</dd></div>
+        <div><dt>Cabling</dt><dd>Cat 5 to Cat 7, shielded vs unshielded, fiber, straight-through vs crossover, and EMI</dd></div>
+        <div><dt>OSI and TCP/IP Models</dt><dd>Layers and the devices and protocols at each</dd></div>
+        <div><dt translate="no">IPv4</dt><dd>Classes, CIDR, subnet masks, gateways, broadcast, private ranges, and loopback</dd></div>
+        <div><dt translate="no">IPv6</dt><dd>Abbreviation, link-local vs global, multicast, loopback, dual stack, and tunneling</dd></div>
+        <div><dt>Well-Known Ports</dt><dd>HTTP, HTTPS, FTP, SMTP, IMAP, DNS, RDP, and SSH</dd></div>
+        <div><dt>Name Resolution</dt><dd>HOSTS, LMHOSTS, DNS, WINS, and A, AAAA, MX, PTR, SRV, CNAME, and SOA records</dd></div>
+        <div><dt>Network Services</dt><dd>DHCP, static and dynamic NAT, PAT, and firewalls</dd></div>
+        <div><dt>Troubleshooting Process</dt><dd>Identify, theorize, test, plan, implement, verify, and document</dd></div>
+        <div><dt>Hardware Tools</dt><dd>Multimeter, cable tester, toner, TDR, and OTDR</dd></div>
+        <div><dt>Windows Tools</dt><dd>ping, ipconfig, tracert, pathping, nslookup, hostname, netstat, and arp</dd></div>
+        <div><dt>Linux Tools</dt><dd>ping, ip addr, traceroute, tracepath, dig, host, netstat, and arp</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Networking%2520IT%2520Specialist%2520Networking" rel="nofollow sponsored">IT Specialist Networking courses on Udemy</a></li>
@@ -380,7 +798,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Networking practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Networking objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Networking</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +836,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Networking questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Networking</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Networking exam?</h3>
           <p>Five objective areas: Networking Fundamentals; Network Infrastructures; Network Hardware; Protocols and Services; and Troubleshooting. Protocols and Services is the largest, covering the OSI and TCP/IP models, IPv4, IPv6, ports, DNS, DHCP, and NAT.</p>
@@ -450,19 +868,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

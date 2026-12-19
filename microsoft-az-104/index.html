@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -249,6 +249,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/microsoft-az-104/#sample-questions",
+      "name": "AZ-104 Sample Questions",
+      "url": "https://quizbuffet.com/microsoft-az-104/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Microsoft Azure Administrator"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An Azure administrator is asked to complete a production task for implement and manage Azure Policy. What should the administrator do?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Assign licenses by editing CSV files instead of using group-based licensing"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use Azure Policy to grant additional permissions beyond RBAC"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Treat Azure Reservations as instant cancellable subscriptions with no commitment"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Azure Policy evaluates resources against defined governance rules."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A support ticket reports a configuration issue involving manage built-in Azure roles. Which action is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use a DNS zone to organize subscriptions and resource groups"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Give Owner access because the exact task is unclear"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a custom role at subscription scope when a built-in role at resource group scope is sufficient"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Select the most specific built-in role that matches the task instead of defaulting to broad roles",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Least privilege requires choosing only the permissions needed for the job."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A workload team needs help with configure storage tiers. Which Azure administrator action is correct?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Choose archive tier for files that users must open immediately every day"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Treat blob prefixes as Azure file share quotas"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Rely on a storage account name to encrypt data"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Set the hot tier for frequently accessed blob data",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Hot tier is optimized for frequent access."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "During a compute review, the team identifies a requirement for create App Service plans. What should be configured?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Assign privileged roles permanently to all team members"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use Bicep without a target scope when deploying at the management group level"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Treat Azure RBAC role assignments as automatically inherited from on-premises Active Directory"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Place related apps in the same plan only when they can share capacity and scaling requirements",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Apps in the same plan share compute resources."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A production support ticket involves manage virtual machine disks. Which action is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use Connection Monitor as a substitute for Application Insights APM"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Treat service endpoints and private endpoints as identical features"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use a DNS zone to organize subscriptions and resource groups"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Attach a managed data disk to the VM and initialize it inside the operating system before use",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Azure attachment makes the disk available, and the guest OS must prepare it for data."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "During a network review, the team identifies a requirement for use IP flow verify. What should be configured?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use a billing budget as the connectivity test"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Delete the route table before collecting diagnostic evidence"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use storage soft delete to identify the next hop"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Run IP flow verify before changing NSG rules when the blocked traffic path is unclear",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Testing the specific flow helps avoid unnecessary or overly broad rule changes."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A workload owner asks the Azure administrator to improve configure log settings in Azure Monitor. Which option should be selected?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Assign the Owner role at the tenant root scope to every administrator"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Skip Network Insights and rely solely on per-NIC NSG flow logs"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Disable Microsoft Entra audit logs to reduce storage cost"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Review ingestion volume and table usage when log costs increase unexpectedly",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Log collection choices and retention affect Azure Monitor cost."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An audit finding shows that the current process for query and analyze logs with Log Analytics is incomplete. What should be changed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Disable activity logs in production to reduce storage cost"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Treat Azure File Sync as a substitute for Azure Backup"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Create a Log Analytics query and assume the resource is backed up"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Check the time range in the Log Analytics query window when expected records do not appear",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A wrong query time range can hide relevant log records."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -373,7 +644,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Azure Administrator</nav>
       <h1>AZ-104 Azure Administrator Practice Test and Practice Exam Questions</h1>
-      <p>Free AZ-104 Azure Administrator practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real AZ-104 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free AZ-104 Azure Administrator practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">AZ-104</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Microsoft Azure Administrator (AZ-104) validates skills for managing Azure subscriptions, identities and governance (Microsoft Entra ID, RBAC, Azure Policy, management groups), storage (storage accounts, Azure Files, Blob Storage, redundancy, lifecycle), compute (virtual machines, Container Instances, Container Apps, App Service, scale sets, ARM/Bicep), virtual networking (VNets, NSGs, Bastion, peering, private endpoints, load balancing, DNS), and monitoring with Azure Monitor and backup with Recovery Services and Site Recovery.</p>
       <p><em>40-60 questions · 120 minutes · Multiple-choice and case-study formats · Pass score 700/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -391,6 +662,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://learn.microsoft.com/en-us/credentials/certifications/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">AZ-104 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/57">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/manage-azure-identities-and-governance/">1.0 Manage Azure identities and governance</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> An Azure administrator is asked to complete a production task for implement and manage Azure Policy. What should the administrator do?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations</li><li>B. Assign licenses by editing CSV files instead of using group-based licensing</li><li>C. Use Azure Policy to grant additional permissions beyond RBAC</li><li>D. Treat Azure Reservations as instant cancellable subscriptions with no commitment</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations</strong></p>
+          <p>Azure Policy evaluates resources against defined governance rules.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/40">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/manage-azure-identities-and-governance/">1.0 Manage Azure identities and governance</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A support ticket reports a configuration issue involving manage built-in Azure roles. Which action is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use a DNS zone to organize subscriptions and resource groups</li><li>B. Give Owner access because the exact task is unclear</li><li>C. Use a custom role at subscription scope when a built-in role at resource group scope is sufficient</li><li>D. Select the most specific built-in role that matches the task instead of defaulting to broad roles</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Select the most specific built-in role that matches the task instead of defaulting to broad roles</strong></p>
+          <p>Least privilege requires choosing only the permissions needed for the job.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-storage/186">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/implement-and-manage-storage/">2.0 Implement and manage storage</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A workload team needs help with configure storage tiers. Which Azure administrator action is correct?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Choose archive tier for files that users must open immediately every day</li><li>B. Treat blob prefixes as Azure file share quotas</li><li>C. Rely on a storage account name to encrypt data</li><li>D. Set the hot tier for frequently accessed blob data</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Set the hot tier for frequently accessed blob data</strong></p>
+          <p>Hot tier is optimized for frequent access.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/278">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/deploy-and-manage-azure-compute-resources/">3.0 Deploy and manage Azure compute resources</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> During a compute review, the team identifies a requirement for create App Service plans. What should be configured?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Assign privileged roles permanently to all team members</li><li>B. Use Bicep without a target scope when deploying at the management group level</li><li>C. Place related apps in the same plan only when they can share capacity and scaling requirements</li><li>D. Treat Azure RBAC role assignments as automatically inherited from on-premises Active Directory</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Place related apps in the same plan only when they can share capacity and scaling requirements</strong></p>
+          <p>Apps in the same plan share compute resources.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/237">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/deploy-and-manage-azure-compute-resources/">3.0 Deploy and manage Azure compute resources</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A production support ticket involves manage virtual machine disks. Which action is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use Connection Monitor as a substitute for Application Insights APM</li><li>B. Attach a managed data disk to the VM and initialize it inside the operating system before use</li><li>C. Treat service endpoints and private endpoints as identical features</li><li>D. Use a DNS zone to organize subscriptions and resource groups</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Attach a managed data disk to the VM and initialize it inside the operating system before use</strong></p>
+          <p>Azure attachment makes the disk available, and the guest OS must prepare it for data.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-virtual-networking/386">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/implement-and-manage-virtual-networking/">4.0 Implement and manage virtual networking</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> During a network review, the team identifies a requirement for use IP flow verify. What should be configured?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Run IP flow verify before changing NSG rules when the blocked traffic path is unclear</li><li>B. Use a billing budget as the connectivity test</li><li>C. Delete the route table before collecting diagnostic evidence</li><li>D. Use storage soft delete to identify the next hop</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Run IP flow verify before changing NSG rules when the blocked traffic path is unclear</strong></p>
+          <p>Testing the specific flow helps avoid unnecessary or overly broad rule changes.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/408">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/monitor-and-maintain-azure-resources/">5.0 Monitor and maintain Azure resources</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A workload owner asks the Azure administrator to improve configure log settings in Azure Monitor. Which option should be selected?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Assign the Owner role at the tenant root scope to every administrator</li><li>B. Review ingestion volume and table usage when log costs increase unexpectedly</li><li>C. Skip Network Insights and rely solely on per-NIC NSG flow logs</li><li>D. Disable Microsoft Entra audit logs to reduce storage cost</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Review ingestion volume and table usage when log costs increase unexpectedly</strong></p>
+          <p>Log collection choices and retention affect Azure Monitor cost.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/413">
+        <p class="seo-cq-dom"><a href="/microsoft-az-104/monitor-and-maintain-azure-resources/">5.0 Monitor and maintain Azure resources</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> An audit finding shows that the current process for query and analyze logs with Log Analytics is incomplete. What should be changed?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Disable activity logs in production to reduce storage cost</li><li>B. Treat Azure File Sync as a substitute for Azure Backup</li><li>C. Check the time range in the Log Analytics query window when expected records do not appear</li><li>D. Create a Log Analytics query and assume the resource is backed up</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Check the time range in the Log Analytics query window when expected records do not appear</strong></p>
+          <p>A wrong query time range can hide relevant log records.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/microsoft-az-104/manage-azure-identities-and-governance/"><strong>1.0 Manage Azure identities and governance</strong>, 110 questions (23% of exam)</a></li>
@@ -399,6 +752,179 @@
           <li><a href="/microsoft-az-104/implement-and-manage-virtual-networking/"><strong>4.0 Implement and manage virtual networking</strong>, 85 questions (18% of exam)</a></li>
           <li><a href="/microsoft-az-104/monitor-and-maintain-azure-resources/"><strong>5.0 Monitor and maintain Azure resources</strong>, 110 questions (19% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">AZ-104</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">AAD</dt><dd>Azure Active Directory (now Microsoft Entra ID)</dd></div>
+        <div><dt translate="no">ACI</dt><dd>Azure Container Instances</dd></div>
+        <div><dt translate="no">ACR</dt><dd>Azure Container Registry</dd></div>
+        <div><dt translate="no">AKS</dt><dd>Azure Kubernetes Service</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">AppGW</dt><dd>Azure Application Gateway</dd></div>
+        <div><dt translate="no">ARM</dt><dd>Azure Resource Manager</dd></div>
+        <div><dt translate="no">ASG</dt><dd>Application Security Group</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">BLOB</dt><dd>Binary Large Object (Azure Blob Storage)</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command-Line Interface</dd></div>
+        <div><dt translate="no">CMK</dt><dd>Customer Managed Key</dd></div>
+        <div><dt translate="no">CNAME</dt><dd>Canonical Name (DNS)</dd></div>
+        <div><dt translate="no">CSE</dt><dd>Custom Script Extension</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">ER</dt><dd>Azure ExpressRoute</dd></div>
+        <div><dt translate="no">GA</dt><dd>General Availability</dd></div>
+        <div><dt translate="no">GRS</dt><dd>Geo-Redundant Storage</dd></div>
+        <div><dt translate="no">GZRS</dt><dd>Geo-Zone-Redundant Storage</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IP</dt><dd>Internet Protocol</dd></div>
+        <div><dt translate="no">JIT</dt><dd>Just-In-Time (VM access)</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">KQL</dt><dd>Kusto Query Language</dd></div>
+        <div><dt translate="no">LRS</dt><dd>Locally Redundant Storage</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NIC</dt><dd>Network Interface Card</dd></div>
+        <div><dt translate="no">NSG</dt><dd>Network Security Group</dd></div>
+        <div><dt translate="no">OS</dt><dd>Operating System</dd></div>
+        <div><dt translate="no">OU</dt><dd>Organizational Unit</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PIM</dt><dd>Privileged Identity Management</dd></div>
+        <div><dt translate="no">PowerShell</dt><dd>Microsoft scripting and automation shell</dd></div>
+        <div><dt translate="no">RA-GRS</dt><dd>Read-Access Geo-Redundant Storage</dd></div>
+        <div><dt translate="no">RA-GZRS</dt><dd>Read-Access Geo-Zone-Redundant Storage</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-Based Access Control</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">REST</dt><dd>Representational State Transfer</dd></div>
+        <div><dt translate="no">RG</dt><dd>Resource Group</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SAS</dt><dd>Shared Access Signature (Azure Storage)</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SMB</dt><dd>Server Message Block (file sharing)</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">SSPR</dt><dd>Self-Service Password Reset</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time To Live</dd></div>
+        <div><dt translate="no">UDR</dt><dd>User-Defined Route</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual Machine</dd></div>
+        <div><dt translate="no">VMSS</dt><dd>Virtual Machine Scale Set</dd></div>
+        <div><dt translate="no">VNet</dt><dd>Azure Virtual Network</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+        <div><dt translate="no">ZRS</dt><dd>Zone-Redundant Storage</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">AZ-104</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Microsoft Entra ID</dt><dd>Cloud-based identity and access management (formerly Azure AD)</dd></div>
+        <div><dt>Microsoft Entra Connect</dt><dd>Sync on-premises AD identities to Microsoft Entra ID</dd></div>
+        <div><dt>Entra ID user</dt><dd>Cloud, guest (B2B), or synchronized identity</dd></div>
+        <div><dt>Entra ID group</dt><dd>Security or Microsoft 365 group used for access and licensing</dd></div>
+        <div><dt>Self-Service Password Reset (SSPR)</dt><dd>Lets users reset their own password without admin help</dd></div>
+        <div><dt>External user (B2B guest)</dt><dd>Identity from another tenant invited to collaborate in your tenant</dd></div>
+        <div><dt>Microsoft Entra license</dt><dd>P1/P2 features attached per user (Conditional Access, PIM, etc.)</dd></div>
+        <div><dt>Multi-Factor Authentication (MFA)</dt><dd>Second proof of identity beyond a password</dd></div>
+        <div><dt>Conditional Access</dt><dd>Policies that grant or block access based on signals (location, device, risk)</dd></div>
+        <div><dt>Azure RBAC</dt><dd>Role-based access control for Azure resources</dd></div>
+        <div><dt>Built-in role</dt><dd>Pre-defined RBAC role (Owner, Contributor, Reader, etc.)</dd></div>
+        <div><dt>Custom role</dt><dd>Customer-defined RBAC role with specific permission set</dd></div>
+        <div><dt>Privileged Identity Management</dt><dd>Just-in-time, time-bound, approval-gated activation of privileged roles</dd></div>
+        <div><dt>Azure Policy</dt><dd>Define and enforce rules on Azure resources for compliance</dd></div>
+        <div><dt>Resource lock</dt><dd>CanNotDelete or ReadOnly lock that protects critical resources</dd></div>
+        <div><dt>Tag</dt><dd>Key-value metadata used for cost allocation, ownership, and lifecycle</dd></div>
+        <div><dt>Resource group</dt><dd>Logical container for Azure resources sharing lifecycle and policies</dd></div>
+        <div><dt>Subscription</dt><dd>Billing and access boundary in Azure</dd></div>
+        <div><dt>Management group</dt><dd>Container above subscriptions for org-wide policy and access</dd></div>
+        <div><dt>Azure Cost Management</dt><dd>Cost analysis, budgets, alerts, and recommendations for Azure spend</dd></div>
+        <div><dt>Azure Advisor</dt><dd>Personalized recommendations across cost, security, performance, reliability</dd></div>
+        <div><dt>Azure Budget</dt><dd>Spend threshold with alerts via action groups</dd></div>
+        <div><dt>Storage account</dt><dd>Top-level Azure resource for blob, file, queue, table, and disk data</dd></div>
+        <div><dt>Azure Blob Storage</dt><dd>Object storage for unstructured data with Hot/Cool/Cold/Archive tiers</dd></div>
+        <div><dt>Blob container</dt><dd>Logical grouping of blobs within a storage account</dd></div>
+        <div><dt>Azure Files</dt><dd>Managed SMB and NFS file shares in the cloud</dd></div>
+        <div><dt>Azure file share</dt><dd>SMB or NFS share within an Azure Files account</dd></div>
+        <div><dt>Azure Disk Storage</dt><dd>Managed disks attached to Azure VMs (gp/premium/ultra SSD options)</dd></div>
+        <div><dt>Storage redundancy: LRS</dt><dd>3 copies in one datacenter: protects against drive failure only</dd></div>
+        <div><dt>Storage redundancy: ZRS</dt><dd>3 copies across Availability Zones in one region</dd></div>
+        <div><dt>Storage redundancy: GRS</dt><dd>LRS + async copy to a paired secondary region</dd></div>
+        <div><dt>Storage redundancy: GZRS</dt><dd>ZRS + async copy to a paired secondary region</dd></div>
+        <div><dt>Storage redundancy: RA-GRS / RA-GZRS</dt><dd>GRS/GZRS plus read access to the secondary region</dd></div>
+        <div><dt>Blob lifecycle management</dt><dd>Rules to auto-tier or delete blobs based on age and access</dd></div>
+        <div><dt>Soft delete (blob/container)</dt><dd>Recovery window for accidentally deleted blobs or containers</dd></div>
+        <div><dt>Blob versioning</dt><dd>Automatically maintains previous versions of objects</dd></div>
+        <div><dt>Object replication</dt><dd>Async replication of block blobs between storage accounts</dd></div>
+        <div><dt>Storage account encryption</dt><dd>Server-side encryption with Microsoft- or customer-managed keys</dd></div>
+        <div><dt>Customer managed key (CMK)</dt><dd>Bring-your-own key in Azure Key Vault for storage encryption</dd></div>
+        <div><dt>Shared Access Signature (SAS)</dt><dd>Time-limited signed URL granting scoped storage access</dd></div>
+        <div><dt>Stored access policy</dt><dd>Server-side policy that constrains and revokes SAS tokens</dd></div>
+        <div><dt>Storage access keys</dt><dd>Master keys for a storage account (rotate regularly)</dd></div>
+        <div><dt>Storage firewall and VNet rules</dt><dd>Restrict storage account network access to specific networks/IPs</dd></div>
+        <div><dt>Identity-based access for Azure Files</dt><dd>AD/Entra ID integration for SMB share authentication</dd></div>
+        <div><dt translate="no">AzCopy</dt><dd>CLI tool for high-throughput data transfer to/from Azure Storage</dd></div>
+        <div><dt>Azure Storage Explorer</dt><dd>Free GUI for managing Azure Storage resources</dd></div>
+        <div><dt>Azure Virtual Machine</dt><dd>IaaS Windows or Linux VMs in Azure</dd></div>
+        <div><dt>VM size</dt><dd>Performance tier (CPU/memory/network/disk) for a virtual machine</dd></div>
+        <div><dt>VM disk</dt><dd>OS disk + data disks (managed disks) attached to a VM</dd></div>
+        <div><dt>Encryption at host</dt><dd>Encrypts VM data on the host server (OS, data, temp disks)</dd></div>
+        <div><dt>Azure Disk Encryption</dt><dd>BitLocker (Windows) or DM-Crypt (Linux) for VM disks</dd></div>
+        <div><dt>Availability set</dt><dd>Logical grouping for fault and update domain spread within a datacenter</dd></div>
+        <div><dt>Availability zone</dt><dd>Physically separate datacenters within a region for higher SLA</dd></div>
+        <div><dt>Virtual Machine Scale Set (VMSS)</dt><dd>Identical VMs that scale automatically behind a load balancer</dd></div>
+        <div><dt>Move resource</dt><dd>Move VMs between resource groups, subscriptions, or regions</dd></div>
+        <div><dt>Azure Container Registry (ACR)</dt><dd>Private container registry with image scanning and replication</dd></div>
+        <div><dt>Azure Container Instances (ACI)</dt><dd>Run containers without managing servers (single container or pods)</dd></div>
+        <div><dt>Azure Container Apps</dt><dd>Serverless container app platform with built-in scale-to-zero</dd></div>
+        <div><dt>Azure App Service</dt><dd>Managed PaaS for hosting web apps, APIs, and mobile backends</dd></div>
+        <div><dt>App Service plan</dt><dd>Compute resources that host one or more App Service instances</dd></div>
+        <div><dt>App Service deployment slot</dt><dd>Live staging slot with swap for zero-downtime deploys</dd></div>
+        <div><dt>App Service custom domain</dt><dd>Map your DNS name to an App Service via CNAME or A record</dd></div>
+        <div><dt>App Service TLS binding</dt><dd>Bind a TLS cert (uploaded or App Service Managed) to a hostname</dd></div>
+        <div><dt>App Service backup</dt><dd>Scheduled or on-demand backups to Azure Storage</dd></div>
+        <div><dt>Azure Virtual Network (VNet)</dt><dd>Private network in Azure with subnets, routing, and security</dd></div>
+        <div><dt>Subnet</dt><dd>IP range within a VNet for grouping resources</dd></div>
+        <div><dt>VNet peering</dt><dd>Private connection between two VNets (intra- or inter-region)</dd></div>
+        <div><dt>Public IP address</dt><dd>Static or dynamic public IP attached to Azure resources</dd></div>
+        <div><dt>User-defined route (UDR)</dt><dd>Custom route table attached to a subnet</dd></div>
+        <div><dt>Network Security Group (NSG)</dt><dd>Stateful subnet/NIC-level firewall (allow/deny rules)</dd></div>
+        <div><dt>Application Security Group (ASG)</dt><dd>Logical group of VMs referenced by NSG rules</dd></div>
+        <div><dt>Azure Bastion</dt><dd>Browser-based RDP/SSH to VMs without exposing public IPs</dd></div>
+        <div><dt>Service endpoint</dt><dd>Direct VNet-to-PaaS-service connectivity over the Microsoft backbone</dd></div>
+        <div><dt>Private endpoint</dt><dd>Private IP in your VNet that maps to an Azure PaaS service</dd></div>
+        <div><dt>Azure DNS</dt><dd>Hosted DNS service for public and private zones</dd></div>
+        <div><dt>Private DNS zone</dt><dd>DNS zone resolved only from VNets you link to it</dd></div>
+        <div><dt>Azure Load Balancer</dt><dd>Layer 4 TCP/UDP load balancer (internal or public)</dd></div>
+        <div><dt>Application Gateway</dt><dd>Layer 7 load balancer with WAF capabilities</dd></div>
+        <div><dt>NAT gateway</dt><dd>Managed outbound NAT for private subnets</dd></div>
+        <div><dt>Azure VPN Gateway</dt><dd>Site-to-site or point-to-site IPsec VPN to Azure</dd></div>
+        <div><dt>Network Watcher</dt><dd>Diagnostics: connection monitor, packet capture, NSG flow logs</dd></div>
+        <div><dt>Azure Monitor</dt><dd>Unified metrics, logs, alarms, dashboards across Azure</dd></div>
+        <div><dt>Azure Monitor metric alert</dt><dd>Threshold-based alert on platform/custom metrics</dd></div>
+        <div><dt>Azure Monitor log alert</dt><dd>KQL log query that fires alerts on matching results</dd></div>
+        <div><dt>Action group</dt><dd>Set of receivers (email, SMS, webhook, runbook) for alerts</dd></div>
+        <div><dt>Alert processing rule</dt><dd>Filters and routes existing alerts (suppress, enrich, route)</dd></div>
+        <div><dt>Log Analytics workspace</dt><dd>Log storage and KQL query engine for Azure Monitor</dd></div>
+        <div><dt>Application Insights</dt><dd>APM for live applications: performance, exceptions, dependencies</dd></div>
+        <div><dt>VM Insights</dt><dd>Pre-built health/perf views for Azure VMs</dd></div>
+        <div><dt>Storage Insights</dt><dd>Pre-built monitoring view for storage accounts</dd></div>
+        <div><dt>Network Insights</dt><dd>Pre-built monitoring view for networking resources</dd></div>
+        <div><dt>Connection monitor</dt><dd>Network Watcher feature for proactive connectivity tests</dd></div>
+        <div><dt>Recovery Services vault</dt><dd>Container for backups of VMs, file shares, SQL, and Site Recovery items</dd></div>
+        <div><dt>Azure Backup vault</dt><dd>Newer modular backup vault for blob, disk, AKS, PostgreSQL Flexible Server</dd></div>
+        <div><dt>Backup policy</dt><dd>Frequency, retention, and time of backups for protected items</dd></div>
+        <div><dt>Site Recovery</dt><dd>Replicates VMs to a secondary region for disaster recovery failover</dd></div>
+        <div><dt>Backup report</dt><dd>Cross-vault reporting on backup health, jobs, and storage</dd></div>
+        <div><dt>Azure Resource Manager (ARM)</dt><dd>Deployment and management layer for Azure resources</dd></div>
+        <div><dt>ARM template</dt><dd>JSON template for declarative resource deployment</dd></div>
+        <div><dt>Bicep</dt><dd>DSL for declarative Azure deployment (transpiles to ARM)</dd></div>
+        <div><dt>Bicep CLI</dt><dd>Command-line tool to build, decompile, and validate Bicep</dd></div>
+        <div><dt>Deployment scope</dt><dd>Resource group, subscription, management group, or tenant</dd></div>
+        <div><dt>What-if deployment</dt><dd>Preview the changes a deployment would make before applying</dd></div>
+        <div><dt>Azure CLI</dt><dd>Cross-platform command-line interface for Azure</dd></div>
+        <div><dt>Azure PowerShell</dt><dd>PowerShell modules for managing Azure resources</dd></div>
+        <div><dt>Cloud Shell</dt><dd>Browser-based shell preloaded with Azure CLI and PowerShell</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2F70533-azure%2F" rel="nofollow sponsored">Top-rated AZ-104 course on Udemy</a></li>
@@ -407,7 +933,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Microsoft Azure Administrator practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published AZ-104 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">AZ-104</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -445,7 +971,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">AZ-104 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">AZ-104</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How much does the AZ-104 exam cost?</h3>
           <p>The AZ-104 exam costs $165 USD, though Microsoft sometimes offers discount vouchers through partner programs and events.</p>
@@ -485,19 +1011,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

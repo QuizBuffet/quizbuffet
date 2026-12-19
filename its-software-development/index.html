@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-software-development/#sample-questions",
+      "name": "ITS Software Development Sample Questions",
+      "url": "https://quizbuffet.com/its-software-development/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Software Development"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Two case labels share one section in the switch statement below. What does the program print when day is 6?\nint day = 6;\nswitch (day)\n{\n    case 6:\n    case 7:\n        Console.WriteLine(\"Weekend\");\n        break;\n    default:\n        Console.WriteLine(\"Weekday\");\n        break;\n}",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A compile error, since case 6 has no break"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Weekday"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Both words on two lines"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Weekend",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Empty case labels can be stacked, so case 6 shares the section that prints Weekend."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "While paused at a breakpoint, a developer wants to keep an eye on the value of a variable named total as they step through the code. What should they use?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Solution Explorer"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The Error List"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The Output window"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "The Watch window",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The Watch window shows the current value of chosen variables and expressions at each pause."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In a UML class diagram, a class box lists the members shown. Which C# access modifiers do the symbols indicate?\nAccount\n-----------------------\n- balance : decimal\n+ Deposit(amount : decimal)\n# Audit() : void",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "balance is public, Deposit is private, and Audit is internal"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "balance is protected, Deposit is public, and Audit is private"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "All three are public, since the symbols are only bullets"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "balance is private, Deposit public, Audit protected",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "In UML, - means private, + means public, and # means protected."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A vendor lists a SHA-256 value next to its installer download. What does comparing that value with the hash of the downloaded file prove?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "That the download was encrypted"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "That the vendor's identity was checked"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "That the file contains no viruses"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "The file was not altered in transit",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Any change to the file produces a completely different SHA-256 hash."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A base class has public virtual void Log(string msg). A derived class writes public override void Log(object msg). What happens?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It overrides Log, since object accepts strings"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It silently creates an overload"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It hides the base method"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A compile error: no suitable method found to override",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "An override must match the base signature exactly, including parameter types."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Array and object destructuring use default values. What is logged?\nconst [a, , b = 5] = [1, 2];\nconst { x, y: z = 3 } = { x: 4 };\nconsole.log(a + b + x + z);",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "7 appears"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "10 appears"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "NaN appears"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "13 appears",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "a is 1, b falls back to 5 because the third element is missing, x is 4, and z falls back to 3."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In an ERD, the Student entity lists StudentID, Name, and Email. What do these become in the database?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Separate tables"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Stored procedures"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Rows of the Student table"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Its columns",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Attributes of an entity map to columns."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The statements below run in order on an empty table T. Which values does T hold afterward?\nSTART TRANSACTION;\nINSERT INTO T VALUES (1);\nSAVEPOINT s1;\nINSERT INTO T VALUES (2);\nROLLBACK TO SAVEPOINT s1;\nINSERT INTO T VALUES (3);\nCOMMIT;",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Just the value 3"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Nothing, since ROLLBACK undoes the whole transaction"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "1, 2 and 3, all kept"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "1 and 3",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Rolling back to s1 undoes only the insert of 2; the inserts of 1 and 3 are committed. SQL Server spells these SAVE TRANSACTION s1 and ROLLBACK TRANSACTION s1."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Software Development</nav>
       <h1>Certiport ITS Software Development Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Software Development practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Software Development exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Software Development practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Software Development</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Software Development certification shows core software development skills across programming, object-oriented design, web applications, and databases. Candidates are expected to have some experience with C# and ANSI SQL, working knowledge of HTML, CSS, JavaScript, XML, and JSON, and at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Core Programming Concepts (memory, stacks and heaps, data types, decision structures, loops, recursion, flowcharts, exception handling, debugging, events, delegates, promises, and asynchronous code), Software Development Principles (the software development life cycle, Agile and Scrum, types of testing, application specifications, data structures, sorting and searching algorithms, version control, and secure coding), Object-Oriented Programming (classes, constructors, access modifiers, static members, encapsulation, inheritance, abstract and generic classes, interfaces, overriding, and overloading), Web Applications (HTML5, CSS3, and JavaScript ES6, HTTP, state management, cookies and web storage, hosting, REST and JSON web services, OAuth, and MVC, MVVM, and SPA patterns), and Databases (ERDs, normalization to 3NF, keys and indexes, ANSI SQL queries, stored procedures and triggers, transactions and isolation levels, Entity Framework and LINQ, and document and key-value NoSQL databases).</p>
       <p><em>Five objective areas · Core programming, software development principles, object-oriented programming, web applications, databases · C# and ANSI SQL · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,110 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Software Development Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-software-development/core-programming-concepts/36">
+        <p class="seo-cq-dom"><a href="/its-software-development/core-programming-concepts/">1.0 Core Programming Concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Two case labels share one section in the switch statement below. What does the program print when day is 6?</p>
+        <pre class="seo-cq-code">int day = 6;
+switch (day)
+{
+    case 6:
+    case 7:
+        Console.WriteLine(&quot;Weekend&quot;);
+        break;
+    default:
+        Console.WriteLine(&quot;Weekday&quot;);
+        break;
+}</pre>
+        <ul class="seo-cq-choices"><li>A. A compile error, since case 6 has no break</li><li>B. Weekday</li><li>C. Both words on two lines</li><li>D. Weekend</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Weekend</strong></p>
+          <p>Empty case labels can be stacked, so case 6 shares the section that prints Weekend.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/core-programming-concepts/66">
+        <p class="seo-cq-dom"><a href="/its-software-development/core-programming-concepts/">1.0 Core Programming Concepts</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> While paused at a breakpoint, a developer wants to keep an eye on the value of a variable named total as they step through the code. What should they use?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Solution Explorer</li><li>B. The Error List</li><li>C. The Watch window</li><li>D. The Output window</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. The Watch window</strong></p>
+          <p>The Watch window shows the current value of chosen variables and expressions at each pause.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/software-development-principles/133">
+        <p class="seo-cq-dom"><a href="/its-software-development/software-development-principles/">2.0 Software Development Principles</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> In a UML class diagram, a class box lists the members shown. Which C# access modifiers do the symbols indicate?</p>
+        <pre class="seo-cq-code">Account
+-----------------------
+- balance : decimal
++ Deposit(amount : decimal)
+# Audit() : void</pre>
+        <ul class="seo-cq-choices"><li>A. balance is public, Deposit is private, and Audit is internal</li><li>B. balance is private, Deposit public, Audit protected</li><li>C. balance is protected, Deposit is public, and Audit is private</li><li>D. All three are public, since the symbols are only bullets</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. balance is private, Deposit public, Audit protected</strong></p>
+          <p>In UML, - means private, + means public, and # means protected.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/software-development-principles/208">
+        <p class="seo-cq-dom"><a href="/its-software-development/software-development-principles/">2.0 Software Development Principles</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A vendor lists a SHA-256 value next to its installer download. What does comparing that value with the hash of the downloaded file prove?</p>
+        
+        <ul class="seo-cq-choices"><li>A. That the download was encrypted</li><li>B. That the vendor&#39;s identity was checked</li><li>C. That the file contains no viruses</li><li>D. The file was not altered in transit</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. The file was not altered in transit</strong></p>
+          <p>Any change to the file produces a completely different SHA-256 hash.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/object-oriented-programming/277">
+        <p class="seo-cq-dom"><a href="/its-software-development/object-oriented-programming/">3.0 Object-Oriented Programming</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A base class has public virtual void Log(string msg). A derived class writes public override void Log(object msg). What happens?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A compile error: no suitable method found to override</li><li>B. It overrides Log, since object accepts strings</li><li>C. It silently creates an overload</li><li>D. It hides the base method</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A compile error: no suitable method found to override</strong></p>
+          <p>An override must match the base signature exactly, including parameter types.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/web-applications/296">
+        <p class="seo-cq-dom"><a href="/its-software-development/web-applications/">4.0 Web Applications</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Array and object destructuring use default values. What is logged?</p>
+        <pre class="seo-cq-code">const [a, , b = 5] = [1, 2];
+const { x, y: z = 3 } = { x: 4 };
+console.log(a + b + x + z);</pre>
+        <ul class="seo-cq-choices"><li>A. 7 appears</li><li>B. 10 appears</li><li>C. 13 appears</li><li>D. NaN appears</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. 13 appears</strong></p>
+          <p>a is 1, b falls back to 5 because the third element is missing, x is 4, and z falls back to 3.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/databases/406">
+        <p class="seo-cq-dom"><a href="/its-software-development/databases/">5.0 Databases</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> In an ERD, the Student entity lists StudentID, Name, and Email. What do these become in the database?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Separate tables</li><li>B. Its columns</li><li>C. Stored procedures</li><li>D. Rows of the Student table</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Its columns</strong></p>
+          <p>Attributes of an entity map to columns.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-software-development/databases/460">
+        <p class="seo-cq-dom"><a href="/its-software-development/databases/">5.0 Databases</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> The statements below run in order on an empty table T. Which values does T hold afterward?</p>
+        <pre class="seo-cq-code">START TRANSACTION;
+INSERT INTO T VALUES (1);
+SAVEPOINT s1;
+INSERT INTO T VALUES (2);
+ROLLBACK TO SAVEPOINT s1;
+INSERT INTO T VALUES (3);
+COMMIT;</pre>
+        <ul class="seo-cq-choices"><li>A. 1 and 3</li><li>B. Just the value 3</li><li>C. Nothing, since ROLLBACK undoes the whole transaction</li><li>D. 1, 2 and 3, all kept</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. 1 and 3</strong></p>
+          <p>Rolling back to s1 undoes only the insert of 2; the inserts of 1 and 3 are committed. SQL Server spells these SAVE TRANSACTION s1 and ROLLBACK TRANSACTION s1.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-software-development/core-programming-concepts/"><strong>1.0 Core Programming Concepts</strong>, 95 questions (19% of exam)</a></li>
@@ -372,6 +747,49 @@
           <li><a href="/its-software-development/web-applications/"><strong>4.0 Web Applications</strong>, 95 questions (19% of exam)</a></li>
           <li><a href="/its-software-development/databases/"><strong>5.0 Databases</strong>, 120 questions (24% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Software Development</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">SDLC</dt><dd>Software development life cycle</dd></div>
+        <div><dt translate="no">OOP</dt><dd>Object-oriented programming</dd></div>
+        <div><dt translate="no">FIFO</dt><dd>First in, first out (queue order)</dd></div>
+        <div><dt translate="no">LIFO</dt><dd>Last in, first out (stack order)</dd></div>
+        <div><dt translate="no">UAT</dt><dd>User acceptance testing</dd></div>
+        <div><dt translate="no">AJAX</dt><dd>Asynchronous JavaScript and XML</dd></div>
+        <div><dt translate="no">XHR</dt><dd>XMLHttpRequest</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">REST</dt><dd>Representational state transfer</dd></div>
+        <div><dt translate="no">API</dt><dd>Application programming interface</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">XML</dt><dd>Extensible Markup Language</dd></div>
+        <div><dt translate="no">CSRF</dt><dd>Cross-site request forgery</dd></div>
+        <div><dt translate="no">MVC</dt><dd>Model-view-controller</dd></div>
+        <div><dt translate="no">MVVM</dt><dd>Model-view-viewmodel</dd></div>
+        <div><dt translate="no">SPA</dt><dd>Single-page application</dd></div>
+        <div><dt translate="no">ERD</dt><dd>Entity relationship diagram</dd></div>
+        <div><dt translate="no">3NF</dt><dd>Third normal form</dd></div>
+        <div><dt translate="no">DDL</dt><dd>Data definition language</dd></div>
+        <div><dt translate="no">DML</dt><dd>Data manipulation language</dd></div>
+        <div><dt translate="no">LINQ</dt><dd>Language Integrated Query (.NET)</dd></div>
+        <div><dt translate="no">EF</dt><dd>Entity Framework</dd></div>
+        <div><dt translate="no">NoSQL</dt><dd>Non-relational databases, such as document and key-value stores</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Software Development</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Memory and Data Types</dt><dd>Stack and heap, value and reference types, storage sizes, numeric and text data, and garbage collection</dd></div>
+        <div><dt>Algorithms and Flowcharts</dt><dd>if, else, and switch, decision tables, for, while, and do-while loops, recursion, and reading flowcharts</dd></div>
+        <div><dt>Error Handling and Debugging</dt><dd>try, catch, and finally, throwing exceptions, stack traces, breakpoints, step into, and step over</dd></div>
+        <div><dt>Events and Async Code</dt><dd>Events, delegates, promises, AJAX and XHR, synchronous vs asynchronous calls, and immutability</dd></div>
+        <div><dt>SDLC and Agile</dt><dd>Requirements, design, implementation, testing, deployment, maintenance, Scrum, and types of testing</dd></div>
+        <div><dt>Data Structures</dt><dd>Arrays, stacks, queues, linked lists, dictionaries, sorting and searching algorithms, and performance</dd></div>
+        <div><dt>Version Control</dt><dd>Branching, merging, cloning, check-in and check-out, rollback, conflicts, and code review</dd></div>
+        <div><dt>Secure Coding</dt><dd>Encryption, hashing, digital signatures, keys, CSRF, SQL injection, and iframe risks</dd></div>
+        <div><dt>Classes and Objects</dt><dd>Fields, properties, methods, events, constructors, access modifiers, static members, encapsulation, and composition</dd></div>
+        <div><dt>Inheritance and Polymorphism</dt><dd>Base and derived classes, abstract and generic classes, interfaces, overriding, and overloading</dd></div>
+        <div><dt>Web Applications</dt><dd>HTML5, CSS3, ES6, HTTP requests and responses, cookies and web storage, page lifecycle, and hosting</dd></div>
+        <div><dt>Web Services and Patterns</dt><dd>REST APIs, JSON, XML, OAuth, MVC, MVVM, and single-page applications</dd></div>
+        <div><dt>Relational Databases</dt><dd>ERDs, normalization to 3NF, keys, indexes, SQL queries, stored procedures, triggers, and transactions</dd></div>
+        <div><dt>Data Access and NoSQL</dt><dd>Entity Framework code-first and database-first, connection pools, LINQ, and document and key-value stores</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Software%2520Development%2520IT%2520Specialist%2520Software%2520Development" rel="nofollow sponsored">IT Specialist Software Development courses on Udemy</a></li>
@@ -380,7 +798,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Software Development practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Software Development objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Software Development</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +836,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Software Development questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Software Development</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Software Development exam?</h3>
           <p>Five objective areas: core programming concepts; software development principles, including the SDLC, data structures, version control, and secure coding; object-oriented programming; web applications and web services; and databases, including SQL, transactions, Entity Framework, and NoSQL.</p>
@@ -450,19 +868,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-cysa-plus',
   name: 'CompTIA CySA+',
   code: 'CS0-003',
+  aliases: ['CySA', 'Cybersecurity Analyst'],
   vendor: 'CompTIA',
   tagline: 'Threat detection and incident response for security analysts',
   about: 'CySA+ (Cybersecurity Analyst+) certifies analysts who detect and respond to threats, perform vulnerability management, and conduct incident response. It covers security operations, threat hunting, vulnerability scanning and prioritization, incident handling, and communicating findings to stakeholders. Aimed at professionals with 4 years of hands-on SOC or incident response experience.',

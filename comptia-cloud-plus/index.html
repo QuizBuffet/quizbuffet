@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,6 +261,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/comptia-cloud-plus/#sample-questions",
+      "name": "CV0-004 Sample Questions",
+      "url": "https://quizbuffet.com/comptia-cloud-plus/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CompTIA Cloud+"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which of the following workloads is LEAST suitable for spot instances?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Genomic sequencing batch jobs that run for several hours and can restart from checkpoints"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Rendering farm jobs producing video frames that can be reassigned to other instances on interruption"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A log analysis pipeline processing last week's log files in parallel"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances, an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An Application Gateway is configured to terminate SSL at the gateway and forward traffic to backend servers over HTTP. A security audit flags this as a compliance concern. What is the recommended remediation?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Disable the Application Gateway and use the Network Load Balancer instead"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Move the SSL certificate from the Application Gateway to each individual backend server"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Replace HTTPS with HTTP for all traffic to eliminate encryption complexity"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "End-to-end SSL (also called SSL bridging) re-encrypts traffic from the Application Gateway to the backend servers, ensuring data is encrypted throughout the entire request path and resolving the compliance concern. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is a community cloud deployment model?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A cloud environment accessible to anyone on the internet"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A cloud environment operated by a single organization for their exclusive use"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A combination of public and private cloud resources connected by a network"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Community cloud is a shared model for a defined group of organizations with common concerns, such as the same regulatory requirements, security classification level, or industry standards. Members share infrastructure costs while maintaining more isolation than public cloud. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A government agency operates under FedRAMP requirements and wants to migrate to cloud. Which action is MOST important during cloud provider selection?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Selecting the cheapest available cloud region"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Selecting a provider headquartered in Washington D.C."
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Ensuring the provider offers the largest instance types available"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Verifying that the cloud provider's services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency's data classification",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "FedRAMP authorization is a prerequisite for federal agency cloud use. The provider must hold FedRAMP authorization at the appropriate impact level matching the agency's data classification, using a non-FedRAMP-authorized cloud service violates federal security requirements. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What characterizes a minor version update in cloud software lifecycle management?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Minor updates always contain breaking changes requiring application code modifications"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Minor updates are only applied once per year"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Minor updates exclusively fix security vulnerabilities without adding any new features"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Minor versions (e.g., 14.5 → 14.6) add new capabilities or improvements within a major version's compatibility contract, applications designed for 14.x should work with all 14.x minor versions without code changes. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A healthcare organization keeps patient records for 10 years per state regulation. HIPAA requires a minimum of 6 years. The state law is more stringent. Which retention period MUST the organization apply?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "6 years, federal HIPAA requirements always supersede state laws"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The organization can choose either 6 or 10 years based on cost preference"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "No retention period applies since the regulations conflict"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "When multiple regulations apply, organizations must comply with the most stringent requirement to satisfy all applicable regulations simultaneously. The 10-year state requirement exceeds HIPAA's 6-year minimum, 10 years satisfies both. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A CI/CD build pipeline for a containerized cloud application should include which build stages in what order?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Build container image → Push to production → Test later"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Deploy to production → Test if it works → Rollback if needed"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Security scan → Push to production → Run tests after deployment"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The correct build pipeline progression shifts quality gates left: early unit tests catch failures before expensive container builds, image security scanning catches vulnerabilities before deployment, staging deployment validates in a realistic environment, and production deployment follows all preceding validations. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A cloud application can connect to services using IP addresses but fails when using hostnames. `ping google.com` fails with 'Name or service not known'. What is the MOST likely cause?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The instance lacks sufficient CPU to perform DNS lookups"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The instance needs to be rebooted for DNS to function"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "DNS resolution requires special cloud provider licensing"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Working IP connectivity with failed hostname resolution confirms DNS is the issue. Root causes include: missing or incorrect /etc/resolv.conf, unreachable DNS server IP, or security group/NACL blocking UDP 53 to the DNS resolver. This is the correct answer."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -376,8 +647,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CompTIA Cloud+</nav>
-      <h1>CompTIA Cloud+ Practice Test and Practice Exam Questions (CV0-004)</h1>
-      <p>Free CompTIA Cloud+ practice test with <strong>1200+ exam-style questions</strong> across 6 domains, organized like the real CV0-004 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>CompTIA Cloud+ Practice Test and Practice Exam Questions (<span translate="no">CV0-004</span>)</h1>
+      <p>Free CompTIA Cloud+ practice test with <strong>1200+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">CV0-004</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Cloud+ validates your ability to deploy, secure, and manage cloud environments across providers. It covers architecture decisions, automation with IaC, backup and recovery, identity management, DevOps pipelines, and troubleshooting real-world cloud issues. Built for professionals with 2-3 years of hands-on cloud or systems experience.</p>
       <p><em>Maximum 90 questions · 90 minutes · Passing score 750/900 · Multiple-choice and performance-based</em></p>
       <h2>Exam at a Glance</h2>
@@ -395,6 +666,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.comptia.org/en-us/certifications/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">CV0-004 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/cloud-architecture/272">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/cloud-architecture/">1.0 Cloud Architecture</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Which of the following workloads is LEAST suitable for spot instances?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption</li><li>B. Genomic sequencing batch jobs that run for several hours and can restart from checkpoints</li><li>C. Rendering farm jobs producing video frames that can be reassigned to other instances on interruption</li><li>D. A log analysis pipeline processing last week&#39;s log files in parallel</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption</strong></p>
+          <p>A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances, an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/cloud-architecture/83">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/cloud-architecture/">1.0 Cloud Architecture</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> An Application Gateway is configured to terminate SSL at the gateway and forward traffic to backend servers over HTTP. A security audit flags this as a compliance concern. What is the recommended remediation?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Disable the Application Gateway and use the Network Load Balancer instead</li><li>B. Move the SSL certificate from the Application Gateway to each individual backend server</li><li>C. Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers</li><li>D. Replace HTTPS with HTTP for all traffic to eliminate encryption complexity</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers</strong></p>
+          <p>End-to-end SSL (also called SSL bridging) re-encrypts traffic from the Application Gateway to the backend servers, ensuring data is encrypted throughout the entire request path and resolving the compliance concern. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/401">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/deployment/">2.0 Deployment</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> What is a community cloud deployment model?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers</li><li>B. A cloud environment accessible to anyone on the internet</li><li>C. A cloud environment operated by a single organization for their exclusive use</li><li>D. A combination of public and private cloud resources connected by a network</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers</strong></p>
+          <p>Community cloud is a shared model for a defined group of organizations with common concerns, such as the same regulatory requirements, security classification level, or industry standards. Members share infrastructure costs while maintaining more isolation than public cloud. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/476">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/deployment/">2.0 Deployment</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A government agency operates under FedRAMP requirements and wants to migrate to cloud. Which action is MOST important during cloud provider selection?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Selecting the cheapest available cloud region</li><li>B. Selecting a provider headquartered in Washington D.C.</li><li>C. Ensuring the provider offers the largest instance types available</li><li>D. Verifying that the cloud provider&#39;s services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency&#39;s data classification</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Verifying that the cloud provider&#39;s services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency&#39;s data classification</strong></p>
+          <p>FedRAMP authorization is a prerequisite for federal agency cloud use. The provider must hold FedRAMP authorization at the appropriate impact level matching the agency&#39;s data classification, using a non-FedRAMP-authorized cloud service violates federal security requirements. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/operations/729">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/operations/">3.0 Operations</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What characterizes a minor version update in cloud software lifecycle management?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently</li><li>B. Minor updates always contain breaking changes requiring application code modifications</li><li>C. Minor updates are only applied once per year</li><li>D. Minor updates exclusively fix security vulnerabilities without adding any new features</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently</strong></p>
+          <p>Minor versions (e.g., 14.5 → 14.6) add new capabilities or improvements within a major version&#39;s compatibility contract, applications designed for 14.x should work with all 14.x minor versions without code changes. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/security/794">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/security/">4.0 Security</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A healthcare organization keeps patient records for 10 years per state regulation. HIPAA requires a minimum of 6 years. The state law is more stringent. Which retention period MUST the organization apply?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 6 years, federal HIPAA requirements always supersede state laws</li><li>B. The organization can choose either 6 or 10 years based on cost preference</li><li>C. 10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation</li><li>D. No retention period applies since the regulations conflict</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. 10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation</strong></p>
+          <p>When multiple regulations apply, organizations must comply with the most stringent requirement to satisfy all applicable regulations simultaneously. The 10-year state requirement exceeds HIPAA&#39;s 6-year minimum, 10 years satisfies both. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/devops-fundamentals/1026">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/devops-fundamentals/">5.0 DevOps Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A CI/CD build pipeline for a containerized cloud application should include which build stages in what order?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Build container image → Push to production → Test later</li><li>B. Deploy to production → Test if it works → Rollback if needed</li><li>C. Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval</li><li>D. Security scan → Push to production → Run tests after deployment</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval</strong></p>
+          <p>The correct build pipeline progression shifts quality gates left: early unit tests catch failures before expensive container builds, image security scanning catches vulnerabilities before deployment, staging deployment validates in a realistic environment, and production deployment follows all preceding validations. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/troubleshooting/1133">
+        <p class="seo-cq-dom"><a href="/comptia-cloud-plus/troubleshooting/">6.0 Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A cloud application can connect to services using IP addresses but fails when using hostnames. `ping google.com` fails with &#39;Name or service not known&#39;. What is the MOST likely cause?</p>
+        
+        <ul class="seo-cq-choices"><li>A. DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver</li><li>B. The instance lacks sufficient CPU to perform DNS lookups</li><li>C. The instance needs to be rebooted for DNS to function</li><li>D. DNS resolution requires special cloud provider licensing</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver</strong></p>
+          <p>Working IP connectivity with failed hostname resolution confirms DNS is the issue. Root causes include: missing or incorrect /etc/resolv.conf, unreachable DNS server IP, or security group/NACL blocking UDP 53 to the DNS resolver. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/comptia-cloud-plus/cloud-architecture/"><strong>1.0 Cloud Architecture</strong>, 384 questions (23% of exam)</a></li>
@@ -404,6 +757,184 @@
           <li><a href="/comptia-cloud-plus/devops-fundamentals/"><strong>5.0 DevOps Fundamentals</strong>, 112 questions (10% of exam)</a></li>
           <li><a href="/comptia-cloud-plus/troubleshooting/"><strong>6.0 Troubleshooting</strong>, 100 questions (12% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">CV0-004</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">AES</dt><dd>Advanced Encryption Standard</dd></div>
+        <div><dt translate="no">AI</dt><dd>Artificial Intelligence</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol</dd></div>
+        <div><dt translate="no">BYOD</dt><dd>Bring Your Own Device</dd></div>
+        <div><dt translate="no">CaC</dt><dd>Configuration as Code</dd></div>
+        <div><dt translate="no">CDN</dt><dd>Content Delivery Network</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration/Continuous Deployment</dd></div>
+        <div><dt translate="no">CIS</dt><dd>Center for Internet Security</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Common Language Infrastructure</dd></div>
+        <div><dt translate="no">CPU</dt><dd>Central Processing Unit</dd></div>
+        <div><dt translate="no">CRM</dt><dd>Customer Relationship Management</dd></div>
+        <div><dt translate="no">CRUD</dt><dd>Create, Read, Update, Delete</dd></div>
+        <div><dt translate="no">CSA</dt><dd>Cloud Security Alliance</dd></div>
+        <div><dt translate="no">CSP</dt><dd>Cloud Service Provider</dd></div>
+        <div><dt translate="no">CVE</dt><dd>Common Vulnerabilities and Exposures</dd></div>
+        <div><dt translate="no">CVSS</dt><dd>Common Vulnerability Scoring System</dd></div>
+        <div><dt translate="no">CWE</dt><dd>Common Weakness Enumeration</dd></div>
+        <div><dt translate="no">CWSS</dt><dd>Common Weakness Scoring System</dd></div>
+        <div><dt translate="no">DBaaS</dt><dd>Database as a Service</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DHCP</dt><dd>Dynamic Host Configuration Protocol</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">DR</dt><dd>Disaster Recovery</dd></div>
+        <div><dt translate="no">DSS</dt><dd>Data Security Standard</dd></div>
+        <div><dt translate="no">ELK</dt><dd>Elasticsearch, Logstash, and Kibana</dd></div>
+        <div><dt translate="no">FaaS</dt><dd>Function as a Service</dd></div>
+        <div><dt translate="no">GDPR</dt><dd>General Data Protection Regulation</dd></div>
+        <div><dt translate="no">GPU</dt><dd>Graphics Processing Unit</dd></div>
+        <div><dt translate="no">HDD</dt><dd>Hard Disk Drive</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">ICMP</dt><dd>Internet Control Management Protocol</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IOPS</dt><dd>Input/Output Operations Per Second</dd></div>
+        <div><dt translate="no">IP</dt><dd>Internet Protocol</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">iSCSI</dt><dd>Internet Small Computer System Interface</dd></div>
+        <div><dt translate="no">ISO</dt><dd>International Organization for Standardization</dd></div>
+        <div><dt translate="no">ISP</dt><dd>Internet Service Provider</dd></div>
+        <div><dt translate="no">ITIL</dt><dd>Information Technology Infrastructure Library</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">LAN</dt><dd>Local Area Network</dd></div>
+        <div><dt translate="no">LDAP</dt><dd>Lightweight Directory Access Protocol</dd></div>
+        <div><dt translate="no">LUN</dt><dd>Logical Unit Number</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor Authentication</dd></div>
+        <div><dt translate="no">ML</dt><dd>Machine Learning</dd></div>
+        <div><dt translate="no">MTU</dt><dd>Maximum Transmission Unit</dd></div>
+        <div><dt translate="no">NAS</dt><dd>Network Attached Storage</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NIC</dt><dd>Network Interface Card</dd></div>
+        <div><dt translate="no">NoSQL</dt><dd>Not Only Structured Query Language</dd></div>
+        <div><dt translate="no">NTP</dt><dd>Network Time Protocol</dd></div>
+        <div><dt translate="no">NVME</dt><dd>Non-volatile Memory Express</dd></div>
+        <div><dt translate="no">OAuth</dt><dd>Open Authorization</dd></div>
+        <div><dt translate="no">OIDC</dt><dd>OpenID Connect Protocol</dd></div>
+        <div><dt translate="no">OS</dt><dd>Operating System</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PCI</dt><dd>Payment Card Industry</dd></div>
+        <div><dt translate="no">RACI</dt><dd>Responsible, Accountable, Consulted, Informed</dd></div>
+        <div><dt translate="no">RAID</dt><dd>Redundant Array of Inexpensive Disks</dd></div>
+        <div><dt translate="no">RAM</dt><dd>Random-access Memory</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">REST</dt><dd>Representational State Transfer</dd></div>
+        <div><dt translate="no">RPC</dt><dd>Remote Procedure Call</dd></div>
+        <div><dt translate="no">RPM</dt><dd>Red Hat Package Manager</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTMP</dt><dd>Real-time Messaging Protocol</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SAML</dt><dd>Security Assertion Markup Language</dd></div>
+        <div><dt translate="no">SAN</dt><dd>Storage Area Network</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SDN</dt><dd>Software-defined Network</dd></div>
+        <div><dt translate="no">SOAP</dt><dd>Simple Object Access Protocol</dd></div>
+        <div><dt translate="no">SOC2</dt><dd>System and Organization Controls 2</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">SSD</dt><dd>Solid-state Drive</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell</dd></div>
+        <div><dt translate="no">SSL</dt><dd>Secure Sockets Layer</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">STAR</dt><dd>Security, Trust, Assurance, Risk</dd></div>
+        <div><dt translate="no">TCP</dt><dd>Transmission Control Protocol</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">USB</dt><dd>Universal Serial Bus</dd></div>
+        <div><dt translate="no">vCPU</dt><dd>Virtual CPU</dd></div>
+        <div><dt translate="no">VDI</dt><dd>Virtual Desktop Interface</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual LAN</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual Machine</dd></div>
+        <div><dt translate="no">vNIC</dt><dd>Virtual NIC</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">CV0-004</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a service: the provider runs the hardware; you manage the OS, apps, and data</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a service: the provider runs the OS and runtime; you deploy your code</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a service: a finished application delivered over the internet</dd></div>
+        <div><dt>Shared Responsibility Model</dt><dd>Split of security duties between the cloud provider and the customer, which changes by service model</dd></div>
+        <div><dt>Public Cloud</dt><dd>Resources owned by a provider and shared by many tenants over the internet</dd></div>
+        <div><dt>Private Cloud</dt><dd>Cloud resources dedicated to one organization, on premises or hosted</dd></div>
+        <div><dt>Hybrid Cloud</dt><dd>A mix of public and private cloud connected so workloads can move between them</dd></div>
+        <div><dt>Multicloud</dt><dd>Using services from more than one public cloud provider</dd></div>
+        <div><dt>Availability Zone</dt><dd>An isolated data center group inside a region, used to survive a site failure</dd></div>
+        <div><dt>Region</dt><dd>A geographic area holding several availability zones; affects latency and data residency</dd></div>
+        <div><dt>Edge Computing</dt><dd>Processing data close to where it is produced to cut latency and bandwidth</dd></div>
+        <div><dt>Hypervisor</dt><dd>Software that creates and runs virtual machines (Type 1 on bare metal, Type 2 on a host OS)</dd></div>
+        <div><dt>Containers</dt><dd>Lightweight isolated packages of an app and its dependencies that share the host kernel</dd></div>
+        <div><dt>Container Orchestration</dt><dd>Automated scheduling, scaling, and healing of containers, as Kubernetes does</dd></div>
+        <div><dt>Serverless</dt><dd>Running code as functions on demand without managing servers; billed per execution</dd></div>
+        <div><dt>Microservices</dt><dd>An app built as small independent services that talk through APIs</dd></div>
+        <div><dt>Block Storage</dt><dd>Raw volumes attached to a VM, used for operating systems and databases</dd></div>
+        <div><dt>Object Storage</dt><dd>Files stored as objects with metadata in buckets, reached over HTTP; scales cheaply</dd></div>
+        <div><dt>File Storage</dt><dd>Shared file systems mounted over the network with NFS or SMB</dd></div>
+        <div><dt>Storage Tiers</dt><dd>Hot, cool, and archive classes that trade access speed for lower cost</dd></div>
+        <div><dt>Thin Provisioning</dt><dd>Allocating storage space only as data is actually written</dd></div>
+        <div><dt>Virtual Private Cloud</dt><dd>A logically isolated network inside a public cloud with your own subnets and routing</dd></div>
+        <div><dt>Load Balancer</dt><dd>Spreads incoming traffic across several instances for performance and availability</dd></div>
+        <div><dt>Content Delivery Network</dt><dd>Caches content at edge locations close to users to speed delivery</dd></div>
+        <div><dt>Autoscaling</dt><dd>Adding or removing instances automatically based on load metrics</dd></div>
+        <div><dt>Vertical Scaling</dt><dd>Scaling up by giving one instance more CPU or memory</dd></div>
+        <div><dt>Horizontal Scaling</dt><dd>Scaling out by adding more instances behind a load balancer</dd></div>
+        <div><dt>High Availability</dt><dd>Design with redundant parts so a service stays up when one part fails</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery point objective: the most data loss, measured in time, the business accepts</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery time objective: how quickly a service must be restored after an outage</dd></div>
+        <div><dt>Reserved Instances</dt><dd>Committing to capacity for one or three years in exchange for a lower price</dd></div>
+        <div><dt>Spot Instances</dt><dd>Spare capacity sold cheaply that the provider can reclaim at short notice</dd></div>
+        <div><dt>Rehost (Lift and Shift)</dt><dd>Moving an app to the cloud with little or no change</dd></div>
+        <div><dt>Refactor</dt><dd>Rewriting parts of an app to use cloud native services</dd></div>
+        <div><dt>Blue-Green Deployment</dt><dd>Running two identical environments and switching traffic to the new one at release</dd></div>
+        <div><dt>Canary Deployment</dt><dd>Releasing a change to a small share of users first, then widening it</dd></div>
+        <div><dt>Rolling Deployment</dt><dd>Updating instances a few at a time so the service stays up</dd></div>
+        <div><dt>Infrastructure as Code</dt><dd>Defining servers, networks, and storage in files that tools apply repeatably</dd></div>
+        <div><dt>Golden Image</dt><dd>A hardened, preconfigured template used to launch consistent instances</dd></div>
+        <div><dt>Database Migration</dt><dd>Moving data and schema to a cloud database, often with replication to limit downtime</dd></div>
+        <div><dt>Monitoring and Alerting</dt><dd>Collecting metrics and logs and notifying staff when thresholds are crossed</dd></div>
+        <div><dt>Baseline</dt><dd>Normal performance figures used to spot unusual behavior</dd></div>
+        <div><dt>Tagging</dt><dd>Labels on resources for cost tracking, ownership, and automation</dd></div>
+        <div><dt>Snapshot</dt><dd>A point in time copy of a volume or VM used for quick rollback</dd></div>
+        <div><dt>Backup Types</dt><dd>Full, incremental, and differential backups that trade speed for restore effort</dd></div>
+        <div><dt>Patch Management</dt><dd>Testing and applying updates to systems on a schedule</dd></div>
+        <div><dt>Lifecycle Management</dt><dd>Tracking resources from creation through retirement, including version end of life</dd></div>
+        <div><dt>Right-sizing</dt><dd>Matching instance sizes to real usage to cut waste</dd></div>
+        <div><dt>Chargeback and Showback</dt><dd>Billing departments for cloud use, or just reporting it to them</dd></div>
+        <div><dt>Identity and Access Management</dt><dd>Controlling who can do what to which cloud resource</dd></div>
+        <div><dt>Least Privilege</dt><dd>Granting only the permissions a user or service needs</dd></div>
+        <div><dt>Federation</dt><dd>Letting users sign in with an identity from another trusted provider</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor authentication: two or more different kinds of proof of identity</dd></div>
+        <div><dt>Security Group</dt><dd>A stateful virtual firewall attached to instances</dd></div>
+        <div><dt>Network ACL</dt><dd>Stateless allow and deny rules applied at the subnet level</dd></div>
+        <div><dt>Encryption at Rest</dt><dd>Protecting stored data with encryption, often using provider managed keys</dd></div>
+        <div><dt>Encryption in Transit</dt><dd>Protecting data moving across networks with TLS or VPN</dd></div>
+        <div><dt>Key Management Service</dt><dd>Managed service to create, store, rotate, and control encryption keys</dd></div>
+        <div><dt>Secrets Management</dt><dd>Storing passwords, tokens, and keys in a vault instead of in code</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web application firewall: filters HTTP traffic for attacks like SQL injection</dd></div>
+        <div><dt>Vulnerability Scanning</dt><dd>Automated checks of systems and images for known weaknesses</dd></div>
+        <div><dt>Data Sovereignty</dt><dd>Data being subject to the laws of the country where it is stored</dd></div>
+        <div><dt>Compliance Frameworks</dt><dd>Rule sets such as PCI DSS, HIPAA, and GDPR that cloud designs must meet</dd></div>
+        <div><dt>CI/CD Pipeline</dt><dd>Automated build, test, and release of code on every change</dd></div>
+        <div><dt>Version Control</dt><dd>Tracking code changes in a repository such as Git, with branches and merges</dd></div>
+        <div><dt>Configuration Management</dt><dd>Tools like Ansible that keep systems in a declared state</dd></div>
+        <div><dt translate="no">API</dt><dd>Programming interface used to automate cloud resources</dd></div>
+        <div><dt>Observability</dt><dd>Understanding system state from logs, metrics, and traces</dd></div>
+        <div><dt>Troubleshooting Methodology</dt><dd>Identify the problem, theorize, test, plan, fix, verify, and document</dd></div>
+        <div><dt>Configuration Drift</dt><dd>Systems slowly differing from their intended configuration</dd></div>
+        <div><dt>Resource Quota</dt><dd>Account limits on resources that can block new deployments when reached</dd></div>
+        <div><dt>Latency</dt><dd>Delay in network response, often from distance or routing problems</dd></div>
+        <div><dt>Certificate Expiration</dt><dd>An expired TLS certificate that breaks secure connections</dd></div>
+        <div><dt>DNS Misconfiguration</dt><dd>Wrong or stale records that send users to the wrong place or nowhere</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Ftotal-cloud-computing-comptia-cloud-cert-cv0-002%2F" rel="nofollow sponsored">Top-rated CV0-004 course on Udemy</a></li>
@@ -412,7 +943,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's CompTIA Cloud+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published CV0-004 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">CV0-004</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -450,7 +981,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">CV0-004 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">CV0-004</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the Cloud+ exam?</h3>
           <p>Up to 90 questions, multiple-choice and performance-based, in 90 minutes.</p>
@@ -486,19 +1017,19 @@
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
           <a class="cert-related-card" href="/aws-cloudops-engineer-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified CloudOps Engineer Associate</div>
-            <div class="cert-related-code">SOA-C03</div>
+            <div class="cert-related-code" translate="no">SOA-C03</div>
             <div class="cert-related-tag">Deploy, manage, and operate workloads on AWS</div>
           </a>
         </div>

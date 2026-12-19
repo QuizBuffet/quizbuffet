@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -225,6 +225,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/microsoft-az-900/#sample-questions",
+      "name": "AZ-900 Sample Questions",
+      "url": "https://quizbuffet.com/microsoft-az-900/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Microsoft Azure Fundamentals"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team is deciding how to use cloud services. Which statement about PaaS is accurate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Stop monitoring because the service is in the cloud"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Treat governance as a one-time setup rather than continuous management"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Skip Azure Policy and rely on team agreement to enforce naming and tagging"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "PaaS provides less operating system control than IaaS but more application control than SaaS",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "In this scenario, PaaS sits between infrastructure control and fully managed software consumption."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A business team is comparing cloud options. Which choice correctly describes cloud service type use cases?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Treat Microsoft Entra ID as just a password directory"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Treat dev/test environments as production with the same compliance controls"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Treat Azure ExpressRoute as a backup VPN tunnel for site-to-site connectivity"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Choose IaaS when custom drivers or OS-level configuration are required",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "IaaS provides the most control over the guest environment."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team needs a basic Azure design decision related to Azure resources and resource groups. Which answer is correct?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Believe pay-as-you-go means workloads are free when idle but throttled at peak"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Configure MFA only for the most senior administrators"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Choose IaaS for a quick MVP web app where speed-to-market is the only priority"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "An Azure resource is a manageable item such as a virtual machine, storage account, or database",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Resources are the individual service instances that customers create and manage."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A training question asks about Azure subscriptions. Which response best matches Azure fundamentals?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use Conditional Access only for blocking sign-ins, never for context-aware grants"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use Azure Key Vault to host source code"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use Privileged Identity Management to permanently grant admin roles to all team members"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An Azure subscription is a billing and access boundary for Azure resources",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Subscriptions associate resource usage with billing and access management."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team needs a basic Azure design decision related to Azure authentication methods. Which answer is correct?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use Azure Front Door as a layer 4 load balancer for non-HTTP TCP traffic"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Treat predictability only as performance predictability and ignore cost predictability"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Disable Microsoft Defender for Cloud to reduce noise during initial deployment"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Single sign-on lets users access multiple applications after signing in once",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SSO can improve user experience and centralize authentication."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team needs to understand Network Watcher. Which answer matches Azure fundamentals?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Skip Azure Service Health alerts and rely on user reports for outage awareness"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a NAT gateway as a stateful inspection firewall for east-west traffic"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use Azure Migrate as a real-time monitoring dashboard for production workloads"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Network Watcher can help inspect network topology, connection problems, and packet flow",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "It provides network diagnostic tools for Azure environments."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team needs to understand Azure Monitor Log Analytics alerts and Application Insights. Which answer matches Azure fundamentals?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use Azure Virtual Machines for a stateless web app that should scale to zero with no traffic"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use Application Insights to host static website assets"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Treat resource groups as a global concept that spans multiple subscriptions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Application Insights monitors application performance, availability, and usage",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Application Insights provides application-level telemetry for developers and operators."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "You want to be alerted when a planned Azure platform maintenance affects the regions hosting your workloads. Which service should you configure alerts on?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Azure Advisor"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Azure Cost Management"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Microsoft Defender for Cloud"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Azure Service Health",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Azure Service Health publishes service issues, planned maintenance, and health advisories scoped to your resources."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -341,7 +612,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Azure Fundamentals</nav>
       <h1>AZ-900 Azure Fundamentals Practice Test and Practice Exam Questions</h1>
-      <p>Free AZ-900 Azure Fundamentals practice test with <strong>312+ exam-style questions</strong> across 3 domains, organized like the real AZ-900 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free AZ-900 Azure Fundamentals practice test with <strong>312+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">AZ-900</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Microsoft Azure Fundamentals (AZ-900) is the entry-level Azure certification. It covers cloud concepts (IaaS/PaaS/SaaS, public/private/hybrid, shared responsibility, consumption-based pricing), core Azure architecture and services (regions, availability zones, compute, networking, storage, databases, identity), and Azure management and governance (cost management, Microsoft Entra, role-based access control, Azure Policy, monitoring, support).</p>
       <p><em>40-60 questions · 60 minutes · Multiple-choice and case-study formats · Pass score 700/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -359,12 +630,258 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://learn.microsoft.com/en-us/credentials/certifications/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">AZ-900 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/67">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-cloud-concepts/">1.0 Describe cloud concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A project team is deciding how to use cloud services. Which statement about PaaS is accurate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Stop monitoring because the service is in the cloud</li><li>B. Treat governance as a one-time setup rather than continuous management</li><li>C. PaaS provides less operating system control than IaaS but more application control than SaaS</li><li>D. Skip Azure Policy and rely on team agreement to enforce naming and tagging</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. PaaS provides less operating system control than IaaS but more application control than SaaS</strong></p>
+          <p>In this scenario, PaaS sits between infrastructure control and fully managed software consumption.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/82">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-cloud-concepts/">1.0 Describe cloud concepts</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A business team is comparing cloud options. Which choice correctly describes cloud service type use cases?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Treat Microsoft Entra ID as just a password directory</li><li>B. Choose IaaS when custom drivers or OS-level configuration are required</li><li>C. Treat dev/test environments as production with the same compliance controls</li><li>D. Treat Azure ExpressRoute as a backup VPN tunnel for site-to-site connectivity</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Choose IaaS when custom drivers or OS-level configuration are required</strong></p>
+          <p>IaaS provides the most control over the guest environment.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/100">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A project team needs a basic Azure design decision related to Azure resources and resource groups. Which answer is correct?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Believe pay-as-you-go means workloads are free when idle but throttled at peak</li><li>B. Configure MFA only for the most senior administrators</li><li>C. Choose IaaS for a quick MVP web app where speed-to-market is the only priority</li><li>D. An Azure resource is a manageable item such as a virtual machine, storage account, or database</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. An Azure resource is a manageable item such as a virtual machine, storage account, or database</strong></p>
+          <p>Resources are the individual service instances that customers create and manage.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/105">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A training question asks about Azure subscriptions. Which response best matches Azure fundamentals?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An Azure subscription is a billing and access boundary for Azure resources</li><li>B. Use Conditional Access only for blocking sign-ins, never for context-aware grants</li><li>C. Use Azure Key Vault to host source code</li><li>D. Use Privileged Identity Management to permanently grant admin roles to all team members</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An Azure subscription is a billing and access boundary for Azure resources</strong></p>
+          <p>Subscriptions associate resource usage with billing and access management.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/179">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A project team needs a basic Azure design decision related to Azure authentication methods. Which answer is correct?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use Azure Front Door as a layer 4 load balancer for non-HTTP TCP traffic</li><li>B. Treat predictability only as performance predictability and ignore cost predictability</li><li>C. Single sign-on lets users access multiple applications after signing in once</li><li>D. Disable Microsoft Defender for Cloud to reduce noise during initial deployment</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Single sign-on lets users access multiple applications after signing in once</strong></p>
+          <p>SSO can improve user experience and centralize authentication.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/300">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A project team needs to understand Network Watcher. Which answer matches Azure fundamentals?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Skip Azure Service Health alerts and rely on user reports for outage awareness</li><li>B. Network Watcher can help inspect network topology, connection problems, and packet flow</li><li>C. Use a NAT gateway as a stateful inspection firewall for east-west traffic</li><li>D. Use Azure Migrate as a real-time monitoring dashboard for production workloads</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Network Watcher can help inspect network topology, connection problems, and packet flow</strong></p>
+          <p>It provides network diagnostic tools for Azure environments.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/298">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A project team needs to understand Azure Monitor Log Analytics alerts and Application Insights. Which answer matches Azure fundamentals?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use Azure Virtual Machines for a stateless web app that should scale to zero with no traffic</li><li>B. Use Application Insights to host static website assets</li><li>C. Treat resource groups as a global concept that spans multiple subscriptions</li><li>D. Application Insights monitors application performance, availability, and usage</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Application Insights monitors application performance, availability, and usage</strong></p>
+          <p>Application Insights provides application-level telemetry for developers and operators.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/310">
+        <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> You want to be alerted when a planned Azure platform maintenance affects the regions hosting your workloads. Which service should you configure alerts on?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Azure Advisor</li><li>B. Azure Service Health</li><li>C. Azure Cost Management</li><li>D. Microsoft Defender for Cloud</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Azure Service Health</strong></p>
+          <p>Azure Service Health publishes service issues, planned maintenance, and health advisories scoped to your resources.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/microsoft-az-900/describe-cloud-concepts/"><strong>1.0 Describe cloud concepts</strong>, 84 questions (27% of exam)</a></li>
           <li><a href="/microsoft-az-900/describe-azure-architecture-and-services/"><strong>2.0 Describe Azure architecture and services</strong>, 114 questions (37% of exam)</a></li>
           <li><a href="/microsoft-az-900/describe-azure-management-and-governance/"><strong>3.0 Describe Azure management and governance</strong>, 114 questions (36% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">AZ-900</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">AKS</dt><dd>Azure Kubernetes Service</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">AD</dt><dd>Active Directory</dd></div>
+        <div><dt translate="no">AAD</dt><dd>Azure Active Directory (now Microsoft Entra ID)</dd></div>
+        <div><dt translate="no">ARM</dt><dd>Azure Resource Manager</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">AzCLI</dt><dd>Azure Command-Line Interface</dd></div>
+        <div><dt translate="no">BLOB</dt><dd>Binary Large Object (Azure Blob Storage)</dd></div>
+        <div><dt translate="no">CapEx</dt><dd>Capital Expenditure</dd></div>
+        <div><dt translate="no">CDN</dt><dd>Content Delivery Network</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command-Line Interface</dd></div>
+        <div><dt translate="no">CMK</dt><dd>Customer Managed Key</dd></div>
+        <div><dt translate="no">CPU</dt><dd>Central Processing Unit</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">ExpressRoute</dt><dd>Azure ExpressRoute (private connection from on-prem to Azure)</dd></div>
+        <div><dt translate="no">GDPR</dt><dd>General Data Protection Regulation</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">HIPAA</dt><dd>Health Insurance Portability and Accountability Act</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">JIT</dt><dd>Just-In-Time (VM access)</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">NIC</dt><dd>Network Interface Card</dd></div>
+        <div><dt translate="no">NSG</dt><dd>Network Security Group</dd></div>
+        <div><dt translate="no">OpEx</dt><dd>Operational Expenditure</dd></div>
+        <div><dt translate="no">OS</dt><dd>Operating System</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PCI DSS</dt><dd>Payment Card Industry Data Security Standard</dd></div>
+        <div><dt translate="no">PIM</dt><dd>Privileged Identity Management</dd></div>
+        <div><dt translate="no">PowerShell</dt><dd>Microsoft scripting and automation shell</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-Based Access Control</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">REST</dt><dd>Representational State Transfer</dd></div>
+        <div><dt translate="no">RG</dt><dd>Resource Group</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SAS</dt><dd>Shared Access Signature (Azure Storage)</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SOC</dt><dd>System and Organization Controls</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">TCO</dt><dd>Total Cost of Ownership</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual Machine</dd></div>
+        <div><dt translate="no">VMSS</dt><dd>Virtual Machine Scale Sets</dd></div>
+        <div><dt translate="no">VNet</dt><dd>Azure Virtual Network</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">AZ-900</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Public cloud</dt><dd>Shared resources delivered over the internet by a cloud provider</dd></div>
+        <div><dt>Private cloud</dt><dd>Cloud infrastructure operated solely for a single organization</dd></div>
+        <div><dt>Hybrid cloud</dt><dd>Combination of public and private cloud with orchestrated workloads</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service: VMs, networks, storage</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service: managed runtimes and services</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service: fully managed applications</dd></div>
+        <div><dt>Shared responsibility model</dt><dd>Customer vs cloud provider responsibility split for security and operations</dd></div>
+        <div><dt>Consumption-based pricing</dt><dd>Pay only for resources you use, with no upfront capital cost</dd></div>
+        <div><dt>Capital vs operating expenditure</dt><dd>CapEx (upfront purchase) vs OpEx (ongoing pay-as-you-go) cost models</dd></div>
+        <div><dt>High availability</dt><dd>System designed to remain operational despite component failures</dd></div>
+        <div><dt>Scalability</dt><dd>Ability to add capacity (scale up) or instances (scale out) as load grows</dd></div>
+        <div><dt>Elasticity</dt><dd>Automatic scaling up and down to match demand</dd></div>
+        <div><dt>Reliability</dt><dd>System ability to recover from failures and continue functioning</dd></div>
+        <div><dt>Disaster recovery</dt><dd>Strategy and tooling to restore service after a major outage</dd></div>
+        <div><dt>Azure region</dt><dd>Geographic area containing one or more datacenters</dd></div>
+        <div><dt>Azure region pair</dt><dd>Two regions paired in the same geography for resilience</dd></div>
+        <div><dt>Sovereign region</dt><dd>Region designed for government or regulated workloads (e.g., Azure Government)</dd></div>
+        <div><dt>Availability Zone</dt><dd>Physically separate datacenter within a region</dd></div>
+        <div><dt>Datacenter</dt><dd>Physical facility hosting Azure infrastructure</dd></div>
+        <div><dt>Azure Resource Manager (ARM)</dt><dd>Deployment and management layer for Azure resources</dd></div>
+        <div><dt>ARM template</dt><dd>JSON template for declarative resource deployment</dd></div>
+        <div><dt>Bicep</dt><dd>Domain-specific language for declarative Azure deployment (transpiles to ARM)</dd></div>
+        <div><dt>Resource group</dt><dd>Logical container for Azure resources sharing lifecycle and policies</dd></div>
+        <div><dt>Subscription</dt><dd>Billing and access boundary in Azure containing resource groups</dd></div>
+        <div><dt>Management group</dt><dd>Container above subscriptions for org-wide policy and access</dd></div>
+        <div><dt>Azure Virtual Machines</dt><dd>IaaS Windows or Linux VMs in Azure</dd></div>
+        <div><dt>VM Scale Sets</dt><dd>Identical, load-balanced VMs that scale automatically</dd></div>
+        <div><dt>Azure Container Instances</dt><dd>Run containers without managing servers (single container or pods)</dd></div>
+        <div><dt>Azure Container Apps</dt><dd>Serverless container app platform with built-in scale-to-zero</dd></div>
+        <div><dt>Azure Kubernetes Service</dt><dd>Managed Kubernetes for container orchestration</dd></div>
+        <div><dt>Azure Functions</dt><dd>Serverless event-driven compute, billed per execution</dd></div>
+        <div><dt>Azure App Service</dt><dd>Managed PaaS for hosting web apps, APIs, and mobile backends</dd></div>
+        <div><dt>Azure Virtual Desktop</dt><dd>Cloud-hosted Windows desktops and apps for remote workforces</dd></div>
+        <div><dt>Azure Virtual Network (VNet)</dt><dd>Private network in Azure with subnets, routing, and security</dd></div>
+        <div><dt>Subnet</dt><dd>IP range within a VNet for grouping resources</dd></div>
+        <div><dt>VNet peering</dt><dd>Private connection between two VNets</dd></div>
+        <div><dt>Network Security Group</dt><dd>Allow/deny rules on subnet or NIC level</dd></div>
+        <div><dt>Azure VPN Gateway</dt><dd>Site-to-site or point-to-site IPsec VPN to Azure</dd></div>
+        <div><dt>Azure ExpressRoute</dt><dd>Private dedicated connection from on-premises to Azure</dd></div>
+        <div><dt>Azure DNS</dt><dd>Hosting service for DNS domains in Azure</dd></div>
+        <div><dt>Azure Load Balancer</dt><dd>Layer 4 TCP/UDP load balancer for VMs</dd></div>
+        <div><dt>Azure Application Gateway</dt><dd>Layer 7 load balancer with WAF capabilities</dd></div>
+        <div><dt>Azure Front Door</dt><dd>Global, scalable entry point with CDN, WAF, and routing</dd></div>
+        <div><dt>Azure CDN</dt><dd>Content Delivery Network for static content acceleration</dd></div>
+        <div><dt>Azure Blob Storage</dt><dd>Object storage for unstructured data: Hot, Cool, Cold, Archive tiers</dd></div>
+        <div><dt>Blob storage tiers</dt><dd>Hot (frequent), Cool (30-day), Cold (90-day), Archive (180+ day) access tiers</dd></div>
+        <div><dt>Azure Files</dt><dd>Managed SMB and NFS file shares in the cloud</dd></div>
+        <div><dt>Azure Disk Storage</dt><dd>Managed disks attached to Azure VMs (SSD/HDD options)</dd></div>
+        <div><dt>Azure Queue Storage</dt><dd>Simple message queue for async communication</dd></div>
+        <div><dt>Azure Table Storage</dt><dd>NoSQL key-value store for structured non-relational data</dd></div>
+        <div><dt>Storage account redundancy</dt><dd>LRS, ZRS, GRS, GZRS: locally to geo-redundant replication</dd></div>
+        <div><dt translate="no">AzCopy</dt><dd>CLI tool for high-throughput data transfer to and from Azure Storage</dd></div>
+        <div><dt>Azure Storage Explorer</dt><dd>Free GUI for managing Azure Storage resources</dd></div>
+        <div><dt>Azure Migrate</dt><dd>Hub for assessing and migrating servers, databases, apps, and data to Azure</dd></div>
+        <div><dt>Azure Data Box</dt><dd>Physical appliances for offline bulk data transfer to Azure</dd></div>
+        <div><dt>Azure SQL Database</dt><dd>Managed PaaS SQL Server-compatible database</dd></div>
+        <div><dt>Azure SQL Managed Instance</dt><dd>Near-100% SQL Server compatibility with managed infrastructure</dd></div>
+        <div><dt>SQL Server on Azure VM</dt><dd>IaaS SQL Server with full OS and engine control</dd></div>
+        <div><dt>Azure Cosmos DB</dt><dd>Globally distributed multi-model NoSQL database</dd></div>
+        <div><dt>Azure Database for MySQL</dt><dd>Managed MySQL service</dd></div>
+        <div><dt>Azure Database for PostgreSQL</dt><dd>Managed PostgreSQL service</dd></div>
+        <div><dt>Microsoft Entra ID</dt><dd>Cloud-based identity and access management (formerly Azure AD)</dd></div>
+        <div><dt>Microsoft Entra Connect</dt><dd>Syncs on-premises Active Directory to Microsoft Entra ID</dd></div>
+        <div><dt>Multi-factor authentication</dt><dd>Requires multiple proofs (password + phone, biometric, etc.) for sign-in</dd></div>
+        <div><dt>Conditional Access</dt><dd>Policies that grant or block access based on signals (location, device, risk)</dd></div>
+        <div><dt>Single sign-on</dt><dd>One sign-in for multiple applications</dd></div>
+        <div><dt>Privileged Identity Management</dt><dd>Just-in-time, time-bound activation of privileged roles</dd></div>
+        <div><dt>Azure RBAC</dt><dd>Role-based access control for Azure resources</dd></div>
+        <div><dt>Built-in role</dt><dd>Pre-defined Azure RBAC role (Owner, Contributor, Reader, etc.)</dd></div>
+        <div><dt>Custom role</dt><dd>Customer-defined Azure RBAC role with specific permissions</dd></div>
+        <div><dt>Azure Policy</dt><dd>Define and enforce rules on Azure resources for compliance</dd></div>
+        <div><dt>Resource lock</dt><dd>Prevents accidental delete or modify on critical resources (CanNotDelete, ReadOnly)</dd></div>
+        <div><dt>Tag</dt><dd>Key-value metadata attached to resources for organization and billing</dd></div>
+        <div><dt>Azure Blueprints</dt><dd>Package of artifacts (policies, RBAC, templates) for repeatable governance</dd></div>
+        <div><dt>Microsoft Defender for Cloud</dt><dd>Cloud security posture management and threat protection</dd></div>
+        <div><dt>Microsoft Sentinel</dt><dd>Cloud-native SIEM and SOAR for security analytics</dd></div>
+        <div><dt>Azure Key Vault</dt><dd>Managed secrets, keys, and certificate storage</dd></div>
+        <div><dt>Azure DDoS Protection</dt><dd>Distributed denial-of-service mitigation for Azure resources</dd></div>
+        <div><dt>Azure Firewall</dt><dd>Managed cloud-based network firewall service</dd></div>
+        <div><dt>Azure Monitor</dt><dd>Unified monitoring for metrics, logs, alerts across Azure</dd></div>
+        <div><dt>Azure Service Health</dt><dd>Personalized service-incident and maintenance notifications</dd></div>
+        <div><dt>Azure Advisor</dt><dd>Personalized best-practice recommendations across cost, security, performance</dd></div>
+        <div><dt>Log Analytics</dt><dd>Workspace and KQL query engine for log data in Azure Monitor</dd></div>
+        <div><dt>Application Insights</dt><dd>APM for live applications: performance, exceptions, dependencies</dd></div>
+        <div><dt>Azure portal</dt><dd>Web-based unified console for managing Azure resources</dd></div>
+        <div><dt>Azure CLI</dt><dd>Cross-platform command-line interface for Azure</dd></div>
+        <div><dt>Azure PowerShell</dt><dd>PowerShell modules for managing Azure resources</dd></div>
+        <div><dt>Cloud Shell</dt><dd>Browser-based shell pre-configured with Azure CLI and PowerShell</dd></div>
+        <div><dt>Azure mobile app</dt><dd>iOS/Android app for monitoring Azure resources on the go</dd></div>
+        <div><dt>Azure Pricing Calculator</dt><dd>Estimate costs for planned Azure deployments</dd></div>
+        <div><dt>TCO Calculator</dt><dd>Total Cost of Ownership comparison for on-prem vs Azure</dd></div>
+        <div><dt>Microsoft Cost Management</dt><dd>Cost analysis, budgets, and recommendations for Azure spend</dd></div>
+        <div><dt>Azure Reservations</dt><dd>1-year or 3-year capacity commitments for VM, SQL, etc. at a discount</dd></div>
+        <div><dt>Azure Hybrid Benefit</dt><dd>Use existing Windows Server or SQL licenses to reduce Azure cost</dd></div>
+        <div><dt>Spot Virtual Machines</dt><dd>Discounted VMs that can be evicted when Azure needs the capacity</dd></div>
+        <div><dt>Azure free account</dt><dd>Time-limited free credits and 12 months of selected free services</dd></div>
+        <div><dt>Microsoft Privacy Statement</dt><dd>Microsoft public statement on collection and use of customer data</dd></div>
+        <div><dt>Microsoft Trust Center</dt><dd>Hub for compliance, security, privacy, and transparency information</dd></div>
+        <div><dt>Service Trust Portal</dt><dd>Audit reports, attestations, and compliance documentation</dd></div>
+        <div><dt>Azure compliance documentation</dt><dd>Per-service compliance certifications (ISO, SOC, HIPAA, GDPR, etc.)</dd></div>
+        <div><dt>Service Level Agreement</dt><dd>Microsoft-published uptime and performance commitment per service</dd></div>
+        <div><dt>Composite SLA</dt><dd>Combined SLA across dependent services in an architecture</dd></div>
+        <div><dt>Azure support plans</dt><dd>Basic (free), Developer, Standard, Professional Direct support tiers</dd></div>
+        <div><dt>Azure Knowledge Center</dt><dd>Community Q&amp;A and Microsoft-supported answers</dd></div>
+        <div><dt>Microsoft Q&amp;A</dt><dd>Community technical Q&amp;A site for Microsoft technologies</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fmicrosoft-az-900-fundamentals%2F%3FcouponCode%3DKEEPLEARNING" rel="nofollow sponsored">Top-rated AZ-900 course on Udemy</a></li>
@@ -373,7 +890,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Microsoft Azure Fundamentals practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published AZ-900 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">AZ-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -411,7 +928,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">AZ-900 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">AZ-900</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the AZ-900 exam?</h3>
           <p>40 to 60 questions, multiple-choice and case-study formats, in 60 minutes.</p>
@@ -447,19 +964,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

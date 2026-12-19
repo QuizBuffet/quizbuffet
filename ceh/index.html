@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -147,7 +147,7 @@
       "@type": "Course",
       "name": "Certified Ethical Hacker (CEH) Practice Test: Free Questions",
       "courseCode": "CEH",
-      "description": "Certified Ethical Hacker (CEH) from EC-Council validates offensive security skills for penetration testers, SOC analysts, and security engineers. The current blueprint (v5.0) covers nine domains: Information Security and Ethical Hacking Overview (6%), methodologies, frameworks, controls, laws; Reconnaissance Techniques (17%): footprinting, network scanning, enumeration; System Hacking Phases and Attack Techniques (15%), vulnerability analysis, system hacking, malware threats; Network and Perimeter Hacking (24%): sniffing, social engineering, denial-of-service, session hijacking, evading IDS/firewalls/honeypots; Web Application Hacking (14%): web servers, web applications, SQL injection; Wireless Network Hacking (5%); Mobile Platform, IoT, and OT Hacking (10%); Cloud Computing (5%): container, serverless, cloud security; and Cryptography (5%). CEH is ANSI/ISO 17024 accredited and DoD 8570/8140 baseline approved for several cybersecurity roles. Often compared with OSCP (more hands-on offensive) and CompTIA PenTest+ (vendor-neutral).",
+      "description": "Certified Ethical Hacker (CEH) from EC-Council validates offensive security skills for penetration testers, SOC analysts, and security engineers. The current blueprint (v5.0) covers nine domains: Information Security and Ethical Hacking Overview: methodologies, frameworks, controls, laws; Reconnaissance Techniques: footprinting, network scanning, enumeration; System Hacking Phases and Attack Techniques: vulnerability analysis, system hacking, malware threats; Network and Perimeter Hacking: sniffing, social engineering, denial-of-service, session hijacking, evading IDS/firewalls/honeypots; Web Application Hacking: web servers, web applications, SQL injection; Wireless Network Hacking; Mobile Platform, IoT, and OT Hacking; Cloud Computing: container, serverless, cloud security; and Cryptography. CEH is ANSI/ISO 17024 accredited and DoD 8570/8140 baseline approved for several cybersecurity roles. Often compared with OSCP (more hands-on offensive) and CompTIA PenTest+ (vendor-neutral).",
       "url": "https://quizbuffet.com/ceh/",
       "inLanguage": "en-US",
       "dateModified": "2026-12-19",
@@ -292,6 +292,309 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/ceh/#sample-questions",
+      "name": "CEH Sample Questions",
+      "url": "https://quizbuffet.com/ceh/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Certified Ethical Hacker (CEH)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which U.S. federal statute specifically criminalizes unauthorized access to computer systems and serves as the primary legal basis under which unauthorized hacking is prosecuted in the United States?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "HIPAA (Health Insurance Portability and Accountability Act)"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "SOX (Sarbanes-Oxley Act)"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "GLBA (Gramm-Leach-Bliley Act)"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "CFAA (Computer Fraud and Abuse Act)",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The Computer Fraud and Abuse Act (CFAA), codified at 18 U.S.C. § 1030, is the primary U.S. federal statute criminalizing unauthorized access to computer systems, unauthorized access to obtain information, computer fraud, and causing damage to protected computers. Ethical hackers obtain written authorization specifically to avoid CFAA criminal and civil liability."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which Nmap flag enables version detection, probing open ports to identify the specific service software and version number running behind each port?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "-O (OS detection), identifies the operating system through TCP/IP stack fingerprinting"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "-p- (all ports), scans all 65,535 TCP ports instead of the default top 1,000"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "-A (aggressive scan), enables OS detection, version detection, script scanning, and traceroute simultaneously"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "-sV (service/version detection), probes open ports to determine the service software name and version",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The -sV flag (service version detection) sends additional probes to each open port and compares responses against Nmap's service probe database (nmap-service-probes) to identify the software name and version. Example output: '22/tcp open ssh OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)'. Version detection enables researchers to identify exactly which software is running for targeted CVE research."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In Metasploit post-exploitation, which Meterpreter command uploads a file from the attacker's local machine to the compromised target system?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "meterpreter> download target_file.txt /tmp/, copies a file from the target to the attacker"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "meterpreter> execute -f tool.exe, runs a file already present on the target system"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "meterpreter> shell, drops into a native OS command shell on the target"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "meterpreter> upload /home/attacker/tool.exe C:\\Windows\\Temp\\tool.exe, copies a file from the attacker to the target",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "'meterpreter> upload /local/path/tool.exe C:\\remote\\path\\tool.exe' transfers a file from the attacker's local filesystem to the target system. This is used to deliver post-exploitation tools (privilege escalation exploits, credential dumpers, persistence installers) to the compromised host without requiring separate file transfer channels."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Hydra is a network login brute-force tool. Which Hydra command attempts SSH authentication against 192.168.1.100 using a list of usernames and passwords?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "hydra --attack=bruteforce --service=ssh --target=192.168.1.100 --users=users.txt --passwords=passwords.txt, uses long-form key=value syntax"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "hydra -u 192.168.1.100 -s 22 -t ssh users.txt passwords.txt, uses positional arguments for target and lists"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "hydra ssh://192.168.1.100 -userlist users.txt -passlist passwords.txt, uses URI-style target with long-flag variants"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "hydra -L users.txt -P passwords.txt 192.168.1.100 ssh, uses the -L flag for a username list and -P flag for a password list against SSH",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Hydra's standard syntax for multi-user/multi-password attacks: '-L users.txt' specifies a username list file (capital L for list, lowercase -l for single username). '-P passwords.txt' specifies a password list file (capital P for list, lowercase -p for single password). '192.168.1.100' is the target IP. 'ssh' specifies the protocol/service. Additional common flags: '-t 4' (4 parallel tasks for speed), '-V' (verbose mode showing each attempt), '-s 22' (custom port if non-standard). Organizations defend against Hydra by implementing account lockout, rate limiting, fail2ban (blocking IPs after failed attempts), and requiring key-based authentication for SSH instead of passwords."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which tool performs comprehensive web server and application fingerprinting by analyzing HTTP response headers, HTML structure, JavaScript files, cookies, and meta tags to identify the technology stack (CMS, framework, server, analytics)?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Hydra, a network protocol brute-force tool for credential attacks against web login forms"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Sqlmap, an automated SQL injection detection and exploitation tool for database enumeration"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Metasploit Framework, a penetration testing platform for exploit development and payload delivery"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "WhatWeb, a web application fingerprinting tool that identifies technologies used by websites through multiple signature-based detection methods",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "WhatWeb is designed specifically for web application fingerprinting. It uses over 1,800 plugins to identify technologies from: HTTP headers (Server, X-Powered-By, Set-Cookie), HTML meta tags, JavaScript libraries (jQuery version from file references), CMS-specific HTML patterns (WordPress wp-content paths, Joomla templates), favicon hashes, and error page patterns. WhatWeb supports stealth levels from passive (mimicking browser) to aggressive (multiple requests). The output identifies the complete technology stack for attack planning."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which wireless security system automatically detects unauthorized wireless devices and actively terminates their connections by sending containment frames, in addition to generating alerts?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Wireless Intrusion Detection System (WIDS)"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Network Access Control (NAC) with 802.1X port-based authentication"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "IEEE 802.11w Protected Management Frames (PMF)"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Wireless Intrusion Prevention System (WIPS)",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A Wireless Intrusion Prevention System (WIPS) actively responds to detected threats by sending containment measures, typically forged deauthentication frames targeting rogue APs or unauthorized clients to prevent them from maintaining connections. Beyond detection, WIPS takes automated preventive action. Enterprise solutions like Cisco CleanAir, Aruba RFProtect, and Extreme AirDefense provide WIPS capabilities integrated with centralized wireless controllers."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An employee reports their MDM-enrolled corporate smartphone stolen. IT needs to protect sensitive corporate email and documents on the device immediately. Which MDM capability provides the MOST appropriate response for a BYOD device?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Remotely rotate the corporate Wi-Fi password to prevent the finder from connecting to internal networks"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Disable the device's cellular connection via MDM to prevent the finder from making calls or using data"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Activate the device's camera remotely to photograph the person currently in possession of the device"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Issue a selective remote wipe command that erases only the corporate container and its data while preserving the employee's personal photos, messages, and apps",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Selective remote wipe (also called corporate wipe or selective wipe) is the appropriate response for BYOD devices. It erases only the MDM-managed container, deleting corporate email, apps, documents, certificates, and VPN configurations, while leaving all personal content (photos, personal apps, personal accounts) intact. This balances data security with the employee's privacy rights and avoids destroying personal data on a device the employee owns."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A security team wants to implement a solution that continuously evaluates their cloud infrastructure configurations against security benchmarks (CIS, PCI DSS, HIPAA) and alerts on deviations such as publicly accessible storage buckets or unrestricted security groups. Which tool category addresses this requirement?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Cloud Access Security Broker (CASB)"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Web Application Firewall (WAF)"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Security Information and Event Management (SIEM)"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Cloud Security Posture Management (CSPM)",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Cloud Security Posture Management (CSPM) tools (such as Prisma Cloud, Wiz, AWS Security Hub, or Microsoft Defender for Cloud) are specifically designed to continuously assess cloud infrastructure configurations against security standards, identify misconfigurations, and track compliance posture over time. They directly address the scenario's requirement for benchmark-based configuration monitoring and misconfiguration alerting."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In a Public Key Infrastructure (PKI), which entity is specifically responsible for digitally signing and issuing certificates that cryptographically bind a public key to an identity?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Registration Authority (RA), verifies applicant identity and forwards validated requests"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Certificate Revocation List (CRL) distribution point, stores and publishes revoked certificate serials"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "OCSP Responder, provides real-time certificate validity status to querying clients"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Certificate Authority (CA), signs and issues certificates binding public keys to verified identities",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The Certificate Authority (CA) is the trusted third party at the heart of PKI. The CA uses its own private key to digitally sign X.509 certificates, cryptographically binding a subject's public key to their identity (name, organization, domain). This signature allows relying parties (browsers, TLS clients) to verify that the certificate was issued by a trusted CA without directly contacting the CA for each transaction."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -408,8 +711,8 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Certified Ethical Hacker (CEH)</nav>
       <h1>Certified Ethical Hacker (CEH) Practice Test and Practice Exam Questions</h1>
-      <p>Free Certified Ethical Hacker (CEH) practice test with <strong>700+ exam-style questions</strong> across 9 domains, organized like the real CEH exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
-      <p>Certified Ethical Hacker (CEH) from EC-Council validates offensive security skills for penetration testers, SOC analysts, and security engineers. The current blueprint (v5.0) covers nine domains: Information Security and Ethical Hacking Overview (6%), methodologies, frameworks, controls, laws; Reconnaissance Techniques (17%): footprinting, network scanning, enumeration; System Hacking Phases and Attack Techniques (15%), vulnerability analysis, system hacking, malware threats; Network and Perimeter Hacking (24%): sniffing, social engineering, denial-of-service, session hijacking, evading IDS/firewalls/honeypots; Web Application Hacking (14%): web servers, web applications, SQL injection; Wireless Network Hacking (5%); Mobile Platform, IoT, and OT Hacking (10%); Cloud Computing (5%): container, serverless, cloud security; and Cryptography (5%). CEH is ANSI/ISO 17024 accredited and DoD 8570/8140 baseline approved for several cybersecurity roles. Often compared with OSCP (more hands-on offensive) and CompTIA PenTest+ (vendor-neutral).</p>
+      <p>Free Certified Ethical Hacker (CEH) practice test with <strong>700+ exam-style questions</strong> across 9 domains, organized like the real <span translate="no">CEH</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Certified Ethical Hacker (CEH) from EC-Council validates offensive security skills for penetration testers, SOC analysts, and security engineers. The current blueprint (v5.0) covers nine domains: Information Security and Ethical Hacking Overview: methodologies, frameworks, controls, laws; Reconnaissance Techniques: footprinting, network scanning, enumeration; System Hacking Phases and Attack Techniques: vulnerability analysis, system hacking, malware threats; Network and Perimeter Hacking: sniffing, social engineering, denial-of-service, session hijacking, evading IDS/firewalls/honeypots; Web Application Hacking: web servers, web applications, SQL injection; Wireless Network Hacking; Mobile Platform, IoT, and OT Hacking; Cloud Computing: container, serverless, cloud security; and Cryptography. CEH is ANSI/ISO 17024 accredited and DoD 8570/8140 baseline approved for several cybersecurity roles. Often compared with OSCP (more hands-on offensive) and CompTIA PenTest+ (vendor-neutral).</p>
       <p><em>EC-Council CEH v13 (Blueprint v5.0) · 125 multiple-choice questions · 4 hours · Computer-based · ANSI/ISO 17024 accredited · DoD 8570/8140 approved · Companion CEH Practical (6-hour hands-on lab)</em></p>
       <h2>Exam at a Glance</h2>
       <table class="cert-exam-table">
@@ -426,6 +729,98 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" rel="noopener" target="_blank">official exam page</a></p>
       <p class="cert-book"><a href="/ceh/how-to-book/">How to book the CEH exam: where to register, cost, ID and retakes</a></p>
+      <h2 id="sample-questions">CEH Sample Questions</h2>
+      <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="ceh/information-security-overview/21">
+        <p class="seo-cq-dom"><a href="/ceh/information-security-overview/">1.0 Information Security and Ethical Hacking Overview</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Which U.S. federal statute specifically criminalizes unauthorized access to computer systems and serves as the primary legal basis under which unauthorized hacking is prosecuted in the United States?</p>
+        
+        <ul class="seo-cq-choices"><li>A. HIPAA (Health Insurance Portability and Accountability Act)</li><li>B. CFAA (Computer Fraud and Abuse Act)</li><li>C. SOX (Sarbanes-Oxley Act)</li><li>D. GLBA (Gramm-Leach-Bliley Act)</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. CFAA (Computer Fraud and Abuse Act)</strong></p>
+          <p>The Computer Fraud and Abuse Act (CFAA), codified at 18 U.S.C. § 1030, is the primary U.S. federal statute criminalizing unauthorized access to computer systems, unauthorized access to obtain information, computer fraud, and causing damage to protected computers. Ethical hackers obtain written authorization specifically to avoid CFAA criminal and civil liability.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/reconnaissance-techniques/57">
+        <p class="seo-cq-dom"><a href="/ceh/reconnaissance-techniques/">2.0 Reconnaissance Techniques</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Which Nmap flag enables version detection, probing open ports to identify the specific service software and version number running behind each port?</p>
+        
+        <ul class="seo-cq-choices"><li>A. -O (OS detection), identifies the operating system through TCP/IP stack fingerprinting</li><li>B. -p- (all ports), scans all 65,535 TCP ports instead of the default top 1,000</li><li>C. -A (aggressive scan), enables OS detection, version detection, script scanning, and traceroute simultaneously</li><li>D. -sV (service/version detection), probes open ports to determine the service software name and version</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. -sV (service/version detection), probes open ports to determine the service software name and version</strong></p>
+          <p>The -sV flag (service version detection) sends additional probes to each open port and compares responses against Nmap&#39;s service probe database (nmap-service-probes) to identify the software name and version. Example output: &#39;22/tcp open ssh OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)&#39;. Version detection enables researchers to identify exactly which software is running for targeted CVE research.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/system-hacking/37">
+        <p class="seo-cq-dom"><a href="/ceh/system-hacking/">3.0 System Hacking Phases and Attack Techniques</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> In Metasploit post-exploitation, which Meterpreter command uploads a file from the attacker&#39;s local machine to the compromised target system?</p>
+        
+        <ul class="seo-cq-choices"><li>A. meterpreter&gt; download target_file.txt /tmp/, copies a file from the target to the attacker</li><li>B. meterpreter&gt; upload /home/attacker/tool.exe C:\Windows\Temp\tool.exe, copies a file from the attacker to the target</li><li>C. meterpreter&gt; execute -f tool.exe, runs a file already present on the target system</li><li>D. meterpreter&gt; shell, drops into a native OS command shell on the target</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. meterpreter&gt; upload /home/attacker/tool.exe C:\Windows\Temp\tool.exe, copies a file from the attacker to the target</strong></p>
+          <p>&#39;meterpreter&gt; upload /local/path/tool.exe C:\remote\path\tool.exe&#39; transfers a file from the attacker&#39;s local filesystem to the target system. This is used to deliver post-exploitation tools (privilege escalation exploits, credential dumpers, persistence installers) to the compromised host without requiring separate file transfer channels.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/network-and-perimeter-hacking/101">
+        <p class="seo-cq-dom"><a href="/ceh/network-and-perimeter-hacking/">4.0 Network and Perimeter Hacking</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Hydra is a network login brute-force tool. Which Hydra command attempts SSH authentication against 192.168.1.100 using a list of usernames and passwords?</p>
+        
+        <ul class="seo-cq-choices"><li>A. hydra -L users.txt -P passwords.txt 192.168.1.100 ssh, uses the -L flag for a username list and -P flag for a password list against SSH</li><li>B. hydra --attack=bruteforce --service=ssh --target=192.168.1.100 --users=users.txt --passwords=passwords.txt, uses long-form key=value syntax</li><li>C. hydra -u 192.168.1.100 -s 22 -t ssh users.txt passwords.txt, uses positional arguments for target and lists</li><li>D. hydra ssh://192.168.1.100 -userlist users.txt -passlist passwords.txt, uses URI-style target with long-flag variants</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. hydra -L users.txt -P passwords.txt 192.168.1.100 ssh, uses the -L flag for a username list and -P flag for a password list against SSH</strong></p>
+          <p>Hydra&#39;s standard syntax for multi-user/multi-password attacks: &#39;-L users.txt&#39; specifies a username list file (capital L for list, lowercase -l for single username). &#39;-P passwords.txt&#39; specifies a password list file (capital P for list, lowercase -p for single password). &#39;192.168.1.100&#39; is the target IP. &#39;ssh&#39; specifies the protocol/service. Additional common flags: &#39;-t 4&#39; (4 parallel tasks for speed), &#39;-V&#39; (verbose mode showing each attempt), &#39;-s 22&#39; (custom port if non-standard). Organizations defend against Hydra by implementing account lockout, rate limiting, fail2ban (blocking IPs after failed attempts), and requiring key-based authentication for SSH instead of passwords.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/web-application-hacking/25">
+        <p class="seo-cq-dom"><a href="/ceh/web-application-hacking/">5.0 Web Application Hacking</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> Which tool performs comprehensive web server and application fingerprinting by analyzing HTTP response headers, HTML structure, JavaScript files, cookies, and meta tags to identify the technology stack (CMS, framework, server, analytics)?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Hydra, a network protocol brute-force tool for credential attacks against web login forms</li><li>B. WhatWeb, a web application fingerprinting tool that identifies technologies used by websites through multiple signature-based detection methods</li><li>C. Sqlmap, an automated SQL injection detection and exploitation tool for database enumeration</li><li>D. Metasploit Framework, a penetration testing platform for exploit development and payload delivery</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. WhatWeb, a web application fingerprinting tool that identifies technologies used by websites through multiple signature-based detection methods</strong></p>
+          <p>WhatWeb is designed specifically for web application fingerprinting. It uses over 1,800 plugins to identify technologies from: HTTP headers (Server, X-Powered-By, Set-Cookie), HTML meta tags, JavaScript libraries (jQuery version from file references), CMS-specific HTML patterns (WordPress wp-content paths, Joomla templates), favicon hashes, and error page patterns. WhatWeb supports stealth levels from passive (mimicking browser) to aggressive (multiple requests). The output identifies the complete technology stack for attack planning.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/wireless-network-hacking/27">
+        <p class="seo-cq-dom"><a href="/ceh/wireless-network-hacking/">6.0 Wireless Network Hacking</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Which wireless security system automatically detects unauthorized wireless devices and actively terminates their connections by sending containment frames, in addition to generating alerts?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Wireless Intrusion Prevention System (WIPS)</li><li>B. Wireless Intrusion Detection System (WIDS)</li><li>C. Network Access Control (NAC) with 802.1X port-based authentication</li><li>D. IEEE 802.11w Protected Management Frames (PMF)</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Wireless Intrusion Prevention System (WIPS)</strong></p>
+          <p>A Wireless Intrusion Prevention System (WIPS) actively responds to detected threats by sending containment measures, typically forged deauthentication frames targeting rogue APs or unauthorized clients to prevent them from maintaining connections. Beyond detection, WIPS takes automated preventive action. Enterprise solutions like Cisco CleanAir, Aruba RFProtect, and Extreme AirDefense provide WIPS capabilities integrated with centralized wireless controllers.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/mobile-iot-and-ot-hacking/14">
+        <p class="seo-cq-dom"><a href="/ceh/mobile-iot-and-ot-hacking/">7.0 Mobile Platform, IoT, and OT Hacking</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> An employee reports their MDM-enrolled corporate smartphone stolen. IT needs to protect sensitive corporate email and documents on the device immediately. Which MDM capability provides the MOST appropriate response for a BYOD device?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Remotely rotate the corporate Wi-Fi password to prevent the finder from connecting to internal networks</li><li>B. Disable the device&#39;s cellular connection via MDM to prevent the finder from making calls or using data</li><li>C. Issue a selective remote wipe command that erases only the corporate container and its data while preserving the employee&#39;s personal photos, messages, and apps</li><li>D. Activate the device&#39;s camera remotely to photograph the person currently in possession of the device</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Issue a selective remote wipe command that erases only the corporate container and its data while preserving the employee&#39;s personal photos, messages, and apps</strong></p>
+          <p>Selective remote wipe (also called corporate wipe or selective wipe) is the appropriate response for BYOD devices. It erases only the MDM-managed container, deleting corporate email, apps, documents, certificates, and VPN configurations, while leaving all personal content (photos, personal apps, personal accounts) intact. This balances data security with the employee&#39;s privacy rights and avoids destroying personal data on a device the employee owns.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/cloud-computing/23">
+        <p class="seo-cq-dom"><a href="/ceh/cloud-computing/">8.0 Cloud Computing</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A security team wants to implement a solution that continuously evaluates their cloud infrastructure configurations against security benchmarks (CIS, PCI DSS, HIPAA) and alerts on deviations such as publicly accessible storage buckets or unrestricted security groups. Which tool category addresses this requirement?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Cloud Access Security Broker (CASB)</li><li>B. Web Application Firewall (WAF)</li><li>C. Security Information and Event Management (SIEM)</li><li>D. Cloud Security Posture Management (CSPM)</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Cloud Security Posture Management (CSPM)</strong></p>
+          <p>Cloud Security Posture Management (CSPM) tools (such as Prisma Cloud, Wiz, AWS Security Hub, or Microsoft Defender for Cloud) are specifically designed to continuously assess cloud infrastructure configurations against security standards, identify misconfigurations, and track compliance posture over time. They directly address the scenario&#39;s requirement for benchmark-based configuration monitoring and misconfiguration alerting.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ceh/cryptography/13">
+        <p class="seo-cq-dom"><a href="/ceh/cryptography/">9.0 Cryptography</a></p>
+        <p class="seo-cq-text"><strong>9.</strong> In a Public Key Infrastructure (PKI), which entity is specifically responsible for digitally signing and issuing certificates that cryptographically bind a public key to an identity?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Registration Authority (RA), verifies applicant identity and forwards validated requests</li><li>B. Certificate Authority (CA), signs and issues certificates binding public keys to verified identities</li><li>C. Certificate Revocation List (CRL) distribution point, stores and publishes revoked certificate serials</li><li>D. OCSP Responder, provides real-time certificate validity status to querying clients</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Certificate Authority (CA), signs and issues certificates binding public keys to verified identities</strong></p>
+          <p>The Certificate Authority (CA) is the trusted third party at the heart of PKI. The CA uses its own private key to digitally sign X.509 certificates, cryptographically binding a subject&#39;s public key to their identity (name, organization, domain). This signature allows relying parties (browsers, TLS clients) to verify that the certificate was issued by a trusted CA without directly contacting the CA for each transaction.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/ceh/information-security-overview/"><strong>1.0 Information Security and Ethical Hacking Overview</strong>, 28 questions (4% of exam)</a></li>
@@ -438,6 +833,101 @@
           <li><a href="/ceh/cloud-computing/"><strong>8.0 Cloud Computing</strong>, 28 questions (4% of exam)</a></li>
           <li><a href="/ceh/cryptography/"><strong>9.0 Cryptography</strong>, 36 questions (5% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">CEH</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">APT</dt><dd>Advanced Persistent Threat: long-term targeted intrusion campaign</dd></div>
+        <div><dt translate="no">ARP</dt><dd>Address Resolution Protocol: maps IP addresses to MAC addresses</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol: inter-autonomous-system routing protocol</dd></div>
+        <div><dt translate="no">CSRF</dt><dd>Cross-Site Request Forgery: tricks a logged-in user into submitting unwanted requests</dd></div>
+        <div><dt translate="no">CVE</dt><dd>Common Vulnerabilities and Exposures: public catalog of known vulnerabilities</dd></div>
+        <div><dt translate="no">CVSS</dt><dd>Common Vulnerability Scoring System: numeric severity score for CVEs</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service: flooding attack from many sources</dd></div>
+        <div><dt translate="no">DHCP</dt><dd>Dynamic Host Configuration Protocol: automatic IP address assignment</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention: controls that stop sensitive data leaving a perimeter</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System: resolves names to IP addresses</dd></div>
+        <div><dt translate="no">DoS</dt><dd>Denial of Service: attack that makes a resource unavailable</dd></div>
+        <div><dt translate="no">FTP</dt><dd>File Transfer Protocol: cleartext file transfer (port 21)</dd></div>
+        <div><dt translate="no">HIDS</dt><dd>Host-based Intrusion Detection System: monitors a single host for malicious activity</dd></div>
+        <div><dt translate="no">HTTPS</dt><dd>HTTP over TLS: encrypted HTTP transport (port 443)</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System: passively flags suspicious traffic</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things: embedded/connected devices with limited compute</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System: actively blocks suspicious traffic</dd></div>
+        <div><dt translate="no">IPsec</dt><dd>Internet Protocol Security: VPN encryption suite at the network layer</dd></div>
+        <div><dt translate="no">LDAP</dt><dd>Lightweight Directory Access Protocol: directory service queries (port 389)</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Media Access Control: Layer-2 hardware address on an interface</dd></div>
+        <div><dt translate="no">MITM</dt><dd>Man-in-the-Middle: attacker intercepts traffic between two parties</dd></div>
+        <div><dt translate="no">NAC</dt><dd>Network Access Control: policy enforcement at network admission</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation: rewrites IPs at a router boundary</dd></div>
+        <div><dt translate="no">NetBIOS</dt><dd>Network Basic Input/Output System: legacy name resolution on Windows networks</dd></div>
+        <div><dt translate="no">NIDS</dt><dd>Network-based Intrusion Detection System: monitors a network segment</dd></div>
+        <div><dt translate="no">NTP</dt><dd>Network Time Protocol: synchronizes clocks (port 123)</dd></div>
+        <div><dt translate="no">OSINT</dt><dd>Open-Source Intelligence: info gathered from public sources</dd></div>
+        <div><dt translate="no">OT</dt><dd>Operational Technology: industrial control / SCADA systems</dd></div>
+        <div><dt translate="no">OWASP</dt><dd>Open Web Application Security Project: web-app security community and top-10 list</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information: data that identifies an individual</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure: issuance and revocation of digital certificates</dd></div>
+        <div><dt translate="no">PoC</dt><dd>Proof of Concept: exploit code demonstrating a vulnerability</dd></div>
+        <div><dt translate="no">RAT</dt><dd>Remote Access Trojan: malware giving persistent remote control of a host</dd></div>
+        <div><dt translate="no">RCE</dt><dd>Remote Code Execution: vulnerability that lets an attacker run arbitrary code</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol: Windows remote-desktop service (port 3389)</dd></div>
+        <div><dt translate="no">SAML</dt><dd>Security Assertion Markup Language: XML-based SSO assertions</dd></div>
+        <div><dt translate="no">SCADA</dt><dd>Supervisory Control and Data Acquisition: industrial control architecture</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security Information and Event Management: log aggregation and correlation</dd></div>
+        <div><dt translate="no">SMB</dt><dd>Server Message Block: Windows file/printer sharing protocol (port 445)</dd></div>
+        <div><dt translate="no">SNMP</dt><dd>Simple Network Management Protocol: device management (ports 161/162)</dd></div>
+        <div><dt translate="no">SOC</dt><dd>Security Operations Center: team monitoring and responding to threats</dd></div>
+        <div><dt translate="no">SQLi</dt><dd>SQL Injection: injecting SQL into a vulnerable query string</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell: encrypted remote shell (port 22)</dd></div>
+        <div><dt translate="no">SSRF</dt><dd>Server-Side Request Forgery: server is tricked into requesting attacker-chosen URLs</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security: modern successor to SSL</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual LAN: Layer-2 broadcast-domain segmentation</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network: encrypted tunnel across an untrusted network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall: filters HTTP traffic for app-layer attacks</dd></div>
+        <div><dt translate="no">WEP</dt><dd>Wired Equivalent Privacy: broken legacy Wi-Fi encryption</dd></div>
+        <div><dt translate="no">WPA</dt><dd>Wi-Fi Protected Access: Wi-Fi encryption (WPA/WPA2/WPA3)</dd></div>
+        <div><dt translate="no">XSS</dt><dd>Cross-Site Scripting: injecting client-side script into other users&#39; browsers</dd></div>
+        <div><dt translate="no">XXE</dt><dd>XML External Entity: XML parser flaw that can leak local files or trigger SSRF</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">CEH</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Nmap</dt><dd>Port scanner and host-discovery tool: the de-facto reconnaissance standard</dd></div>
+        <div><dt>Wireshark</dt><dd>Packet capture and protocol analyzer for inspecting network traffic</dd></div>
+        <div><dt>Metasploit</dt><dd>Modular exploitation framework with payload builder and post-exploitation modules</dd></div>
+        <div><dt>Burp Suite</dt><dd>Web-app proxy for intercepting, replaying, and fuzzing HTTP traffic</dd></div>
+        <div><dt>Aircrack-ng</dt><dd>Wireless network auditor: packet capture, WEP/WPA cracking</dd></div>
+        <div><dt>John the Ripper</dt><dd>CPU password cracker that auto-detects hash types</dd></div>
+        <div><dt>Hashcat</dt><dd>GPU-accelerated password cracker for very fast brute-force and dictionary attacks</dd></div>
+        <div><dt>Hydra</dt><dd>Online login brute-forcer for SSH, RDP, HTTP, and dozens of other services</dd></div>
+        <div><dt>sqlmap</dt><dd>Automated SQL injection detection and exploitation</dd></div>
+        <div><dt>Nessus</dt><dd>Commercial vulnerability scanner with extensive plugin coverage</dd></div>
+        <div><dt translate="no">OpenVAS</dt><dd>Open-source vulnerability scanner (now Greenbone Community Edition)</dd></div>
+        <div><dt>Nikto</dt><dd>Open-source web server scanner: checks for outdated software and known issues</dd></div>
+        <div><dt>Maltego</dt><dd>OSINT and link-analysis tool for visualizing relationships between entities</dd></div>
+        <div><dt>Recon-ng</dt><dd>Modular OSINT framework with a Metasploit-style CLI</dd></div>
+        <div><dt>theHarvester</dt><dd>Footprinting tool that gathers emails, names, subdomains from public sources</dd></div>
+        <div><dt>Shodan</dt><dd>Search engine for internet-connected devices and exposed services</dd></div>
+        <div><dt>Censys</dt><dd>Internet-wide scanning database; complements Shodan with TLS/cert detail</dd></div>
+        <div><dt>Netcat</dt><dd>Swiss-army-knife TCP/UDP tool: listeners, port scanning, file transfer</dd></div>
+        <div><dt>hping3</dt><dd>Custom-packet crafter for firewall testing and traceroute-style probing</dd></div>
+        <div><dt>Responder</dt><dd>LLMNR/NBT-NS poisoner that captures Windows authentication hashes</dd></div>
+        <div><dt>Mimikatz</dt><dd>Windows credential dumper: extracts plaintext passwords, hashes, Kerberos tickets</dd></div>
+        <div><dt translate="no">BloodHound</dt><dd>Active Directory attack-path visualizer using graph theory</dd></div>
+        <div><dt>Cobalt Strike</dt><dd>Commercial red-team / C2 framework (also abused by adversaries)</dd></div>
+        <div><dt>Empire</dt><dd>Open-source post-exploitation framework with PowerShell and Python agents</dd></div>
+        <div><dt>Snort</dt><dd>Open-source signature-based intrusion detection/prevention system</dd></div>
+        <div><dt>Suricata</dt><dd>Open-source IDS/IPS with multi-threaded performance, an alternative to Snort</dd></div>
+        <div><dt>Zeek (Bro)</dt><dd>Network analysis framework focused on protocol-level logs, not signatures</dd></div>
+        <div><dt>Volatility</dt><dd>Memory forensics framework for analyzing RAM captures</dd></div>
+        <div><dt>Autopsy</dt><dd>Open-source digital forensics platform built on The Sleuth Kit</dd></div>
+        <div><dt translate="no">OpenSSL</dt><dd>Cryptography toolkit: TLS, X.509 cert handling, hashing, encryption from the CLI</dd></div>
+        <div><dt translate="no">GnuPG</dt><dd>Open-source OpenPGP implementation for signing, encrypting, and key management</dd></div>
+        <div><dt>Kismet</dt><dd>Wireless sniffer, IDS, and wardriving tool for 802.11, Bluetooth, Zigbee</dd></div>
+        <div><dt>Reaver</dt><dd>Wi-Fi Protected Setup (WPS) PIN brute-forcer against access points</dd></div>
+        <div><dt translate="no">BeEF</dt><dd>Browser Exploitation Framework: hooks browsers via XSS for command-and-control</dd></div>
+        <div><dt>OWASP ZAP</dt><dd>Open-source web-app proxy and scanner; community alternative to Burp Suite</dd></div>
+        <div><dt>Gobuster</dt><dd>Directory, DNS, and vhost brute-forcer for web reconnaissance</dd></div>
+        <div><dt translate="no">CrackMapExec</dt><dd>Pentester swiss-army for Active Directory enumeration and lateral movement</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCEH%2520Certified%2520Ethical%2520Hacker%2520(CEH)" rel="nofollow sponsored">Certified Ethical Hacker courses on Udemy</a></li>
@@ -447,7 +937,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Certified Ethical Hacker (CEH) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published CEH objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">CEH</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -485,7 +975,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">CEH questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">CEH</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the CEH exam?</h3>
           <p>125 multiple-choice questions in 4 hours.</p>
@@ -521,19 +1011,19 @@
           <a class="cert-related-card" href="/comptia-cysa-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA CySA+</div>
-            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-code" translate="no">CS0-003</div>
             <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
           </a>
           <a class="cert-related-card" href="/comptia-pentest-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA PenTest+</div>
-            <div class="cert-related-code">PT0-003</div>
+            <div class="cert-related-code" translate="no">PT0-003</div>
             <div class="cert-related-tag">Penetration testing and vulnerability management for security professionals</div>
           </a>
           <a class="cert-related-card" href="/comptia-security-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Security+</div>
-            <div class="cert-related-code">SY0-701</div>
+            <div class="cert-related-code" translate="no">SY0-701</div>
             <div class="cert-related-tag">Core security skills for IT professionals defending enterprise environments</div>
           </a>
         </div>

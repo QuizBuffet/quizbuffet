@@ -4,7 +4,9 @@ import { renderAd } from '../../components/ad/renderAd.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { loadDomain } from '../../loader/loadDomain.js';
-import { loadAllDomains } from '../../loader/loadAllDomains.js';
+import { loadQuizPool } from '../../loader/loadQuizPool.js';
+import { resolveStub } from '../../loader/resolveStub.js';
+import { fillQueue } from '../../loader/fillQueue.js';
 import { getRouteParams } from '../../router/initRouter.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { getSessionQueue } from '../../state/getSessionQueue.js';
@@ -93,7 +95,13 @@ export async function init() {
     const backLink = certSlug ? `/${certSlug}/` : '/';
     const mixName  = certMeta ? t('quiz.mixName', { name: certMeta.name }) : t('quiz.mixed');
     setMeta(mixName, t('quiz.mixMetaDesc', { name: certMeta?.name || '' }));
-    const allQ  = await loadAllDomains(certMeta);
+    // Stubs from the chunk index (js/loader): the order is built from ids alone, and only the
+    // questions shown get downloaded, so the first one appears without fetching every domain.
+    const allQ  = certMeta ? await loadQuizPool(certMeta, null, true) : [];
+    for (let i = allQ.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [allQ[i], allQ[j]] = [allQ[j], allQ[i]];
+    }
     setJsonLd({
       '@context': 'https://schema.org',
       '@graph': [
@@ -124,7 +132,7 @@ export async function init() {
     if (screen === 'results') {
       document.getElementById('quiz-meta').textContent = t('quiz.sessionResults', { name: mixName });
       const sessionIds = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}_session_ids`) || '[]');
-      const sessionQueue = sessionIds.filter(id => qMap[id]).map(id => qMap[id]);
+      const sessionQueue = await fillQueue(sessionIds.filter(id => qMap[id]).map(id => qMap[id]));
       renderResults(sessionQueue, storageKey, backLink, 0);
       return;
     }
@@ -149,12 +157,12 @@ export async function init() {
     }
 
     if (pending) {
-      const wrongQ = qMap[pending.questionId];
+      const wrongQ = await resolveStub(qMap[pending.questionId]);
       if (wrongQ) {
         showPendingExplanation(wrongQ, pending.chosen, () => {
           clearWrongAnswer(storageKey);
           loadNextQuestion(queue, 0, storageKey, mixName, backLink, 0);
-        });
+        }, pending.order);
         return;
       }
       clearWrongAnswer(storageKey);
@@ -169,7 +177,8 @@ export async function init() {
   const domainName = domainMeta?.name || domainSlug;
   const backLink   = certSlug ? `/${certSlug}/${domainSlug}/` : '/';
 
-  const questions = await loadDomain(certSlug, domainSlug, certMeta);
+  // Stubs for a chunked domain (js/loader): full questions load only when shown.
+  const questions = certMeta ? await loadQuizPool(certMeta, domainSlug) : await loadDomain(certSlug, domainSlug, certMeta);
 
   if (!questions.length) {
     const subject = encodeURIComponent(t('quiz.reportMissingSubject', { cert: certSlug, domain: domainSlug }));
@@ -223,7 +232,7 @@ export async function init() {
 
   if (prog.completed && !deep) {
     document.getElementById('quiz-meta').textContent = t('quiz.completed', { name: domainName });
-    renderDomainComplete(questions, prog.failed, storageKey, backLink, certMeta);
+    renderDomainComplete(await fillQueue([...questions]), prog.failed, storageKey, backLink, certMeta);
     return;
   }
 
@@ -232,7 +241,7 @@ export async function init() {
     document.getElementById('quiz-meta').textContent = t('quiz.sessionResults', { name: domainName });
     const sessionIds = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}_session_ids`) || '[]');
     const map = Object.fromEntries(questions.map(q => [q.id, q]));
-    const sessionQueue = sessionIds.filter(id => map[id]).map(id => map[id]);
+    const sessionQueue = await fillQueue(sessionIds.filter(id => map[id]).map(id => map[id]));
     renderResults(sessionQueue, storageKey, backLink, questions.length);
     return;
   }
@@ -245,12 +254,12 @@ export async function init() {
 
   const pending = getWrongAnswer(storageKey);
   if (pending) {
-    const wrongQ = questions.find(q => q.id === pending.questionId);
+    const wrongQ = await resolveStub(questions.find(q => q.id === pending.questionId));
     if (wrongQ) {
       showPendingExplanation(wrongQ, pending.chosen, () => {
         clearWrongAnswer(storageKey);
         loadNextQuestion(queue, 0, storageKey, domainName, backLink, questions.length);
-      });
+      }, pending.order);
       return;
     }
     clearWrongAnswer(storageKey);

@@ -388,3 +388,24 @@ Order (traffic first): 1. comptia-a-plus-core-1, comptia-a-plus-core-2, cisco-cc
 Duplicate stems / answers at the sweep (2026-12-19): A+ Core 2 590/9,608; PenTest+ 1,134/6,450; A+ Core 1 817/5,560; CySA+ 753/4,800; Data+ 185/3,000; ITF+ 656/2,444; CCNA 390/2,400; AWS GenAI 435/1,950; SAA 358/1,800; SAP 507/1,515; AI Practitioner 267/1,496; ML Engineer 284/1,496; Data Engineer 0/1,292; Adv Networking 58/1,228; Cloud Practitioner 219/1,200; AZ-104 263/949; ITIL 176/788; AZ-900 203/631.
 
 Also from the sweep: difficulty in Network+, Cloud+, Security+ and a few files was rebalanced by a load-score proxy (about 1,400 questions moved, spot-checked only); recheck by reading when time allows.
+
+## Q. User Growth Plan v20 (owner, 2026-12-19)
+
+Source: "QuizBuffet User Growth Plan v20.pdf". In progress 2026-12-19 (agents): #1 sample questions + acronym list in the HTML of every cert page, CEH-style domain weight mismatch, TOEFL practice-test page content; #2 search typos and aliases; #3 Continue card; #7 study streak (local date, rest day, milestones, share); #4 keyboard hint; #10 shuffled choices (pinned for "all of the above" and letter-naming explanations); #11 pace check; IndexNow in deploy; robots.txt AI crawlers check; #12 translation check; #16 slow-phone measurement.
+
+Already existed before the plan: keyboard shortcuts 1-4/A-D and Enter (only the hint was missing); dark versions of all 7 colour themes (plan #6: check the default follows prefers-color-scheme and there is no white flash); flags/Review Flagged and Weak Spots (plan #8 starred: decide if a star icon and a cross-test "My starred" quiz are still needed); per-question deep links; WhatsApp utm tags; versus pages; embed; teacher links; daily share grid; Make it social invites.
+
+Still to do after the current batch:
+- Owner, after the #1 deploy: Search Console Pages report and Manual actions; resubmit sitemap; URL Inspection "Request indexing" for the top 20 tests; give it 1 to 3 months.
+- #5 exam version badge (code + "Updated <month year>" from the bank's real git date, same as sitemap lastmod; code in badge, title and H1 of every test; "new version coming" from dated values).
+- #6 dark mode: moon toggle defaulting to prefers-color-scheme (themes already exist).
+- #8 star questions + "My starred" quiz and deck (GA4 question_starred).
+- #9 "Why?" link under the explanation to the topic/domain page.
+- #13 My plan (ordered list of tests, add from any test page, load a career road or the Moving to the US path, share link).
+- #14 topic pages across tests (20+ questions only), #15 subnetting generator (and binary/hex, ports), #18 acronym page per test (/<slug>/acronyms/ with games).
+- #16 DOTDecoded link both ways (utm_source=dotdecoded), #17 interview prep pages, #18 work toolbox per cert group (dated rules, official sources, study-only labels).
+- Section 3 exam facts box near the top with Start under it (exam table exists lower down); section 9 titles with the year (only when content is current); section 11/11b Moving to the US path and What's next job tests; section 13 completion badge PNG ("Practice completed", never "Certified", name stays on device).
+- LAST: section 15 French and Spanish /fr/ /es/ versions; section 19 "Exam day" section.
+- Decisions recorded: country pages skipped; kids section skipped (COPPA); no ads until about 1,000 visitors a day for two weeks and after the #1 fix, then one manual unit on the score screen only, Auto ads off.
+- #16 measured 2026-12-19 (live site, slow 3G 400 kbps/400 ms, 4x CPU, cold cache): Security+ domain quiz first question 15.5 s (621 KB), Security+ mix 44.1 s (2.0 MB: every domain file is fetched before the first question). Largest domain files gzip: Security+ security-operations 519 KB, program-management 491 KB, Network+ troubleshooting 314 KB, Project+ concepts 286 KB. Next: chunk big banks into about 50-question files with a small index, mix fetches one chunk per domain (Security+ mix to about 100-150 KB); quick win first: show the first question as soon as one domain file arrives. Offline save list, daily pool, embed and teacher links read whole domain files and must follow.
+- IndexNow done 2026-12-19 (scripts/indexnow.mjs, deploy step pings changed sitemap URLs). Owner call: delete the old scripts/indexnow-submit.mjs (sends every URL)?

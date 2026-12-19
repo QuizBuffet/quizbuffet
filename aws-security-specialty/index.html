@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,6 +261,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-security-specialty/#sample-questions",
+      "name": "SCS-C03 Sample Questions",
+      "url": "https://quizbuffet.com/aws-security-specialty/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified Security Specialty"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Security Hub is not showing findings from Inspector in one account. What should be analyzed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Only the workload's CPU reservation"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only the CloudWatch dashboard refresh interval"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only the EFS throughput mode"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Inspector enablement, Security Hub integration, account membership, Region, and permissions",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Findings require the source service, aggregation path, and target Region/account integration to be configured."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An IAM access key is confirmed compromised. What should be done to contain and eradicate the threat?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Leave the key active until the owner returns"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Delete audit logs that include the access key ID"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Grant the key fewer permissions but keep it active"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Credential compromise response must stop use, scope actions, and remove persistence or changes made by the attacker."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team uses multiple base images from public registries. What supply chain control should be implemented?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Always pull the latest tag during production deployment"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Trust any public image if it has many downloads"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Remove vulnerability scanning from the pipeline"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Container supply chain hardening depends on trusted sources and repeatable references to known image content."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An EKS administrator needs cluster access through IAM-authenticated identities. What should be governed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only the color of the kubeconfig file"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A public node security group for all admin ports"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A container image tag named admin"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Secure Kubernetes administration requires identity mapping, authorization, and audit evidence."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A role has an identity policy allowing ec2:StartInstances, but an SCP denies ec2:StartInstances in the account. What happens?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The identity policy overrides the SCP"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The action succeeds if MFA is present unless the SCP says so"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The EC2 instance state determines authorization"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The action is denied by the SCP limit",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SCPs set the maximum permissions available to accounts and can block actions even when identity policies allow them."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A cross-account role uses session tags for project scoping. What must the trust policy control?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Let every caller set any session tag"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Delete resource tags from all target resources"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use tags only in role descriptions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Which principals can pass session tags and which tag keys or values are allowed",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Session tags can influence authorization and audit, so tag passing must be constrained."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A multi-tenant application stores encrypted objects in S3 and wants tenant separation in key usage. What design should be considered?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "One public KMS key policy for every tenant"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Disable object encryption and rely on bucket names"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use the same unrestricted decrypt role for all tenants"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Use separate KMS keys or encryption context controls aligned to tenant isolation requirements",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Tenant-sensitive encryption design can use key separation and encryption context to support audit and access boundaries."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company wants AWS WAF rules deployed consistently across application accounts. Which service is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon EFS tiering configuration"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "AWS Certificate Manager only"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Amazon SQS FIFO queues"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "AWS Firewall Manager",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Here, Central policy configuration enforcement can use Firewall Manager to apply WAF policies across accounts in AWS Organizations."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -376,8 +647,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Security Specialty</nav>
-      <h1>AWS Security Specialty Practice Test and Practice Exam Questions (SCS-C03)</h1>
-      <p>Free AWS Security Specialty practice test with <strong>600+ exam-style questions</strong> across 6 domains, organized like the real SCS-C03 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS Security Specialty Practice Test and Practice Exam Questions (<span translate="no">SCS-C03</span>)</h1>
+      <p>Free AWS Security Specialty practice test with <strong>600+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">SCS-C03</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Security Specialty (SCS-C03) validates expertise securing cloud solutions on AWS. It covers detection (GuardDuty, Security Hub, Macie, Security Lake, CloudTrail, CloudWatch), incident response, infrastructure security across edge and compute (WAF, Shield, Network Firewall, Inspector), identity and access management at scale (IAM, IAM Identity Center, Cognito, Verified Permissions), data protection in transit and at rest (KMS, CloudHSM, ACM, Secrets Manager), and multi-account security governance (Organizations, Control Tower, Config, Audit Manager).</p>
       <p><em>65 questions (50 scored + 15 unscored) · 170 minutes · Multiple-choice, multiple-response, ordering, matching · Pass score 750/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -395,6 +666,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-security-specialty/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">SCS-C03 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/detection/87">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/detection/">1.0 Detection</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Security Hub is not showing findings from Inspector in one account. What should be analyzed?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Only the workload&#39;s CPU reservation</li><li>B. Only the CloudWatch dashboard refresh interval</li><li>C. Inspector enablement, Security Hub integration, account membership, Region, and permissions</li><li>D. Only the EFS throughput mode</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Inspector enablement, Security Hub integration, account membership, Region, and permissions</strong></p>
+          <p>Findings require the source service, aggregation path, and target Region/account integration to be configured.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/incident-response/164">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/incident-response/">2.0 Incident Response</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> An IAM access key is confirmed compromised. What should be done to contain and eradicate the threat?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Leave the key active until the owner returns</li><li>B. Delete audit logs that include the access key ID</li><li>C. Grant the key fewer permissions but keep it active</li><li>D. Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes</strong></p>
+          <p>Credential compromise response must stop use, scope actions, and remove persistence or changes made by the attacker.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/infrastructure-security/212">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/infrastructure-security/">3.0 Infrastructure Security</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A team uses multiple base images from public registries. What supply chain control should be implemented?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Always pull the latest tag during production deployment</li><li>B. Trust any public image if it has many downloads</li><li>C. Remove vulnerability scanning from the pipeline</li><li>D. Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests</strong></p>
+          <p>Container supply chain hardening depends on trusted sources and repeatable references to known image content.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/infrastructure-security/241">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/infrastructure-security/">3.0 Infrastructure Security</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> An EKS administrator needs cluster access through IAM-authenticated identities. What should be governed?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</li><li>B. Only the color of the kubeconfig file</li><li>C. A public node security group for all admin ports</li><li>D. A container image tag named admin</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</strong></p>
+          <p>Secure Kubernetes administration requires identity mapping, authorization, and audit evidence.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/identity-and-access-management/338">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/identity-and-access-management/">4.0 Identity and Access Management</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A role has an identity policy allowing ec2:StartInstances, but an SCP denies ec2:StartInstances in the account. What happens?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The identity policy overrides the SCP</li><li>B. The action is denied by the SCP limit</li><li>C. The action succeeds if MFA is present unless the SCP says so</li><li>D. The EC2 instance state determines authorization</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The action is denied by the SCP limit</strong></p>
+          <p>SCPs set the maximum permissions available to accounts and can block actions even when identity policies allow them.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/identity-and-access-management/319">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/identity-and-access-management/">4.0 Identity and Access Management</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A cross-account role uses session tags for project scoping. What must the trust policy control?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Let every caller set any session tag</li><li>B. Delete resource tags from all target resources</li><li>C. Which principals can pass session tags and which tag keys or values are allowed</li><li>D. Use tags only in role descriptions</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Which principals can pass session tags and which tag keys or values are allowed</strong></p>
+          <p>Session tags can influence authorization and audit, so tag passing must be constrained.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/data-protection/441">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/data-protection/">5.0 Data Protection</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A multi-tenant application stores encrypted objects in S3 and wants tenant separation in key usage. What design should be considered?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use separate KMS keys or encryption context controls aligned to tenant isolation requirements</li><li>B. One public KMS key policy for every tenant</li><li>C. Disable object encryption and rely on bucket names</li><li>D. Use the same unrestricted decrypt role for all tenants</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Use separate KMS keys or encryption context controls aligned to tenant isolation requirements</strong></p>
+          <p>Tenant-sensitive encryption design can use key separation and encryption context to support audit and access boundaries.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-security-specialty/security-foundations-and-governance/566">
+        <p class="seo-cq-dom"><a href="/aws-security-specialty/security-foundations-and-governance/">6.0 Security Foundations and Governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A company wants AWS WAF rules deployed consistently across application accounts. Which service is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon EFS tiering configuration</li><li>B. AWS Firewall Manager</li><li>C. AWS Certificate Manager only</li><li>D. Amazon SQS FIFO queues</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. AWS Firewall Manager</strong></p>
+          <p>Here, Central policy configuration enforcement can use Firewall Manager to apply WAF policies across accounts in AWS Organizations.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-security-specialty/detection/"><strong>1.0 Detection</strong>, 96 questions (16% of exam)</a></li>
@@ -404,6 +757,207 @@
           <li><a href="/aws-security-specialty/data-protection/"><strong>5.0 Data Protection</strong>, 108 questions (18% of exam)</a></li>
           <li><a href="/aws-security-specialty/security-foundations-and-governance/"><strong>6.0 Security Foundations and Governance</strong>, 84 questions (14% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">SCS-C03</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ABAC</dt><dd>Attribute-Based Access Control</dd></div>
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">AES</dt><dd>Advanced Encryption Standard</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ARN</dt><dd>Amazon Resource Name</dd></div>
+        <div><dt translate="no">ASFF</dt><dd>AWS Security Finding Format</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">BYOK</dt><dd>Bring Your Own Key</dd></div>
+        <div><dt translate="no">CA</dt><dd>Certificate Authority</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">CMK</dt><dd>Customer Master Key (legacy term for AWS KMS keys)</dd></div>
+        <div><dt translate="no">CORS</dt><dd>Cross-Origin Resource Sharing</dd></div>
+        <div><dt translate="no">CRL</dt><dd>Certificate Revocation List</dd></div>
+        <div><dt translate="no">CSE</dt><dd>Client-Side Encryption</dd></div>
+        <div><dt translate="no">CVE</dt><dd>Common Vulnerabilities and Exposures</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECDSA</dt><dd>Elliptic Curve Digital Signature Algorithm</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Elastic File System</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">FIPS</dt><dd>Federal Information Processing Standards</dd></div>
+        <div><dt translate="no">FSx</dt><dd>Amazon FSx (managed file systems)</dd></div>
+        <div><dt translate="no">HIPAA</dt><dd>Health Insurance Portability and Accountability Act</dd></div>
+        <div><dt translate="no">HMAC</dt><dd>Hash-based Message Authentication Code</dd></div>
+        <div><dt translate="no">HSM</dt><dd>Hardware Security Module</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IdP</dt><dd>Identity Provider</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">JWT</dt><dd>JSON Web Token</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">MACsec</dt><dd>Media Access Control Security</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">MITM</dt><dd>Man-in-the-Middle (attack)</dd></div>
+        <div><dt translate="no">NACL</dt><dd>Network Access Control List</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">OCSF</dt><dd>Open Cybersecurity Schema Framework</dd></div>
+        <div><dt translate="no">OIDC</dt><dd>OpenID Connect</dd></div>
+        <div><dt translate="no">OWASP</dt><dd>Open Web Application Security Project</dd></div>
+        <div><dt translate="no">PCA</dt><dd>AWS Private Certificate Authority</dd></div>
+        <div><dt translate="no">PCI DSS</dt><dd>Payment Card Industry Data Security Standard</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure</dd></div>
+        <div><dt translate="no">RAM</dt><dd>AWS Resource Access Manager</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-Based Access Control</dd></div>
+        <div><dt translate="no">RCP</dt><dd>Resource Control Policy</dd></div>
+        <div><dt translate="no">RSA</dt><dd>Rivest, Shamir, Adleman (asymmetric algorithm)</dd></div>
+        <div><dt translate="no">SAML</dt><dd>Security Assertion Markup Language</dd></div>
+        <div><dt translate="no">SCP</dt><dd>Service Control Policy</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security Information and Event Management</dd></div>
+        <div><dt translate="no">SNI</dt><dd>Server Name Indication</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SOC</dt><dd>Security Operations Center / System and Organization Controls</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSE</dt><dd>Server-Side Encryption</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">STS</dt><dd>Security Token Service</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+        <div><dt translate="no">XSS</dt><dd>Cross-Site Scripting</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">SCS-C03</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Amazon GuardDuty</dt><dd>Threat detection from CloudTrail, VPC Flow Logs, DNS, EKS, S3, and runtime telemetry</dd></div>
+        <div><dt>AWS Security Hub</dt><dd>Aggregates and prioritizes findings across AWS security services</dd></div>
+        <div><dt>Amazon Security Lake</dt><dd>Centralizes security data from AWS and third-party sources in OCSF format</dd></div>
+        <div><dt>Amazon Macie</dt><dd>Discovers and classifies sensitive data (PII) in Amazon S3</dd></div>
+        <div><dt>Amazon Inspector</dt><dd>Continuous vulnerability scanning for EC2, ECR, and Lambda</dd></div>
+        <div><dt>Amazon Detective</dt><dd>Investigates security findings with linked behavioral graphs</dd></div>
+        <div><dt>AWS Config</dt><dd>Tracks resource configuration history and evaluates compliance rules</dd></div>
+        <div><dt>AWS Config conformance packs</dt><dd>Bundles of Config rules deployed across accounts in an organization</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>API call logging for governance, compliance, and incident investigation</dd></div>
+        <div><dt>AWS CloudTrail Lake</dt><dd>Managed data lake for CloudTrail events with SQL-based search</dd></div>
+        <div><dt>CloudTrail organization trail</dt><dd>Single trail that records events for all accounts in an organization</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, alarms, dashboards, and logs for AWS resources and applications</dd></div>
+        <div><dt>CloudWatch Logs Insights</dt><dd>Interactive query language for analyzing CloudWatch Logs</dd></div>
+        <div><dt>CloudWatch Logs data protection</dt><dd>Data identifiers and policies that mask sensitive log fields</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Event bus that routes events to targets for security automation</dd></div>
+        <div><dt>Amazon Athena</dt><dd>Serverless SQL queries directly on data in Amazon S3</dd></div>
+        <div><dt>Amazon OpenSearch Service</dt><dd>Search and analytics for log normalization and correlation</dd></div>
+        <div><dt>Amazon Managed Grafana</dt><dd>Managed Grafana for cross-account observability dashboards</dd></div>
+        <div><dt>VPC Flow Logs</dt><dd>Captures IP traffic going to and from VPC network interfaces</dd></div>
+        <div><dt>Transit Gateway Flow Logs</dt><dd>Network traffic logs for AWS Transit Gateway</dd></div>
+        <div><dt>Route 53 Resolver query logs</dt><dd>Logs DNS queries from VPCs through Route 53 Resolver</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operations management and automated remediation across resources</dd></div>
+        <div><dt>Systems Manager OpsCenter</dt><dd>Central place to view, investigate, and resolve operational issues</dd></div>
+        <div><dt>Systems Manager State Manager</dt><dd>Maintains a defined state for managed instances at scale</dd></div>
+        <div><dt>Systems Manager Patch Manager</dt><dd>Automates patching of managed instances and on-premises servers</dd></div>
+        <div><dt>Systems Manager Session Manager</dt><dd>Browser/CLI shell access to instances without SSH or bastion hosts</dd></div>
+        <div><dt>Automated Forensics Orchestrator</dt><dd>AWS Solution that automates EC2 forensic capture and analysis</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Coordinates security-automation workflows across services</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute for runbook automation and custom remediations</dd></div>
+        <div><dt>AWS Fault Injection Service</dt><dd>Runs controlled chaos experiments to validate resilience controls</dd></div>
+        <div><dt>AWS Resilience Hub</dt><dd>Assesses and improves resilience of applications on AWS</dd></div>
+        <div><dt>Amazon Application Recovery Controller</dt><dd>Coordinates failover for multi-Region applications</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for users, groups, and roles</dd></div>
+        <div><dt>IAM role</dt><dd>Identity that delivers temporary credentials to assumers (humans, services)</dd></div>
+        <div><dt>IAM instance profile</dt><dd>Container that delivers an IAM role to an EC2 instance</dd></div>
+        <div><dt>IAM permission boundary</dt><dd>Maximum permissions a role/user can ever have, regardless of policies</dd></div>
+        <div><dt>IAM Roles Anywhere</dt><dd>Temporary AWS credentials for workloads outside AWS via X.509 certs</dd></div>
+        <div><dt>IAM Access Analyzer</dt><dd>Identifies external access and validates IAM policies for least privilege</dd></div>
+        <div><dt>IAM Policy Simulator</dt><dd>Test IAM policies against requests before deploying</dd></div>
+        <div><dt>IAM session policy</dt><dd>Policy passed at AssumeRole time that scopes the session permissions</dd></div>
+        <div><dt>AWS IAM Identity Center</dt><dd>Workforce identities and SSO across AWS accounts and applications</dd></div>
+        <div><dt>IAM Identity Center permission set</dt><dd>Set of policies attached to a role that Identity Center provisions per account</dd></div>
+        <div><dt>Amazon Cognito</dt><dd>Customer identity, sign-up/sign-in, and federation for web/mobile apps</dd></div>
+        <div><dt>Cognito user pool</dt><dd>Directory of end-user identities with hosted sign-in UI</dd></div>
+        <div><dt>Cognito identity pool</dt><dd>Federates users to AWS credentials via temporary IAM roles</dd></div>
+        <div><dt>Amazon Verified Permissions</dt><dd>Fine-grained authorization service for application access decisions (Cedar)</dd></div>
+        <div><dt>AWS Directory Service</dt><dd>Managed Microsoft AD, Simple AD, and AD Connector for AWS workloads</dd></div>
+        <div><dt>AWS STS</dt><dd>Security Token Service that issues temporary, scoped credentials</dd></div>
+        <div><dt translate="no">AssumeRole</dt><dd>STS API to obtain temporary credentials for an IAM role</dd></div>
+        <div><dt>AssumeRoleWithWebIdentity</dt><dd>STS API for federation with web/OIDC identity providers</dd></div>
+        <div><dt>AssumeRoleWithSAML</dt><dd>STS API for federation with SAML 2.0 identity providers</dd></div>
+        <div><dt>IAM trust policy</dt><dd>Resource policy that defines who can assume a role</dd></div>
+        <div><dt>Resource-based policy</dt><dd>Policy attached directly to a resource (S3 bucket, KMS key, role) granting cross-account access</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network for AWS resources</dd></div>
+        <div><dt>Security group</dt><dd>Stateful virtual firewall for ENIs, allow-only rules</dd></div>
+        <div><dt>Network ACL</dt><dd>Stateless subnet-level firewall, allow and deny rules</dd></div>
+        <div><dt>AWS Network Firewall</dt><dd>Managed stateful firewall, IDS/IPS, and traffic filtering for VPCs</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall protecting CloudFront, ALB, API Gateway, AppSync</dd></div>
+        <div><dt>AWS Shield</dt><dd>DDoS protection: Standard included, Advanced for additional mitigation/SRT</dd></div>
+        <div><dt>AWS Shield Advanced</dt><dd>Higher-tier DDoS protection with cost protection and SRT engagement</dd></div>
+        <div><dt>AWS Firewall Manager</dt><dd>Centrally configure WAF, Shield Advanced, security groups, Network Firewall across accounts</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>CDN with TLS, WAF, signed URLs/cookies, OAC for S3 origins</dd></div>
+        <div><dt>CloudFront OAC</dt><dd>Origin Access Control that locks S3 origins to CloudFront only</dd></div>
+        <div><dt>AWS Verified Access</dt><dd>Zero-trust access to internal apps without a VPN, evaluating identity and device</dd></div>
+        <div><dt>AWS Client VPN</dt><dd>Managed client-based SSL VPN for remote workforce access to VPCs</dd></div>
+        <div><dt>AWS Site-to-Site VPN</dt><dd>IPsec VPN between on-premises and a VPC over the internet</dd></div>
+        <div><dt>AWS Direct Connect</dt><dd>Dedicated network connection from on-premises to AWS, with MACsec option</dd></div>
+        <div><dt>AWS Transit Gateway</dt><dd>Hub for connecting VPCs and on-premises networks at scale</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS and SaaS services via interface VPC endpoints</dd></div>
+        <div><dt>VPC interface endpoint</dt><dd>PrivateLink endpoint into AWS services without traversing the public internet</dd></div>
+        <div><dt>VPC gateway endpoint</dt><dd>Free private route to S3 and DynamoDB from a VPC</dd></div>
+        <div><dt>Network Access Analyzer</dt><dd>Identifies unintended network paths to or from resources</dd></div>
+        <div><dt>Route 53 Resolver DNS Firewall</dt><dd>Filters outbound DNS queries from VPCs to allow/deny domains</dd></div>
+        <div><dt>EC2 Image Builder</dt><dd>Builds and tests hardened, patched AMIs and container images on a schedule</dd></div>
+        <div><dt>EC2 Instance Connect</dt><dd>Push ephemeral SSH keys for short-lived instance access without long-term keys</dd></div>
+        <div><dt>AWS Lambda execution role</dt><dd>IAM role assumed by a Lambda function for service permissions</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private container registry with image scanning and signing support</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes; supports IRSA, secrets encryption, control-plane logging</dd></div>
+        <div><dt>Amazon EMR</dt><dd>Managed Hadoop/Spark; supports inter-node encryption and Lake Formation integration</dd></div>
+        <div><dt>Amazon Q Developer</dt><dd>AI assistant that finds and remediates code vulnerabilities in pipelines</dd></div>
+        <div><dt>Amazon CodeGuru Security</dt><dd>Static code analysis for security vulnerabilities and secrets in source code</dd></div>
+        <div><dt>Amazon Bedrock Guardrails</dt><dd>Content and topic guardrails for generative AI applications</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed encryption keys with policy-based access control and CloudTrail audit</dd></div>
+        <div><dt>KMS customer managed key</dt><dd>KMS key you create and control, with rotation and key policy</dd></div>
+        <div><dt>KMS AWS managed key</dt><dd>KMS key created and managed by an AWS service on your behalf</dd></div>
+        <div><dt>KMS key policy</dt><dd>Resource policy on a KMS key that defines who can use or manage it</dd></div>
+        <div><dt>KMS grant</dt><dd>Programmatic, time-bound permission to use a KMS key</dd></div>
+        <div><dt>KMS imported key material</dt><dd>Bring your own 256-bit symmetric key material into KMS</dd></div>
+        <div><dt>KMS external key store (XKS)</dt><dd>KMS keys backed by HSMs you operate outside AWS</dd></div>
+        <div><dt>KMS multi-Region key</dt><dd>KMS keys with the same key ID/material replicated across Regions</dd></div>
+        <div><dt>AWS CloudHSM</dt><dd>Single-tenant FIPS 140-2 Level 3 HSM cluster for custom key control</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision, manage, and deploy public/private TLS certificates</dd></div>
+        <div><dt>AWS Private Certificate Authority</dt><dd>Managed private CA for issuing internal X.509 certificates</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Stores, rotates, and retrieves database credentials, API keys, and tokens</dd></div>
+        <div><dt>Secrets Manager rotation</dt><dd>Automatic credential rotation via Lambda rotation functions</dd></div>
+        <div><dt>SSM Parameter Store</dt><dd>Hierarchical configuration and secret storage with KMS encryption</dd></div>
+        <div><dt>S3 server-side encryption</dt><dd>SSE-S3, SSE-KMS, SSE-C, and DSSE-KMS options for objects at rest</dd></div>
+        <div><dt>S3 bucket policy</dt><dd>Resource policy enforcing TLS, KMS, account, or condition-based access</dd></div>
+        <div><dt>S3 Block Public Access</dt><dd>Account- or bucket-level setting that blocks all public access</dd></div>
+        <div><dt>S3 Object Lock</dt><dd>Write-once-read-many (WORM) protection for objects (Governance/Compliance modes)</dd></div>
+        <div><dt>S3 Object Ownership</dt><dd>Disables ACLs and makes the bucket owner the owner of all objects</dd></div>
+        <div><dt>S3 Access Points</dt><dd>Named network endpoints with their own permissions for shared buckets</dd></div>
+        <div><dt>S3 presigned URL</dt><dd>Time-limited signed URL granting temporary object access</dd></div>
+        <div><dt>AWS Backup</dt><dd>Centralized backup with vault locks for ransomware-resistant retention</dd></div>
+        <div><dt>AWS DataSync</dt><dd>Encrypted, accelerated data transfer between on-premises and AWS</dd></div>
+        <div><dt>Amazon SNS message data protection</dt><dd>Auditing/blocking of sensitive data in SNS messages</dd></div>
+        <div><dt>AWS Organizations</dt><dd>Multi-account management with consolidated billing and policies</dd></div>
+        <div><dt>Service Control Policy (SCP)</dt><dd>Org-level guardrail that limits maximum permissions in member accounts</dd></div>
+        <div><dt>Resource Control Policy (RCP)</dt><dd>Org-level guardrail applied to resources across accounts</dd></div>
+        <div><dt>AWS Control Tower</dt><dd>Sets up and governs a secure, compliant multi-account environment</dd></div>
+        <div><dt>Control Tower controls</dt><dd>Mandatory, strongly recommended, and elective guardrails for landing zones</dd></div>
+        <div><dt>AWS Service Catalog</dt><dd>Curated portfolio of approved IT products for self-service provisioning</dd></div>
+        <div><dt>AWS Resource Access Manager</dt><dd>Securely shares AWS resources across accounts and OUs</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>CloudFormation StackSets</dt><dd>Deploy stacks across multiple accounts and Regions</dd></div>
+        <div><dt>CloudFormation Guard</dt><dd>Policy-as-code rules to validate templates against compliance</dd></div>
+        <div><dt>cfn-lint</dt><dd>Linter that validates CloudFormation templates against the spec</dd></div>
+        <div><dt>AWS Audit Manager</dt><dd>Continuous, audit-ready evidence collection mapped to frameworks (PCI, HIPAA, SOC 2)</dd></div>
+        <div><dt>AWS Artifact</dt><dd>On-demand portal for AWS compliance reports and agreements</dd></div>
+        <div><dt>AWS Trusted Advisor</dt><dd>Best-practice checks across cost, performance, security, and limits</dd></div>
+        <div><dt>AWS Well-Architected Tool</dt><dd>Self-assessment of workloads against the Well-Architected Framework</dd></div>
+        <div><dt>AI service opt-out policy</dt><dd>Org policy that opts services in or out of using your data for AI improvement</dd></div>
+        <div><dt>Declarative policy</dt><dd>Org policy declaring desired AWS service configuration across accounts</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fultimate-aws-certified-security-specialty%2F" rel="nofollow sponsored">Top-rated SCS-C03 course on Udemy</a></li>
@@ -412,7 +966,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified Security Specialty practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published SCS-C03 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -450,7 +1004,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">SCS-C03 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">SCS-C03</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the SCS-C03 exam?</h3>
           <p>65 questions total (50 scored, 15 unscored), across multiple-choice, multiple-response, ordering, and matching formats, in 170 minutes.</p>
@@ -486,19 +1040,19 @@
           <a class="cert-related-card" href="/comptia-cysa-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA CySA+</div>
-            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-code" translate="no">CS0-003</div>
             <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
           </a>
           <a class="cert-related-card" href="/comptia-pentest-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA PenTest+</div>
-            <div class="cert-related-code">PT0-003</div>
+            <div class="cert-related-code" translate="no">PT0-003</div>
             <div class="cert-related-tag">Penetration testing and vulnerability management for security professionals</div>
           </a>
           <a class="cert-related-card" href="/comptia-security-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Security+</div>
-            <div class="cert-related-code">SY0-701</div>
+            <div class="cert-related-code" translate="no">SY0-701</div>
             <div class="cert-related-tag">Core security skills for IT professionals defending enterprise environments</div>
           </a>
         </div>

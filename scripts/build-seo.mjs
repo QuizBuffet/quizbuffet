@@ -15,6 +15,7 @@ import { buildBookingPages, bookingLinkHtml } from './build-booking.mjs';
 import { buildVersusPages, loadVersus, loadVersusRaw, versusLinksHtml, VS_DIR } from './build-versus.mjs';
 import { buildDate, resolveDated, listDated, latestSwitch } from './lib/resolveDated.mjs';
 import { buildEmbedPages } from './build-embed.mjs';
+import { pickCertSamples, certSamplesHtml, certSamplesLd, certTermsHtml } from './lib/certStatic.mjs';
 import { buildTeachersPages } from './build-teachers.mjs';
 import { buildCollegePage } from './build-college.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
@@ -174,6 +175,11 @@ function htmlEscape(s) {
   return noDash(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Exam codes and acronyms in visible body text: Chrome Translate leaves them alone. Never use it
+// in <title>, meta, attributes, aria-label or JSON-LD (plain text there).
+const noTr = s => `<span translate="no">${s}</span>`;
+const isAcronym = s => /^[A-Z][A-Za-z0-9&/+.-]{1,11}$/.test(s) && (s.match(/[A-Z]/g) || []).length >= 2;
+
 function writeClean(file, text) {
   fs.writeFileSync(file, noDash(text));
 }
@@ -323,6 +329,13 @@ async function loadServices(certSlug) {
   if (!fs.existsSync(svcPath)) return [];
   const mod = await import(pathToFileURL(svcPath).href);
   return mod.services || [];
+}
+
+async function loadAcronyms(certSlug) {
+  const p = path.join(ROOT, 'js', 'data', 'acronyms', `${certSlug}.js`);
+  if (!fs.existsSync(p)) return [];
+  const mod = await import(pathToFileURL(p).href);
+  return mod.acronyms || [];
 }
 
 function domainSearchWords(domain, questions) {
@@ -575,7 +588,7 @@ function buildFaqHtml(cert, faq) {
         </div>`).join('');
   return `
       <section class="cert-faq">
-        <h2 class="cert-section-title">${t('seo.cert.faqTitle', { code: htmlEscape(cert.code) }, certLang(cert))}</h2>${items}
+        <h2 class="cert-section-title">${t('seo.cert.faqTitle', { code: noTr(htmlEscape(cert.code)) }, certLang(cert))}</h2>${items}
       </section>`;
 }
 
@@ -587,17 +600,21 @@ function roadmapLinksHtml(cert) {
   return `<p class="cert-roadmaps">${t('roadmap.certOnPaths', {}, lang)} ${paths.map(p => `<a href="/roadmap/${p}/">${htmlEscape(pathName(p, lang))}</a>`).join(', ')}</p>`;
 }
 
-function buildCertHtml(cert) {
+function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   const T = (key, vars) => t(key, vars, certLang(cert));
   const N = n => numFor(cert, n);
   const P = n => pctFor(cert, n);
   // Count questions per domain
   let total = 0;
+  const banks = new Map();
   const domainData = cert.domains.map(dom => {
     const qs = loadDomainQuestions(cert.slug, dom.slug);
+    banks.set(dom.slug, qs);
     total += qs.length;
     return { ...dom, count: qs.length };
   });
+  // Sample questions for the cert page: never one its domain page already shows (pickMixedSample).
+  const samples = pickCertSamples(cert, banks, new Map([...banks].map(([slug, qs]) => [slug, new Set(pickMixedSample(qs, 8).map(q => q.id))])));
 
   // D1/D2: real per-page freshness. modified = last commit touching either the question
   // data or the metadata file; published = first-publish date, persisted in published.json.
@@ -697,6 +714,7 @@ function buildCertHtml(cert) {
         })),
         'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock' },
       },
+      ...(samples.length ? [certSamplesLd({ cert, samples, T, url: `${SITE}/${cert.slug}/`, inLanguage: inLanguageFor(cert) })] : []),
       ...(faq.length ? [{
         '@type': 'FAQPage',
         'mainEntity': faq.map(item => ({
@@ -847,8 +865,8 @@ ${JSON.stringify(jsonLd, null, 2)}
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
-      <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: htmlEscape(cert.code) })}</h1>
-      <p>${cert.seoIntro ? htmlEscape(cert.seoIntro) : T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: htmlEscape(cert.code) })}</p>
+      <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: noTr(htmlEscape(cert.code)) })}</h1>
+      <p>${cert.seoIntro ? htmlEscape(cert.seoIntro) : T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: noTr(htmlEscape(cert.code)) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
       ${cert.exam ? `<h2>${T('seo.cert.examTitle')}</h2>
@@ -870,10 +888,13 @@ ${JSON.stringify(jsonLd, null, 2)}
       </table>
       ${cert.exam.source ? `<p class="cert-exam-source">${T('seo.cert.examSource', { url: htmlEscape(cert.exam.source) })}</p>` : ''}` : ''}
       ${bookingLinkHtml(cert, htmlEscape)}
+      ${certSamplesHtml({ cert, samples, T, N, esc: htmlEscape })}
       <h2>${T('seo.cert.domainsTitle')}</h2>
       <ul>
           ${domainListHtml}
       </ul>
+      ${certTermsHtml({ items: acronyms, id: 'acronyms', title: T('seo.cert.acronymsTitle', { code: noTr(htmlEscape(cert.code)) }), keep: () => true, T, N, esc: htmlEscape })}
+      ${certTermsHtml({ items: services, id: 'key-terms', title: T('seo.cert.conceptsTitle', { code: noTr(htmlEscape(cert.code)) }), keep: isAcronym, T, N, esc: htmlEscape })}
       ${affiliateHtml ? `<h2>${T('seo.cert.resourcesTitle')}</h2>
       <ul>
           ${affiliateHtml}
@@ -881,7 +902,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       <h2>${T('seo.cert.aboutTitle')}</h2>
       <p>${T('seo.cert.aboutP1', { name: htmlEscape(cert.name) })}</p>
       <p>${T('seo.cert.aboutP2')}</p>
-      <p class="cert-trust">${T('seo.trust', { code: htmlEscape(cert.code) })}</p>
+      <p class="cert-trust">${T('seo.trust', { code: noTr(htmlEscape(cert.code)) })}</p>
       <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
     <div id="app"></div>
@@ -894,7 +915,7 @@ ${JSON.stringify(jsonLd, null, 2)}
           ${related.map(r => `<a class="cert-related-card" href="/${r.slug}/">
             <div class="cert-related-vendor">${htmlEscape(r.vendor || '')}</div>
             <div class="cert-related-name">${htmlEscape(r.name)}</div>
-            <div class="cert-related-code">${htmlEscape(r.code)}</div>
+            <div class="cert-related-code" translate="no">${htmlEscape(r.code)}</div>
             <div class="cert-related-tag">${htmlEscape(r.tagline || '')}</div>
           </a>`).join('\n          ')}
         </div>
@@ -1208,17 +1229,17 @@ ${JSON.stringify(jsonLd, null, 2)}
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; <a href="/${cert.slug}/">${htmlEscape(cert.name)}</a> &rsaquo; ${htmlEscape(domain.name)}</nav>
-      <h1>${flagHTML(cert.country, certLang(cert))}${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: htmlEscape(cert.code) })}</h1>
+      <h1>${flagHTML(cert.country, certLang(cert))}${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: noTr(htmlEscape(cert.code)) })}</h1>
       ${cert.domains.length > 1 ? `<nav class="seo-domain-pills" aria-label="${T('seo.domain.pillsAria', { code: htmlEscape(cert.code) })}">
           ${domainPillsHtml}
       </nav>` : ''}
-      <p>${T(weight ? 'seo.domain.intro' : 'seo.domain.introNoWeight', { count: N(count), pct: P(weight), code: htmlEscape(cert.code) })}</p>
+      <p>${T(weight ? 'seo.domain.intro' : 'seo.domain.introNoWeight', { count: N(count), pct: P(weight), code: noTr(htmlEscape(cert.code)) })}</p>
       <p>${T('seo.domain.partOf', { url: `/${cert.slug}/`, name: htmlEscape(cert.name) })}</p>
       ${sampleHtml ? `<h2>${T('seo.domain.sampleTitle')}</h2>
       ${sampleHtml}` : ''}
       ${keyTerms.length ? `<h2>${T('seo.domain.termsTitle')}</h2>
       <ul class="seo-key-terms">
-          ${keyTerms.map(k => `<li><strong>${htmlEscape(k.a)}:</strong> ${htmlEscape(k.d)}</li>`).join('\n          ')}
+          ${keyTerms.map(k => `<li><strong>${isAcronym(k.a) ? noTr(htmlEscape(k.a)) : htmlEscape(k.a)}:</strong> ${htmlEscape(k.d)}</li>`).join('\n          ')}
       </ul>` : ''}
       <section class="seo-share">
         <h2>${T('seo.domain.shareTitle')}</h2>
@@ -1226,12 +1247,12 @@ ${JSON.stringify(jsonLd, null, 2)}
         <p><code class="seo-share-url">${htmlEscape(url)}</code></p>
         <p><code class="seo-share-snippet">&lt;a href="${htmlEscape(url)}"&gt;${T('seo.domain.shareAnchor', { name: htmlEscape(seoName), domain: htmlEscape(domain.name) })}&lt;/a&gt;</code></p>
       </section>
-      ${otherDomainsHtml ? `<h2>${T('seo.domain.othersTitle', { code: htmlEscape(cert.code) })}</h2>
+      ${otherDomainsHtml ? `<h2>${T('seo.domain.othersTitle', { code: noTr(htmlEscape(cert.code)) })}</h2>
       <ul>
           ${otherDomainsHtml}
       </ul>` : ''}
-      <p><a href="/${cert.slug}/">${T('seo.domain.backLink', { code: htmlEscape(cert.code) })}</a></p>
-      <p class="cert-trust">${T('seo.trust', { code: htmlEscape(cert.code) })}</p>
+      <p><a href="/${cert.slug}/">${T('seo.domain.backLink', { code: noTr(htmlEscape(cert.code)) })}</a></p>
+      <p class="cert-trust">${T('seo.trust', { code: noTr(htmlEscape(cert.code)) })}</p>
       <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
     <div id="app"></div>
@@ -1652,13 +1673,13 @@ ${JSON.stringify(jsonLd, null, 2)}
     <section class="cs-hero">
       <div class="cs-hero-tag">${T('seo.soon.heroTag', { priority })}</div>
       <h1 class="cs-hero-title">${htmlEscape(cert.name)}</h1>
-      <p class="cs-hero-meta"><strong>${htmlEscape(cert.code)}</strong> · ${htmlEscape(cert.vendor)}${cert.category ? ` · ${htmlEscape(cert.category)}` : ''}</p>
+      <p class="cs-hero-meta"><strong translate="no">${htmlEscape(cert.code)}</strong> · ${htmlEscape(cert.vendor)}${cert.category ? ` · ${htmlEscape(cert.category)}` : ''}</p>
       ${cert.tagline ? `<p class="cs-hero-tagline">${htmlEscape(cert.tagline)}</p>` : ''}
     </section>
 
     <section class="cs-notify" aria-labelledby="cs-notify-h">
       <h2 id="cs-notify-h">${T('seo.soon.notifyTitle')}</h2>
-      <p class="cs-notify-pitch">${T('seo.soon.notifyPitch', { code: htmlEscape(cert.code) })}</p>
+      <p class="cs-notify-pitch">${T('seo.soon.notifyPitch', { code: noTr(htmlEscape(cert.code)) })}</p>
       <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="${htmlEscape(cert.slug)}">
         <input type="hidden" name="_subject" value="${T('seo.soon.notifySubject', { name: htmlEscape(cert.name), code: htmlEscape(cert.code) })}">
         <input type="hidden" name="cert_slug" value="${htmlEscape(cert.slug)}">
@@ -1690,7 +1711,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     ${related.length ? `
     <section class="cs-related">
       <h2>${T('seo.soon.relatedTitle')}</h2>
-      <p class="cs-related-pitch">${T('seo.soon.relatedPitch', { code: htmlEscape(cert.code) })}</p>
+      <p class="cs-related-pitch">${T('seo.soon.relatedPitch', { code: noTr(htmlEscape(cert.code)) })}</p>
       <div class="cs-related-grid">
         ${related.map(r => `
           <a class="cs-related-card" href="/${r.slug}/" data-cs-out="related">
@@ -2378,7 +2399,7 @@ let shellGenerated = 0;
 for (const cert of certifications) {
   const dir = path.join(ROOT, cert.slug);
   fs.mkdirSync(dir, { recursive: true });
-  writeClean(path.join(dir, 'index.html'), buildCertHtml(cert));
+  writeClean(path.join(dir, 'index.html'), buildCertHtml(cert, { acronyms: await loadAcronyms(cert.slug), services: await loadServices(cert.slug) }));
   await writeOgImage(path.join(ROOT, 'icons', 'og', `${cert.slug}.svg`), buildOgSvg(cert));
   // Tally questions and generate a static page per domain (fixes 404s on domain quiz URLs)
   let n = 0;

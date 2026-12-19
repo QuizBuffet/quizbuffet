@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDate, resolveDated } from './lib/resolveDated.mjs';
+import { examPace } from './lib/examPace.mjs';
 const BUILD_DATE = buildDate();
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -24,7 +25,8 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // lang/country (absent on English certs) pick the interface language for that cert's pages.
 // bankWeights (set on a bank whose domain weights are our own section shares, not official exam
 // weights) makes the cert, domain, home and progress views drop the "X% of exam" wording.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights'];
+// aliases: extra search names ("Sec+", "AWS CP") read by the home search and the quick-search pill.
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights', 'aliases'];
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
 // results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.
@@ -45,6 +47,11 @@ for (const slug of order) {
 
   const light = {};
   for (const f of LIGHT_FIELDS) if (cert[f] !== undefined) light[f] = cert[f];
+  // pace: seconds per question on the real exam, derived from the build-time `exam` object
+  // (scripts/lib/examPace.mjs), for the practice quiz's pace check. Absent when the exam has no
+  // single clean pace.
+  const pace = examPace(cert.exam);
+  if (pace) light.pace = pace;
   lightCerts.push(light);
 
   const full = {};

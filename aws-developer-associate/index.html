@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -235,6 +235,277 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-developer-associate/#sample-questions",
+      "name": "DVA-C02 Sample Questions",
+      "url": "https://quizbuffet.com/aws-developer-associate/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified Developer Associate"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A DynamoDB table has a partition key of customerId. The application needs all orders for one customer. Which operation should it use?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Scan"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "PutItem"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "TransactWriteItems"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Query",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Query uses the partition key to retrieve matching items efficiently without reading the entire table. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Go application must handle AWS API errors differently for validation errors and throttling errors. What should the code inspect?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only the HTTP response body as an unparsed string"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only the CloudWatch namespace name"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only the local file extension"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Structured SDK error type or error code",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SDK error metadata exposes service error codes so the application can branch between retryable throttles and nonretryable validation errors. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A multi-step workflow enriches data with PII and then sends it to a downstream event bus. What should be applied before publish if consumers do not need PII?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Publish the full payload and ask consumers not to look"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Increase EventBridge retry attempts"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a longer event detail-type string"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Mask or remove PII in the event payload",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Event consumers receive the published payload, so unnecessary PII should be removed or masked before fanout. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A compliance requirement says data must be protected both while stored and while sent to users. What should the developer combine?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Only a longer token expiration"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only a dead-letter queue"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only a CloudWatch alarm"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "At-rest encryption and TLS for client connections",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Stored data and network traffic are different exposure points, so both at-rest encryption and TLS are needed. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A deployment succeeds but the application cannot call DynamoDB. Which test is useful?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A CSS lint test"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A repository branch name check only"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A DNS lookup for the API domain only"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An integration test that performs the expected table operation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A deployed integration test validates IAM permissions, table name configuration, and SDK behavior together. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A container integration environment should use the same image tested by CI. What should it reference?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The mutable latest tag with no controls"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A comment in the Dockerfile only"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A DynamoDB item count"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "An immutable image tag or digest",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A digest or immutable tag ties the environment to the exact image produced by the build. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A developer wants a metric whenever a downstream payment call fails. Where should the metric be emitted?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Only in the deployment template comments"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only in the client browser after success"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only in a nightly manual report"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "In the error-handling path that detects the failed payment call",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Emitting the metric at the point of detected failure ties the count to the actual application outcome. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Lambda function times out while calling an RDS database in a private subnet. What should be investigated?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "API Gateway stage description only"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Lambda function tags only"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "CloudTrail event selector names"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "VPC routing, security groups, DNS, and database connection handling",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Private database integration failures can come from network path, security controls, name resolution, or connection exhaustion. This is the correct answer."
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -369,7 +640,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Developer Associate</nav>
       <h1>AWS Certified Developer Associate Practice Exam and Practice Tests (DVA-C02)</h1>
-      <p>Free AWS Certified Developer Associate practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real DVA-C02 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free AWS Certified Developer Associate practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">DVA-C02</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Developer Associate (DVA-C02) validates the ability to develop, test, deploy, and debug AWS cloud-based applications. It covers application development with Lambda, API Gateway, SDKs, DynamoDB and other data stores, security (IAM, KMS, Cognito, secrets), CI/CD with CodeBuild/CodePipeline/CodeDeploy and SAM/CloudFormation, plus troubleshooting and optimization with CloudWatch and X-Ray.</p>
       <p><em>65 questions (50 scored + 15 unscored) · 130 minutes · Multiple-choice and multiple-response · Pass score 720/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -387,6 +658,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-developer-associate/" rel="noopener" target="_blank">official exam page</a></p>
       <p class="cert-book"><a href="/aws-developer-associate/how-to-book/">How to book the AWS Developer Associate exam: where to register, cost, ID and retakes</a></p>
+      <h2 id="sample-questions">DVA-C02 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/126">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/development-with-aws-services/">1.0 Development with AWS Services</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A DynamoDB table has a partition key of customerId. The application needs all orders for one customer. Which operation should it use?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Scan</li><li>B. Query</li><li>C. PutItem</li><li>D. TransactWriteItems</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Query</strong></p>
+          <p>Query uses the partition key to retrieve matching items efficiently without reading the entire table. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/53">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/development-with-aws-services/">1.0 Development with AWS Services</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A Go application must handle AWS API errors differently for validation errors and throttling errors. What should the code inspect?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Structured SDK error type or error code</li><li>B. Only the HTTP response body as an unparsed string</li><li>C. Only the CloudWatch namespace name</li><li>D. Only the local file extension</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Structured SDK error type or error code</strong></p>
+          <p>SDK error metadata exposes service error codes so the application can branch between retryable throttles and nonretryable validation errors. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/security/284">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/security/">2.0 Security</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A multi-step workflow enriches data with PII and then sends it to a downstream event bus. What should be applied before publish if consumers do not need PII?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Publish the full payload and ask consumers not to look</li><li>B. Increase EventBridge retry attempts</li><li>C. Use a longer event detail-type string</li><li>D. Mask or remove PII in the event payload</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Mask or remove PII in the event payload</strong></p>
+          <p>Event consumers receive the published payload, so unnecessary PII should be removed or masked before fanout. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/security/218">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/security/">2.0 Security</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A compliance requirement says data must be protected both while stored and while sent to users. What should the developer combine?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Only a longer token expiration</li><li>B. At-rest encryption and TLS for client connections</li><li>C. Only a dead-letter queue</li><li>D. Only a CloudWatch alarm</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. At-rest encryption and TLS for client connections</strong></p>
+          <p>Stored data and network traffic are different exposure points, so both at-rest encryption and TLS are needed. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/319">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/deployment/">3.0 Deployment</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A deployment succeeds but the application cannot call DynamoDB. Which test is useful?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An integration test that performs the expected table operation</li><li>B. A CSS lint test</li><li>C. A repository branch name check only</li><li>D. A DNS lookup for the API domain only</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An integration test that performs the expected table operation</strong></p>
+          <p>A deployed integration test validates IAM permissions, table name configuration, and SDK behavior together. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/350">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/deployment/">3.0 Deployment</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A container integration environment should use the same image tested by CI. What should it reference?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The mutable latest tag with no controls</li><li>B. A comment in the Dockerfile only</li><li>C. A DynamoDB item count</li><li>D. An immutable image tag or digest</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. An immutable image tag or digest</strong></p>
+          <p>A digest or immutable tag ties the environment to the exact image produced by the build. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/425">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A developer wants a metric whenever a downstream payment call fails. Where should the metric be emitted?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Only in the deployment template comments</li><li>B. Only in the client browser after success</li><li>C. In the error-handling path that detects the failed payment call</li><li>D. Only in a nightly manual report</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. In the error-handling path that detects the failed payment call</strong></p>
+          <p>Emitting the metric at the point of detected failure ties the count to the actual application outcome. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/437">
+        <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A Lambda function times out while calling an RDS database in a private subnet. What should be investigated?</p>
+        
+        <ul class="seo-cq-choices"><li>A. API Gateway stage description only</li><li>B. Lambda function tags only</li><li>C. VPC routing, security groups, DNS, and database connection handling</li><li>D. CloudTrail event selector names</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. VPC routing, security groups, DNS, and database connection handling</strong></p>
+          <p>Private database integration failures can come from network path, security controls, name resolution, or connection exhaustion. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-developer-associate/development-with-aws-services/"><strong>1.0 Development with AWS Services</strong>, 160 questions (32% of exam)</a></li>
@@ -394,6 +747,231 @@
           <li><a href="/aws-developer-associate/deployment/"><strong>3.0 Deployment</strong>, 120 questions (24% of exam)</a></li>
           <li><a href="/aws-developer-associate/troubleshooting-and-optimization/"><strong>4.0 Troubleshooting and Optimization</strong>, 90 questions (18% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">DVA-C02</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ARN</dt><dd>Amazon Resource Name</dd></div>
+        <div><dt translate="no">AWS</dt><dd>Amazon Web Services</dd></div>
+        <div><dt translate="no">BFF</dt><dd>Backend for Frontend</dd></div>
+        <div><dt translate="no">CDK</dt><dd>Cloud Development Kit</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration / Continuous Delivery</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command Line Interface</dd></div>
+        <div><dt translate="no">CloudWatch</dt><dd>AWS Monitoring and Observability Service</dd></div>
+        <div><dt translate="no">Cognito</dt><dd>AWS User Identity and Authentication Service</dd></div>
+        <div><dt translate="no">DLQ</dt><dd>Dead-Letter Queue</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECR</dt><dd>Elastic Container Registry</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Elastic File System</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">EMF</dt><dd>CloudWatch Embedded Metric Format</dd></div>
+        <div><dt translate="no">GSI</dt><dd>Global Secondary Index (DynamoDB)</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">JWT</dt><dd>JSON Web Token</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">LSI</dt><dd>Local Secondary Index (DynamoDB)</dd></div>
+        <div><dt translate="no">OIDC</dt><dd>OpenID Connect</dd></div>
+        <div><dt translate="no">PHI</dt><dd>Protected Health Information</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">RDS</dt><dd>Relational Database Service</dd></div>
+        <div><dt translate="no">REST</dt><dd>Representational State Transfer</dd></div>
+        <div><dt translate="no">S3</dt><dd>Simple Storage Service</dd></div>
+        <div><dt translate="no">SAM</dt><dd>Serverless Application Model</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSE</dt><dd>Server-Side Encryption</dd></div>
+        <div><dt translate="no">SSM</dt><dd>Systems Manager</dd></div>
+        <div><dt translate="no">STS</dt><dd>Security Token Service</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TPS</dt><dd>Transactions Per Second</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time to Live</dd></div>
+        <div><dt translate="no">URL</dt><dd>Uniform Resource Locator</dd></div>
+        <div><dt translate="no">UUID</dt><dd>Universally Unique Identifier</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+        <div><dt translate="no">WCU/RCU</dt><dd>Write/Read Capacity Units (DynamoDB)</dd></div>
+        <div><dt translate="no">X-Ray</dt><dd>AWS Distributed Tracing Service</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">DVA-C02</span> Key Terms and Concepts</h2>
+      <details class="seo-terms-fold" open><summary>All 169 terms</summary>
+      <dl class="seo-terms">
+        <div><dt>AWS Lambda</dt><dd>Serverless compute for short-running, event-driven code</dd></div>
+        <div><dt>Lambda environment variables</dt><dd>Key-value config injected into a function at runtime</dd></div>
+        <div><dt>Lambda layers</dt><dd>Shared library bundles attached to one or more functions</dd></div>
+        <div><dt>Lambda extensions</dt><dd>Long-running processes inside the Lambda execution environment for telemetry/agents</dd></div>
+        <div><dt>Lambda concurrency</dt><dd>How many invocations a function can run in parallel</dd></div>
+        <div><dt>Lambda provisioned concurrency</dt><dd>Pre-initialized execution environments to eliminate cold-start latency</dd></div>
+        <div><dt>Lambda reserved concurrency</dt><dd>Capacity guarantee that also caps a function at a fixed concurrency</dd></div>
+        <div><dt>Lambda destinations</dt><dd>Asynchronous invocation success/failure routing to SQS, SNS, EventBridge, or other Lambdas</dd></div>
+        <div><dt>Lambda dead-letter queue</dt><dd>SQS or SNS target that receives events after retries fail</dd></div>
+        <div><dt>Lambda aliases</dt><dd>Pointers to specific Lambda versions used for blue/green and weighted routing</dd></div>
+        <div><dt>Lambda VPC access</dt><dd>Attach a function to subnets so it can reach private VPC resources</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Resizable virtual machine compute</dd></div>
+        <div><dt>AWS Elastic Beanstalk</dt><dd>PaaS that handles capacity, load balancing, and deployment for web apps</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private Docker container registry</dd></div>
+        <div><dt>Amazon ECS</dt><dd>Managed container orchestration</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes service</dd></div>
+        <div><dt>Amazon API Gateway</dt><dd>Create, publish, and monitor REST and WebSocket APIs at scale</dd></div>
+        <div><dt>API Gateway stages</dt><dd>Named deployment of an API (dev, test, prod) with its own settings and stage variables</dd></div>
+        <div><dt>API Gateway custom domains</dt><dd>Map a custom domain name to an API Gateway endpoint</dd></div>
+        <div><dt>API Gateway request/response transformations</dt><dd>Mapping templates that reshape request bodies and headers before backend or after backend</dd></div>
+        <div><dt>API Gateway request validation</dt><dd>Validate query strings, headers, and body schema before invoking the backend</dd></div>
+        <div><dt>API Gateway throttling</dt><dd>Per-stage and per-API rate-limit and burst configuration</dd></div>
+        <div><dt>API Gateway usage plans and API keys</dt><dd>Throttling, quotas, and key-based access control for API consumers</dd></div>
+        <div><dt>API Gateway stage variables</dt><dd>Stage-scoped variables used to point a stage at a different Lambda alias or backend</dd></div>
+        <div><dt>AWS AppSync</dt><dd>Managed GraphQL service for real-time and offline data APIs</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Serverless event bus for event-driven applications</dd></div>
+        <div><dt>EventBridge event bus</dt><dd>Container that receives and routes events from sources to targets</dd></div>
+        <div><dt>EventBridge rules</dt><dd>Patterns or schedules that match events and route them to targets</dd></div>
+        <div><dt>EventBridge schemas</dt><dd>Catalog of event schemas with code-binding generation for SDKs</dd></div>
+        <div><dt>EventBridge Pipes</dt><dd>Point-to-point integration between sources and targets with optional filtering and enrichment</dd></div>
+        <div><dt>Amazon SNS</dt><dd>Pub/sub messaging and notifications</dd></div>
+        <div><dt>Amazon SNS subscription filter policies</dt><dd>JSON filters on subscriptions so consumers receive only matching messages</dd></div>
+        <div><dt>Amazon SQS</dt><dd>Fully managed message queue for decoupled microservices</dd></div>
+        <div><dt>SQS standard queue</dt><dd>High-throughput, at-least-once delivery with best-effort ordering</dd></div>
+        <div><dt>SQS FIFO queue</dt><dd>Strict ordering and exactly-once processing within a message group</dd></div>
+        <div><dt>SQS visibility timeout</dt><dd>Window during which a message is hidden after a consumer receives it</dd></div>
+        <div><dt>SQS dead-letter queue</dt><dd>Queue that receives messages that fail processing too many times</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Serverless workflow orchestration with visual state machines</dd></div>
+        <div><dt>Step Functions Standard workflow</dt><dd>Long-running, durable workflow with full execution history</dd></div>
+        <div><dt>Step Functions Express workflow</dt><dd>High-volume, short-lived workflow billed per invocation</dd></div>
+        <div><dt>Amazon Kinesis</dt><dd>Real-time streaming data ingestion and processing</dd></div>
+        <div><dt>Kinesis Data Streams</dt><dd>Stream of records partitioned into shards with configurable retention</dd></div>
+        <div><dt>Kinesis Data Firehose</dt><dd>Stream loading service for delivering data to S3, Redshift, OpenSearch, and others</dd></div>
+        <div><dt>Amazon Athena</dt><dd>Serverless SQL query engine for data in S3 (used for log analysis)</dd></div>
+        <div><dt>Amazon OpenSearch Service</dt><dd>Managed search/analytics with text and vector search; specialized data store for application use</dd></div>
+        <div><dt>Amazon DynamoDB</dt><dd>Managed key-value and document NoSQL database</dd></div>
+        <div><dt>DynamoDB partition key</dt><dd>Primary identifier hashed across partitions; high-cardinality keys spread load evenly</dd></div>
+        <div><dt>DynamoDB sort key</dt><dd>Optional second key element used for ordering within a partition</dd></div>
+        <div><dt>DynamoDB GSI</dt><dd>Secondary index with its own partition/sort key for alternative query patterns</dd></div>
+        <div><dt>DynamoDB LSI</dt><dd>Secondary index that shares the partition key but uses a different sort key</dd></div>
+        <div><dt>DynamoDB Streams</dt><dd>Time-ordered change records for DynamoDB tables</dd></div>
+        <div><dt>DynamoDB TTL</dt><dd>Auto-expire items by an attribute timestamp without write capacity cost</dd></div>
+        <div><dt>DynamoDB transactions</dt><dd>TransactWriteItems / TransactGetItems for atomic multi-item ops</dd></div>
+        <div><dt>DynamoDB on-demand vs provisioned</dt><dd>Pay-per-request vs reserved capacity with auto-scaling</dd></div>
+        <div><dt>DynamoDB DAX</dt><dd>In-memory cache for DynamoDB with microsecond read latency</dd></div>
+        <div><dt>DynamoDB query</dt><dd>Direct lookup by partition (and sort) key, fast and predictable</dd></div>
+        <div><dt>DynamoDB scan</dt><dd>Full-table read: expensive; avoid for online traffic</dd></div>
+        <div><dt>DynamoDB strong consistency</dt><dd>Read returns the most recent committed write</dd></div>
+        <div><dt>DynamoDB eventual consistency</dt><dd>Read may briefly miss the most recent write; cheaper and faster</dd></div>
+        <div><dt>Amazon Aurora</dt><dd>High-performance MySQL/PostgreSQL-compatible managed database</dd></div>
+        <div><dt>Amazon RDS</dt><dd>Managed relational database service</dd></div>
+        <div><dt>Amazon ElastiCache</dt><dd>Managed Redis or Memcached in-memory cache</dd></div>
+        <div><dt>ElastiCache for Redis</dt><dd>Durable, replicated in-memory cache with rich data types</dd></div>
+        <div><dt>ElastiCache for Memcached</dt><dd>Simple in-memory cache for short-lived key-value data</dd></div>
+        <div><dt>Amazon S3</dt><dd>Object storage with virtually unlimited capacity</dd></div>
+        <div><dt>S3 presigned URL</dt><dd>Temporary, signed URL granting time-bound upload/download access</dd></div>
+        <div><dt>S3 multipart upload</dt><dd>Parallel uploads of large objects in parts for speed and resilience</dd></div>
+        <div><dt>S3 SSE-S3</dt><dd>Server-side encryption with S3-managed keys</dd></div>
+        <div><dt>S3 SSE-KMS</dt><dd>Server-side encryption with customer-managed KMS keys</dd></div>
+        <div><dt>S3 SSE-C</dt><dd>Server-side encryption with customer-provided keys</dd></div>
+        <div><dt>S3 client-side encryption</dt><dd>Encrypt data on the client before upload</dd></div>
+        <div><dt>S3 Versioning</dt><dd>Keep multiple variants of objects to recover from accidental overwrites</dd></div>
+        <div><dt>S3 Lifecycle policies</dt><dd>Automate object transitions and expiration for cost control</dd></div>
+        <div><dt>S3 event notifications</dt><dd>Trigger Lambda, SQS, or SNS on object create/update events</dd></div>
+        <div><dt>Amazon EBS</dt><dd>Block storage volumes for EC2 instances</dd></div>
+        <div><dt>Amazon EFS</dt><dd>Managed elastic file system shared across compute</dd></div>
+        <div><dt>AWS CLI</dt><dd>Unified command-line tool for interacting with AWS services</dd></div>
+        <div><dt>AWS SDKs</dt><dd>Language-specific clients for AWS service APIs</dd></div>
+        <div><dt>AWS Amplify</dt><dd>Front-end web and mobile build, deploy, and hosting framework</dd></div>
+        <div><dt>AWS CDK</dt><dd>Infrastructure as code using familiar programming languages</dd></div>
+        <div><dt>AWS SAM</dt><dd>Framework to package and deploy serverless applications via CloudFormation</dd></div>
+        <div><dt>AWS SAM CLI</dt><dd>Local invoke, build, package, and deploy commands for SAM apps</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>CloudFormation change sets</dt><dd>Preview of resource changes before applying a template update</dd></div>
+        <div><dt>AWS CodeArtifact</dt><dd>Managed artifact repository for software packages</dd></div>
+        <div><dt>AWS CodeBuild</dt><dd>Managed build service for compiling code and running tests</dd></div>
+        <div><dt>AWS CodeDeploy</dt><dd>Automated application deployment to compute services</dd></div>
+        <div><dt>CodeDeploy blue/green</dt><dd>Deploy to a new fleet then switch traffic; rollback by switching back</dd></div>
+        <div><dt>CodeDeploy canary</dt><dd>Shift a percentage of traffic to the new version, then the rest after a bake time</dd></div>
+        <div><dt>CodeDeploy linear</dt><dd>Shift traffic in equal increments at fixed intervals</dd></div>
+        <div><dt>AWS CodePipeline</dt><dd>Continuous delivery service for application and infrastructure updates</dd></div>
+        <div><dt>AWS CloudShell</dt><dd>Browser-based shell with AWS CLI pre-installed</dd></div>
+        <div><dt>Amazon Q Developer</dt><dd>AI coding assistant integrated into IDEs and the AWS Console</dd></div>
+        <div><dt>AWS X-Ray</dt><dd>Distributed tracing for application performance debugging</dd></div>
+        <div><dt>X-Ray annotations</dt><dd>Indexed key-value attributes attached to a trace segment for filtering</dd></div>
+        <div><dt>X-Ray metadata</dt><dd>Non-indexed contextual data attached to a trace segment</dd></div>
+        <div><dt>AWS AppConfig</dt><dd>Manage and deploy application configuration changes safely with validators and deploy strategies</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, dashboards, and alarms for AWS resources</dd></div>
+        <div><dt>CloudWatch Logs</dt><dd>Centralized log collection, search, and retention</dd></div>
+        <div><dt>CloudWatch Logs Insights</dt><dd>Interactive log query and analytics tool</dd></div>
+        <div><dt>CloudWatch metric filters</dt><dd>Extract numeric metrics from log lines using a pattern</dd></div>
+        <div><dt>CloudWatch custom metrics</dt><dd>Application-published metrics via PutMetricData or EMF</dd></div>
+        <div><dt>CloudWatch embedded metric format (EMF)</dt><dd>Structured JSON log lines that CloudWatch converts into metrics automatically</dd></div>
+        <div><dt>CloudWatch alarms</dt><dd>Trigger actions when metrics cross thresholds</dd></div>
+        <div><dt>CloudWatch dashboards</dt><dd>Customizable views of metrics and logs across accounts and Regions</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Audit log of AWS API activity for governance and security</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operational hub for managing AWS resources at scale</dd></div>
+        <div><dt>Systems Manager Parameter Store</dt><dd>Hierarchical secure storage for configuration data and secrets</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global content delivery network for low-latency delivery</dd></div>
+        <div><dt>CloudFront cache policies</dt><dd>Define cache key (headers, query strings, cookies) and TTLs</dd></div>
+        <div><dt>CloudFront origin request policies</dt><dd>Define what is forwarded to the origin (separate from cache key)</dd></div>
+        <div><dt>CloudFront response headers policies</dt><dd>Manage CORS, security, and custom response headers</dd></div>
+        <div><dt>CloudFront signed URLs and cookies</dt><dd>Time-limited, signed access to private content</dd></div>
+        <div><dt>CloudFront Functions</dt><dd>Lightweight JavaScript at the edge for header rewrites and redirects</dd></div>
+        <div><dt>Lambda@Edge</dt><dd>Run Lambda functions at CloudFront edge locations</dd></div>
+        <div><dt>Elastic Load Balancing</dt><dd>Distribute incoming traffic across application targets</dd></div>
+        <div><dt>Application Load Balancer</dt><dd>Layer-7 load balancer with content-based routing for HTTP/HTTPS</dd></div>
+        <div><dt>Network Load Balancer</dt><dd>Layer-4 load balancer with extreme performance and static IPs</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>Highly available DNS web service with traffic routing policies</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network in AWS</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for AWS resources</dd></div>
+        <div><dt>IAM users and groups</dt><dd>Long-lived identities and group-based permission attachment</dd></div>
+        <div><dt>IAM roles</dt><dd>Temporary-credential identities assumed by services or users</dd></div>
+        <div><dt>IAM policies</dt><dd>JSON documents that grant or deny permissions on resources</dd></div>
+        <div><dt>Resource-based policies</dt><dd>Permissions attached directly to a resource (S3 bucket policy, Lambda permission)</dd></div>
+        <div><dt>IAM policy conditions</dt><dd>Context keys (IP, MFA, source service, tags) that scope permissions</dd></div>
+        <div><dt>AWS STS AssumeRole</dt><dd>Get temporary credentials by assuming an IAM role</dd></div>
+        <div><dt>AWS STS GetSessionToken</dt><dd>Get temporary credentials for an IAM user (often with MFA)</dd></div>
+        <div><dt>AWS STS web identity federation</dt><dd>Exchange a third-party identity token for AWS credentials</dd></div>
+        <div><dt>Amazon Cognito user pools</dt><dd>User directory with sign-up, sign-in, and JWT issuance</dd></div>
+        <div><dt>Amazon Cognito identity pools</dt><dd>Federated identities mapped to temporary AWS credentials</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed key management for encryption at rest and in transit</dd></div>
+        <div><dt>KMS customer-managed key</dt><dd>KMS key the customer creates and controls</dd></div>
+        <div><dt>KMS AWS-managed key</dt><dd>KMS key managed on the customer&#39;s behalf by an AWS service</dd></div>
+        <div><dt>KMS key rotation</dt><dd>Annual automatic rotation of the underlying key material</dd></div>
+        <div><dt>KMS data keys</dt><dd>Generated keys used to encrypt large data; the data key itself is encrypted by a KMS key</dd></div>
+        <div><dt>KMS envelope encryption</dt><dd>Encrypt data with a data key, then encrypt the data key with a KMS key</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision, manage, and renew TLS certificates</dd></div>
+        <div><dt>AWS Private CA</dt><dd>Managed private certificate authority for internal TLS</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Securely store and rotate credentials and API keys</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall against common exploits and bots</dd></div>
+        <div><dt>Event-driven architecture</dt><dd>Components communicate via asynchronous events instead of direct calls</dd></div>
+        <div><dt>Microservices</dt><dd>Small, independently deployable services that own their data</dd></div>
+        <div><dt>Monolithic architecture</dt><dd>Single deployable unit that contains all application logic</dd></div>
+        <div><dt>Choreography</dt><dd>Each service reacts to events without a central coordinator</dd></div>
+        <div><dt>Orchestration</dt><dd>A central service (e.g., Step Functions) directs the flow of work</dd></div>
+        <div><dt>Fan-out</dt><dd>One event is delivered to many subscribers (e.g., SNS to multiple SQS queues)</dd></div>
+        <div><dt>Stateful vs stateless</dt><dd>Whether a component remembers prior interactions; statelessness scales horizontally</dd></div>
+        <div><dt>Synchronous vs asynchronous</dt><dd>Caller waits for a response vs sends and continues; affects coupling and reliability</dd></div>
+        <div><dt>Tightly coupled vs loosely coupled</dt><dd>Direct dependencies vs message/event-based dependencies</dd></div>
+        <div><dt>Idempotency</dt><dd>Repeating an operation produces the same result; critical for retries</dd></div>
+        <div><dt>Exponential backoff with jitter</dt><dd>Retry strategy that waits longer each attempt and randomizes to avoid thundering herd</dd></div>
+        <div><dt>Circuit breaker pattern</dt><dd>Stop calling a failing dependency for a cool-down period to protect the caller</dd></div>
+        <div><dt>Retry with DLQ</dt><dd>Bounded retries followed by routing failed events to a dead-letter queue for inspection</dd></div>
+        <div><dt>Bearer token</dt><dd>Token presented by the client (e.g., JWT) that grants access if valid</dd></div>
+        <div><dt translate="no">JWT</dt><dd>Signed token containing identity and claim data</dd></div>
+        <div><dt>OAuth 2.0</dt><dd>Delegated authorization framework used for API access</dd></div>
+        <div><dt translate="no">OIDC</dt><dd>Identity layer on top of OAuth 2.0 for authentication</dd></div>
+        <div><dt>Encryption at rest</dt><dd>Data is encrypted while stored on disk</dd></div>
+        <div><dt>Encryption in transit</dt><dd>Data is encrypted in motion between systems (TLS)</dd></div>
+        <div><dt>Client-side encryption</dt><dd>Caller encrypts data before sending it to AWS</dd></div>
+        <div><dt>Server-side encryption</dt><dd>AWS encrypts data on the customer&#39;s behalf at the storage layer</dd></div>
+        <div><dt>Multi-tenant isolation</dt><dd>Per-tenant separation of data and access in shared infrastructure</dd></div>
+        <div><dt>PII / PHI</dt><dd>Personally identifiable information / protected health information requiring extra care</dd></div>
+        <div><dt>Blue/green deployment</dt><dd>Run two production environments and switch traffic between them</dd></div>
+        <div><dt>Canary deployment</dt><dd>Send a small fraction of traffic to the new version first</dd></div>
+        <div><dt>Rolling deployment</dt><dd>Replace instances incrementally so some always serve traffic</dd></div>
+        <div><dt>Stage variables</dt><dd>API Gateway stage-scoped variables used to point a stage at different backends</dd></div>
+        <div><dt>Health check / readiness probe</dt><dd>Endpoint or signal that indicates whether a service can receive traffic</dd></div>
+      </dl>
+      </details>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-certified-developer-associate-practice-tests-dva-c01%2F" rel="nofollow sponsored">Top-rated DVA-C02 course on Udemy</a></li>
@@ -402,7 +980,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified Developer Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published DVA-C02 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">DVA-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -440,7 +1018,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">DVA-C02 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">DVA-C02</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How hard is the AWS Certified Developer Associate exam?</h3>
           <p>It is a moderate associate-level exam. The questions are scenario-based and expect you to know how core services like Lambda, DynamoDB, API Gateway, and the CI/CD tools behave in practice, not just their definitions. With steady study and plenty of practice questions, most developers pass on the first try.</p>
@@ -484,19 +1062,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

@@ -1,6 +1,6 @@
 // Dashboard-style domain cards: number badge, progress bar (real %), state-driven CTA.
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
-import { loadDomain } from '../../loader/loadDomain.js';
+import { domainCount } from '../../loader/domainCount.js';
 import { t } from '../../i18n/t.js';
 import { fmtPct } from '../../i18n/fmtPct.js';
 
@@ -42,8 +42,7 @@ export function renderCertDomainList(cert) {
     const key = `${cert.slug}--${d.slug}`;
     const prog = getDomainProgress(key);
 
-    loadDomain(cert.slug, d.slug, cert).then(questions => {
-      const total = questions.length;
+    domainCount(cert, d.slug).then(total => {
       // A domain with no questions yet is hidden rather than offered as an empty quiz.
       if (!total) { el.querySelector(`[data-domain-key="${key}"]`)?.remove(); fillEmptyGridCells(el); return; }
       const attempted = prog.correct.length + prog.failed.length;

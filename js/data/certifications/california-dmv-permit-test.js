@@ -8,6 +8,7 @@ export const cert = {
   seoDescription: 'Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.',
   seoIntro: 'Free practice for the California DMV learner\'s permit written test (Class C, car), built from the current California Driver\'s Handbook. Questions are split into 9 handbook topics, from road signs and right-of-way to parking, speed limits, and DUI laws, with an explanation for every answer. Instant feedback, no account.',
   code: 'CA DMV',
+  aliases: ['CA permit', 'California driving test', 'learner permit'],
   vendor: 'California Department of Motor Vehicles',
   category: 'Driver\'s License',
   bankWeights: true,

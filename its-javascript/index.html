@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-javascript/#sample-questions",
+      "name": "ITS JavaScript Sample Questions",
+      "url": "https://quizbuffet.com/its-javascript/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist JavaScript"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A loop declares its counter as a constant: `for (const i = 0; i < 3; i++) console.log(i);`. What happens?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It logs 0, 1, and 2"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It throws a SyntaxError before logging"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It logs 0 forever"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "It logs 0, then throws a TypeError",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The body runs once, then i++ tries to change a const."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An object uses reserved words as keys: `const o = { class: \"A\", for: \"B\" }; console.log(o.class + o.for);`. What is logged?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A SyntaxError at the object literal"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`undefinedundefined`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`classfor`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "`AB`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Reserved words are allowed as property names and in dot access."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A calculator demo evaluates text: `console.log(eval(\"10 / 4\") + 1);`. What is logged?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Logs `2.51`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Logs `3`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Logs `10 / 41`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Logs `3.5`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "eval runs the text as code, giving 2.5, and then 1 is added."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A countdown subtracts dates: `let a = new Date(2024, 0, 1); let b = new Date(2024, 0, 11); console.log((b - a) / (1000 * 60 * 60 * 24));`. What is logged?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Logs `11`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Logs `864000000`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Logs `NaN`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Logs `10`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Subtracting dates gives milliseconds, and dividing by a day's milliseconds gives 10."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A case lacks a break: `let x = 1; switch (x) { case 1: console.log(\"one\"); case 2: console.log(\"two\"); break; case 3: console.log(\"three\"); }`. What is logged?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "one, two, three"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only two"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only one"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "one, then two",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Without break, execution falls into case 2 until its break."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "No element has the id menu. What does `document.getElementById(\"menu\")` return?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "An empty array"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It throws an error"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Returns `undefined`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Returns `null`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "getElementById returns null when nothing matches."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A user presses and releases one letter key in a text box. In what order do keydown and keyup fire?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Both at the same moment"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only keyup fires for letters"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "keyup first, then keydown"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "keydown first, then keyup",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "keydown fires on press and keyup on release."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does a form's action attribute specify?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Whether the form uses GET or POST"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Where the response opens"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The script that validates the fields"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The URL that receives the submitted data",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "action is the address the form is sent to."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist JavaScript</nav>
       <h1>Certiport ITS JavaScript Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS JavaScript practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS JavaScript exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS JavaScript practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS JavaScript</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) JavaScript certification shows you can read and write syntactically correct JavaScript that solves a given problem in the browser. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Operators, Methods, and Keywords (arithmetic and assignment operators, best practices, internal and external scripts, try and catch, and the Browser Object Model), Variables, Data Types, and Functions (primitives, type conversion, arrays, objects and the Date object, Math functions, and scope), Decisions and Loops, the Document Object Model (the DOM tree, events, output, and creating and changing elements), and HTML Forms (reading and setting form values, input validation, and form submission).</p>
       <p><em>Five objective areas · Operators, Methods, and Keywords, Variables, Data Types, and Functions, Decisions and Loops, Document Object Model, HTML Forms · Browser JavaScript · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS JavaScript Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-javascript/operators-methods-keywords/37">
+        <p class="seo-cq-dom"><a href="/its-javascript/operators-methods-keywords/">1.0 JavaScript Operators, Methods, and Keywords</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A loop declares its counter as a constant: `for (const i = 0; i &lt; 3; i++) console.log(i);`. What happens?</p>
+        
+        <ul class="seo-cq-choices"><li>A. It logs 0, then throws a TypeError</li><li>B. It logs 0, 1, and 2</li><li>C. It throws a SyntaxError before logging</li><li>D. It logs 0 forever</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. It logs 0, then throws a TypeError</strong></p>
+          <p>The body runs once, then i++ tries to change a const.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/operators-methods-keywords/38">
+        <p class="seo-cq-dom"><a href="/its-javascript/operators-methods-keywords/">1.0 JavaScript Operators, Methods, and Keywords</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> An object uses reserved words as keys: `const o = { class: &quot;A&quot;, for: &quot;B&quot; }; console.log(o.class + o.for);`. What is logged?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A SyntaxError at the object literal</li><li>B. `undefinedundefined`</li><li>C. `AB`</li><li>D. `classfor`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. `AB`</strong></p>
+          <p>Reserved words are allowed as property names and in dot access.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/variables-data-types-functions/117">
+        <p class="seo-cq-dom"><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A calculator demo evaluates text: `console.log(eval(&quot;10 / 4&quot;) + 1);`. What is logged?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Logs `2.51`</li><li>B. Logs `3.5`</li><li>C. Logs `3`</li><li>D. Logs `10 / 41`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Logs `3.5`</strong></p>
+          <p>eval runs the text as code, giving 2.5, and then 1 is added.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/variables-data-types-functions/164">
+        <p class="seo-cq-dom"><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A countdown subtracts dates: `let a = new Date(2024, 0, 1); let b = new Date(2024, 0, 11); console.log((b - a) / (1000 * 60 * 60 * 24));`. What is logged?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Logs `11`</li><li>B. Logs `864000000`</li><li>C. Logs `10`</li><li>D. Logs `NaN`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Logs `10`</strong></p>
+          <p>Subtracting dates gives milliseconds, and dividing by a day&#39;s milliseconds gives 10.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/decisions-and-loops/257">
+        <p class="seo-cq-dom"><a href="/its-javascript/decisions-and-loops/">3.0 Decisions and Loops</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A case lacks a break: `let x = 1; switch (x) { case 1: console.log(&quot;one&quot;); case 2: console.log(&quot;two&quot;); break; case 3: console.log(&quot;three&quot;); }`. What is logged?</p>
+        
+        <ul class="seo-cq-choices"><li>A. one, two, three</li><li>B. one, then two</li><li>C. Only two</li><li>D. Only one</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. one, then two</strong></p>
+          <p>Without break, execution falls into case 2 until its break.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/document-object-model/379">
+        <p class="seo-cq-dom"><a href="/its-javascript/document-object-model/">4.0 Document Object Model</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> No element has the id menu. What does `document.getElementById(&quot;menu&quot;)` return?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An empty array</li><li>B. It throws an error</li><li>C. Returns `undefined`</li><li>D. Returns `null`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Returns `null`</strong></p>
+          <p>getElementById returns null when nothing matches.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/document-object-model/332">
+        <p class="seo-cq-dom"><a href="/its-javascript/document-object-model/">4.0 Document Object Model</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A user presses and releases one letter key in a text box. In what order do keydown and keyup fire?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Both at the same moment</li><li>B. keydown first, then keyup</li><li>C. Only keyup fires for letters</li><li>D. keyup first, then keydown</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. keydown first, then keyup</strong></p>
+          <p>keydown fires on press and keyup on release.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/html-forms/479">
+        <p class="seo-cq-dom"><a href="/its-javascript/html-forms/">5.0 HTML Forms</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> What does a form&#39;s action attribute specify?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Whether the form uses GET or POST</li><li>B. The URL that receives the submitted data</li><li>C. Where the response opens</li><li>D. The script that validates the fields</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The URL that receives the submitted data</strong></p>
+          <p>action is the address the form is sent to.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-javascript/operators-methods-keywords/"><strong>1.0 JavaScript Operators, Methods, and Keywords</strong>, 100 questions (20% of exam)</a></li>
@@ -372,6 +725,40 @@
           <li><a href="/its-javascript/document-object-model/"><strong>4.0 Document Object Model</strong>, 125 questions (25% of exam)</a></li>
           <li><a href="/its-javascript/html-forms/"><strong>5.0 HTML Forms</strong>, 75 questions (15% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS JavaScript</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ITS</dt><dd>Information Technology Specialist (Certiport certification program)</dd></div>
+        <div><dt translate="no">JS</dt><dd>JavaScript</dd></div>
+        <div><dt translate="no">DOM</dt><dd>Document Object Model: the tree of objects a page&#39;s HTML becomes</dd></div>
+        <div><dt translate="no">BOM</dt><dd>Browser Object Model: window, screen, navigator, location, and dialogs</dd></div>
+        <div><dt translate="no">HTML</dt><dd>HyperText Markup Language</dd></div>
+        <div><dt translate="no">CSS</dt><dd>Cascading Style Sheets</dd></div>
+        <div><dt translate="no">NaN</dt><dd>Not-a-Number, the numeric value for an invalid number result</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">URL</dt><dd>Uniform Resource Locator</dd></div>
+        <div><dt translate="no">GET</dt><dd>Form method that sends fields in the URL query string</dd></div>
+        <div><dt translate="no">POST</dt><dd>Form method that sends fields in the request body</dd></div>
+        <div><dt translate="no">IDE</dt><dd>Integrated Development Environment</dd></div>
+        <div><dt translate="no">ES6</dt><dd>ECMAScript 2015, which added let, const, arrow functions, and classes</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS JavaScript</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Operators</dt><dd>Assignment, arithmetic, increment and decrement, modulus, and compound assignment</dd></div>
+        <div><dt>Best Practices</dt><dd>Comments, naming, constants, reserved words, noscript, debugger, breakpoints, and console.log</dd></div>
+        <div><dt>Internal and External Scripts</dt><dd>Script placement, src files, load order, and scripts at multiple levels</dd></div>
+        <div><dt>Exception Handling</dt><dd>try, catch, finally, and throw</dd></div>
+        <div><dt>Browser Object Model</dt><dd>alert, confirm, prompt, and screen and window size</dd></div>
+        <div><dt>Primitive Types</dt><dd>Number, String, Boolean, null, undefined, typeof, strict mode, and conversion</dd></div>
+        <div><dt>Arrays</dt><dd>Creating, iterating, sorting, searching, push, pop, shift, unshift, and length</dd></div>
+        <div><dt>Objects and Dates</dt><dd>Properties, methods, the Date object, date parts, formats, and date math</dd></div>
+        <div><dt>Math Functions</dt><dd>random, round, abs, floor, ceil, min, max, pow, and sqrt</dd></div>
+        <div><dt>Functions and Scope</dt><dd>Parameters, return values, local vs global scope, and value vs reference</dd></div>
+        <div><dt>Decisions and Loops</dt><dd>Comparison and logical operators, if, else, switch, for, for in, while, do while</dd></div>
+        <div><dt>DOM and Events</dt><dd>The DOM tree, onload, onclick, onchange, key and mouse events, and addEventListener</dd></div>
+        <div><dt>Changing the Page</dt><dd>document.write, innerHTML, textContent, getElementById, createElement, and setAttribute</dd></div>
+        <div><dt>HTML Forms</dt><dd>Reading and setting field values, validation, NaN, onsubmit, and GET vs POST</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520JavaScript%2520IT%2520Specialist%2520JavaScript" rel="nofollow sponsored">IT Specialist JavaScript courses on Udemy</a></li>
@@ -380,7 +767,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist JavaScript practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS JavaScript objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +805,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS JavaScript questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS JavaScript</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS JavaScript exam?</h3>
           <p>Five objective areas: JavaScript Operators, Methods, and Keywords; Variables, Data Types, and Functions; Decisions and Loops; the Document Object Model; and HTML Forms.</p>
@@ -450,19 +837,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

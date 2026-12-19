@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -249,6 +249,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/mos-excel/#sample-questions",
+      "name": "MO-210 Sample Questions",
+      "url": "https://quizbuffet.com/mos-excel/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Microsoft Office Specialist: Excel Associate"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A legacy report saved as .txt lines up its columns with spaces: the account number always fills characters 1 to 8 and the name fills characters 9 to 30. In the From Text/CSV preview, which Delimiter choice handles this layout?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Space"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Tab character splitting"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Custom with a comma"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "--Fixed Width--",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Fixed Width splits each line at set character positions, which matches a file whose columns are aligned by position."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Before publishing a report, an editor runs Review > Check Accessibility. The pane lists Missing alternative text for a chart. What fixes this issue?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Add a chart title"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Change the chart style to a higher contrast one"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Move the chart to its own chart sheet"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Add a description in the chart's Alt Text",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Alternative text describes the chart for people who use screen readers, which clears the Missing alternative text error."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A cell shows 3/14/2025. A manager wants it to read Friday, March 14, 2025 instead, without retyping it. Which number format does this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Short Date"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Time"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "General format"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Long Date",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Long Date shows the full day name, month name, day, and year."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Cell B12 contains =SUM(B2:B10). A user inserts a new row by right-clicking the row 5 heading and choosing Insert. What does the formula in B13 now read?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "=SUM(B2:B10)"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "=SUM(B3:B11)"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "#REF! in B13"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "=SUM(B2:B11)",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Inserting a row inside a referenced range expands the reference, and the formula itself moves down one row."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A table should shade alternating columns and also emphasize its final column, which holds totals. Which two Table Style Options should be checked?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Banded Rows and Total Row"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "First Column and Header Row"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Filter Button and Banded Rows"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Banded Columns and Last Column",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Banded Columns shades alternating columns, and Last Column applies special formatting to the final column."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A rate table has amounts in A3:A20 and rates in B2:H2. A single formula in B3 must be copied across and down to fill B3:H20, multiplying each amount by its rate. Which formula works?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "=A3*B2"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "=$A$3*$B$2"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "=A$3*$B2"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "=$A3*B$2",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Fixing column A and row 2 lets the amount stay in column A and the rate stay in row 2 as the formula is copied."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Cells B2:B5 hold 10, 20, 30, and 40. What does =SUM(B2:B5) return?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "40"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "25"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "4"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "100",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SUM adds every number in the range: 10 + 20 + 30 + 40 = 100."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A user clicks a chart and wants the quickest way to turn data labels on with a checkbox. Which button beside the chart offers this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Chart Styles, the brush"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Chart Filters, the funnel"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Layout Options"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "The plus sign",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The plus button lists chart elements with checkboxes, including Data Labels."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -356,8 +627,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Office Specialist: Excel Associate</nav>
-      <h1>MOS Excel Associate Practice Test and Practice Exam Questions (MO-210)</h1>
-      <p>Free MOS Excel Associate practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real MO-210 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>MOS Excel Associate Practice Test and Practice Exam Questions (<span translate="no">MO-210</span>)</h1>
+      <p>Free MOS Excel Associate practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">MO-210</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Microsoft Office Specialist (MOS) Excel Associate certification, exam MO-210 for Microsoft 365 Apps, shows that you can build and manage workbooks such as budgets, financial statements, sales invoices, team performance charts, and data-entry logs. Microsoft expects about 150 hours of instruction and hands-on use. The exam covers five areas: Manage Worksheets and Workbooks (importing text and online data, navigation, page setup, headers and footers, views, freezing panes, properties, print settings, Inspect Workbook, and comments and notes), Manage Data Cells and Ranges (Paste Special, Auto Fill, RANDBETWEEN and SEQUENCE, number formats, cell styles, grouping sheets, named ranges, Sparklines, and conditional formatting), Manage Tables and Table Data (creating, styling, converting, total rows, filtering, and multi-column sorts), Perform Operations by using Formulas and Functions (relative, absolute, mixed, and structured references, SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, COUNTBLANK, IF, SORT, UNIQUE, and text functions such as LEFT, MID, LEN, CONCAT, and TEXTJOIN), and Manage Charts (creating charts and chart sheets, data series, switching rows and columns, chart elements, layouts, styles, and alt text). The real exam is performance-based inside Excel, so this practice test drills which feature, function, and setting does each job and what a formula returns.</p>
       <p><em>Five skill areas · Workbooks, cells and ranges, tables, formulas and functions, charts · Excel for Microsoft 365 · Performance-based Certiport exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -374,6 +645,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://learn.microsoft.com/en-us/credentials/exams/mo-210/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">MO-210 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/12">
+        <p class="seo-cq-dom"><a href="/mos-excel/worksheets-and-workbooks/">1.0 Manage Worksheets and Workbooks</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A legacy report saved as .txt lines up its columns with spaces: the account number always fills characters 1 to 8 and the name fills characters 9 to 30. In the From Text/CSV preview, which Delimiter choice handles this layout?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Space</li><li>B. Tab character splitting</li><li>C. --Fixed Width--</li><li>D. Custom with a comma</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. --Fixed Width--</strong></p>
+          <p>Fixed Width splits each line at set character positions, which matches a file whose columns are aligned by position.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/114">
+        <p class="seo-cq-dom"><a href="/mos-excel/worksheets-and-workbooks/">1.0 Manage Worksheets and Workbooks</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Before publishing a report, an editor runs Review &gt; Check Accessibility. The pane lists Missing alternative text for a chart. What fixes this issue?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Add a description in the chart&#39;s Alt Text</li><li>B. Add a chart title</li><li>C. Change the chart style to a higher contrast one</li><li>D. Move the chart to its own chart sheet</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Add a description in the chart&#39;s Alt Text</strong></p>
+          <p>Alternative text describes the chart for people who use screen readers, which clears the Missing alternative text error.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/184">
+        <p class="seo-cq-dom"><a href="/mos-excel/data-cells-and-ranges/">2.0 Manage Data Cells and Ranges</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A cell shows 3/14/2025. A manager wants it to read Friday, March 14, 2025 instead, without retyping it. Which number format does this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Short Date</li><li>B. Time</li><li>C. Long Date</li><li>D. General format</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Long Date</strong></p>
+          <p>Long Date shows the full day name, month name, day, and year.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/160">
+        <p class="seo-cq-dom"><a href="/mos-excel/data-cells-and-ranges/">2.0 Manage Data Cells and Ranges</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Cell B12 contains =SUM(B2:B10). A user inserts a new row by right-clicking the row 5 heading and choosing Insert. What does the formula in B13 now read?</p>
+        
+        <ul class="seo-cq-choices"><li>A. =SUM(B2:B11)</li><li>B. =SUM(B2:B10)</li><li>C. =SUM(B3:B11)</li><li>D. #REF! in B13</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. =SUM(B2:B11)</strong></p>
+          <p>Inserting a row inside a referenced range expands the reference, and the formula itself moves down one row.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/tables-and-table-data/300">
+        <p class="seo-cq-dom"><a href="/mos-excel/tables-and-table-data/">3.0 Manage Tables and Table Data</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A table should shade alternating columns and also emphasize its final column, which holds totals. Which two Table Style Options should be checked?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Banded Rows and Total Row</li><li>B. Banded Columns and Last Column</li><li>C. First Column and Header Row</li><li>D. Filter Button and Banded Rows</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Banded Columns and Last Column</strong></p>
+          <p>Banded Columns shades alternating columns, and Last Column applies special formatting to the final column.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/351">
+        <p class="seo-cq-dom"><a href="/mos-excel/formulas-and-functions/">4.0 Perform Operations by using Formulas and Functions</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A rate table has amounts in A3:A20 and rates in B2:H2. A single formula in B3 must be copied across and down to fill B3:H20, multiplying each amount by its rate. Which formula works?</p>
+        
+        <ul class="seo-cq-choices"><li>A. =A3*B2</li><li>B. =$A3*B$2</li><li>C. =$A$3*$B$2</li><li>D. =A$3*$B2</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. =$A3*B$2</strong></p>
+          <p>Fixing column A and row 2 lets the amount stay in column A and the rate stay in row 2 as the formula is copied.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/354">
+        <p class="seo-cq-dom"><a href="/mos-excel/formulas-and-functions/">4.0 Perform Operations by using Formulas and Functions</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Cells B2:B5 hold 10, 20, 30, and 40. What does =SUM(B2:B5) return?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 40</li><li>B. 25</li><li>C. 4</li><li>D. 100</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. 100</strong></p>
+          <p>SUM adds every number in the range: 10 + 20 + 30 + 40 = 100.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="mos-excel/charts/444">
+        <p class="seo-cq-dom"><a href="/mos-excel/charts/">5.0 Manage Charts</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A user clicks a chart and wants the quickest way to turn data labels on with a checkbox. Which button beside the chart offers this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Chart Styles, the brush</li><li>B. Chart Filters, the funnel</li><li>C. The plus sign</li><li>D. Layout Options</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. The plus sign</strong></p>
+          <p>The plus button lists chart elements with checkboxes, including Data Labels.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/mos-excel/worksheets-and-workbooks/"><strong>1.0 Manage Worksheets and Workbooks</strong>, 134 questions (27% of exam)</a></li>
@@ -382,6 +735,46 @@
           <li><a href="/mos-excel/formulas-and-functions/"><strong>4.0 Perform Operations by using Formulas and Functions</strong>, 86 questions (17% of exam)</a></li>
           <li><a href="/mos-excel/charts/"><strong>5.0 Manage Charts</strong>, 85 questions (17% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">MO-210</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">MOS</dt><dd>Microsoft Office Specialist</dd></div>
+        <div><dt translate="no">MO-210</dt><dd>MOS Excel Associate exam for Microsoft 365 Apps</dd></div>
+        <div><dt translate="no">XLSX</dt><dd>Default Excel workbook format (Office Open XML)</dd></div>
+        <div><dt translate="no">XLSM</dt><dd>Macro-enabled Excel workbook</dd></div>
+        <div><dt translate="no">XLTX</dt><dd>Excel template</dd></div>
+        <div><dt translate="no">CSV</dt><dd>Comma-separated values, a plain-text data format</dd></div>
+        <div><dt translate="no">TXT</dt><dd>Plain-text file, often tab-delimited when imported</dd></div>
+        <div><dt translate="no">PDF</dt><dd>Portable Document Format, a fixed-layout export</dd></div>
+        <div><dt translate="no">XPS</dt><dd>XML Paper Specification, Microsoft&#39;s fixed-layout format</dd></div>
+        <div><dt translate="no">QAT</dt><dd>Quick Access Toolbar</dd></div>
+        <div><dt translate="no">$A$1</dt><dd>Absolute reference: neither column nor row changes when copied</dd></div>
+        <div><dt translate="no">#SPILL!</dt><dd>Error when a dynamic array formula has no empty range to spill into</dd></div>
+        <div><dt translate="no">#DIV/0!</dt><dd>Error from dividing by zero or an empty cell</dd></div>
+        <div><dt translate="no">#NAME?</dt><dd>Error from an unrecognized function or range name</dd></div>
+        <div><dt translate="no">Alt text</dt><dd>Alternative text that screen readers announce for a chart or object</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">MO-210</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Get Data</dt><dd>Importing text, CSV, and online sources through Get and Transform (Power Query)</dd></div>
+        <div><dt>Navigation</dt><dd>Find, Go To, the Name Box, and hyperlinks to cells, sheets, and files</dd></div>
+        <div><dt>Page Setup</dt><dd>Orientation, margins, scaling, print titles, headers and footers, and print areas</dd></div>
+        <div><dt>Views and Windows</dt><dd>Normal, Page Layout, Page Break Preview, Freeze Panes, Split, and New Window</dd></div>
+        <div><dt>Quick Access Toolbar</dt><dd>Adding, removing, and positioning commands</dd></div>
+        <div><dt>Inspect and Share</dt><dd>Document Inspector, Accessibility Checker, Compatibility Checker, alternative file formats, comments, and notes</dd></div>
+        <div><dt>Paste Special</dt><dd>Values, formats, formulas, transpose, and operations such as multiply</dd></div>
+        <div><dt>Auto Fill</dt><dd>Fill handle series, Flash Fill, and fill options</dd></div>
+        <div><dt>Cell Formatting</dt><dd>Number formats, alignment, orientation, wrap text, merge, cell styles, and Format Painter</dd></div>
+        <div><dt>Named Ranges</dt><dd>Defining names in the Name Box or Name Manager and using them in formulas</dd></div>
+        <div><dt>Sparklines</dt><dd>Line, column, and win/loss charts inside a single cell</dd></div>
+        <div><dt>Conditional Formatting</dt><dd>Highlight rules, top and bottom rules, data bars, color scales, icon sets, and clearing rules</dd></div>
+        <div><dt>Excel Tables</dt><dd>Creating, naming, styling, total rows, banded rows, and converting to a range</dd></div>
+        <div><dt>Sort and Filter</dt><dd>Multi-level sorts, AutoFilter, number, text, and date filters</dd></div>
+        <div><dt>Cell References</dt><dd>Relative, absolute, mixed, and structured table references</dd></div>
+        <div><dt>Core Functions</dt><dd>SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, COUNTBLANK, and IF</dd></div>
+        <div><dt>Dynamic Arrays</dt><dd>SORT, UNIQUE, SEQUENCE, spill ranges, and the #SPILL! error</dd></div>
+        <div><dt>Text Functions</dt><dd>LEFT, RIGHT, MID, UPPER, LOWER, LEN, CONCAT, and TEXTJOIN</dd></div>
+        <div><dt>Charts</dt><dd>Chart types, chart sheets, data series, switching row and column, elements, layouts, styles, and alt text</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DMO-210%2520Microsoft%2520Office%2520Specialist%253A%2520Excel%2520Associate" rel="nofollow sponsored">Microsoft Office Specialist: Excel Associate courses on Udemy</a></li>
@@ -390,7 +783,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Microsoft Office Specialist: Excel Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published MO-210 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -428,7 +821,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">MO-210 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">MO-210</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the MOS Excel MO-210 exam?</h3>
           <p>Five skill areas: Manage Worksheets and Workbooks (25 to 30 percent), Manage Data Cells and Ranges (25 to 30 percent), Manage Tables and Table Data (10 to 15 percent), Perform Operations by using Formulas and Functions (15 to 20 percent), and Manage Charts (15 to 20 percent).</p>
@@ -460,19 +853,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

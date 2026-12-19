@@ -3,6 +3,7 @@ export const cert = {
   name: 'FAA Part 107 / 14 CFR Part 107',
   seoName: 'FAA Part 107 Drone',
   code: 'Part 107',
+  aliases: ['drone license', 'drone pilot'],
   vendor: 'FAA',
   tagline: 'The 14 CFR Part 107 Remote Pilot Certificate for commercial drone operations',
   about: 'FAA Part 107 is the Remote Pilot Certificate with a small Unmanned Aircraft Systems (sUAS) rating, required by 14 CFR Part 107 for any commercial drone operation in the United States. The initial knowledge test (UAG) is administered by PSI at FAA-approved testing centers and consists of 60 multiple-choice questions covering five Areas of Operation from the FAA Airman Certification Standards (FAA-S-ACS-10B): Regulations, Airspace and Operating Requirements, Weather, Loading and Performance, and Operations. Candidates pass with 70% (42 of 60). After August 2024, recurrent currency is satisfied through the free online ALC-677 training every 24 months instead of a recurrent knowledge test.',

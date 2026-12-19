@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -235,6 +235,277 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/comptia-project-plus/#sample-questions",
+      "name": "PK0-005 Sample Questions",
+      "url": "https://quizbuffet.com/comptia-project-plus/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CompTIA Project+"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project team identifies a risk that a key developer could leave during the project's critical phase. They respond by training a backup developer to handle the key developer's responsibilities. Which negative risk response strategy is the team using?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Transfer, the team is shifting the risk impact to the backup developer"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Avoid, the team is eliminating the risk by not using a single key developer"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Accept, the team acknowledges the risk and continues without any planned response"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Mitigate, the team is reducing the probability or impact of the risk by building in redundancy through cross-training",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "MITIGATE is the correct response. Mitigation reduces the PROBABILITY of the risk occurring or reduces the IMPACT if it does occur. Training a backup developer: Does NOT eliminate the risk (the key developer can still leave); REDUCES THE IMPACT, if the key developer leaves, the backup can step in, reducing project disruption. This is a classic mitigation response, creating redundancy, increasing resilience, reducing dependency on a single point of failure."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "During a Scrum project, the development team completes a sprint but the product owner says many of the delivered features do not meet acceptance criteria. This situation is BEST addressed in which Scrum event?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Sprint planning, this is where the team commits to what can be done, so unmet criteria should be re-examined here"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Daily stand-up, team members report blockers and the product owner can intervene daily"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Sprint retrospective, the team reflects on what went wrong with the process and how to improve"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Sprint review, the team demonstrates completed work to stakeholders including the product owner, who formally accepts or rejects deliverables",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The SPRINT REVIEW is held at the end of each sprint to inspect the increment (completed work) and adapt the product backlog if needed. Key activities: the development team demonstrates what was built; the PRODUCT OWNER reviews the work against acceptance criteria and formally accepts or rejects items; stakeholders provide feedback; the team and product owner collaborate on what to do next. This is the correct forum for identifying and addressing unmet acceptance criteria."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In an Agile project, the product backlog is created during the planning phase. What is the product backlog?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A list of all defects found during testing"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A list of all stakeholders who have not responded to communications"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A record of all risks that have not yet been mitigated"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An ordered list of all work the development team must do to deliver the product, containing user stories, epics, bugs, and technical tasks prioritized by the product owner",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "PRODUCT BACKLOG: the comprehensive, ordered list of all known work needed to deliver the product. BACKLOG CONTENTS: EPICS: large bodies of work (e.g., 'Complete checkout experience'); USER STORIES: specific user-facing capabilities ('As a customer, I can pay with PayPal'); BUGS: known defects to be fixed; TECHNICAL TASKS: non-user-facing work (refactoring, infrastructure improvements, security hardening); SPIKES: research or investigative work to reduce uncertainty. BACKLOG PROPERTIES: ORDERED: items are arranged by priority (highest value/priority at the top); LIVING DOCUMENT: the backlog is continuously updated throughout the project (new items added, priorities changed, stories refined); SINGLE SOURCE OF TRUTH: the product owner's authoritative list of all known work; PRODUCT OWNER OWNED: the product owner is responsible for backlog creation, prioritization, and management; BACKLOG IN PLANNING: initial backlog is created in planning from: the project charter's scope; stakeholder requirements gathered during planning; known technical requirements; the planning-phase backlog may be rough (epics and high-level stories); subsequent refinement (backlog grooming) adds detail as sprints approach."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which item should NOT typically be included as a main agenda item in a project kickoff meeting?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Introduction of team members and their roles"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Communication plan overview and meeting cadences"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Overview of project objectives and high-level scope"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Detailed line-by-line review of the project budget spreadsheet with all cost breakdowns",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A detailed line-by-line budget review is NOT appropriate for a kickoff meeting because: kickoff meetings include 15-30+ stakeholders with varying financial interests and confidentiality levels; not all attendees need cost detail (developers don't need to know vendor rates); budget detail is addressed in the planning phase with the appropriate stakeholders; excessive financial detail in a kickoff loses the meeting's momentum and purpose; kickoff should communicate BUDGET AUTHORIZATION (total approved budget) at the highest level, not line-item financial analysis."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What should effective meeting MINUTES capture to be useful as a project record?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Meeting minutes should capture a word-for-word transcript of everything said, completeness ensures value"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Meeting minutes only capture who attended, attendance is the only record needed"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Meeting minutes are optional, verbal meeting outcomes are sufficient for project management"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Effective meeting minutes capture: attendees (who was present and who was absent with reason noted); key discussion points (topics discussed, not verbatim transcript); DECISIONS made (the most important record, who decided what and why); ACTION ITEMS (specific tasks, assigned to specific owners, with specific due dates); issues raised (for tracking in the RAID log); next meeting date; and are distributed within 24-48 hours of the meeting",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "EFFECTIVE MEETING MINUTES: ATTENDEES: who was present; who was invited but absent (important, absences mean those individuals may not have visibility into decisions); DECISIONS: the most critical meeting record; 'The team decided to defer the mobile application to Phase 2'; 'The sponsor approved an extension to November 30'; decisions without documentation create disputes ('I don't recall deciding that'); ACTION ITEMS: the most actionable meeting output; FORMAT: WHO (specific owner, not 'the team') | WHAT (specific task) | WHEN (specific due date); example: 'Sarah. Submit the updated requirements doc to the vendor by Friday, June 14'; vague action items are never completed; KEY DISCUSSION: summary of major topics discussed (not a transcript); issues, concerns, and context that inform the decisions; ISSUES RAISED: any new risks or issues identified; add to RAID log; NEXT MEETING: when and where the next meeting occurs; DISTRIBUTION: within 24-48 hours, memories fade quickly; distribute to attendees AND absent invitees; store in project repository; REVIEW PERIOD: allow 24-48 hours for attendees to flag corrections; then finalize."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A quality team uses a Pareto chart to analyze 500 customer defects. What does a Pareto chart show and what is the 80/20 rule in this context?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A Pareto chart shows all defect types with equal weight, it treats all problems as equally important"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A Pareto chart shows which team members caused the most defects, it is a personnel performance tool"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A Pareto chart only applies when there are exactly 80 or 20 items, the 80/20 applies only to those counts"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A Pareto chart combines a bar chart (defect types ranked by frequency, highest to lowest) with a cumulative percentage line; the 80/20 rule (Pareto Principle) states that approximately 80% of defects typically come from 20% of causes, allowing the team to focus improvement efforts on the few high-frequency causes that produce most of the quality problems",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "PARETO CHART: STRUCTURE: BAR CHART: each bar represents one defect category; bars arranged LEFT to RIGHT in DESCENDING frequency order (most frequent on the left); bar height = frequency count; CUMULATIVE LINE: the right Y-axis shows cumulative percentage; the line starts at the top of the first bar and rises to 100%; 80/20 RULE APPLICATION: draw a horizontal line from the 80% point on the cumulative percentage axis; where it intersects the cumulative line, draw a vertical line down to the X-axis; all defect categories to the LEFT of this vertical line = the 20% of causes producing 80% of the defects. EXAMPLE: Total defects: 500; Login Error: 200 (40%); Response Timeout: 150 (30%); Corrupt Data: 75 (15%); Missing Field: 50 (10%); Other: 25 (5%); Cumulative: Login Error + Response Timeout = 350 defects = 70%; Add Corrupt Data: 425 = 85%; PARETO INSIGHT: Login Error and Response Timeout (2 of 5 causes = 40% of cause categories) produce 70% of defects, fixing just these two reduces defects by 70%; IMPROVEMENT PRIORITIZATION: focus resources on Login Error and Response Timeout first; solving the 'Other' category last."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project is building a document management system storing documents at different sensitivity levels. What are the four standard data classification levels and key handling requirements for each?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "All documents get maximum security, differentiated classification creates unnecessary complexity"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Data classification only applies to government projects, commercial organizations don't classify data"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "There are only two levels: Secure and Not Secure"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "PUBLIC (no access restrictions, freely shareable); INTERNAL (employees only, no special encryption); CONFIDENTIAL (need-to-know basis, encryption in transit, password-protected); RESTRICTED/SECRET (strictest controls, encryption at rest and in transit, strict authorized user list, audit logging for all access)",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "DATA CLASSIFICATION LEVELS: PUBLIC: freely distributable; examples: press releases, public website content; no access controls required; INTERNAL: employees only; examples: employee handbook, meeting minutes, internal policies; reasonable access controls; no encryption typically required; CONFIDENTIAL: limited sharing on need-to-know basis; examples: financial projections, contracts, client lists, personnel records; encryption in transit; secure disposal (shredding); password protection; limited distribution lists; RESTRICTED/SECRET: most sensitive; unauthorized disclosure = severe harm; examples: M&A plans, source code for proprietary algorithms, medical records; strong encryption at rest AND in transit; strict access control with audit log; no removable media; limited authorized personnel list; PROJECT IMPLICATION: the document management system must enforce classification labels; access controls must match classification level."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A project manager must ensure sensitive data is properly encrypted. What are the two primary encryption contexts and the common standards for each?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Encryption is only needed during network transmission, stored data doesn't need encryption"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Encryption is only required for classified government data"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only in-transit encryption matters if the network is secure, database encryption is redundant"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "ENCRYPTION AT REST protects stored data (databases, backups, disk); standards: AES-256 for database/disk encryption, BitLocker/FileVault for full-disk encryption. ENCRYPTION IN TRANSIT protects data moving across networks; standards: TLS 1.3 for HTTPS web traffic, SSH for remote administration, VPN for network tunneling. Both are required, defense in depth against different attack scenarios",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "ENCRYPTION AT REST: protects data stored in databases, files, backups, disk; protects against physical theft and unauthorized database access; STANDARDS: AES-256 (government standard for data at rest); BitLocker (Windows), FileVault (macOS), dm-crypt/LUKS (Linux) for full-disk encryption; transparent database encryption (TDE) for database engines; ENCRYPTION IN TRANSIT: protects data moving across networks; protects against man-in-the-middle attacks and packet sniffing; STANDARDS: TLS 1.3 for HTTPS (current standard; TLS 1.0/1.1 deprecated); SSH for remote server administration; SFTP for secure file transfer; VPN (IPSec or OpenVPN) for site-to-site and remote access tunneling; WHY BOTH REQUIRED: a breach may involve physical disk theft (at rest protection needed) or network interception (in transit protection needed); defense in depth requires both; REGULATORY REQUIREMENT: GDPR, HIPAA, and PCI-DSS all explicitly require appropriate encryption for sensitive data."
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -376,8 +647,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CompTIA Project+</nav>
-      <h1>CompTIA Project+ Practice Test and Practice Exam Questions (PK0-005)</h1>
-      <p>Free CompTIA Project+ practice test with <strong>812+ exam-style questions</strong> across 4 domains, organized like the real PK0-005 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>CompTIA Project+ Practice Test and Practice Exam Questions (<span translate="no">PK0-005</span>)</h1>
+      <p>Free CompTIA Project+ practice test with <strong>812+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">PK0-005</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>CompTIA Project+ certifies the ability to manage the project life cycle, coordinate small-to-medium-sized projects, build a communication plan, manage resources and stakeholders, maintain project documentation and artifacts, and support larger IT projects. The exam covers both waterfall and agile methodologies and measures knowledge equivalent to 6-12 months of hands-on IT project management experience.</p>
       <p><em>Maximum of 90 multiple-choice and performance-based questions · 90 minutes · Recommended 6-12 months of hands-on experience managing projects in an IT environment</em></p>
       <h2>Exam at a Glance</h2>
@@ -395,6 +666,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.comptia.org/en-us/certifications/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">PK0-005 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/58">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/project-management-concepts/">Project Management Concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A project team identifies a risk that a key developer could leave during the project&#39;s critical phase. They respond by training a backup developer to handle the key developer&#39;s responsibilities. Which negative risk response strategy is the team using?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Mitigate, the team is reducing the probability or impact of the risk by building in redundancy through cross-training</li><li>B. Transfer, the team is shifting the risk impact to the backup developer</li><li>C. Avoid, the team is eliminating the risk by not using a single key developer</li><li>D. Accept, the team acknowledges the risk and continues without any planned response</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Mitigate, the team is reducing the probability or impact of the risk by building in redundancy through cross-training</strong></p>
+          <p>MITIGATE is the correct response. Mitigation reduces the PROBABILITY of the risk occurring or reduces the IMPACT if it does occur. Training a backup developer: Does NOT eliminate the risk (the key developer can still leave); REDUCES THE IMPACT, if the key developer leaves, the backup can step in, reducing project disruption. This is a classic mitigation response, creating redundancy, increasing resilience, reducing dependency on a single point of failure.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/4">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/project-management-concepts/">Project Management Concepts</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> During a Scrum project, the development team completes a sprint but the product owner says many of the delivered features do not meet acceptance criteria. This situation is BEST addressed in which Scrum event?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Sprint planning, this is where the team commits to what can be done, so unmet criteria should be re-examined here</li><li>B. Daily stand-up, team members report blockers and the product owner can intervene daily</li><li>C. Sprint retrospective, the team reflects on what went wrong with the process and how to improve</li><li>D. Sprint review, the team demonstrates completed work to stakeholders including the product owner, who formally accepts or rejects deliverables</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Sprint review, the team demonstrates completed work to stakeholders including the product owner, who formally accepts or rejects deliverables</strong></p>
+          <p>The SPRINT REVIEW is held at the end of each sprint to inspect the increment (completed work) and adapt the product backlog if needed. Key activities: the development team demonstrates what was built; the PRODUCT OWNER reviews the work against acceptance criteria and formally accepts or rejects items; stakeholders provide feedback; the team and product owner collaborate on what to do next. This is the correct forum for identifying and addressing unmet acceptance criteria.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/425">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/project-life-cycle-phases/">Project Life Cycle Phases</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> In an Agile project, the product backlog is created during the planning phase. What is the product backlog?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An ordered list of all work the development team must do to deliver the product, containing user stories, epics, bugs, and technical tasks prioritized by the product owner</li><li>B. A list of all defects found during testing</li><li>C. A list of all stakeholders who have not responded to communications</li><li>D. A record of all risks that have not yet been mitigated</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An ordered list of all work the development team must do to deliver the product, containing user stories, epics, bugs, and technical tasks prioritized by the product owner</strong></p>
+          <p>PRODUCT BACKLOG: the comprehensive, ordered list of all known work needed to deliver the product. BACKLOG CONTENTS: EPICS: large bodies of work (e.g., &#39;Complete checkout experience&#39;); USER STORIES: specific user-facing capabilities (&#39;As a customer, I can pay with PayPal&#39;); BUGS: known defects to be fixed; TECHNICAL TASKS: non-user-facing work (refactoring, infrastructure improvements, security hardening); SPIKES: research or investigative work to reduce uncertainty. BACKLOG PROPERTIES: ORDERED: items are arranged by priority (highest value/priority at the top); LIVING DOCUMENT: the backlog is continuously updated throughout the project (new items added, priorities changed, stories refined); SINGLE SOURCE OF TRUTH: the product owner&#39;s authoritative list of all known work; PRODUCT OWNER OWNED: the product owner is responsible for backlog creation, prioritization, and management; BACKLOG IN PLANNING: initial backlog is created in planning from: the project charter&#39;s scope; stakeholder requirements gathered during planning; known technical requirements; the planning-phase backlog may be rough (epics and high-level stories); subsequent refinement (backlog grooming) adds detail as sprints approach.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/395">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/project-life-cycle-phases/">Project Life Cycle Phases</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Which item should NOT typically be included as a main agenda item in a project kickoff meeting?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Introduction of team members and their roles</li><li>B. Communication plan overview and meeting cadences</li><li>C. Overview of project objectives and high-level scope</li><li>D. Detailed line-by-line review of the project budget spreadsheet with all cost breakdowns</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Detailed line-by-line review of the project budget spreadsheet with all cost breakdowns</strong></p>
+          <p>A detailed line-by-line budget review is NOT appropriate for a kickoff meeting because: kickoff meetings include 15-30+ stakeholders with varying financial interests and confidentiality levels; not all attendees need cost detail (developers don&#39;t need to know vendor rates); budget detail is addressed in the planning phase with the appropriate stakeholders; excessive financial detail in a kickoff loses the meeting&#39;s momentum and purpose; kickoff should communicate BUDGET AUTHORIZATION (total approved budget) at the highest level, not line-item financial analysis.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/592">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/tools-and-documentation/">Tools and Documentation</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What should effective meeting MINUTES capture to be useful as a project record?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Effective meeting minutes capture: attendees (who was present and who was absent with reason noted); key discussion points (topics discussed, not verbatim transcript); DECISIONS made (the most important record, who decided what and why); ACTION ITEMS (specific tasks, assigned to specific owners, with specific due dates); issues raised (for tracking in the RAID log); next meeting date; and are distributed within 24-48 hours of the meeting</li><li>B. Meeting minutes should capture a word-for-word transcript of everything said, completeness ensures value</li><li>C. Meeting minutes only capture who attended, attendance is the only record needed</li><li>D. Meeting minutes are optional, verbal meeting outcomes are sufficient for project management</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Effective meeting minutes capture: attendees (who was present and who was absent with reason noted); key discussion points (topics discussed, not verbatim transcript); DECISIONS made (the most important record, who decided what and why); ACTION ITEMS (specific tasks, assigned to specific owners, with specific due dates); issues raised (for tracking in the RAID log); next meeting date; and are distributed within 24-48 hours of the meeting</strong></p>
+          <p>EFFECTIVE MEETING MINUTES: ATTENDEES: who was present; who was invited but absent (important, absences mean those individuals may not have visibility into decisions); DECISIONS: the most critical meeting record; &#39;The team decided to defer the mobile application to Phase 2&#39;; &#39;The sponsor approved an extension to November 30&#39;; decisions without documentation create disputes (&#39;I don&#39;t recall deciding that&#39;); ACTION ITEMS: the most actionable meeting output; FORMAT: WHO (specific owner, not &#39;the team&#39;) | WHAT (specific task) | WHEN (specific due date); example: &#39;Sarah. Submit the updated requirements doc to the vendor by Friday, June 14&#39;; vague action items are never completed; KEY DISCUSSION: summary of major topics discussed (not a transcript); issues, concerns, and context that inform the decisions; ISSUES RAISED: any new risks or issues identified; add to RAID log; NEXT MEETING: when and where the next meeting occurs; DISTRIBUTION: within 24-48 hours, memories fade quickly; distribute to attendees AND absent invitees; store in project repository; REVIEW PERIOD: allow 24-48 hours for attendees to flag corrections; then finalize.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/618">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/tools-and-documentation/">Tools and Documentation</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A quality team uses a Pareto chart to analyze 500 customer defects. What does a Pareto chart show and what is the 80/20 rule in this context?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A Pareto chart combines a bar chart (defect types ranked by frequency, highest to lowest) with a cumulative percentage line; the 80/20 rule (Pareto Principle) states that approximately 80% of defects typically come from 20% of causes, allowing the team to focus improvement efforts on the few high-frequency causes that produce most of the quality problems</li><li>B. A Pareto chart shows all defect types with equal weight, it treats all problems as equally important</li><li>C. A Pareto chart shows which team members caused the most defects, it is a personnel performance tool</li><li>D. A Pareto chart only applies when there are exactly 80 or 20 items, the 80/20 applies only to those counts</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A Pareto chart combines a bar chart (defect types ranked by frequency, highest to lowest) with a cumulative percentage line; the 80/20 rule (Pareto Principle) states that approximately 80% of defects typically come from 20% of causes, allowing the team to focus improvement efforts on the few high-frequency causes that produce most of the quality problems</strong></p>
+          <p>PARETO CHART: STRUCTURE: BAR CHART: each bar represents one defect category; bars arranged LEFT to RIGHT in DESCENDING frequency order (most frequent on the left); bar height = frequency count; CUMULATIVE LINE: the right Y-axis shows cumulative percentage; the line starts at the top of the first bar and rises to 100%; 80/20 RULE APPLICATION: draw a horizontal line from the 80% point on the cumulative percentage axis; where it intersects the cumulative line, draw a vertical line down to the X-axis; all defect categories to the LEFT of this vertical line = the 20% of causes producing 80% of the defects. EXAMPLE: Total defects: 500; Login Error: 200 (40%); Response Timeout: 150 (30%); Corrupt Data: 75 (15%); Missing Field: 50 (10%); Other: 25 (5%); Cumulative: Login Error + Response Timeout = 350 defects = 70%; Add Corrupt Data: 425 = 85%; PARETO INSIGHT: Login Error and Response Timeout (2 of 5 causes = 40% of cause categories) produce 70% of defects, fixing just these two reduces defects by 70%; IMPROVEMENT PRIORITIZATION: focus resources on Login Error and Response Timeout first; solving the &#39;Other&#39; category last.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/675">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/basics-of-it-and-governance/">Basics of IT and Governance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A project is building a document management system storing documents at different sensitivity levels. What are the four standard data classification levels and key handling requirements for each?</p>
+        
+        <ul class="seo-cq-choices"><li>A. PUBLIC (no access restrictions, freely shareable); INTERNAL (employees only, no special encryption); CONFIDENTIAL (need-to-know basis, encryption in transit, password-protected); RESTRICTED/SECRET (strictest controls, encryption at rest and in transit, strict authorized user list, audit logging for all access)</li><li>B. All documents get maximum security, differentiated classification creates unnecessary complexity</li><li>C. Data classification only applies to government projects, commercial organizations don&#39;t classify data</li><li>D. There are only two levels: Secure and Not Secure</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. PUBLIC (no access restrictions, freely shareable); INTERNAL (employees only, no special encryption); CONFIDENTIAL (need-to-know basis, encryption in transit, password-protected); RESTRICTED/SECRET (strictest controls, encryption at rest and in transit, strict authorized user list, audit logging for all access)</strong></p>
+          <p>DATA CLASSIFICATION LEVELS: PUBLIC: freely distributable; examples: press releases, public website content; no access controls required; INTERNAL: employees only; examples: employee handbook, meeting minutes, internal policies; reasonable access controls; no encryption typically required; CONFIDENTIAL: limited sharing on need-to-know basis; examples: financial projections, contracts, client lists, personnel records; encryption in transit; secure disposal (shredding); password protection; limited distribution lists; RESTRICTED/SECRET: most sensitive; unauthorized disclosure = severe harm; examples: M&amp;A plans, source code for proprietary algorithms, medical records; strong encryption at rest AND in transit; strict access control with audit log; no removable media; limited authorized personnel list; PROJECT IMPLICATION: the document management system must enforce classification labels; access controls must match classification level.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/677">
+        <p class="seo-cq-dom"><a href="/comptia-project-plus/basics-of-it-and-governance/">Basics of IT and Governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A project manager must ensure sensitive data is properly encrypted. What are the two primary encryption contexts and the common standards for each?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ENCRYPTION AT REST protects stored data (databases, backups, disk); standards: AES-256 for database/disk encryption, BitLocker/FileVault for full-disk encryption. ENCRYPTION IN TRANSIT protects data moving across networks; standards: TLS 1.3 for HTTPS web traffic, SSH for remote administration, VPN for network tunneling. Both are required, defense in depth against different attack scenarios</li><li>B. Encryption is only needed during network transmission, stored data doesn&#39;t need encryption</li><li>C. Encryption is only required for classified government data</li><li>D. Only in-transit encryption matters if the network is secure, database encryption is redundant</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. ENCRYPTION AT REST protects stored data (databases, backups, disk); standards: AES-256 for database/disk encryption, BitLocker/FileVault for full-disk encryption. ENCRYPTION IN TRANSIT protects data moving across networks; standards: TLS 1.3 for HTTPS web traffic, SSH for remote administration, VPN for network tunneling. Both are required, defense in depth against different attack scenarios</strong></p>
+          <p>ENCRYPTION AT REST: protects data stored in databases, files, backups, disk; protects against physical theft and unauthorized database access; STANDARDS: AES-256 (government standard for data at rest); BitLocker (Windows), FileVault (macOS), dm-crypt/LUKS (Linux) for full-disk encryption; transparent database encryption (TDE) for database engines; ENCRYPTION IN TRANSIT: protects data moving across networks; protects against man-in-the-middle attacks and packet sniffing; STANDARDS: TLS 1.3 for HTTPS (current standard; TLS 1.0/1.1 deprecated); SSH for remote server administration; SFTP for secure file transfer; VPN (IPSec or OpenVPN) for site-to-site and remote access tunneling; WHY BOTH REQUIRED: a breach may involve physical disk theft (at rest protection needed) or network interception (in transit protection needed); defense in depth requires both; REGULATORY REQUIREMENT: GDPR, HIPAA, and PCI-DSS all explicitly require appropriate encryption for sensitive data.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/comptia-project-plus/project-management-concepts/"><strong>Project Management Concepts</strong>, 308 questions (38% of exam)</a></li>
@@ -402,6 +755,101 @@
           <li><a href="/comptia-project-plus/tools-and-documentation/"><strong>Tools and Documentation</strong>, 84 questions (10% of exam)</a></li>
           <li><a href="/comptia-project-plus/basics-of-it-and-governance/"><strong>Basics of IT and Governance</strong>, 168 questions (21% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">PK0-005</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">BA</dt><dd>Business Analyst</dd></div>
+        <div><dt translate="no">CCB</dt><dd>Change Control Board</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration/Continuous Deployment</dd></div>
+        <div><dt translate="no">CMS</dt><dd>Content Management System</dd></div>
+        <div><dt translate="no">CRM</dt><dd>Customer Relationship Management</dd></div>
+        <div><dt translate="no">EDRMS</dt><dd>Electronic Document and Records Management System</dd></div>
+        <div><dt translate="no">ERP</dt><dd>Enterprise Resource Planning</dd></div>
+        <div><dt translate="no">ESG</dt><dd>Environmental, Social, and Governance</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">IT</dt><dd>Information Technology</dd></div>
+        <div><dt translate="no">JAD</dt><dd>Joint Application Development</dd></div>
+        <div><dt translate="no">JAR</dt><dd>Joint Application Review</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PERT</dt><dd>Program Evaluation Review Technique</dd></div>
+        <div><dt translate="no">PHI</dt><dd>Personal Health Information</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">PM</dt><dd>Project Manager</dd></div>
+        <div><dt translate="no">PMO</dt><dd>Project Management Office</dd></div>
+        <div><dt translate="no">PRINCE2</dt><dd>PRojects IN Controlled Environments 2</dd></div>
+        <div><dt translate="no">QA</dt><dd>Quality Assurance</dd></div>
+        <div><dt translate="no">RACI</dt><dd>Responsible, Accountable, Consulted, Informed</dd></div>
+        <div><dt translate="no">RAM</dt><dd>Responsibility Assignment Matrix</dd></div>
+        <div><dt translate="no">RBS</dt><dd>Resource Breakdown Structure</dd></div>
+        <div><dt translate="no">RFB</dt><dd>Request for Bid</dd></div>
+        <div><dt translate="no">RFI</dt><dd>Request for Information</dd></div>
+        <div><dt translate="no">RFP</dt><dd>Request for Proposal</dd></div>
+        <div><dt translate="no">RFQ</dt><dd>Request for Quote</dd></div>
+        <div><dt translate="no">ROI</dt><dd>Return on Investment</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SAFe</dt><dd>Scaled Agile Framework</dd></div>
+        <div><dt translate="no">SDLC</dt><dd>Software Development Life Cycle</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service-level Agreement</dd></div>
+        <div><dt translate="no">SME</dt><dd>Subject Matter Expert</dd></div>
+        <div><dt translate="no">SMS</dt><dd>Short Message Service</dd></div>
+        <div><dt translate="no">SOW</dt><dd>Statement of Work</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">TOR</dt><dd>Terms of Reference</dd></div>
+        <div><dt translate="no">WBS</dt><dd>Work Breakdown Structure</dd></div>
+        <div><dt translate="no">XaaS</dt><dd>Anything as a Service</dd></div>
+        <div><dt translate="no">XP</dt><dd>Extreme Programming</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">PK0-005</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Waterfall</dt><dd>Sequential, phase-gated delivery with fixed scope up front</dd></div>
+        <div><dt>Agile</dt><dd>Iterative, incremental delivery embracing change</dd></div>
+        <div><dt>Scrum</dt><dd>Agile framework with sprints, roles, and ceremonies</dd></div>
+        <div><dt>Kanban</dt><dd>Flow-based method using a board and work-in-progress limits</dd></div>
+        <div><dt>Extreme Programming (XP)</dt><dd>Agile method emphasizing engineering practices and short cycles</dd></div>
+        <div><dt>Scaled Agile Framework (SAFe)</dt><dd>Framework for applying agile across large organizations</dd></div>
+        <div><dt translate="no">PRINCE2</dt><dd>PRojects IN Controlled Environments: process-based PM method</dd></div>
+        <div><dt translate="no">DevOps</dt><dd>Practice uniting development and operations for continuous delivery</dd></div>
+        <div><dt translate="no">DevSecOps</dt><dd>DevOps with security integrated throughout the pipeline</dd></div>
+        <div><dt translate="no">SDLC</dt><dd>Software Development Life Cycle phases for building software</dd></div>
+        <div><dt>Project charter</dt><dd>Document authorizing the project and naming the PM</dd></div>
+        <div><dt>Business case</dt><dd>Justification tying the project to value and ROI</dd></div>
+        <div><dt>Scope statement</dt><dd>Definition of deliverables, boundaries, and acceptance criteria</dd></div>
+        <div><dt>Work Breakdown Structure (WBS)</dt><dd>Hierarchical decomposition of project work</dd></div>
+        <div><dt>RACI matrix</dt><dd>Responsibility chart: Responsible, Accountable, Consulted, Informed</dd></div>
+        <div><dt>Responsibility Assignment Matrix (RAM)</dt><dd>Maps work packages to responsible resources</dd></div>
+        <div><dt>Project management plan</dt><dd>Integrated plan governing execution, baselines, and milestones</dd></div>
+        <div><dt>Communication plan</dt><dd>Defines audiences, channels, cadence, and records</dd></div>
+        <div><dt>Statement of Work (SOW)</dt><dd>Detailed description of vendor-delivered work</dd></div>
+        <div><dt>Master service agreement</dt><dd>Overarching contract governing future engagements</dd></div>
+        <div><dt>Non-disclosure agreement (NDA)</dt><dd>Contract protecting confidential project information</dd></div>
+        <div><dt translate="no">RFP</dt><dd>Request for Proposal: solicits detailed vendor solutions</dd></div>
+        <div><dt translate="no">RFB</dt><dd>Request for Bid: solicits price bids for defined work</dd></div>
+        <div><dt translate="no">RFQ</dt><dd>Request for Quote: solicits pricing for specified items</dd></div>
+        <div><dt translate="no">RFI</dt><dd>Request for Information: gathers vendor capabilities</dd></div>
+        <div><dt>Fixed price contract</dt><dd>Set price regardless of seller cost</dd></div>
+        <div><dt>Time and material contract</dt><dd>Pays for labor hours plus materials</dd></div>
+        <div><dt>Cost plus contract</dt><dd>Reimburses costs plus an agreed fee</dd></div>
+        <div><dt>Gantt chart</dt><dd>Bar chart of tasks against a timeline</dd></div>
+        <div><dt>PERT chart</dt><dd>Network diagram estimating activity durations</dd></div>
+        <div><dt>Burndown chart</dt><dd>Remaining work over time in an iteration</dd></div>
+        <div><dt>Burnup chart</dt><dd>Completed work versus total scope over time</dd></div>
+        <div><dt>Velocity chart</dt><dd>Work completed per sprint to forecast capacity</dd></div>
+        <div><dt>Critical path</dt><dd>Longest dependent task sequence setting minimum duration</dd></div>
+        <div><dt>Risk register</dt><dd>Log of identified risks, analysis, and responses</dd></div>
+        <div><dt>Issue log</dt><dd>Record of active issues, owners, and resolution</dd></div>
+        <div><dt>Change control log</dt><dd>Record of change requests and approval status</dd></div>
+        <div><dt>Risk response: avoid</dt><dd>Eliminate the threat by changing the plan</dd></div>
+        <div><dt>Risk response: mitigate</dt><dd>Reduce probability or impact of a threat</dd></div>
+        <div><dt>Risk response: transfer</dt><dd>Shift threat impact to a third party (e.g., insurance)</dd></div>
+        <div><dt>Risk response: accept</dt><dd>Acknowledge the risk without proactive action</dd></div>
+        <div><dt>Scope creep</dt><dd>Uncontrolled expansion of scope without change control</dd></div>
+        <div><dt>Change control board (CCB)</dt><dd>Body that reviews and approves change requests</dd></div>
+        <div><dt>Sponsor</dt><dd>Funds and champions the project</dd></div>
+        <div><dt>Stakeholder</dt><dd>Anyone affected by or influencing the project</dd></div>
+        <div><dt>Product owner</dt><dd>Owns and prioritizes the product backlog</dd></div>
+        <div><dt>Scrum master</dt><dd>Facilitates the Scrum process and removes impediments</dd></div>
+        <div><dt>Project Management Office (PMO)</dt><dd>Function standardizing PM practices across projects</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCompTIA%2520Project%252B%2520PK0-005" rel="nofollow sponsored">Top-rated PK0-005 course on Udemy</a></li>
@@ -410,7 +858,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's CompTIA Project+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published PK0-005 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">PK0-005</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -448,7 +896,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">PK0-005 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">PK0-005</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How hard is the CompTIA Project+ exam?</h3>
           <p>It is one of the more approachable project management exams. It tests practical knowledge of the project life cycle, communication, and basic agile and waterfall concepts rather than deep formulas. With focused study, most people pass without prior certification.</p>
@@ -496,19 +944,19 @@
           <a class="cert-related-card" href="/pmp/">
             <div class="cert-related-vendor">PMI</div>
             <div class="cert-related-name">Project Management Professional (PMP)</div>
-            <div class="cert-related-code">PMP</div>
+            <div class="cert-related-code" translate="no">PMP</div>
             <div class="cert-related-tag">The flagship project management certification</div>
           </a>
           <a class="cert-related-card" href="/capm/">
             <div class="cert-related-vendor">PMI</div>
             <div class="cert-related-name">Certified Associate in Project Management (CAPM)</div>
-            <div class="cert-related-code">CAPM</div>
+            <div class="cert-related-code" translate="no">CAPM</div>
             <div class="cert-related-tag">PMI&#39;s entry-level project management certification</div>
           </a>
           <a class="cert-related-card" href="/scrum-master-psm/">
             <div class="cert-related-vendor">Scrum.org</div>
             <div class="cert-related-name">Professional Scrum Master I (PSM I)</div>
-            <div class="cert-related-code">PSM I</div>
+            <div class="cert-related-code" translate="no">PSM I</div>
             <div class="cert-related-tag">Scrum.org&#39;s entry-level Scrum Master certification</div>
           </a>
         </div>

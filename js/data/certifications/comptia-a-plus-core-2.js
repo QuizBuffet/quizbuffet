@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-a-plus-core-2',
   name: 'CompTIA A+ Core 2',
   code: '220-1202',
+  aliases: ['A+', 'A Plus'],
   vendor: 'CompTIA',
   tagline: 'Operating systems, security, and troubleshooting for IT support technicians',
   about: 'A+ Core 2 (220-1202) is the second of two exams required for the CompTIA A+ certification. It covers operating systems, security, software troubleshooting, and operational procedures for IT support specialists.',

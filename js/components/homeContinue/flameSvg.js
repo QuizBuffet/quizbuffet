@@ -1,0 +1,2 @@
+// Inline flame for the study streak (no emoji, no image file); colour from the CSS (currentColor).
+export const FLAME_SVG = '<svg class="hc-flame" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.6 2.2c.4 2.6-.6 4.4-2 6-1.5 1.7-3.3 3.4-3.3 6.4A4.9 4.9 0 0 0 12 19.7a4.9 4.9 0 0 0 4.9-5c0-1.6-.6-2.9-1.5-4 .1 1.3-.4 2.4-1.4 2.9.4-3.6-.6-7.6-1.4-11.4zM5.1 14.6c0-2.2.8-4 2-5.6-.2 2.6.7 4 1.7 4.9-.3-.9-.3-1.9.1-2.9A7.1 7.1 0 0 0 12 21.9a7 7 0 0 1-6.9-7.3z"/></svg>';

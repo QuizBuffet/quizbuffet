@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -237,6 +237,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/microsoft-sc-900/#sample-questions",
+      "name": "SC-900 Sample Questions",
+      "url": "https://quizbuffet.com/microsoft-sc-900/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Microsoft Security, Compliance, and Identity Fundamentals"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Staff now work from home, cafes, and personal devices using cloud apps. Why is identity called the primary security perimeter?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The office firewall now inspects every cloud request"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Cloud apps only work on the corporate network"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Passwords no longer matter once data is in the cloud"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Access depends on who signs in, not on the network",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "With users everywhere, identity is the main control point."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "How does Zero Trust differ from a traditional perimeter model?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "It trusts every device on the corporate network once it signs in"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It moves all security checks to the office firewall at the edge"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It removes the need for identity checks inside the company"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "It does not trust a request just because it comes from inside the network",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Zero Trust checks every request, wherever it comes from."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company wants cloud sign-ins checked against on-premises AD directly, without storing password hashes in the cloud. Which method fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Syncing password hashes"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Dynamic group membership"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "B2B guest invitation"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Pass-through authentication",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "PTA validates passwords against on-premises AD using agents."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What decisions can a Conditional Access policy make?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Delete the user account and remove all its licenses"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Encrypt the user's mailbox and apply retention"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Move the user to a different tenant overnight"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Block access, or grant it with requirements",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CA blocks or grants access with conditions."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An analyst wants to use Python and machine learning libraries to explore Sentinel data in depth. What feature supports this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Automation rules for triage"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Watchlists of IPs"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Workbooks with fixed charts"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Jupyter notebooks",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Notebooks let analysts run code against Sentinel data."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Alerts are needed when a Key Vault is accessed from an unusual location or by an unfamiliar app. Which plan provides this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "DNS protection"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Defender for Office 365 Plan 2"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Defender for SQL servers"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Defender for Key Vault",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "It detects unusual and potentially harmful access to vaults."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company lets users lower a label from Confidential to General but wants a reason recorded each time. Which label policy setting fits this requirement?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Blocking every label change by users"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Encrypting the General label"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A retention label marked as a record"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Require a reason to lower a label",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A label policy can require users to give a reason before lowering a label or removing it."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A regulated company needs audit records kept longer than the Audit (Standard) default to support investigations. What does Audit (Premium) add for this need?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Shorter retention to save storage"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Retention controlled by sensitivity labels"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Retention only for admin sign-ins"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Longer retention, up to ten years",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Audit (Premium) keeps certain audit records for one year by default and supports up to ten years with an add-on license."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -345,7 +616,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Security, Compliance, and Identity Fundamentals</nav>
       <h1>SC-900 Security, Compliance, and Identity Practice Test and Practice Exam Questions</h1>
-      <p>Free SC-900 Security, Compliance, and Identity practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real SC-900 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free SC-900 Security, Compliance, and Identity practice test with <strong>500+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">SC-900</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Microsoft Security, Compliance, and Identity Fundamentals (SC-900) is a beginner-level Microsoft certification for anyone who wants to understand how Microsoft secures identities, clouds, and data. It covers core concepts (shared responsibility, defense in depth, Zero Trust, encryption, governance, risk, and compliance, authentication and federation), Microsoft Entra ID (identity types, hybrid identity, MFA, Conditional Access, roles, ID Governance, PIM, and ID Protection), Azure infrastructure security (DDoS Protection, Azure Firewall, WAF, NSGs, Bastion, Key Vault), Microsoft Defender for Cloud, Microsoft Sentinel, the Microsoft Defender XDR family, and Microsoft Purview compliance tools (Compliance Manager, sensitivity labels, DLP, retention, records management, Insider Risk Management, eDiscovery, and Audit).</p>
       <p><em>45 minutes · Pass score 700 · Four skill areas: security, compliance, and identity concepts, Microsoft Entra, Microsoft security solutions, Microsoft compliance solutions</em></p>
       <h2>Exam at a Glance</h2>
@@ -361,6 +632,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">SC-900 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/33">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/security-compliance-identity-concepts/">1.0 Describe the concepts of security, compliance, and identity</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Staff now work from home, cafes, and personal devices using cloud apps. Why is identity called the primary security perimeter?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The office firewall now inspects every cloud request</li><li>B. Cloud apps only work on the corporate network</li><li>C. Passwords no longer matter once data is in the cloud</li><li>D. Access depends on who signs in, not on the network</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Access depends on who signs in, not on the network</strong></p>
+          <p>With users everywhere, identity is the main control point.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/12">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/security-compliance-identity-concepts/">1.0 Describe the concepts of security, compliance, and identity</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> How does Zero Trust differ from a traditional perimeter model?</p>
+        
+        <ul class="seo-cq-choices"><li>A. It trusts every device on the corporate network once it signs in</li><li>B. It moves all security checks to the office firewall at the edge</li><li>C. It does not trust a request just because it comes from inside the network</li><li>D. It removes the need for identity checks inside the company</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. It does not trust a request just because it comes from inside the network</strong></p>
+          <p>Zero Trust checks every request, wherever it comes from.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/81">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-entra/">2.0 Describe the capabilities of Microsoft Entra</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A company wants cloud sign-ins checked against on-premises AD directly, without storing password hashes in the cloud. Which method fits?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Syncing password hashes</li><li>B. Dynamic group membership</li><li>C. Pass-through authentication</li><li>D. B2B guest invitation</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Pass-through authentication</strong></p>
+          <p>PTA validates passwords against on-premises AD using agents.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/128">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-entra/">2.0 Describe the capabilities of Microsoft Entra</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> What decisions can a Conditional Access policy make?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Delete the user account and remove all its licenses</li><li>B. Encrypt the user&#39;s mailbox and apply retention</li><li>C. Block access, or grant it with requirements</li><li>D. Move the user to a different tenant overnight</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Block access, or grant it with requirements</strong></p>
+          <p>CA blocks or grants access with conditions.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/313">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-security-solutions/">3.0 Describe the capabilities of Microsoft security solutions</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> An analyst wants to use Python and machine learning libraries to explore Sentinel data in depth. What feature supports this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Automation rules for triage</li><li>B. Jupyter notebooks</li><li>C. Watchlists of IPs</li><li>D. Workbooks with fixed charts</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Jupyter notebooks</strong></p>
+          <p>Notebooks let analysts run code against Sentinel data.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/270">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-security-solutions/">3.0 Describe the capabilities of Microsoft security solutions</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Alerts are needed when a Key Vault is accessed from an unusual location or by an unfamiliar app. Which plan provides this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. DNS protection</li><li>B. Defender for Office 365 Plan 2</li><li>C. Defender for SQL servers</li><li>D. Defender for Key Vault</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Defender for Key Vault</strong></p>
+          <p>It detects unusual and potentially harmful access to vaults.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/463">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-compliance-solutions/">4.0 Describe the capabilities of Microsoft compliance solutions</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A company lets users lower a label from Confidential to General but wants a reason recorded each time. Which label policy setting fits this requirement?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Blocking every label change by users</li><li>B. Require a reason to lower a label</li><li>C. Encrypting the General label</li><li>D. A retention label marked as a record</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Require a reason to lower a label</strong></p>
+          <p>A label policy can require users to give a reason before lowering a label or removing it.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/484">
+        <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-compliance-solutions/">4.0 Describe the capabilities of Microsoft compliance solutions</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A regulated company needs audit records kept longer than the Audit (Standard) default to support investigations. What does Audit (Premium) add for this need?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Longer retention, up to ten years</li><li>B. Shorter retention to save storage</li><li>C. Retention controlled by sensitivity labels</li><li>D. Retention only for admin sign-ins</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Longer retention, up to ten years</strong></p>
+          <p>Audit (Premium) keeps certain audit records for one year by default and supports up to ten years with an add-on license.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/microsoft-sc-900/security-compliance-identity-concepts/"><strong>1.0 Describe the concepts of security, compliance, and identity</strong>, 60 questions (12% of exam)</a></li>
@@ -368,6 +721,47 @@
           <li><a href="/microsoft-sc-900/microsoft-security-solutions/"><strong>3.0 Describe the capabilities of Microsoft security solutions</strong>, 190 questions (38% of exam)</a></li>
           <li><a href="/microsoft-sc-900/microsoft-compliance-solutions/"><strong>4.0 Describe the capabilities of Microsoft compliance solutions</strong>, 110 questions (22% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">SC-900</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">MFA</dt><dd>Multifactor authentication</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single sign-on</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-based access control</dd></div>
+        <div><dt translate="no">PIM</dt><dd>Privileged Identity Management</dd></div>
+        <div><dt translate="no">SSPR</dt><dd>Self-service password reset</dd></div>
+        <div><dt translate="no">GRC</dt><dd>Governance, risk, and compliance</dd></div>
+        <div><dt translate="no">AD DS</dt><dd>Active Directory Domain Services</dd></div>
+        <div><dt translate="no">IdP</dt><dd>Identity provider</dd></div>
+        <div><dt translate="no">FIDO2</dt><dd>Fast Identity Online 2 passwordless standard</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed denial of service</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web application firewall</dd></div>
+        <div><dt translate="no">NSG</dt><dd>Network security group</dd></div>
+        <div><dt translate="no">VNet</dt><dd>Azure virtual network</dd></div>
+        <div><dt translate="no">CSPM</dt><dd>Cloud security posture management</dd></div>
+        <div><dt translate="no">CWPP</dt><dd>Cloud workload protection platform</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security information and event management</dd></div>
+        <div><dt translate="no">SOAR</dt><dd>Security orchestration, automation, and response</dd></div>
+        <div><dt translate="no">XDR</dt><dd>Extended detection and response</dd></div>
+        <div><dt translate="no">EDR</dt><dd>Endpoint detection and response</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data loss prevention</dd></div>
+        <div><dt translate="no">STP</dt><dd>Service Trust Portal</dd></div>
+        <div><dt translate="no">SIT</dt><dd>Sensitive information type</dd></div>
+        <div><dt translate="no">KQL</dt><dd>Kusto Query Language</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">SC-900</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Security and Compliance Concepts</dt><dd>Shared responsibility, defense in depth, Zero Trust, encryption and hashing, and governance, risk, and compliance</dd></div>
+        <div><dt>Identity Concepts</dt><dd>Identity as the primary perimeter, authentication, authorization, identity providers, directory services, and federation</dd></div>
+        <div><dt>Microsoft Entra ID</dt><dd>Identity types, workload identities, hybrid identity, authentication methods, MFA, and password protection</dd></div>
+        <div><dt>Access Management</dt><dd>Conditional Access, Microsoft Entra roles, and role-based access control</dd></div>
+        <div><dt>Identity Protection and Governance</dt><dd>Microsoft Entra ID Governance, access reviews, Privileged Identity Management, and ID Protection</dd></div>
+        <div><dt>Azure Infrastructure Security</dt><dd>DDoS Protection, Azure Firewall, WAF, VNet segmentation, NSGs, Azure Bastion, and Key Vault</dd></div>
+        <div><dt>Microsoft Defender for Cloud</dt><dd>Cloud security posture management, policies, security standards, recommendations, and workload protection</dd></div>
+        <div><dt>Microsoft Sentinel</dt><dd>SIEM and SOAR, threat detection, investigation, and automated response</dd></div>
+        <div><dt>Microsoft Defender XDR</dt><dd>Defender for Office 365, Endpoint, Cloud Apps, Identity, Vulnerability Management, Threat Intelligence, and the Defender portal</dd></div>
+        <div><dt>Microsoft Purview Compliance</dt><dd>Service Trust Portal, privacy principles, Compliance Manager, and compliance score</dd></div>
+        <div><dt>Information Protection and Governance</dt><dd>Data classification, Content explorer, Activity explorer, sensitivity labels, DLP, retention, and records management</dd></div>
+        <div><dt>Risk, eDiscovery, and Audit</dt><dd>Insider Risk Management, eDiscovery, and Microsoft Purview Audit</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fsc900-azure%2F" rel="nofollow sponsored">Top-rated SC-900 course on Udemy</a></li>
@@ -376,7 +770,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Microsoft Security, Compliance, and Identity Fundamentals practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published SC-900 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">SC-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -414,7 +808,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">SC-900 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">SC-900</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is the SC-900 exam?</h3>
           <p>SC-900 is the exam for Microsoft Certified: Security, Compliance, and Identity Fundamentals. It checks that you understand basic security, compliance, and identity concepts and the Microsoft services that deliver them, such as Entra, Defender, Sentinel, and Purview.</p>
@@ -446,19 +840,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

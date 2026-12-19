@@ -2,8 +2,9 @@
 import { renderQuestion } from '../../components/question/renderQuestion.js';
 import { renderExplanation } from '../../components/explanation/renderExplanation.js';
 
-export function showPendingExplanation(question, chosen, onNext) {
-  renderQuestion(question, () => {}); // render buttons but block new answers
+// order: the choice order the question was shown in (practice), so a reload looks the same.
+export function showPendingExplanation(question, chosen, onNext, order) {
+  renderQuestion(question, () => {}, undefined, order); // render buttons but block new answers
 
   document.querySelectorAll('.answer-btn').forEach(btn => {
     btn.disabled = true;
@@ -11,5 +12,5 @@ export function showPendingExplanation(question, chosen, onNext) {
     else if (btn.dataset.id === chosen) btn.classList.add('wrong');
   });
 
-  renderExplanation(question, onNext);
+  renderExplanation(question, onNext, order);
 }

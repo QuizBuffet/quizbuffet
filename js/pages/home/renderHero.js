@@ -2,6 +2,8 @@
 // Absorbs the random-domain button as a secondary action and the search input.
 import { certifications } from '../../data/certifications/index.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
+import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
+import { rankCerts } from '../../utils/search/rankCerts.js';
 
 export function renderHero(comingSoon, onSearch) {
   const el = document.getElementById('hero');
@@ -48,10 +50,12 @@ export function renderHero(comingSoon, onSearch) {
   if (input) input.addEventListener('input', e => onSearch(e.target.value));
   if (form)  form.addEventListener('submit', e => {
     e.preventDefault();
-    // Find the first visible cert card in the list and follow its link
+    // Open the best match (same ranking as the quick-search pill), else the first card shown.
+    const best = input && rankCerts([...certifications, ...EXTRA_EXAMS], input.value)[0];
     const firstCard = document.querySelector('#cert-list .cert-card[data-cert-item]');
-    if (firstCard && firstCard.href) {
-      history.pushState({}, '', new URL(firstCard.href).pathname);
+    const path = best ? (best.href || `/${best.slug}/`) : firstCard && firstCard.href && new URL(firstCard.href).pathname;
+    if (path) {
+      history.pushState({}, '', path);
       window.dispatchEvent(new Event('popstate'));
     }
   });

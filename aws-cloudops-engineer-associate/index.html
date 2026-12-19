@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -249,6 +249,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-cloudops-engineer-associate/#sample-questions",
+      "name": "SOA-C03 Sample Questions",
+      "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified CloudOps Engineer Associate"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A manager needs a dashboard that explains runbook links and shows live metrics. Which combination is appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only CloudTrail lookup events"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only AWS Cost Explorer forecasts"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only VPC route table entries"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Text widgets for runbook context and metric widgets for live CloudWatch data",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CloudWatch dashboards is best addressed by Text widgets for runbook context and metric widgets for live CloudWatch data, because it matches the operational requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An EC2 fleet is consistently underutilized, and tags identify the application owner. Which tool helps recommend better instance sizes?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "AWS Secrets Manager"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Amazon Route 53 Resolver"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "AWS Backup Audit Manager reports"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "AWS Compute Optimizer",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "compute performance optimization is best addressed by AWS Compute Optimizer, because it matches the operational requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company wants DNS failover based on the health of an ALB endpoint. Which Route 53 configuration is suitable?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A private hosted zone without health evaluation"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "An S3 access point alias"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A VPC endpoint policy"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An alias record with Evaluate Target Health or an associated health check, depending on the routing design",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "ELB and Route 53 health checks is best addressed by An alias record with Evaluate Target Health or an associated health check, depending on the routing design, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An ElastiCache cluster is experiencing node memory pressure and evictions. What should be considered?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Disable all CloudWatch alarms"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Increase Route 53 DNS TTL for the database endpoint"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Create an S3 access point"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Scale the cache nodes, adjust TTLs, or review the eviction policy",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "caching for dynamic scalability is best addressed by Scale the cache nodes, adjust TTLs, or review the eviction policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A CloudOps engineer wants Terraform to manage AWS resources using least privilege. What should be created?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "An unrestricted administrator user for every deployment"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "An S3 public bucket for all credentials"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A CloudFront key group for IAM actions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An IAM role or credentials with only the permissions required for the managed resources",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "third-party deployment automation tools is best addressed by An IAM role or credentials with only the permissions required for the managed resources, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A CloudTrail event for security group changes should trigger a Systems Manager Automation runbook. What should be created?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "An S3 multipart upload rule"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "An RDS parameter group"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A CloudFront response headers policy for the runbook"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "event-driven automation is best addressed by An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An organization wants to deny use of unapproved services in a child account even if an administrator in that account allows them. What should be configured?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A security group egress rule only"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "An S3 Lifecycle policy"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "An ALB listener rule on the child account"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A service control policy",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A service control policy is the standard AWS answer. It addresses Secure multi-account strategies cleanly here."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team wants to split 10% of DNS responses to a new endpoint for testing. Which routing policy should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "MX routing policy"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "CAA routing policy"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Private-only delegation policy"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Weighted routing policy",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A team wants to split 10% of DNS responses to a new endpoint for testing. Weighted routing distributes DNS responses according to assigned weights, enabling controlled percentage-based traffic shifts. This is the correct answer."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -364,8 +635,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified CloudOps Engineer Associate</nav>
-      <h1>AWS CloudOps Engineer Associate Practice Test and Practice Exam Questions (SOA-C03)</h1>
-      <p>Free AWS CloudOps Engineer Associate practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real SOA-C03 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS CloudOps Engineer Associate Practice Test and Practice Exam Questions (<span translate="no">SOA-C03</span>)</h1>
+      <p>Free AWS CloudOps Engineer Associate practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">SOA-C03</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified CloudOps Engineer Associate (SOA-C03) validates the ability to deploy, manage, and operate workloads on AWS. It covers monitoring and logging, performance optimization, reliability and business continuity, deployment and automation, security and compliance, and networking and content delivery, including hands-on use of CloudWatch, CloudFormation, Systems Manager, IAM, VPC, and the AWS CLI.</p>
       <p><em>65 questions (50 scored + 15 unscored) · 130 minutes · Multiple-choice and multiple-response · Pass score 720/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -383,6 +654,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">SOA-C03 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/32">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/">1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A manager needs a dashboard that explains runbook links and shows live metrics. Which combination is appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>D. Text widgets for runbook context and metric widgets for live CloudWatch data</li><li>A. Only CloudTrail lookup events</li><li>B. Only AWS Cost Explorer forecasts</li><li>C. Only VPC route table entries</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Text widgets for runbook context and metric widgets for live CloudWatch data</strong></p>
+          <p>CloudWatch dashboards is best addressed by Text widgets for runbook context and metric widgets for live CloudWatch data, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/64">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/">1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> An EC2 fleet is consistently underutilized, and tags identify the application owner. Which tool helps recommend better instance sizes?</p>
+        
+        <ul class="seo-cq-choices"><li>A. AWS Compute Optimizer</li><li>B. AWS Secrets Manager</li><li>C. Amazon Route 53 Resolver</li><li>D. AWS Backup Audit Manager reports</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. AWS Compute Optimizer</strong></p>
+          <p>compute performance optimization is best addressed by AWS Compute Optimizer, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A company wants DNS failover based on the health of an ALB endpoint. Which Route 53 configuration is suitable?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An alias record with Evaluate Target Health or an associated health check, depending on the routing design</li><li>B. A private hosted zone without health evaluation</li><li>C. An S3 access point alias</li><li>D. A VPC endpoint policy</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An alias record with Evaluate Target Health or an associated health check, depending on the routing design</strong></p>
+          <p>ELB and Route 53 health checks is best addressed by An alias record with Evaluate Target Health or an associated health check, depending on the routing design, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> An ElastiCache cluster is experiencing node memory pressure and evictions. What should be considered?</p>
+        
+        <ul class="seo-cq-choices"><li>B. Scale the cache nodes, adjust TTLs, or review the eviction policy</li><li>A. Disable all CloudWatch alarms</li><li>C. Increase Route 53 DNS TTL for the database endpoint</li><li>D. Create an S3 access point</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Scale the cache nodes, adjust TTLs, or review the eviction policy</strong></p>
+          <p>caching for dynamic scalability is best addressed by Scale the cache nodes, adjust TTLs, or review the eviction policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/295">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A CloudOps engineer wants Terraform to manage AWS resources using least privilege. What should be created?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An IAM role or credentials with only the permissions required for the managed resources</li><li>B. An unrestricted administrator user for every deployment</li><li>C. An S3 public bucket for all credentials</li><li>D. A CloudFront key group for IAM actions</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An IAM role or credentials with only the permissions required for the managed resources</strong></p>
+          <p>third-party deployment automation tools is best addressed by An IAM role or credentials with only the permissions required for the managed resources, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/320">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A CloudTrail event for security group changes should trigger a Systems Manager Automation runbook. What should be created?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation</li><li>B. An S3 multipart upload rule</li><li>C. An RDS parameter group</li><li>D. A CloudFront response headers policy for the runbook</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation</strong></p>
+          <p>event-driven automation is best addressed by An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/349">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/security-and-compliance/">4.0 Security and Compliance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> An organization wants to deny use of unapproved services in a child account even if an administrator in that account allows them. What should be configured?</p>
+        
+        <ul class="seo-cq-choices"><li>C. A service control policy</li><li>A. A security group egress rule only</li><li>B. An S3 Lifecycle policy</li><li>D. An ALB listener rule on the child account</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A service control policy</strong></p>
+          <p>A service control policy is the standard AWS answer. It addresses Secure multi-account strategies cleanly here.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/452">
+        <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/networking-and-content-delivery/">5.0 Networking and Content Delivery</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A team wants to split 10% of DNS responses to a new endpoint for testing. Which routing policy should be used?</p>
+        
+        <ul class="seo-cq-choices"><li>A. MX routing policy</li><li>B. Weighted routing policy</li><li>C. CAA routing policy</li><li>D. Private-only delegation policy</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Weighted routing policy</strong></p>
+          <p>A team wants to split 10% of DNS responses to a new endpoint for testing. Weighted routing distributes DNS responses according to assigned weights, enabling controlled percentage-based traffic shifts. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/"><strong>1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</strong>, 110 questions (22% of exam)</a></li>
@@ -391,6 +744,186 @@
           <li><a href="/aws-cloudops-engineer-associate/security-and-compliance/"><strong>4.0 Security and Compliance</strong>, 80 questions (16% of exam)</a></li>
           <li><a href="/aws-cloudops-engineer-associate/networking-and-content-delivery/"><strong>5.0 Networking and Content Delivery</strong>, 90 questions (18% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">SOA-C03</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ASG</dt><dd>Auto Scaling Group</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">CDK</dt><dd>Cloud Development Kit</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration / Continuous Delivery</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command Line Interface</dd></div>
+        <div><dt translate="no">CMK</dt><dd>Customer Master Key</dd></div>
+        <div><dt translate="no">CNAME</dt><dd>Canonical Name (DNS record)</dd></div>
+        <div><dt translate="no">DAX</dt><dd>DynamoDB Accelerator</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">DR</dt><dd>Disaster Recovery</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECR</dt><dd>Elastic Container Registry</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Elastic File System</dd></div>
+        <div><dt translate="no">EIP</dt><dd>Elastic IP</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">ENI</dt><dd>Elastic Network Interface</dd></div>
+        <div><dt translate="no">FSx</dt><dd>File System X (Amazon FSx)</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IGW</dt><dd>Internet Gateway</dd></div>
+        <div><dt translate="no">IPAM</dt><dd>IP Address Manager</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">NACL</dt><dd>Network Access Control List</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">OU</dt><dd>Organizational Unit</dd></div>
+        <div><dt translate="no">PrivateLink</dt><dd>AWS PrivateLink (private VPC endpoints)</dd></div>
+        <div><dt translate="no">RAM</dt><dd>Resource Access Manager</dd></div>
+        <div><dt translate="no">RDS</dt><dd>Relational Database Service</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">S3</dt><dd>Simple Storage Service</dd></div>
+        <div><dt translate="no">SCP</dt><dd>Service Control Policy</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SES</dt><dd>Simple Email Service</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSM</dt><dd>Systems Manager</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TGW</dt><dd>Transit Gateway</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time to Live</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">SOA-C03</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, dashboards, and alarms for AWS resources</dd></div>
+        <div><dt>Amazon CloudWatch Logs</dt><dd>Centralized log collection, search, and retention</dd></div>
+        <div><dt>Amazon CloudWatch Synthetics</dt><dd>Synthetic canary tests for endpoints and APIs</dd></div>
+        <div><dt>CloudWatch agent</dt><dd>Collects custom metrics and OS-level logs from EC2, ECS, and EKS</dd></div>
+        <div><dt>CloudWatch alarms</dt><dd>Trigger actions when metrics cross thresholds</dd></div>
+        <div><dt>CloudWatch composite alarms</dt><dd>Combine multiple alarms into a single state to reduce noise</dd></div>
+        <div><dt>CloudWatch dashboards</dt><dd>Customizable, shareable views of metrics and alarms across accounts and Regions</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Audit log of AWS API activity for governance and security</dd></div>
+        <div><dt>AWS X-Ray</dt><dd>Distributed tracing for application performance debugging</dd></div>
+        <div><dt>Amazon Managed Grafana</dt><dd>Fully managed Grafana for metrics dashboards</dd></div>
+        <div><dt>Amazon Managed Service for Prometheus</dt><dd>Managed Prometheus-compatible metrics for containerized workloads</dd></div>
+        <div><dt>AWS User Notifications</dt><dd>Centralized place to manage AWS service notifications across channels</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Serverless event bus that routes, enriches, and delivers events</dd></div>
+        <div><dt>Amazon SNS</dt><dd>Pub/sub messaging and notifications</dd></div>
+        <div><dt>Amazon SQS</dt><dd>Fully managed message queue for decoupled microservices</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Serverless workflow orchestration with visual state machines</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Resizable virtual machine compute</dd></div>
+        <div><dt>Amazon EC2 Image Builder</dt><dd>Automated AMI and container image build pipelines</dd></div>
+        <div><dt>EC2 placement groups</dt><dd>Control instance placement for low-latency, throughput, or availability needs</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute for short-running, event-driven code</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private Docker container registry</dd></div>
+        <div><dt>Amazon ECS</dt><dd>Managed container orchestration</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes service</dd></div>
+        <div><dt>AWS Auto Scaling</dt><dd>Automatically scale resources to maintain steady performance</dd></div>
+        <div><dt>AWS Compute Optimizer</dt><dd>Right-size and optimize EC2, EBS, Lambda, and ECS resources</dd></div>
+        <div><dt>Amazon S3</dt><dd>Object storage with virtually unlimited capacity</dd></div>
+        <div><dt>Amazon S3 Lifecycle policies</dt><dd>Automate object transitions and expiration for cost control</dd></div>
+        <div><dt>S3 Transfer Acceleration</dt><dd>Faster long-distance uploads via CloudFront edge locations</dd></div>
+        <div><dt>S3 multipart upload</dt><dd>Uploads of large objects in parallel parts for speed and resilience</dd></div>
+        <div><dt>Amazon EBS</dt><dd>Block storage volumes for EC2 instances</dd></div>
+        <div><dt>Amazon EFS</dt><dd>Managed elastic file system shared across compute</dd></div>
+        <div><dt>EFS Lifecycle policies</dt><dd>Automatically move infrequent files to lower-cost storage classes</dd></div>
+        <div><dt>Amazon FSx</dt><dd>Managed third-party file systems (Windows, Lustre, NetApp ONTAP, OpenZFS)</dd></div>
+        <div><dt>AWS Storage Gateway</dt><dd>Hybrid cloud storage that integrates on-premises with AWS</dd></div>
+        <div><dt>AWS Backup</dt><dd>Centralized, policy-driven backup across AWS services</dd></div>
+        <div><dt>AWS DataSync</dt><dd>Automated, accelerated data transfer to and from AWS</dd></div>
+        <div><dt>Amazon RDS</dt><dd>Managed relational database service</dd></div>
+        <div><dt>Amazon RDS Performance Insights</dt><dd>Database performance tuning with load and wait analysis</dd></div>
+        <div><dt>Amazon RDS Proxy</dt><dd>Connection pooling and failover proxy for RDS</dd></div>
+        <div><dt>Amazon Aurora</dt><dd>High-performance MySQL/PostgreSQL-compatible managed database</dd></div>
+        <div><dt>Amazon Aurora Serverless v2</dt><dd>On-demand, auto-scaling Aurora with per-second pricing</dd></div>
+        <div><dt>Amazon DynamoDB</dt><dd>Managed key-value and document NoSQL database</dd></div>
+        <div><dt>Amazon DynamoDB Accelerator (DAX)</dt><dd>In-memory cache for DynamoDB with microsecond latency</dd></div>
+        <div><dt>Amazon ElastiCache</dt><dd>Managed Redis or Memcached in-memory cache</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network in AWS</dd></div>
+        <div><dt>VPC subnets</dt><dd>Range of IP addresses inside a VPC, can be public or private</dd></div>
+        <div><dt>VPC route tables</dt><dd>Rules that control where network traffic in a VPC is directed</dd></div>
+        <div><dt>Network ACLs</dt><dd>Stateless subnet-level firewall rules</dd></div>
+        <div><dt>Security groups</dt><dd>Stateful instance-level firewall for inbound/outbound traffic</dd></div>
+        <div><dt>Internet gateways</dt><dd>Provide public internet access to VPC resources</dd></div>
+        <div><dt>NAT gateways</dt><dd>Allow private subnets to reach the internet without exposing them</dd></div>
+        <div><dt>Egress-only internet gateways</dt><dd>IPv6-only outbound internet access for private subnets</dd></div>
+        <div><dt>Elastic IP addresses</dt><dd>Static public IPv4 addresses associated with AWS resources</dd></div>
+        <div><dt>VPC Endpoints</dt><dd>Private connectivity to AWS services without crossing the internet</dd></div>
+        <div><dt>VPC Flow Logs</dt><dd>Capture IP traffic information for VPC network interfaces</dd></div>
+        <div><dt>VPC peering</dt><dd>Direct network connection between two VPCs</dd></div>
+        <div><dt>VPC Reachability Analyzer</dt><dd>Static analysis tool that diagnoses connectivity between resources</dd></div>
+        <div><dt>Amazon VPC IP Address Manager (IPAM)</dt><dd>Plan, track, and monitor IP addresses for AWS workloads</dd></div>
+        <div><dt>AWS Transit Gateway</dt><dd>Hub that connects VPCs and on-premises networks</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS services and SaaS via interface endpoints</dd></div>
+        <div><dt>AWS Site-to-Site VPN</dt><dd>Encrypted connection between AWS and on-premises network</dd></div>
+        <div><dt>AWS Client VPN</dt><dd>Managed remote-access VPN for users to AWS or on-premises</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>Highly available DNS web service with traffic routing policies</dd></div>
+        <div><dt>Amazon Route 53 Resolver</dt><dd>Recursive DNS resolution for VPCs and hybrid networks</dd></div>
+        <div><dt>Amazon Route 53 Resolver DNS Firewall</dt><dd>Filter outbound DNS queries to block malicious domains</dd></div>
+        <div><dt>Route 53 health checks</dt><dd>Monitor endpoint health and trigger DNS failover</dd></div>
+        <div><dt>Route 53 routing policies</dt><dd>Simple, weighted, latency, geolocation, failover, and multi-value answer routing</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global content delivery network for low-latency delivery</dd></div>
+        <div><dt>AWS Global Accelerator</dt><dd>Improve global application availability and performance via Anycast IPs</dd></div>
+        <div><dt>Elastic Load Balancing</dt><dd>Distribute incoming traffic across application targets</dd></div>
+        <div><dt>Amazon Application Recovery Controller</dt><dd>Coordinated regional failover and routing controls for multi-Region apps</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for AWS resources</dd></div>
+        <div><dt>IAM Identity Center</dt><dd>Centralized SSO across AWS accounts and applications</dd></div>
+        <div><dt>IAM Access Analyzer</dt><dd>Identify unintended public or cross-account resource access</dd></div>
+        <div><dt>IAM policy simulator</dt><dd>Test and troubleshoot IAM permissions before applying them</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed key management for encryption at rest</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision, manage, and renew TLS certificates</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Securely store and rotate credentials and API keys</dd></div>
+        <div><dt>AWS Security Hub</dt><dd>Aggregate, organize, and prioritize security findings</dd></div>
+        <div><dt>Amazon GuardDuty</dt><dd>Continuous threat detection across AWS accounts and workloads</dd></div>
+        <div><dt>Amazon Inspector</dt><dd>Automated vulnerability scanning for EC2, ECR images, and Lambda</dd></div>
+        <div><dt>Amazon Macie</dt><dd>Discover and protect sensitive data in S3 with ML</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall against common exploits and bots</dd></div>
+        <div><dt>AWS Shield</dt><dd>DDoS protection for AWS workloads</dd></div>
+        <div><dt>AWS Network Firewall</dt><dd>Stateful, managed network firewall for VPCs</dd></div>
+        <div><dt>AWS Config</dt><dd>Track resource configuration changes and assess compliance</dd></div>
+        <div><dt>AWS Trusted Advisor</dt><dd>Best-practice checks for cost, security, fault tolerance, and performance</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operational hub for managing AWS resources at scale</dd></div>
+        <div><dt>Systems Manager Automation</dt><dd>Predefined and custom runbooks to automate operational tasks</dd></div>
+        <div><dt>Systems Manager Parameter Store</dt><dd>Hierarchical secure storage for configuration data and secrets</dd></div>
+        <div><dt>Systems Manager Patch Manager</dt><dd>Automate OS and application patching across instances</dd></div>
+        <div><dt>Systems Manager Run Command</dt><dd>Run commands or scripts on managed instances at scale</dd></div>
+        <div><dt>Systems Manager Session Manager</dt><dd>Browser-based shell access without bastion hosts or open inbound ports</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>CloudFormation StackSets</dt><dd>Deploy and manage stacks across multiple accounts and Regions</dd></div>
+        <div><dt>AWS CDK</dt><dd>Infrastructure as code using familiar programming languages</dd></div>
+        <div><dt>AWS Control Tower</dt><dd>Set up and govern a multi-account AWS environment</dd></div>
+        <div><dt>AWS Organizations</dt><dd>Centrally manage policies and billing across many AWS accounts</dd></div>
+        <div><dt>Service control policies (SCPs)</dt><dd>Organization-wide guardrails that limit account permissions</dd></div>
+        <div><dt>AWS Resource Access Manager (RAM)</dt><dd>Securely share resources across AWS accounts</dd></div>
+        <div><dt>AWS Service Catalog</dt><dd>Manage approved IT service portfolios for organizations</dd></div>
+        <div><dt>AWS Cost Explorer</dt><dd>Visualize and analyze AWS cost and usage</dd></div>
+        <div><dt>AWS Cost and Usage Reports</dt><dd>Most comprehensive set of AWS cost and usage data</dd></div>
+        <div><dt>AWS Savings Plans</dt><dd>Flexible commitment-based pricing for compute usage</dd></div>
+        <div><dt>Amazon Athena</dt><dd>Serverless SQL query engine for data in S3 (used for log analysis)</dd></div>
+        <div><dt>Amazon Data Firehose</dt><dd>Stream loading service for delivering data to S3, Redshift, and others</dd></div>
+        <div><dt>Amazon SES</dt><dd>Managed email-sending service for transactional and marketing email</dd></div>
+        <div><dt>Multi-AZ deployment</dt><dd>Spread resources across Availability Zones for fault tolerance</dd></div>
+        <div><dt>Multi-Region deployment</dt><dd>Spread resources across Regions for disaster recovery and latency</dd></div>
+        <div><dt>Recovery Time Objective (RTO)</dt><dd>Maximum acceptable downtime after a disruption</dd></div>
+        <div><dt>Recovery Point Objective (RPO)</dt><dd>Maximum acceptable data loss measured in time</dd></div>
+        <div><dt>Backup and restore strategy</dt><dd>Lowest-cost DR pattern; restore from backups when disaster strikes</dd></div>
+        <div><dt>Pilot light strategy</dt><dd>Minimal critical workload kept warm in DR Region</dd></div>
+        <div><dt>Warm standby strategy</dt><dd>Scaled-down but fully functional copy in DR Region</dd></div>
+        <div><dt>Active-active strategy</dt><dd>Live, load-balanced traffic across multiple Regions</dd></div>
+        <div><dt>Point-in-time restore</dt><dd>Restore a database to a specific timestamp within retention window</dd></div>
+        <div><dt>S3 Versioning</dt><dd>Keep multiple variants of objects to recover from accidental overwrites</dd></div>
+        <div><dt>AWS Well-Architected Framework</dt><dd>Best-practice pillars: operational excellence, security, reliability, performance, cost, sustainability</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-certified-cloudops-associate%2F" rel="nofollow sponsored">Top-rated SOA-C03 course on Udemy</a></li>
@@ -399,7 +932,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified CloudOps Engineer Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published SOA-C03 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -437,7 +970,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">SOA-C03 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">SOA-C03</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the SOA-C03 exam?</h3>
           <p>65 questions total (50 scored, 15 unscored), multiple-choice and multiple-response, in 130 minutes.</p>
@@ -473,19 +1006,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/six-sigma-yellow-belt/#sample-questions",
+      "name": "CSSYB Sample Questions",
+      "url": "https://quizbuffet.com/six-sigma-yellow-belt/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Six Sigma Yellow Belt"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A process makes 2,000 units with 5 opportunities for a defect in each unit, and a team finds 40 defects in total. DPMO is defects divided by total opportunities, times 1,000,000. What is the DPMO?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "20,000, since dividing 40 by the 2,000 units and not the opportunities gives 0.02 before scaling"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "800, since the 5 opportunities are applied twice, which makes the divisor 50,000"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "0.004, since leaving out the multiplication by 1,000,000 gives the rate as a fraction"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "4,000, since 40 divided by 10,000 opportunities, times 1,000,000, gives 4,000",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Opportunities are 2,000 times 5 = 10,000, and 40 divided by 10,000 is 0.004, which times 1,000,000 is 4,000."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A four-step process has first pass yields of 0.98, 0.95, 0.90, and 0.85 in steps one to four. The rolled throughput yield (RTY) is the product of the step first pass yields. What is the RTY?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "0.920, since averaging the four yields treats them as if they were added"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "0.838, since leaving out the last step yield stops the product at 0.98 times 0.95 times 0.90"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "0.850, since the yield of the last step alone is taken as the yield of the process"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "0.712, since 0.98 times 0.95 times 0.90 times 0.85 gives the product of the step yields",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "0.98 times 0.95 = 0.931, times 0.90 = 0.8379, and times 0.85 = 0.7122, which rounds to 0.712."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team is building a communication plan for its project. A Yellow Belt is asked what the plan should state for each audience. Which set of items belongs in the plan?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The root causes, the data collected, the tests used, and the results of the analysis"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The goals, the scope, the baseline, and the problem statement for the project"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The tasks, the durations, the predecessors, and the finish dates of the project"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "The audience, the message, the method, the timing, and the person responsible",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A communication plan states who gets which message, by what method, when, and from whom."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team interviews a customer about a late order. It wants the customer to describe what happened in detail. Which question is best?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Was your order late when it reached you, or did it arrive on time"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Wouldn't you say that the delay was caused by our drivers on the road"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "On a scale from 1 to 5, how upset were you about the long delay"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Can you walk me through what happened from the time you placed the order",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "An open question draws out a description in the customer's own words."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A trainer explains the two parts of a gauge R&R study. One part is reproducibility. What does reproducibility describe?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The spread of repeated readings that one inspector gets on one part with one gauge"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The average gap between the readings and the reference value of the part"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The drift of the readings on a master part over many weeks of regular use"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The differences between the averages of the operators who measure the same parts",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Reproducibility is the variation between operators who measure the same parts."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team draws a process map from the written procedure and then walks the floor. It finds that operators skip two steps and add a check that is not in the procedure. Which map should the team use to look for causes?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The map from the written procedure, since an approved document is the correct basis"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The written map with the added check removed, since that check is not part of the approved process"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Neither map, since a process map cannot show where causes of problems occur in the work"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "The map of what is done on the floor, since the real process may differ from the written one",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Causes come from the process as it really runs, which here differs from the procedure."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A control chart is stable for weeks, then the mean jumps up on the day that a new supplier lot is first used. The points stay at the new level afterwards. What is the best response?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Redesign the whole process, since a shift shows that the system itself is faulty"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Wait for the points to return, since a shift in the mean will correct itself by chance"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Widen the control limits to include the new points, since the process is in control"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Investigate what changed with the new lot, since a sudden shift points to a special cause",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A sudden shift tied to a specific change signals a special cause that can be found."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "On an R chart, each point is the range of a subgroup, which is the largest reading minus the smallest reading. A team asks what the R chart shows. What is the best answer?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Where the average of each subgroup lies against the target"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The count of defective units in each subgroup over time"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The cost of the readings that fall outside the specification"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "How much the readings vary within each subgroup over time",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The range of each subgroup shows the variation inside the subgroup."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -368,7 +639,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Six Sigma Yellow Belt</nav>
       <h1>Six Sigma Yellow Belt (CSSYB) Practice Test and Practice Exam Questions</h1>
-      <p>Free Six Sigma Yellow Belt (CSSYB) practice test with <strong>400+ exam-style questions</strong> across 5 domains, organized like the real CSSYB exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Six Sigma Yellow Belt (CSSYB) practice test with <strong>400+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">CSSYB</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The ASQ Certified Six Sigma Yellow Belt (CSSYB) validates foundational knowledge of Six Sigma for team members who support improvement projects, and for leaders who need an overview of DMAIC (Define, Measure, Analyze, Improve, Control). The exam follows the 2022 ASQ Body of Knowledge: Six Sigma and lean principles, roles and team basics, the seven basic quality tools and Six Sigma metrics (DPU, DPMO, RTY, COPQ), voice of the customer, SIPOC and project charters, basic statistics and data collection, measurement system analysis, FMEA and root cause analysis, corrective and preventive action, kaizen and PDCA, and control plans, control charts, and standard work.</p>
       <p><em>90 questions (80 scored) · 2 hours 18 minutes · Open book, multiple-choice · Pass score 550/750</em></p>
       <h2>Exam at a Glance</h2>
@@ -386,6 +657,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.asq.org/cert/six-sigma-yellow-belt" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">CSSYB Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/six-sigma-fundamentals/49">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/six-sigma-fundamentals/">1.0 Six Sigma Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A process makes 2,000 units with 5 opportunities for a defect in each unit, and a team finds 40 defects in total. DPMO is defects divided by total opportunities, times 1,000,000. What is the DPMO?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 20,000, since dividing 40 by the 2,000 units and not the opportunities gives 0.02 before scaling</li><li>B. 4,000, since 40 divided by 10,000 opportunities, times 1,000,000, gives 4,000</li><li>C. 800, since the 5 opportunities are applied twice, which makes the divisor 50,000</li><li>D. 0.004, since leaving out the multiplication by 1,000,000 gives the rate as a fraction</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 4,000, since 40 divided by 10,000 opportunities, times 1,000,000, gives 4,000</strong></p>
+          <p>Opportunities are 2,000 times 5 = 10,000, and 40 divided by 10,000 is 0.004, which times 1,000,000 is 4,000.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/six-sigma-fundamentals/75">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/six-sigma-fundamentals/">1.0 Six Sigma Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A four-step process has first pass yields of 0.98, 0.95, 0.90, and 0.85 in steps one to four. The rolled throughput yield (RTY) is the product of the step first pass yields. What is the RTY?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 0.920, since averaging the four yields treats them as if they were added</li><li>B. 0.712, since 0.98 times 0.95 times 0.90 times 0.85 gives the product of the step yields</li><li>C. 0.838, since leaving out the last step yield stops the product at 0.98 times 0.95 times 0.90</li><li>D. 0.850, since the yield of the last step alone is taken as the yield of the process</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 0.712, since 0.98 times 0.95 times 0.90 times 0.85 gives the product of the step yields</strong></p>
+          <p>0.98 times 0.95 = 0.931, times 0.90 = 0.8379, and times 0.85 = 0.7122, which rounds to 0.712.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/define-phase/116">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/define-phase/">2.0 Define Phase</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A team is building a communication plan for its project. A Yellow Belt is asked what the plan should state for each audience. Which set of items belongs in the plan?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The root causes, the data collected, the tests used, and the results of the analysis</li><li>B. The goals, the scope, the baseline, and the problem statement for the project</li><li>C. The tasks, the durations, the predecessors, and the finish dates of the project</li><li>D. The audience, the message, the method, the timing, and the person responsible</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. The audience, the message, the method, the timing, and the person responsible</strong></p>
+          <p>A communication plan states who gets which message, by what method, when, and from whom.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/measure-phase/209">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/measure-phase/">3.0 Measure Phase</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A team interviews a customer about a late order. It wants the customer to describe what happened in detail. Which question is best?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Can you walk me through what happened from the time you placed the order</li><li>B. Was your order late when it reached you, or did it arrive on time</li><li>C. Wouldn&#39;t you say that the delay was caused by our drivers on the road</li><li>D. On a scale from 1 to 5, how upset were you about the long delay</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Can you walk me through what happened from the time you placed the order</strong></p>
+          <p>An open question draws out a description in the customer&#39;s own words.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/measure-phase/242">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/measure-phase/">3.0 Measure Phase</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A trainer explains the two parts of a gauge R&amp;R study. One part is reproducibility. What does reproducibility describe?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The spread of repeated readings that one inspector gets on one part with one gauge</li><li>B. The differences between the averages of the operators who measure the same parts</li><li>C. The average gap between the readings and the reference value of the part</li><li>D. The drift of the readings on a master part over many weeks of regular use</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The differences between the averages of the operators who measure the same parts</strong></p>
+          <p>Reproducibility is the variation between operators who measure the same parts.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/analyze-phase/313">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/analyze-phase/">4.0 Analyze Phase</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A team draws a process map from the written procedure and then walks the floor. It finds that operators skip two steps and add a check that is not in the procedure. Which map should the team use to look for causes?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The map of what is done on the floor, since the real process may differ from the written one</li><li>B. The map from the written procedure, since an approved document is the correct basis</li><li>C. The written map with the added check removed, since that check is not part of the approved process</li><li>D. Neither map, since a process map cannot show where causes of problems occur in the work</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. The map of what is done on the floor, since the real process may differ from the written one</strong></p>
+          <p>Causes come from the process as it really runs, which here differs from the procedure.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/analyze-phase/300">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/analyze-phase/">4.0 Analyze Phase</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A control chart is stable for weeks, then the mean jumps up on the day that a new supplier lot is first used. The points stay at the new level afterwards. What is the best response?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Redesign the whole process, since a shift shows that the system itself is faulty</li><li>B. Wait for the points to return, since a shift in the mean will correct itself by chance</li><li>C. Widen the control limits to include the new points, since the process is in control</li><li>D. Investigate what changed with the new lot, since a sudden shift points to a special cause</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Investigate what changed with the new lot, since a sudden shift points to a special cause</strong></p>
+          <p>A sudden shift tied to a specific change signals a special cause that can be found.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="six-sigma-yellow-belt/improve-and-control-phases/347">
+        <p class="seo-cq-dom"><a href="/six-sigma-yellow-belt/improve-and-control-phases/">5.0 Improve and Control Phases</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> On an R chart, each point is the range of a subgroup, which is the largest reading minus the smallest reading. A team asks what the R chart shows. What is the best answer?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Where the average of each subgroup lies against the target</li><li>B. The count of defective units in each subgroup over time</li><li>C. The cost of the readings that fall outside the specification</li><li>D. How much the readings vary within each subgroup over time</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. How much the readings vary within each subgroup over time</strong></p>
+          <p>The range of each subgroup shows the variation inside the subgroup.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/six-sigma-yellow-belt/six-sigma-fundamentals/"><strong>1.0 Six Sigma Fundamentals</strong>, 100 questions (25% of exam)</a></li>
@@ -394,6 +747,68 @@
           <li><a href="/six-sigma-yellow-belt/analyze-phase/"><strong>4.0 Analyze Phase</strong>, 85 questions (21% of exam)</a></li>
           <li><a href="/six-sigma-yellow-belt/improve-and-control-phases/"><strong>5.0 Improve and Control Phases</strong>, 70 questions (17% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">CSSYB</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">5S</dt><dd>Sort, Set in order, Shine, Standardize, Sustain</dd></div>
+        <div><dt translate="no">8D</dt><dd>Eight Disciplines problem solving</dd></div>
+        <div><dt translate="no">ASQ</dt><dd>American Society for Quality</dd></div>
+        <div><dt translate="no">BB</dt><dd>Black Belt</dd></div>
+        <div><dt translate="no">BoK</dt><dd>Body of Knowledge</dd></div>
+        <div><dt translate="no">COPQ</dt><dd>Cost of Poor Quality</dd></div>
+        <div><dt translate="no">CTQ</dt><dd>Critical to Quality</dd></div>
+        <div><dt translate="no">DMAIC</dt><dd>Define, Measure, Analyze, Improve, Control</dd></div>
+        <div><dt translate="no">DPMO</dt><dd>Defects per Million Opportunities</dd></div>
+        <div><dt translate="no">DPU</dt><dd>Defects per Unit</dd></div>
+        <div><dt translate="no">FMEA</dt><dd>Failure Mode and Effects Analysis</dd></div>
+        <div><dt translate="no">GB</dt><dd>Green Belt</dd></div>
+        <div><dt translate="no">GR&amp;R</dt><dd>Gauge Repeatability and Reproducibility</dd></div>
+        <div><dt translate="no">JIT</dt><dd>Just-in-Time</dd></div>
+        <div><dt translate="no">MBB</dt><dd>Master Black Belt</dd></div>
+        <div><dt translate="no">MSA</dt><dd>Measurement System Analysis</dd></div>
+        <div><dt translate="no">NGT</dt><dd>Nominal Group Technique</dd></div>
+        <div><dt translate="no">PDCA</dt><dd>Plan, Do, Check, Act</dd></div>
+        <div><dt translate="no">RPN</dt><dd>Risk Priority Number</dd></div>
+        <div><dt translate="no">RTY</dt><dd>Rolled Throughput Yield</dd></div>
+        <div><dt translate="no">SIPOC</dt><dd>Suppliers, Inputs, Process, Outputs, Customers</dd></div>
+        <div><dt translate="no">SME</dt><dd>Subject Matter Expert</dd></div>
+        <div><dt translate="no">SOP</dt><dd>Standard Operating Procedure</dd></div>
+        <div><dt translate="no">VOC</dt><dd>Voice of the Customer</dd></div>
+        <div><dt translate="no">VSM</dt><dd>Value Stream Map</dd></div>
+        <div><dt translate="no">WBS</dt><dd>Work Breakdown Structure</dd></div>
+        <div><dt translate="no">YB</dt><dd>Yellow Belt</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">CSSYB</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">DMAIC</dt><dd>Five-phase method for improving an existing process</dd></div>
+        <div><dt>Lean principles</dt><dd>Waste elimination through JIT, poka-yoke, kanban, and VSM</dd></div>
+        <div><dt>Six Sigma roles</dt><dd>Team member, Yellow, Green, and Black Belt, MBB, process owner, champion, sponsor</dd></div>
+        <div><dt>Team stages</dt><dd>Forming, storming, norming, performing, adjourning</dd></div>
+        <div><dt>Multivoting and NGT</dt><dd>Structured ways for a team to narrow and rank ideas</dd></div>
+        <div><dt>Seven basic quality tools</dt><dd>Pareto, cause and effect, flowchart, run chart, check sheet, scatter, histogram</dd></div>
+        <div><dt>DPU, DPMO, RTY, COPQ</dt><dd>Core Six Sigma metrics for defects, yield, and cost</dd></div>
+        <div><dt>VOC to CTQ</dt><dd>Turns customer needs into measurable requirements</dd></div>
+        <div><dt translate="no">SIPOC</dt><dd>High-level map of suppliers, inputs, process, outputs, customers</dd></div>
+        <div><dt>Project charter</dt><dd>Problem statement, scope, baseline data, and goal</dd></div>
+        <div><dt>WBS and Gantt chart</dt><dd>Break down project work and schedule it</dd></div>
+        <div><dt>Tollgate reviews</dt><dd>Phase reviews between DMAIC phases</dd></div>
+        <div><dt>Mean, median, mode</dt><dd>Measures of central tendency</dd></div>
+        <div><dt>Range, variance, standard deviation</dt><dd>Measures of dispersion</dd></div>
+        <div><dt>Data collection plan</dt><dd>Operational definition, source, method, and frequency</dd></div>
+        <div><dt>Accuracy vs. precision</dt><dd>Closeness to the true value vs. closeness of repeat readings</dd></div>
+        <div><dt>Repeatability vs. reproducibility</dt><dd>Same operator variation vs. between operator variation</dd></div>
+        <div><dt>FMEA and RPN</dt><dd>Severity times occurrence times detection to rank risks</dd></div>
+        <div><dt>5 Whys and 8D</dt><dd>Structured root cause analysis methods</dd></div>
+        <div><dt>Corrective vs. preventive action</dt><dd>Fix a problem that happened vs. stop one before it happens</dd></div>
+        <div><dt>Common vs. special cause</dt><dd>Variation built into the process vs. from a specific event</dd></div>
+        <div><dt>Correlation and regression</dt><dd>Relationship between variables and prediction of outcomes</dd></div>
+        <div><dt>Hypothesis testing terms</dt><dd>Null and alternative, Type I and II error, p-value, power</dd></div>
+        <div><dt>Kaizen vs. kaizen blitz</dt><dd>Ongoing small improvements vs. a short focused event</dd></div>
+        <div><dt translate="no">PDCA</dt><dd>Plan, do, check, act improvement cycle</dd></div>
+        <div><dt>Cost-benefit analysis</dt><dd>Weighs the cost of a solution against its benefit</dd></div>
+        <div><dt>Control plan</dt><dd>How the improved process is monitored and sustained</dd></div>
+        <div><dt>X-bar and R chart</dt><dd>Control chart for subgroup averages and ranges</dd></div>
+        <div><dt>Document control and SOPs</dt><dd>Keeps work instructions current and communicated</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCSSYB%2520Six%2520Sigma%2520Yellow%2520Belt" rel="nofollow sponsored">Six Sigma Yellow Belt courses on Udemy</a></li>
@@ -402,7 +817,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Six Sigma Yellow Belt practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published CSSYB objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">CSSYB</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-07">Last updated: December 7, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -440,7 +855,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">CSSYB questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">CSSYB</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the Six Sigma Yellow Belt exam?</h3>
           <p>The ASQ CSSYB exam has 90 multiple-choice questions, of which 80 are scored and 10 are unscored. You get 2 hours and 18 minutes of exam time within a two-and-a-half-hour appointment.</p>
@@ -480,19 +895,19 @@
           <a class="cert-related-card" href="/comptia-project-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Project+</div>
-            <div class="cert-related-code">PK0-005</div>
+            <div class="cert-related-code" translate="no">PK0-005</div>
             <div class="cert-related-tag">Project life cycle, communication, resource and stakeholder management for IT projects</div>
           </a>
           <a class="cert-related-card" href="/pmp/">
             <div class="cert-related-vendor">PMI</div>
             <div class="cert-related-name">Project Management Professional (PMP)</div>
-            <div class="cert-related-code">PMP</div>
+            <div class="cert-related-code" translate="no">PMP</div>
             <div class="cert-related-tag">The flagship project management certification</div>
           </a>
           <a class="cert-related-card" href="/capm/">
             <div class="cert-related-vendor">PMI</div>
             <div class="cert-related-name">Certified Associate in Project Management (CAPM)</div>
-            <div class="cert-related-code">CAPM</div>
+            <div class="cert-related-code" translate="no">CAPM</div>
             <div class="cert-related-tag">PMI&#39;s entry-level project management certification</div>
           </a>
         </div>

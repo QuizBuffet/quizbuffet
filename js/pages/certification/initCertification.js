@@ -8,7 +8,7 @@ import { renderCertWhatYouLearn } from './renderCertWhatYouLearn.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
-import { loadDomain } from '../../loader/loadDomain.js';
+import { domainCount } from '../../loader/domainCount.js';
 import { getRouteParams } from '../../router/initRouter.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
@@ -85,10 +85,11 @@ export async function init() {
     renderRelatedCerts(cert);
     renderWhatsappShare(document.getElementById('cert-share'), 'cert', cert.slug);
 
-    // Fetch all domain counts in parallel: loadDomain caches results for the quiz
+    // Domain counts from the chunk index (js/loader/domainCount.js), not the whole question
+    // banks: the quiz downloads only the questions it shows.
     const [full, counts] = await Promise.all([
       fullPromise,
-      Promise.all(cert.domains.map(d => loadDomain(cert.slug, d.slug, cert).then(qs => qs.length))),
+      Promise.all(cert.domains.map(d => domainCount(cert, d.slug))),
     ]);
     const certFull = { ...cert, ...full };
     const totalQ = counts.reduce((s, n) => s + n, 0);

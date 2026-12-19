@@ -69,7 +69,7 @@ export function renderCertHeader(cert, totalQ) {
         <div class="cert-hero-vendor">${cert.vendor}</div>
         <h1 class="cert-hero-title">${flagHTML(cert.country)}${cert.name}</h1>
         <div class="cert-hero-meta">
-          <span class="cert-hero-code">${cert.code}</span>
+          <span class="cert-hero-code" translate="no">${cert.code}</span>
           ${cert.tagline ? `<span class="cert-hero-tagline">${cert.tagline}</span>` : ''}
         </div>
         <div class="cert-hero-stats">

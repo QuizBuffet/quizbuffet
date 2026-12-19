@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -237,6 +237,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-solutions-architect-professional/#sample-questions",
+      "name": "SAP-C02 Sample Questions",
+      "url": "https://quizbuffet.com/aws-solutions-architect-professional/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified Solutions Architect Professional"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A steering committee asks for a recommendation for Region and Availability Zone selection after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use AWS Compute Optimizer recommendations only after manual application by every team"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use a single-AZ deployment to reduce inter-AZ data transfer charges and improve resiliency"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Place customer gateway IP inside the VPC CIDR range"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Select Regions based on latency, compliance, service availability, data residency, and operational support",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Region choice affects user experience, legal constraints, and available AWS services."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A steering committee asks for a recommendation for multiple VPC connectivity options after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use AWS Trusted Advisor as a packet-capture utility"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use AWS Backup without vault lock to satisfy ransomware-resistant retention"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use VPC interface endpoints to expose internal services to the public internet"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Transit Gateway reduces peering sprawl and supports route-table segmentation."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A financial services company is building a new risk-analysis platform. The architecture team must choose a new-solution pattern for inbound and outbound network flow controls. Which recommendation best fits a professional-level design?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Skip cross-account event notifications and rely on per-account email subscriptions"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a custom DNS round-robin script across hardcoded EC2 IPs"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use AWS Backup without vault lock to satisfy ransomware-resistant retention"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Managed security services provide different layers of prevention, detection, and response."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A manufacturing company is modernizing a new plant operations platform. The proposed design creates risk around caching buffering and replicas. Which change should be made before production approval?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use AWS Health Dashboard as a real-time intrusion detection engine"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use Amazon Cognito identity pools as a replacement for AWS Organizations SCPs"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use Reserved Instances purchased for one Region to cover usage in a different Region"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Performance design should be driven by observed or predicted workload behavior."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A healthcare SaaS provider has passed initial launch and is remediating findings from a Well-Architected review. A post-incident review identifies monitoring and logging solutions as the highest-value improvement area. Which recommendation is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use a single shared CloudFormation stack across dev, staging, and production"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Skip CloudFormation drift detection and trust manual change tickets"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use AWS Trusted Advisor as a packet-capture utility"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Automation investment should target recurring operational pain with clear success criteria."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data analytics company is reducing operational toil in a mature AWS environment. A post-incident review identifies usage report analysis for utilization as the highest-value improvement area. Which recommendation is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use IAM password policy as the authoritative identity provider for federated users"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use general-purpose gp2 EBS for a workload requiring sustained 60K IOPS"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use Reserved Instances purchased in one OU to cover all OUs without sharing"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Pricing models should match workload predictability and reliability requirements."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A SaaS vendor is modernizing a monolithic application into independently deployable services. The team must improve the migration and modernization plan around governance controls for modernization initiatives. What should the solutions architect recommend?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Allow IAM Access Analyzer external-access findings to remain unreviewed"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Disable AWS Shield Standard during migration to reduce baseline latency"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Automate an undocumented exception before understanding the failure mode"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Modernized systems need operational visibility before teams can safely move faster."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A global enterprise is moving several data center applications to AWS after a portfolio review. The target AWS architecture must address hybrid connectivity for migration while reducing migration risk. What is the best recommendation?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Repurchase a custom CRM as Salesforce without evaluating data migration and integration"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use Direct Connect public VIFs to reach private VPC subnets during migration"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a custom DNS round-robin script across hardcoded EC2 IPs"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "DataSync is built for automated online movement of file data with scheduling, verification, and throughput controls."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,8 +623,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Solutions Architect Professional</nav>
-      <h1>AWS Solutions Architect Professional Practice Test and Practice Exam Questions (SAP-C02)</h1>
-      <p>Free AWS Solutions Architect Professional practice test with <strong>600+ exam-style questions</strong> across 4 domains, organized like the real SAP-C02 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS Solutions Architect Professional Practice Test and Practice Exam Questions (<span translate="no">SAP-C02</span>)</h1>
+      <p>Free AWS Solutions Architect Professional practice test with <strong>600+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">SAP-C02</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Solutions Architect Professional (SAP-C02) validates expertise designing complex AWS solutions across multiple accounts and Regions. It covers organizational complexity (Organizations, Control Tower, multi-account governance, hybrid networking), designing new solutions for reliability, performance, security, and cost, continuously improving existing solutions, and accelerating workload migration and modernization (7Rs, AWS Migration Hub, DMS, Application Migration Service, modernization to serverless and containers).</p>
       <p><em>75 questions (65 scored + 10 unscored) · 180 minutes · Multiple-choice and multiple-response · Pass score 750/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -371,6 +642,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-solutions-architect-professional/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">SAP-C02 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/35">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A steering committee asks for a recommendation for Region and Availability Zone selection after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use AWS Compute Optimizer recommendations only after manual application by every team</li><li>B. Use a single-AZ deployment to reduce inter-AZ data transfer charges and improve resiliency</li><li>C. Select Regions based on latency, compliance, service availability, data residency, and operational support</li><li>D. Place customer gateway IP inside the VPC CIDR range</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Select Regions based on latency, compliance, service availability, data residency, and operational support</strong></p>
+          <p>Region choice affects user experience, legal constraints, and available AWS services.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/25">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A steering committee asks for a recommendation for multiple VPC connectivity options after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection</li><li>B. Use AWS Trusted Advisor as a packet-capture utility</li><li>C. Use AWS Backup without vault lock to satisfy ransomware-resistant retention</li><li>D. Use VPC interface endpoints to expose internal services to the public internet</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection</strong></p>
+          <p>Transit Gateway reduces peering sprawl and supports route-table segmentation.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/246">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A financial services company is building a new risk-analysis platform. The architecture team must choose a new-solution pattern for inbound and outbound network flow controls. Which recommendation best fits a professional-level design?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Skip cross-account event notifications and rely on per-account email subscriptions</li><li>B. Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need</li><li>C. Use a custom DNS round-robin script across hardcoded EC2 IPs</li><li>D. Use AWS Backup without vault lock to satisfy ransomware-resistant retention</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need</strong></p>
+          <p>Managed security services provide different layers of prevention, detection, and response.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/314">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A manufacturing company is modernizing a new plant operations platform. The proposed design creates risk around caching buffering and replicas. Which change should be made before production approval?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use AWS Health Dashboard as a real-time intrusion detection engine</li><li>B. Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture</li><li>C. Use Amazon Cognito identity pools as a replacement for AWS Organizations SCPs</li><li>D. Use Reserved Instances purchased for one Region to cover usage in a different Region</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture</strong></p>
+          <p>Performance design should be driven by observed or predicted workload behavior.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/339">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A healthcare SaaS provider has passed initial launch and is remediating findings from a Well-Architected review. A post-incident review identifies monitoring and logging solutions as the highest-value improvement area. Which recommendation is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions</li><li>B. Use a single shared CloudFormation stack across dev, staging, and production</li><li>C. Skip CloudFormation drift detection and trust manual change tickets</li><li>D. Use AWS Trusted Advisor as a packet-capture utility</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions</strong></p>
+          <p>Automation investment should target recurring operational pain with clear success criteria.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/469">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A data analytics company is reducing operational toil in a mature AWS environment. A post-incident review identifies usage report analysis for utilization as the highest-value improvement area. Which recommendation is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use IAM password policy as the authoritative identity provider for federated users</li><li>B. Use general-purpose gp2 EBS for a workload requiring sustained 60K IOPS</li><li>C. Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance</li><li>D. Use Reserved Instances purchased in one OU to cover all OUs without sharing</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance</strong></p>
+          <p>Pricing models should match workload predictability and reliability requirements.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/596">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A SaaS vendor is modernizing a monolithic application into independently deployable services. The team must improve the migration and modernization plan around governance controls for modernization initiatives. What should the solutions architect recommend?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Allow IAM Access Analyzer external-access findings to remain unreviewed</li><li>B. Disable AWS Shield Standard during migration to reduce baseline latency</li><li>C. Automate an undocumented exception before understanding the failure mode</li><li>D. Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency</strong></p>
+          <p>Modernized systems need operational visibility before teams can safely move faster.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/520">
+        <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A global enterprise is moving several data center applications to AWS after a portfolio review. The target AWS architecture must address hybrid connectivity for migration while reducing migration risk. What is the best recommendation?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Repurchase a custom CRM as Salesforce without evaluating data migration and integration</li><li>B. Use Direct Connect public VIFs to reach private VPC subnets during migration</li><li>C. Use a custom DNS round-robin script across hardcoded EC2 IPs</li><li>D. Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable</strong></p>
+          <p>DataSync is built for automated online movement of file data with scheduling, verification, and throughput controls.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/"><strong>1.0 Design Solutions for Organizational Complexity</strong>, 156 questions (26% of exam)</a></li>
@@ -378,6 +731,213 @@
           <li><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/"><strong>3.0 Continuous Improvement for Existing Solutions</strong>, 150 questions (25% of exam)</a></li>
           <li><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/"><strong>4.0 Accelerate Workload Migration and Modernization</strong>, 120 questions (20% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">SAP-C02</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">ALB</dt><dd>Application Load Balancer</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ARN</dt><dd>Amazon Resource Name</dd></div>
+        <div><dt translate="no">ASG</dt><dd>Auto Scaling Group</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol</dd></div>
+        <div><dt translate="no">CDK</dt><dd>Cloud Development Kit</dd></div>
+        <div><dt translate="no">CDN</dt><dd>Content Delivery Network</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration / Continuous Delivery</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">DAX</dt><dd>DynamoDB Accelerator</dd></div>
+        <div><dt translate="no">DMS</dt><dd>Database Migration Service</dd></div>
+        <div><dt translate="no">DR</dt><dd>Disaster Recovery</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECR</dt><dd>Elastic Container Registry</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Elastic File System</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">ENI</dt><dd>Elastic Network Interface</dd></div>
+        <div><dt translate="no">FSx</dt><dd>Amazon FSx (managed file systems)</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IGW</dt><dd>Internet Gateway</dd></div>
+        <div><dt translate="no">IOPS</dt><dd>Input/Output Operations Per Second</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">KPI</dt><dd>Key Performance Indicator</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">MSK</dt><dd>Managed Streaming for Apache Kafka</dd></div>
+        <div><dt translate="no">NACL</dt><dd>Network Access Control List</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NLB</dt><dd>Network Load Balancer</dd></div>
+        <div><dt translate="no">OU</dt><dd>Organizational Unit (AWS Organizations)</dd></div>
+        <div><dt translate="no">PCA</dt><dd>AWS Private Certificate Authority</dd></div>
+        <div><dt translate="no">PrivateLink</dt><dd>AWS PrivateLink (interface VPC endpoints)</dd></div>
+        <div><dt translate="no">RAM</dt><dd>AWS Resource Access Manager</dd></div>
+        <div><dt translate="no">RDS</dt><dd>Relational Database Service</dd></div>
+        <div><dt translate="no">RI</dt><dd>Reserved Instance</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">S3</dt><dd>Simple Storage Service</dd></div>
+        <div><dt translate="no">SAM</dt><dd>Serverless Application Model</dd></div>
+        <div><dt translate="no">SAML</dt><dd>Security Assertion Markup Language</dd></div>
+        <div><dt translate="no">SCP</dt><dd>Service Control Policy</dd></div>
+        <div><dt translate="no">SCT</dt><dd>AWS Schema Conversion Tool</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SES</dt><dd>Simple Email Service</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSE</dt><dd>Server-Side Encryption</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">STS</dt><dd>Security Token Service</dd></div>
+        <div><dt translate="no">TCO</dt><dd>Total Cost of Ownership</dd></div>
+        <div><dt translate="no">TGW</dt><dd>AWS Transit Gateway</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time To Live</dd></div>
+        <div><dt translate="no">VGW</dt><dd>Virtual Private Gateway</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+        <div><dt translate="no">7Rs</dt><dd>Migration strategies: rehost, replatform, repurchase, refactor, retire, retain, relocate</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">SAP-C02</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>AWS Organizations</dt><dd>Multi-account management with consolidated billing and policies</dd></div>
+        <div><dt>Service Control Policy (SCP)</dt><dd>Org-level guardrail that limits maximum permissions in member accounts</dd></div>
+        <div><dt>AWS Control Tower</dt><dd>Sets up and governs a secure, compliant multi-account environment</dd></div>
+        <div><dt>Control Tower controls</dt><dd>Mandatory, strongly recommended, and elective guardrails for landing zones</dd></div>
+        <div><dt>AWS IAM Identity Center</dt><dd>Workforce identities and SSO across AWS accounts and applications</dd></div>
+        <div><dt>AWS Resource Access Manager</dt><dd>Securely shares AWS resources across accounts and OUs</dd></div>
+        <div><dt>AWS Service Catalog</dt><dd>Curated portfolio of approved IT products for self-service provisioning</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operations management, automation, and config across resources at scale</dd></div>
+        <div><dt>AWS License Manager</dt><dd>Track, manage, and govern software licenses across AWS and on-premises</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network for AWS resources</dd></div>
+        <div><dt>AWS Transit Gateway</dt><dd>Hub for connecting VPCs and on-premises networks at scale</dd></div>
+        <div><dt>Transit Gateway peering</dt><dd>Inter-Region or intra-Region TGW-to-TGW connection</dd></div>
+        <div><dt>AWS Cloud WAN</dt><dd>Managed global wide-area network with central policy</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS and SaaS services via interface endpoints</dd></div>
+        <div><dt>VPC interface endpoint</dt><dd>PrivateLink endpoint into a service via ENIs in your subnets</dd></div>
+        <div><dt>VPC gateway endpoint</dt><dd>Free private route to S3 and DynamoDB from a VPC</dd></div>
+        <div><dt>AWS Direct Connect</dt><dd>Dedicated private network connection from on-premises to AWS</dd></div>
+        <div><dt>Direct Connect Gateway</dt><dd>Globally accessible DX hub linking VIFs to multiple VPCs/Regions</dd></div>
+        <div><dt>AWS Site-to-Site VPN</dt><dd>IPsec tunnels between on-premises customer gateways and AWS</dd></div>
+        <div><dt>AWS Client VPN</dt><dd>Managed client-based SSL VPN for remote workforce access to VPCs</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>DNS service with public/private zones, traffic policies, health checks</dd></div>
+        <div><dt>Route 53 Resolver</dt><dd>Recursive DNS for VPCs, with hybrid inbound/outbound endpoints</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global CDN with TLS, signed URLs/cookies, OAC for S3 origins</dd></div>
+        <div><dt>AWS Global Accelerator</dt><dd>Static anycast IPs that route over the AWS global network to nearest endpoint</dd></div>
+        <div><dt>Elastic Load Balancing</dt><dd>ALB (L7), NLB (L4), Gateway Load Balancer for traffic distribution</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Virtual servers with broad instance family options</dd></div>
+        <div><dt>EC2 Auto Scaling</dt><dd>Scales EC2 capacity based on demand, schedule, or predictions</dd></div>
+        <div><dt>AWS Auto Scaling</dt><dd>Coordinated scaling across EC2, ECS, DynamoDB, Aurora replicas</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute with event-driven invocation</dd></div>
+        <div><dt>AWS Fargate</dt><dd>Serverless compute for containers (ECS and EKS)</dd></div>
+        <div><dt>AWS Batch</dt><dd>Managed batch computing for large-scale jobs</dd></div>
+        <div><dt>AWS Elastic Beanstalk</dt><dd>PaaS for deploying web apps without managing infrastructure</dd></div>
+        <div><dt>AWS App Runner</dt><dd>Fully managed service to run containerized web apps and APIs</dd></div>
+        <div><dt>Amazon Lightsail</dt><dd>Easy-to-use VPS for small workloads and dev/test</dd></div>
+        <div><dt>AWS Outposts</dt><dd>AWS infrastructure on-premises for low-latency or local data residency</dd></div>
+        <div><dt>AWS Wavelength</dt><dd>Embed AWS compute and storage at telco 5G edge for ultra-low latency</dd></div>
+        <div><dt>Amazon ECS</dt><dd>Managed container orchestrator on EC2 or Fargate</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes; supports IRSA, secrets encryption, control-plane logging</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private container registry with image scanning and signing</dd></div>
+        <div><dt>ECS/EKS Anywhere</dt><dd>Run ECS/EKS on customer-managed infrastructure (on-prem, edge)</dd></div>
+        <div><dt>Amazon S3</dt><dd>Object storage with classes for hot, infrequent, archive, and One Zone</dd></div>
+        <div><dt>S3 Lifecycle policies</dt><dd>Automate transitions between storage classes and expirations</dd></div>
+        <div><dt>S3 Cross-Region Replication</dt><dd>Asynchronous object replication to another Region</dd></div>
+        <div><dt>S3 Object Lock</dt><dd>Write-once-read-many (WORM) protection for objects</dd></div>
+        <div><dt>Amazon EBS</dt><dd>Block storage for EC2 with gp/io/st/sc volume types</dd></div>
+        <div><dt>Amazon EFS</dt><dd>Elastic, scalable NFS file system across AZs</dd></div>
+        <div><dt>Amazon FSx</dt><dd>Managed Windows, Lustre, NetApp ONTAP, OpenZFS file systems</dd></div>
+        <div><dt>Amazon S3 Glacier</dt><dd>Long-term archival storage with retrieval tiers</dd></div>
+        <div><dt>AWS Storage Gateway</dt><dd>Hybrid storage with File, Volume, and Tape gateway types</dd></div>
+        <div><dt>AWS Backup</dt><dd>Centralized backup with vault locks for ransomware-resistant retention</dd></div>
+        <div><dt>AWS Elastic Disaster Recovery</dt><dd>Continuous replication and failover for on-prem and AWS workloads</dd></div>
+        <div><dt>AWS DataSync</dt><dd>Encrypted, accelerated data transfer between on-premises and AWS</dd></div>
+        <div><dt>Amazon RDS</dt><dd>Managed relational databases (Aurora, MySQL, PostgreSQL, Oracle, SQL Server, MariaDB)</dd></div>
+        <div><dt>Amazon Aurora</dt><dd>High-performance MySQL/PostgreSQL-compatible cloud database</dd></div>
+        <div><dt>Aurora Global Database</dt><dd>Multi-Region replication with low-latency reads and fast failover</dd></div>
+        <div><dt>Amazon Aurora Serverless</dt><dd>Auto-scaling Aurora for variable workloads</dd></div>
+        <div><dt>Amazon DynamoDB</dt><dd>Serverless NoSQL key-value/document store with single-digit ms latency</dd></div>
+        <div><dt>DynamoDB global tables</dt><dd>Multi-Region, multi-active replication of DynamoDB tables</dd></div>
+        <div><dt>Amazon DocumentDB</dt><dd>MongoDB-compatible managed document database</dd></div>
+        <div><dt>Amazon ElastiCache</dt><dd>Managed Redis and Memcached for caching layers</dd></div>
+        <div><dt>Amazon Neptune</dt><dd>Managed graph database for connected data</dd></div>
+        <div><dt>Amazon Redshift</dt><dd>Petabyte-scale data warehouse for analytics</dd></div>
+        <div><dt>Amazon Timestream</dt><dd>Serverless time-series database for IoT and ops data</dd></div>
+        <div><dt>Amazon Keyspaces</dt><dd>Managed Cassandra-compatible database service</dd></div>
+        <div><dt>RTO / RPO</dt><dd>Recovery time and recovery point objectives drive DR strategy choice</dd></div>
+        <div><dt>Backup and restore</dt><dd>Lowest-cost DR pattern; restores from backups on disaster</dd></div>
+        <div><dt>Pilot light</dt><dd>Minimal core in standby Region; scale up on disaster</dd></div>
+        <div><dt>Warm standby</dt><dd>Scaled-down full environment running; scale up on disaster</dd></div>
+        <div><dt>Multi-site active-active</dt><dd>Full production environments in multiple Regions handling traffic</dd></div>
+        <div><dt>Application Recovery Controller</dt><dd>Coordinates failover for multi-Region applications</dd></div>
+        <div><dt>AWS Migration Hub</dt><dd>Single console to plan and track migrations across AWS tools</dd></div>
+        <div><dt>AWS Application Discovery Service</dt><dd>Discovers on-premises servers, dependencies, and performance</dd></div>
+        <div><dt>AWS Application Migration Service</dt><dd>Lift-and-shift rehosting via continuous block-level replication (MGN)</dd></div>
+        <div><dt>AWS Database Migration Service</dt><dd>Homogeneous and heterogeneous database migration with minimal downtime</dd></div>
+        <div><dt>AWS Schema Conversion Tool</dt><dd>Converts schemas between database engines (e.g., Oracle → Aurora)</dd></div>
+        <div><dt>AWS Snow Family</dt><dd>Snowcone, Snowball, Snowmobile for offline data and edge transfer</dd></div>
+        <div><dt>AWS Transfer Family</dt><dd>Managed SFTP/FTPS/FTP into S3 and EFS</dd></div>
+        <div><dt>7Rs strategy</dt><dd>Rehost, replatform, repurchase, refactor, retire, retain, relocate</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for users, groups, and roles</dd></div>
+        <div><dt>IAM Access Analyzer</dt><dd>Identifies external access and validates IAM policies for least privilege</dd></div>
+        <div><dt>Amazon Cognito</dt><dd>Customer identity, sign-up/sign-in, and federation for web/mobile apps</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed encryption keys with policy-based access control and CloudTrail audit</dd></div>
+        <div><dt>AWS CloudHSM</dt><dd>Single-tenant FIPS 140-2 HSM cluster for custom key control</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Stores, rotates, and retrieves credentials, API keys, and tokens</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision public/private TLS certificates for AWS resources</dd></div>
+        <div><dt>AWS Private Certificate Authority</dt><dd>Managed private CA for issuing internal X.509 certificates</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall protecting CloudFront, ALB, API Gateway</dd></div>
+        <div><dt>AWS Shield / Shield Advanced</dt><dd>DDoS protection: Standard included, Advanced for higher tiers</dd></div>
+        <div><dt>AWS Network Firewall</dt><dd>Managed stateful firewall, IDS/IPS, and traffic filtering for VPCs</dd></div>
+        <div><dt>AWS Firewall Manager</dt><dd>Centrally configure WAF, Shield, security groups, and Network Firewall org-wide</dd></div>
+        <div><dt>Amazon GuardDuty</dt><dd>Threat detection from CloudTrail, VPC Flow Logs, DNS, EKS, S3</dd></div>
+        <div><dt>AWS Security Hub</dt><dd>Aggregates and prioritizes findings across AWS security services</dd></div>
+        <div><dt>Amazon Inspector</dt><dd>Continuous vulnerability scanning for EC2, ECR, and Lambda</dd></div>
+        <div><dt>Amazon Macie</dt><dd>Discovers and classifies sensitive data (PII) in Amazon S3</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Records API calls for governance, compliance, and audit</dd></div>
+        <div><dt>AWS Audit Manager</dt><dd>Continuous, audit-ready evidence collection mapped to frameworks</dd></div>
+        <div><dt>AWS Artifact</dt><dd>On-demand portal for AWS compliance reports and agreements</dd></div>
+        <div><dt>Amazon SQS</dt><dd>Managed message queues for decoupling components</dd></div>
+        <div><dt>Amazon SNS</dt><dd>Pub/sub messaging service for fan-out to subscribers</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Event bus that routes events to targets across SaaS and AWS</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Orchestrate distributed application workflows with state machines</dd></div>
+        <div><dt>Amazon MQ</dt><dd>Managed Apache ActiveMQ and RabbitMQ message brokers</dd></div>
+        <div><dt>Amazon AppFlow</dt><dd>Managed data integration between SaaS apps and AWS</dd></div>
+        <div><dt>AWS AppSync</dt><dd>Managed GraphQL APIs with real-time subscriptions</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, alarms, dashboards, and Insights for AWS resources</dd></div>
+        <div><dt>CloudWatch Logs Insights</dt><dd>Interactive query language for analyzing CloudWatch Logs</dd></div>
+        <div><dt>AWS X-Ray</dt><dd>Distributed tracing for application performance debugging</dd></div>
+        <div><dt>Amazon Managed Grafana</dt><dd>Managed Grafana for cross-account observability dashboards</dd></div>
+        <div><dt>Amazon Managed Prometheus</dt><dd>Managed Prometheus for container metrics</dd></div>
+        <div><dt>AWS Health Dashboard</dt><dd>Service health and account events affecting your AWS resources</dd></div>
+        <div><dt>AWS Trusted Advisor</dt><dd>Best-practice checks across cost, performance, security, and limits</dd></div>
+        <div><dt>AWS Compute Optimizer</dt><dd>Rightsizing recommendations for EC2, EBS, Lambda, ASG</dd></div>
+        <div><dt>AWS Well-Architected Tool</dt><dd>Self-assessment of workloads against the Well-Architected Framework</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>CloudFormation StackSets</dt><dd>Deploy stacks across multiple accounts and Regions</dd></div>
+        <div><dt>AWS CDK</dt><dd>Define infrastructure in familiar programming languages</dd></div>
+        <div><dt>AWS SAM</dt><dd>Framework to package and deploy serverless applications</dd></div>
+        <div><dt>AWS CodePipeline</dt><dd>CI/CD orchestration across build, test, and deploy stages</dd></div>
+        <div><dt>AWS CodeBuild</dt><dd>Managed build service for compiling code and running tests</dd></div>
+        <div><dt>AWS CodeDeploy</dt><dd>Automated application deployment to compute services</dd></div>
+        <div><dt>AWS CodeArtifact</dt><dd>Managed artifact repository for software packages</dd></div>
+        <div><dt>AWS Proton</dt><dd>Managed delivery for container and serverless apps with templates</dd></div>
+        <div><dt>AWS Cost Explorer</dt><dd>Visualize, understand, and forecast costs and usage</dd></div>
+        <div><dt>AWS Budgets</dt><dd>Set custom cost and usage budgets with alerts</dd></div>
+        <div><dt>AWS Cost and Usage Report</dt><dd>Granular billing data delivered to S3 for analysis</dd></div>
+        <div><dt>AWS Pricing Calculator</dt><dd>Estimate AWS costs ahead of provisioning</dd></div>
+        <div><dt>Reserved Instances</dt><dd>Capacity reservations with 1-3 year commitments at discounted rates</dd></div>
+        <div><dt>Savings Plans</dt><dd>Flexible pricing model with hourly compute commitment</dd></div>
+        <div><dt>Spot Instances</dt><dd>Spare EC2 capacity at deep discount with interruption tolerance</dd></div>
+        <div><dt>S3 Storage Lens</dt><dd>Org-wide visibility into S3 usage and activity for cost optimization</dd></div>
+        <div><dt>Amazon Bedrock</dt><dd>Foundation model service for generative AI apps</dd></div>
+        <div><dt>Amazon Bedrock Guardrails</dt><dd>Content and topic guardrails for generative AI applications</dd></div>
+        <div><dt>Amazon Q Developer</dt><dd>AI assistant that finds and remediates code vulnerabilities in pipelines</dd></div>
+        <div><dt>Amazon SageMaker AI</dt><dd>Build, train, and deploy ML models at scale</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-solutions-architect-professional%2F" rel="nofollow sponsored">Top-rated SAP-C02 course on Udemy</a></li>
@@ -386,7 +946,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified Solutions Architect Professional practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published SAP-C02 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">SAP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -424,7 +984,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">SAP-C02 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">SAP-C02</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the SAP-C02 exam?</h3>
           <p>75 questions total (65 scored, 10 unscored), multiple-choice and multiple-response, in 180 minutes.</p>
@@ -460,19 +1020,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

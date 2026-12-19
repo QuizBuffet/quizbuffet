@@ -6,6 +6,7 @@ export const cert = {
   seoTitle: 'NCLEX-RN Practice Questions: Free, With Rationales',
   seoDescription: 'Free NCLEX-RN practice questions with rationales for the 8 Client Needs categories of the 2026 test plan. Next Gen clinical judgment. No signup.',
   code: 'NCLEX-RN',
+  aliases: ['NCLEX', 'RN exam'],
   vendor: 'NCSBN',
   category: 'Healthcare',
   tagline: 'Free NCLEX-RN practice questions with rationales, built on the 2026 test plan and Next Gen NCLEX clinical judgment',

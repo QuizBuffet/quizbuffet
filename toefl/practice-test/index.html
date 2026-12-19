@@ -82,8 +82,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -129,6 +129,117 @@
           "url": "https://artivicolab.com/"
         }
       }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/toefl/practice-test/#sample-questions",
+      "name": "TOEFL iBT sample questions",
+      "url": "https://quizbuffet.com/toefl/practice-test/#sample-questions",
+      "inLanguage": "en-US",
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "about": {
+        "@type": "Thing",
+        "name": "TOEFL iBT"
+      },
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Jordan: Professor Lee moved our presentation up to Tuesday. Slides are due Monday night now.\nMei: Seriously? I haven't even cleaned the survey data yet.\nSam: I can do the charts if you send me the raw file tonight. Cleaning can wait for the paper.\nMei: Fine, but the raw file still has duplicate responses. Don't trust the totals.\nJordan: Then let's leave totals off the slides and just show the trends.\nSam: Works for me. Drafts by Sunday.\nWhy does Jordan suggest leaving the totals off the slides?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Professor Lee asked the group to present trends instead of totals"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Sam will not have the charts drafted before Monday night"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Mei has not gathered enough survey responses to total"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The counts may be inflated by answers recorded more than once",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Mei warns that the raw file \"still has duplicate responses\" and adds \"Don't trust the totals.\" Jordan's reply begins with \"Then,\" which shows the decision rests on that warning. Duplicates count some answers twice, so the totals may be too high, while the overall trends still show. Habit: words like \"then\" and \"so\" point back to the reason."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "You hear: \"Did you ever hear back about the internship?\"\nChoose the best response.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Yes, I heard about it from my advisor last semester."
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "They're holding it back in the main office."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It's a paid position. That helps a lot."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Not yet, but they said I'd know by Friday.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "\"Hear back\" asks whether they responded. \"Not yet\" answers that, and \"they said I'd know by Friday\" adds when to expect news."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "You hear: \"Isn't Professor Chen's course supposed to be easy?\"\nChoose the best response.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Right, the course is supposed to start next week."
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It's easy to find. It's right next to the new gym."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Professor Chen's office hours are on Mondays."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "It's supposed to be, but the first quiz says otherwise.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "\"Isn't it supposed to be easy?\" repeats something people say. The reply accepts what the speaker heard, then corrects it with firsthand experience."
+            }
+          }
+        }
+      ]
     }
   ]
 }
@@ -150,6 +261,59 @@
       <p class="toefl-muted">TOEFL and TOEFL iBT are registered trademarks of ETS. This practice test is not affiliated with or endorsed by ETS.</p>
     </section>
     <div id="toefl-app"><noscript><p class="toefl-note">The practice test needs JavaScript. Turn it on and reload this page.</p></noscript></div>
+    <section class="cs-about">
+      <h2>What this practice test covers</h2>
+      <p>The test has the same four sections as the real TOEFL iBT, in the same order, with the item counts and section times ETS lists. Each section has its own countdown, and when time runs out the section ends.</p>
+      <table class="cert-exam-table toefl-sections">
+        <thead><tr><th scope="col">Section</th><th scope="col">Items</th><th scope="col">Time</th><th scope="col">What you do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reading</th><td>50</td><td>30 minutes</td><td>Fill in the missing letters of words in short academic paragraphs, then answer questions about everyday texts (emails, notices, posts, a group chat) and two academic passages.</td></tr>
+          <tr><th scope="row">Listening</th><td>47</td><td>29 minutes</td><td>Pick the best reply to a short spoken line, then answer questions about conversations, campus announcements, and academic talks. Each recording plays once.</td></tr>
+          <tr><th scope="row">Writing</th><td>12</td><td>23 minutes</td><td>Put word groups in order to build a correct sentence, write a short email, and write a post for an online class discussion.</td></tr>
+          <tr><th scope="row">Speaking</th><td>11</td><td>8 minutes</td><td>Repeat sentences exactly as you hear them, then answer four interview questions out loud.</td></tr>
+        </tbody>
+      </table>
+      <p>ETS gives these as approximate base times. It says to allow about two hours for the whole test, since directions are not included in the section times and the adaptive Reading and Listening sections can change the time and number of items a little. There are no scheduled breaks.</p>
+      <p class="toefl-muted">Source: <a href="https://www.ets.org/toefl/test-takers/ibt/about/content.html" rel="noopener">ETS, TOEFL iBT Test Content and Structure</a>, checked December 19, 2026.</p>
+    </section>
+    <section class="cs-about">
+      <h2 id="sample-questions">TOEFL iBT sample questions</h2>
+      <p>7 items from this practice test, one or two from each section. They are part of the full test, so if you want a fresh first try, take the test before you open the answers.</p>
+      <div class="seo-cq"><p class="seo-cq-dom">Reading: Complete the Words</p>
+        <p class="seo-cq-text"><strong>1.</strong> Fill in the missing letters (one blank per letter).</p>
+        <p>Most land plants form partnerships, known as mycorrhizae, with threadlike soil fungi. The micro<span class="toefl-blank">_ _ _ _ _ _</span> threads wr<span class="toefl-blank">_ _</span> around o<span class="toefl-blank">_</span> enter t<span class="toefl-blank">_ _</span> roots a<span class="toefl-blank">_ _</span> extend f<span class="toefl-blank">_ _</span> into t<span class="toefl-blank">_ _</span> surrounding so<span class="toefl-blank">_ _</span>, where th<span class="toefl-blank">_ _</span> absorb wa<span class="toefl-blank">_ _ _</span> and minerals, especially phosphorus, more efficiently than roots can. In return, the plant supplies the fungus with sugars produced by photosynthesis. Because a single fungus may connect several plants, researchers have proposed that forests share resources through these networks, although how much material actually moves between trees remains debated.</p>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p>Most land plants form partnerships, known as mycorrhizae, with threadlike soil fungi. The micro<strong>scopic</strong> threads wr<strong>ap</strong> around o<strong>r</strong> enter t<strong>he</strong> roots a<strong>nd</strong> extend f<strong>ar</strong> into t<strong>he</strong> surrounding so<strong>il</strong>, where th<strong>ey</strong> absorb wa<strong>ter</strong> and minerals, especially phosphorus, more efficiently than roots can. In return, the plant supplies the fungus with sugars produced by photosynthesis. Because a single fungus may connect several plants, researchers have proposed that forests share resources through these networks, although how much material actually moves between trees remains debated.</p><p>The passage describes a trade: fungi gather water and minerals, and plants pay in sugar. Several gaps are small function words such as articles and conjunctions, so read the whole phrase around a gap, not just the visible letters. When two verbs sit side by side, a joining word between them is a likely gap.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Reading: Read in Daily Life</p>
+        <p class="toefl-sample-ctx">Jordan: Professor Lee moved our presentation up to Tuesday. Slides are due Monday night now.<br>Mei: Seriously? I haven&#39;t even cleaned the survey data yet.<br>Sam: I can do the charts if you send me the raw file tonight. Cleaning can wait for the paper.<br>Mei: Fine, but the raw file still has duplicate responses. Don&#39;t trust the totals.<br>Jordan: Then let&#39;s leave totals off the slides and just show the trends.<br>Sam: Works for me. Drafts by Sunday.</p><p class="seo-cq-text"><strong>2.</strong> Why does Jordan suggest leaving the totals off the slides?</p>
+        <ul class="seo-cq-choices"><li>A. Professor Lee asked the group to present trends instead of totals</li><li>B. The counts may be inflated by answers recorded more than once</li><li>C. Sam will not have the charts drafted before Monday night</li><li>D. Mei has not gathered enough survey responses to total</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p><strong>Answer: B. The counts may be inflated by answers recorded more than once</strong></p><p>Mei warns that the raw file &quot;still has duplicate responses&quot; and adds &quot;Don&#39;t trust the totals.&quot; Jordan&#39;s reply begins with &quot;Then,&quot; which shows the decision rests on that warning. Duplicates count some answers twice, so the totals may be too high, while the overall trends still show. Habit: words like &quot;then&quot; and &quot;so&quot; point back to the reason.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Listening: Listen and Choose a Response</p>
+        <p><em>You hear:</em> &ldquo;Did you ever hear back about the internship?&rdquo;</p><p class="seo-cq-text"><strong>3.</strong> Choose the best response.</p>
+        <ul class="seo-cq-choices"><li>A. Yes, I heard about it from my advisor last semester.</li><li>B. Not yet, but they said I&#39;d know by Friday.</li><li>C. They&#39;re holding it back in the main office.</li><li>D. It&#39;s a paid position. That helps a lot.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p><strong>Answer: B. Not yet, but they said I&#39;d know by Friday.</strong></p><p>&quot;Hear back&quot; asks whether they responded. &quot;Not yet&quot; answers that, and &quot;they said I&#39;d know by Friday&quot; adds when to expect news.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Listening: Listen and Choose a Response</p>
+        <p><em>You hear:</em> &ldquo;Isn&#39;t Professor Chen&#39;s course supposed to be easy?&rdquo;</p><p class="seo-cq-text"><strong>4.</strong> Choose the best response.</p>
+        <ul class="seo-cq-choices"><li>A. Right, the course is supposed to start next week.</li><li>B. It&#39;s easy to find. It&#39;s right next to the new gym.</li><li>C. It&#39;s supposed to be, but the first quiz says otherwise.</li><li>D. Professor Chen&#39;s office hours are on Mondays.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p><strong>Answer: C. It&#39;s supposed to be, but the first quiz says otherwise.</strong></p><p>&quot;Isn&#39;t it supposed to be easy?&quot; repeats something people say. The reply accepts what the speaker heard, then corrects it with firsthand experience.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Writing: Build a Sentence</p>
+        <p class="seo-cq-text"><strong>5.</strong> Someone says: &ldquo;I went to the career fair this morning, and the hall was empty.&rdquo; Put the word groups in order to write the reply.</p>
+        <ul class="seo-cq-choices"><li>do you know</li><li>has been</li><li>moved</li><li>the fair</li><li>whether</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p><strong>Do you know whether the fair has been moved?</strong></p><p>This is an embedded question: &quot;whether the fair has been moved&quot; sits inside &quot;Do you know,&quot; so it keeps statement order (subject &quot;the fair&quot; before the verb &quot;has been&quot;). Only the outer part, &quot;do you know,&quot; is a question. The present perfect passive &quot;has been moved&quot; stays together as one verb.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Writing: Build a Sentence</p>
+        <p class="seo-cq-text"><strong>6.</strong> Someone says: &ldquo;Did the lab results come back?&rdquo; Put the word groups in order to write the reply, starting with &ldquo;Yes, and&rdquo;.</p>
+        <ul class="seo-cq-choices"><li>but they</li><li>incomplete</li><li>late,</li><li>not only</li><li>were also</li><li>were they</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary><p><strong>Yes, and not only were they late, but they were also incomplete.</strong></p><p>When &quot;not only&quot; starts a clause, the subject and verb invert: &quot;not only were they,&quot; not &quot;not only they were.&quot; The second half, &quot;but they were also,&quot; goes back to normal order. The comma on &quot;late,&quot; ends the first half, so &quot;incomplete&quot; must close the sentence.</p></details>
+      </div>
+      <div class="seo-cq"><p class="seo-cq-dom">Speaking: Take an Interview</p>
+        <p class="seo-cq-text"><strong>7.</strong> To start, tell me about something you&#39;ve learned recently outside of school or work. How did you learn it? (45 seconds to answer)</p>
+        <details class="seo-cq-ans"><summary>Show model answer</summary><p>Sure. A few months ago I taught myself to fix my own bike. The chain kept slipping, and instead of paying a shop, I watched a couple of repair videos and borrowed tools from a neighbor. My first attempt was a disaster, honestly. I put the chain back on the wrong gear. But the second time, I slowed down, paused the video at each step, and it worked. What I liked most was that I could see right away whether I&#39;d done it correctly. Now my friends bring me their bikes, which is a little funny, since I&#39;m definitely not an expert.</p><p>The answer names one specific skill right away, then tells a short story with a clear sequence: the problem, the first failure, the fix. A small detail like pausing the video makes it believable, and the light ending shows natural, relaxed control of spoken English.</p></details>
+      </div>
+    </section>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

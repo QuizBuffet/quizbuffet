@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -247,6 +247,277 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/comptia-security-plus/#sample-questions",
+      "name": "SY0-701 Sample Questions",
+      "url": "https://quizbuffet.com/comptia-security-plus/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CompTIA Security+"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data center requires dual-person integrity (DPI) for all changes to production systems, two authorized personnel must be present for any production modification. This control is BEST categorized as which type and category?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Technical preventive, it uses a system to require two approvals"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Managerial corrective, it is a policy that corrects errors after they occur"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Physical detective, it detects when unauthorized persons enter the data center"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "DPI as a human-enforced presence requirement is an operational control (relying on people following procedures) and preventive (prevents unauthorized single-person changes before they occur). This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A user opens a JPEG image attached to an email. The image causes the image viewer application to crash and installs malware. What type of image-based attack occurred?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Steganography, malware was hidden in the image pixels"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Watering hole attack, the user visited a compromised website containing the image"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "QR code attack, the image contained a hidden QR code"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer's parsing code, enabling arbitrary code execution that installed malware",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Malformed image files exploiting parser vulnerabilities is a well-documented attack technique. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An organization's web application has a SQL injection vulnerability. This is an example of which type of vulnerable software attack surface?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Client-based, the vulnerability is in the user's browser"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Removable device, the SQL injection comes from a USB drive"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Client-based, the SQL queries are generated by installed client software"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user's device",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Server-side SQL injection is an agentless vulnerability, attackers exploit it through standard HTTP requests without needing any installed attack tool. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which of the following BEST describes the purpose of data classification in an organization?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Data classification is the process of encrypting all organizational data using a single encryption standard regardless of sensitivity"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Data classification is a process for organizing files into folders on a file system to improve retrieval speed"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Data classification is a compliance requirement that applies only to government and military organizations handling classified national security information"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Data classification assigns sensitivity labels to data so that appropriate protective controls can be applied based on the data's value and risk, enabling proportional security investment. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is the security purpose of maintaining a hardware and software asset inventory?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Asset inventory is a financial control for depreciation, it has no security purpose"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Asset inventory only matters for physical hardware, software assets are tracked by vendors"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Asset inventory only needs to be accurate at the time of audit, real-time accuracy is not required for security"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Asset inventory serves critical security functions: you cannot protect what you don't know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control, all critical security functions. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A SIEM receives application logs from a web application. An analyst writes a correlation rule: alert when a single IP address has more than 20 authentication failures within 5 minutes followed by a successful authentication. What attack does this detect and what evasion technique defeats it?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "This rule detects SQL injection, authentication failures indicate database query errors"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "This rule has no evasion vulnerabilities, it detects all brute force attacks comprehensively"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "This rule detects DDoS attacks, high authentication failure rates indicate volumetric attacks"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques, user-centric and behavioral detection addresses these gaps. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is Single Loss Expectancy (SLE) and how is it calculated?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "SLE is the total annual cost of a specific risk, it represents the expected annual financial impact of a risk"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "SLE includes all costs associated with a risk, it represents the worst-case maximum possible loss"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "SLE is always identical to asset value, exposure factors are used only for partial loss scenarios"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SLE = Asset Value × Exposure Factor, representing the expected monetary loss from a single occurrence of a specific risk event based on what portion of the asset's value would be lost. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An information security policy is issued by the CEO and signed by the CISO. One year later the CISO leaves. An employee who violates the policy argues it is no longer valid because the signing CISO is gone. How should information security policies be structured to ensure perpetual organizational authority?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Policies signed by a specific individual are invalidated when that individual leaves, update all policies when key signatories change"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Replace all policies whenever key signatories change, current signatures ensure policy validity"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only the board can issue valid security policies, management-level policies have no organizational authority"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: 'This policy is issued by the Chief Information Security Officer on behalf of the organization' rather than 'signed by Jane Smith, CISO'; when a new CISO is appointed they inherit the role's authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Role-based rather than individual-based authority, board or executive committee adoption for highest-level policies, a policy management framework delegating authority to the CISO role, annual reaffirmation, and organizational document ownership ensure perpetual policy authority. This is the correct answer."
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -396,8 +667,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CompTIA Security+</nav>
-      <h1>CompTIA Security+ Practice Test and Practice Exam Questions (SY0-701)</h1>
-      <p>Free CompTIA Security+ practice test with <strong>1900+ exam-style questions</strong> across 5 domains, organized like the real SY0-701 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>CompTIA Security+ Practice Test and Practice Exam Questions (<span translate="no">SY0-701</span>)</h1>
+      <p>Free CompTIA Security+ practice test with <strong>1900+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">SY0-701</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Security+ certifies professionals who can assess enterprise security posture, monitor hybrid environments, operate within governance and compliance frameworks, and identify and respond to security incidents.</p>
       <p><em>Maximum 90 questions · 90 minutes · Multiple-choice and performance-based · Recommended 2 years IT administration with security focus</em></p>
       <h2>Exam at a Glance</h2>
@@ -415,6 +686,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.comptia.org/en-us/certifications/security/" rel="noopener" target="_blank">official exam page</a></p>
       <p class="cert-book"><a href="/comptia-security-plus/how-to-book/">How to book the CompTIA Security+ exam: where to register, cost, ID and retakes</a></p>
+      <h2 id="sample-questions">SY0-701 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/general-security-concepts/12">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/general-security-concepts/">1.0 General Security Concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A data center requires dual-person integrity (DPI) for all changes to production systems, two authorized personnel must be present for any production modification. This control is BEST categorized as which type and category?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Technical preventive, it uses a system to require two approvals</li><li>B. Managerial corrective, it is a policy that corrects errors after they occur</li><li>C. Physical detective, it detects when unauthorized persons enter the data center</li><li>D. Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes</strong></p>
+          <p>DPI as a human-enforced presence requirement is an operational control (relying on people following procedures) and preventive (prevents unauthorized single-person changes before they occur). This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/246">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/threats-vulnerabilities-and-mitigations/">2.0 Threats, Vulnerabilities, and Mitigations</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A user opens a JPEG image attached to an email. The image causes the image viewer application to crash and installs malware. What type of image-based attack occurred?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Steganography, malware was hidden in the image pixels</li><li>B. Watering hole attack, the user visited a compromised website containing the image</li><li>C. Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer&#39;s parsing code, enabling arbitrary code execution that installed malware</li><li>D. QR code attack, the image contained a hidden QR code</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer&#39;s parsing code, enabling arbitrary code execution that installed malware</strong></p>
+          <p>Malformed image files exploiting parser vulnerabilities is a well-documented attack technique. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/262">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/threats-vulnerabilities-and-mitigations/">2.0 Threats, Vulnerabilities, and Mitigations</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> An organization&#39;s web application has a SQL injection vulnerability. This is an example of which type of vulnerable software attack surface?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Client-based, the vulnerability is in the user&#39;s browser</li><li>B. Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user&#39;s device</li><li>C. Removable device, the SQL injection comes from a USB drive</li><li>D. Client-based, the SQL queries are generated by installed client software</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user&#39;s device</strong></p>
+          <p>Server-side SQL injection is an agentless vulnerability, attackers exploit it through standard HTTP requests without needing any installed attack tool. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-architecture/1860">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/security-architecture/">3.0 Security Architecture</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Which of the following BEST describes the purpose of data classification in an organization?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Data classification is the process of encrypting all organizational data using a single encryption standard regardless of sensitivity</li><li>B. Data classification is a process for organizing files into folders on a file system to improve retrieval speed</li><li>C. Data classification is a compliance requirement that applies only to government and military organizations handling classified national security information</li><li>D. Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data</strong></p>
+          <p>Data classification assigns sensitivity labels to data so that appropriate protective controls can be applied based on the data&#39;s value and risk, enabling proportional security investment. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-operations/867">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/security-operations/">4.0 Security Operations</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What is the security purpose of maintaining a hardware and software asset inventory?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Asset inventory serves critical security functions: you cannot protect what you don&#39;t know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals</li><li>B. Asset inventory is a financial control for depreciation, it has no security purpose</li><li>C. Asset inventory only matters for physical hardware, software assets are tracked by vendors</li><li>D. Asset inventory only needs to be accurate at the time of audit, real-time accuracy is not required for security</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Asset inventory serves critical security functions: you cannot protect what you don&#39;t know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals</strong></p>
+          <p>Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control, all critical security functions. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-operations/938">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/security-operations/">4.0 Security Operations</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A SIEM receives application logs from a web application. An analyst writes a correlation rule: alert when a single IP address has more than 20 authentication failures within 5 minutes followed by a successful authentication. What attack does this detect and what evasion technique defeats it?</p>
+        
+        <ul class="seo-cq-choices"><li>A. This rule detects SQL injection, authentication failures indicate database query errors</li><li>B. This rule has no evasion vulnerabilities, it detects all brute force attacks comprehensively</li><li>C. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines</li><li>D. This rule detects DDoS attacks, high authentication failure rates indicate volumetric attacks</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines</strong></p>
+          <p>The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques, user-centric and behavioral detection addresses these gaps. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1517">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/security-program-management-and-oversight/">5.0 Security Program Management and Oversight</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> What is Single Loss Expectancy (SLE) and how is it calculated?</p>
+        
+        <ul class="seo-cq-choices"><li>A. SLE is the total annual cost of a specific risk, it represents the expected annual financial impact of a risk</li><li>B. Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output</li><li>C. SLE includes all costs associated with a risk, it represents the worst-case maximum possible loss</li><li>D. SLE is always identical to asset value, exposure factors are used only for partial loss scenarios</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output</strong></p>
+          <p>SLE = Asset Value × Exposure Factor, representing the expected monetary loss from a single occurrence of a specific risk event based on what portion of the asset&#39;s value would be lost. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1420">
+        <p class="seo-cq-dom"><a href="/comptia-security-plus/security-program-management-and-oversight/">5.0 Security Program Management and Oversight</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> An information security policy is issued by the CEO and signed by the CISO. One year later the CISO leaves. An employee who violates the policy argues it is no longer valid because the signing CISO is gone. How should information security policies be structured to ensure perpetual organizational authority?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: &#39;This policy is issued by the Chief Information Security Officer on behalf of the organization&#39; rather than &#39;signed by Jane Smith, CISO&#39;; when a new CISO is appointed they inherit the role&#39;s authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes</li><li>B. Policies signed by a specific individual are invalidated when that individual leaves, update all policies when key signatories change</li><li>C. Replace all policies whenever key signatories change, current signatures ensure policy validity</li><li>D. Only the board can issue valid security policies, management-level policies have no organizational authority</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: &#39;This policy is issued by the Chief Information Security Officer on behalf of the organization&#39; rather than &#39;signed by Jane Smith, CISO&#39;; when a new CISO is appointed they inherit the role&#39;s authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes</strong></p>
+          <p>Role-based rather than individual-based authority, board or executive committee adoption for highest-level policies, a policy management framework delegating authority to the CISO role, annual reaffirmation, and organizational document ownership ensure perpetual policy authority. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/comptia-security-plus/general-security-concepts/"><strong>1.0 General Security Concepts</strong>, 164 questions (12% of exam)</a></li>
@@ -423,6 +776,431 @@
           <li><a href="/comptia-security-plus/security-operations/"><strong>4.0 Security Operations</strong>, 644 questions (28% of exam)</a></li>
           <li><a href="/comptia-security-plus/security-program-management-and-oversight/"><strong>5.0 Security Program Management and Oversight</strong>, 447 questions (20% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">SY0-701</span> Acronyms List</h2>
+      <details class="seo-terms-fold" open><summary>All 327 terms</summary>
+      <dl class="seo-terms">
+        <div><dt translate="no">AAA</dt><dd>Authentication, Authorization, and Accounting</dd></div>
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">AES</dt><dd>Advanced Encryption Standard</dd></div>
+        <div><dt translate="no">AES-256</dt><dd>Advanced Encryption Standard 256-bit</dd></div>
+        <div><dt translate="no">AH</dt><dd>Authentication Header</dd></div>
+        <div><dt translate="no">AI</dt><dd>Artificial Intelligence</dd></div>
+        <div><dt translate="no">AIS</dt><dd>Automated Indicator Sharing</dd></div>
+        <div><dt translate="no">ALE</dt><dd>Annualized Loss Expectancy</dd></div>
+        <div><dt translate="no">AP</dt><dd>Access Point</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">APT</dt><dd>Advanced Persistent Threat</dd></div>
+        <div><dt translate="no">ARO</dt><dd>Annualized Rate of Occurrence</dd></div>
+        <div><dt translate="no">ARP</dt><dd>Address Resolution Protocol</dd></div>
+        <div><dt translate="no">ASLR</dt><dd>Address Space Layout Randomization</dd></div>
+        <div><dt translate="no">ATT&amp;CK</dt><dd>Adversarial Tactics, Techniques, and Common Knowledge</dd></div>
+        <div><dt translate="no">AUP</dt><dd>Acceptable Use Policy</dd></div>
+        <div><dt translate="no">AV</dt><dd>Antivirus</dd></div>
+        <div><dt translate="no">BASH</dt><dd>Bourne Again Shell</dd></div>
+        <div><dt translate="no">BCP</dt><dd>Business Continuity Planning</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol</dd></div>
+        <div><dt translate="no">BIA</dt><dd>Business Impact Analysis</dd></div>
+        <div><dt translate="no">BIOS</dt><dd>Basic Input/Output System</dd></div>
+        <div><dt translate="no">BPA</dt><dd>Business Partners Agreement</dd></div>
+        <div><dt translate="no">BPDU</dt><dd>Bridge Protocol Data Unit</dd></div>
+        <div><dt translate="no">BYOD</dt><dd>Bring Your Own Device</dd></div>
+        <div><dt translate="no">CA</dt><dd>Certificate Authority</dd></div>
+        <div><dt translate="no">CAPTCHA</dt><dd>Completely Automated Public Turing Test to Tell Computers and Humans Apart</dd></div>
+        <div><dt translate="no">CAR</dt><dd>Corrective Action Report</dd></div>
+        <div><dt translate="no">CASB</dt><dd>Cloud Access Security Broker</dd></div>
+        <div><dt translate="no">CBC</dt><dd>Cipher Block Chaining</dd></div>
+        <div><dt translate="no">CCMP</dt><dd>Counter Mode/CBC-MAC Protocol</dd></div>
+        <div><dt translate="no">CCTV</dt><dd>Closed-circuit Television</dd></div>
+        <div><dt translate="no">CERT</dt><dd>Computer Emergency Response Team</dd></div>
+        <div><dt translate="no">CFB</dt><dd>Cipher Feedback</dd></div>
+        <div><dt translate="no">CHAP</dt><dd>Challenge Handshake Authentication Protocol</dd></div>
+        <div><dt translate="no">CIA</dt><dd>Confidentiality, Integrity, Availability</dd></div>
+        <div><dt translate="no">CIO</dt><dd>Chief Information Officer</dd></div>
+        <div><dt translate="no">CIRT</dt><dd>Computer Incident Response Team</dd></div>
+        <div><dt translate="no">CMS</dt><dd>Content Management System</dd></div>
+        <div><dt translate="no">COOP</dt><dd>Continuity of Operation Planning</dd></div>
+        <div><dt translate="no">COPE</dt><dd>Corporate Owned, Personally Enabled</dd></div>
+        <div><dt translate="no">CP</dt><dd>Contingency Planning</dd></div>
+        <div><dt translate="no">CRC</dt><dd>Cyclical Redundancy Check</dd></div>
+        <div><dt translate="no">CRL</dt><dd>Certificate Revocation List</dd></div>
+        <div><dt translate="no">CSO</dt><dd>Chief Security Officer</dd></div>
+        <div><dt translate="no">CSP</dt><dd>Cloud Service Provider</dd></div>
+        <div><dt translate="no">CSR</dt><dd>Certificate Signing Request</dd></div>
+        <div><dt translate="no">CSRF</dt><dd>Cross-site Request Forgery</dd></div>
+        <div><dt translate="no">CSU</dt><dd>Channel Service Unit</dd></div>
+        <div><dt translate="no">CTM</dt><dd>Counter Mode</dd></div>
+        <div><dt translate="no">CTO</dt><dd>Chief Technology Officer</dd></div>
+        <div><dt translate="no">CVE</dt><dd>Common Vulnerability Enumeration</dd></div>
+        <div><dt translate="no">CVSS</dt><dd>Common Vulnerability Scoring System</dd></div>
+        <div><dt translate="no">CYOD</dt><dd>Choose Your Own Device</dd></div>
+        <div><dt translate="no">DAC</dt><dd>Discretionary Access Control</dd></div>
+        <div><dt translate="no">DBA</dt><dd>Database Administrator</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DEP</dt><dd>Data Execution Prevention</dd></div>
+        <div><dt translate="no">DES</dt><dd>Digital Encryption Standard</dd></div>
+        <div><dt translate="no">DHCP</dt><dd>Dynamic Host Configuration Protocol</dd></div>
+        <div><dt translate="no">DHE</dt><dd>Diffie-Hellman Ephemeral</dd></div>
+        <div><dt translate="no">DKIM</dt><dd>DomainKeys Identified Mail</dd></div>
+        <div><dt translate="no">DLL</dt><dd>Dynamic Link Library</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention</dd></div>
+        <div><dt translate="no">DMARC</dt><dd>Domain Message Authentication Reporting and Conformance</dd></div>
+        <div><dt translate="no">DNAT</dt><dd>Destination Network Address Translation</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">DoS</dt><dd>Denial of Service</dd></div>
+        <div><dt translate="no">DPO</dt><dd>Data Privacy Officer</dd></div>
+        <div><dt translate="no">DRP</dt><dd>Disaster Recovery Plan</dd></div>
+        <div><dt translate="no">DSA</dt><dd>Digital Signature Algorithm</dd></div>
+        <div><dt translate="no">DSL</dt><dd>Digital Subscriber Line</dd></div>
+        <div><dt translate="no">EAP</dt><dd>Extensible Authentication Protocol</dd></div>
+        <div><dt translate="no">ECB</dt><dd>Electronic Code Book</dd></div>
+        <div><dt translate="no">ECC</dt><dd>Elliptic Curve Cryptography</dd></div>
+        <div><dt translate="no">ECDHE</dt><dd>Elliptic Curve Diffie-Hellman Ephemeral</dd></div>
+        <div><dt translate="no">ECDSA</dt><dd>Elliptic Curve Digital Signature Algorithm</dd></div>
+        <div><dt translate="no">EDR</dt><dd>Endpoint Detection and Response</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Encrypted File System</dd></div>
+        <div><dt translate="no">ERP</dt><dd>Enterprise Resource Planning</dd></div>
+        <div><dt translate="no">ESN</dt><dd>Electronic Serial Number</dd></div>
+        <div><dt translate="no">ESP</dt><dd>Encapsulated Security Payload</dd></div>
+        <div><dt translate="no">FACL</dt><dd>File System Access Control List</dd></div>
+        <div><dt translate="no">FDE</dt><dd>Full Disk Encryption</dd></div>
+        <div><dt translate="no">FIM</dt><dd>File Integrity Management</dd></div>
+        <div><dt translate="no">FPGA</dt><dd>Field Programmable Gate Array</dd></div>
+        <div><dt translate="no">FRR</dt><dd>False Rejection Rate</dd></div>
+        <div><dt translate="no">FTP</dt><dd>File Transfer Protocol</dd></div>
+        <div><dt translate="no">FTPS</dt><dd>Secured File Transfer Protocol</dd></div>
+        <div><dt translate="no">GCM</dt><dd>Galois Counter Mode</dd></div>
+        <div><dt translate="no">GDPR</dt><dd>General Data Protection Regulation</dd></div>
+        <div><dt translate="no">GPG</dt><dd>Gnu Privacy Guard</dd></div>
+        <div><dt translate="no">GPO</dt><dd>Group Policy Object</dd></div>
+        <div><dt translate="no">GPS</dt><dd>Global Positioning System</dd></div>
+        <div><dt translate="no">GPU</dt><dd>Graphics Processing Unit</dd></div>
+        <div><dt translate="no">GRE</dt><dd>Generic Routing Encapsulation</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">HDD</dt><dd>Hard Disk Drive</dd></div>
+        <div><dt translate="no">HIDS</dt><dd>Host-based Intrusion Detection System</dd></div>
+        <div><dt translate="no">HIPS</dt><dd>Host-based Intrusion Prevention System</dd></div>
+        <div><dt translate="no">HMAC</dt><dd>Hashed Message Authentication Code</dd></div>
+        <div><dt translate="no">HOTP</dt><dd>HMAC-based One-time Password</dd></div>
+        <div><dt translate="no">HSM</dt><dd>Hardware Security Module</dd></div>
+        <div><dt translate="no">HTML</dt><dd>Hypertext Markup Language</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">HTTPS</dt><dd>Hypertext Transfer Protocol Secure</dd></div>
+        <div><dt translate="no">HVAC</dt><dd>Heating, Ventilation Air Conditioning</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">ICMP</dt><dd>Internet Control Message Protocol</dd></div>
+        <div><dt translate="no">ICS</dt><dd>Industrial Control Systems</dd></div>
+        <div><dt translate="no">IDEA</dt><dd>International Data Encryption Algorithm</dd></div>
+        <div><dt translate="no">IDF</dt><dd>Intermediate Distribution Frame</dd></div>
+        <div><dt translate="no">IdP</dt><dd>Identity Provider</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IEEE</dt><dd>Institute of Electrical and Electronics Engineers</dd></div>
+        <div><dt translate="no">IKE</dt><dd>Internet Key Exchange</dd></div>
+        <div><dt translate="no">IM</dt><dd>Instant Messaging</dd></div>
+        <div><dt translate="no">IMAP</dt><dd>Internet Message Access Protocol</dd></div>
+        <div><dt translate="no">IoC</dt><dd>Indicators of Compromise</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things</dd></div>
+        <div><dt translate="no">IP</dt><dd>Internet Protocol</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">IPSec</dt><dd>Internet Protocol Security</dd></div>
+        <div><dt translate="no">IR</dt><dd>Incident Response</dd></div>
+        <div><dt translate="no">IRC</dt><dd>Internet Relay Chat</dd></div>
+        <div><dt translate="no">IRP</dt><dd>Incident Response Plan</dd></div>
+        <div><dt translate="no">ISO</dt><dd>International Standards Organization</dd></div>
+        <div><dt translate="no">ISP</dt><dd>Internet Service Provider</dd></div>
+        <div><dt translate="no">ISSO</dt><dd>Information Systems Security Officer</dd></div>
+        <div><dt translate="no">IV</dt><dd>Initialization Vector</dd></div>
+        <div><dt translate="no">KDC</dt><dd>Key Distribution Center</dd></div>
+        <div><dt translate="no">KEK</dt><dd>Key Encryption Key</dd></div>
+        <div><dt translate="no">L2TP</dt><dd>Layer 2 Tunneling Protocol</dd></div>
+        <div><dt translate="no">LAN</dt><dd>Local Area Network</dd></div>
+        <div><dt translate="no">LDAP</dt><dd>Lightweight Directory Access Protocol</dd></div>
+        <div><dt translate="no">LEAP</dt><dd>Lightweight Extensible Authentication Protocol</dd></div>
+        <div><dt translate="no">MaaS</dt><dd>Monitoring as a Service</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Mandatory Access Control</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Media Access Control</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Message Authentication Code</dd></div>
+        <div><dt translate="no">MAN</dt><dd>Metropolitan Area Network</dd></div>
+        <div><dt translate="no">MBR</dt><dd>Master Boot Record</dd></div>
+        <div><dt translate="no">MD5</dt><dd>Message Digest 5</dd></div>
+        <div><dt translate="no">MDF</dt><dd>Main Distribution Frame</dd></div>
+        <div><dt translate="no">MDM</dt><dd>Mobile Device Management</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor Authentication</dd></div>
+        <div><dt translate="no">MFD</dt><dd>Multifunction Device</dd></div>
+        <div><dt translate="no">MFP</dt><dd>Multifunction Printer</dd></div>
+        <div><dt translate="no">ML</dt><dd>Machine Learning</dd></div>
+        <div><dt translate="no">MMS</dt><dd>Multimedia Message Service</dd></div>
+        <div><dt translate="no">MOA</dt><dd>Memorandum of Agreement</dd></div>
+        <div><dt translate="no">MOU</dt><dd>Memorandum of Understanding</dd></div>
+        <div><dt translate="no">MPLS</dt><dd>Multi-protocol Label Switching</dd></div>
+        <div><dt translate="no">MSA</dt><dd>Master Service Agreement</dd></div>
+        <div><dt translate="no">MSCHAP</dt><dd>Microsoft Challenge Handshake Authentication Protocol</dd></div>
+        <div><dt translate="no">MSP</dt><dd>Managed Service Provider</dd></div>
+        <div><dt translate="no">MSSP</dt><dd>Managed Security Service Provider</dd></div>
+        <div><dt translate="no">MTBF</dt><dd>Mean Time Between Failures</dd></div>
+        <div><dt translate="no">MTTF</dt><dd>Mean Time to Failure</dd></div>
+        <div><dt translate="no">MTTR</dt><dd>Mean Time to Recover</dd></div>
+        <div><dt translate="no">MTU</dt><dd>Maximum Transmission Unit</dd></div>
+        <div><dt translate="no">NAC</dt><dd>Network Access Control</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NDA</dt><dd>Non-disclosure Agreement</dd></div>
+        <div><dt translate="no">NFC</dt><dd>Near Field Communication</dd></div>
+        <div><dt translate="no">NGFW</dt><dd>Next-generation Firewall</dd></div>
+        <div><dt translate="no">NIDS</dt><dd>Network-based Intrusion Detection System</dd></div>
+        <div><dt translate="no">NIPS</dt><dd>Network-based Intrusion Prevention System</dd></div>
+        <div><dt translate="no">NIST</dt><dd>National Institute of Standards &amp; Technology</dd></div>
+        <div><dt translate="no">NTFS</dt><dd>New Technology File System</dd></div>
+        <div><dt translate="no">NTLM</dt><dd>New Technology LAN Manager</dd></div>
+        <div><dt translate="no">NTP</dt><dd>Network Time Protocol</dd></div>
+        <div><dt translate="no">OAUTH</dt><dd>Open Authorization</dd></div>
+        <div><dt translate="no">OCSP</dt><dd>Online Certificate Status Protocol</dd></div>
+        <div><dt translate="no">OID</dt><dd>Object Identifier</dd></div>
+        <div><dt translate="no">OS</dt><dd>Operating System</dd></div>
+        <div><dt translate="no">OSINT</dt><dd>Open-source Intelligence</dd></div>
+        <div><dt translate="no">OSPF</dt><dd>Open Shortest Path First</dd></div>
+        <div><dt translate="no">OT</dt><dd>Operational Technology</dd></div>
+        <div><dt translate="no">OTA</dt><dd>Over the Air</dd></div>
+        <div><dt translate="no">OVAL</dt><dd>Open Vulnerability Assessment Language</dd></div>
+        <div><dt translate="no">P12</dt><dd>PKCS #12</dd></div>
+        <div><dt translate="no">P2P</dt><dd>Peer to Peer</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PAC</dt><dd>Proxy Auto Configuration</dd></div>
+        <div><dt translate="no">PAM</dt><dd>Privileged Access Management</dd></div>
+        <div><dt translate="no">PAM</dt><dd>Pluggable Authentication Modules</dd></div>
+        <div><dt translate="no">PAP</dt><dd>Password Authentication Protocol</dd></div>
+        <div><dt translate="no">PAT</dt><dd>Port Address Translation</dd></div>
+        <div><dt translate="no">PBKDF2</dt><dd>Password-based Key Derivation Function 2</dd></div>
+        <div><dt translate="no">PBX</dt><dd>Private Branch Exchange</dd></div>
+        <div><dt translate="no">PCAP</dt><dd>Packet Capture</dd></div>
+        <div><dt translate="no">PCI DSS</dt><dd>Payment Card Industry Data Security Standard</dd></div>
+        <div><dt translate="no">PDU</dt><dd>Power Distribution Unit</dd></div>
+        <div><dt translate="no">PEAP</dt><dd>Protected Extensible Authentication Protocol</dd></div>
+        <div><dt translate="no">PED</dt><dd>Personal Electronic Device</dd></div>
+        <div><dt translate="no">PEM</dt><dd>Privacy Enhanced Mail</dd></div>
+        <div><dt translate="no">PFS</dt><dd>Perfect Forward Secrecy</dd></div>
+        <div><dt translate="no">PGP</dt><dd>Pretty Good Privacy</dd></div>
+        <div><dt translate="no">PHI</dt><dd>Personal Health Information</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">PIV</dt><dd>Personal Identity Verification</dd></div>
+        <div><dt translate="no">PKCS</dt><dd>Public Key Cryptography Standards</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure</dd></div>
+        <div><dt translate="no">POP</dt><dd>Post Office Protocol</dd></div>
+        <div><dt translate="no">POTS</dt><dd>Plain Old Telephone Service</dd></div>
+        <div><dt translate="no">PPP</dt><dd>Point-to-Point Protocol</dd></div>
+        <div><dt translate="no">PPTP</dt><dd>Point-to-Point Tunneling Protocol</dd></div>
+        <div><dt translate="no">PSK</dt><dd>Pre-shared Key</dd></div>
+        <div><dt translate="no">PTZ</dt><dd>Pan-tilt-zoom</dd></div>
+        <div><dt translate="no">PUP</dt><dd>Potentially Unwanted Program</dd></div>
+        <div><dt translate="no">RA</dt><dd>Recovery Agent</dd></div>
+        <div><dt translate="no">RA</dt><dd>Registration Authority</dd></div>
+        <div><dt translate="no">RACE</dt><dd>Research and Development in Advanced Communications Technologies in Europe</dd></div>
+        <div><dt translate="no">RAD</dt><dd>Rapid Application Development</dd></div>
+        <div><dt translate="no">RADIUS</dt><dd>Remote Authentication Dial-in User Service</dd></div>
+        <div><dt translate="no">RAID</dt><dd>Redundant Array of Inexpensive Disks</dd></div>
+        <div><dt translate="no">RAS</dt><dd>Remote Access Server</dd></div>
+        <div><dt translate="no">RAT</dt><dd>Remote Access Trojan</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-based Access Control</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Rule-based Access Control</dd></div>
+        <div><dt translate="no">RC4</dt><dd>Rivest Cipher version 4</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">RFID</dt><dd>Radio Frequency Identifier</dd></div>
+        <div><dt translate="no">RIPEMD</dt><dd>RACE Integrity Primitives Evaluation Message Digest</dd></div>
+        <div><dt translate="no">ROI</dt><dd>Return on Investment</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RSA</dt><dd>Rivest, Shamir, &amp; Adleman</dd></div>
+        <div><dt translate="no">RTBH</dt><dd>Remotely Triggered Black Hole</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">RTOS</dt><dd>Real-time Operating System</dd></div>
+        <div><dt translate="no">RTP</dt><dd>Real-time Transport Protocol</dd></div>
+        <div><dt translate="no">S/MIME</dt><dd>Secure/Multipurpose Internet Mail Extensions</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SAE</dt><dd>Simultaneous Authentication of Equals</dd></div>
+        <div><dt translate="no">SAML</dt><dd>Security Assertions Markup Language</dd></div>
+        <div><dt translate="no">SAN</dt><dd>Storage Area Network</dd></div>
+        <div><dt translate="no">SAN</dt><dd>Subject Alternative Name</dd></div>
+        <div><dt translate="no">SASE</dt><dd>Secure Access Service Edge</dd></div>
+        <div><dt translate="no">SCADA</dt><dd>Supervisory Control and Data Acquisition</dd></div>
+        <div><dt translate="no">SCAP</dt><dd>Security Content Automation Protocol</dd></div>
+        <div><dt translate="no">SCEP</dt><dd>Simple Certificate Enrollment Protocol</dd></div>
+        <div><dt translate="no">SD-WAN</dt><dd>Software-defined Wide Area Network</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SDLC</dt><dd>Software Development Lifecycle</dd></div>
+        <div><dt translate="no">SDLM</dt><dd>Software Development Lifecycle Methodology</dd></div>
+        <div><dt translate="no">SDN</dt><dd>Software-defined Networking</dd></div>
+        <div><dt translate="no">SE Linux</dt><dd>Security-enhanced Linux</dd></div>
+        <div><dt translate="no">SED</dt><dd>Self-encrypting Drives</dd></div>
+        <div><dt translate="no">SEH</dt><dd>Structured Exception Handler</dd></div>
+        <div><dt translate="no">SFTP</dt><dd>Secured File Transfer Protocol</dd></div>
+        <div><dt translate="no">SHA</dt><dd>Secure Hashing Algorithm</dd></div>
+        <div><dt translate="no">SHTTP</dt><dd>Secure Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security Information and Event Management</dd></div>
+        <div><dt translate="no">SIM</dt><dd>Subscriber Identity Module</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service-level Agreement</dd></div>
+        <div><dt translate="no">SLE</dt><dd>Single Loss Expectancy</dd></div>
+        <div><dt translate="no">SMS</dt><dd>Short Message Service</dd></div>
+        <div><dt translate="no">SMTP</dt><dd>Simple Mail Transfer Protocol</dd></div>
+        <div><dt translate="no">SMTPS</dt><dd>Simple Mail Transfer Protocol Secure</dd></div>
+        <div><dt translate="no">SNMP</dt><dd>Simple Network Management Protocol</dd></div>
+        <div><dt translate="no">SOAP</dt><dd>Simple Object Access Protocol</dd></div>
+        <div><dt translate="no">SOAR</dt><dd>Security Orchestration, Automation, Response</dd></div>
+        <div><dt translate="no">SoC</dt><dd>System on Chip</dd></div>
+        <div><dt translate="no">SOC</dt><dd>Security Operations Center</dd></div>
+        <div><dt translate="no">SOW</dt><dd>Statement of Work</dd></div>
+        <div><dt translate="no">SPF</dt><dd>Sender Policy Framework</dd></div>
+        <div><dt translate="no">SPIM</dt><dd>Spam over Internet Messaging</dd></div>
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">SQLi</dt><dd>SQL Injection</dd></div>
+        <div><dt translate="no">SRTP</dt><dd>Secure Real-Time Protocol</dd></div>
+        <div><dt translate="no">SSD</dt><dd>Solid State Drive</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell</dd></div>
+        <div><dt translate="no">SSL</dt><dd>Secure Sockets Layer</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-on</dd></div>
+        <div><dt translate="no">STIX</dt><dd>Structured Threat Information eXchange</dd></div>
+        <div><dt translate="no">SWG</dt><dd>Secure Web Gateway</dd></div>
+        <div><dt translate="no">TACACS+</dt><dd>Terminal Access Controller Access Control System</dd></div>
+        <div><dt translate="no">TAXII</dt><dd>Trusted Automated eXchange of Indicator Information</dd></div>
+        <div><dt translate="no">TCP/IP</dt><dd>Transmission Control Protocol/Internet Protocol</dd></div>
+        <div><dt translate="no">TGT</dt><dd>Ticket Granting Ticket</dd></div>
+        <div><dt translate="no">TKIP</dt><dd>Temporal Key Integrity Protocol</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TOC</dt><dd>Time-of-check</dd></div>
+        <div><dt translate="no">TOTP</dt><dd>Time-based One-time Password</dd></div>
+        <div><dt translate="no">TOU</dt><dd>Time-of-use</dd></div>
+        <div><dt translate="no">TPM</dt><dd>Trusted Platform Module</dd></div>
+        <div><dt translate="no">TTP</dt><dd>Tactics, Techniques, and Procedures</dd></div>
+        <div><dt translate="no">TSIG</dt><dd>Transaction Signature</dd></div>
+        <div><dt translate="no">UAT</dt><dd>User Acceptance Testing</dd></div>
+        <div><dt translate="no">UAV</dt><dd>Unmanned Aerial Vehicle</dd></div>
+        <div><dt translate="no">UDP</dt><dd>User Datagram Protocol</dd></div>
+        <div><dt translate="no">UEFI</dt><dd>Unified Extensible Firmware Interface</dd></div>
+        <div><dt translate="no">UEM</dt><dd>Unified Endpoint Management</dd></div>
+        <div><dt translate="no">UPS</dt><dd>Uninterruptable Power Supply</dd></div>
+        <div><dt translate="no">URI</dt><dd>Uniform Resource Identifier</dd></div>
+        <div><dt translate="no">URL</dt><dd>Universal Resource Locator</dd></div>
+        <div><dt translate="no">USB</dt><dd>Universal Serial Bus</dd></div>
+        <div><dt translate="no">USB OTG</dt><dd>USB On the Go</dd></div>
+        <div><dt translate="no">UTM</dt><dd>Unified Threat Management</dd></div>
+        <div><dt translate="no">UTP</dt><dd>Unshielded Twisted Pair</dd></div>
+        <div><dt translate="no">VBA</dt><dd>Visual Basic</dd></div>
+        <div><dt translate="no">VDE</dt><dd>Virtual Desktop Environment</dd></div>
+        <div><dt translate="no">VDI</dt><dd>Virtual Desktop Infrastructure</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual Local Area Network</dd></div>
+        <div><dt translate="no">VLSM</dt><dd>Variable Length Subnet Masking</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual Machine</dd></div>
+        <div><dt translate="no">VoIP</dt><dd>Voice over IP</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">VTC</dt><dd>Video Teleconferencing</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+        <div><dt translate="no">WAP</dt><dd>Wireless Access Point</dd></div>
+        <div><dt translate="no">WEP</dt><dd>Wired Equivalent Privacy</dd></div>
+        <div><dt translate="no">WIDS</dt><dd>Wireless Intrusion Detection System</dd></div>
+        <div><dt translate="no">WIPS</dt><dd>Wireless Intrusion Prevention System</dd></div>
+        <div><dt translate="no">WO</dt><dd>Work Order</dd></div>
+        <div><dt translate="no">WPA</dt><dd>Wi-Fi Protected Access</dd></div>
+        <div><dt translate="no">WPS</dt><dd>Wi-Fi Protected Setup</dd></div>
+        <div><dt translate="no">WTLS</dt><dd>Wireless TLS</dd></div>
+        <div><dt translate="no">XDR</dt><dd>Extended Detection and Response</dd></div>
+        <div><dt translate="no">XML</dt><dd>Extensible Markup Language</dd></div>
+        <div><dt translate="no">XOR</dt><dd>Exclusive Or</dd></div>
+        <div><dt translate="no">XSRF</dt><dd>Cross-site Request Forgery</dd></div>
+        <div><dt translate="no">XSS</dt><dd>Cross-site Scripting</dd></div>
+      </dl>
+      </details>
+      <h2 id="key-terms"><span translate="no">SY0-701</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>CIA Triad</dt><dd>Confidentiality, integrity, and availability: the three core security goals</dd></div>
+        <div><dt>Non-repudiation</dt><dd>Proof that a person sent or approved something, so they cannot deny it later</dd></div>
+        <div><dt translate="no">AAA</dt><dd>Authentication, authorization, and accounting of user and system access</dd></div>
+        <div><dt>Gap Analysis</dt><dd>Comparing current security controls with a target standard to find what is missing</dd></div>
+        <div><dt>Zero Trust</dt><dd>Never trust by default; verify every user, device, and request every time</dd></div>
+        <div><dt>Policy Enforcement Point</dt><dd>Zero Trust component that allows or blocks traffic on the policy engine decision</dd></div>
+        <div><dt>Technical Controls</dt><dd>Security measures carried out by technology, such as firewalls and encryption</dd></div>
+        <div><dt>Managerial Controls</dt><dd>Administrative measures such as risk assessments, policies, and planning</dd></div>
+        <div><dt>Operational Controls</dt><dd>Day-to-day measures carried out by people, such as guards and awareness training</dd></div>
+        <div><dt>Compensating Control</dt><dd>An alternative safeguard used when the primary control is not possible</dd></div>
+        <div><dt>Deterrent Control</dt><dd>Discourages an attacker from trying, such as a warning sign</dd></div>
+        <div><dt>Honeypot</dt><dd>A decoy system that lures attackers so their methods can be studied</dd></div>
+        <div><dt>Change Management</dt><dd>Approval, testing, impact analysis, and backout plans before any system change</dd></div>
+        <div><dt>Public Key Infrastructure</dt><dd>Certificate authorities, certificates, and keys that bind identities to public keys</dd></div>
+        <div><dt>Symmetric Encryption</dt><dd>One shared secret key both encrypts and decrypts, such as AES</dd></div>
+        <div><dt>Asymmetric Encryption</dt><dd>A public and private key pair, such as RSA or ECC</dd></div>
+        <div><dt>Hashing</dt><dd>A one-way fixed-length digest used to check integrity, such as SHA-256</dd></div>
+        <div><dt>Salting</dt><dd>Random data added to a password before hashing to defeat rainbow tables</dd></div>
+        <div><dt>Digital Signature</dt><dd>A hash signed with the sender private key to prove origin and integrity</dd></div>
+        <div><dt>Key Escrow</dt><dd>A trusted third party holds copies of keys so data can be recovered</dd></div>
+        <div><dt>Certificate Revocation</dt><dd>Cancelling a certificate before it expires, published by CRL or OCSP</dd></div>
+        <div><dt>Tokenization</dt><dd>Replacing sensitive data with a random token that maps back in a secure vault</dd></div>
+        <div><dt>Secure Enclave</dt><dd>Isolated hardware area that keeps keys and secrets away from the main OS</dd></div>
+        <div><dt>Threat Actor</dt><dd>Who attacks: nation state, organized crime, hacktivist, insider, or unskilled attacker</dd></div>
+        <div><dt>Attack Surface</dt><dd>Every point where an attacker could try to get in or pull data out</dd></div>
+        <div><dt>Phishing</dt><dd>Fraudulent messages that trick people into giving credentials or running malware</dd></div>
+        <div><dt>Business Email Compromise</dt><dd>An attacker uses or fakes an executive mailbox to request payments or data</dd></div>
+        <div><dt>Watering Hole Attack</dt><dd>Infecting a website the target group is known to visit</dd></div>
+        <div><dt>Supply Chain Attack</dt><dd>Compromising a vendor, software update, or component to reach its customers</dd></div>
+        <div><dt>Ransomware</dt><dd>Malware that encrypts or steals data and demands payment</dd></div>
+        <div><dt>Logic Bomb</dt><dd>Hidden code that runs a malicious action when a set condition is met</dd></div>
+        <div><dt>Rootkit</dt><dd>Malware that hides deep in the system to keep privileged access</dd></div>
+        <div><dt>SQL Injection</dt><dd>Untrusted input changes a database query; stopped with parameterized queries</dd></div>
+        <div><dt>Cross-site Scripting</dt><dd>Injected script runs in another user browser; stopped with output encoding</dd></div>
+        <div><dt>Buffer Overflow</dt><dd>Writing past a memory buffer to crash a program or run code</dd></div>
+        <div><dt>Race Condition</dt><dd>A flaw where timing between steps lets an attacker change the result (TOCTOU)</dd></div>
+        <div><dt>Zero-day</dt><dd>A vulnerability that is exploited before a patch exists</dd></div>
+        <div><dt>Password Spraying</dt><dd>Trying a few common passwords against many accounts to avoid lockouts</dd></div>
+        <div><dt>On-path Attack</dt><dd>An attacker secretly relays or changes traffic between two parties</dd></div>
+        <div><dt>Indicators of Compromise</dt><dd>Evidence of an attack, such as impossible travel, lockouts, or odd logins</dd></div>
+        <div><dt>Segmentation</dt><dd>Dividing a network into zones so a breach in one cannot spread easily</dd></div>
+        <div><dt>Hardening</dt><dd>Removing unneeded services, changing defaults, and patching to shrink the attack surface</dd></div>
+        <div><dt>Least Privilege</dt><dd>Give each user and process only the access its job requires</dd></div>
+        <div><dt>Shared Responsibility Model</dt><dd>The cloud provider secures the platform; the customer secures data and access</dd></div>
+        <div><dt>Infrastructure as Code</dt><dd>Defining servers and networks in versioned files for consistent, repeatable builds</dd></div>
+        <div><dt>Microservices</dt><dd>An application split into small independent services that talk over APIs</dd></div>
+        <div><dt>Air Gap</dt><dd>A system physically cut off from other networks</dd></div>
+        <div><dt>ICS and SCADA</dt><dd>Industrial control systems that run plants and utilities, often hard to patch</dd></div>
+        <div><dt>Jump Server</dt><dd>A hardened host admins pass through to manage systems in a secure zone</dd></div>
+        <div><dt>Next-generation Firewall</dt><dd>A firewall that inspects applications and users, not just ports and addresses</dd></div>
+        <div><dt>Web Application Firewall</dt><dd>Filters HTTP traffic to block attacks such as SQL injection and XSS</dd></div>
+        <div><dt>Fail-open vs Fail-closed</dt><dd>On failure a device either lets traffic through or blocks everything</dd></div>
+        <div><dt translate="no">SASE</dt><dd>Secure Access Service Edge: networking and security delivered from the cloud</dd></div>
+        <div><dt>Data Classification</dt><dd>Labeling data by sensitivity, such as public, confidential, or restricted</dd></div>
+        <div><dt>Data Sovereignty</dt><dd>Data is subject to the laws of the country where it is stored</dd></div>
+        <div><dt>Data at Rest, in Transit, in Use</dt><dd>The three states of data, each protected in a different way</dd></div>
+        <div><dt>High Availability</dt><dd>Clustering and load balancing so a service keeps running when a part fails</dd></div>
+        <div><dt>Hot, Warm, and Cold Sites</dt><dd>Recovery sites ready at once, in hours or days, or only after setup</dd></div>
+        <div><dt>Backups</dt><dd>Copies of data kept offsite or offline so it can be restored after loss</dd></div>
+        <div><dt>Secure Baseline</dt><dd>An approved standard configuration that systems are built and checked against</dd></div>
+        <div><dt>Mobile Device Management</dt><dd>Central control of phones and tablets: policies, apps, and remote wipe</dd></div>
+        <div><dt>Asset Inventory</dt><dd>A list of every device and system, with its owner, so it can be protected</dd></div>
+        <div><dt>Data Sanitization</dt><dd>Wiping, degaussing, or destroying media so data cannot be recovered</dd></div>
+        <div><dt>Vulnerability Scan</dt><dd>Automated check of systems for known weaknesses and missing patches</dd></div>
+        <div><dt translate="no">CVSS</dt><dd>Common Vulnerability Scoring System: rates how severe a vulnerability is</dd></div>
+        <div><dt>False Positive</dt><dd>An alert or scan finding that reports a problem that is not real</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Collects and correlates logs from many sources to spot and alert on threats</dd></div>
+        <div><dt translate="no">SOAR</dt><dd>Automates response playbooks across security tools</dd></div>
+        <div><dt>Data Loss Prevention</dt><dd>Detects and blocks sensitive data leaving by email, upload, or USB</dd></div>
+        <div><dt>Single Sign-on</dt><dd>One login gives access to many applications, often through SAML or OpenID Connect</dd></div>
+        <div><dt>Multifactor Authentication</dt><dd>Two or more of something you know, have, or are</dd></div>
+        <div><dt>Privileged Access Management</dt><dd>Controls, vaults, and records administrator credentials and sessions</dd></div>
+        <div><dt>Role-based Access Control</dt><dd>Permissions are granted to job roles, and users get the role</dd></div>
+        <div><dt>Incident Response Process</dt><dd>Preparation, detection, analysis, containment, eradication, recovery, lessons learned</dd></div>
+        <div><dt>Chain of Custody</dt><dd>A record of who handled evidence and when, so it holds up in court</dd></div>
+        <div><dt>Legal Hold</dt><dd>An order to preserve data that may be needed for a lawsuit</dd></div>
+        <div><dt>Root Cause Analysis</dt><dd>Finding the underlying reason an incident happened so it does not repeat</dd></div>
+        <div><dt>Security Governance</dt><dd>Policies, standards, procedures, and the boards and committees that oversee them</dd></div>
+        <div><dt>Acceptable Use Policy</dt><dd>Rules for how employees may use company systems and data</dd></div>
+        <div><dt>Risk Register</dt><dd>A list of identified risks with owners, ratings, and planned responses</dd></div>
+        <div><dt>Risk Appetite</dt><dd>How much risk an organization is willing to accept to reach its goals</dd></div>
+        <div><dt>Annualized Loss Expectancy</dt><dd>Single loss expectancy times annual rate of occurrence</dd></div>
+        <div><dt>Business Impact Analysis</dt><dd>Identifies critical functions and sets RTO and RPO for recovery</dd></div>
+        <div><dt>Third-party Risk Assessment</dt><dd>Checking a vendor security before and during a contract</dd></div>
+        <div><dt>Service Level Agreement</dt><dd>A contract that sets the level of service a provider must deliver</dd></div>
+        <div><dt>Right to Audit</dt><dd>A contract clause that lets the customer audit the vendor</dd></div>
+        <div><dt>Data Controller and Processor</dt><dd>The controller decides why data is processed; the processor handles it for them</dd></div>
+        <div><dt>Penetration Test</dt><dd>An authorized simulated attack to find weaknesses that can be exploited</dd></div>
+        <div><dt>Attestation</dt><dd>A formal statement, often by an auditor, that controls are in place</dd></div>
+        <div><dt>Security Awareness Training</dt><dd>Teaching staff to spot phishing and follow policy, often with simulated phishing</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fsecurityplus%2F" rel="nofollow sponsored">Top-rated SY0-701 course on Udemy</a></li>
@@ -431,7 +1209,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's CompTIA Security+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published SY0-701 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">SY0-701</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -469,7 +1247,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">SY0-701 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">SY0-701</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How hard is the Security+ SY0-701 exam?</h3>
           <p>It is a fair entry-level security exam, but it is broad. You face up to 90 multiple-choice and performance-based questions covering threats, cryptography, identity, and incident response. The performance-based questions trip people up most, so practice applying concepts, not just memorizing terms.</p>
@@ -521,19 +1299,19 @@
           <a class="cert-related-card" href="/comptia-cysa-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA CySA+</div>
-            <div class="cert-related-code">CS0-003</div>
+            <div class="cert-related-code" translate="no">CS0-003</div>
             <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
           </a>
           <a class="cert-related-card" href="/comptia-pentest-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA PenTest+</div>
-            <div class="cert-related-code">PT0-003</div>
+            <div class="cert-related-code" translate="no">PT0-003</div>
             <div class="cert-related-tag">Penetration testing and vulnerability management for security professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-security-specialty/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Security Specialty</div>
-            <div class="cert-related-code">SCS-C03</div>
+            <div class="cert-related-code" translate="no">SCS-C03</div>
             <div class="cert-related-tag">Secure AWS workloads end-to-end: detection, identity, data protection, and governance</div>
           </a>
         </div>

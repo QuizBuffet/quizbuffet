@@ -5,12 +5,14 @@
     "sync": "node sync-counts.js",
     "build:certs": "node scripts/build-certs.mjs",
     "build:css": "node scripts/build-css.mjs",
-    "build:seo": "node scripts/build-certs.mjs && node scripts/build-css.mjs && node scripts/build-seo.mjs",
+    "build:chunks": "node scripts/build-chunks.mjs",
+    "build:seo": "node scripts/build-certs.mjs && node scripts/build-chunks.mjs && node scripts/build-css.mjs && node scripts/build-seo.mjs",
     "check:weights": "node scripts/check-weights.mjs",
     "check:salaries": "node scripts/check-salaries.mjs",
     "check:seo-duplicates": "node scripts/check-seo-duplicates.mjs",
     "check:canonicals": "node scripts/check-canonicals.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "check:search": "node scripts/check-search.mjs",
     "audit": "node scripts/audit.mjs"
   },
   "devDependencies": {

@@ -4,6 +4,7 @@ export const cert = {
   seoName: 'CISSP (ISC2)',
   seoH1: 'CISSP Practice Test and Practice Exam: ISC2 Certified Information Systems Security Professional',
   code: 'CISSP',
+  aliases: ['CISSP'],
   seoDescription: 'Free CISSP practice test online: 800 ISC2 exam-style questions across all eight domains with explanations. No account, no paywall.',
   vendor: 'ISC2',
   tagline: 'The gold-standard senior cybersecurity certification',

@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-itf-plus',
   name: 'CompTIA ITF+',
   code: 'FC0-U61',
+  aliases: ['ITF', 'IT Fundamentals'],
   vendor: 'CompTIA',
   tagline: 'IT fundamentals for beginners and career changers',
   about: 'ITF+ (IT Fundamentals+) is a pre-professional certification covering core IT concepts for people exploring a career in technology. It covers computing basics, hardware, networking, operating systems, software, databases, and security fundamentals. No prior experience required: ideal for advanced end users and those considering CompTIA A+.',

@@ -85,7 +85,8 @@ export async function initListen(certMeta, domainSlug) {
   main.insertAdjacentHTML('beforeend', listenControlsHtml());
   const note = main.querySelector('#lsn-note');
   const setBody = main.querySelector('#lsn-set-body');
-  const showNote = () => { note.textContent = listenNoteText(ctx); };
+  // data-tip marks the plain tip (a text compare breaks once a browser translates the page).
+  const showNote = () => { const s = listenNoteText(ctx); note.textContent = s; note.dataset.tip = s === t('listen.tip') ? '1' : ''; };
 
   ctx.media = bindMediaSession({
     play: () => player?.play(), pause: () => player?.pause(), stop: () => player?.pause(),
@@ -128,7 +129,7 @@ export async function initListen(certMeta, domainSlug) {
   const playBtn = main.querySelector('#lsn-play');
   playBtn.disabled = !ctx.canSpeak;
   playBtn.addEventListener('click', () => {
-    if (note.textContent === t('listen.tip')) note.hidden = true;
+    if (note.dataset.tip === '1') note.hidden = true;
     player.toggle();
   });
   main.querySelector('#lsn-next').addEventListener('click', () => player.next());

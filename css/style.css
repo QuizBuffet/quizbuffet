@@ -1812,6 +1812,21 @@ a:is(:hover, :active) { text-decoration: underline; }
 .seo-sample-answer { padding: 8px 10px; border-radius: 6px; background: var(--subtle, #f2f2f2); font-size: 14px; }
 .seo-sample-correct { background: var(--correct-bg); color: #1a6; font-weight: 600; }
 .seo-sample-explain { margin: 0; padding: 10px 16px 16px; line-height: 1.6; color: var(--text-mid, #555); font-size: 14px; }
+/* Cert page static blocks (scripts/lib/certStatic.mjs): sample questions with a Show answer
+   <details>, and the acronym and concept lists. Inside #seo-static, so ID weight; tokens only. */
+#seo-static .seo-cq { border: 1px solid var(--border-mid); border-radius: 8px; padding: 10px 14px 4px; margin: 0 0 10px; color: var(--text); }
+#seo-static .seo-cq-dom { margin: 0 0 4px; font-size: 13px; }
+#seo-static .seo-cq-text { margin: 0 0 6px; }
+#seo-static .seo-cq-code { white-space: pre-wrap; overflow-x: auto; font-size: 13px; background: var(--subtle); color: var(--text); padding: 8px 10px; border-radius: 6px; margin: 0 0 6px; }
+#seo-static .seo-cq-choices { list-style: none; margin: 0 0 2px; padding: 0; }
+#seo-static .seo-cq-choices li { margin: 3px 0; }
+#seo-static .seo-cq-ans > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
+#seo-static .seo-cq-ans p { margin: 0 0 8px; }
+#seo-static .seo-terms { margin: 0.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
+#seo-static .seo-terms dt { font-weight: 700; color: var(--text); }
+#seo-static .seo-terms dd { margin: 0 0 8px; color: var(--text); }
+#seo-static .toefl-blank { white-space: nowrap; }
+#seo-static .seo-terms-fold > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
 
 /* === Domain page sibling nav (G4) === */
 .seo-domain-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
@@ -2432,8 +2447,12 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 
 /* ── Quiz ──────────────────────────────────────────────────────────────────── */
 .quiz-meta { font-size: clamp(15px, 4.1vw, 17px); color: var(--text-muted); margin: 14px 0 8px; }
-.kbd-hint  { display: block; font-size: 15px; color: var(--text-dim); margin-top: 2px; }
-@media (hover: none) { .kbd-hint { display: none; } }
+/* Practice notes under the status line: the one-time keyboard tip and the pace check (owner plan #4, #11). */
+#practice-notes:empty { display: none; }
+#practice-notes { margin: -4px 0 8px; }
+.practice-note { display: flex; align-items: center; flex-wrap: wrap; gap: 0 8px; margin: 0; font-size: 15px; line-height: 1.4; color: var(--text-mid); }
+.practice-note-hide { background: none; border: 0; padding: 0 6px; min-height: 44px; min-width: 44px; font: inherit; font-size: 15px; color: var(--text); text-decoration: underline; cursor: pointer; }
+.practice-note-hide:hover { text-decoration: none; }
 
 .question-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
 .question-badges { display: flex; gap: 6px; flex-wrap: wrap; }

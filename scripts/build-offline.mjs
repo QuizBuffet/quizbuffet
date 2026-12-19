@@ -171,7 +171,10 @@ export function buildOffline(root, certs, today) {
   const sizes = [];
   for (const cert of certs) {
     const s = cert.slug;
-    const urls = [`/${s}/`, `/${s}/mix/`];
+    // The quiz chunk index (scripts/build-chunks.mjs) is saved; the chunks are not: offline the
+    // quiz reads the saved domain files instead (js/loader/resolveStub.js), so a course never
+    // holds the same questions twice.
+    const urls = [`/${s}/`, `/${s}/mix/`, `/data/chunks/${s}/index.json`];
     for (const d of cert.domains) urls.push(`/${s}/${d.slug}/`, `/${s}/${d.slug}/quiz/`, `/data/certifications/${s}/${d.slug}.json`);
     for (const tpl of perCert) urls.push('/' + tpl.replace('{slug}', s));
     const meta = describe(root, urls);

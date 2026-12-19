@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-cloud-computing/#sample-questions",
+      "name": "ITS Cloud Sample Questions",
+      "url": "https://quizbuffet.com/its-cloud-computing/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Cloud Computing"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does mean time to repair (MTTR) measure?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The average time between one failure and the next"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The average cost of each repair job"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The average number of users affected by each failure"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "The average time to restore service after a failure",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Lower MTTR means faster recovery."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which description best fits infrastructure as a service?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Using a finished application in a browser with nothing to install or manage"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Uploading code to a platform that runs it without any server management"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Buying physical servers and installing them in a company-owned data center room"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Renting virtual servers, storage, and networks while managing the OS yourself",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "IaaS hands the customer raw building blocks and leaves the operating system to them."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which storage type, such as Amazon S3 or Azure Blob Storage, keeps files as objects reached over HTTP?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Block storage attached to a single VM as a disk"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "File storage mounted as a shared network drive"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Memory cache that is cleared on restart"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Object storage",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Objects are stored with metadata and accessed by URL or API."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Users notice that the first request to a serverless function after a quiet period is slower. What causes this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The function's code is deleted after every request by the platform"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The network blocks the first request of each hour"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The database runs a full backup before each request reaches the function"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A cold start while the platform prepares a new instance",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Idle functions must be loaded before they can run."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "How do feature flags help with deployment?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "They make the app run without a server of any kind"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "They replace all automated tests"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "They mark which developer wrote each feature in the code"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Code can ship switched off and be turned on later",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Flags separate releasing code from turning features on."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Why do containers provide less isolation than VMs?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Containers have no isolation of any kind"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Containers always run as the root user and are exposed to the internet"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Containers cannot use any network firewall rules"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Containers share one host kernel, so a kernel flaw can reach them all",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "VMs each run their own kernel behind the hypervisor."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Backups run at midnight and noon. A failure at 11 a.m. destroys the database. The RPO is 6 hours. What happened?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "About 1 hour was lost, well inside the RPO"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "No data was lost, since backups run twice a day without fail"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "About 6 hours of data was lost, exactly meeting the 6-hour RPO"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "About 11 hours of data was lost, breaking the 6-hour RPO",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The last backup was at midnight, 11 hours before the failure."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A customer asks why an automated system rejected their insurance claim. The team cannot explain because it uses a black-box service. What is the core problem?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The service is too fast for anyone to follow"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The claim was stored in the wrong storage tier and could not be read in time"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Customers have no right to ask about decisions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Without transparency, the customer cannot understand or challenge it",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Decisions people cannot understand are hard to contest."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Cloud Computing</nav>
       <h1>Certiport ITS Cloud Computing Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Cloud Computing practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Cloud exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Cloud Computing practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Cloud</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Cloud Computing certification shows foundational knowledge of cloud solutions: what they offer stakeholders, how they are priced, which offerings fit a business need, and how they are built, run, and governed. The exam is vendor-neutral, but you should know basic Azure and AWS terminology. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Cloud Concepts (IaaS, PaaS, and SaaS, cost and return on investment, performance, reliability, availability, scalability, SLAs, edge computing, and off-the-shelf vs custom solutions), Developing Cloud Architecture (public, private, and hybrid cloud, tenancy, architecture diagrams and data flows, virtualization, serverless, APIs, virtual machine sizing and regions, and storage requirements), Implementing the Cloud Development Life Cycle (source control, testing, integration with legacy and third-party systems, containers vs virtual machines, microservices, deployment strategies, and CI/CD), Deploy the Application (usage-based pricing and scaling, business continuity and disaster recovery, user support, and monitoring), and Understanding Cloud Governance (privacy laws such as GDPR, HIPAA, and CCPA, NIST and ISO frameworks, ethics, identity and multifactor authentication, least privilege, encryption, firewalls, and intrusion detection).</p>
       <p><em>Five objective areas · Cloud Concepts, Developing Cloud Architecture, Implementing the Cloud Development Life Cycle, Deploy the Application, Understanding Cloud Governance · Vendor-neutral with Azure and AWS terminology · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Cloud Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/cloud-concepts/93">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/cloud-concepts/">1.0 Cloud Concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> What does mean time to repair (MTTR) measure?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The average time between one failure and the next</li><li>B. The average cost of each repair job</li><li>C. The average number of users affected by each failure</li><li>D. The average time to restore service after a failure</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. The average time to restore service after a failure</strong></p>
+          <p>Lower MTTR means faster recovery.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/cloud-concepts/3">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/cloud-concepts/">1.0 Cloud Concepts</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Which description best fits infrastructure as a service?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Using a finished application in a browser with nothing to install or manage</li><li>B. Uploading code to a platform that runs it without any server management</li><li>C. Renting virtual servers, storage, and networks while managing the OS yourself</li><li>D. Buying physical servers and installing them in a company-owned data center room</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Renting virtual servers, storage, and networks while managing the OS yourself</strong></p>
+          <p>IaaS hands the customer raw building blocks and leaves the operating system to them.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/developing-cloud-architecture/263">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/developing-cloud-architecture/">2.0 Developing Cloud Architecture</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Which storage type, such as Amazon S3 or Azure Blob Storage, keeps files as objects reached over HTTP?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Object storage</li><li>B. Block storage attached to a single VM as a disk</li><li>C. File storage mounted as a shared network drive</li><li>D. Memory cache that is cleared on restart</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Object storage</strong></p>
+          <p>Objects are stored with metadata and accessed by URL or API.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/developing-cloud-architecture/213">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/developing-cloud-architecture/">2.0 Developing Cloud Architecture</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Users notice that the first request to a serverless function after a quiet period is slower. What causes this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The function&#39;s code is deleted after every request by the platform</li><li>B. The network blocks the first request of each hour</li><li>C. A cold start while the platform prepares a new instance</li><li>D. The database runs a full backup before each request reaches the function</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A cold start while the platform prepares a new instance</strong></p>
+          <p>Idle functions must be loaded before they can run.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/cloud-development-life-cycle/355">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/cloud-development-life-cycle/">3.0 Implementing the Cloud Development Life Cycle</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> How do feature flags help with deployment?</p>
+        
+        <ul class="seo-cq-choices"><li>A. They make the app run without a server of any kind</li><li>B. They replace all automated tests</li><li>C. Code can ship switched off and be turned on later</li><li>D. They mark which developer wrote each feature in the code</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Code can ship switched off and be turned on later</strong></p>
+          <p>Flags separate releasing code from turning features on.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/cloud-development-life-cycle/334">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/cloud-development-life-cycle/">3.0 Implementing the Cloud Development Life Cycle</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Why do containers provide less isolation than VMs?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Containers share one host kernel, so a kernel flaw can reach them all</li><li>B. Containers have no isolation of any kind</li><li>C. Containers always run as the root user and are exposed to the internet</li><li>D. Containers cannot use any network firewall rules</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Containers share one host kernel, so a kernel flaw can reach them all</strong></p>
+          <p>VMs each run their own kernel behind the hypervisor.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/deploy-the-application/397">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/deploy-the-application/">4.0 Deploy the Application</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Backups run at midnight and noon. A failure at 11 a.m. destroys the database. The RPO is 6 hours. What happened?</p>
+        
+        <ul class="seo-cq-choices"><li>A. About 1 hour was lost, well inside the RPO</li><li>B. No data was lost, since backups run twice a day without fail</li><li>C. About 6 hours of data was lost, exactly meeting the 6-hour RPO</li><li>D. About 11 hours of data was lost, breaking the 6-hour RPO</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. About 11 hours of data was lost, breaking the 6-hour RPO</strong></p>
+          <p>The last backup was at midnight, 11 hours before the failure.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-cloud-computing/cloud-governance/466">
+        <p class="seo-cq-dom"><a href="/its-cloud-computing/cloud-governance/">5.0 Understanding Cloud Governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A customer asks why an automated system rejected their insurance claim. The team cannot explain because it uses a black-box service. What is the core problem?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The service is too fast for anyone to follow</li><li>B. Without transparency, the customer cannot understand or challenge it</li><li>C. The claim was stored in the wrong storage tier and could not be read in time</li><li>D. Customers have no right to ask about decisions</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Without transparency, the customer cannot understand or challenge it</strong></p>
+          <p>Decisions people cannot understand are hard to contest.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-cloud-computing/cloud-concepts/"><strong>1.0 Cloud Concepts</strong>, 165 questions (33% of exam)</a></li>
@@ -372,6 +725,53 @@
           <li><a href="/its-cloud-computing/deploy-the-application/"><strong>4.0 Deploy the Application</strong>, 60 questions (12% of exam)</a></li>
           <li><a href="/its-cloud-computing/cloud-governance/"><strong>5.0 Understanding Cloud Governance</strong>, 70 questions (14% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Cloud</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a service</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a service</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a service</dd></div>
+        <div><dt translate="no">PASR</dt><dd>Performance, availability, scalability, and reliability</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service-level agreement</dd></div>
+        <div><dt translate="no">ROI</dt><dd>Return on investment</dd></div>
+        <div><dt translate="no">OTS</dt><dd>Off-the-shelf</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual machine</dd></div>
+        <div><dt translate="no">API</dt><dd>Application programming interface</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous integration and continuous deployment</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery time objective</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery point objective</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor authentication</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and access management</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion detection system</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion prevention system</dd></div>
+        <div><dt translate="no">GDPR</dt><dd>General Data Protection Regulation (EU)</dd></div>
+        <div><dt translate="no">HIPAA</dt><dd>Health Insurance Portability and Accountability Act</dd></div>
+        <div><dt translate="no">CCPA</dt><dd>California Consumer Privacy Act</dd></div>
+        <div><dt translate="no">COPPA</dt><dd>Children&#39;s Online Privacy Protection Act</dd></div>
+        <div><dt translate="no">FERPA</dt><dd>Family Educational Rights and Privacy Act</dd></div>
+        <div><dt translate="no">BIPA</dt><dd>Illinois Biometric Information Privacy Act</dd></div>
+        <div><dt translate="no">NIST</dt><dd>National Institute of Standards and Technology</dd></div>
+        <div><dt translate="no">ISO</dt><dd>International Organization for Standardization</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Cloud</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Service Models</dt><dd>IaaS, PaaS, and SaaS and who manages what</dd></div>
+        <div><dt>Cost and ROI</dt><dd>Compute, data, and network costs, support plans, and return on investment</dd></div>
+        <div><dt translate="no">PASR</dt><dd>Performance, availability, scalability, and reliability criteria and SLAs</dd></div>
+        <div><dt>Edge Computing</dt><dd>Processing close to users or devices to cut latency</dd></div>
+        <div><dt>OTS vs Custom</dt><dd>Off-the-shelf SaaS versus custom solutions on a cloud provider</dd></div>
+        <div><dt>Deployment Models</dt><dd>Public, private, and hybrid cloud, and tenancy limits</dd></div>
+        <div><dt>Architecture Diagrams</dt><dd>Compute, data, and network components, data flows, protocols, and the shared responsibility model</dd></div>
+        <div><dt>Virtualization and Serverless</dt><dd>Server, network, storage, and desktop virtualization, and serverless functions</dd></div>
+        <div><dt translate="no">APIs</dt><dd>Integrating services and calling them through APIs</dd></div>
+        <div><dt>Virtual Machines</dt><dd>Operating system, size, region, scaling, schedules, and backups</dd></div>
+        <div><dt>Storage</dt><dd>Structured vs unstructured data, capacity, location, and security</dd></div>
+        <div><dt>Development Life Cycle</dt><dd>Source control, virtual environments, test cases, and bug reporting</dd></div>
+        <div><dt>Containers and Microservices</dt><dd>Containers vs virtual machines and when to split into microservices</dd></div>
+        <div><dt>Deployment and CI/CD</dt><dd>Blue-green, rolling, and canary releases, version control, and pipelines</dd></div>
+        <div><dt>Operations</dt><dd>Usage-based pricing, scaling, disaster recovery, backups, support, and monitoring</dd></div>
+        <div><dt>Privacy and Compliance</dt><dd>GDPR, HIPAA, CCPA, COPPA, FERPA, BIPA, NIST, and ISO</dd></div>
+        <div><dt>Cloud Security</dt><dd>Identity, MFA, roles, least privilege, encryption, firewalls, IDS and IPS</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Cloud%2520IT%2520Specialist%2520Cloud%2520Computing" rel="nofollow sponsored">IT Specialist Cloud Computing courses on Udemy</a></li>
@@ -380,7 +780,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Cloud Computing practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Cloud objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Cloud</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +818,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Cloud questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Cloud</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Cloud Computing exam?</h3>
           <p>Five objective areas: Cloud Concepts; Developing Cloud Architecture; Implementing the Cloud Development Life Cycle; Deploy the Application; and Understanding Cloud Governance. It runs from explaining cloud value to stakeholders through building, deploying, monitoring, and securing a solution.</p>
@@ -450,19 +850,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

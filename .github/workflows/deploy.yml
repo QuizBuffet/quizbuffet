@@ -24,6 +24,27 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history (blobs fetched on demand) so the IndexNow step can read the sitemap of the
+          # commit that was live before this deploy, however many commits ago it was.
+          fetch-depth: 0
+          filter: blob:none
+
+      # The commit live right now, from the version stamp the previous deploy wrote into
+      # data/build.json (qb-<short sha>). Read before deploying, since the deploy replaces it.
+      # Falls back to the push's "before" commit, then HEAD~1. Never fails the deploy.
+      - name: Find the commit that is live now
+        id: live
+        continue-on-error: true
+        run: |
+          SHA=$(curl -fsS --max-time 15 https://quizbuffet.com/data/build.json | sed -n 's/.*"version":"qb-\([0-9a-f]\{7,40\}\)".*/\1/p')
+          BASE=""
+          if [ -n "$SHA" ] && git rev-parse --verify --quiet "${SHA}^{commit}" >/dev/null; then BASE=$(git rev-parse "${SHA}^{commit}"); fi
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BASE" ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then BASE="$BEFORE"; fi
+          if [ -z "$BASE" ]; then BASE="HEAD~1"; fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
+          echo "IndexNow base: $BASE (live stamp: ${SHA:-none})"
 
       - name: Bump SW cache version
         run: |
@@ -31,6 +52,11 @@ jobs:
           sed -i "s/const CACHE = '[^']*'/const CACHE = 'qb-${SHORT_SHA}'/" sw.js
           sed -i "s/\"version\":\"[^\"]*\"/\"version\":\"qb-${SHORT_SHA}\"/" data/build.json
           echo "Cache version set to qb-${SHORT_SHA}"
+
+      # data/chunks/ (quiz question chunks and per-cert indexes) is generated, not committed:
+      # scripts/build-chunks.mjs writes it from data/certifications/ (no dependencies needed).
+      - name: Build quiz chunks
+        run: node scripts/build-chunks.mjs
 
       - uses: actions/configure-pages@v4
 
@@ -45,3 +71,12 @@ jobs:
 
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      # IndexNow (Bing; ChatGPT search and Copilot lean on it): ping only the URLs whose sitemap
+      # <lastmod> changed since the commit that was live before this deploy. scripts/indexnow.mjs
+      # sends nothing when the diff cannot be computed and always exits 0; continue-on-error too.
+      - name: Ping IndexNow with changed URLs
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/indexnow.mjs --base "${{ steps.live.outputs.base || 'HEAD~1' }}" --head HEAD

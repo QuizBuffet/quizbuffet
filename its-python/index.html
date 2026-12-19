@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -256,6 +256,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-python/#sample-questions",
+      "name": "ITS Python Sample Questions",
+      "url": "https://quizbuffet.com/its-python/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Python"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The slice [1:4] is taken from a string. What is printed?\ns = \"python\"\nprint(s[1:4])",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "pyt"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "ytho"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "pyth"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "yth",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "[1:4] takes indexes 1, 2, and 3."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "sorted() is applied to a list, and both lists are printed. What is the output?\nnums = [3, 1, 2]\nnew = sorted(nums)\nprint(nums, new)",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "[1, 2, 3] [1, 2, 3]"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "[3, 1, 2] [3, 1, 2]"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "None [1, 2, 3]"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "[3, 1, 2] [1, 2, 3]",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "sorted() returns a new list and leaves the original alone."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is printed after a loop over range(1, 10, 4)?\nfor n in range(1, 10, 4):\n    pass\nprint(\"last\", n)",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "last 10"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "last 5"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "last 13"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "last 9",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The values are 1, 5, and 9, so n ends at 9."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The condition mixes and and or without parentheses. What is printed?\nvip = False\nage = 25\nstaff = True\nif vip and age >= 21 or staff:\n    print(\"admitted\")\nelse:\n    print(\"refused\")",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "refused"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "SyntaxError without parentheses"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "None, from and/or"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "admitted",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "and binds first: (vip and age >= 21) is False, but staff is True."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "How many lines does this program output?\nprint(\"A\")\nprint()\nprint(\"B\")",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "2 lines, blank skipped"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "1 line, A and B joined"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "0 lines, output is buffered"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "3 lines",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "print() with no arguments outputs a newline, so there are three lines: A, a blank line, and B."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A recursive function adds up the numbers in a list. What is printed?\ndef total(nums):\n    if not nums:\n        return 0\n    return nums[0] + total(nums[1:])\nprint(\"list total\", total([7, 5]))",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "list total 7"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "list total 5"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "RecursionError: maximum depth"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "list total 12",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Each call adds the first item to the total of the rest: 7 + 5 + 0."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The program prints the exception object. What is printed?\ntry:\n    int(\"abc\")\nexcept ValueError as e:\n    print(e)",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ValueError, the class name only"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "e"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Error: abc"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "invalid literal for int() with base 10: 'abc'",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "str(e) gives the exception's message, which names the bad text."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What happens with math.factorial(4.0) in Python 3.12?\nimport math\nmath.factorial(4.0)",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "It returns 24"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It returns 24.0"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "ValueError for a float"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "TypeError",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Since Python 3.10, factorial accepts only ints, and a float raises TypeError."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -364,7 +635,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Python</nav>
       <h1>Certiport ITS Python Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Python practice test with <strong>500+ exam-style questions</strong> across 6 domains, organized like the real ITS Python exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Python practice test with <strong>500+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">ITS Python</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Python certification shows that you can read and write syntactically correct, well-documented Python 3 code that solves a given problem, use Python&#39;s data types correctly, and use common built-in modules. Certiport recommends at least 150 hours of instruction or hands-on experience with Python. The exam objectives cover six areas: Operations using Data Types and Operators (str, int, float, and bool, type conversion, indexing and slicing, list operations, and operator precedence), Flow Control with Decisions and Loops (if, elif, and else, while and for loops, break, continue, and pass), Input and Output Operations (reading and writing files, the with statement, console input, format() and f-strings, and command-line arguments), Code Documentation and Structure (comments, docstrings, pydoc, and function definitions with default values and return), Troubleshooting and Error Handling (syntax, logic, and runtime errors, try, except, else, finally, and raise, and unittest assert methods), and Operations using Modules and Tools (io, os, os.path, sys, math, datetime, and random).</p>
       <p><em>Six objective areas · Data types and operators, flow control, input and output, documentation and functions, error handling and unit tests, built-in modules · Python 3 · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -376,6 +647,109 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Python Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/23">
+        <p class="seo-cq-dom"><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> The slice [1:4] is taken from a string. What is printed?</p>
+        <pre class="seo-cq-code">s = &quot;python&quot;
+print(s[1:4])</pre>
+        <ul class="seo-cq-choices"><li>A. pyt</li><li>B. ytho</li><li>C. pyth</li><li>D. yth</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. yth</strong></p>
+          <p>[1:4] takes indexes 1, 2, and 3.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/33">
+        <p class="seo-cq-dom"><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> sorted() is applied to a list, and both lists are printed. What is the output?</p>
+        <pre class="seo-cq-code">nums = [3, 1, 2]
+new = sorted(nums)
+print(nums, new)</pre>
+        <ul class="seo-cq-choices"><li>A. [3, 1, 2] [1, 2, 3]</li><li>B. [1, 2, 3] [1, 2, 3]</li><li>C. [3, 1, 2] [3, 1, 2]</li><li>D. None [1, 2, 3]</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. [3, 1, 2] [1, 2, 3]</strong></p>
+          <p>sorted() returns a new list and leaves the original alone.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/flow-control/172">
+        <p class="seo-cq-dom"><a href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> What is printed after a loop over range(1, 10, 4)?</p>
+        <pre class="seo-cq-code">for n in range(1, 10, 4):
+    pass
+print(&quot;last&quot;, n)</pre>
+        <ul class="seo-cq-choices"><li>A. last 9</li><li>B. last 10</li><li>C. last 5</li><li>D. last 13</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. last 9</strong></p>
+          <p>The values are 1, 5, and 9, so n ends at 9.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/flow-control/127">
+        <p class="seo-cq-dom"><a href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> The condition mixes and and or without parentheses. What is printed?</p>
+        <pre class="seo-cq-code">vip = False
+age = 25
+staff = True
+if vip and age &gt;= 21 or staff:
+    print(&quot;admitted&quot;)
+else:
+    print(&quot;refused&quot;)</pre>
+        <ul class="seo-cq-choices"><li>A. admitted</li><li>B. refused</li><li>C. SyntaxError without parentheses</li><li>D. None, from and/or</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. admitted</strong></p>
+          <p>and binds first: (vip and age &gt;= 21) is False, but staff is True.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/input-and-output/318">
+        <p class="seo-cq-dom"><a href="/its-python/input-and-output/">3.0 Input and Output Operations</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> How many lines does this program output?</p>
+        <pre class="seo-cq-code">print(&quot;A&quot;)
+print()
+print(&quot;B&quot;)</pre>
+        <ul class="seo-cq-choices"><li>A. 2 lines, blank skipped</li><li>B. 3 lines</li><li>C. 1 line, A and B joined</li><li>D. 0 lines, output is buffered</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 3 lines</strong></p>
+          <p>print() with no arguments outputs a newline, so there are three lines: A, a blank line, and B.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/documentation-and-structure/405">
+        <p class="seo-cq-dom"><a href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A recursive function adds up the numbers in a list. What is printed?</p>
+        <pre class="seo-cq-code">def total(nums):
+    if not nums:
+        return 0
+    return nums[0] + total(nums[1:])
+print(&quot;list total&quot;, total([7, 5]))</pre>
+        <ul class="seo-cq-choices"><li>A. list total 7</li><li>B. list total 12</li><li>C. list total 5</li><li>D. RecursionError: maximum depth</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. list total 12</strong></p>
+          <p>Each call adds the first item to the total of the rest: 7 + 5 + 0.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/troubleshooting-and-errors/422">
+        <p class="seo-cq-dom"><a href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> The program prints the exception object. What is printed?</p>
+        <pre class="seo-cq-code">try:
+    int(&quot;abc&quot;)
+except ValueError as e:
+    print(e)</pre>
+        <ul class="seo-cq-choices"><li>A. ValueError, the class name only</li><li>B. e</li><li>C. invalid literal for int() with base 10: &#39;abc&#39;</li><li>D. Error: abc</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. invalid literal for int() with base 10: &#39;abc&#39;</strong></p>
+          <p>str(e) gives the exception&#39;s message, which names the bad text.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-python/modules-and-tools/476">
+        <p class="seo-cq-dom"><a href="/its-python/modules-and-tools/">6.0 Operations using Modules and Tools</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> What happens with math.factorial(4.0) in Python 3.12?</p>
+        <pre class="seo-cq-code">import math
+math.factorial(4.0)</pre>
+        <ul class="seo-cq-choices"><li>A. It returns 24</li><li>B. TypeError</li><li>C. It returns 24.0</li><li>D. ValueError for a float</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. TypeError</strong></p>
+          <p>Since Python 3.10, factorial accepts only ints, and a float raises TypeError.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-python/data-types-and-operators/"><strong>1.0 Operations using Data Types and Operators</strong>, 100 questions (20% of exam)</a></li>
@@ -385,6 +759,35 @@
           <li><a href="/its-python/troubleshooting-and-errors/"><strong>5.0 Troubleshooting and Error Handling</strong>, 35 questions (7% of exam)</a></li>
           <li><a href="/its-python/modules-and-tools/"><strong>6.0 Operations using Modules and Tools</strong>, 60 questions (12% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Python</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ITS</dt><dd>Information Technology Specialist (Certiport)</dd></div>
+        <div><dt translate="no">str</dt><dd>String, Python&#39;s text type</dd></div>
+        <div><dt translate="no">int</dt><dd>Integer, Python&#39;s whole-number type</dd></div>
+        <div><dt translate="no">bool</dt><dd>Boolean, True or False</dd></div>
+        <div><dt translate="no">I/O</dt><dd>Input and output</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command-line interface</dd></div>
+        <div><dt translate="no">IDE</dt><dd>Integrated development environment</dd></div>
+        <div><dt translate="no">PEP 8</dt><dd>Python&#39;s style guide for code layout and naming</dd></div>
+        <div><dt translate="no">NaN</dt><dd>Not a number, a special float value</dd></div>
+        <div><dt translate="no">UTF-8</dt><dd>The default text encoding for Python source files</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Python</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Data Types and Conversion</dt><dd>str, int, float, and bool, type(), int(), float(), str(), and what each conversion returns or raises</dd></div>
+        <div><dt>Indexing and Slicing</dt><dd>Zero-based and negative indexes, slices with start, stop, and step, on strings and lists</dd></div>
+        <div><dt>List Operations</dt><dd>append, insert, remove, pop, sort, sorted, reverse, merging with + and extend, min, and max</dd></div>
+        <div><dt>Operators and Precedence</dt><dd>Arithmetic, augmented assignment, comparison, logical, identity (is), and containment (in), and the order Python applies them</dd></div>
+        <div><dt>Branching</dt><dd>if, elif, and else, nested conditions, and compound conditions with and, or, and not</dd></div>
+        <div><dt>Loops</dt><dd>while and for loops, range(), nested loops, break, continue, and pass</dd></div>
+        <div><dt>File Input and Output</dt><dd>open modes, read, readline, write, append, close, the with statement, checking existence, and deleting files</dd></div>
+        <div><dt>Console Input and Output</dt><dd>input(), print(), str.format(), f-strings, and sys.argv command-line arguments</dd></div>
+        <div><dt>Documentation</dt><dd>Indentation, comments, docstrings, and generating documentation with pydoc</dd></div>
+        <div><dt>Functions</dt><dd>def, parameters, default values, keyword arguments, return values, and pass</dd></div>
+        <div><dt>Errors and Exceptions</dt><dd>Syntax, logic, and runtime errors, try, except, else, finally, and raise</dd></div>
+        <div><dt>Unit Testing</dt><dd>unittest TestCase classes and assertEqual, assertTrue, assertIs, assertIn, and assertIsInstance</dd></div>
+        <div><dt>Built-in Modules</dt><dd>os, os.path, sys, io, math, datetime, and random functions named in the objectives</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Python%2520IT%2520Specialist%2520Python" rel="nofollow sponsored">IT Specialist Python courses on Udemy</a></li>
@@ -393,7 +796,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Python practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Python objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Python</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -431,7 +834,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Python questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Python</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Python exam?</h3>
           <p>Six objective areas: data types and operators; flow control with decisions and loops; input and output, including files; code documentation and function definitions; troubleshooting, exceptions, and unit testing; and the built-in modules io, os, sys, math, datetime, and random.</p>
@@ -463,19 +866,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

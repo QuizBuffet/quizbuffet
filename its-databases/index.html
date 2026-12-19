@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -244,6 +244,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-databases/#sample-questions",
+      "name": "ITS Databases Sample Questions",
+      "url": "https://quizbuffet.com/its-databases/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist Databases"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which statement removes Ben's ability to update the Customers table?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "DENY Customers UPDATE ben;"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "REMOVE UPDATE ON Customers TO ben;"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "GRANT NOT UPDATE ON Customers TO ben;"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "REVOKE UPDATE ON Customers FROM ben;",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "REVOKE privilege ON object FROM user is the standard form."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which type fits a value such as 2025-03-14 08:30:00?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "DATE alone"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "TIME alone"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "SMALLINT value"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "TIMESTAMP",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "TIMESTAMP holds both date and time."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which keyword sends a value back from a function?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "OUTPUT TO"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "SEND BACK"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "GIVE"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "RETURN",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A function ends with RETURN value."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Given the existing rows, which INSERT fails?\nCREATE TABLE Users (\n  UserID INT PRIMARY KEY,\n  Email VARCHAR(100) UNIQUE\n);\nRows: (1, 'a@x.org'), (2, 'b@x.org')",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "INSERT INTO Users VALUES (3, 'c@x.org');"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "INSERT INTO Users VALUES (4, 'd@x.org');"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "INSERT INTO Users VALUES (5, 'e@x.org');"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "INSERT INTO Users VALUES (3, 'a@x.org');",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "'a@x.org' already exists, which breaks UNIQUE."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which name appears first?\nScores\nName  Score\nLou   88\nMo    72\nKai   97\nNed   85\n\nSELECT Name FROM Scores ORDER BY Score DESC;",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Lou, the first row in the table"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Mo"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Ned"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Kai",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Kai's 97 is the highest score, so it is first in descending order."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "COUNT(*) counts:",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Only the rows that have no NULL in any of their columns"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Distinct values only, ignoring every repeated value"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Columns"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Every row, including rows with NULLs",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "COUNT(*) counts rows, regardless of values."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which statement sets Stock to 0 wherever it is unknown?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "UPDATE Products SET Stock = 0 WHERE Stock = NULL;"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "UPDATE Products SET Stock IS 0 WHERE Stock IS NULL;"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "UPDATE Products SET Stock = NULL WHERE Stock = 0;"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "UPDATE Products SET Stock = 0 WHERE Stock IS NULL;",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "IS NULL finds the unknown values."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Why does FOREIGN KEY (OrderID) REFERENCES OrderLines(OrderID, LineNo) fail?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "OrderLines cannot be referenced"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "LineNo must be a text column"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Foreign keys cannot reference composite keys"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The two sides list different numbers of columns",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A foreign key must list as many columns as the key it references."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -352,7 +623,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Databases</nav>
       <h1>Certiport ITS Databases Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS Databases practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real ITS Databases exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS Databases practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Databases</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Databases certification shows introductory knowledge of how to design, create, and query relational databases such as MySQL, Microsoft SQL Server, or Oracle. Exam syntax is ANSI SQL, and candidates should be able to write statements and troubleshoot syntax and runtime errors. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Database Design (tables, primary and composite keys, data types, foreign keys and ERDs, normalization to third normal form, and GRANT, REVOKE, roles, backups, and encryption), Database Object Management using DDL (CREATE, ALTER, and DROP for tables and views, stored procedures and functions, and clustered vs non-clustered indexes), Data Retrieval (joins, self joins, UNION and INTERSECT, DISTINCT, aliases, filtering with LIKE, BETWEEN, IN, ANY, and ALL, and GROUP BY with HAVING), Data Manipulation using DML (INSERT, UPDATE, and DELETE), and Troubleshooting (fixing failed DDL, query, and DML statements).</p>
       <p><em>Five objective areas · Database Design, Database Object Management using DDL, Data Retrieval, Data Manipulation using DML, Troubleshooting · ANSI SQL syntax · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,99 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS Databases Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-databases/database-design/130">
+        <p class="seo-cq-dom"><a href="/its-databases/database-design/">1.0 Database Design</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Which statement removes Ben&#39;s ability to update the Customers table?</p>
+        
+        <ul class="seo-cq-choices"><li>A. REVOKE UPDATE ON Customers FROM ben;</li><li>B. DENY Customers UPDATE ben;</li><li>C. REMOVE UPDATE ON Customers TO ben;</li><li>D. GRANT NOT UPDATE ON Customers TO ben;</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. REVOKE UPDATE ON Customers FROM ben;</strong></p>
+          <p>REVOKE privilege ON object FROM user is the standard form.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/database-design/54">
+        <p class="seo-cq-dom"><a href="/its-databases/database-design/">1.0 Database Design</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Which type fits a value such as 2025-03-14 08:30:00?</p>
+        
+        <ul class="seo-cq-choices"><li>A. DATE alone</li><li>B. TIME alone</li><li>C. TIMESTAMP</li><li>D. SMALLINT value</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. TIMESTAMP</strong></p>
+          <p>TIMESTAMP holds both date and time.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/database-object-management/209">
+        <p class="seo-cq-dom"><a href="/its-databases/database-object-management/">2.0 Database Object Management using DDL</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Which keyword sends a value back from a function?</p>
+        
+        <ul class="seo-cq-choices"><li>A. OUTPUT TO</li><li>B. SEND BACK</li><li>C. RETURN</li><li>D. GIVE</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. RETURN</strong></p>
+          <p>A function ends with RETURN value.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/database-object-management/168">
+        <p class="seo-cq-dom"><a href="/its-databases/database-object-management/">2.0 Database Object Management using DDL</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Given the existing rows, which INSERT fails?</p>
+        <pre class="seo-cq-code">CREATE TABLE Users (
+  UserID INT PRIMARY KEY,
+  Email VARCHAR(100) UNIQUE
+);
+Rows: (1, &#39;a@x.org&#39;), (2, &#39;b@x.org&#39;)</pre>
+        <ul class="seo-cq-choices"><li>A. INSERT INTO Users VALUES (3, &#39;c@x.org&#39;);</li><li>B. INSERT INTO Users VALUES (4, &#39;d@x.org&#39;);</li><li>C. INSERT INTO Users VALUES (5, &#39;e@x.org&#39;);</li><li>D. INSERT INTO Users VALUES (3, &#39;a@x.org&#39;);</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. INSERT INTO Users VALUES (3, &#39;a@x.org&#39;);</strong></p>
+          <p>&#39;a@x.org&#39; already exists, which breaks UNIQUE.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/data-retrieval/291">
+        <p class="seo-cq-dom"><a href="/its-databases/data-retrieval/">3.0 Data Retrieval</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> Which name appears first?</p>
+        <pre class="seo-cq-code">Scores
+Name  Score
+Lou   88
+Mo    72
+Kai   97
+Ned   85
+
+SELECT Name FROM Scores ORDER BY Score DESC;</pre>
+        <ul class="seo-cq-choices"><li>A. Kai</li><li>B. Lou, the first row in the table</li><li>C. Mo</li><li>D. Ned</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Kai</strong></p>
+          <p>Kai&#39;s 97 is the highest score, so it is first in descending order.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/data-retrieval/337">
+        <p class="seo-cq-dom"><a href="/its-databases/data-retrieval/">3.0 Data Retrieval</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> COUNT(*) counts:</p>
+        
+        <ul class="seo-cq-choices"><li>A. Only the rows that have no NULL in any of their columns</li><li>B. Every row, including rows with NULLs</li><li>C. Distinct values only, ignoring every repeated value</li><li>D. Columns</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Every row, including rows with NULLs</strong></p>
+          <p>COUNT(*) counts rows, regardless of values.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/data-manipulation-dml/391">
+        <p class="seo-cq-dom"><a href="/its-databases/data-manipulation-dml/">4.0 Data Manipulation using DML</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Which statement sets Stock to 0 wherever it is unknown?</p>
+        
+        <ul class="seo-cq-choices"><li>A. UPDATE Products SET Stock = 0 WHERE Stock IS NULL;</li><li>B. UPDATE Products SET Stock = 0 WHERE Stock = NULL;</li><li>C. UPDATE Products SET Stock IS 0 WHERE Stock IS NULL;</li><li>D. UPDATE Products SET Stock = NULL WHERE Stock = 0;</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. UPDATE Products SET Stock = 0 WHERE Stock IS NULL;</strong></p>
+          <p>IS NULL finds the unknown values.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-databases/troubleshooting/444">
+        <p class="seo-cq-dom"><a href="/its-databases/troubleshooting/">5.0 Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Why does FOREIGN KEY (OrderID) REFERENCES OrderLines(OrderID, LineNo) fail?</p>
+        
+        <ul class="seo-cq-choices"><li>A. OrderLines cannot be referenced</li><li>B. The two sides list different numbers of columns</li><li>C. LineNo must be a text column</li><li>D. Foreign keys cannot reference composite keys</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The two sides list different numbers of columns</strong></p>
+          <p>A foreign key must list as many columns as the key it references.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-databases/database-design/"><strong>1.0 Database Design</strong>, 150 questions (30% of exam)</a></li>
@@ -372,6 +736,43 @@
           <li><a href="/its-databases/data-manipulation-dml/"><strong>4.0 Data Manipulation using DML</strong>, 60 questions (12% of exam)</a></li>
           <li><a href="/its-databases/troubleshooting/"><strong>5.0 Troubleshooting</strong>, 80 questions (16% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS Databases</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">SQL</dt><dd>Structured Query Language</dd></div>
+        <div><dt translate="no">ANSI</dt><dd>American National Standards Institute (standard SQL syntax)</dd></div>
+        <div><dt translate="no">RDBMS</dt><dd>Relational database management system</dd></div>
+        <div><dt translate="no">DDL</dt><dd>Data Definition Language (CREATE, ALTER, DROP)</dd></div>
+        <div><dt translate="no">DML</dt><dd>Data Manipulation Language (INSERT, UPDATE, DELETE)</dd></div>
+        <div><dt translate="no">DCL</dt><dd>Data Control Language (GRANT, REVOKE)</dd></div>
+        <div><dt translate="no">PK</dt><dd>Primary key</dd></div>
+        <div><dt translate="no">FK</dt><dd>Foreign key</dd></div>
+        <div><dt translate="no">ERD</dt><dd>Entity-relationship diagram</dd></div>
+        <div><dt translate="no">1NF</dt><dd>First normal form</dd></div>
+        <div><dt translate="no">2NF</dt><dd>Second normal form</dd></div>
+        <div><dt translate="no">3NF</dt><dd>Third normal form</dd></div>
+        <div><dt translate="no">NULL</dt><dd>A missing or unknown value</dd></div>
+        <div><dt translate="no">CHAR</dt><dd>Fixed-length character data type</dd></div>
+        <div><dt translate="no">VARCHAR</dt><dd>Variable-length character data type</dd></div>
+        <div><dt translate="no">ACID</dt><dd>Atomicity, consistency, isolation, durability</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS Databases</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Tables and Entities</dt><dd>Entities, rows or records, and columns or fields</dd></div>
+        <div><dt>Keys</dt><dd>Primary, composite, and foreign keys</dd></div>
+        <div><dt>Data Types</dt><dd>Text, numeric, date and time, and Boolean types and their storage</dd></div>
+        <div><dt>Relationships</dt><dd>One-to-many, many-to-many, ERDs, and referential integrity</dd></div>
+        <div><dt>Normalization</dt><dd>1NF, 2NF, and 3NF</dd></div>
+        <div><dt>Data Protection</dt><dd>Backups, least privilege, GRANT, REVOKE, roles, encryption, hashing, masking, and auditing</dd></div>
+        <div><dt>Tables in DDL</dt><dd>CREATE, ALTER, and DROP TABLE, NULL and NOT NULL, and constraints</dd></div>
+        <div><dt>Views</dt><dd>CREATE, ALTER, and DROP VIEW and why views are used</dd></div>
+        <div><dt>Stored Procedures</dt><dd>Input and output parameters, return values, and functions</dd></div>
+        <div><dt>Indexes</dt><dd>Clustered vs non-clustered indexes and CREATE INDEX</dd></div>
+        <div><dt>Joins and Set Operators</dt><dd>Inner, outer, cross, and self joins, UNION, and INTERSECT</dd></div>
+        <div><dt>Filtering and Sorting</dt><dd>WHERE, LIKE, BETWEEN, IN, ANY, ALL, NULL tests, ORDER BY, and TOP or LIMIT</dd></div>
+        <div><dt>Aggregation</dt><dd>GROUP BY, HAVING, COUNT, SUM, AVG, MIN, and MAX</dd></div>
+        <div><dt>INSERT, UPDATE, DELETE</dt><dd>Adding, changing, and removing rows in one table</dd></div>
+        <div><dt>Troubleshooting</dt><dd>Syntax and runtime errors in DDL, queries, and DML</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520Databases%2520IT%2520Specialist%2520Databases" rel="nofollow sponsored">IT Specialist Databases courses on Udemy</a></li>
@@ -380,7 +781,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist Databases practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS Databases objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS Databases</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -418,7 +819,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS Databases questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS Databases</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS Databases exam?</h3>
           <p>Five objective areas: Database Design; Database Object Management using DDL; Data Retrieval; Data Manipulation using DML; and Troubleshooting. It runs from designing tables and keys through writing and fixing SQL statements.</p>
@@ -450,19 +851,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

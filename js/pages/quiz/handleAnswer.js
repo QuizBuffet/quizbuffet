@@ -15,6 +15,7 @@ import { stopTimer } from '../../utils/questionTimer.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
 import { t } from '../../i18n/t.js';
+import { recordPace } from './recordPace.js';
 
 // Fires answered_10 once per browser session, the first time the visitor crosses 10
 // answered questions (any domain): the "actually studying" engagement milestone.
@@ -40,8 +41,10 @@ function secondsOnQuestion() {
 
 // domainSlug = session key (sessionStorage); questionStorageKey = per-question domain key (localStorage)
 // In mixed-domain mode these differ: session key is certSlug--__mix__, save key is the question's actual domain
-export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, questionStorageKey = domainSlug) {
+// order: the choice order on screen; it rides on the pending explanation so a reload matches.
+export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, questionStorageKey = domainSlug, order) {
   const seconds = secondsOnQuestion();
+  recordPace(domainSlug, seconds);
   advanceSessionIndex(domainSlug);
   stopTimer();
 
@@ -49,11 +52,11 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     btn.disabled = true;
     const isCorrect = btn.dataset.id === question.correct;
     const isChosen  = btn.dataset.id === chosen;
-    if (isCorrect) { btn.classList.add('correct'); btn.setAttribute('aria-label', t('quiz.correctAria', { letter: btn.dataset.id.toUpperCase() })); }
-    else if (isChosen) { btn.classList.add('wrong'); btn.setAttribute('aria-label', t('quiz.incorrectAria', { letter: btn.dataset.id.toUpperCase() })); }
+    if (isCorrect) { btn.classList.add('correct'); btn.setAttribute('aria-label', t('quiz.correctAria', { letter: btn.dataset.letter })); }
+    else if (isChosen) { btn.classList.add('wrong'); btn.setAttribute('aria-label', t('quiz.incorrectAria', { letter: btn.dataset.letter })); }
   });
 
-  saveWrongAnswer(domainSlug, question.id, chosen);
+  saveWrongAnswer(domainSlug, question.id, chosen, order);
   const { cert, domain } = splitStorageKey(questionStorageKey);
   const isRight = chosen === question.correct;
   trackEvent('question_answered', {
@@ -88,6 +91,6 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     if (streak % 5 === 0) showStreakToast(streak, 'wrong');
   }
 
-  renderExplanation(question, onNext);
+  renderExplanation(question, onNext, order);
 
 }

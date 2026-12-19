@@ -8,6 +8,7 @@ export const cert = {
   seoDescription: 'Free citizenship test practice for the 2025 naturalization test: 300 multiple-choice questions on the 128 civics questions. Not affiliated with USCIS.',
   seoIntro: 'Free practice for the 2025 U.S. citizenship (naturalization) civics test: 300 multiple-choice questions built on the 128 official civics questions, in 7 sections, with an explanation for every answer. The real test is oral, so use these quizzes to check what you know. Instant feedback, no account.',
   code: 'Civics 2025',
+  aliases: ['civics test', 'naturalization test'],
   vendor: 'USCIS',
   category: 'National Exams',
   bankWeights: true,

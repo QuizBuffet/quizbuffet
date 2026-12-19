@@ -1,0 +1,44 @@
+// Checks the home and quick-search ranking (js/utils/search/rankCerts.js) on the queries people
+// really type: short names, "+" spelled out, exam codes and typos. Each case lists the tests
+// that must be in the first `top` results. Run: npm run check:search
+import { certifications } from '../js/data/certifications/index.js';
+import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
+import { rankCerts } from '../js/utils/search/rankCerts.js';
+
+const all = [...certifications, ...EXTRA_EXAMS];
+const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
+const CASES = [
+  ['a plus', A], ['a+', A], ['aplus', A], ['A+', A], ['comptia a plus', A], ['comptia a+', A],
+  ['a plus core 1', ['comptia-a-plus-core-1'], 1], ['220-1201', ['comptia-a-plus-core-1'], 1], ['2201202', ['comptia-a-plus-core-2'], 1],
+  ['sec plus', ['comptia-security-plus'], 1], ['secplus', ['comptia-security-plus'], 1], ['sec+', ['comptia-security-plus'], 1],
+  ['security plus', ['comptia-security-plus'], 1], ['security+', ['comptia-security-plus'], 1], ['comptia security plus exam', ['comptia-security-plus'], 1],
+  ['sy0-701', ['comptia-security-plus'], 1], ['sy0701', ['comptia-security-plus'], 1], ['syo-701', ['comptia-security-plus'], 1],
+  ['secuirty plus', ['comptia-security-plus'], 1], ['securty+', ['comptia-security-plus'], 1],
+  ['net plus', ['comptia-network-plus'], 1], ['netplus', ['comptia-network-plus'], 1], ['network+', ['comptia-network-plus'], 1], ['n10-009', ['comptia-network-plus'], 1],
+  ['ccna', ['cisco-ccna'], 1], ['CCNA', ['cisco-ccna'], 1], ['cisp', ['isc2-cissp'], 1], ['cissp', ['isc2-cissp'], 1],
+  ['aws cp', ['aws-cloud-practitioner'], 1], ['clf-c02', ['aws-cloud-practitioner'], 1], ['clfc02', ['aws-cloud-practitioner'], 1],
+  ['cloud practitioner', ['aws-cloud-practitioner'], 1], ['cloud practioner', ['aws-cloud-practitioner'], 1],
+  ['az900', ['microsoft-az-900'], 1], ['az-900', ['microsoft-az-900'], 1], ['pmp', ['pmp'], 1], ['nclex', ['nclex-rn'], 2],
+  ['ceh', ['ceh'], 1], ['ethical hacker', ['ceh'], 1], ['cysa', ['comptia-cysa-plus', 'comptia-cysa-plus-cs0-004'], 2],
+  ['osha 10', ['osha-10-construction'], 1], ['drone license', ['faa-part-107'], 1], ['toefl', ['toefl'], 1], ['asvab', ['asvab'], 1],
+  ['dmv permit', ['california-dmv-permit-test'], 4], ['citizenship', ['us-citizenship-test'], 1], ['exetat', ['exetat'], 1],
+];
+const MUST_NOT = [['a plus', 'comptia-data-plus'], ['sec plus', 'microsoft-sc-900'], ['ccna', 'cisco-ccst-networking']];
+
+let fail = 0;
+for (const [q, want, top = want.length] of CASES) {
+  const got = rankCerts(all, q).map(c => c.slug);
+  const ok = want.every(s => got.slice(0, top).includes(s));
+  if (!ok) fail++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${JSON.stringify(q).padEnd(30)} -> ${got.slice(0, 4).join(', ') || '(none)'}${got.length > 4 ? ` (+${got.length - 4})` : ''}`);
+}
+for (const [q, bad] of MUST_NOT) {
+  const got = rankCerts(all, q).map(c => c.slug);
+  const ok = !got.includes(bad);
+  if (!ok) fail++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'} ${JSON.stringify(q).padEnd(30)} does not list ${bad}`);
+}
+const t0 = performance.now();
+for (let i = 0; i < 200; i++) rankCerts(all, ['secuirty plus', 'a plus', 'cloud practioner', 'z'][i % 4]);
+console.log(`${CASES.length + MUST_NOT.length} checks, ${fail} failed; ${((performance.now() - t0) / 200).toFixed(2)} ms per search over ${all.length} tests`);
+process.exit(fail ? 1 : 0);

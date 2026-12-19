@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-cysa-plus-cs0-004',
   name: 'CompTIA CySA+ (CS0-004)',
   code: 'CS0-004',
+  aliases: ['CySA', 'Cybersecurity Analyst'],
   vendor: 'CompTIA',
   tagline: 'The current CySA+ exam: threat detection, vulnerability management, and incident response, now with AI in the SOC',
   about: 'CySA+ (Cybersecurity Analyst+) V4, exam CS0-004, is the current version of CompTIA\'s security analyst certification, launched June 23, 2026. It certifies analysts who detect and analyze malicious activity, run and prioritize vulnerability management, respond to incidents, and report findings to stakeholders. New in this version: a dedicated objective on AI in security operations (use cases, risks, and governance), EPSS-based vulnerability prioritization, wider Zero Trust (ZTNA) and SASE coverage, and more on SBOMs and software supply chain risk. Aimed at professionals with about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst.',

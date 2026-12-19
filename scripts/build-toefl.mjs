@@ -36,6 +36,101 @@ const FAQ = [
     'No. Every passage, recording script, question, and model answer was written for QuizBuffet. ' + TM],
 ];
 
+// Section facts as ETS states them on its Test Content and Structure page (fetched 2026-12-19):
+// items and "Approx. Base Time" per section, about two hours with directions, no scheduled breaks.
+const ETS_SOURCE = 'https://www.ets.org/toefl/test-takers/ibt/about/content.html';
+const ETS_CHECKED = 'December 19, 2026';
+const COVERS = {
+  Reading: 'Fill in the missing letters of words in short academic paragraphs, then answer questions about everyday texts (emails, notices, posts, a group chat) and two academic passages.',
+  Listening: 'Pick the best reply to a short spoken line, then answer questions about conversations, campus announcements, and academic talks. Each recording plays once.',
+  Writing: 'Put word groups in order to build a correct sentence, write a short email, and write a post for an online class discussion.',
+  Speaking: 'Repeat sentences exactly as you hear them, then answer four interview questions out loud.',
+};
+
+// Sample items for the practice test page, drawn from the test's own data (data/toefl/test-1).
+function readJson(ROOT, section) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'toefl', 'test-1', `${section}.json`), 'utf8'));
+}
+
+// Fixed order of the word groups for display: alphabetical, so the right order is never shown.
+function shownChunks(chunks) {
+  return [...chunks].sort((a, b) => a.localeCompare(b, 'en'));
+}
+
+function toeflSamples(ROOT) {
+  const R = readJson(ROOT, 'reading'), L = readJson(ROOT, 'listening'), W = readJson(ROOT, 'writing'), S = readJson(ROOT, 'speaking');
+  const task = (d, id) => d.tasks.find(x => x.id === id);
+  const cw = task(R, 'r1');
+  const chat = task(R, 'r6');
+  const iv = task(S, 's2');
+  return [
+    { kind: 'gaps', label: 'Reading: Complete the Words', task: cw },
+    { kind: 'mcq', label: 'Reading: Read in Daily Life', context: chat.body, q: chat.questions[0] },
+    { kind: 'mcq', label: 'Listening: Listen and Choose a Response', heard: task(L, 'l1').audio.map(a => a.text).join(' '), q: task(L, 'l1') },
+    { kind: 'mcq', label: 'Listening: Listen and Choose a Response', heard: task(L, 'l5').audio.map(a => a.text).join(' '), q: task(L, 'l5') },
+    { kind: 'build', label: 'Writing: Build a Sentence', task: task(W, 'w1') },
+    { kind: 'build', label: 'Writing: Build a Sentence', task: task(W, 'w4') },
+    { kind: 'speak', label: 'Speaking: Take an Interview', q: iv.questions[0] },
+  ];
+}
+
+function sampleHtml(item, n, esc) {
+  const head = `<p class="seo-cq-dom">${esc(item.label)}</p>`;
+  const ans = inner => `<details class="seo-cq-ans"><summary>Show answer</summary>${inner}</details>`;
+  if (item.kind === 'gaps') {
+    const parts = String(item.task.text).split(/\{([^}]*)\}/);
+    const shown = parts.map((p, i) => (i % 2 ? `<span class="toefl-blank">${'_ '.repeat(p.length).trim()}</span>` : esc(p))).join('');
+    const full = parts.map((p, i) => (i % 2 ? `<strong>${esc(p)}</strong>` : esc(p))).join('');
+    return `<div class="seo-cq">${head}
+        <p class="seo-cq-text"><strong>${n}.</strong> Fill in the missing letters (one blank per letter).</p>
+        <p>${shown}</p>
+        ${ans(`<p>${full}</p><p>${esc(item.task.note)}</p>`)}
+      </div>`;
+  }
+  if (item.kind === 'mcq') {
+    const q = item.q;
+    const right = q.options.find(o => o.id === q.correct);
+    const ctx = item.context ? `<p class="toefl-sample-ctx">${esc(item.context).replace(/\n/g, '<br>')}</p>` : '';
+    const heard = item.heard ? `<p><em>You hear:</em> &ldquo;${esc(item.heard)}&rdquo;</p>` : '';
+    const stem = q.text ? esc(q.text) : 'Choose the best response.';
+    return `<div class="seo-cq">${head}
+        ${ctx}${heard}<p class="seo-cq-text"><strong>${n}.</strong> ${stem}</p>
+        <ul class="seo-cq-choices">${q.options.map(o => `<li>${o.id.toUpperCase()}. ${esc(o.text)}</li>`).join('')}</ul>
+        ${ans(`<p><strong>Answer: ${q.correct.toUpperCase()}. ${esc(right.text)}</strong></p><p>${esc(q.explanations[q.correct])}</p>`)}
+      </div>`;
+  }
+  if (item.kind === 'build') {
+    const t = item.task;
+    const sentence = `${t.lead ? `${t.lead} ` : ''}${t.chunks.join(' ')}${t.end}`;
+    const answer = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+    return `<div class="seo-cq">${head}
+        <p class="seo-cq-text"><strong>${n}.</strong> Someone says: &ldquo;${esc(t.context)}&rdquo; Put the word groups in order to write the reply${t.lead ? `, starting with &ldquo;${esc(t.lead)}&rdquo;` : ''}.</p>
+        <ul class="seo-cq-choices">${shownChunks(t.chunks).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        ${ans(`<p><strong>${esc(answer)}</strong></p><p>${esc(t.explanation)}</p>`)}
+      </div>`;
+  }
+  return `<div class="seo-cq">${head}
+        <p class="seo-cq-text"><strong>${n}.</strong> ${esc(item.q.text)} (${item.q.seconds} seconds to answer)</p>
+        <details class="seo-cq-ans"><summary>Show model answer</summary><p>${esc(item.q.model)}</p><p>${esc(item.q.why)}</p></details>
+      </div>`;
+}
+
+// schema.org Quiz for the multiple-choice samples only (the others have no single right choice).
+function samplesLd(items, url) {
+  const mcq = items.filter(x => x.kind === 'mcq');
+  return { '@type': 'Quiz', '@id': `${url}#sample-questions`, 'name': 'TOEFL iBT sample questions', 'url': `${url}#sample-questions`,
+    'inLanguage': 'en-US', 'learningResourceType': 'Practice problem', 'isAccessibleForFree': true,
+    'about': { '@type': 'Thing', 'name': 'TOEFL iBT' },
+    'hasPart': mcq.map(({ q, context, heard }) => {
+      const answers = q.options.map((o, i) => ({ '@type': 'Answer', 'position': i, 'text': o.text }));
+      const ri = q.options.findIndex(o => o.id === q.correct);
+      return { '@type': 'Question', 'eduQuestionType': 'Multiple choice', 'learningResourceType': 'Practice problem',
+        'text': [context, heard ? `You hear: "${heard}"` : '', q.text || 'Choose the best response.'].filter(Boolean).join('\n'),
+        'suggestedAnswer': answers.filter((_, i) => i !== ri),
+        'acceptedAnswer': { ...answers[ri], 'answerExplanation': { '@type': 'Comment', 'text': q.explanations[q.correct] } } };
+    }) };
+}
+
 // 1200x630 share card in the same text-on-color style as the cert cards (buildOgSvg in build-seo.mjs).
 function toeflOgSvg(title1, title2, mid, foot) {
   const font = 'font-family="Nunito, system-ui, sans-serif"';
@@ -114,18 +209,38 @@ export async function buildToeflPages({ ROOT, SITE, ORG, htmlEscape, buildStatic
   const tUrl = `${SITE}/toefl/practice-test/`;
   const tTitle = 'TOEFL iBT Full-Length Practice Test, Timed, 2026 Format';
   const tDesc = 'Take a timed, full-length TOEFL iBT practice test in your browser: Reading, Listening, Writing, and Speaking, with a full review of every answer.';
+  const samples = toeflSamples(ROOT);
+  const coverRows = SECTIONS.map(([s, n, t]) => `
+          <tr><th scope="row">${s}</th><td>${n}</td><td>${t}</td><td>${htmlEscape(COVERS[s])}</td></tr>`).join('');
   const tBody = `
     <section class="cs-about">
       <p>Four timed sections in the 2026 order. Your answers save in this browser as you go. <a href="/toefl/">How this practice test works</a></p>
       <p class="toefl-muted">${htmlEscape(TM)}</p>
     </section>
-    <div id="toefl-app"><noscript><p class="toefl-note">The practice test needs JavaScript. Turn it on and reload this page.</p></noscript></div>`;
+    <div id="toefl-app"><noscript><p class="toefl-note">The practice test needs JavaScript. Turn it on and reload this page.</p></noscript></div>
+    <section class="cs-about">
+      <h2>What this practice test covers</h2>
+      <p>The test has the same four sections as the real TOEFL iBT, in the same order, with the item counts and section times ETS lists. Each section has its own countdown, and when time runs out the section ends.</p>
+      <table class="cert-exam-table toefl-sections">
+        <thead><tr><th scope="col">Section</th><th scope="col">Items</th><th scope="col">Time</th><th scope="col">What you do</th></tr></thead>
+        <tbody>${coverRows}
+        </tbody>
+      </table>
+      <p>ETS gives these as approximate base times. It says to allow about two hours for the whole test, since directions are not included in the section times and the adaptive Reading and Listening sections can change the time and number of items a little. There are no scheduled breaks.</p>
+      <p class="toefl-muted">Source: <a href="${ETS_SOURCE}" rel="noopener">ETS, TOEFL iBT Test Content and Structure</a>, checked ${ETS_CHECKED}.</p>
+    </section>
+    <section class="cs-about">
+      <h2 id="sample-questions">TOEFL iBT sample questions</h2>
+      <p>${samples.length} items from this practice test, one or two from each section. They are part of the full test, so if you want a fresh first try, take the test before you open the answers.</p>
+      ${samples.map((x, i) => sampleHtml(x, i + 1, htmlEscape)).join('\n      ')}
+    </section>`;
   const tLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', 'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE}/` },
       { '@type': 'ListItem', 'position': 2, 'name': 'TOEFL iBT Practice Test', 'item': url },
       { '@type': 'ListItem', 'position': 3, 'name': 'Full-Length Practice Test', 'item': tUrl } ] },
-    { '@type': 'WebPage', 'name': tTitle, 'description': tDesc, 'url': tUrl, 'publisher': ORG } ] };
+    { '@type': 'WebPage', 'name': tTitle, 'description': tDesc, 'url': tUrl, 'publisher': ORG },
+    samplesLd(samples, tUrl) ] };
   writeClean(path.join(ROOT, 'toefl', 'practice-test', 'index.html'), buildStaticPageHtml({
     url: tUrl, title: tTitle, desc: tDesc, jsonLd: tLd, h1: 'TOEFL iBT Practice Test',
     bodyHtml: tBody, breadcrumbHtml: crumbs('<a href="/toefl/">TOEFL</a>', 'Practice test'),

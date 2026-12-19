@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -147,7 +147,7 @@
       "@type": "Course",
       "name": "CPA ISC Information Systems and Controls Free Practice Test",
       "courseCode": "ISC",
-      "description": "The Information Systems and Controls (ISC) section is one of three Discipline sections of the Uniform CPA Examination administered by the AICPA. Candidates pass three Core sections (AUD, FAR, REG) plus one Discipline of their choice, ISC is most often selected by candidates planning a career in IT audit, cybersecurity, or System and Organization Controls (SOC) attestation. The 4-hour exam consists of 82 multiple-choice questions and 6 task-based simulations, weighted 60% MCQ / 40% TBS in scoring (the only section without 50/50 split). Content covers three areas: Information Systems and Data Management (35-45%): IT infrastructure components, cloud computing models (IaaS, PaaS, SaaS), enterprise and accounting information systems, system availability, business continuity and disaster recovery, IT change management, data management, relational databases, SQL queries, data warehouses and lakes, and business process modeling; Security, Confidentiality and Privacy (35-45%): HIPAA Security and Privacy Rules, GDPR Articles 4-34, PCI DSS, NIST CSF and Privacy Framework, NIST SP 800-53, CIS Controls v8.1, COBIT 2019, threat types and cyber-attack stages, identification/authentication/authorization controls, encryption, Data Loss Prevention, security testing, and incident response; and Considerations for SOC Engagements (15-25%): purpose and intended users of SOC 1®, SOC 2®, SOC 3®, and SOC for Cybersecurity reports, Trust Services Criteria, system description criteria, complementary user entity controls (CUECs) and complementary subservice organization controls (CSOCs), report opinions and modifications. References include the AICPA Trust Services Criteria, NIST frameworks, HIPAA 45 CFR Part 164, GDPR, PCI DSS, COSO ERM, and COBIT 2019.",
+      "description": "The Information Systems and Controls (ISC) section is one of three Discipline sections of the Uniform CPA Examination administered by the AICPA. Candidates pass three Core sections (AUD, FAR, REG) plus one Discipline of their choice, ISC is most often selected by candidates planning a career in IT audit, cybersecurity, or System and Organization Controls (SOC) attestation. The 4-hour exam consists of 82 multiple-choice questions and 6 task-based simulations, weighted 60% MCQ / 40% TBS in scoring (the only section without 50/50 split). Content covers three areas: Information Systems and Data Management: IT infrastructure components, cloud computing models (IaaS, PaaS, SaaS), enterprise and accounting information systems, system availability, business continuity and disaster recovery, IT change management, data management, relational databases, SQL queries, data warehouses and lakes, and business process modeling; Security, Confidentiality and Privacy: HIPAA Security and Privacy Rules, GDPR Articles 4-34, PCI DSS, NIST CSF and Privacy Framework, NIST SP 800-53, CIS Controls v8.1, COBIT 2019, threat types and cyber-attack stages, identification/authentication/authorization controls, encryption, Data Loss Prevention, security testing, and incident response; and Considerations for SOC Engagements: purpose and intended users of SOC 1®, SOC 2®, SOC 3®, and SOC for Cybersecurity reports, Trust Services Criteria, system description criteria, complementary user entity controls (CUECs) and complementary subservice organization controls (CSOCs), report opinions and modifications. References include the AICPA Trust Services Criteria, NIST frameworks, HIPAA 45 CFR Part 164, GDPR, PCI DSS, COSO ERM, and COBIT 2019.",
       "url": "https://quizbuffet.com/cpa-isc/",
       "inLanguage": "en-US",
       "dateModified": "2026-12-19",
@@ -218,6 +218,277 @@
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/cpa-isc/#sample-questions",
+      "name": "ISC Sample Questions",
+      "url": "https://quizbuffet.com/cpa-isc/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CPA Information Systems and Controls (ISC)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Recovery Time Objective (RTO), the maximum elapsed time between a disruption and the restoration of a system to full operation"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Service Level Agreement (SLA), the contractual commitment between a service provider and customer defining minimum acceptable performance and availability standards"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Mean Time Between Failures (MTBF), the average time a system operates before experiencing a failure, used to predict when the next failure will occur"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Recovery Point Objective (RPO) defines the maximum tolerable data loss: 'How old can the most recent backup/restore point be and still allow the business to resume operations?' For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data, so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Under an IaaS agreement with a public cloud provider, which of the following responsibilities is RETAINED by the customer organization rather than delegated to the cloud service provider?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Physical security of the data center facility, including badge access, surveillance cameras, and environmental controls such as temperature and fire suppression"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Maintenance and patching of the hypervisor layer that manages virtual machine isolation between tenants"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Redundancy of power supply and network connectivity to the physical data center facility"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Under IaaS, the cloud shared responsibility model assigns the following to the customer: (1) Guest OS configuration and security patching, the customer installs and manages the operating system running on the virtual machine; (2) Application security, installing, configuring, and maintaining applications and their access controls; (3) Data encryption, deciding whether to encrypt data at rest within the VM (using OS-level or application-level encryption); (4) Identity and access management, managing who can access the virtual machines and applications; (5) Network security group configuration, configuring firewall rules for network access to the VMs. The provider handles everything below: physical hardware, hypervisor, network infrastructure, and data center facilities."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which cloud deployment model provisions computing resources for the exclusive use of a single organization, providing the highest degree of control and isolation from other cloud tenants?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Public cloud, because public cloud resources are accessible only to subscribers who have authenticated with a username and password, ensuring exclusivity"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Community cloud, because it is restricted to a specific set of organizations with shared interests and is therefore exclusive to those members"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Hybrid cloud, because it combines private and public cloud resources and gives the organization control over which workloads run on dedicated infrastructure"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A private cloud provisions all computing resources exclusively for one organization, no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without 'noisy neighbor' effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant)."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "COBIT 2019 defines a governance system for enterprise IT based on six principles. An organization uses COBIT 2019 to design its IT governance structure. Which COBIT 2019 principle recognizes that the governance system should be tailored to the organization's specific context, including its size, industry, risk profile, and strategic objectives?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Principle 1: Provide Stakeholder Value, the governance system should create and optimize value for all stakeholders"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Principle 2: Holistic Approach, the governance system should address all relevant components in a systemic way"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Principle 6: End-to-End Governance System, the governance system should cover all functions and processes throughout the enterprise"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise's specific context using design factors",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "COBIT 2019 Principle 5 (Tailored to Enterprise Needs) addresses organizational customization: COBIT 2019 introduced design factors, specific contextual variables that influence how an organization should design its governance system, including: enterprise strategy, enterprise goals, risk profile, IT-related issues, threat landscape, compliance requirements, IT role, sourcing model, IT implementation methods, enterprise size. The principle explicitly rejects a one-size-fits-all approach, a startup requires different governance than a global financial institution, and COBIT 2019 provides tools to design an appropriate governance system for each specific context."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "During a cyber-attack, an attacker conducts passive reconnaissance on a target company. Which activity is MOST consistent with passive reconnaissance?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Sending probe packets to the company's servers to identify open ports and running services"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Attempting to log into the company's VPN using a list of common passwords"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Sending phishing emails to company employees to collect credentials"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Reviewing the company's LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target's systems",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Passive reconnaissance gathers information about the target without direct interaction with target systems, the attacker uses publicly available sources: (1) LinkedIn: employee names, titles, skills, technology stacks, organizational hierarchy; (2) Job postings: reveal technology requirements ('must know Oracle ERP', 'experience with Cisco ASA firewalls') exposing the company's technology stack; (3) Press releases and filings: business relationships, acquisitions, key systems; (4) DNS records (public lookups): mail servers, web servers, IP ranges, subdomains; (5) WHOIS: domain registration information; (6) Google hacking (Google dorks): finding exposed files, login pages, error messages indexed by search engines; (7) Shodan.io: internet-connected device discovery without touching target systems. Passive reconnaissance is undetectable by the target because it uses public sources, not direct system interaction."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The CIS Controls (Center for Internet Security Controls) are widely recognized security best practices. CIS Control 1 focuses on which security practice?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "CIS Control 1 addresses data protection, identifying and classifying all data assets to establish a baseline for data security controls"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "CIS Control 1 addresses email and web browser protections, securing the primary attack vectors for phishing and malicious downloads"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "CIS Control 1 addresses malware defenses, deploying anti-malware software on all endpoints as the foundational security control"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization's network, since you cannot secure what you cannot see",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that 'you cannot secure what you cannot see', organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls, access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Midway through a SOC 1 Type 2 engagement, the service organization cannot provide evidence supporting the operation of controls for a three-month gap in the examination period, and no alternative procedures are available. The scope limitation is significant and pervasive. What is the most appropriate report outcome?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "An unmodified opinion with an other-matter paragraph describing the missing evidence"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A qualified opinion, because scope limitations are never severe enough to disclaim"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "An adverse opinion, because missing evidence indicates the controls failed"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. A pervasive scope limitation that prevents sufficient appropriate evidence, with no alternative procedures, results in a disclaimer of opinion."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "During a SOC 2 examination, the service organization's system description identifies several complementary user entity controls related to user access provisioning. The service auditor is determining the appropriate way to address these CUECs in the report. Which action is appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Issue a qualified opinion solely because CUECs exist, since their presence indicates the service organization's controls are incomplete"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Test the design and operating effectiveness of each CUEC at the service organization's premises"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Remove the CUECs from the description so the opinion can cover all relevant controls without exception"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. The service auditor evaluates whether CUECs are described well enough for user entities to implement them, but does not test CUEC operating effectiveness because they operate at user entities."
+            }
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -328,8 +599,8 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Information Systems and Controls (ISC)</nav>
       <h1>CPA ISC Information Systems and Controls Practice Test and Practice Exam Questions</h1>
-      <p>Free CPA ISC Information Systems and Controls practice test with <strong>300+ exam-style questions</strong> across 3 domains, organized like the real ISC exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
-      <p>The Information Systems and Controls (ISC) section is one of three Discipline sections of the Uniform CPA Examination administered by the AICPA. Candidates pass three Core sections (AUD, FAR, REG) plus one Discipline of their choice, ISC is most often selected by candidates planning a career in IT audit, cybersecurity, or System and Organization Controls (SOC) attestation. The 4-hour exam consists of 82 multiple-choice questions and 6 task-based simulations, weighted 60% MCQ / 40% TBS in scoring (the only section without 50/50 split). Content covers three areas: Information Systems and Data Management (35-45%): IT infrastructure components, cloud computing models (IaaS, PaaS, SaaS), enterprise and accounting information systems, system availability, business continuity and disaster recovery, IT change management, data management, relational databases, SQL queries, data warehouses and lakes, and business process modeling; Security, Confidentiality and Privacy (35-45%): HIPAA Security and Privacy Rules, GDPR Articles 4-34, PCI DSS, NIST CSF and Privacy Framework, NIST SP 800-53, CIS Controls v8.1, COBIT 2019, threat types and cyber-attack stages, identification/authentication/authorization controls, encryption, Data Loss Prevention, security testing, and incident response; and Considerations for SOC Engagements (15-25%): purpose and intended users of SOC 1®, SOC 2®, SOC 3®, and SOC for Cybersecurity reports, Trust Services Criteria, system description criteria, complementary user entity controls (CUECs) and complementary subservice organization controls (CSOCs), report opinions and modifications. References include the AICPA Trust Services Criteria, NIST frameworks, HIPAA 45 CFR Part 164, GDPR, PCI DSS, COSO ERM, and COBIT 2019.</p>
+      <p>Free CPA ISC Information Systems and Controls practice test with <strong>300+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">ISC</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Information Systems and Controls (ISC) section is one of three Discipline sections of the Uniform CPA Examination administered by the AICPA. Candidates pass three Core sections (AUD, FAR, REG) plus one Discipline of their choice, ISC is most often selected by candidates planning a career in IT audit, cybersecurity, or System and Organization Controls (SOC) attestation. The 4-hour exam consists of 82 multiple-choice questions and 6 task-based simulations, weighted 60% MCQ / 40% TBS in scoring (the only section without 50/50 split). Content covers three areas: Information Systems and Data Management: IT infrastructure components, cloud computing models (IaaS, PaaS, SaaS), enterprise and accounting information systems, system availability, business continuity and disaster recovery, IT change management, data management, relational databases, SQL queries, data warehouses and lakes, and business process modeling; Security, Confidentiality and Privacy: HIPAA Security and Privacy Rules, GDPR Articles 4-34, PCI DSS, NIST CSF and Privacy Framework, NIST SP 800-53, CIS Controls v8.1, COBIT 2019, threat types and cyber-attack stages, identification/authentication/authorization controls, encryption, Data Loss Prevention, security testing, and incident response; and Considerations for SOC Engagements: purpose and intended users of SOC 1®, SOC 2®, SOC 3®, and SOC for Cybersecurity reports, Trust Services Criteria, system description criteria, complementary user entity controls (CUECs) and complementary subservice organization controls (CSOCs), report opinions and modifications. References include the AICPA Trust Services Criteria, NIST frameworks, HIPAA 45 CFR Part 164, GDPR, PCI DSS, COSO ERM, and COBIT 2019.</p>
       <p><em>AICPA Uniform CPA Examination · Discipline section · 4 hours · 82 MCQs + 6 TBSs · 60% MCQ / 40% TBS scoring (only section not 50/50) · Skill mix: 55-65% Remembering &amp; Understanding, 20-30% Application, 10-20% Analysis · Most aligned with IT audit, cybersecurity, and SOC attestation career tracks · Effective January 2025 blueprint</em></p>
       <h2>Exam at a Glance</h2>
       <table class="cert-exam-table">
@@ -346,12 +617,158 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.aicpa-cima.com/resources/landing/uniform-cpa-examination" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ISC Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/41">
+        <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Recovery Time Objective (RTO), the maximum elapsed time between a disruption and the restoration of a system to full operation</li><li>B. Service Level Agreement (SLA), the contractual commitment between a service provider and customer defining minimum acceptable performance and availability standards</li><li>C. Mean Time Between Failures (MTBF), the average time a system operates before experiencing a failure, used to predict when the next failure will occur</li><li>D. Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time</strong></p>
+          <p>Recovery Point Objective (RPO) defines the maximum tolerable data loss: &#39;How old can the most recent backup/restore point be and still allow the business to resume operations?&#39; For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data, so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/12">
+        <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Under an IaaS agreement with a public cloud provider, which of the following responsibilities is RETAINED by the customer organization rather than delegated to the cloud service provider?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Physical security of the data center facility, including badge access, surveillance cameras, and environmental controls such as temperature and fire suppression</li><li>B. Maintenance and patching of the hypervisor layer that manages virtual machine isolation between tenants</li><li>C. Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines</li><li>D. Redundancy of power supply and network connectivity to the physical data center facility</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines</strong></p>
+          <p>Under IaaS, the cloud shared responsibility model assigns the following to the customer: (1) Guest OS configuration and security patching, the customer installs and manages the operating system running on the virtual machine; (2) Application security, installing, configuring, and maintaining applications and their access controls; (3) Data encryption, deciding whether to encrypt data at rest within the VM (using OS-level or application-level encryption); (4) Identity and access management, managing who can access the virtual machines and applications; (5) Network security group configuration, configuring firewall rules for network access to the VMs. The provider handles everything below: physical hardware, hypervisor, network infrastructure, and data center facilities.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/9">
+        <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Which cloud deployment model provisions computing resources for the exclusive use of a single organization, providing the highest degree of control and isolation from other cloud tenants?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Public cloud, because public cloud resources are accessible only to subscribers who have authenticated with a username and password, ensuring exclusivity</li><li>B. Community cloud, because it is restricted to a specific set of organizations with shared interests and is therefore exclusive to those members</li><li>C. Hybrid cloud, because it combines private and public cloud resources and gives the organization control over which workloads run on dedicated infrastructure</li><li>D. Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party</strong></p>
+          <p>A private cloud provisions all computing resources exclusively for one organization, no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without &#39;noisy neighbor&#39; effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant).</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/22">
+        <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> COBIT 2019 defines a governance system for enterprise IT based on six principles. An organization uses COBIT 2019 to design its IT governance structure. Which COBIT 2019 principle recognizes that the governance system should be tailored to the organization&#39;s specific context, including its size, industry, risk profile, and strategic objectives?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Principle 1: Provide Stakeholder Value, the governance system should create and optimize value for all stakeholders</li><li>B. Principle 2: Holistic Approach, the governance system should address all relevant components in a systemic way</li><li>C. Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise&#39;s specific context using design factors</li><li>D. Principle 6: End-to-End Governance System, the governance system should cover all functions and processes throughout the enterprise</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise&#39;s specific context using design factors</strong></p>
+          <p>COBIT 2019 Principle 5 (Tailored to Enterprise Needs) addresses organizational customization: COBIT 2019 introduced design factors, specific contextual variables that influence how an organization should design its governance system, including: enterprise strategy, enterprise goals, risk profile, IT-related issues, threat landscape, compliance requirements, IT role, sourcing model, IT implementation methods, enterprise size. The principle explicitly rejects a one-size-fits-all approach, a startup requires different governance than a global financial institution, and COBIT 2019 provides tools to design an appropriate governance system for each specific context.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/33">
+        <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> During a cyber-attack, an attacker conducts passive reconnaissance on a target company. Which activity is MOST consistent with passive reconnaissance?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Sending probe packets to the company&#39;s servers to identify open ports and running services</li><li>B. Attempting to log into the company&#39;s VPN using a list of common passwords</li><li>C. Reviewing the company&#39;s LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target&#39;s systems</li><li>D. Sending phishing emails to company employees to collect credentials</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Reviewing the company&#39;s LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target&#39;s systems</strong></p>
+          <p>Passive reconnaissance gathers information about the target without direct interaction with target systems, the attacker uses publicly available sources: (1) LinkedIn: employee names, titles, skills, technology stacks, organizational hierarchy; (2) Job postings: reveal technology requirements (&#39;must know Oracle ERP&#39;, &#39;experience with Cisco ASA firewalls&#39;) exposing the company&#39;s technology stack; (3) Press releases and filings: business relationships, acquisitions, key systems; (4) DNS records (public lookups): mail servers, web servers, IP ranges, subdomains; (5) WHOIS: domain registration information; (6) Google hacking (Google dorks): finding exposed files, login pages, error messages indexed by search engines; (7) Shodan.io: internet-connected device discovery without touching target systems. Passive reconnaissance is undetectable by the target because it uses public sources, not direct system interaction.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/21">
+        <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> The CIS Controls (Center for Internet Security Controls) are widely recognized security best practices. CIS Control 1 focuses on which security practice?</p>
+        
+        <ul class="seo-cq-choices"><li>A. CIS Control 1 addresses data protection, identifying and classifying all data assets to establish a baseline for data security controls</li><li>B. CIS Control 1 addresses email and web browser protections, securing the primary attack vectors for phishing and malicious downloads</li><li>C. CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization&#39;s network, since you cannot secure what you cannot see</li><li>D. CIS Control 1 addresses malware defenses, deploying anti-malware software on all endpoints as the foundational security control</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization&#39;s network, since you cannot secure what you cannot see</strong></p>
+          <p>CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that &#39;you cannot secure what you cannot see&#39;, organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls, access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/67">
+        <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Midway through a SOC 1 Type 2 engagement, the service organization cannot provide evidence supporting the operation of controls for a three-month gap in the examination period, and no alternative procedures are available. The scope limitation is significant and pervasive. What is the most appropriate report outcome?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive</li><li>B. An unmodified opinion with an other-matter paragraph describing the missing evidence</li><li>C. A qualified opinion, because scope limitations are never severe enough to disclaim</li><li>D. An adverse opinion, because missing evidence indicates the controls failed</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive</strong></p>
+          <p>Correct. A pervasive scope limitation that prevents sufficient appropriate evidence, with no alternative procedures, results in a disclaimer of opinion.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/58">
+        <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> During a SOC 2 examination, the service organization&#39;s system description identifies several complementary user entity controls related to user access provisioning. The service auditor is determining the appropriate way to address these CUECs in the report. Which action is appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Issue a qualified opinion solely because CUECs exist, since their presence indicates the service organization&#39;s controls are incomplete</li><li>B. Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness</li><li>C. Test the design and operating effectiveness of each CUEC at the service organization&#39;s premises</li><li>D. Remove the CUECs from the description so the opinion can cover all relevant controls without exception</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness</strong></p>
+          <p>Correct. The service auditor evaluates whether CUECs are described well enough for user entities to implement them, but does not test CUEC operating effectiveness because they operate at user entities.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/cpa-isc/information-systems-and-data-management/"><strong>1.0 Information Systems and Data Management</strong>, 112 questions (37% of exam)</a></li>
           <li><a href="/cpa-isc/security-confidentiality-and-privacy/"><strong>2.0 Security, Confidentiality and Privacy</strong>, 112 questions (37% of exam)</a></li>
           <li><a href="/cpa-isc/soc-engagements/"><strong>3.0 Considerations for System and Organization Controls (SOC) Engagements</strong>, 76 questions (26% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ISC</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">AICPA</dt><dd>American Institute of Certified Public Accountants: author of the Uniform CPA Examination including the ISC Discipline and the Trust Services Criteria.</dd></div>
+        <div><dt translate="no">SOC</dt><dd>System and Organization Controls: AICPA examination engagement framework (SOC 1, SOC 2, SOC 3, SOC for Cybersecurity).</dd></div>
+        <div><dt translate="no">TSC</dt><dd>Trust Services Criteria: 2017 AICPA criteria for Security, Availability, Processing Integrity, Confidentiality, and Privacy used in SOC 2 engagements.</dd></div>
+        <div><dt translate="no">NIST</dt><dd>National Institute of Standards and Technology: issues the Cybersecurity Framework (CSF), Privacy Framework, and SP 800-53.</dd></div>
+        <div><dt translate="no">CSF</dt><dd>NIST Cybersecurity Framework: voluntary framework organized around Core, Tiers, and Organizational Profiles, tested at recall level in ISC.</dd></div>
+        <div><dt translate="no">HIPAA</dt><dd>Health Insurance Portability and Accountability Act of 1996, 45 CFR Part 164 Security and Privacy Rules tested in ISC Area II.</dd></div>
+        <div><dt translate="no">GDPR</dt><dd>General Data Protection Regulation (EU) 2016/679: EU privacy regulation; ISC tests Articles 4 through 34 at the recall level.</dd></div>
+        <div><dt translate="no">PCI DSS</dt><dd>Payment Card Industry Data Security Standard: security framework for entities handling cardholder data; ISC tests the v4.0 Quick Reference Guide.</dd></div>
+        <div><dt translate="no">COBIT</dt><dd>Control Objectives for Information and Related Technologies, ISACA governance framework; ISC tests COBIT 2019 Chapters 1-5.</dd></div>
+        <div><dt translate="no">CIS</dt><dd>Center for Internet Security: publishes CIS Controls v8.1, an 18-control prioritized cybersecurity framework.</dd></div>
+        <div><dt translate="no">COSO</dt><dd>Committee of Sponsoring Organizations of the Treadway Commission, publishes the Internal Control framework and ERM framework applied to cyber risk and cloud.</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service: cloud computing model where the provider supplies networking, storage, and virtualization; customer manages OS and applications.</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service: cloud computing model where the provider supplies the OS and runtime; customer manages applications and data.</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service: cloud computing model where the provider delivers a complete application over the network.</dd></div>
+        <div><dt translate="no">CUEC</dt><dd>Complementary User Entity Control: control the user entity is expected to perform for the service organization&#39;s system to achieve its objectives.</dd></div>
+        <div><dt translate="no">CSOC</dt><dd>Complementary Subservice Organization Control: control a subservice organization is expected to perform; relevant in carve-out method SOC reports.</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network: encrypted network connection used to protect data in transit and segment access to internal resources.</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention: set of controls and technologies that detect and block unauthorized exfiltration of confidential data.</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things: networked physical devices that expand an organization&#39;s cyber attack surface beyond traditional endpoints.</dd></div>
+        <div><dt translate="no">BYOD</dt><dd>Bring Your Own Device: policy allowing personal devices to access organizational systems; introduces specific security and acceptable-use considerations.</dd></div>
+        <div><dt translate="no">TBS</dt><dd>Task-Based Simulation: accounts for 40% of ISC scoring (6 TBSs per exam, the only Discipline with non-50/50 split).</dd></div>
+        <div><dt translate="no">MCQ</dt><dd>Multiple-Choice Question: accounts for 60% of ISC scoring (82 MCQs per exam, split across two testlets of 41).</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ISC</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>IT Infrastructure</dt><dd>Operating systems, servers, network infrastructure, end-user devices; foundational components of an organization&#39;s IT environment.</dd></div>
+        <div><dt>Cloud Computing Models</dt><dd>IaaS (infrastructure), PaaS (platform), SaaS (software); deployment as public, private, or hybrid cloud.</dd></div>
+        <div><dt>ERP and Accounting Information Systems</dt><dd>Integrated business process platforms; interaction between ERPs and the financial accounting subsystem.</dd></div>
+        <div><dt>Business Process Models</dt><dd>Flowcharts, data flow diagrams, BPMN diagrams used to document and evaluate process design.</dd></div>
+        <div><dt>System Availability</dt><dd>Mirroring, replication, business impact analysis, agreed service time, downtime; backup types (full, incremental, differential).</dd></div>
+        <div><dt>Disaster Recovery and Business Continuity</dt><dd>Planning to maintain operations and recover IT systems following disruption; recovery time and recovery point objectives.</dd></div>
+        <div><dt>IT Change Management</dt><dd>Development, staging, and production environments; unit, integration, system, and acceptance testing; direct, parallel, and pilot conversion approaches.</dd></div>
+        <div><dt>Patch Management</dt><dd>Identification, testing, and deployment of security patches and software updates to maintain system integrity.</dd></div>
+        <div><dt>Relational Database Fundamentals</dt><dd>Tables, records, fields, primary and foreign keys; normalization; data integrity rules; data dictionary.</dd></div>
+        <div><dt>SQL Queries</dt><dd>Common commands (SELECT, INSERT, UPDATE, DELETE), clauses (WHERE, JOIN, GROUP BY, HAVING, ORDER BY), aggregate functions, and string functions.</dd></div>
+        <div><dt>Data Storage Architectures</dt><dd>Data warehouse (structured, integrated), data lake (raw, multi-format), data mart (subject-specific); star and snowflake schemas.</dd></div>
+        <div><dt>Data Life Cycle</dt><dd>Creation, active use, storage, archival, and final disposition (destruction); governance throughout each stage.</dd></div>
+        <div><dt>HIPAA Security and Privacy Rules (45 CFR Part 164)</dt><dd>Covered entities (health plans, providers, clearinghouses), permitted uses and disclosures; tested at recall level.</dd></div>
+        <div><dt>GDPR (EU) 2016/679</dt><dd>Six principles (lawfulness, fairness, transparency, purpose limitation, data minimization, accuracy, storage limitation, integrity, accountability); Articles 4-34 in scope.</dd></div>
+        <div><dt>PCI DSS v4.0</dt><dd>Payment Card Industry Data Security Standard requirements for entities that handle cardholder data.</dd></div>
+        <div><dt>NIST Cybersecurity Framework</dt><dd>Three parts: Core (Identify, Protect, Detect, Respond, Recover), Tiers, and Organizational Profiles.</dd></div>
+        <div><dt>NIST Privacy Framework</dt><dd>Three parts: Framework Core, Framework Profiles, Framework Implementation Tiers.</dd></div>
+        <div><dt>NIST SP 800-53 Rev. 5</dt><dd>Security and privacy controls catalog used by federal agencies and incorporated into many private-sector frameworks.</dd></div>
+        <div><dt>CIS Controls v8.1</dt><dd>18 prioritized cybersecurity controls; ISC tests the Overview and &quot;Why is this Control critical?&quot; sections.</dd></div>
+        <div><dt>COBIT 2019</dt><dd>ISACA governance and management framework; ISC tests Chapters 1-5 (Introduction and Methodology).</dd></div>
+        <div><dt>Threat Types</dt><dd>Physical attacks, distributed denial of service (DDoS), malware, social engineering, web application attacks, mobile device attacks.</dd></div>
+        <div><dt>Cyber-Attack Techniques</dt><dd>Buffer overflow, mobile code, cross-site scripting (XSS), SQL injection, race conditions, covert channels, replay attacks, return-oriented attacks.</dd></div>
+        <div><dt>Cyber-Attack Stages</dt><dd>Reconnaissance, gaining access, escalation of privileges, maintaining access, network exploitation, covering tracks.</dd></div>
+        <div><dt>Identification and Authentication</dt><dd>Password management, single sign-on (SSO), multi-factor authentication (MFA), PIN management, digital signatures, smart cards, biometrics.</dd></div>
+        <div><dt>Authorization Models</dt><dd>Discretionary access control (DAC), role-based access control (RBAC), mandatory access control (MAC); access control lists.</dd></div>
+        <div><dt>Defense-in-Depth and Zero Trust</dt><dd>Layered security with multiple independent controls; zero-trust assumes no implicit trust based on network location.</dd></div>
+        <div><dt>Encryption</dt><dd>Symmetric and asymmetric cryptography; encryption in transit (TLS, VPN) and at rest; key management.</dd></div>
+        <div><dt>Data Loss Prevention (DLP)</dt><dd>Controls and technologies that detect and block unauthorized exfiltration of confidential data.</dd></div>
+        <div><dt>Incident Response Plan</dt><dd>Roles, responsibilities, methods, steps, and timelines for responding to security events and incidents.</dd></div>
+        <div><dt>SOC 1® Engagements</dt><dd>Examination of controls at a service organization relevant to user-entity ICFR; performed under SSAE 18 / AT-C Section 320.</dd></div>
+        <div><dt>SOC 2® Engagements</dt><dd>Examination of controls relevant to Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy).</dd></div>
+        <div><dt>SOC 3® and SOC for Cybersecurity</dt><dd>SOC 3® is a general-use summary report; SOC for Cybersecurity is an entity-wide examination of cybersecurity risk management.</dd></div>
+        <div><dt>Trust Services Criteria</dt><dd>2017 AICPA criteria with 2022 revised points of focus; aligned with the COSO Internal Control: Integrated Framework.</dd></div>
+        <div><dt>System Description Criteria</dt><dd>2018 AICPA Description Criteria for a Description of a Service Organization&#39;s System (with 2022 revised implementation guidance).</dd></div>
+        <div><dt>CUECs and CSOCs</dt><dd>Complementary User Entity Controls and Complementary Subservice Organization Controls; required for the system to achieve its objectives.</dd></div>
+        <div><dt>Carve-Out vs. Inclusive Method</dt><dd>Approaches to treating subservice organizations in a SOC report description and audit scope.</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DISC%2520CPA%2520Information%2520Systems%2520and%2520Controls%2520(ISC)" rel="nofollow sponsored">CPA Information Systems and Controls courses on Udemy</a></li>
@@ -360,7 +777,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's CPA Information Systems and Controls (ISC) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ISC objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ISC</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -398,7 +815,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ISC questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ISC</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is the passing score for ISC?</h3>
           <p>Like every CPA Exam section, you need 75 on AICPA&#39;s 0-99 scale.</p>
@@ -430,19 +847,19 @@
           <a class="cert-related-card" href="/cpa-aud/">
             <div class="cert-related-vendor">AICPA</div>
             <div class="cert-related-name">CPA Auditing and Attestation (AUD)</div>
-            <div class="cert-related-code">AUD</div>
+            <div class="cert-related-code" translate="no">AUD</div>
             <div class="cert-related-tag">Core section of the Uniform CPA Examination, every candidate must pass AUD</div>
           </a>
           <a class="cert-related-card" href="/cpa-far/">
             <div class="cert-related-vendor">AICPA</div>
             <div class="cert-related-name">CPA Financial Accounting and Reporting (FAR)</div>
-            <div class="cert-related-code">FAR</div>
+            <div class="cert-related-code" translate="no">FAR</div>
             <div class="cert-related-tag">Core section of the Uniform CPA Examination, financial reporting under U.S. GAAP and GASB</div>
           </a>
           <a class="cert-related-card" href="/cpa-reg/">
             <div class="cert-related-vendor">AICPA</div>
             <div class="cert-related-name">CPA Taxation and Regulation (REG)</div>
-            <div class="cert-related-code">REG</div>
+            <div class="cert-related-code" translate="no">REG</div>
             <div class="cert-related-tag">Core section of the Uniform CPA Examination, U.S. federal taxation, ethics, and business law</div>
           </a>
         </div>

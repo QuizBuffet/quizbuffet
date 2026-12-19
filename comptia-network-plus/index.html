@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -249,6 +249,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/comptia-network-plus/#sample-questions",
+      "name": "N10-009 Sample Questions",
+      "url": "https://quizbuffet.com/comptia-network-plus/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CompTIA Network+"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which of the following is an example of a function performed specifically at the Presentation layer (Layer 6) of the OSI model?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Determining the best route for a packet to travel between two routers in different autonomous systems"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Assigning port numbers to differentiate between multiple simultaneous application sessions on the same host"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function, the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Convert the subnet mask 255.255.252.0 to CIDR prefix notation and determine the number of usable host addresses in a network using this mask.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "255.255.252.0 = /20; a /20 network provides 2^12 - 2 = 4,094 usable host addresses"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "255.255.252.0 = /24; a /24 network provides 2^8 - 2 = 254 usable host addresses"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "255.255.252.0 = /18; a /18 network provides 2^14 - 2 = 16,382 usable host addresses"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Converting 255.255.252.0: 255=11111111 (8 ones), 255=11111111 (8 ones), 252=11111100 (6 ones), 0=00000000 (0 ones); total ones = 8+8+6+0 = 22 bits = /22; host bits = 32-22 = 10; usable hosts = 2^10 - 2 = 1024 - 2 = 1022. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An SVI for VLAN 100 on a Layer 3 switch shows line protocol is down even though VLAN 100 exists in the VLAN database. What conditions must be met for the SVI to come up?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The SVI requires a physical loopback cable connected to a VLAN 100 port; Layer 3 switches need a physical link to validate SVI configuration"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "IP routing must be enabled before the SVI shows line protocol up; enabling ip routing activates all SVIs simultaneously"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "SVIs come up automatically when the first device connects to any switch port; the SVI monitors DHCP requests and activates when a valid device joins the VLAN"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "SVI state depends on physical Layer 2 activity in the associated VLAN; the SVI represents the Layer 3 gateway for a Layer 2 VLAN; if no ports are up carrying VLAN 100 there is no active Layer 2 segment so the SVI line protocol remains down. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does 802.1Q VLAN tagging add to an Ethernet frame and why is it used on trunk ports?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "802.1Q adds a 64-byte encryption header to Ethernet frames protecting VLAN membership information from unauthorized switches"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "802.1Q adds a 2-byte VLAN number to the IP header between source and destination address fields; routers read this field to make VLAN-aware routing decisions"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "802.1Q adds a sequence number to Ethernet frames to prevent out-of-order delivery on trunk ports"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The 802.1Q tag is a 4-byte insertion between the source MAC address and EtherType fields; it contains the Tag Protocol Identifier 0x8100, 3-bit Priority Code Point, 1-bit Drop Eligible Indicator, and 12-bit VLAN ID; trunk ports tag frames allowing multiple VLANs to share one physical link. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is a DNS CNAME record and what problem does it solve?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A CNAME record maps an IP address to a hostname providing reverse DNS lookup functionality; it is the complement to the A record just as subtraction is the complement of addition"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A CNAME record is used to balance traffic between multiple servers; it contains a list of server names and round-robin DNS selects one for each query; CNAME is the standard DNS load balancing mechanism"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A CNAME record stores email routing information specifying where to deliver mail for a domain; it is an alternative to MX records that provides more flexible mail routing options"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CNAMEs provide hostname aliasing reducing maintenance overhead; www.example.com CNAME webserver.example.com means changing the IP on webserver.example.com automatically applies to www.example.com; common uses include aliasing www to the canonical name, creating service names that point to infrastructure hostnames, and CDN integration where a hostname CNAMEs to the CDN's hostname. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is the difference between a DoS (Denial of Service) and a DDoS (Distributed Denial of Service) attack?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "DoS attacks target servers while DDoS attacks target network infrastructure; the target type determines whether an attack is DoS or DDoS"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "DoS attacks use software exploits to crash target systems while DDoS attacks use only volumetric flooding; DoS requires vulnerability knowledge while DDoS requires only bandwidth"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "DoS and DDoS are identical attacks with different names; the D in DDoS stands for Delayed not Distributed; DDoS attacks have a built-in delay timer that DoS attacks lack"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Single-source vs. distributed-source is the defining difference; DDoS's distributed nature defeats IP-based blocking and amplifies attack volume; botnets enable DDoS at scales that no single attacker system could achieve. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does show power inline display on a Cisco PoE switch and what troubleshooting information does it provide?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "show power inline displays the AC power consumption of the switch itself showing watts drawn from the wall"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "show power inline only shows total power; individual port information requires an external PoE monitoring system"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "show power inline is only available on PoE+ switches; standard PoE switches do not support it"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Total budget, used, remaining, per-port status, wattage, class, and troubleshooting uses are all correct. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A router show ip route output shows: S* 0.0.0.0/0 [1/0] via 203.0.113.1. What does the asterisk indicate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "An asterisk indicates the route is corrupted and should be deleted immediately"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The asterisk indicates the route is currently forwarding an active packet; it disappears when no traffic matches"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The asterisk marks a route manually verified by an administrator; routes without asterisks are unverified"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Asterisk as candidate default, gateway of last resort confirmation, significance, and troubleshooting are all correct. This is the correct answer."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -356,8 +627,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CompTIA Network+</nav>
-      <h1>CompTIA Network+ Practice Test and Practice Exam Questions (N10-009)</h1>
-      <p>Free CompTIA Network+ practice test with <strong>1119+ exam-style questions</strong> across 5 domains, organized like the real N10-009 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>CompTIA Network+ Practice Test and Practice Exam Questions (<span translate="no">N10-009</span>)</h1>
+      <p>Free CompTIA Network+ practice test with <strong>1119+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">N10-009</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Network+ certifies professionals who can deploy wired and wireless networks, configure network services, implement security hardening, and troubleshoot performance and availability issues. It covers networking concepts, IP addressing, routing, switching, wireless, cloud connectivity, and network troubleshooting. Recommended for professionals with 9-12 months of networking experience.</p>
       <p><em>Maximum 90 questions · 90 minutes · Passing score 720/900 · Multiple-choice and performance-based</em></p>
       <h2>Exam at a Glance</h2>
@@ -375,6 +646,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://www.comptia.org/en-us/certifications/network/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">N10-009 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/28">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/networking-concepts/">1.0 Networking Concepts</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Which of the following is an example of a function performed specifically at the Presentation layer (Layer 6) of the OSI model?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Determining the best route for a packet to travel between two routers in different autonomous systems</li><li>B. Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network</li><li>C. Assigning port numbers to differentiate between multiple simultaneous application sessions on the same host</li><li>D. Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network</strong></p>
+          <p>Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function, the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/276">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/networking-concepts/">1.0 Networking Concepts</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Convert the subnet mask 255.255.252.0 to CIDR prefix notation and determine the number of usable host addresses in a network using this mask.</p>
+        
+        <ul class="seo-cq-choices"><li>A. 255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses</li><li>B. 255.255.252.0 = /20; a /20 network provides 2^12 - 2 = 4,094 usable host addresses</li><li>C. 255.255.252.0 = /24; a /24 network provides 2^8 - 2 = 254 usable host addresses</li><li>D. 255.255.252.0 = /18; a /18 network provides 2^14 - 2 = 16,382 usable host addresses</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. 255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses</strong></p>
+          <p>Converting 255.255.252.0: 255=11111111 (8 ones), 255=11111111 (8 ones), 252=11111100 (6 ones), 0=00000000 (0 ones); total ones = 8+8+6+0 = 22 bits = /22; host bits = 32-22 = 10; usable hosts = 2^10 - 2 = 1024 - 2 = 1022. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-implementation/353">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> An SVI for VLAN 100 on a Layer 3 switch shows line protocol is down even though VLAN 100 exists in the VLAN database. What conditions must be met for the SVI to come up?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The SVI requires a physical loopback cable connected to a VLAN 100 port; Layer 3 switches need a physical link to validate SVI configuration</li><li>B. IP routing must be enabled before the SVI shows line protocol up; enabling ip routing activates all SVIs simultaneously</li><li>C. The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down</li><li>D. SVIs come up automatically when the first device connects to any switch port; the SVI monitors DHCP requests and activates when a valid device joins the VLAN</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down</strong></p>
+          <p>SVI state depends on physical Layer 2 activity in the associated VLAN; the SVI represents the Layer 3 gateway for a Layer 2 VLAN; if no ports are up carrying VLAN 100 there is no active Layer 2 segment so the SVI line protocol remains down. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-implementation/358">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> What does 802.1Q VLAN tagging add to an Ethernet frame and why is it used on trunk ports?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 802.1Q adds a 64-byte encryption header to Ethernet frames protecting VLAN membership information from unauthorized switches</li><li>B. 802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN</li><li>C. 802.1Q adds a 2-byte VLAN number to the IP header between source and destination address fields; routers read this field to make VLAN-aware routing decisions</li><li>D. 802.1Q adds a sequence number to Ethernet frames to prevent out-of-order delivery on trunk ports</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN</strong></p>
+          <p>The 802.1Q tag is a 4-byte insertion between the source MAC address and EtherType fields; it contains the Tag Protocol Identifier 0x8100, 3-bit Priority Code Point, 1-bit Drop Eligible Indicator, and 12-bit VLAN ID; trunk ports tag frames allowing multiple VLANs to share one physical link. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-operations/585">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-operations/">3.0 Network Operations</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What is a DNS CNAME record and what problem does it solve?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP</li><li>B. A CNAME record maps an IP address to a hostname providing reverse DNS lookup functionality; it is the complement to the A record just as subtraction is the complement of addition</li><li>C. A CNAME record is used to balance traffic between multiple servers; it contains a list of server names and round-robin DNS selects one for each query; CNAME is the standard DNS load balancing mechanism</li><li>D. A CNAME record stores email routing information specifying where to deliver mail for a domain; it is an alternative to MX records that provides more flexible mail routing options</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP</strong></p>
+          <p>CNAMEs provide hostname aliasing reducing maintenance overhead; www.example.com CNAME webserver.example.com means changing the IP on webserver.example.com automatically applies to www.example.com; common uses include aliasing www to the canonical name, creating service names that point to infrastructure hostnames, and CDN integration where a hostname CNAMEs to the CDN&#39;s hostname. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-security/672">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-security/">4.0 Network Security</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> What is the difference between a DoS (Denial of Service) and a DDoS (Distributed Denial of Service) attack?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against</li><li>B. DoS attacks target servers while DDoS attacks target network infrastructure; the target type determines whether an attack is DoS or DDoS</li><li>C. DoS attacks use software exploits to crash target systems while DDoS attacks use only volumetric flooding; DoS requires vulnerability knowledge while DDoS requires only bandwidth</li><li>D. DoS and DDoS are identical attacks with different names; the D in DDoS stands for Delayed not Distributed; DDoS attacks have a built-in delay timer that DoS attacks lack</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against</strong></p>
+          <p>Single-source vs. distributed-source is the defining difference; DDoS&#39;s distributed nature defeats IP-based blocking and amplifies attack volume; botnets enable DDoS at scales that no single attacker system could achieve. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1110">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-troubleshooting/">5.0 Network Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> What does show power inline display on a Cisco PoE switch and what troubleshooting information does it provide?</p>
+        
+        <ul class="seo-cq-choices"><li>A. show power inline displays the AC power consumption of the switch itself showing watts drawn from the wall</li><li>B. show power inline only shows total power; individual port information requires an external PoE monitoring system</li><li>C. show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port</li><li>D. show power inline is only available on PoE+ switches; standard PoE switches do not support it</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port</strong></p>
+          <p>Total budget, used, remaining, per-port status, wattage, class, and troubleshooting uses are all correct. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1097">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-troubleshooting/">5.0 Network Troubleshooting</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A router show ip route output shows: S* 0.0.0.0/0 [1/0] via 203.0.113.1. What does the asterisk indicate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An asterisk indicates the route is corrupted and should be deleted immediately</li><li>B. The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected</li><li>C. The asterisk indicates the route is currently forwarding an active packet; it disappears when no traffic matches</li><li>D. The asterisk marks a route manually verified by an administrator; routes without asterisks are unverified</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected</strong></p>
+          <p>Asterisk as candidate default, gateway of last resort confirmation, significance, and troubleshooting are all correct. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/comptia-network-plus/networking-concepts/"><strong>1.0 Networking Concepts</strong>, 318 questions (23% of exam)</a></li>
@@ -383,6 +736,278 @@
           <li><a href="/comptia-network-plus/network-security/"><strong>4.0 Network Security</strong>, 100 questions (14% of exam)</a></li>
           <li><a href="/comptia-network-plus/network-troubleshooting/"><strong>5.0 Network Troubleshooting</strong>, 388 questions (24% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">N10-009</span> Acronyms List</h2>
+      <details class="seo-terms-fold" open><summary>All 185 terms</summary>
+      <dl class="seo-terms">
+        <div><dt translate="no">AAA</dt><dd>Authentication, Authorization, and Accounting</dd></div>
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">AES</dt><dd>Advanced Encryption Standard</dd></div>
+        <div><dt translate="no">AH</dt><dd>Authentication Header</dd></div>
+        <div><dt translate="no">AP</dt><dd>Access Point</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ARP</dt><dd>Address Resolution Protocol</dd></div>
+        <div><dt translate="no">ATM</dt><dd>Asynchronous Transfer Mode</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol</dd></div>
+        <div><dt translate="no">BNC</dt><dd>Bayonet Neill-Concelman</dd></div>
+        <div><dt translate="no">BPDU</dt><dd>Bridge Protocol Data Unit</dd></div>
+        <div><dt translate="no">BYOD</dt><dd>Bring Your Own Device</dd></div>
+        <div><dt translate="no">CA</dt><dd>Certificate Authority</dd></div>
+        <div><dt translate="no">CAM</dt><dd>Content Addressable Memory</dd></div>
+        <div><dt translate="no">CASB</dt><dd>Cloud Access Security Broker</dd></div>
+        <div><dt translate="no">CDP</dt><dd>Cisco Discovery Protocol</dd></div>
+        <div><dt translate="no">CHAP</dt><dd>Challenge Handshake Authentication Protocol</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command-line Interface</dd></div>
+        <div><dt translate="no">COAX</dt><dd>Coaxial</dd></div>
+        <div><dt translate="no">CPU</dt><dd>Central Processing Unit</dd></div>
+        <div><dt translate="no">CSMA/CA</dt><dd>Carrier Sense Multiple Access with Collision Avoidance</dd></div>
+        <div><dt translate="no">CSMA/CD</dt><dd>Carrier Sense Multiple Access with Collision Detection</dd></div>
+        <div><dt translate="no">CWDM</dt><dd>Coarse Wavelength Division Multiplexing</dd></div>
+        <div><dt translate="no">DDNS</dt><dd>Dynamic Domain Name System</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DHCP</dt><dd>Dynamic Host Configuration Protocol</dd></div>
+        <div><dt translate="no">DKIM</dt><dd>DomainKeys Identified Mail</dd></div>
+        <div><dt translate="no">DMARC</dt><dd>Domain Message Authentication Reporting and Conformance</dd></div>
+        <div><dt translate="no">DMZ</dt><dd>Demilitarized Zone</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">DOCSIS</dt><dd>Data Over Cable Service Interface Specification</dd></div>
+        <div><dt translate="no">DoS</dt><dd>Denial of Service</dd></div>
+        <div><dt translate="no">DSL</dt><dd>Digital Subscriber Line</dd></div>
+        <div><dt translate="no">DWDM</dt><dd>Dense Wavelength Division Multiplexing</dd></div>
+        <div><dt translate="no">EAP</dt><dd>Extensible Authentication Protocol</dd></div>
+        <div><dt translate="no">EGP</dt><dd>Exterior Gateway Protocol</dd></div>
+        <div><dt translate="no">EMI</dt><dd>Electromagnetic Interference</dd></div>
+        <div><dt translate="no">ESP</dt><dd>Encapsulating Security Payload</dd></div>
+        <div><dt translate="no">EUI</dt><dd>Extended Unique Identifier</dd></div>
+        <div><dt translate="no">FHRP</dt><dd>First Hop Redundancy Protocol</dd></div>
+        <div><dt translate="no">FQDN</dt><dd>Fully Qualified Domain Name</dd></div>
+        <div><dt translate="no">FTP</dt><dd>File Transfer Protocol</dd></div>
+        <div><dt translate="no">FTPS</dt><dd>File Transfer Protocol Secure</dd></div>
+        <div><dt translate="no">GRE</dt><dd>Generic Routing Encapsulation</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">HSRP</dt><dd>Hot Standby Router Protocol</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">HTTPS</dt><dd>Hypertext Transfer Protocol Secure</dd></div>
+        <div><dt translate="no">HVAC</dt><dd>Heating, Ventilation, and Air Conditioning</dd></div>
+        <div><dt translate="no">IaaS</dt><dd>Infrastructure as a Service</dd></div>
+        <div><dt translate="no">ICMP</dt><dd>Internet Control Message Protocol</dd></div>
+        <div><dt translate="no">ICS</dt><dd>Industrial Control Systems</dd></div>
+        <div><dt translate="no">IDF</dt><dd>Intermediate Distribution Frame</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IEEE</dt><dd>Institute of Electrical and Electronics Engineers</dd></div>
+        <div><dt translate="no">IGP</dt><dd>Interior Gateway Protocol</dd></div>
+        <div><dt translate="no">IMAP</dt><dd>Internet Message Access Protocol</dd></div>
+        <div><dt translate="no">IoT</dt><dd>Internet of Things</dd></div>
+        <div><dt translate="no">IP</dt><dd>Internet Protocol</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">IPSec</dt><dd>Internet Protocol Security</dd></div>
+        <div><dt translate="no">ISDN</dt><dd>Integrated Services Digital Network</dd></div>
+        <div><dt translate="no">ISP</dt><dd>Internet Service Provider</dd></div>
+        <div><dt translate="no">IT</dt><dd>Information Technology</dd></div>
+        <div><dt translate="no">LACP</dt><dd>Link Aggregation Control Protocol</dd></div>
+        <div><dt translate="no">LAN</dt><dd>Local Area Network</dd></div>
+        <div><dt translate="no">LC</dt><dd>Lucent Connector</dd></div>
+        <div><dt translate="no">LDAP</dt><dd>Lightweight Directory Access Protocol</dd></div>
+        <div><dt translate="no">LED</dt><dd>Light Emitting Diode</dd></div>
+        <div><dt translate="no">LLDP</dt><dd>Link Layer Discovery Protocol</dd></div>
+        <div><dt translate="no">LTE</dt><dd>Long-Term Evolution</dd></div>
+        <div><dt translate="no">MAC</dt><dd>Media Access Control</dd></div>
+        <div><dt translate="no">MAN</dt><dd>Metropolitan Area Network</dd></div>
+        <div><dt translate="no">MDF</dt><dd>Main Distribution Frame</dd></div>
+        <div><dt translate="no">MDI</dt><dd>Medium Dependent Interface</dd></div>
+        <div><dt translate="no">MDI-X</dt><dd>Medium Dependent Interface Crossover</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor Authentication</dd></div>
+        <div><dt translate="no">MIB</dt><dd>Management Information Base</dd></div>
+        <div><dt translate="no">MIMO</dt><dd>Multiple Input Multiple Output</dd></div>
+        <div><dt translate="no">MPLS</dt><dd>Multi-protocol Label Switching</dd></div>
+        <div><dt translate="no">MSS</dt><dd>Maximum Segment Size</dd></div>
+        <div><dt translate="no">MTBF</dt><dd>Mean Time Between Failures</dd></div>
+        <div><dt translate="no">MTTF</dt><dd>Mean Time to Failure</dd></div>
+        <div><dt translate="no">MTTR</dt><dd>Mean Time to Recover</dd></div>
+        <div><dt translate="no">MTU</dt><dd>Maximum Transmission Unit</dd></div>
+        <div><dt translate="no">MU-MIMO</dt><dd>Multi-User Multiple Input Multiple Output</dd></div>
+        <div><dt translate="no">NAC</dt><dd>Network Access Control</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NetBIOS</dt><dd>Network Basic Input/Output System</dd></div>
+        <div><dt translate="no">NFC</dt><dd>Near Field Communication</dd></div>
+        <div><dt translate="no">NFV</dt><dd>Network Functions Virtualization</dd></div>
+        <div><dt translate="no">NGFW</dt><dd>Next-Generation Firewall</dd></div>
+        <div><dt translate="no">NIC</dt><dd>Network Interface Card</dd></div>
+        <div><dt translate="no">NIDS</dt><dd>Network-based Intrusion Detection System</dd></div>
+        <div><dt translate="no">NIPS</dt><dd>Network-based Intrusion Prevention System</dd></div>
+        <div><dt translate="no">NIST</dt><dd>National Institute of Standards and Technology</dd></div>
+        <div><dt translate="no">NTP</dt><dd>Network Time Protocol</dd></div>
+        <div><dt translate="no">OC</dt><dd>Optical Carrier</dd></div>
+        <div><dt translate="no">OID</dt><dd>Object Identifier</dd></div>
+        <div><dt translate="no">OS</dt><dd>Operating System</dd></div>
+        <div><dt translate="no">OSPF</dt><dd>Open Shortest Path First</dd></div>
+        <div><dt translate="no">OWASP</dt><dd>Open Web Application Security Project</dd></div>
+        <div><dt translate="no">P2P</dt><dd>Peer-to-Peer</dd></div>
+        <div><dt translate="no">PaaS</dt><dd>Platform as a Service</dd></div>
+        <div><dt translate="no">PAT</dt><dd>Port Address Translation</dd></div>
+        <div><dt translate="no">PDU</dt><dd>Protocol Data Unit</dd></div>
+        <div><dt translate="no">PEAP</dt><dd>Protected Extensible Authentication Protocol</dd></div>
+        <div><dt translate="no">PIM</dt><dd>Protocol Independent Multicast</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure</dd></div>
+        <div><dt translate="no">PoE</dt><dd>Power over Ethernet</dd></div>
+        <div><dt translate="no">POP3</dt><dd>Post Office Protocol version 3</dd></div>
+        <div><dt translate="no">PPP</dt><dd>Point-to-Point Protocol</dd></div>
+        <div><dt translate="no">PPTP</dt><dd>Point-to-Point Tunneling Protocol</dd></div>
+        <div><dt translate="no">PSK</dt><dd>Pre-Shared Key</dd></div>
+        <div><dt translate="no">PTR</dt><dd>Pointer Record</dd></div>
+        <div><dt translate="no">QoS</dt><dd>Quality of Service</dd></div>
+        <div><dt translate="no">RADIUS</dt><dd>Remote Authentication Dial-In User Service</dd></div>
+        <div><dt translate="no">RAID</dt><dd>Redundant Array of Inexpensive Disks</dd></div>
+        <div><dt translate="no">RDP</dt><dd>Remote Desktop Protocol</dd></div>
+        <div><dt translate="no">RF</dt><dd>Radio Frequency</dd></div>
+        <div><dt translate="no">RFC</dt><dd>Request for Comments</dd></div>
+        <div><dt translate="no">RFI</dt><dd>Radio Frequency Interference</dd></div>
+        <div><dt translate="no">RIP</dt><dd>Routing Information Protocol</dd></div>
+        <div><dt translate="no">RJ11</dt><dd>Registered Jack 11</dd></div>
+        <div><dt translate="no">RJ45</dt><dd>Registered Jack 45</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">SaaS</dt><dd>Software as a Service</dd></div>
+        <div><dt translate="no">SC</dt><dd>Subscriber Connector</dd></div>
+        <div><dt translate="no">SCADA</dt><dd>Supervisory Control and Data Acquisition</dd></div>
+        <div><dt translate="no">SCP</dt><dd>Secure Copy Protocol</dd></div>
+        <div><dt translate="no">SD-WAN</dt><dd>Software-Defined Wide Area Network</dd></div>
+        <div><dt translate="no">SDN</dt><dd>Software-Defined Networking</dd></div>
+        <div><dt translate="no">SFTP</dt><dd>Secure File Transfer Protocol</dd></div>
+        <div><dt translate="no">SHA</dt><dd>Secure Hash Algorithm</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security Information and Event Management</dd></div>
+        <div><dt translate="no">SIP</dt><dd>Session Initiation Protocol</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SMTP</dt><dd>Simple Mail Transfer Protocol</dd></div>
+        <div><dt translate="no">SMTPS</dt><dd>Simple Mail Transfer Protocol Secure</dd></div>
+        <div><dt translate="no">SNMP</dt><dd>Simple Network Management Protocol</dd></div>
+        <div><dt translate="no">SOC</dt><dd>Security Operations Center</dd></div>
+        <div><dt translate="no">SOHO</dt><dd>Small Office/Home Office</dd></div>
+        <div><dt translate="no">SPB</dt><dd>Shortest Path Bridging</dd></div>
+        <div><dt translate="no">SPF</dt><dd>Sender Policy Framework</dd></div>
+        <div><dt translate="no">SSH</dt><dd>Secure Shell</dd></div>
+        <div><dt translate="no">SSID</dt><dd>Service Set Identifier</dd></div>
+        <div><dt translate="no">SSL</dt><dd>Secure Sockets Layer</dd></div>
+        <div><dt translate="no">ST</dt><dd>Straight Tip</dd></div>
+        <div><dt translate="no">STP</dt><dd>Shielded Twisted Pair</dd></div>
+        <div><dt translate="no">STP</dt><dd>Spanning Tree Protocol</dd></div>
+        <div><dt translate="no">TACACS+</dt><dd>Terminal Access Controller Access Control System Plus</dd></div>
+        <div><dt translate="no">TCP</dt><dd>Transmission Control Protocol</dd></div>
+        <div><dt translate="no">TCP/IP</dt><dd>Transmission Control Protocol/Internet Protocol</dd></div>
+        <div><dt translate="no">TKIP</dt><dd>Temporal Key Integrity Protocol</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time to Live</dd></div>
+        <div><dt translate="no">TTLS</dt><dd>Tunneled Transport Layer Security</dd></div>
+        <div><dt translate="no">UDP</dt><dd>User Datagram Protocol</dd></div>
+        <div><dt translate="no">UPC</dt><dd>Ultra Physical Contact</dd></div>
+        <div><dt translate="no">UPS</dt><dd>Uninterruptable Power Supply</dd></div>
+        <div><dt translate="no">URI</dt><dd>Uniform Resource Identifier</dd></div>
+        <div><dt translate="no">URL</dt><dd>Uniform Resource Locator</dd></div>
+        <div><dt translate="no">USB</dt><dd>Universal Serial Bus</dd></div>
+        <div><dt translate="no">UTM</dt><dd>Unified Threat Management</dd></div>
+        <div><dt translate="no">UTP</dt><dd>Unshielded Twisted Pair</dd></div>
+        <div><dt translate="no">VIP</dt><dd>Virtual IP</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual Local Area Network</dd></div>
+        <div><dt translate="no">VLSM</dt><dd>Variable Length Subnet Masking</dd></div>
+        <div><dt translate="no">VM</dt><dd>Virtual Machine</dd></div>
+        <div><dt translate="no">VoIP</dt><dd>Voice over IP</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">VRRP</dt><dd>Virtual Router Redundancy Protocol</dd></div>
+        <div><dt translate="no">WAN</dt><dd>Wide Area Network</dd></div>
+        <div><dt translate="no">WAP</dt><dd>Wireless Access Point</dd></div>
+        <div><dt translate="no">WEP</dt><dd>Wired Equivalent Privacy</dd></div>
+        <div><dt translate="no">WIDS</dt><dd>Wireless Intrusion Detection System</dd></div>
+        <div><dt translate="no">WIPS</dt><dd>Wireless Intrusion Prevention System</dd></div>
+        <div><dt translate="no">WLAN</dt><dd>Wireless Local Area Network</dd></div>
+        <div><dt translate="no">WPA</dt><dd>Wi-Fi Protected Access</dd></div>
+        <div><dt translate="no">WPS</dt><dd>Wi-Fi Protected Setup</dd></div>
+        <div><dt translate="no">XSS</dt><dd>Cross-site Scripting</dd></div>
+        <div><dt translate="no">ZTNA</dt><dd>Zero Trust Network Access</dd></div>
+      </dl>
+      </details>
+      <h2 id="key-terms"><span translate="no">N10-009</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>OSI Model</dt><dd>Seven layers: physical, data link, network, transport, session, presentation, application</dd></div>
+        <div><dt>Encapsulation</dt><dd>Each layer adding its header as data moves down the stack (frames, packets, segments)</dd></div>
+        <div><dt>Router</dt><dd>Layer 3 device that forwards packets between networks</dd></div>
+        <div><dt>Switch</dt><dd>Layer 2 device that forwards frames by MAC address</dd></div>
+        <div><dt>Firewall</dt><dd>Filters traffic by rules; next-generation firewalls inspect applications</dd></div>
+        <div><dt>Load Balancer</dt><dd>Distributes traffic across several servers</dd></div>
+        <div><dt>Proxy</dt><dd>Makes requests on behalf of clients, for filtering or caching</dd></div>
+        <div><dt>NAS and SAN</dt><dd>File level storage over the network, and block level storage on a dedicated network</dd></div>
+        <div><dt>Network Functions Virtualization</dt><dd>Running routers, firewalls, and other network functions as software</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual private cloud: an isolated network in a public cloud</dd></div>
+        <div><dt>Security Groups and NACLs</dt><dd>Cloud stateful instance firewalls and stateless subnet filters</dd></div>
+        <div><dt>Cloud Gateways</dt><dd>Internet gateways and NAT gateways that connect cloud subnets outward</dd></div>
+        <div><dt>Common Ports</dt><dd>FTP 20/21, SSH 22, SMTP 25, DNS 53, DHCP 67/68, HTTP 80, HTTPS 443, LDAPS 636, RDP 3389</dd></div>
+        <div><dt>TCP vs. UDP</dt><dd>TCP is reliable and connection oriented; UDP is fast and connectionless</dd></div>
+        <div><dt translate="no">ICMP</dt><dd>Protocol for error and diagnostic messages used by ping and traceroute</dd></div>
+        <div><dt>GRE and IPsec</dt><dd>Tunneling protocols; IPsec adds encryption and authentication</dd></div>
+        <div><dt>Unicast, Multicast, Anycast, Broadcast</dt><dd>Sending to one host, a group, the nearest of a group, or every host</dd></div>
+        <div><dt>Wireless Standards</dt><dd>802.11 versions with 2.4, 5, and 6 GHz bands</dd></div>
+        <div><dt>Fiber Transceivers</dt><dd>SFP and QSFP modules for single-mode or multimode fiber</dd></div>
+        <div><dt>Copper Cabling</dt><dd>Cat 5e to Cat 8 twisted pair, plus coaxial and twinaxial</dd></div>
+        <div><dt>Topologies</dt><dd>Star, mesh, hybrid, point to point, and spine and leaf</dd></div>
+        <div><dt>Three-tier Architecture</dt><dd>Core, distribution, and access layers in a campus network</dd></div>
+        <div><dt>North-South vs. East-West Traffic</dt><dd>Traffic entering and leaving the data center versus traffic between servers</dd></div>
+        <div><dt>Subnetting</dt><dd>Splitting an address block into smaller networks using CIDR masks</dd></div>
+        <div><dt>Private Addressing (RFC 1918)</dt><dd>10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16</dd></div>
+        <div><dt translate="no">APIPA</dt><dd>169.254.0.0/16 address used when DHCP is unreachable</dd></div>
+        <div><dt>IPv6 Concepts</dt><dd>SLAAC, dual stack, tunneling, and NAT64 for coexistence with IPv4</dd></div>
+        <div><dt>SDN and SD-WAN</dt><dd>Software controlled networks, and WANs that pick paths by policy</dd></div>
+        <div><dt translate="no">VXLAN</dt><dd>Extends layer 2 segments over a layer 3 network</dd></div>
+        <div><dt>Zero Trust Architecture</dt><dd>Policy based, least privilege access with every request verified</dd></div>
+        <div><dt translate="no">SASE</dt><dd>Secure access service edge: networking and security as one cloud service</dd></div>
+        <div><dt>Infrastructure as Code</dt><dd>Defining network configuration in files that are versioned and automated</dd></div>
+        <div><dt>Static vs. Dynamic Routing</dt><dd>Manually entered routes versus routes learned through a protocol</dd></div>
+        <div><dt translate="no">OSPF</dt><dd>Link state interior routing protocol using cost</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Path vector protocol that routes between autonomous systems on the internet</dd></div>
+        <div><dt translate="no">EIGRP</dt><dd>Cisco advanced distance vector routing protocol</dd></div>
+        <div><dt>Administrative Distance</dt><dd>Trust value used to choose between routes from different sources</dd></div>
+        <div><dt>NAT and PAT</dt><dd>Translating private addresses to public ones, many to one with ports</dd></div>
+        <div><dt translate="no">FHRP</dt><dd>First hop redundancy protocols like VRRP that share a virtual gateway</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Logical network segment on a switch</dd></div>
+        <div><dt>802.1Q Trunking</dt><dd>Tagging frames so one link carries several VLANs</dd></div>
+        <div><dt>Spanning Tree Protocol</dt><dd>Prevents layer 2 loops by blocking redundant paths</dd></div>
+        <div><dt>Link Aggregation</dt><dd>Combining several ports into one logical link for speed and redundancy</dd></div>
+        <div><dt>MTU and Jumbo Frames</dt><dd>Largest frame size; jumbo frames exceed 1500 bytes for efficiency</dd></div>
+        <div><dt>Wireless Channels and Width</dt><dd>Choosing non-overlapping channels and 20 to 160 MHz widths</dd></div>
+        <div><dt>Wireless Encryption</dt><dd>WPA2 and WPA3, personal (passphrase) or enterprise (802.1X)</dd></div>
+        <div><dt>Site Survey and Heat Map</dt><dd>Measuring signal coverage to place access points</dd></div>
+        <div><dt>Data Center Environment</dt><dd>Racks, hot and cold aisles, power distribution, UPS, and fire suppression</dd></div>
+        <div><dt>Network Documentation</dt><dd>Physical and logical diagrams, rack diagrams, cable maps, and IPAM</dd></div>
+        <div><dt>Life Cycle Management</dt><dd>Tracking end of life and end of support, patches, and decommissioning</dd></div>
+        <div><dt>Change Management</dt><dd>Formal process to request, approve, and record changes</dd></div>
+        <div><dt>Configuration Baselines</dt><dd>Known good configurations used to detect drift</dd></div>
+        <div><dt translate="no">SNMP</dt><dd>Protocol to monitor and manage devices with traps and MIBs</dd></div>
+        <div><dt>Syslog and SIEM</dt><dd>Central logging, and correlation of logs into alerts</dd></div>
+        <div><dt>Flow Data</dt><dd>NetFlow style records of who talked to whom and how much</dd></div>
+        <div><dt>Port Mirroring</dt><dd>Copying traffic from one port to another for analysis</dd></div>
+        <div><dt>Disaster Recovery Metrics</dt><dd>RPO, RTO, MTTR, and MTBF</dd></div>
+        <div><dt>DR Sites</dt><dd>Cold, warm, and hot sites with rising readiness and cost</dd></div>
+        <div><dt>DHCP Concepts</dt><dd>Scopes, reservations, lease time, options, and relay (IP helper)</dd></div>
+        <div><dt>DNS Concepts</dt><dd>Record types, zones, DNSSEC, DNS over HTTPS, and DNS over TLS</dd></div>
+        <div><dt>NTP and PTP</dt><dd>Protocols that keep device clocks synchronized</dd></div>
+        <div><dt>Out-of-band Management</dt><dd>Managing devices through a separate path such as a console server</dd></div>
+        <div><dt>CIA Triad</dt><dd>Confidentiality, integrity, and availability</dd></div>
+        <div><dt>AAA and RADIUS/TACACS+</dt><dd>Authentication, authorization, and accounting through central servers</dd></div>
+        <div><dt>802.1X and NAC</dt><dd>Port based authentication and checks before a device joins the network</dd></div>
+        <div><dt>PKI and Certificates</dt><dd>Certificate authorities issuing certificates that prove identity</dd></div>
+        <div><dt>Network Segmentation</dt><dd>Separating networks such as IoT, guest, and OT to limit attacks</dd></div>
+        <div><dt>Screened Subnet</dt><dd>A DMZ holding public facing servers between the internet and the LAN</dd></div>
+        <div><dt>Common Attacks</dt><dd>DoS, VLAN hopping, ARP and DNS spoofing, rogue devices, evil twins, and on-path attacks</dd></div>
+        <div><dt>Device Hardening</dt><dd>Disabling unused ports and services, changing defaults, and updating firmware</dd></div>
+        <div><dt>Troubleshooting Methodology</dt><dd>Identify, theorize, test, plan, implement, verify, and document</dd></div>
+        <div><dt>Cable Issues</dt><dd>Attenuation, crosstalk, interference, wrong pinouts, and bad terminations</dd></div>
+        <div><dt>Interface Errors</dt><dd>CRC errors, runts, giants, and drops shown in interface counters</dd></div>
+        <div><dt>Duplex Mismatch</dt><dd>Two ends set to different duplex, causing collisions and slow links</dd></div>
+        <div><dt>Broadcast Storm</dt><dd>Looping broadcasts flooding a network, usually from a switching loop</dd></div>
+        <div><dt>Routing Issues</dt><dd>Missing routes, wrong gateways, and routing loops</dd></div>
+        <div><dt>Performance Issues</dt><dd>Congestion, latency, jitter, and packet loss</dd></div>
+        <div><dt>Command Line Tools</dt><dd>ping, traceroute, nslookup, dig, netstat, ipconfig, ip, arp, and tcpdump</dd></div>
+        <div><dt>Hardware Tools</dt><dd>Cable tester, toner probe, TDR, OTDR, loopback, and Wi-Fi analyzer</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Fcomptia-network-009%2F%3FcouponCode%3DKEEPLEARNING" rel="nofollow sponsored">Top-rated N10-009 course on Udemy</a></li>
@@ -391,7 +1016,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's CompTIA Network+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published N10-009 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">N10-009</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -429,7 +1054,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">N10-009 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">N10-009</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the Network+ exam?</h3>
           <p>Up to 90 questions, multiple-choice and performance-based, in 90 minutes.</p>
@@ -461,19 +1086,19 @@
           <a class="cert-related-card" href="/cisco-ccna/">
             <div class="cert-related-vendor">Cisco</div>
             <div class="cert-related-name">Cisco CCNA</div>
-            <div class="cert-related-code">200-301</div>
+            <div class="cert-related-code" translate="no">200-301</div>
             <div class="cert-related-tag">The industry-standard entry into network engineering careers</div>
           </a>
           <a class="cert-related-card" href="/aws-advanced-networking-specialty/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Advanced Networking Specialty</div>
-            <div class="cert-related-code">ANS-C01</div>
+            <div class="cert-related-code" translate="no">ANS-C01</div>
             <div class="cert-related-tag">Design, implement, manage, and secure AWS and hybrid networks at scale</div>
           </a>
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
         </div>

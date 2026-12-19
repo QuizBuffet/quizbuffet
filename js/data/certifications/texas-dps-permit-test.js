@@ -8,6 +8,7 @@ export const cert = {
   seoDescription: 'Free Texas DPS permit test practice for 2026, from the Texas Driver Handbook, with answer explanations. No account. Not affiliated with DPS.',
   seoIntro: 'Free practice for the Texas learner license knowledge test (Class C, car), built from the current Texas Driver Handbook (DL-7, revised January 2026). Questions are split into 9 handbook topics, from licensing and the Graduated Driver License program to right-of-way, signs, parking, speed limits, and alcohol laws, with an explanation for every answer. Instant feedback, no account.',
   code: 'TX DPS',
+  aliases: ['TX permit', 'Texas driving test', 'learner permit'],
   vendor: 'Texas Department of Public Safety',
   category: 'Driver\'s License',
   bankWeights: true,

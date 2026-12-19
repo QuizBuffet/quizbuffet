@@ -2,6 +2,7 @@ export const cert = {
   slug: 'comptia-security-plus',
   name: 'CompTIA Security+',
   code: 'SY0-701',
+  aliases: ['Sec+', 'Security Plus'],
   seoDescription: 'Free CompTIA Security+ practice test online: 1,900 SY0-701 questions across all five domains with explanations. No account, no paywall.',
   vendor: 'CompTIA',
   tagline: 'Core security skills for IT professionals defending enterprise environments',

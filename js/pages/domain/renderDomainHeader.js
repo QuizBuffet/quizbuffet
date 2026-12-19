@@ -12,6 +12,6 @@ export function renderDomainHeader(cert, domain, backLink) {
     <div style="margin:16px 0 12px">
       <a href="${backLink}" style="font-size:15px;color:var(--text-muted)">← ${cert.name}</a>
       <h1 style="font-size:clamp(18px,5vw,24px);font-weight:700;margin:6px 0 3px;line-height:1.3">${flagHTML(cert.country)}${domain.name}</h1>
-      <p style="font-size:clamp(15px,3.8vw,17px);color:var(--text-muted)">${cert.bankWeights ? t('domain.headerMetaNoWeight', { number, code: cert.code }) : t('domain.headerMeta', { number, pct: fmtPct(domain.weight), code: cert.code })}</p>
+      <p style="font-size:clamp(15px,3.8vw,17px);color:var(--text-muted)">${cert.bankWeights ? t('domain.headerMetaNoWeight', { number, code: `<span translate="no">${cert.code}</span>` }) : t('domain.headerMeta', { number, pct: fmtPct(domain.weight), code: `<span translate="no">${cert.code}</span>` })}</p>
     </div>`;
 }

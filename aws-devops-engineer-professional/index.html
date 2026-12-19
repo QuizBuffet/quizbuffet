@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,6 +261,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-devops-engineer-professional/#sample-questions",
+      "name": "DOP-C02 Sample Questions",
+      "url": "https://quizbuffet.com/aws-devops-engineer-professional/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified DevOps Engineer Professional"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A container repository should block developers from reusing the same image tag for different image contents. What should be configured?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ECR scan-on-push only"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A longer repository name"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "CloudTrail log file validation only"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "ECR tag immutability",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Tag immutability prevents an existing image tag from being overwritten with different image content. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Lambda function deployment should not include large static reference data that changes independently. Which pattern is better?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Embed all reference data into the Lambda ZIP for every release"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Store the data in Lambda environment variable names"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Write the data into CloudWatch metric dimensions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Store the data in S3 or EFS and have the function read it at runtime",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "External storage lets the data lifecycle change without rebuilding the function package for every update. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An automation runbook needs to call AWS APIs in many accounts. What access pattern should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Store every account root password as a runbook parameter"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Make all target resources public during remediation"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use one developer's personal access key for all accounts"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Assume scoped roles in target accounts",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Cross-account automation should use trusted roles with the permissions required for the runbook steps. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team wants account names, email addresses, OUs, and baseline selections to be requested through a standard process. What design fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Let teams create accounts with personal email addresses and no approval"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use resource tags after account creation as the only request record"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Require manual copying of values between tickets and consoles"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Use a controlled account request workflow that feeds account vending automation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Standardized input reduces account creation errors and connects approvals to automated provisioning. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A team wants centralized backup scheduling and compliance reporting for supported services. Which service should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "AWS CodeDeploy"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Amazon CloudFront"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "AWS WAF"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "AWS Backup",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "AWS Backup centralizes backup plans, retention, and compliance visibility for supported AWS resources. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A release appears successful in the pipeline but users report errors. What monitoring gap is likely?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The artifact name was too descriptive"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The repository branch had too many commits"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The alarm was too well documented"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Deployment success was not correlated with service-level health metrics",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A pipeline can complete infrastructure actions while the application still fails user-facing health checks. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A queue consumer release creates poison messages. How should containment protect the rest of the system?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Purge the queue immediately without evidence"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Increase consumer concurrency dramatically"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Disable the DLQ to keep the main queue clean"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Pause or roll back the consumer and route failed messages to a DLQ for inspection",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Stopping the bad processor and isolating failed messages prevents further damage while preserving payloads. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A compliance team needs an audit trail of who changed security group rules. Which service provides this control-plane history?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Amazon Macie findings"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "AWS WAF logs only"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "EBS volume metrics"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "AWS CloudTrail",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CloudTrail records management API calls such as security group rule changes and the principal that made them. This is the correct answer."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -376,8 +647,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified DevOps Engineer Professional</nav>
-      <h1>AWS DevOps Engineer Professional Practice Test and Practice Exam Questions (DOP-C02)</h1>
-      <p>Free AWS DevOps Engineer Professional practice test with <strong>600+ exam-style questions</strong> across 6 domains, organized like the real DOP-C02 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS DevOps Engineer Professional Practice Test and Practice Exam Questions (<span translate="no">DOP-C02</span>)</h1>
+      <p>Free AWS DevOps Engineer Professional practice test with <strong>600+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">DOP-C02</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified DevOps Engineer Professional (DOP-C02) validates the ability to provision, operate, and manage distributed systems on AWS. It covers SDLC automation with CI/CD (CodePipeline, CodeBuild, CodeDeploy), configuration management and IaC (CloudFormation, CDK, SAM, Systems Manager), resilient cloud solutions and DR, monitoring and logging with CloudWatch and X-Ray, incident and event response, and security and compliance automation at scale.</p>
       <p><em>75 questions (65 scored + 10 unscored) · 180 minutes · Multiple-choice and multiple-response · Pass score 750/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -395,6 +666,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-devops-engineer-professional/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">DOP-C02 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/sdlc-automation/88">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/sdlc-automation/">1.0 SDLC Automation</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A container repository should block developers from reusing the same image tag for different image contents. What should be configured?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ECR scan-on-push only</li><li>B. A longer repository name</li><li>C. CloudTrail log file validation only</li><li>D. ECR tag immutability</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. ECR tag immutability</strong></p>
+          <p>Tag immutability prevents an existing image tag from being overwritten with different image content. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/sdlc-automation/107">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/sdlc-automation/">1.0 SDLC Automation</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A Lambda function deployment should not include large static reference data that changes independently. Which pattern is better?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Embed all reference data into the Lambda ZIP for every release</li><li>B. Store the data in Lambda environment variable names</li><li>C. Store the data in S3 or EFS and have the function read it at runtime</li><li>D. Write the data into CloudWatch metric dimensions</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Store the data in S3 or EFS and have the function read it at runtime</strong></p>
+          <p>External storage lets the data lifecycle change without rebuilding the function package for every update. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/226">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/configuration-management-and-iac/">2.0 Configuration Management and IaC</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> An automation runbook needs to call AWS APIs in many accounts. What access pattern should be used?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Store every account root password as a runbook parameter</li><li>B. Assume scoped roles in target accounts</li><li>C. Make all target resources public during remediation</li><li>D. Use one developer&#39;s personal access key for all accounts</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Assume scoped roles in target accounts</strong></p>
+          <p>Cross-account automation should use trusted roles with the permissions required for the runbook steps. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/196">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/configuration-management-and-iac/">2.0 Configuration Management and IaC</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A team wants account names, email addresses, OUs, and baseline selections to be requested through a standard process. What design fits?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Let teams create accounts with personal email addresses and no approval</li><li>B. Use resource tags after account creation as the only request record</li><li>C. Require manual copying of values between tickets and consoles</li><li>D. Use a controlled account request workflow that feeds account vending automation</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Use a controlled account request workflow that feeds account vending automation</strong></p>
+          <p>Standardized input reduces account creation errors and connects approvals to automated provisioning. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/303">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/resilient-cloud-solutions/">3.0 Resilient Cloud Solutions</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A team wants centralized backup scheduling and compliance reporting for supported services. Which service should be used?</p>
+        
+        <ul class="seo-cq-choices"><li>A. AWS Backup</li><li>B. AWS CodeDeploy</li><li>C. Amazon CloudFront</li><li>D. AWS WAF</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. AWS Backup</strong></p>
+          <p>AWS Backup centralizes backup plans, retention, and compliance visibility for supported AWS resources. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/monitoring-and-logging/389">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/monitoring-and-logging/">4.0 Monitoring and Logging</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A release appears successful in the pipeline but users report errors. What monitoring gap is likely?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Deployment success was not correlated with service-level health metrics</li><li>B. The artifact name was too descriptive</li><li>C. The repository branch had too many commits</li><li>D. The alarm was too well documented</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Deployment success was not correlated with service-level health metrics</strong></p>
+          <p>A pipeline can complete infrastructure actions while the application still fails user-facing health checks. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/incident-and-event-response/496">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/incident-and-event-response/">5.0 Incident and Event Response</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A queue consumer release creates poison messages. How should containment protect the rest of the system?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Purge the queue immediately without evidence</li><li>B. Pause or roll back the consumer and route failed messages to a DLQ for inspection</li><li>C. Increase consumer concurrency dramatically</li><li>D. Disable the DLQ to keep the main queue clean</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Pause or roll back the consumer and route failed messages to a DLQ for inspection</strong></p>
+          <p>Stopping the bad processor and isolating failed messages prevents further damage while preserving payloads. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/security-and-compliance/589">
+        <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/security-and-compliance/">6.0 Security and Compliance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A compliance team needs an audit trail of who changed security group rules. Which service provides this control-plane history?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Amazon Macie findings</li><li>B. AWS WAF logs only</li><li>C. AWS CloudTrail</li><li>D. EBS volume metrics</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. AWS CloudTrail</strong></p>
+          <p>CloudTrail records management API calls such as security group rule changes and the principal that made them. This is the correct answer.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-devops-engineer-professional/sdlc-automation/"><strong>1.0 SDLC Automation</strong>, 132 questions (22% of exam)</a></li>
@@ -404,6 +757,242 @@
           <li><a href="/aws-devops-engineer-professional/incident-and-event-response/"><strong>5.0 Incident and Event Response</strong>, 84 questions (14% of exam)</a></li>
           <li><a href="/aws-devops-engineer-professional/security-and-compliance/"><strong>6.0 Security and Compliance</strong>, 102 questions (17% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">DOP-C02</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ASG</dt><dd>Auto Scaling Group</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">CDK</dt><dd>Cloud Development Kit</dd></div>
+        <div><dt translate="no">CI/CD</dt><dd>Continuous Integration / Continuous Delivery</dd></div>
+        <div><dt translate="no">CLI</dt><dd>Command Line Interface</dd></div>
+        <div><dt translate="no">DLQ</dt><dd>Dead-Letter Queue</dd></div>
+        <div><dt translate="no">DMS</dt><dd>Database Migration Service</dd></div>
+        <div><dt translate="no">DR</dt><dd>Disaster Recovery</dd></div>
+        <div><dt translate="no">EBS</dt><dd>Elastic Block Store</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECR</dt><dd>Elastic Container Registry</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EFS</dt><dd>Elastic File System</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">EMF</dt><dd>CloudWatch Embedded Metric Format</dd></div>
+        <div><dt translate="no">FIS</dt><dd>Fault Injection Simulator</dd></div>
+        <div><dt translate="no">GitOps</dt><dd>Git as the source of truth for ops</dd></div>
+        <div><dt translate="no">HSM</dt><dd>Hardware Security Module</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IPS/IDS</dt><dd>Intrusion Prevention/Detection System</dd></div>
+        <div><dt translate="no">JSON</dt><dd>JavaScript Object Notation</dd></div>
+        <div><dt translate="no">KMS</dt><dd>Key Management Service</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">MTTR</dt><dd>Mean Time to Recovery</dd></div>
+        <div><dt translate="no">NACL</dt><dd>Network Access Control List</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure</dd></div>
+        <div><dt translate="no">RAM</dt><dd>Resource Access Manager</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-Based Access Control</dd></div>
+        <div><dt translate="no">RDS</dt><dd>Relational Database Service</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">S3</dt><dd>Simple Storage Service</dd></div>
+        <div><dt translate="no">SAM</dt><dd>Serverless Application Model</dd></div>
+        <div><dt translate="no">SCP</dt><dd>Service Control Policy</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SDLC</dt><dd>Software Development Lifecycle</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SLO</dt><dd>Service Level Objective</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">SQS</dt><dd>Simple Queue Service</dd></div>
+        <div><dt translate="no">SSE</dt><dd>Server-Side Encryption</dd></div>
+        <div><dt translate="no">SSM</dt><dd>Systems Manager</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single Sign-On</dd></div>
+        <div><dt translate="no">STS</dt><dd>Security Token Service</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">DOP-C02</span> Key Terms and Concepts</h2>
+      <details class="seo-terms-fold" open><summary>All 175 terms</summary>
+      <dl class="seo-terms">
+        <div><dt>AWS CodePipeline</dt><dd>Continuous delivery service for application and infrastructure updates</dd></div>
+        <div><dt>AWS CodeBuild</dt><dd>Managed build service for compiling code and running tests</dd></div>
+        <div><dt>AWS CodeDeploy</dt><dd>Automated application deployment to compute services</dd></div>
+        <div><dt>CodeDeploy blue/green</dt><dd>Deploy to a new fleet then switch traffic; rollback by switching back</dd></div>
+        <div><dt>CodeDeploy canary</dt><dd>Shift a percentage of traffic to the new version, then the rest after a bake time</dd></div>
+        <div><dt>CodeDeploy linear</dt><dd>Shift traffic in equal increments at fixed intervals</dd></div>
+        <div><dt>CodeDeploy rolling</dt><dd>Replace instances incrementally so some always serve traffic</dd></div>
+        <div><dt>CodeDeploy AppSpec</dt><dd>Configuration file that defines the deployment lifecycle and hooks</dd></div>
+        <div><dt>CodeDeploy hooks</dt><dd>Lifecycle event hooks (BeforeInstall, AfterInstall, ValidateService, etc.)</dd></div>
+        <div><dt>AWS CodeArtifact</dt><dd>Managed artifact repository for software packages</dd></div>
+        <div><dt>AWS CodeStar</dt><dd>Unified UI for managing software development activities</dd></div>
+        <div><dt>Amazon CodeGuru</dt><dd>ML-powered code reviews and performance recommendations</dd></div>
+        <div><dt>AWS X-Ray</dt><dd>Distributed tracing for application performance debugging</dd></div>
+        <div><dt>AWS CLI</dt><dd>Unified command-line tool for interacting with AWS services</dd></div>
+        <div><dt>AWS SDKs and Tools</dt><dd>Language-specific clients for AWS service APIs</dd></div>
+        <div><dt>AWS CloudShell</dt><dd>Browser-based shell with AWS CLI pre-installed</dd></div>
+        <div><dt>AWS CDK</dt><dd>Infrastructure as code using familiar programming languages</dd></div>
+        <div><dt>AWS Fault Injection Simulator (FIS)</dt><dd>Run controlled chaos engineering experiments to test resiliency</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>CloudFormation StackSets</dt><dd>Deploy stacks across multiple accounts and Regions</dd></div>
+        <div><dt>CloudFormation change sets</dt><dd>Preview changes before applying a template update</dd></div>
+        <div><dt>CloudFormation drift detection</dt><dd>Detect manual changes that diverge from the template</dd></div>
+        <div><dt>CloudFormation modules</dt><dd>Reusable building blocks for CloudFormation templates</dd></div>
+        <div><dt>AWS SAM</dt><dd>Framework to package and deploy serverless applications</dd></div>
+        <div><dt>AWS Service Catalog</dt><dd>Manage approved IT service portfolios for organizations</dd></div>
+        <div><dt>AWS Proton</dt><dd>Managed delivery of container and serverless application templates</dd></div>
+        <div><dt>AWS Config</dt><dd>Track resource configuration changes and assess compliance</dd></div>
+        <div><dt>AWS Config rules</dt><dd>Continuously evaluate resources against compliance rules</dd></div>
+        <div><dt>AWS Config remediation</dt><dd>Automatically fix non-compliant resources via SSM Automation</dd></div>
+        <div><dt>AWS AppConfig</dt><dd>Manage and deploy application configuration changes safely</dd></div>
+        <div><dt>AWS OpsWorks</dt><dd>Managed Chef and Puppet for configuration management</dd></div>
+        <div><dt>AWS Systems Manager</dt><dd>Operational hub for managing AWS resources at scale</dd></div>
+        <div><dt>Systems Manager Automation</dt><dd>Predefined and custom runbooks to automate operational tasks</dd></div>
+        <div><dt>Systems Manager State Manager</dt><dd>Maintain a defined state for managed instances</dd></div>
+        <div><dt>Systems Manager Patch Manager</dt><dd>Automate OS and application patching across instances</dd></div>
+        <div><dt>Systems Manager Run Command</dt><dd>Run commands or scripts on managed instances at scale</dd></div>
+        <div><dt>Systems Manager Session Manager</dt><dd>Browser-based shell access without bastion hosts or open inbound ports</dd></div>
+        <div><dt>Systems Manager Parameter Store</dt><dd>Hierarchical secure storage for configuration data and secrets</dd></div>
+        <div><dt>Systems Manager OpsCenter</dt><dd>Centralized location to view, investigate, and resolve operational issues</dd></div>
+        <div><dt>AWS Organizations</dt><dd>Centrally manage policies and billing across many AWS accounts</dd></div>
+        <div><dt>AWS Control Tower</dt><dd>Set up and govern a multi-account AWS environment with guardrails</dd></div>
+        <div><dt>Service control policies (SCPs)</dt><dd>Organization-wide guardrails that limit account permissions</dd></div>
+        <div><dt>AWS Resource Access Manager (RAM)</dt><dd>Securely share resources across AWS accounts</dd></div>
+        <div><dt>AWS License Manager</dt><dd>Track software licenses across AWS and on-premises environments</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Resizable virtual machine compute</dd></div>
+        <div><dt>Amazon EC2 Auto Scaling</dt><dd>Auto-scale EC2 instances based on demand or schedule</dd></div>
+        <div><dt>EC2 Auto Scaling lifecycle hooks</dt><dd>Pause instances during scale-out/in to run custom actions</dd></div>
+        <div><dt>AWS Auto Scaling</dt><dd>Automatically scale resources to maintain steady performance</dd></div>
+        <div><dt>EC2 Image Builder</dt><dd>Automated AMI and container image build pipelines</dd></div>
+        <div><dt>AWS Elastic Beanstalk</dt><dd>PaaS that handles capacity, load balancing, and deployment</dd></div>
+        <div><dt>AWS App Runner</dt><dd>Run containerized web apps and APIs with managed scaling</dd></div>
+        <div><dt>AWS Serverless Application Repository</dt><dd>Catalog of serverless applications you can deploy</dd></div>
+        <div><dt>Amazon ECR</dt><dd>Private Docker container registry</dd></div>
+        <div><dt>Amazon ECS</dt><dd>Managed container orchestration</dd></div>
+        <div><dt>Amazon EKS</dt><dd>Managed Kubernetes service</dd></div>
+        <div><dt>Amazon EKS Distro</dt><dd>Same Kubernetes distribution that EKS uses, packaged for self-managed clusters</dd></div>
+        <div><dt>AWS Fargate</dt><dd>Serverless compute for containers</dd></div>
+        <div><dt>AWS App2Container</dt><dd>Migrate existing applications running on premises into containers</dd></div>
+        <div><dt>AWS Copilot</dt><dd>CLI to build, release, and operate containerized apps on ECS/Fargate</dd></div>
+        <div><dt>Red Hat OpenShift Service on AWS (ROSA)</dt><dd>Managed OpenShift Kubernetes on AWS</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute for event-driven code</dd></div>
+        <div><dt>Lambda aliases</dt><dd>Named pointers to specific Lambda versions for traffic routing</dd></div>
+        <div><dt>Lambda versions</dt><dd>Immutable snapshots of a Lambda function for rollback safety</dd></div>
+        <div><dt>Lambda destinations</dt><dd>Async invocation success/failure routing to SQS/SNS/EventBridge/Lambda</dd></div>
+        <div><dt>AWS Step Functions</dt><dd>Serverless workflow orchestration with visual state machines</dd></div>
+        <div><dt>Amazon SQS</dt><dd>Fully managed message queue for decoupled microservices</dd></div>
+        <div><dt>SQS dead-letter queue</dt><dd>Queue that receives messages that fail processing too many times</dd></div>
+        <div><dt>Amazon SNS</dt><dd>Pub/sub messaging and notifications</dd></div>
+        <div><dt>Amazon EventBridge</dt><dd>Serverless event bus that routes, enriches, and delivers events</dd></div>
+        <div><dt>EventBridge rules</dt><dd>Patterns or schedules that match events and route them to targets</dd></div>
+        <div><dt>EventBridge schemas</dt><dd>Catalog of event schemas with code-binding generation</dd></div>
+        <div><dt>Amazon AppFlow</dt><dd>Bi-directional SaaS data integration without code</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, dashboards, and alarms for AWS resources</dd></div>
+        <div><dt>CloudWatch Logs</dt><dd>Centralized log collection, search, and retention</dd></div>
+        <div><dt>CloudWatch Logs Insights</dt><dd>Interactive log query and analytics tool</dd></div>
+        <div><dt>CloudWatch metric filters</dt><dd>Extract numeric metrics from log lines using a pattern</dd></div>
+        <div><dt>CloudWatch metric streams</dt><dd>Stream metrics to S3, Kinesis Firehose, or third-party destinations</dd></div>
+        <div><dt>CloudWatch agent</dt><dd>Collects custom metrics and OS-level logs from EC2, ECS, EKS</dd></div>
+        <div><dt>CloudWatch alarms</dt><dd>Trigger actions when metrics cross thresholds</dd></div>
+        <div><dt>CloudWatch composite alarms</dt><dd>Combine multiple alarms into a single state to reduce noise</dd></div>
+        <div><dt>CloudWatch anomaly detection</dt><dd>Apply ML to a metric to learn its expected range and alert on anomalies</dd></div>
+        <div><dt>CloudWatch dashboards</dt><dd>Customizable views of metrics and logs across accounts/Regions</dd></div>
+        <div><dt>CloudWatch synthetic monitoring</dt><dd>Synthetic canary tests for endpoints and APIs</dd></div>
+        <div><dt>CloudWatch Logs subscription filters</dt><dd>Stream log events to Lambda, Kinesis, or OpenSearch</dd></div>
+        <div><dt>CloudWatch embedded metric format (EMF)</dt><dd>Structured JSON log lines that CloudWatch converts into metrics</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Audit log of AWS API activity for governance and security</dd></div>
+        <div><dt>Amazon Managed Grafana</dt><dd>Fully managed Grafana for metrics dashboards</dd></div>
+        <div><dt>Amazon Managed Service for Prometheus</dt><dd>Managed Prometheus-compatible metrics for containerized workloads</dd></div>
+        <div><dt>Amazon QuickSight</dt><dd>Cloud-native BI for analytics dashboards</dd></div>
+        <div><dt>AWS Health</dt><dd>Personalized view of AWS service status and account events</dd></div>
+        <div><dt>Amazon Athena</dt><dd>Serverless SQL query engine for data in S3 (used for log analysis)</dd></div>
+        <div><dt>Amazon EMR</dt><dd>Managed Hadoop/Spark/Presto for big data processing</dd></div>
+        <div><dt>Amazon Kinesis Data Streams</dt><dd>Real-time streaming ingestion at scale</dd></div>
+        <div><dt>Amazon Kinesis Data Firehose</dt><dd>Stream loading service for delivering data to S3, Redshift, OpenSearch</dd></div>
+        <div><dt>Amazon OpenSearch Service</dt><dd>Managed search and analytics with text and vector search</dd></div>
+        <div><dt>AWS Resilience Hub</dt><dd>Define, validate, and track resiliency targets for applications</dd></div>
+        <div><dt>AWS Backup</dt><dd>Centralized, policy-driven backup across AWS services</dd></div>
+        <div><dt>AWS Elastic Disaster Recovery</dt><dd>Continuous replication for fast cross-Region/cross-AZ recovery</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>Highly available DNS web service with traffic routing policies</dd></div>
+        <div><dt>Route 53 health checks</dt><dd>Monitor endpoint health and trigger DNS failover</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global content delivery network for low-latency delivery</dd></div>
+        <div><dt>AWS Compute Optimizer</dt><dd>Right-size and optimize EC2, EBS, Lambda, and ECS resources</dd></div>
+        <div><dt>AWS Trusted Advisor</dt><dd>Best-practice checks for cost, security, fault tolerance, performance</dd></div>
+        <div><dt>AWS IAM</dt><dd>Identity and access management for AWS resources</dd></div>
+        <div><dt>IAM Identity Center</dt><dd>Centralized SSO across AWS accounts and applications</dd></div>
+        <div><dt>IAM Access Analyzer</dt><dd>Identify unintended public or cross-account resource access</dd></div>
+        <div><dt>IAM permissions boundaries</dt><dd>Maximum permissions an identity-based policy can grant</dd></div>
+        <div><dt>AWS STS AssumeRole</dt><dd>Get temporary credentials by assuming an IAM role</dd></div>
+        <div><dt>AWS KMS</dt><dd>Managed key management for encryption at rest</dd></div>
+        <div><dt>AWS CloudHSM</dt><dd>Dedicated hardware security modules for cryptographic key storage</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision, manage, and renew TLS certificates</dd></div>
+        <div><dt>AWS Secrets Manager</dt><dd>Securely store and rotate credentials and API keys</dd></div>
+        <div><dt>AWS Security Hub</dt><dd>Aggregate, organize, and prioritize security findings</dd></div>
+        <div><dt>Amazon GuardDuty</dt><dd>Continuous threat detection across AWS accounts and workloads</dd></div>
+        <div><dt>Amazon Inspector</dt><dd>Automated vulnerability scanning for EC2, ECR images, Lambda</dd></div>
+        <div><dt>Amazon Macie</dt><dd>Discover and protect sensitive data in S3 with ML</dd></div>
+        <div><dt>Amazon Detective</dt><dd>Investigate security findings and analyze root cause</dd></div>
+        <div><dt>AWS Network Firewall</dt><dd>Stateful, managed network firewall for VPCs</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall against common exploits and bots</dd></div>
+        <div><dt>AWS Shield</dt><dd>DDoS protection for AWS workloads</dd></div>
+        <div><dt>Amazon Cognito</dt><dd>User identity and authentication for web and mobile apps</dd></div>
+        <div><dt>AWS Directory Service</dt><dd>Managed Microsoft Active Directory in AWS</dd></div>
+        <div><dt>Amazon API Gateway</dt><dd>Create, publish, and monitor REST and WebSocket APIs at scale</dd></div>
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network in AWS</dd></div>
+        <div><dt>VPC Flow Logs</dt><dd>Capture IP traffic information for VPC network interfaces</dd></div>
+        <div><dt>Elastic Load Balancing</dt><dd>Distribute incoming traffic across application targets</dd></div>
+        <div><dt>Application Load Balancer</dt><dd>Layer-7 load balancer with content-based routing</dd></div>
+        <div><dt>Network Load Balancer</dt><dd>Layer-4 load balancer with extreme performance</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS services and SaaS via interface endpoints</dd></div>
+        <div><dt>AWS Site-to-Site VPN</dt><dd>Encrypted connection between AWS and on-premises network</dd></div>
+        <div><dt>AWS Client VPN</dt><dd>Managed remote-access VPN for users to AWS or on-premises</dd></div>
+        <div><dt>AWS Transit Gateway</dt><dd>Hub that connects VPCs and on-premises networks</dd></div>
+        <div><dt>Amazon RDS</dt><dd>Managed relational database service</dd></div>
+        <div><dt>Amazon Aurora</dt><dd>High-performance MySQL/PostgreSQL-compatible managed database</dd></div>
+        <div><dt>Amazon Aurora Serverless v2</dt><dd>On-demand, auto-scaling Aurora with per-second pricing</dd></div>
+        <div><dt>Amazon DynamoDB</dt><dd>Managed key-value and document NoSQL database</dd></div>
+        <div><dt>DynamoDB global tables</dt><dd>Multi-active, multi-Region replication for DynamoDB tables</dd></div>
+        <div><dt>Amazon ElastiCache</dt><dd>Managed Redis or Memcached in-memory cache</dd></div>
+        <div><dt>Amazon MemoryDB for Redis</dt><dd>Durable in-memory database with Redis API</dd></div>
+        <div><dt>Amazon DocumentDB</dt><dd>MongoDB-compatible document database</dd></div>
+        <div><dt>Amazon Redshift</dt><dd>Cloud data warehouse with columnar storage</dd></div>
+        <div><dt>AWS DMS</dt><dd>Database migration and ongoing replication service</dd></div>
+        <div><dt>Amazon S3</dt><dd>Object storage with virtually unlimited capacity</dd></div>
+        <div><dt>S3 Versioning</dt><dd>Keep multiple variants of objects to recover from overwrites</dd></div>
+        <div><dt>S3 Lifecycle policies</dt><dd>Automate object transitions and expiration for cost control</dd></div>
+        <div><dt>S3 Event Notifications</dt><dd>Trigger Lambda, SQS, or SNS on object create/update events</dd></div>
+        <div><dt>Amazon S3 Glacier</dt><dd>Long-term archive storage with low cost</dd></div>
+        <div><dt>Amazon EBS</dt><dd>Block storage volumes for EC2 instances</dd></div>
+        <div><dt>Amazon EFS</dt><dd>Managed elastic file system shared across compute</dd></div>
+        <div><dt>Amazon FSx for Lustre</dt><dd>High-performance shared file system for HPC and ML</dd></div>
+        <div><dt>Amazon FSx for NetApp ONTAP</dt><dd>Fully managed NetApp ONTAP file system</dd></div>
+        <div><dt>Amazon FSx for OpenZFS</dt><dd>Fully managed OpenZFS file system</dd></div>
+        <div><dt>Amazon FSx for Windows File Server</dt><dd>Managed file system built on Windows Server</dd></div>
+        <div><dt>AWS Storage Gateway</dt><dd>Hybrid cloud storage that integrates on-premises with AWS</dd></div>
+        <div><dt>CI/CD pipeline</dt><dd>Automated chain of build, test, and deploy stages triggered by code commits</dd></div>
+        <div><dt translate="no">GitOps</dt><dd>Use Git as the source of truth for declarative infrastructure and apps</dd></div>
+        <div><dt>Blue/green deployment</dt><dd>Run two production environments and switch traffic between them</dd></div>
+        <div><dt>Canary deployment</dt><dd>Send a small fraction of traffic to the new version first</dd></div>
+        <div><dt>Rolling deployment</dt><dd>Replace instances incrementally so some always serve traffic</dd></div>
+        <div><dt>Immutable infrastructure</dt><dd>Never modify running servers; replace them by deploying new images</dd></div>
+        <div><dt>Mutable infrastructure</dt><dd>Modify running servers in place via configuration management</dd></div>
+        <div><dt>Infrastructure as code (IaC)</dt><dd>Manage infrastructure via versioned, reviewable code</dd></div>
+        <div><dt>Multi-AZ deployment</dt><dd>Spread resources across Availability Zones for fault tolerance</dd></div>
+        <div><dt>Multi-Region deployment</dt><dd>Spread resources across Regions for disaster recovery and latency</dd></div>
+        <div><dt>Pilot light DR</dt><dd>Minimal critical workload kept warm in DR Region</dd></div>
+        <div><dt>Warm standby DR</dt><dd>Scaled-down but fully functional copy in DR Region</dd></div>
+        <div><dt>Active-active DR</dt><dd>Live, load-balanced traffic across multiple Regions</dd></div>
+        <div><dt>Recovery Time Objective (RTO)</dt><dd>Maximum acceptable downtime after a disruption</dd></div>
+        <div><dt>Recovery Point Objective (RPO)</dt><dd>Maximum acceptable data loss measured in time</dd></div>
+        <div><dt>Self-healing system</dt><dd>Detects failures and replaces or repairs components automatically</dd></div>
+        <div><dt>Defense in depth</dt><dd>Layered security controls so failure of one does not expose the system</dd></div>
+        <div><dt>Least privilege</dt><dd>Grant only the permissions required for a task, nothing more</dd></div>
+        <div><dt>Chaos engineering</dt><dd>Deliberately inject failures to verify resiliency assumptions</dd></div>
+        <div><dt>Idempotency</dt><dd>Repeating an operation produces the same result; critical for retries</dd></div>
+        <div><dt>Drift detection</dt><dd>Identify when running infrastructure diverges from declared state</dd></div>
+      </dl>
+      </details>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-certified-devops-engineer-professional-hands-on%2F" rel="nofollow sponsored">Top-rated DOP-C02 course on Udemy</a></li>
@@ -412,7 +1001,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified DevOps Engineer Professional practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published DOP-C02 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -450,7 +1039,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">DOP-C02 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">DOP-C02</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the DOP-C02 exam?</h3>
           <p>75 questions total (65 scored, 10 unscored), multiple-choice and multiple-response, in 180 minutes.</p>
@@ -486,19 +1075,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

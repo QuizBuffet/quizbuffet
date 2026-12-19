@@ -2,6 +2,7 @@ export const cert = {
   slug: 'aws-cloud-practitioner',
   name: 'AWS Certified Cloud Practitioner',
   code: 'CLF-C02',
+  aliases: ['AWS CP', 'CCP', 'Cloud Practitioner'],
   seoName: 'AWS Cloud Practitioner',
   vendor: 'AWS',
   tagline: 'Foundational AWS knowledge for technical and non-technical professionals',

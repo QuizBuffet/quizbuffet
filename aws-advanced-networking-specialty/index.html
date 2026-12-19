@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -230,6 +230,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/aws-advanced-networking-specialty/#sample-questions",
+      "name": "ANS-C01 Sample Questions",
+      "url": "https://quizbuffet.com/aws-advanced-networking-specialty/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "AWS Certified Advanced Networking Specialty"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A proposed architecture for multi-VPC connectivity service selection causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use an ACM public certificate to sign internal mTLS traffic between EC2 instances"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use VPC sharing to share security groups across non-shared subnets"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Disable VPC route propagation and manage every prefix manually at scale"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements is appropriate for multi-VPC connectivity service selection. It addresses the stated availability and operational constraints directly."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A hybrid and cloud networking team is choosing a pattern for network visibility logging. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Skip TLS in transit because IPsec already encrypts at layer 3"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use an Application Load Balancer for ultra-low latency UDP gaming traffic"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use a default route to the Internet Gateway in private subnets that need NAT"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It keeps the data path aligned with the required scope and failure model."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An application migration depends on network visibility logging. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use VPC Flow Logs as a substitute for application access logs"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Place all NAT gateways in a single AZ for the entire Region"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use ALB access logs as the primary source for VPC-internal east-west traffic analysis"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It reduces unnecessary exposure while preserving the required connectivity behavior."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A sandbox account receives production-grade inspection appliances by default.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use AWS Trusted Advisor as a packet-capture utility"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Treat VPC Traffic Mirroring as a real-time alarm engine without a monitoring appliance"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use a centralized egress VPC without route tables that point to the inspection appliance"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Environment-aware deployment balances cost with required security."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Network baseline templates change often.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use AWS PrivateLink to share full IP-level connectivity between two VPCs"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use a single route table for all subnets in a multi-tier VPC"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use an ALB host-based routing rule to load balance non-HTTP TCP services"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Use version control and promote changes through environments",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Controlled promotion gives teams rollback, history, and validation evidence."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Spokes must reach shared services but not other spokes.",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Use only CloudFront cache settings to control private VPC routing"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use a single hosted zone for both internet and split-horizon private records without separation"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Disable VPC route propagation and manage every prefix manually at scale"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Use separate Transit Gateway route tables with controlled propagation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Route table segmentation enforces the hub-and-spoke reachability model."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A compromised private key is suspected. What should be done?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Manually copy certificates between servers with no inventory"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Ignore revocation after suspected key compromise"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use DNS TTL as the certificate authority"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Revoke or replace the certificate, rotate the key, and investigate affected services",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Compromised key material requires removing trust in that key and replacing it safely."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An IP address appears in multiple accounts' logs. What improves correlation?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use only DNS TTL values as the timeline"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Collect logs only from the application server"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Replace log correlation with a network diagram"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Consistent fields and timestamps make cross-account log correlation reliable."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -345,8 +616,8 @@
   <main id="main-content">
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Advanced Networking Specialty</nav>
-      <h1>AWS Advanced Networking Specialty Practice Test and Practice Exam Questions (ANS-C01)</h1>
-      <p>Free AWS Advanced Networking Specialty practice test with <strong>480+ exam-style questions</strong> across 4 domains, organized like the real ANS-C01 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <h1>AWS Advanced Networking Specialty Practice Test and Practice Exam Questions (<span translate="no">ANS-C01</span>)</h1>
+      <p>Free AWS Advanced Networking Specialty practice test with <strong>480+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">ANS-C01</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Advanced Networking Specialty (ANS-C01) validates expertise designing and operating complex AWS networking solutions. It covers edge services and global traffic management (CloudFront, Global Accelerator, Route 53), hybrid connectivity with Direct Connect and Site-to-Site VPN, BGP routing, multi-VPC and multi-account designs (Transit Gateway, PrivateLink, VPC peering, RAM), DNS architectures including DNSSEC, network monitoring (VPC Flow Logs, Traffic Mirroring, Reachability Analyzer, Transit Gateway Network Manager), and network security with WAF, Shield, Network Firewall, and Firewall Manager.</p>
       <p><em>65 questions (50 scored + 15 unscored) · 170 minutes · Multiple-response and matching · Pass score 750/1000</em></p>
       <h2>Exam at a Glance</h2>
@@ -364,6 +635,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://aws.amazon.com/certification/certified-advanced-networking-specialty/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ANS-C01 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/152">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A proposed architecture for multi-VPC connectivity service selection causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use an ACM public certificate to sign internal mTLS traffic between EC2 instances</li><li>B. Use VPC sharing to share security groups across non-shared subnets</li><li>C. Disable VPC route propagation and manage every prefix manually at scale</li><li>D. VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements</strong></p>
+          <p>VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements is appropriate for multi-VPC connectivity service selection. It addresses the stated availability and operational constraints directly.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/113">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A hybrid and cloud networking team is choosing a pattern for network visibility logging. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</li><li>B. Skip TLS in transit because IPsec already encrypts at layer 3</li><li>C. Use an Application Load Balancer for ultra-low latency UDP gaming traffic</li><li>D. Use a default route to the Internet Gateway in private subnets that need NAT</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</strong></p>
+          <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It keeps the data path aligned with the required scope and failure model.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/114">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> An application migration depends on network visibility logging. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use VPC Flow Logs as a substitute for application access logs</li><li>B. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</li><li>C. Place all NAT gateways in a single AZ for the entire Region</li><li>D. Use ALB access logs as the primary source for VPC-internal east-west traffic analysis</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</strong></p>
+          <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It reduces unnecessary exposure while preserving the required connectivity behavior.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/330">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A sandbox account receives production-grade inspection appliances by default.</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use AWS Trusted Advisor as a packet-capture utility</li><li>B. Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls</li><li>C. Treat VPC Traffic Mirroring as a real-time alarm engine without a monitoring appliance</li><li>D. Use a centralized egress VPC without route tables that point to the inspection appliance</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls</strong></p>
+          <p>Environment-aware deployment balances cost with required security.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/312">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> Network baseline templates change often.</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use AWS PrivateLink to share full IP-level connectivity between two VPCs</li><li>B. Use a single route table for all subnets in a multi-tier VPC</li><li>C. Use an ALB host-based routing rule to load balance non-HTTP TCP services</li><li>D. Use version control and promote changes through environments</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Use version control and promote changes through environments</strong></p>
+          <p>Controlled promotion gives teams rollback, history, and validation evidence.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/241">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Spokes must reach shared services but not other spokes.</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use separate Transit Gateway route tables with controlled propagation</li><li>B. Use only CloudFront cache settings to control private VPC routing</li><li>C. Use a single hosted zone for both internet and split-horizon private records without separation</li><li>D. Disable VPC route propagation and manage every prefix manually at scale</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Use separate Transit Gateway route tables with controlled propagation</strong></p>
+          <p>Route table segmentation enforces the hub-and-spoke reachability model.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/591">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A compromised private key is suspected. What should be done?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Manually copy certificates between servers with no inventory</li><li>B. Ignore revocation after suspected key compromise</li><li>C. Revoke or replace the certificate, rotate the key, and investigate affected services</li><li>D. Use DNS TTL as the certificate authority</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Revoke or replace the certificate, rotate the key, and investigate affected services</strong></p>
+          <p>Compromised key material requires removing trust in that key and replacing it safely.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/551">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> An IP address appears in multiple accounts&#39; logs. What improves correlation?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Use only DNS TTL values as the timeline</li><li>B. Collect logs only from the application server</li><li>C. Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps</li><li>D. Replace log correlation with a network diagram</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps</strong></p>
+          <p>Consistent fields and timestamps make cross-account log correlation reliable.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/aws-advanced-networking-specialty/network-design/"><strong>1.0 Network Design</strong>, 180 questions (30% of exam)</a></li>
@@ -371,6 +724,188 @@
           <li><a href="/aws-advanced-networking-specialty/network-management-and-operation/"><strong>3.0 Network Management and Operation</strong> (20% of exam)</a></li>
           <li><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/"><strong>4.0 Network Security, Compliance, and Governance</strong>, 144 questions (24% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ANS-C01</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACL</dt><dd>Access Control List</dd></div>
+        <div><dt translate="no">ACM</dt><dd>AWS Certificate Manager</dd></div>
+        <div><dt translate="no">ACM PCA</dt><dd>AWS Private Certificate Authority</dd></div>
+        <div><dt translate="no">ALB</dt><dd>Application Load Balancer</dd></div>
+        <div><dt translate="no">AMI</dt><dd>Amazon Machine Image</dd></div>
+        <div><dt translate="no">API</dt><dd>Application Programming Interface</dd></div>
+        <div><dt translate="no">ARN</dt><dd>Amazon Resource Name</dd></div>
+        <div><dt translate="no">ASN</dt><dd>Autonomous System Number (BGP)</dd></div>
+        <div><dt translate="no">AZ</dt><dd>Availability Zone</dd></div>
+        <div><dt translate="no">BFD</dt><dd>Bidirectional Forwarding Detection</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol</dd></div>
+        <div><dt translate="no">BYOIP</dt><dd>Bring Your Own IP</dd></div>
+        <div><dt translate="no">CDN</dt><dd>Content Delivery Network</dd></div>
+        <div><dt translate="no">CIDR</dt><dd>Classless Inter-Domain Routing</dd></div>
+        <div><dt translate="no">CGW</dt><dd>Customer Gateway (VPN)</dd></div>
+        <div><dt translate="no">DC</dt><dd>AWS Direct Connect</dd></div>
+        <div><dt translate="no">DNS</dt><dd>Domain Name System</dd></div>
+        <div><dt translate="no">DNSSEC</dt><dd>DNS Security Extensions</dd></div>
+        <div><dt translate="no">DDoS</dt><dd>Distributed Denial of Service</dd></div>
+        <div><dt translate="no">DXGW</dt><dd>Direct Connect Gateway</dd></div>
+        <div><dt translate="no">EC2</dt><dd>Elastic Compute Cloud</dd></div>
+        <div><dt translate="no">ECS</dt><dd>Elastic Container Service</dd></div>
+        <div><dt translate="no">EKS</dt><dd>Elastic Kubernetes Service</dd></div>
+        <div><dt translate="no">EFA</dt><dd>Elastic Fabric Adapter</dd></div>
+        <div><dt translate="no">EIP</dt><dd>Elastic IP</dd></div>
+        <div><dt translate="no">ELB</dt><dd>Elastic Load Balancing</dd></div>
+        <div><dt translate="no">ENA</dt><dd>Elastic Network Adapter</dd></div>
+        <div><dt translate="no">ENI</dt><dd>Elastic Network Interface</dd></div>
+        <div><dt translate="no">GENEVE</dt><dd>Generic Network Virtualization Encapsulation</dd></div>
+        <div><dt translate="no">GRE</dt><dd>Generic Routing Encapsulation</dd></div>
+        <div><dt translate="no">GWLB</dt><dd>Gateway Load Balancer</dd></div>
+        <div><dt translate="no">HA</dt><dd>High Availability</dd></div>
+        <div><dt translate="no">IaC</dt><dd>Infrastructure as Code</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">ICMP</dt><dd>Internet Control Message Protocol</dd></div>
+        <div><dt translate="no">IGW</dt><dd>Internet Gateway</dd></div>
+        <div><dt translate="no">IPAM</dt><dd>IP Address Manager</dd></div>
+        <div><dt translate="no">IPsec</dt><dd>Internet Protocol Security</dd></div>
+        <div><dt translate="no">IPv4 / IPv6</dt><dd>Internet Protocol versions 4 and 6</dd></div>
+        <div><dt translate="no">LACP</dt><dd>Link Aggregation Control Protocol</dd></div>
+        <div><dt translate="no">LAG</dt><dd>Link Aggregation Group</dd></div>
+        <div><dt translate="no">LOA-CFA</dt><dd>Letter of Authorization and Connecting Facility Assignment</dd></div>
+        <div><dt translate="no">MACsec</dt><dd>Media Access Control Security (layer 2 encryption for Direct Connect)</dd></div>
+        <div><dt translate="no">MED</dt><dd>Multi-Exit Discriminator (BGP attribute)</dd></div>
+        <div><dt translate="no">MPLS</dt><dd>Multi-Protocol Label Switching</dd></div>
+        <div><dt translate="no">MTU</dt><dd>Maximum Transmission Unit</dd></div>
+        <div><dt translate="no">NACL</dt><dd>Network Access Control List</dd></div>
+        <div><dt translate="no">NAT</dt><dd>Network Address Translation</dd></div>
+        <div><dt translate="no">NLB</dt><dd>Network Load Balancer</dd></div>
+        <div><dt translate="no">OSI</dt><dd>Open Systems Interconnection (model)</dd></div>
+        <div><dt translate="no">PHZ</dt><dd>Private Hosted Zone (Route 53)</dd></div>
+        <div><dt translate="no">PrivateLink</dt><dd>AWS PrivateLink (interface VPC endpoints)</dd></div>
+        <div><dt translate="no">QoS</dt><dd>Quality of Service</dd></div>
+        <div><dt translate="no">RAM</dt><dd>AWS Resource Access Manager</dd></div>
+        <div><dt translate="no">RTT</dt><dd>Round-Trip Time</dd></div>
+        <div><dt translate="no">SD-WAN</dt><dd>Software-Defined Wide Area Network</dd></div>
+        <div><dt translate="no">SDK</dt><dd>Software Development Kit</dd></div>
+        <div><dt translate="no">SG</dt><dd>Security Group</dd></div>
+        <div><dt translate="no">SNAT</dt><dd>Source Network Address Translation</dd></div>
+        <div><dt translate="no">SNI</dt><dd>Server Name Indication</dd></div>
+        <div><dt translate="no">SNS</dt><dd>Simple Notification Service</dd></div>
+        <div><dt translate="no">TCP/UDP</dt><dd>Transmission Control Protocol / User Datagram Protocol</dd></div>
+        <div><dt translate="no">TGW</dt><dd>AWS Transit Gateway</dd></div>
+        <div><dt translate="no">TLS</dt><dd>Transport Layer Security</dd></div>
+        <div><dt translate="no">TTL</dt><dd>Time To Live</dd></div>
+        <div><dt translate="no">VGW</dt><dd>Virtual Private Gateway</dd></div>
+        <div><dt translate="no">VIF</dt><dd>Virtual Interface (Direct Connect)</dd></div>
+        <div><dt translate="no">VLAN</dt><dd>Virtual Local Area Network</dd></div>
+        <div><dt translate="no">VPC</dt><dd>Virtual Private Cloud</dd></div>
+        <div><dt translate="no">VPN</dt><dd>Virtual Private Network</dd></div>
+        <div><dt translate="no">WAF</dt><dd>Web Application Firewall</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ANS-C01</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Amazon VPC</dt><dd>Logically isolated virtual network for AWS resources</dd></div>
+        <div><dt>VPC subnet</dt><dd>IP range within a VPC, public or private, scoped to one AZ</dd></div>
+        <div><dt>Route table</dt><dd>Set of routes that direct subnet traffic to next-hop targets</dd></div>
+        <div><dt>Internet Gateway</dt><dd>Horizontally scaled gateway for IPv4/IPv6 internet access</dd></div>
+        <div><dt>NAT Gateway</dt><dd>Managed source NAT for outbound IPv4 traffic from private subnets</dd></div>
+        <div><dt>Egress-only Internet Gateway</dt><dd>Outbound-only internet gateway for IPv6 traffic</dd></div>
+        <div><dt>Elastic IP</dt><dd>Static public IPv4 address that can be remapped between resources</dd></div>
+        <div><dt>Elastic Network Interface (ENI)</dt><dd>Virtual NIC with IPs, MAC, and security groups, attachable to EC2</dd></div>
+        <div><dt>Security group</dt><dd>Stateful virtual firewall for ENIs (allow rules only)</dd></div>
+        <div><dt>Network ACL</dt><dd>Stateless subnet-level firewall with allow and deny rules</dd></div>
+        <div><dt>VPC peering</dt><dd>One-to-one VPC connection without transitive routing</dd></div>
+        <div><dt>VPC sharing</dt><dd>Share subnets to other accounts via AWS RAM</dd></div>
+        <div><dt translate="no">BYOIP</dt><dd>Bring Your Own IP: onboard owned public IPv4/IPv6 ranges into AWS</dd></div>
+        <div><dt>Amazon VPC IPAM</dt><dd>IP Address Manager for planning, tracking, and monitoring CIDRs</dd></div>
+        <div><dt>Secondary CIDR</dt><dd>Add additional CIDR blocks to a VPC to extend address space</dd></div>
+        <div><dt>Jumbo frames</dt><dd>MTU 9001 within VPC; reduces packet count for high-throughput workloads</dd></div>
+        <div><dt>AWS Direct Connect</dt><dd>Dedicated 1/10/100 Gbps physical connection from on-premises to AWS</dd></div>
+        <div><dt>Direct Connect dedicated</dt><dd>Single-tenant DX port; supports MACsec on 10/100 Gbps</dd></div>
+        <div><dt>Direct Connect hosted</dt><dd>Sub-allocated DX capacity provisioned by a partner</dd></div>
+        <div><dt>Direct Connect Gateway</dt><dd>Globally accessible DX hub linking VIFs to multiple VPCs/Regions</dd></div>
+        <div><dt>Public VIF</dt><dd>DX virtual interface to AWS public services (S3, DynamoDB, etc.)</dd></div>
+        <div><dt>Private VIF</dt><dd>DX virtual interface to a VPC via VGW</dd></div>
+        <div><dt>Transit VIF</dt><dd>DX virtual interface to a Transit Gateway via DXGW</dd></div>
+        <div><dt>AWS Site-to-Site VPN</dt><dd>IPsec tunnels between on-premises customer gateways and AWS</dd></div>
+        <div><dt>Accelerated VPN</dt><dd>Site-to-Site VPN over Global Accelerator edge for lower latency</dd></div>
+        <div><dt>AWS Client VPN</dt><dd>Managed OpenVPN-based client VPN for remote workforce</dd></div>
+        <div><dt translate="no">BGP</dt><dd>Border Gateway Protocol: exchanges routes over DX/VPN</dd></div>
+        <div><dt>BGP AS_PATH prepending</dt><dd>Make a path less preferred by lengthening AS_PATH</dd></div>
+        <div><dt>BGP local preference</dt><dd>Outbound preference for one path over another within an AS</dd></div>
+        <div><dt>BGP MED</dt><dd>Multi-Exit Discriminator: hint to neighbor AS for preferred entry point</dd></div>
+        <div><dt>BGP communities</dt><dd>Tags that influence AWS route advertisement and propagation behavior</dd></div>
+        <div><dt translate="no">MACsec</dt><dd>Layer 2 encryption (IEEE 802.1AE) for Direct Connect dedicated links</dd></div>
+        <div><dt translate="no">GRE</dt><dd>Generic Routing Encapsulation: used by Transit Gateway Connect</dd></div>
+        <div><dt translate="no">IPsec</dt><dd>Encrypted tunneling protocol used by Site-to-Site VPN</dd></div>
+        <div><dt>AWS Transit Gateway</dt><dd>Hub for connecting VPCs and on-premises networks at scale</dd></div>
+        <div><dt>Transit Gateway attachments</dt><dd>VPC, VPN, DX, peering, or Connect attachments to a TGW</dd></div>
+        <div><dt>Transit Gateway route tables</dt><dd>Per-TGW segmentation of how attachments share routes</dd></div>
+        <div><dt>Transit Gateway peering</dt><dd>Inter-Region or intra-Region TGW-to-TGW connection</dd></div>
+        <div><dt>Transit Gateway Connect</dt><dd>GRE-based attachment for SD-WAN appliances with BGP</dd></div>
+        <div><dt>Transit Gateway Network Manager</dt><dd>Topology, events, and metrics across global AWS networks</dd></div>
+        <div><dt>AWS Cloud WAN</dt><dd>Managed global wide-area network with central policy</dd></div>
+        <div><dt>AWS PrivateLink</dt><dd>Private connectivity to AWS and SaaS services via interface endpoints</dd></div>
+        <div><dt>VPC interface endpoint</dt><dd>PrivateLink endpoint into a service via ENIs in your subnets</dd></div>
+        <div><dt>VPC gateway endpoint</dt><dd>Free private route to S3 and DynamoDB from a VPC</dd></div>
+        <div><dt>AWS Resource Access Manager</dt><dd>Securely shares AWS resources across accounts and OUs</dd></div>
+        <div><dt>Transit gateway sharing</dt><dd>Share a TGW to other accounts via AWS RAM</dd></div>
+        <div><dt>AWS Organizations</dt><dd>Multi-account management with consolidated billing and policies</dd></div>
+        <div><dt>Amazon Route 53</dt><dd>Highly available, scalable DNS service for public and private records</dd></div>
+        <div><dt>Route 53 public hosted zone</dt><dd>Authoritative public DNS zone reachable from the internet</dd></div>
+        <div><dt>Route 53 private hosted zone</dt><dd>Private DNS zone associated with one or more VPCs</dd></div>
+        <div><dt>Route 53 alias record</dt><dd>AWS-aware record that points to ELB, CloudFront, S3 website, etc.</dd></div>
+        <div><dt>Route 53 routing policies</dt><dd>Simple, weighted, latency, geolocation, geoproximity, multi-value, failover</dd></div>
+        <div><dt>Route 53 health checks</dt><dd>Active monitors that drive failover and DNS responses</dd></div>
+        <div><dt>Route 53 traffic policies</dt><dd>Versioned DNS routing decision trees with multiple policies</dd></div>
+        <div><dt>Route 53 Resolver</dt><dd>Recursive DNS for VPCs (.2 resolver) and hybrid endpoints</dd></div>
+        <div><dt>Route 53 Resolver inbound endpoint</dt><dd>Lets on-premises DNS query AWS DNS over Direct Connect/VPN</dd></div>
+        <div><dt>Route 53 Resolver outbound endpoint</dt><dd>Forwards VPC DNS queries to on-premises resolvers</dd></div>
+        <div><dt>Route 53 Resolver rules</dt><dd>Conditional forwarding rules shared via AWS RAM</dd></div>
+        <div><dt>Route 53 Resolver DNS Firewall</dt><dd>Allow/deny outbound DNS queries from VPCs by domain</dd></div>
+        <div><dt>Route 53 Resolver query logs</dt><dd>Logs DNS queries from VPCs for security/audit</dd></div>
+        <div><dt>DNSSEC for Route 53</dt><dd>DNSSEC signing for public hosted zones to prevent spoofing</dd></div>
+        <div><dt>AWS Cloud Map</dt><dd>Service discovery for cloud applications (DNS and API)</dd></div>
+        <div><dt>Amazon CloudFront</dt><dd>Global CDN with TLS, signed URLs, OAC, and Lambda@Edge integration</dd></div>
+        <div><dt>CloudFront origin access control</dt><dd>Lock S3 origins to CloudFront only with SigV4</dd></div>
+        <div><dt>CloudFront field-level encryption</dt><dd>Encrypt sensitive form fields end-to-end in viewer-to-origin path</dd></div>
+        <div><dt>AWS Global Accelerator</dt><dd>Static anycast IPs that route over the AWS global network to nearest endpoint</dd></div>
+        <div><dt>Global Accelerator endpoint groups</dt><dd>Per-Region groups of endpoints with traffic dial weights</dd></div>
+        <div><dt>Lambda@Edge</dt><dd>Run Lambda at CloudFront edge locations for request/response logic</dd></div>
+        <div><dt>CloudFront Functions</dt><dd>Lightweight JS functions at CloudFront edge for header/URL rewriting</dd></div>
+        <div><dt>Application Load Balancer</dt><dd>Layer 7 ELB with host/path rules, sticky sessions, and OIDC</dd></div>
+        <div><dt>Network Load Balancer</dt><dd>Layer 4 ELB for ultra-low latency TCP/UDP/TLS, static IPs, PrivateLink</dd></div>
+        <div><dt>Gateway Load Balancer</dt><dd>Layer 3/4 ELB using GENEVE for inline third-party network appliances</dd></div>
+        <div><dt>Classic Load Balancer</dt><dd>Legacy ELB; superseded by ALB/NLB for new designs</dd></div>
+        <div><dt>ELB target group</dt><dd>Targets registered to ALB/NLB/GWLB with health checks</dd></div>
+        <div><dt>ELB cross-zone load balancing</dt><dd>Distribute requests evenly across all AZ targets, not just per-AZ</dd></div>
+        <div><dt>TLS termination</dt><dd>Decrypt TLS at the load balancer; re-encrypt or send plaintext to targets</dd></div>
+        <div><dt>TLS passthrough</dt><dd>NLB forwards TLS without decrypting; targets terminate TLS</dd></div>
+        <div><dt>AWS Load Balancer Controller</dt><dd>Kubernetes controller that provisions ALBs/NLBs from Ingress/Service objects</dd></div>
+        <div><dt>VPC Flow Logs</dt><dd>Captures IP traffic going to and from VPC ENIs (base or extended fields)</dd></div>
+        <div><dt>VPC Traffic Mirroring</dt><dd>Mirrors layer 3/4 traffic from ENIs to monitoring appliances</dd></div>
+        <div><dt>VPC Reachability Analyzer</dt><dd>Static configuration analysis of network paths between resources</dd></div>
+        <div><dt>AWS Network Access Analyzer</dt><dd>Identifies unintended network access across VPCs and on-prem</dd></div>
+        <div><dt>Transit Gateway flow logs</dt><dd>Per-attachment flow logs for traffic crossing a TGW</dd></div>
+        <div><dt>Amazon CloudWatch</dt><dd>Metrics, logs, alarms, and dashboards for AWS resources</dd></div>
+        <div><dt>CloudWatch Logs Insights</dt><dd>Interactive log query language for CloudWatch Logs</dd></div>
+        <div><dt>AWS CloudTrail</dt><dd>Records API calls for governance, compliance, and audit</dd></div>
+        <div><dt>AWS Health Dashboard</dt><dd>Service health and account events affecting your AWS resources</dd></div>
+        <div><dt>AWS WAF</dt><dd>Web application firewall protecting CloudFront, ALB, API Gateway, AppSync</dd></div>
+        <div><dt>AWS Shield</dt><dd>DDoS protection: Standard included, Advanced for higher tiers</dd></div>
+        <div><dt>AWS Shield Advanced</dt><dd>Advanced DDoS protection with cost protection and SRT engagement</dd></div>
+        <div><dt>AWS Network Firewall</dt><dd>Managed stateful firewall, IDS/IPS, and traffic filtering for VPCs</dd></div>
+        <div><dt>AWS Firewall Manager</dt><dd>Centrally configure WAF, Shield, security groups, and Network Firewall org-wide</dd></div>
+        <div><dt>AWS Verified Access</dt><dd>Zero-trust access to internal apps without a VPN</dd></div>
+        <div><dt>AWS Certificate Manager (ACM)</dt><dd>Provision public/private TLS certificates for AWS resources</dd></div>
+        <div><dt>AWS Private Certificate Authority</dt><dd>Managed private CA for issuing internal X.509 certificates</dd></div>
+        <div><dt>Amazon EC2</dt><dd>Virtual servers; ENIs, ENA/EFA adapters, placement groups for networking</dd></div>
+        <div><dt>AWS Lambda</dt><dd>Serverless compute; can run inside a VPC with ENIs</dd></div>
+        <div><dt>Amazon API Gateway</dt><dd>Managed APIs (REST/HTTP/WebSocket); private endpoints supported</dd></div>
+        <div><dt>AWS App Mesh</dt><dd>Service mesh for microservices traffic across ECS/EKS/EC2</dd></div>
+        <div><dt>AWS CloudFormation</dt><dd>Infrastructure as code via declarative templates</dd></div>
+        <div><dt>AWS CDK</dt><dd>Define infrastructure in familiar programming languages</dd></div>
+        <div><dt>AWS Config</dt><dd>Tracks resource configuration history and evaluates compliance rules</dd></div>
+        <div><dt>AWS Control Tower</dt><dd>Sets up and governs a secure, compliant multi-account environment</dd></div>
+        <div><dt>AWS Trusted Advisor</dt><dd>Best-practice checks across cost, performance, security, and limits</dd></div>
+        <div><dt>AWS Well-Architected Tool</dt><dd>Self-assessment of workloads against the Well-Architected Framework</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourse%2Faws-certified-advanced-networking-specialty-ans%2F" rel="nofollow sponsored">Top-rated ANS-C01 course on Udemy</a></li>
@@ -379,7 +914,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's AWS Certified Advanced Networking Specialty practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ANS-C01 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -417,7 +952,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ANS-C01 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ANS-C01</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>How many questions are on the ANS-C01 exam?</h3>
           <p>65 questions total (50 scored, 15 unscored), multiple-response and matching formats, in 170 minutes.</p>
@@ -453,19 +988,19 @@
           <a class="cert-related-card" href="/comptia-network-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Network+</div>
-            <div class="cert-related-code">N10-009</div>
+            <div class="cert-related-code" translate="no">N10-009</div>
             <div class="cert-related-tag">Core networking skills for IT infrastructure professionals</div>
           </a>
           <a class="cert-related-card" href="/cisco-ccna/">
             <div class="cert-related-vendor">Cisco</div>
             <div class="cert-related-name">Cisco CCNA</div>
-            <div class="cert-related-code">200-301</div>
+            <div class="cert-related-code" translate="no">200-301</div>
             <div class="cert-related-tag">The industry-standard entry into network engineering careers</div>
           </a>
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
         </div>

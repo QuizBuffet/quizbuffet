@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -256,6 +256,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/its-html-css/#sample-questions",
+      "name": "ITS HTML and CSS Sample Questions",
+      "url": "https://quizbuffet.com/its-html-css/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "IT Specialist HTML and CSS"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Two scripts share a head: `<script async src=\"analytics.js\"></script>` and `<script async src=\"widgets.js\"></script>`, where `widgets.js` depends on `analytics.js`. What risk does this create?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Async forces both scripts to wait for the window load event"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Async scripts cannot access the DOM, so neither file can read or change page elements and must be moved to the body end"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Async scripts are ignored when more than one appears in the head"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Async scripts run as soon as each download finishes, so `widgets.js` may run before `analytics.js`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Async execution order follows download completion, not document order, so dependencies can break."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Two sheets are linked in order: `theme.css` sets `.btn { background: gold; }` and then `overrides.css` sets `.btn { background: silver; }`. A developer swaps the two link elements. What happens to buttons?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "They lose their background entirely"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "They become gold only on hover"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "They stay silver, because a file named overrides always takes priority regardless of order"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "They turn gold, because the sheet linked later now supplies the winning declaration",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Swapping link order changes cascade order, and the later equal-specificity declaration wins."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which markup associates a label with a checkbox without using the `for` attribute?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`<input type=\"checkbox\" name=\"agree\" label=\"I agree\">`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`<input type=\"checkbox\" name=\"agree\" title=\"I agree\">`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`<label>I agree</label> <input type=\"checkbox\" name=\"agree\" id=\"agree\">`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "`<label><input type=\"checkbox\" name=\"agree\"> I agree</label>`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Wrapping the control inside the label creates an implicit association."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which element should contain a page's copyright notice and contact links at the bottom?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`<div class=\"footer\">`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`<bottom>`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`<end>`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "`<footer>`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Footer represents closing information for its nearest sectioning content or the page."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An iframe pointing at another site shows a message that the page refused to connect. What is the most likely cause?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Iframes can only load pages from the same server unless the sandbox attribute is added"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The `src` must use HTTP instead of HTTPS"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The iframe is missing a `title`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "The other site forbids framing with `X-Frame-Options` or `frame-ancestors`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Sites can opt out of being framed, and browsers honor those headers."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which declaration adds a line beneath a heading only?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`border-under: 1px solid #ccc;`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`text-decoration: underline 1px #ccc;`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`border: 1px solid #ccc bottom;`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "`border-bottom: 1px solid #ccc;`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Per-side shorthands style just one edge."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which property adds consistent spacing between grid rows and columns without adding space at the outer edges?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`padding`"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`spacing`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "`margin`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "`gap`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Gap (and its longhands row-gap and column-gap) sets gutters between tracks only."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A networking page later writes `<abbr title=\"round-trip time\">RTT</abbr>`, but first a sentence introduces and defines the term latency. Which markup marks that defining instance?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "`<p><dt>Latency</dt> is the delay before a transfer begins.</p>`, since dt marks a defined term anywhere"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "`<p><abbr>Latency</abbr> is the delay before a transfer begins.</p>`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "`<p><def>Latency</def> is the delay before a transfer begins.</p>`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "`<p><dfn>Latency</dfn> is the delay before a transfer begins.</p>`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Dfn marks the term being defined in its defining sentence."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -364,7 +635,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist HTML and CSS</nav>
       <h1>Certiport ITS HTML and CSS Practice Test and Practice Exam Questions</h1>
-      <p>Free Certiport ITS HTML and CSS practice test with <strong>400+ exam-style questions</strong> across 6 domains, organized like the real ITS HTML and CSS exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free Certiport ITS HTML and CSS practice test with <strong>400+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">ITS HTML and CSS</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) HTML and CSS certification shows you can build and style standards-based web pages. The exam objectives cover six areas: HTML Fundamentals (metadata and well-formed markup), CSS Fundamentals (style sheet types, precedence, and rule sets), Document Structure using HTML (tables, semantic elements, links, and forms), Multimedia Presentation using HTML (images, video, and audio), Webpage Styling using CSS (positioning, text, backgrounds and borders, and responsive layout), and Accessibility, Readability, and Testing.</p>
       <p><em>Six objective areas · HTML Fundamentals, CSS Fundamentals, Document Structure, Multimedia, Webpage Styling, Accessibility and Testing · Certiport IT Specialist exam</em></p>
       <h2>Exam at a Glance</h2>
@@ -376,6 +647,88 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">ITS HTML and CSS Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="its-html-css/html-fundamentals/18">
+        <p class="seo-cq-dom"><a href="/its-html-css/html-fundamentals/">1.0 HTML Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Two scripts share a head: `&lt;script async src=&quot;analytics.js&quot;&gt;&lt;/script&gt;` and `&lt;script async src=&quot;widgets.js&quot;&gt;&lt;/script&gt;`, where `widgets.js` depends on `analytics.js`. What risk does this create?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Async forces both scripts to wait for the window load event</li><li>B. Async scripts cannot access the DOM, so neither file can read or change page elements and must be moved to the body end</li><li>C. Async scripts run as soon as each download finishes, so `widgets.js` may run before `analytics.js`</li><li>D. Async scripts are ignored when more than one appears in the head</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Async scripts run as soon as each download finishes, so `widgets.js` may run before `analytics.js`</strong></p>
+          <p>Async execution order follows download completion, not document order, so dependencies can break.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/css-fundamentals/70">
+        <p class="seo-cq-dom"><a href="/its-html-css/css-fundamentals/">2.0 CSS Fundamentals</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Two sheets are linked in order: `theme.css` sets `.btn { background: gold; }` and then `overrides.css` sets `.btn { background: silver; }`. A developer swaps the two link elements. What happens to buttons?</p>
+        
+        <ul class="seo-cq-choices"><li>A. They lose their background entirely</li><li>B. They become gold only on hover</li><li>C. They turn gold, because the sheet linked later now supplies the winning declaration</li><li>D. They stay silver, because a file named overrides always takes priority regardless of order</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. They turn gold, because the sheet linked later now supplies the winning declaration</strong></p>
+          <p>Swapping link order changes cascade order, and the later equal-specificity declaration wins.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/document-structure-using-html/190">
+        <p class="seo-cq-dom"><a href="/its-html-css/document-structure-using-html/">3.0 Document Structure using HTML</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Which markup associates a label with a checkbox without using the `for` attribute?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; label=&quot;I agree&quot;&gt;`</li><li>B. `&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot;&gt; I agree&lt;/label&gt;`</li><li>C. `&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; title=&quot;I agree&quot;&gt;`</li><li>D. `&lt;label&gt;I agree&lt;/label&gt; &lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; id=&quot;agree&quot;&gt;`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. `&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot;&gt; I agree&lt;/label&gt;`</strong></p>
+          <p>Wrapping the control inside the label creates an implicit association.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/document-structure-using-html/135">
+        <p class="seo-cq-dom"><a href="/its-html-css/document-structure-using-html/">3.0 Document Structure using HTML</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Which element should contain a page&#39;s copyright notice and contact links at the bottom?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `&lt;div class=&quot;footer&quot;&gt;`</li><li>B. `&lt;bottom&gt;`</li><li>C. `&lt;footer&gt;`</li><li>D. `&lt;end&gt;`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. `&lt;footer&gt;`</strong></p>
+          <p>Footer represents closing information for its nearest sectioning content or the page.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/multimedia-presentation-using-html/344">
+        <p class="seo-cq-dom"><a href="/its-html-css/multimedia-presentation-using-html/">4.0 Multimedia Presentation using HTML</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> An iframe pointing at another site shows a message that the page refused to connect. What is the most likely cause?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Iframes can only load pages from the same server unless the sandbox attribute is added</li><li>B. The `src` must use HTTP instead of HTTPS</li><li>C. The iframe is missing a `title`</li><li>D. The other site forbids framing with `X-Frame-Options` or `frame-ancestors`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. The other site forbids framing with `X-Frame-Options` or `frame-ancestors`</strong></p>
+          <p>Sites can opt out of being framed, and browsers honor those headers.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/webpage-styling-using-css/254">
+        <p class="seo-cq-dom"><a href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Which declaration adds a line beneath a heading only?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `border-under: 1px solid #ccc;`</li><li>B. `border-bottom: 1px solid #ccc;`</li><li>C. `text-decoration: underline 1px #ccc;`</li><li>D. `border: 1px solid #ccc bottom;`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. `border-bottom: 1px solid #ccc;`</strong></p>
+          <p>Per-side shorthands style just one edge.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/webpage-styling-using-css/291">
+        <p class="seo-cq-dom"><a href="/its-html-css/webpage-styling-using-css/">5.0 Webpage Styling using CSS</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Which property adds consistent spacing between grid rows and columns without adding space at the outer edges?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `padding`</li><li>B. `spacing`</li><li>C. `gap`</li><li>D. `margin`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. `gap`</strong></p>
+          <p>Gap (and its longhands row-gap and column-gap) sets gutters between tracks only.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-html-css/accessibility-readability-and-testing/360">
+        <p class="seo-cq-dom"><a href="/its-html-css/accessibility-readability-and-testing/">6.0 Accessibility, Readability, and Testing</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A networking page later writes `&lt;abbr title=&quot;round-trip time&quot;&gt;RTT&lt;/abbr&gt;`, but first a sentence introduces and defines the term latency. Which markup marks that defining instance?</p>
+        
+        <ul class="seo-cq-choices"><li>A. `&lt;p&gt;&lt;dt&gt;Latency&lt;/dt&gt; is the delay before a transfer begins.&lt;/p&gt;`, since dt marks a defined term anywhere</li><li>B. `&lt;p&gt;&lt;abbr&gt;Latency&lt;/abbr&gt; is the delay before a transfer begins.&lt;/p&gt;`</li><li>C. `&lt;p&gt;&lt;def&gt;Latency&lt;/def&gt; is the delay before a transfer begins.&lt;/p&gt;`</li><li>D. `&lt;p&gt;&lt;dfn&gt;Latency&lt;/dfn&gt; is the delay before a transfer begins.&lt;/p&gt;`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. `&lt;p&gt;&lt;dfn&gt;Latency&lt;/dfn&gt; is the delay before a transfer begins.&lt;/p&gt;`</strong></p>
+          <p>Dfn marks the term being defined in its defining sentence.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/its-html-css/html-fundamentals/"><strong>1.0 HTML Fundamentals</strong>, 50 questions (13% of exam)</a></li>
@@ -385,6 +738,51 @@
           <li><a href="/its-html-css/webpage-styling-using-css/"><strong>5.0 Webpage Styling using CSS</strong>, 100 questions (25% of exam)</a></li>
           <li><a href="/its-html-css/accessibility-readability-and-testing/"><strong>6.0 Accessibility, Readability, and Testing</strong>, 50 questions (13% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">ITS HTML and CSS</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">HTML</dt><dd>HyperText Markup Language</dd></div>
+        <div><dt translate="no">CSS</dt><dd>Cascading Style Sheets</dd></div>
+        <div><dt translate="no">DOM</dt><dd>Document Object Model</dd></div>
+        <div><dt translate="no">DOCTYPE</dt><dd>Document type declaration that puts the browser in standards mode</dd></div>
+        <div><dt translate="no">URL</dt><dd>Uniform Resource Locator</dd></div>
+        <div><dt translate="no">HTTP</dt><dd>Hypertext Transfer Protocol</dd></div>
+        <div><dt translate="no">UTF-8</dt><dd>Unicode character encoding declared with meta charset</dd></div>
+        <div><dt translate="no">W3C</dt><dd>World Wide Web Consortium</dd></div>
+        <div><dt translate="no">WHATWG</dt><dd>Web Hypertext Application Technology Working Group (maintains the HTML Living Standard)</dd></div>
+        <div><dt translate="no">WCAG</dt><dd>Web Content Accessibility Guidelines</dd></div>
+        <div><dt translate="no">ARIA</dt><dd>Accessible Rich Internet Applications</dd></div>
+        <div><dt translate="no">RGB</dt><dd>Red, Green, Blue color model</dd></div>
+        <div><dt translate="no">HSL</dt><dd>Hue, Saturation, Lightness color model</dd></div>
+        <div><dt translate="no">px</dt><dd>Pixel, an absolute CSS length unit</dd></div>
+        <div><dt translate="no">em</dt><dd>Length relative to the element&#39;s font size</dd></div>
+        <div><dt translate="no">rem</dt><dd>Length relative to the root element&#39;s font size</dd></div>
+        <div><dt translate="no">vw</dt><dd>Viewport width unit (1% of the viewport width)</dd></div>
+        <div><dt translate="no">vh</dt><dd>Viewport height unit (1% of the viewport height)</dd></div>
+        <div><dt translate="no">SEO</dt><dd>Search Engine Optimization</dd></div>
+        <div><dt translate="no">SVG</dt><dd>Scalable Vector Graphics</dd></div>
+        <div><dt translate="no">GET</dt><dd>Form method that sends data in the URL query string</dd></div>
+        <div><dt translate="no">POST</dt><dd>Form method that sends data in the request body</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">ITS HTML and CSS</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Metadata elements</dt><dd>meta (charset, viewport, description, keywords), link, style, script, noscript</dd></div>
+        <div><dt>Well-formed markup</dt><dd>DOCTYPE, html, head, body, proper nesting, closing tags, and character entities</dd></div>
+        <div><dt>Style sheet types</dt><dd>Inline styles, internal style sheets, external style sheets, and their precedence</dd></div>
+        <div><dt>Rule sets and selectors</dt><dd>Selector and declaration block syntax; class, id, element, and pseudo-class selectors</dd></div>
+        <div><dt>Content structure</dt><dd>Tables, h1-h6, p, br, hr, div, span, and ordered and unordered lists</dd></div>
+        <div><dt>Semantic elements</dt><dd>header, nav, section, article, aside, footer, details, summary, figure, and caption</dd></div>
+        <div><dt>Navigation</dt><dd>Anchors, target, bookmarks, relative vs. absolute links, folder paths, map, and area</dd></div>
+        <div><dt>Forms</dt><dd>action, method, input types and restrictions, select, option, textarea, button, and label</dd></div>
+        <div><dt>Images</dt><dd>img and picture elements and their attributes</dd></div>
+        <div><dt>Video and audio</dt><dd>video, audio, track, source, and iframe</dd></div>
+        <div><dt>Positioning</dt><dd>static, relative, absolute, fixed, float, display, visibility, overflow, and the box model</dd></div>
+        <div><dt>Text formatting</dt><dd>font properties, color, alignment, decoration, indentation, line-height, and letter-spacing</dd></div>
+        <div><dt>Backgrounds and borders</dt><dd>border-color, border-style, border-width, and background properties</dd></div>
+        <div><dt>Responsive layout</dt><dd>Percentages, px, em, vw, vh, the viewport, media queries, breakpoints, and grids</dd></div>
+        <div><dt>Best practices</dt><dd>Reusable rules, comments, web-safe fonts, and separating structure from style</dd></div>
+        <div><dt>Accessibility</dt><dd>Text alternatives, color contrast, legibility, tab order, text resizing, and hierarchy</dd></div>
+        <div><dt>Structural integrity</dt><dd>Syntax errors, mismatched tags, and cascading issues</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DITS%2520HTML%2520and%2520CSS%2520IT%2520Specialist%2520HTML%2520and%2520CSS" rel="nofollow sponsored">IT Specialist HTML and CSS courses on Udemy</a></li>
@@ -393,7 +791,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's IT Specialist HTML and CSS practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published ITS HTML and CSS objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ITS HTML and CSS</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -431,7 +829,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">ITS HTML and CSS questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">ITS HTML and CSS</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is on the ITS HTML and CSS exam?</h3>
           <p>Six objective areas: HTML Fundamentals, CSS Fundamentals, Document Structure using HTML, Multimedia Presentation using HTML, Webpage Styling using CSS, and Accessibility, Readability, and Testing.</p>
@@ -463,19 +861,19 @@
           <a class="cert-related-card" href="/comptia-itf-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA ITF+</div>
-            <div class="cert-related-code">FC0-U61</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
             <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-1/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 1</div>
-            <div class="cert-related-code">220-1201</div>
+            <div class="cert-related-code" translate="no">220-1201</div>
             <div class="cert-related-tag">Hardware, networking, and troubleshooting for IT support technicians</div>
           </a>
           <a class="cert-related-card" href="/comptia-a-plus-core-2/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA A+ Core 2</div>
-            <div class="cert-related-code">220-1202</div>
+            <div class="cert-related-code" translate="no">220-1202</div>
             <div class="cert-related-tag">Operating systems, security, and troubleshooting for IT support technicians</div>
           </a>
         </div>

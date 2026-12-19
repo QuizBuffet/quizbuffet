@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2f1f7fea" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2f1f7fea"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=d74b09b1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=d74b09b1"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -225,6 +225,277 @@
       }
     },
     {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/microsoft-ab-900/#sample-questions",
+      "name": "AB-900 Sample Questions",
+      "url": "https://quizbuffet.com/microsoft-ab-900/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Microsoft 365 Copilot and Agent Administration Fundamentals"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An admin needs a group only to assign licenses and app access. Nobody wants a mailbox, calendar, or site for it. Which group type fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A Microsoft 365 group with a team"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A distribution group with an owner"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A shared mailbox with a calendar"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A security group",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Security groups hold permissions without adding collaboration resources."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which feature opens email attachments in a sandbox to check for malware before the message reaches the inbox?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Safe Links, which checks each web address when clicked"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Microsoft Defender for Identity on the domain controllers"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Retention policies set up in Microsoft Purview"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Safe Attachments, a Defender for Office 365 feature",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Safe Attachments detonates files in a sandbox before delivery."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Identity Secure Score recommends requiring MFA for administrative roles. What happens to the score when the admin completes this action?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The score resets to zero and rebuilds over the next few weeks"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The score drops, since admins face more prompts"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Nothing, since improvement actions do not add points to the score"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The score rises by the points that action is worth",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Each completed action adds its points to the score."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Security wants to see how many Copilot interactions referenced sensitive information this month. Which Purview solution shows this view?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Compliance Manager, which scores regulatory improvement actions"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Insider Risk Management, which only reviews departing users"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Records management, which tracks files that are locked as records"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "DSPM for AI, which reports AI activity involving sensitive data",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "DSPM for AI reports on AI interactions that contain sensitive information."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Finance needs certain approved invoices locked so nobody can edit or delete them during the retention period. Which feature fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A sensitivity label with a header and footer"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A DLP policy that warns before sharing invoices"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A Teams policy that hides the invoice channel"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "A retention label that marks items as records",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Record labels restrict editing and deletion while retention applies."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An analyst can see counts of sensitive files in Data Explorer but cannot open the actual file contents. What is missing?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A Copilot license for the analyst's account"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Owner rights on each site in the tenant"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A retention label on the files involved"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A content viewer role for Data Explorer",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Viewing item contents in Data Explorer needs a separate content viewer role."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An admin reviews an agent request and finds it connects to an unapproved external service. What should happen?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Approve it, then monitor for misuse"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Approve it, but rename the agent"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Ignore the request and leave it pending"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Reject it and tell the maker why",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Rejecting with reasons protects data and helps the maker fix it."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is Microsoft 365 Copilot Chat?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A Teams channel where employees chat with each other"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A mailbox that stores Copilot prompts for admins"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A SharePoint site that lists approved AI prompts"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "A secure AI chat for work users, grounded in the web",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Copilot Chat is an AI chat experience with enterprise data protection."
+            }
+          }
+        }
+      ]
+    },
+    {
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -333,7 +604,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft 365 Copilot and Agent Administration Fundamentals</nav>
       <h1>AB-900 Copilot and Agent Administration Practice Test and Practice Exam Questions</h1>
-      <p>Free AB-900 Copilot and Agent Administration practice test with <strong>500+ exam-style questions</strong> across 3 domains, organized like the real AB-900 exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Free AB-900 Copilot and Agent Administration practice test with <strong>500+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">AB-900</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Microsoft 365 Copilot and Agent Administration Fundamentals (AB-900) is a beginner-level Microsoft certification for administrators who manage Microsoft 365 with Copilot and agents. It covers the core objects and admin centers of Microsoft 365 (licenses, Exchange, SharePoint, Teams), security basics in Microsoft Entra ID and Defender XDR (Zero Trust, authentication, conditional access, SSO, PIM), data protection and governance with Microsoft Purview (sensitivity labels, DLP, retention, Insider Risk Management, DSPM for AI), how Copilot reaches data through Microsoft Graph and permissions, oversharing controls in SharePoint, and day-to-day administration of Copilot licenses, pay-as-you-go billing, usage reports, and agents.</p>
       <p><em>45 minutes · Pass score 700 · Three skill areas: Microsoft 365 core features and security, data protection and governance, Copilot and agent administration</em></p>
       <h2>Exam at a Glance</h2>
@@ -349,12 +620,132 @@
       </table>
       <p class="cert-exam-source">Source: <a href="https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/" rel="noopener" target="_blank">official exam page</a></p>
       
+      <h2 id="sample-questions">AB-900 Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/159">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> An admin needs a group only to assign licenses and app access. Nobody wants a mailbox, calendar, or site for it. Which group type fits?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A Microsoft 365 group with a team</li><li>B. A distribution group with an owner</li><li>C. A security group</li><li>D. A shared mailbox with a calendar</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A security group</strong></p>
+          <p>Security groups hold permissions without adding collaboration resources.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/74">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Which feature opens email attachments in a sandbox to check for malware before the message reaches the inbox?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Safe Links, which checks each web address when clicked</li><li>B. Microsoft Defender for Identity on the domain controllers</li><li>C. Safe Attachments, a Defender for Office 365 feature</li><li>D. Retention policies set up in Microsoft Purview</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Safe Attachments, a Defender for Office 365 feature</strong></p>
+          <p>Safe Attachments detonates files in a sandbox before delivery.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/136">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Identity Secure Score recommends requiring MFA for administrative roles. What happens to the score when the admin completes this action?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The score resets to zero and rebuilds over the next few weeks</li><li>B. The score rises by the points that action is worth</li><li>C. The score drops, since admins face more prompts</li><li>D. Nothing, since improvement actions do not add points to the score</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. The score rises by the points that action is worth</strong></p>
+          <p>Each completed action adds its points to the score.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/218">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Security wants to see how many Copilot interactions referenced sensitive information this month. Which Purview solution shows this view?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Compliance Manager, which scores regulatory improvement actions</li><li>B. DSPM for AI, which reports AI activity involving sensitive data</li><li>C. Insider Risk Management, which only reviews departing users</li><li>D. Records management, which tracks files that are locked as records</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. DSPM for AI, which reports AI activity involving sensitive data</strong></p>
+          <p>DSPM for AI reports on AI interactions that contain sensitive information.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/217">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> Finance needs certain approved invoices locked so nobody can edit or delete them during the retention period. Which feature fits?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A sensitivity label with a header and footer</li><li>B. A DLP policy that warns before sharing invoices</li><li>C. A Teams policy that hides the invoice channel</li><li>D. A retention label that marks items as records</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. A retention label that marks items as records</strong></p>
+          <p>Record labels restrict editing and deletion while retention applies.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/275">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> An analyst can see counts of sensitive files in Data Explorer but cannot open the actual file contents. What is missing?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A Copilot license for the analyst&#39;s account</li><li>B. Owner rights on each site in the tenant</li><li>C. A content viewer role for Data Explorer</li><li>D. A retention label on the files involved</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. A content viewer role for Data Explorer</strong></p>
+          <p>Viewing item contents in Data Explorer needs a separate content viewer role.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/482">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/copilot-and-agent-administration/">3.0 Perform basic administrative tasks for Copilot and agents</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> An admin reviews an agent request and finds it connects to an unapproved external service. What should happen?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Approve it, then monitor for misuse</li><li>B. Approve it, but rename the agent</li><li>C. Ignore the request and leave it pending</li><li>D. Reject it and tell the maker why</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Reject it and tell the maker why</strong></p>
+          <p>Rejecting with reasons protects data and helps the maker fix it.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/386">
+        <p class="seo-cq-dom"><a href="/microsoft-ab-900/copilot-and-agent-administration/">3.0 Perform basic administrative tasks for Copilot and agents</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> What is Microsoft 365 Copilot Chat?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A Teams channel where employees chat with each other</li><li>B. A secure AI chat for work users, grounded in the web</li><li>C. A mailbox that stores Copilot prompts for admins</li><li>D. A SharePoint site that lists approved AI prompts</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. A secure AI chat for work users, grounded in the web</strong></p>
+          <p>Copilot Chat is an AI chat experience with enterprise data protection.</p>
+        </details>
+      </div>
       <h2>Exam Domains</h2>
       <ul>
           <li><a href="/microsoft-ab-900/microsoft-365-core-features/"><strong>1.0 Identify the core features and objects of Microsoft 365 services</strong>, 165 questions (33% of exam)</a></li>
           <li><a href="/microsoft-ab-900/data-protection-and-governance/"><strong>2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</strong>, 195 questions (39% of exam)</a></li>
           <li><a href="/microsoft-ab-900/copilot-and-agent-administration/"><strong>3.0 Perform basic administrative tasks for Copilot and agents</strong>, 140 questions (28% of exam)</a></li>
       </ul>
+      <h2 id="acronyms"><span translate="no">AB-900</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">M365</dt><dd>Microsoft 365</dd></div>
+        <div><dt translate="no">SSO</dt><dd>Single sign-on</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multifactor authentication</dd></div>
+        <div><dt translate="no">PIM</dt><dd>Privileged Identity Management</dd></div>
+        <div><dt translate="no">XDR</dt><dd>Extended detection and response (Microsoft Defender XDR)</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data loss prevention</dd></div>
+        <div><dt translate="no">DSPM</dt><dd>Data Security Posture Management (DSPM for AI)</dd></div>
+        <div><dt translate="no">IRM</dt><dd>Insider Risk Management</dd></div>
+        <div><dt translate="no">SAM</dt><dd>SharePoint Advanced Management</dd></div>
+        <div><dt translate="no">RAC</dt><dd>Restricted access control (SharePoint)</dd></div>
+        <div><dt translate="no">DAG</dt><dd>Data access governance (SharePoint reports)</dd></div>
+        <div><dt translate="no">PAYG</dt><dd>Pay-as-you-go billing</dd></div>
+        <div><dt translate="no">RBAC</dt><dd>Role-based access control</dd></div>
+        <div><dt translate="no">SIT</dt><dd>Sensitive information type</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally identifiable information</dd></div>
+        <div><dt translate="no">EAC</dt><dd>Exchange admin center</dd></div>
+        <div><dt translate="no">TAC</dt><dd>Teams admin center</dd></div>
+        <div><dt translate="no">PPAC</dt><dd>Power Platform admin center</dd></div>
+        <div><dt translate="no">LLM</dt><dd>Large language model</dd></div>
+        <div><dt translate="no">RAI</dt><dd>Responsible AI</dd></div>
+      </dl>
+      <h2 id="key-terms"><span translate="no">AB-900</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Licenses and Admin Center</dt><dd>User and group licensing, domains, and org settings in the Microsoft 365 admin center</dd></div>
+        <div><dt>Exchange, SharePoint, Teams</dt><dd>Mailboxes, distribution groups, sites, libraries, site permissions, teams, channels, and policies</dd></div>
+        <div><dt>Zero Trust and Identity</dt><dd>Verify explicitly, least privilege, assume breach, authentication methods, and authorization</dd></div>
+        <div><dt>Microsoft Entra ID</dt><dd>Users and groups, conditional access, SSO, sign-in troubleshooting, Identity Secure Score, PIM, and app registrations</dd></div>
+        <div><dt>Defender XDR and Audit</dt><dd>Threat protection and intelligence, Defender XDR, and audit logs for user and admin activity</dd></div>
+        <div><dt>Microsoft Purview</dt><dd>Sensitivity labels, data classification, DLP, retention, Insider Risk Management, and Communication Compliance</dd></div>
+        <div><dt>Copilot Data Security</dt><dd>How Copilot reaches data through Microsoft Graph, honors permissions and labels, and follows responsible AI principles</dd></div>
+        <div><dt>Governance Risk Tools</dt><dd>Compliance Manager, Data Explorer, Activity Explorer, DSPM for AI, DLP alerts, and eDiscovery Content search</dd></div>
+        <div><dt>Oversharing in SharePoint</dt><dd>Data access governance reports, SharePoint Advanced Management, and restricted access control</dd></div>
+        <div><dt>Copilot and Agents</dt><dd>Built-in capabilities, Researcher, Analyst, custom agents, and which features admins can turn on or off</dd></div>
+        <div><dt>Copilot Administration</dt><dd>Assigning licenses, pay-as-you-go billing policies, Copilot Analytics, usage reports, and managing prompts</dd></div>
+        <div><dt>Agent Administration</dt><dd>User access to agents, creating agents, approval, and monitoring usage and lifecycle in the admin centers</dd></div>
+      </dl>
       <h2>Study Resources</h2>
       <ul>
           <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DAB-900%2520Microsoft%2520365%2520Copilot%2520and%2520Agent%2520Administration%2520Fundamentals" rel="nofollow sponsored">Microsoft 365 Copilot and Agent Administration Fundamentals courses on Udemy</a></li>
@@ -363,7 +754,7 @@
       <h2>About This Practice Test</h2>
       <p>QuizBuffet's Microsoft 365 Copilot and Agent Administration Fundamentals practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
-      <p class="cert-trust">Questions are written against the published AB-900 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">AB-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
     <div id="app"></div>
@@ -401,7 +792,7 @@
     </section>
       
       <section class="cert-faq">
-        <h2 class="cert-section-title">AB-900 questions, answered</h2>
+        <h2 class="cert-section-title"><span translate="no">AB-900</span> questions, answered</h2>
         <div class="cert-faq-item">
           <h3>What is the AB-900 exam?</h3>
           <p>AB-900 is the exam for Microsoft 365 Certified: Copilot and Agent Administration Fundamentals. It checks that you understand Microsoft 365 admin basics, security and data governance with Entra ID and Purview, and how to manage Copilot and agents.</p>
@@ -433,19 +824,19 @@
           <a class="cert-related-card" href="/comptia-cloud-plus/">
             <div class="cert-related-vendor">CompTIA</div>
             <div class="cert-related-name">CompTIA Cloud+</div>
-            <div class="cert-related-code">CV0-004</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
             <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
           </a>
           <a class="cert-related-card" href="/aws-cloud-practitioner/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Cloud Practitioner</div>
-            <div class="cert-related-code">CLF-C02</div>
+            <div class="cert-related-code" translate="no">CLF-C02</div>
             <div class="cert-related-tag">Foundational AWS knowledge for technical and non-technical professionals</div>
           </a>
           <a class="cert-related-card" href="/aws-solutions-architect-associate/">
             <div class="cert-related-vendor">AWS</div>
             <div class="cert-related-name">AWS Certified Solutions Architect Associate</div>
-            <div class="cert-related-code">SAA-C03</div>
+            <div class="cert-related-code" translate="no">SAA-C03</div>
             <div class="cert-related-tag">The most popular cloud certification for designing AWS workloads</div>
           </a>
         </div>

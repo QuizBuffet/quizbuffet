@@ -16,6 +16,7 @@ import { t } from './i18n/t.js';
 import { homeBannerHtml } from './components/homeBanner/homeBannerHtml.js';
 import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
+import { routeMode } from './router/routeMode.js';
 
 checkInactivityReset();
 initCopyCredit();
@@ -38,8 +39,6 @@ const SHELLS = () => ({
       <div id="cert-header"></div>
       <div id="progress-summary"></div>
       <h2 class="section-title" id="domains-label">${t('shell.examDomains')}</h2>
-      <div id="session-size-picker"></div>
-      <div id="mix-quiz"></div>
       <div id="domain-list"></div>
       <div id="cert-what-you-learn"></div>
       <div id="salary-panel"></div>
@@ -55,9 +54,8 @@ const SHELLS = () => ({
     <main class="container">
       <div id="domain-header"></div>
       <div id="domain-progress"></div>
-      <div id="session-size-picker"></div>
-      <div id="difficulty-picker"></div>
       <div id="domain-actions"></div>
+      <div id="mode-entry"></div>
       <div id="session-history"></div>
       <div id="weak-spots"></div>
       <div id="domain-share"></div>
@@ -145,7 +143,13 @@ async function route() {
     location.replace(location.pathname + location.search);
     return;
   }
-  const page = getPage();
+  let page = getPage();
+  // ?mode=<id> on a test URL (see router/routeMode.js): a cert or domain page hands over to
+  // the quiz that plays the mode, a quiz URL keeps a valid mode and drops any other.
+  if (['cert', 'domain', 'quiz'].includes(page) && document.documentElement.dataset.comingSoon !== '1') {
+    const target = routeMode(page);
+    if (target) { history.replaceState(history.state, '', target); page = getPage(); }
+  }
   const langLoad = applyRouteLang(page);
   if (langLoad) await langLoad;
   document.body.dataset.page = page;

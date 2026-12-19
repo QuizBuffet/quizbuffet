@@ -180,7 +180,6 @@ export default {
   'cert.cardBusyMeta': '{attempted} / {total} · Aciertos: {correct}',
   'cert.cardNewMeta': { one: '{count} pregunta', other: '{count} preguntas' },
   'cert.sessionSize': 'Preguntas por sesión:',
-  'cert.mixBtn': '⇄ Cuestionario mixto: todas las secciones',
   'cert.weakTitle': 'Puntos débiles',
   'cert.weakHint': 'Practique estos primero',
   'cert.weakMeta': 'Precisión: <strong>{pct}</strong> · Errores: {wrong} de {attempted}',
@@ -246,6 +245,28 @@ export default {
   'preview.price': '{price} en otros sitios · <strong>gratis aquí</strong>',
   'preview.hintLive': 'Haga clic para empezar a practicar',
   'preview.hintSoon': 'Haga clic para ver los detalles',
+
+
+  // Supercharge: the link under Start that opens every other mode (js/components/supercharge)
+  'supercharge.link': 'Supercarga',
+  'supercharge.level0': 'Más formas de practicar',
+  'supercharge.level1': 'Nivel 1',
+  'supercharge.level2': 'Nivel 2',
+  'supercharge.lock1': 'Responde {count} preguntas para desbloquear (llevas {done})',
+  'supercharge.lock2': 'Completa una sección para desbloquear',
+  'supercharge.unlockAll': 'Desbloquear todo',
+  // Mode registry labels (js/data/modes.js), planned modes included
+  'mode.practice': 'Práctica',
+  'mode.flashcards': 'Tarjetas de estudio',
+  'mode.social': 'Juega con otros',
+  'mode.wordScramble': 'Letras revueltas',
+  'mode.daily': 'Reto diario',
+  'mode.progressMap': 'Mapa de progreso',
+  'mode.teacher': 'Enlaces para docentes',
+  'mode.suddenDeath': 'Muerte súbita',
+  'mode.listen': 'Escuchar',
+  'mode.quizParty': 'Fiesta de preguntas',
+  'mode.challenge': 'Enlaces de desafío',
 
   // Domain page (SPA)
   'domain.notFound': 'Sección no encontrada.',

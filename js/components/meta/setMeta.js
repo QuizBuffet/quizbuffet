@@ -11,7 +11,11 @@ export function setMeta(title, description, { noindex = false } = {}) {
   const full = /QuizBuffet/.test(title) ? title : `${title} | QuizBuffet`;
   document.title = full;
 
-  const pageUrl = 'https://quizbuffet.com' + window.location.pathname + window.location.search;
+  // A ?mode= link is the same page played another way: canonical and og:url stay on the URL without it.
+  const params = new URLSearchParams(window.location.search);
+  params.delete('mode');
+  const rest = params.toString();
+  const pageUrl = 'https://quizbuffet.com' + window.location.pathname + (rest ? `?${rest}` : '');
 
   const updates = {
     'meta[name="description"]':         description,

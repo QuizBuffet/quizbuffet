@@ -7,10 +7,9 @@ import { getRouteParams } from '../../router/initRouter.js';
 import { renderDomainHeader } from './renderDomainHeader.js';
 import { renderDomainProgress } from './renderDomainProgress.js';
 import { renderDomainActions } from './renderDomainActions.js';
-import { renderSessionSizePicker } from '../certification/renderSessionSizePicker.js';
-import { renderDifficultyPicker } from './renderDifficultyPicker.js';
 import { renderSessionHistory } from './renderSessionHistory.js';
 import { renderWeakSpots } from './renderWeakSpots.js';
+import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
@@ -77,9 +76,8 @@ export async function init() {
   // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
   document.documentElement.classList.add('js');
   renderDomainProgress(prog, questions.length);
-  renderSessionSizePicker(() => {});
-  renderDifficultyPicker();
   renderDomainActions(storageKey, prog, questions, quizUrl);
+  renderModeEntry(certSlug, domainSlug);
   renderSessionHistory(storageKey);
   renderWeakSpots(storageKey, questions);
   renderWhatsappShare(document.getElementById('domain-share'), 'domain', certSlug, domainSlug);

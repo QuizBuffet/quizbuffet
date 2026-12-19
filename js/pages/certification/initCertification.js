@@ -8,8 +8,6 @@ import { renderCertWhatYouLearn } from './renderCertWhatYouLearn.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
-import { renderSessionSizePicker } from './renderSessionSizePicker.js';
-import { renderMixQuizBtn } from './renderMixQuizBtn.js';
 import { loadDomain } from '../../loader/loadDomain.js';
 import { getRouteParams } from '../../router/initRouter.js';
 import { setMeta } from '../../components/meta/setMeta.js';
@@ -75,8 +73,6 @@ export async function init() {
     document.documentElement.classList.add('js');
     renderSalaryPanel('salary-panel', cert.slug);
     renderCertProgressSummary(cert);
-    renderSessionSizePicker(() => {});
-    renderMixQuizBtn(cert);
     renderCertDomainList(cert);
     renderCertWhatYouLearn(cert);
     import(`../../data/acronyms/${cert.slug}.js`)

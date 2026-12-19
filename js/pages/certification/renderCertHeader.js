@@ -1,6 +1,8 @@
 // Cert page dashboard hero: vendor tag, name, code, stats row, progress ring, primary CTA.
 // Reads progress from localStorage so the ring shows real % complete.
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
+import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
+import { trackEvent } from '../../analytics/trackEvent.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
@@ -87,6 +89,7 @@ export function renderCertHeader(cert, totalQ) {
           <a href="/${cert.slug}/mix/" class="cert-hero-cta cert-hero-cta-primary">${primaryCtaLabel} <span aria-hidden="true">→</span></a>
           <p class="cert-hero-price" data-price="${cert.slug}"></p>
         </div>
+        <div id="mode-entry"></div>
       </div>
       <div class="cert-hero-ring">
         ${progressRingSvg(domainsPct)}
@@ -101,6 +104,11 @@ export function renderCertHeader(cert, totalQ) {
       <p class="cert-about-details"><strong>${t('cert.officialSources')}</strong> ${cert.officialSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener nofollow">${s.label}</a>`).join(' · ')}</p>` : ''}
       <p class="cert-byline"><time datetime="${buildIsoToday()}">${t('cert.lastUpdated', { date: buildDisplayToday() })}</time></p>
     </section>`;
+
+  // The CTA above is this page's Start (plain practice, the mixed quiz); Supercharge sits under it.
+  el.querySelector('.cert-hero-cta-primary').addEventListener('click', () =>
+    trackEvent('mode_selected', { cert: cert.slug, domain: 'mix', mode: 'practice' }));
+  renderModeEntry(cert.slug);
 
   loadPricing().then(pricing => {
     const slot = el.querySelector('[data-price]');

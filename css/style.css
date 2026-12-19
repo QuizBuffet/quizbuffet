@@ -1240,7 +1240,8 @@ a:active, button:active { opacity: 0.75; }
 [data-color="pink"] .progress-summary     { border-radius: 12px; }
 [data-color="pink"] .prog-cert-card       { border-radius: 12px; overflow: hidden; }
 [data-color="pink"] .domain-action-btn    { border-radius: 12px; }
-[data-color="pink"] .mix-quiz-btn         { border-radius: 12px; }
+[data-color="pink"] .mode-small-btn,
+[data-color="pink"] .sc-panel             { border-radius: 12px; }
 [data-color="pink"] .not-found-btn        { border-radius: 12px; }
 [data-color="pink"] .settings-toggle      { border-radius: 8px; }
 [data-color="pink"] .nav-settings-btn    { border-radius: 8px; }
@@ -2548,9 +2549,29 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 .result-domain    { display: block; font-size: clamp(15px, 3.7vw, 17px); color: var(--text-dim); margin-bottom: 3px; }
 .take-again-link  { font-size: clamp(15px, 3.8vw, 17px); color: var(--link); white-space: nowrap; }
 
-/* Mixed quiz button on cert page */
-.mix-quiz-btn { display: block; width: 100%; padding: 11px 16px; margin: 0 0 14px; border: 1px dashed var(--border-mid); background: var(--bg); color: var(--text-muted); font-size: clamp(15px, 4.0vw, 17px); cursor: pointer; text-align: left; font-family: inherit; }
-.mix-quiz-btn:is(:hover, :active) { border-color: var(--link); color: var(--link); background: var(--link-hover-bg); }
+/* Test page entry (js/components/supercharge): big Start, small mode buttons, Supercharge link and panel */
+/* --sc-link: the theme link pulled 20% toward --text, so these links reach 4.5:1 in all 14 variants (plain --link is 4.16:1 in amber light) */
+#mode-entry, #domain-actions { --sc-link: color-mix(in srgb, var(--link) 80%, var(--text)); }
+#mode-entry { margin: 0 0 18px; }
+.cert-hero-main #mode-entry { margin: 10px 0 0; }
+.domain-action-btn.mode-start { font-size: clamp(17px, 4.6vw, 20px); font-weight: 600; padding: 15px 18px; min-height: 56px; color: var(--sc-link); border-color: var(--sc-link); }
+.mode-small { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.mode-small-btn { flex: 1 1 140px; padding: 10px 12px; border: 1px solid var(--border-mid); color: var(--text); text-align: center; text-decoration: none; min-height: 44px; font-size: 15px; }
+.mode-small-btn:is(:hover, :active) { background: var(--subtle); text-decoration: none; }
+.sc-toggle { display: inline-flex; align-items: center; gap: 6px; background: none; border: none; padding: 8px 0; min-height: 44px; color: var(--sc-link); font-family: inherit; font-size: clamp(15px, 3.8vw, 17px); cursor: pointer; }
+.sc-toggle:is(:hover, :active) span { text-decoration: underline; }
+.sc-bolt { flex-shrink: 0; }
+.sc-panel { border: 1px solid var(--border); padding: 12px 14px 4px; margin: 2px 0 6px; }
+.sc-panel[hidden] { display: none; }
+.sc-level { font-size: clamp(15px, 3.8vw, 17px); font-weight: 600; color: var(--text-mid); margin: 10px 0 4px; }
+.sc-list { list-style: none; padding: 0; margin: 0 0 6px; font-size: clamp(15px, 3.8vw, 17px); }
+.sc-list li { padding: 5px 0; }
+.sc-mode { color: var(--sc-link); }
+.sc-locked { color: var(--text-mid); }
+.sc-panel .ssp-label, .sc-panel .ssp-btn { color: var(--text-mid); }
+.sc-panel .ssp-btn:is(:hover, :active, .active) { color: var(--sc-link); }
+.sc-mode-name { color: var(--text); }
+.sc-unlock { background: none; border: none; padding: 6px 0; min-height: 44px; color: var(--sc-link); font-family: inherit; font-size: clamp(15px, 3.8vw, 17px); text-decoration: underline; cursor: pointer; }
 
 /* ── Domain page ───────────────────────────────────────────────────────────── */
 .domain-stat-row    { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }

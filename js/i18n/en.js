@@ -183,7 +183,6 @@ export default {
   'cert.cardBusyMeta': '{attempted} / {total} · {correct} correct',
   'cert.cardNewMeta': { one: '{count} questions', other: '{count} questions' },
   'cert.sessionSize': 'Questions per session:',
-  'cert.mixBtn': '⇄ Mixed Quiz: all domains',
   'cert.weakTitle': 'Weak spots',
   'cert.weakHint': 'Drill these first',
   'cert.weakMeta': '<strong>{pct}</strong> accuracy · {wrong} wrong of {attempted}',
@@ -250,6 +249,28 @@ export default {
   'preview.price': '{price} elsewhere · <strong>free here</strong>',
   'preview.hintLive': 'Click to start practicing',
   'preview.hintSoon': 'Click for details',
+
+
+  // Supercharge: the link under Start that opens every other mode (js/components/supercharge)
+  'supercharge.link': 'Supercharge',
+  'supercharge.level0': 'More ways to practice',
+  'supercharge.level1': 'Level 1',
+  'supercharge.level2': 'Level 2',
+  'supercharge.lock1': 'Answer {count} questions to unlock ({done} so far)',
+  'supercharge.lock2': 'Complete one domain to unlock',
+  'supercharge.unlockAll': 'Unlock all',
+  // Mode registry labels (js/data/modes.js), planned modes included
+  'mode.practice': 'Practice',
+  'mode.flashcards': 'Flashcards',
+  'mode.social': 'Make it social',
+  'mode.wordScramble': 'Word Scramble',
+  'mode.daily': 'Daily Challenge',
+  'mode.progressMap': 'Progress map',
+  'mode.teacher': 'Teacher links',
+  'mode.suddenDeath': 'Sudden Death',
+  'mode.listen': 'Listen',
+  'mode.quizParty': 'Quiz Party',
+  'mode.challenge': 'Challenge links',
 
   // Domain page (SPA)
   'domain.notFound': 'Domain not found.',

@@ -181,7 +181,6 @@ export default {
   'cert.cardBusyMeta': '{attempted} / {total} · Justes\u202f: {correct}',
   'cert.cardNewMeta': { one: '{count} question', other: '{count} questions' },
   'cert.sessionSize': 'Questions par session\u202f:',
-  'cert.mixBtn': '⇄ Quiz mixte\u202f: tous les domaines',
   'cert.weakTitle': 'Points faibles',
   'cert.weakHint': 'À travailler en priorité',
   'cert.weakMeta': 'Réussite\u202f: <strong>{pct}</strong> · Erreurs\u202f: {wrong} sur {attempted}',
@@ -247,6 +246,28 @@ export default {
   'preview.price': '{price} ailleurs · <strong>gratuit ici</strong>',
   'preview.hintLive': 'Cliquez pour commencer l’entraînement',
   'preview.hintSoon': 'Cliquez pour en savoir plus',
+
+
+  // Supercharge: the link under Start that opens every other mode (js/components/supercharge)
+  'supercharge.link': 'Turbo',
+  'supercharge.level0': 'D’autres façons de vous entraîner',
+  'supercharge.level1': 'Niveau 1',
+  'supercharge.level2': 'Niveau 2',
+  'supercharge.lock1': 'Répondez à {count} questions pour débloquer (déjà {done})',
+  'supercharge.lock2': 'Terminez un domaine pour débloquer',
+  'supercharge.unlockAll': 'Tout débloquer',
+  // Mode registry labels (js/data/modes.js), planned modes included
+  'mode.practice': 'Entraînement',
+  'mode.flashcards': 'Fiches',
+  'mode.social': 'Jouer à plusieurs',
+  'mode.wordScramble': 'Mots mélangés',
+  'mode.daily': 'Défi du jour',
+  'mode.progressMap': 'Carte de progression',
+  'mode.teacher': 'Liens pour enseignants',
+  'mode.suddenDeath': 'Mort subite',
+  'mode.listen': 'Écouter',
+  'mode.quizParty': 'Quiz en groupe',
+  'mode.challenge': 'Liens de défi',
 
   // Domain page (SPA)
   'domain.notFound': 'Domaine introuvable.',

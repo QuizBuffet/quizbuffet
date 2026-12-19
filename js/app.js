@@ -148,7 +148,8 @@ async function route() {
   // the quiz that plays the mode, a quiz URL keeps a valid mode and drops any other.
   if (['cert', 'domain', 'quiz'].includes(page) && document.documentElement.dataset.comingSoon !== '1') {
     const target = routeMode(page);
-    if (target) { history.replaceState(history.state, '', target); page = getPage(); }
+    // The handoff lands on a quiz URL: run routeMode again so <body data-mode> is set for the engine.
+    if (target) { history.replaceState(history.state, '', target); page = getPage(); routeMode(page); }
   }
   const langLoad = applyRouteLang(page);
   if (langLoad) await langLoad;

@@ -34,6 +34,13 @@ export async function init() {
     return;
   }
 
+  // ?mode=sudden-death (body data-mode set by routeMode): its own engine, its own state.
+  if (document.body.dataset.mode === 'sudden-death' && certMeta) {
+    const { initSuddenDeath } = await import('./sudden/initSuddenDeath.js');
+    await initSuddenDeath(certMeta, domainSlug);
+    return;
+  }
+
   // quiz_start: once per browser session per cert/domain, so reloads don't inflate it.
   const startedKey = `qb_ev_start_${storageKey}`;
   try {

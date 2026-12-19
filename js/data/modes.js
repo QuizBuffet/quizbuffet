@@ -4,7 +4,8 @@
 // place: 'start' (the big Start button), 'entry' (small button under Start) or 'panel'
 // (inside Supercharge). scopes: where it can launch from ('cert' page, 'domain' page).
 // available: false keeps a planned mode invisible everywhere; flip it to true once its
-// engine exists (see "Supercharge and the mode registry" in CLAUDE.md).
+// engine exists (see "Supercharge and the mode registry" in CLAUDE.md). ownSession: the mode keeps
+// its own state (not the practice session), so choosing it leaves the mixed practice shuffle alone.
 export const MODES = [
   { id: 'practice',      label: 'mode.practice',     level: 0, place: 'start', scopes: ['cert', 'domain'], available: true },
   { id: 'flashcards',    label: 'mode.flashcards',   level: 0, place: 'entry', scopes: ['cert', 'domain'], available: false },
@@ -13,7 +14,7 @@ export const MODES = [
   { id: 'daily',         label: 'mode.daily',        level: 0, place: 'panel', scopes: ['cert'],           available: false },
   { id: 'progress-map',  label: 'mode.progressMap',  level: 0, place: 'panel', scopes: ['cert'],           available: false },
   { id: 'teacher',       label: 'mode.teacher',      level: 0, place: 'panel', scopes: ['cert', 'domain'], available: false },
-  { id: 'sudden-death',  label: 'mode.suddenDeath',  level: 1, place: 'panel', scopes: ['cert', 'domain'], available: false },
+  { id: 'sudden-death',  label: 'mode.suddenDeath',  level: 1, place: 'panel', scopes: ['cert', 'domain'], available: true, ownSession: true },
   { id: 'listen',        label: 'mode.listen',       level: 1, place: 'panel', scopes: ['cert', 'domain'], available: false },
   { id: 'quiz-party',    label: 'mode.quizParty',    level: 2, place: 'panel', scopes: ['cert', 'domain'], available: false },
   { id: 'challenge',     label: 'mode.challenge',    level: 2, place: 'panel', scopes: ['cert', 'domain'], available: false },

@@ -10,7 +10,9 @@ export function renderEmbedControl(cert, totalQ) {
   if (!el) return;
   if (!totalQ) { el.innerHTML = ''; return; }
   injectEmbedCss();
-  el.innerHTML = `<details class="emb"><summary>${t('embed.title')}</summary><div class="emb-body"></div></details>`;
+  // Teacher links (/teachers/, see CLAUDE.md) sit beside the embed: both are for people who teach with a test.
+  el.innerHTML = `<details class="emb"><summary>${t('embed.title')}</summary><div class="emb-body"></div></details>
+    <p class="emb-teach"><a href="/teachers/?t=${cert.slug}">${t('teach.certLink', { name: cert.name })}</a></p>`;
   const details = el.querySelector('details');
   details.addEventListener('toggle', () => {
     if (details.open && !details.dataset.drawn) { details.dataset.drawn = '1'; drawEmbedForm(details.querySelector('.emb-body'), cert); }

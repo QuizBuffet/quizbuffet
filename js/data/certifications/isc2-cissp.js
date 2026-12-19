@@ -9,7 +9,7 @@ export const cert = {
   tagline: 'The gold-standard senior cybersecurity certification',
   about: 'CISSP (Certified Information Systems Security Professional) validates deep technical and managerial knowledge across eight domains: security and risk management (governance, risk, BCP, ethics), asset security (classification, handling, data lifecycle), security architecture and engineering (security models, cryptography, site/facility design), communication and network security (OSI, secure protocols, segmentation), identity and access management (AAA, federation, RBAC/ABAC), security assessment and testing (vulnerability, pen testing, audits), security operations (logging, incident management, DR/BC), and software development security (SDLC, SAST/DAST, secure coding).',
   details: '125-150 adaptive items · 3 hours · Multiple-choice and advanced innovative items · Pass score 700/1000',
-  exam: { questions: '100-150 (CAT)', minutes: 180, passing: '700 of 1000', cost: '$749', delivery: 'Pearson VUE, test center only', validity: '3 years (CPE credits + annual maintenance fee)', prerequisites: '5 years paid experience in 2+ of 8 domains (4 years with a qualifying degree/credential)', retake: '30-day wait after 1st failure; 60 days after 2nd; 90 days after 3rd+; max 4 attempts per 12 months', source: 'https://www.isc2.org/certifications/cissp' },
+  exam: { questions: '100-150 (CAT)', minutes: 180, passing: '700 of 1000', cost: '$749', delivery: 'Pearson VUE, test center only', validity: '3 years (CPE credits + annual maintenance fee)', prerequisites: '5 years full-time experience in 2+ of 8 domains (4 years with a qualifying degree/credential)', retake: '30-day wait after 1st failure; 60 days after 2nd; 90 days after 3rd+; max 4 attempts per 12 months', source: 'https://www.isc2.org/certifications/cissp' },
   faq: [
     { q: 'How hard is the CISSP?',
       a: 'It has a reputation as one of the toughest cybersecurity exams, less because any single question is obscure and more because it demands broad, managerial-level fluency across all eight domains at once, from risk governance to cryptography to secure software development. Most candidates study for two to four months.' },
@@ -20,7 +20,7 @@ export const cert = {
     { q: 'How much does the CISSP cost?',
       a: 'The exam fee is $749 USD through Pearson VUE, plus the ISC2 annual maintenance fee once you are certified.' },
     { q: 'Do you need 5 years of experience for CISSP?',
-      a: 'Yes, ISC2 requires 5 years of cumulative, paid work experience in 2 or more of the 8 CISSP domains (4 years if you hold a qualifying 4-year degree or an approved credential). Without enough experience yet, you can still pass the exam and hold the Associate of ISC2 designation until you qualify.' },
+      a: 'Yes, ISC2 requires 5 years of cumulative, full-time work experience in 2 or more of the 8 CISSP domains (4 years if you hold a qualifying 4-year degree or an approved credential). Without enough experience yet, you can still pass the exam and hold the Associate of ISC2 designation until you qualify.' },
     { q: 'CISSP vs Security+, what is the difference?',
       a: 'Security+ is an entry-level exam covering foundational security concepts. CISSP is a senior-level credential covering the same ground in far more depth plus governance, risk management, and secure architecture, and it requires years of real experience to fully certify. Most people take Security+ years before attempting CISSP.' },
     { q: 'How long is CISSP valid?',

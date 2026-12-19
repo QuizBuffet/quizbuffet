@@ -4,10 +4,11 @@
 import { MODES, SUPERCHARGE_LEVEL1_ANSWERS } from '../../data/modes.js';
 import { modeLaunchUrl } from '../../utils/modeLaunchUrl.js';
 import { t } from '../../i18n/t.js';
+import { modeFitsTest } from '../../utils/modeFitsTest.js';
 
 export function superchargeModesHtml(certSlug, domainSlug, progress, modes = MODES) {
   const scope = domainSlug ? 'domain' : 'cert';
-  const list = modes.filter(m => m.place === 'panel' && m.available && m.scopes.includes(scope));
+  const list = modes.filter(m => m.place === 'panel' && m.available && m.scopes.includes(scope) && modeFitsTest(m.id, certSlug));
   const hint = level => level === 1
     ? t('supercharge.lock1', { count: SUPERCHARGE_LEVEL1_ANSWERS, done: progress.answered })
     : t('supercharge.lock2');

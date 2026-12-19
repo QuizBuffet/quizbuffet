@@ -18,4 +18,6 @@ export const EMBED_CSS = `
 .emb-btn{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:var(--text);color:var(--bg);cursor:pointer}
 .emb-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 .emb-note{color:var(--text-mid);font-size:.92rem}
+.emb-teach{margin:10px 0 0}
+.emb-teach a{display:inline-flex;align-items:center;min-height:44px;color:var(--text);font-weight:600;text-decoration:underline}
 `;

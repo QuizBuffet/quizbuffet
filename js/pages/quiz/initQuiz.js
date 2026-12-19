@@ -48,6 +48,13 @@ export async function init() {
     return;
   }
 
+  // ?mode=word-scramble: unscramble the test's key terms from their definitions (./scramble), own state.
+  if (document.body.dataset.mode === 'word-scramble' && certMeta) {
+    const { initScramble } = await import('./scramble/initScramble.js');
+    await initScramble(certMeta, domainSlug);
+    return;
+  }
+
   // ?mode=listen: the phone reads the questions aloud (js/pages/listen), no practice progress.
   if (document.body.dataset.mode === 'listen' && certMeta) {
     const { initListen } = await import('../listen/initListen.js');

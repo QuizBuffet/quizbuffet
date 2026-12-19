@@ -13,7 +13,7 @@ export const MODES = [
   { id: 'practice',      label: 'mode.practice',     level: 0, place: 'start', scopes: ['cert', 'domain'], available: true },
   { id: 'flashcards',    label: 'mode.flashcards',   level: 0, place: 'entry', scopes: ['cert', 'domain'], available: true, ownSession: true },
   { id: 'social',        label: 'mode.social',       level: 0, place: 'entry', scopes: ['cert', 'domain'], available: true, ownSession: true },
-  { id: 'word-scramble', label: 'mode.wordScramble', level: 0, place: 'panel', scopes: ['cert', 'domain'], available: false },
+  { id: 'word-scramble', label: 'mode.wordScramble', level: 0, place: 'panel', scopes: ['cert', 'domain'], available: true, ownSession: true },
   { id: 'daily',         label: 'mode.daily',        level: 0, place: 'panel', scopes: ['cert'],           available: true, ownSession: true },
   { id: 'progress-map',  label: 'mode.progressMap',  level: 0, place: 'panel', scopes: ['cert'],           available: false },
   { id: 'teacher',       label: 'mode.teacher',      level: 0, place: 'panel', scopes: ['cert', 'domain'], available: false },

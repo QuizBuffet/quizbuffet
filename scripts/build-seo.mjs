@@ -10,8 +10,11 @@ import sharp from 'sharp';
 import { buildToeflPages } from './build-toefl.mjs';
 import { buildRoadmapPages, loadRoadmaps, pathsByCert, pathName } from './build-roadmaps.mjs';
 import { buildDailyPage } from './build-daily.mjs';
+import { buildScramble } from './build-scramble.mjs';
 import { buildBookingPages, bookingLinkHtml } from './build-booking.mjs';
+import { buildVersusPages, loadVersus, versusLinksHtml, VS_DIR } from './build-versus.mjs';
 import { buildEmbedPages } from './build-embed.mjs';
+import { buildTeachersPages } from './build-teachers.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
@@ -43,6 +46,10 @@ const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
 let ROADMAP_URLS = [];
 // How to book it pages (scripts/build-booking.mjs): [{ loc, lastmod }] for the sitemap.
 let BOOKING_URLS = [];
+// Versus pages (scripts/build-versus.mjs, data/versus.json): pairs for the cert page "Compare with"
+// line; VERSUS_URLS ([{ loc, lastmod }], hub first) for the sitemap.
+const VERSUS = loadVersus(ROOT);
+let VERSUS_URLS = [];
 
 // i18n (docs/I18N.md): a cert with lang other than 'en' gets its page text from
 // js/i18n/<lang>.js. English output is unchanged: raw numbers, '25%', en-US dates,
@@ -884,6 +891,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         </div>
       </section>` : ''}
       ${roadmapLinksHtml(cert)}
+      ${versusLinksHtml(cert, VERSUS, htmlEscape)}
       ${bookingLinkHtml(cert, htmlEscape)}
       <p class="cert-byline cert-guide-byline">
         <time datetime="${publishedDate}">${T('seo.bylinePublished', { date: displayDate(publishedDate, cert) })}</time>${modified !== publishedDate ? ` · <time datetime="${modified}">${T('seo.bylineUpdatedShort', { date: displayDate(modified, cert) })}</time>` : ''}
@@ -2145,7 +2153,9 @@ function buildSitemap(comingSoon) {
   if (guideList.length) urls.push({ loc: `${SITE}/guides/`, priority: '0.6', changefreq: 'weekly', lastmod: lastCommitDate('content/guides') });
   for (const g of guideList) urls.push({ loc: `${SITE}/guides/${g.slug}/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(`content/guides/${g.slug}.json`) });
   urls.push({ loc: `${SITE}/daily/`, priority: '0.7', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-daily.mjs') });
+  urls.push({ loc: `${SITE}/teachers/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-teachers.mjs') });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
+  for (const v of VERSUS_URLS) urls.push({ loc: v.loc, priority: '0.6', changefreq: 'monthly', lastmod: v.lastmod });
   for (const loc of ROADMAP_URLS) urls.push({ loc, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('data/roadmaps.json'), lastCommitDate('scripts/build-roadmaps.mjs')) });
   for (const cert of certifications) {
     // Tally questions across all domains. Certs with zero questions are scaffolds,
@@ -2373,7 +2383,7 @@ for (const cert of certifications) {
     writeClean(path.join(domDir, 'quiz', 'index.html'), buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed'].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', VS_DIR].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeClean(path.join(dir, 'mix', 'index.html'), buildMixQuizShellHtml(cert));
@@ -2419,13 +2429,19 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ roadmap/ (hub + ${ROADMAP_URLS.length - 1} path pages)`);
   const daily = buildDailyPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, perDomain: perDomainCounts });
   console.log(`  ✓ daily/ + js/data/dailyPool.js (${daily.pool} tests in the Daily Mix pool)`);
+  buildTeachersPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, buildSpaShellHtml, writeClean });
+  console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');
+  const scramble = await buildScramble(ROOT, certifications);
+  console.log(`  ✓ js/data/scrambleTests.js (Word Scramble on ${scramble.tests} tests; too few terms: ${scramble.short.join(', ') || 'none'})`);
   BOOKING_URLS = buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
   console.log(`  ✓ ${BOOKING_URLS.length} how-to-book pages`);
+  VERSUS_URLS = buildVersusPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
+  console.log(`  ✓ vs/ (hub + ${VERSUS_URLS.length - 1} versus pages)`);
   const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock() });
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),
-    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed'])};\n`);
+    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', VS_DIR])};\n`);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(comingSoon));
 console.log(`  ✓ sitemap.xml`);

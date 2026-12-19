@@ -364,3 +364,12 @@ Searching the domain itself, Google rewrote the query to "quiz buffet" and showe
 If the brand query still loses to BuzzFeed after S2, the name itself is the problem: "buffet" carries food intent Google will not drop. Options are to lean into a distinct one-word brand everywhere ("QuizBuffet" with a tagline that says certifications in the first three words) or to rename. Do not decide this before S2 has had 90 days.
 
 ---
+
+## O. Content updates due (found 2026-12-19)
+
+- CySA+ CS0-003 (our bank) retires in English on 2026-12-22; CS0-004 is live. Decide: new CS0-004 bank.
+- Security+ SY0-801 launched 2026-11-17; SY0-701 (our bank) retires 2027-06-11. New SY0-801 bank before then.
+- Tech+ (FC0-U71) replaced ITF+ (FC0-U61, our bank), retired 2025. Decide: new Tech+ bank or retire the page.
+- Price and date changes: NCLEX US fee $350 from 2027-02-01, NMLS test fee $120 from 2027-03-01, CCNA v2.0 from 2027-02-03 (booking and versus pages).
+- ITIL 4 Foundation cost in metadata (~$300-450) vs PeopleCert $690 bundle; CCST validity now 5 years (from 2025-07-15). Verify and update metadata.
+- Flashcard backs: some explanations name a letter or say "This is the correct answer"; consider a card-only cleanup.

@@ -74,6 +74,9 @@ const SHELLS = () => ({
   party: `
     <main class="container"></main>`,
 
+  class: `
+    <main class="container"></main>`,
+
   progress: `
     <main class="container container-wide">
       <div id="progress-overview"></div>
@@ -112,6 +115,7 @@ function getPage() {
   if (segments.length === 0) return 'home';
   if (segments[0] === 'progress') return 'progress';
   if (segments[0] === 'party' && segments.length === 1) return 'party';
+  if (segments[0] === 'class' && segments.length === 1) return 'class';
   if (segments.length === 1) return 'cert';
   if (segments.length === 2 && segments[1] === 'mix') return 'quiz';
   if (segments.length === 2) return 'domain';
@@ -131,7 +135,9 @@ let chromeRendered = false;
 // Returns a promise only when a dictionary has to be loaded, so English routes stay synchronous.
 function applyRouteLang(page) {
   const slug = location.pathname.split('/').filter(Boolean)[0];
-  const cert = ['cert', 'domain', 'quiz'].includes(page) ? certifications.find(c => c.slug === slug) : null;
+  // A class quiz (/class/?t=<slug>,...) plays in its first test's language.
+  const certSlug = page === 'class' ? (new URLSearchParams(location.search).get('t') || '').split(',')[0] : slug;
+  const cert = ['cert', 'domain', 'quiz', 'class'].includes(page) ? certifications.find(c => c.slug === certSlug) : null;
   // The Make it social join page takes the host test's language from its link (?lang=, see partyJoinUrl.js).
   const partyLang = page === 'party' ? new URLSearchParams(location.search).get('lang') : null;
   const lang = cert?.lang || (/^[a-z]{2,3}$/.test(partyLang || '') ? partyLang : 'en');
@@ -219,6 +225,11 @@ async function route() {
     }
     case 'party': {
       const { init } = await import('./pages/party/join/initPartyJoin.js');
+      await init();
+      break;
+    }
+    case 'class': {
+      const { init } = await import('./pages/class/initClass.js');
       await init();
       break;
     }

@@ -128,6 +128,8 @@ for (const cert of certifications) {
 
 auditShell('progress', 'https://quizbuffet.com/progress/', null); shellsAudited++;
 auditShell('party', 'https://quizbuffet.com/', fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')); shellsAudited++;
+// Teacher links: /class/ (student page) is a shell whose parent is the indexable /teachers/ page.
+auditShell('class', 'https://quizbuffet.com/teachers/', fs.existsSync(path.join(ROOT, 'teachers', 'index.html')) ? fs.readFileSync(path.join(ROOT, 'teachers', 'index.html'), 'utf8') : ''); shellsAudited++;
 
 // Embed widget (scripts/build-embed.mjs): every live cert with questions has /embed/<slug>/ and its
 // pool; each page is noindex,follow, canonical to the cert page, loads js/embed (never the SPA)
@@ -159,6 +161,33 @@ for (const cert of certifications) {
     const f = path.join(ROOT, rel, 'index.html');
     if (!fs.existsSync(f)) failures.push(`${rel}/index.html: not generated`);
     else if (DASH_RE.test(fs.readFileSync(f, 'utf8'))) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
+  }
+}
+
+// Versus pages (data/versus.json, scripts/build-versus.mjs): hub and every pair generated, indexable,
+// self-canonical, in the sitemap, no dash; a pair page's FAQPage JSON-LD matches its visible FAQ; every
+// cert in a pair links its comparisons from its own page.
+{
+  const versus = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'versus.json'), 'utf8'));
+  const sitemap = LISTINGS.find(([n]) => n === 'sitemap.xml')[1];
+  for (const rel of ['vs', ...versus.pairs.map(p => `vs/${p.slug}`)]) {
+    const f = path.join(ROOT, rel, 'index.html');
+    if (!fs.existsSync(f)) { failures.push(`${rel}/index.html: not generated`); continue; }
+    const html = fs.readFileSync(f, 'utf8');
+    const url = `https://quizbuffet.com/${rel}/`;
+    if (DASH_RE.test(html)) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
+    if (/name="robots" content="[^"]*noindex/.test(html)) failures.push(`${rel}/index.html: is noindex`);
+    if (metaOf(html, /rel="canonical" href="([^"]+)"/) !== url) failures.push(`${rel}/index.html: canonical is not self`);
+    if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${rel}/index.html: missing from sitemap.xml`);
+    if (rel === 'vs') continue;
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const faq = (ld['@graph'] || []).find(n => n['@type'] === 'FAQPage');
+    const visible = [...html.matchAll(/<div class="cert-faq-item">\s*<h3>([^<]*)<\/h3>/g)].map(m => m[1].replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+    if (!faq || JSON.stringify(faq.mainEntity.map(q => q.name)) !== JSON.stringify(visible)) failures.push(`${rel}/index.html: FAQPage JSON-LD does not match the visible FAQ`);
+  }
+  for (const test of Object.values(versus.tests)) for (const slug of test.certs) {
+    const f = path.join(ROOT, slug, 'index.html');
+    if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes('class="cert-vs"')) failures.push(`${slug}/index.html: no "Compare with" line for its versus pages`);
   }
 }
 

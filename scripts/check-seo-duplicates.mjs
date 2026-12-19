@@ -82,6 +82,13 @@ for (const cert of certifications) {
   pages.push({ url: `/${cert.slug}/how-to-book/`, filePath, kind: 'booking', certSlug: cert.slug, certName: cert.name, domainSlug: null, domainName: null });
 }
 
+// Versus pages (scripts/build-versus.mjs, data/versus.json): the /vs/ hub and every pair page.
+{
+  const versus = JSON.parse(readFileSync(join(ROOT, 'data', 'versus.json'), 'utf8'));
+  pages.push({ url: '/vs/', filePath: join(ROOT, 'vs', 'index.html'), kind: 'versus', certSlug: 'vs', certName: 'Compare tests', domainSlug: null, domainName: null });
+  for (const p of versus.pairs) pages.push({ url: `/vs/${p.slug}/`, filePath: join(ROOT, 'vs', p.slug, 'index.html'), kind: 'versus', certSlug: `vs/${p.slug}`, certName: p.slug, domainSlug: null, domainName: null });
+}
+
 const comingSoonPath = join(ROOT, 'data', 'coming-soon.json');
 if (existsSync(comingSoonPath)) {
   const comingSoon = JSON.parse(readFileSync(comingSoonPath, 'utf8'));

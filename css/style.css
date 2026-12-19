@@ -6343,3 +6343,21 @@ html.dl-lock, html.dl-lock body { overflow: hidden; }
 /* How to book it pages (scripts/build-booking.mjs) */
 #seo-static .book-steps{padding-left:1.6rem}
 #seo-static .book-steps li{margin:.3rem 0}
+
+/* Versus pages (scripts/build-versus.mjs) */
+#seo-static .vs-table-wrap{overflow-x:auto}
+#seo-static .vs-table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;table-layout:fixed}
+#seo-static .vs-table th,#seo-static .vs-table td{padding:9px 10px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-mid);color:var(--text);overflow-wrap:anywhere}
+#seo-static .vs-table tbody th{font-weight:600;width:24%}
+#seo-static .vs-table thead th{font-weight:700;font-size:15px}
+#seo-static .vs-picks li,#seo-static .vs-links li{margin:.35rem 0}
+#seo-static .vs-level-note{font-size:13px;color:var(--text)}
+.cert-vs{font-size:15px;margin:12px 0 0}
+@media (max-width:600px){
+  #seo-static .vs-table,#seo-static .vs-table tbody,#seo-static .vs-table tr,#seo-static .vs-table th,#seo-static .vs-table td{display:block;width:auto}
+  #seo-static .vs-table thead{display:none}
+  #seo-static .vs-table tr{border-bottom:1px solid var(--border-mid);padding:8px 0}
+  #seo-static .vs-table th,#seo-static .vs-table td{border:0;padding:3px 0}
+  #seo-static .vs-table tbody th{width:auto;padding-top:6px}
+  #seo-static .vs-table td::before{content:attr(data-label) ": ";font-weight:700}
+}

@@ -5,7 +5,7 @@
 import { MODES } from '../data/modes.js';
 
 // Old mode ids that now play as another mode: rewritten in the address bar, then read as that.
-const MODE_ALIAS = { 'quiz-party': 'social' };
+const MODE_ALIAS = { 'quiz-party': 'social', scramble: 'word-scramble' };
 
 export function takeModeParam(scope) {
   const params = new URLSearchParams(location.search);

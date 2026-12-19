@@ -22,7 +22,7 @@
 // rule 2. They are checked by their own rule instead, not skipped: a shell must be
 // noindex, carry exactly one canonical, and that canonical must be its parent page
 // (quiz -> the domain page, mix -> the cert page; progress -> itself; party, the Make it social
-// join page -> the home page), which must exist
+// join page -> the home page; class, the teacher link student page -> /teachers/), which must exist
 // and must not be a shell. A page without the marker never gets this treatment, and a
 // shell that loses its noindex is reported, so the rule for real pages is not weakened.
 //
@@ -93,7 +93,7 @@ const NOINDEX_RE = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*no
 
 // Where a shell's canonical must point: the page one level up, except progress (itself) and
 // the top-level shells listed here with their parent.
-const TOP_SHELL_PARENT = { party: `${SITE}/` };
+const TOP_SHELL_PARENT = { party: `${SITE}/`, class: `${SITE}/teachers/` };
 function shellParentUrl(relPath) {
   const segments = relPath.split(sep);
   if (segments.length === 2 && TOP_SHELL_PARENT[segments[0]]) return TOP_SHELL_PARENT[segments[0]];

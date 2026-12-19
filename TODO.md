@@ -18,6 +18,7 @@ C. Technical SEO and performance (P2)
 D. Authority and off-site (P2/P3)
 E. Process and maintenance (P3)
 L. Content: build out coming soon, then new certs (owner decision 2026-12-04)
+M. Open items from the 2026-12-18 session
 F. Search Console page analysis (2026-09-06)
 G. Search Console country analysis (2026-09-06)
 H. Search Console device analysis (2026-09-06)
@@ -32,7 +33,7 @@ K. Brand query: "quiz buffet" does not return the site (2026-09-06)
 Google Ads is no longer used (removed 2026-11-11). The site now sends quiz events to GA4 (see CLAUDE.md "Quiz events") and keeps headless browsers, Lighthouse, and crawlers out of GA4.
 
 ### A1. Register the event parameters as custom dimensions
-GA4 > Admin > Custom definitions > Create custom dimension, scope "Event", one each for: `cert`, `domain`, `mode`, `question_id`, `objective`, `difficulty`, `result`. Add `seconds` and `score_pct` as custom metrics. Until this is done the events arrive but the reports cannot break them down by cert or question.
+GA4 > Admin > Custom definitions > Create custom dimension, scope "Event", one each for: `cert`, `domain`, `mode`, `question_id`, `objective`, `difficulty`, `result`. Add `seconds` and `score_pct` as custom metrics. Also add `path` (from `roadmap_click`, the left Roadmaps tab, added 2026-12-18) and `site` (from `promo_click`). Until this is done the events arrive but the reports cannot break them down by cert or question.
 
 ### A2. Mark the key events
 GA4 > Admin > Events: mark `quiz_start`, `answered_10`, and `domain_complete` as key events. `answered_10` is the best single signal that a visitor is a real person studying.
@@ -100,8 +101,8 @@ Check off items with the commit hash that closed them. Delete items that turn ou
 
 The owner reopened content work on 2026-12-04: existing live banks stay final, but coming-soon certs are now built one at a time (scaffold, SYN/SYN-ACK/ACK per domain, validator to 0, flip live per CLAUDE.md).
 
-### L1. Build the 41 coming-soon certs, one at a time
-Order follows `data/coming-soon.json` (Six Sigma Green Belt first).
+### L1. Build the coming-soon certs, one at a time
+Order follows `data/coming-soon.json` (65 entries on 2026-12-19, CNA first).
 
 ### L2. New certs to add to coming soon (shortlist)
 Only add to `data/coming-soon.json` when work is about to start, so the site does not carry more empty stub pages. Verify the current exam code on the vendor page before scaffolding.
@@ -128,6 +129,38 @@ TOEFL note: the site is text-only multiple choice, so it can cover Reading and t
 Air Brakes is not on the list: it is a restriction, not an endorsement, and is already the `air-brakes` domain of cdl-class-a.
 
 Considered and skipped (2026-12-04): CKA (hands-on lab exam, not multiple choice), NCLEX-RN/PN (Next Generation item format, high medical-accuracy risk, UWorld dominance), CFA (large curriculum that changes yearly), notary (only about a dozen states test), OSHA General Industry and HAZWOPER (training courses, no exam), multi-state real estate clones (see D5; state law needs per-state verification).
+
+---
+
+## M. Open items from the 2026-12-18 session (IELTS, Texas DPS, Roadmaps)
+
+Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hub with 18 paths and the left-edge Roadmaps tab (commit 5026dafd4). These are what was left.
+
+### M1. Owner decisions waiting
+- Remove `microsoft-az-500` from `data/coming-soon.json`: Microsoft retired the AZ-500 exam and certification on 2026-08-31, so it is not in the cyber roadmap.
+- English California motorcycle test: the English handbook DL-665-R2-2024 is in Downloads (tagged Green); build only on a yes.
+- `Using-the-NextGenNCLEX-Test-Bank-for-Students.pdf` and the Faculty .pptx in Downloads are how-to guides for Maryland's bank, not exam content. Tag them Green or leave them.
+
+### M2. Roadmaps
+- Five coming-soon certs fit no path (salesforce-administrator, shrm-cp, google-ux-design-certificate, adobe-certified-professional-photoshop, autodesk-certified-user-autocad). Add a "Design and business" path when the first of them is built; `audit` fails on a live cert in no path.
+- Notes left out as unverified: CEH eligibility (eccouncil.org answered 403), Cisco CCST Cybersecurity (official page 404), CISSP one-year waiver and Associate of ISC2 route, the CDL note. Recheck the vendor pages and add a note only once confirmed; update `roadmap.notesChecked`'s month when you recheck (last December 2026).
+- Two non-cyber notes (CPA core then one discipline) rest on the AICPA structure, not a page fetched that day. Confirm on aicpa-cima.com.
+
+### M3. Contrast and small bugs found by the roadmap work
+- The "More from us" tab label's lower gradient stop measures about 4:1 for its white text, under AA 4.5:1 (cap it like the Roadmaps tab, oklch lightness .52).
+- `#seo-static a { color: #06c }` fails AA on dark themes on the other static pages (roadmap pages override it).
+- The promo drawer's max-height has no effect; only matters if its content grows.
+- The Security+ page requests `js/data/services/comptia-security-plus.js`, which does not exist (404 in the console).
+
+### M4. Texas DPS permit test
+- DL-7 (rev. January 2026) still says every vehicle is inspected yearly. The bank follows HB 3297 instead (no safety inspection for non-commercial vehicles since 2025-01-01, emissions test in 18 counties, $7.50 replacement fee). When DPS revises DL-7, recheck the vehicle domain (ids 145, 149, 164, 170, 174, 176, 182, 188, 194, 197, 202, 206, 207).
+- Bexar County's emissions start date (DPS said 2026-11-01) was not confirmed live; questions name other emissions counties.
+- The number of questions on the real Class C knowledge exam is on no DPS page found, so `exam.questions` is left out. Add it if DPS publishes it.
+- DL-7 defects to watch in a new edition: the garbled Chapter 11 crash-report sentence, and "Table 17" for school bus penalties (it is Table 15).
+
+### M5. Dash check
+- The CLAUDE.md dash grep only runs in zsh with `*.js` and `*.json` quoted. Fix the command in CLAUDE.md.
+- Many question JSON files under `data/certifications/` and `data/cybersecurity/` contain em or en dashes. The build's `noDash` cleans the output, but the sources break the style rule. Since question data is final, decide whether a mechanical dash-only pass is allowed.
 
 ---
 

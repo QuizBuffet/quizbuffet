@@ -7,7 +7,7 @@ import { partyNextStep } from './partyNextStep.js';
 
 export function partyNewGame(state, pool, now) {
   const p = state.players.length;
-  state.players.forEach(pl => { pl.score = 0; pl.out = false; });
+  state.players.forEach(pl => { Object.assign(pl, { score: 0, out: false, streak: 0, best: 0, fast: null, spicy: 0 }); });
   Object.assign(state, { serial: 0, idx: 0, turn: 0, cur: null, last: null, stand: null, seen: [], winners: null, standWinners: null, endSent: false });
   if (state.format === 'board') {
     state.board = partyBoard(pool, state.scope.endsWith('--__mix__'));

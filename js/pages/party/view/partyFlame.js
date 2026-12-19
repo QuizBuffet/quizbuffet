@@ -1,0 +1,2 @@
+// Small flame icon (inline SVG, currentColor) for "Spicy" hard questions and the combo badge.
+export const PARTY_FLAME = '<svg class="party-flame" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.6 0c.4 2.6-1 3.9-2.3 5.3C5 6.7 3.5 8.2 3.5 10.6 3.5 13.6 5.6 16 8 16s4.5-2.1 4.5-5c0-2-1-3.3-1.9-4.3-.2 1.2-.8 2-1.7 2.3.6-2.9-.2-6.3-.3-9zM8 14.2c-1.1 0-2-1-2-2.3 0-1.2.7-2 1.5-2.8.1.9.6 1.5 1.3 1.6.6.1 1.1.7 1.1 1.5 0 1.1-.9 2-1.9 2z"/></svg>';

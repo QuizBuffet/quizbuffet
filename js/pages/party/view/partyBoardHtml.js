@@ -14,7 +14,7 @@ export function partyBoardHtml(view, host) {
   const rows = b.rows.map((v, r) => `<tr>${b.cats.map((c, col) => {
     const used = b.used[col][r];
     const label = t('party.cellAria', { cat: partyCatLabel(c).replace(/<[^>]+>/g, ''), n: fmtNum(v) });
-    return `<td>${used ? `<span class="party-cell is-used" aria-label="${t('party.cellUsed', { cat: partyCatLabel(c).replace(/<[^>]+>/g, ''), n: fmtNum(v) })}"></span>`
+    return `<td>${used ? `<span class="party-cell is-used" data-col="${col}" data-row="${r}" data-v="${fmtNum(v)}" aria-label="${t('party.cellUsed', { cat: partyCatLabel(c).replace(/<[^>]+>/g, ''), n: fmtNum(v) })}"></span>`
       : `<button type="button" class="party-cell" data-act="pick" data-col="${col}" data-row="${r}" aria-label="${label}"${mine ? '' : ' disabled'}>${fmtNum(v)}</button>`}</td>`;
   }).join('')}</tr>`).join('');
   const who = view.picker === view.me && view.conn === 'online' ? t('party.youPick') : t('party.picks', { name: partyNames(view, [view.picker]) });

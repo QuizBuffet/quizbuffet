@@ -10,6 +10,7 @@ import { renderDomainActions } from './renderDomainActions.js';
 import { renderSessionHistory } from './renderSessionHistory.js';
 import { renderWeakSpots } from './renderWeakSpots.js';
 import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
+import { renderOfflineSave } from '../../offline/renderOfflineSave.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
@@ -78,6 +79,7 @@ export async function init() {
   renderDomainProgress(prog, questions.length);
   renderDomainActions(storageKey, prog, questions, quizUrl);
   renderModeEntry(certSlug, domainSlug);
+  renderOfflineSave(certSlug);
   renderSessionHistory(storageKey);
   renderWeakSpots(storageKey, questions);
   renderWhatsappShare(document.getElementById('domain-share'), 'domain', certSlug, domainSlug);

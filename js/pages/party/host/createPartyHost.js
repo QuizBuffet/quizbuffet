@@ -9,6 +9,8 @@ import { partyTurnId } from '../engine/partyTurnId.js';
 import { newPartyState } from '../engine/newPartyState.js';
 import { renderParty } from '../view/renderParty.js';
 import { openHostNet } from '../net/openHostNet.js';
+import { checkNetwork } from '../net/checkNetwork.js';
+import { usedRelay } from '../net/usedRelay.js';
 import { partyJoinUrl } from './partyJoinUrl.js';
 import { partyCleanName } from './partyCleanName.js';
 import { trackEvent } from '../../../analytics/trackEvent.js';
@@ -19,6 +21,8 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   let net = null;
   let netState = 'open';
   let hint = false;
+  let check = null;
+  let checkRun = 0;
   let timer = null;
   let names = state.conn === 'pass' ? (state.players.length ? state.players.map(p => p.name) : ['', '']) : [];
 
@@ -28,7 +32,7 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   };
   const draw = () => {
     if (!root.isConnected) { stop(); return; }
-    renderParty(root, partyView(state, pool, hostId, info, Date.now()), { host: true, net: netState, hint, names, act: a => act(a, hostId), local });
+    renderParty(root, partyView(state, pool, hostId, info, Date.now()), { host: true, net: netState, check, hint, names, act: a => act(a, hostId), local });
   };
   const broadcast = () => conns.forEach((pid, conn) => { if (pid) net?.send(conn, { t: 'view', v: partyView(state, pool, pid, info, Date.now()) }); });
   const schedule = () => {
@@ -40,7 +44,9 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   const commit = () => {
     if (state.phase === 'over' && !state.endSent) {
       state.endSent = true;
-      trackEvent('party_end', { cert: info.cert.slug, players: state.players.length });
+      const end = { cert: info.cert.slug, players: state.players.length };
+      if (state.conn === 'online') usedRelay([...conns.keys()]).then(relay => trackEvent('party_end', { ...end, relay }));
+      else trackEvent('party_end', end);
     }
     try {
       if (state.conn === 'pass' && state.phase !== 'lobby') sessionStorage.setItem(saveKey, JSON.stringify(state));
@@ -93,6 +99,24 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   function goOnline(name) {
     try { localStorage.setItem('qb_party_name', name); } catch (_) {}
     state.players = [{ id: hostId, name: partyCleanName(name, t('party.playerN', { n: 1 })), score: 0, out: false, on: true }];
+    runCheck();
+  }
+  // Network preflight before the room opens (net/checkNetwork.js): a network that blocks
+  // phone-to-phone play is named before anyone waits, with Check again, Pass the phone and
+  // Try anyway (partyNetHtml). An ok network opens the room at once.
+  function runCheck() {
+    const run = ++checkRun;
+    check = null;
+    netState = 'checking';
+    draw();
+    checkNetwork().then(res => {
+      if (run !== checkRun || state.conn !== 'online' || !root.isConnected) return;
+      check = res;
+      if (res.go) openRoom();
+      else { netState = 'blocked'; draw(); }
+    });
+  }
+  function openRoom() {
     netState = 'connecting';
     draw();
     net = openHostNet({
@@ -123,6 +147,8 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   function local(name, el) {
     if (name === 'online') { goOnline(root.querySelector('#party-me')?.value || ''); return; }
     if (name === 'pass') { toPass(); return; }
+    if (name === 'recheck') { runCheck(); return; }
+    if (name === 'anyway') { openRoom(); return; }
     syncNames();
     if (name === 'add' && names.length < PARTY.MAX_PLAYERS) names.push('');
     if (name === 'remove' && names.length > PARTY.MIN_PLAYERS) names.splice(Number(el.dataset.i), 1);
@@ -141,5 +167,5 @@ export function createPartyHost(root, { pool, info, state, hostId, saveKey }) {
   }
   window.addEventListener('pagehide', stop);
   window.addEventListener('popstate', () => setTimeout(() => { if (!root.isConnected) stop(); }, 300));
-  return { draw, act, local, get state() { return state; } };
+  return { draw, act, local, stop, get state() { return state; } };
 }

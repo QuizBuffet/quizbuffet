@@ -1,0 +1,80 @@
+// Flashcards (?mode=flashcards on a quiz URL, see "Flashcards" in CLAUDE.md): the test's own
+// questions as cards, question on the front, the correct answer and why on the back, graded
+// Knew it / Didn't know into a per-cert spaced-repetition schedule (qb_flash_<cert>). Plays in
+// the full-screen game frame; Exit, Escape and Back leave to the page it was started from
+// (and end the session: the next visit starts at the intro; a reload resumes the same card).
+// Never writes practice progress, review flags or question_answered.
+import { setMeta } from '../../../components/meta/setMeta.js';
+import { setJsonLd } from '../../../components/meta/setJsonLd.js';
+import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
+import { loadDomain } from '../../../loader/loadDomain.js';
+import { loadAllDomains } from '../../../loader/loadAllDomains.js';
+import { t } from '../../../i18n/t.js';
+import { flashCss } from './flashCss.js';
+import { flashKey } from './flashKey.js';
+import { getFlashSession } from './getFlashSession.js';
+import { newFlashSession } from './newFlashSession.js';
+import { sendFlashEnd } from './sendFlashEnd.js';
+import { saveFlashSession } from './saveFlashSession.js';
+import { showFlash } from './showFlash.js';
+import { fitFlash } from './fitFlash.js';
+
+export async function initFlashcards(certMeta, domainSlug) {
+  const isMix = domainSlug === '__mix__';
+  const domainMeta = isMix ? null : certMeta.domains.find(d => d.slug === domainSlug);
+  const scope = `${certMeta.slug}--${domainSlug}`;
+  const name = domainMeta ? t('sd.scopeName', { cert: certMeta.name, domain: domainMeta.name }) : certMeta.name;
+  const backLink = domainMeta ? `/${certMeta.slug}/${domainSlug}/` : `/${certMeta.slug}/`;
+  const home = 'https://quizbuffet.com';
+
+  setMeta(t('flash.title', { name }), t('flash.metaDesc', { name }));
+  setJsonLd({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('common.home'), item: `${home}/` },
+      { '@type': 'ListItem', position: 2, name: certMeta.name, item: `${home}/${certMeta.slug}/` },
+      ...(domainMeta ? [{ '@type': 'ListItem', position: 3, name: domainMeta.name, item: `${home}${backLink}` }] : []),
+    ],
+  });
+
+  flashCss();
+  const main = document.querySelector('#app main');
+  main.innerHTML = '<div id="flash" class="flc-root"></div>';
+  const ctx = { cert: certMeta.slug, certSlug: certMeta.slug, domainSlug: isMix ? null : domainSlug, name, backLink, key: null };
+  const onKey = e => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest?.('input, textarea, select, dialog, [contenteditable]')) return;
+    ctx.key?.(e);
+  };
+  const onResize = () => requestAnimationFrame(() => fitFlash(ctx.gs));
+  const gs = openGameScreen(main, {
+    title: t('flash.title', { name }),
+    backLink,
+    onExit: () => { sendFlashEnd(ctx.s); if (ctx.s) saveFlashSession(newFlashSession(scope)); },
+    onClose: () => { document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); },
+    stepOf: () => ctx.root?.firstElementChild || null,
+  });
+  ctx.gs = gs;
+  ctx.root = gs.box.querySelector('#flash');
+  const info = document.createElement('span');
+  info.className = 'flc-info';
+  info.setAttribute('role', 'status');
+  gs.info.append(info);
+  ctx.setInfo = text => { info.textContent = text; };
+  ctx.exit = () => gs.info.parentElement.querySelector('.gs-exit')?.click();
+  ctx.show = () => showFlash(ctx);
+
+  const pool = isMix ? await loadAllDomains(certMeta)
+    : (await loadDomain(certMeta.slug, domainSlug, certMeta)).map(q => ({ ...q, _storageKey: scope }));
+  if (!pool.length) {
+    ctx.root.innerHTML = `<p class="flc-line">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
+    return;
+  }
+  ctx.pool = pool;
+  ctx.byKey = Object.fromEntries(pool.map(q => [flashKey(q), q]));
+  const saved = getFlashSession(scope);
+  ctx.s = saved && saved.status === 'play' ? saved : newFlashSession(scope);
+  document.addEventListener('keydown', onKey);
+  addEventListener('resize', onResize);
+  ctx.show();
+}

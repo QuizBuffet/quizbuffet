@@ -3,9 +3,11 @@ import { PARTY } from '../../../data/party.js';
 import { partyPlayersHtml } from './partyPlayersHtml.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
 import { t } from '../../../i18n/t.js';
+import { partyWaitHtml } from './partyWaitHtml.js';
+import { partyHostNextHtml } from './partyHostNextHtml.js';
 
 export function partyStandIntroHtml(view, host) {
-  const go = host ? `<button type="button" class="next-btn" id="next-btn" data-act="next">${t('party.standStart')}</button>` : `<p class="party-line">${t('party.waitHost')}</p>`;
+  const go = host ? partyHostNextHtml(view, t('party.standStart')) : partyWaitHtml(view);
   return `<h2 class="party-big">${t('party.standTitle')}</h2>
     <ul class="party-rules">
       <li>${t(view.conn === 'pass' ? 'party.standRulePass' : 'party.standRule1')}</li>

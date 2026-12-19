@@ -17,7 +17,7 @@ export function partyAct(state, pool, { type, data = {} }, from, hostId, now) {
   switch (type) {
     case 'answer':
       if (data.n !== state.serial || !state.cur || state.cur.answers[from] !== undefined) return false;
-      if (partyAnswer(state, q, from, String(data.c ?? ''))) { partyClose(state, q); return true; }
+      if (partyAnswer(state, q, from, String(data.c ?? ''), now)) { partyClose(state, q); return true; }
       return state.cur.answers[from] !== undefined;
     case 'pick': {
       if (state.phase !== 'board' || (!host && from !== state.picker)) return false;
@@ -31,6 +31,7 @@ export function partyAct(state, pool, { type, data = {} }, from, hostId, now) {
       if (state.phase === 'count' && now >= state.cur.endsAt) {
         state.phase = 'q';
         state.cur.endsAt = now + PARTY.QUESTION_MS;
+        state.cur.qAt = now;
         return true;
       }
       if (state.phase === 'q' && state.conn === 'online' && now >= state.cur.endsAt) { partyClose(state, q); return true; }

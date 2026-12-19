@@ -1,14 +1,18 @@
-// /party/ (noindex SPA route shell): a player joins a Quiz Party from their own phone with the
+// /party/ (noindex SPA route shell): a player joins a Make it social from their own phone with the
 // room code (typed, or filled in from the QR link's ?code=). Nothing connects until Join is
 // pressed. After that this phone only draws the views the host phone sends and sends back
 // taps; it keeps no game state and writes no practice progress.
 import { PARTY } from '../../../data/party.js';
 import { setMeta } from '../../../components/meta/setMeta.js';
 import { openJoinNet } from '../net/openJoinNet.js';
+import { checkNetwork } from '../net/checkNetwork.js';
+import { partyNetHtml } from '../view/partyNetHtml.js';
 import { renderParty } from '../view/renderParty.js';
 import { partyJoinFormHtml } from './partyJoinFormHtml.js';
 import { loadLang } from '../../../i18n/loadLang.js';
 import { setLang } from '../../../i18n/setLang.js';
+import { addPartyMute } from '../view/addPartyMute.js';
+import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
 import { t } from '../../../i18n/t.js';
 
 const clean = s => String(s || '').toUpperCase().split('').filter(c => PARTY.CODE_CHARS.includes(c)).join('').slice(0, PARTY.CODE_LEN);
@@ -25,13 +29,27 @@ export function init() {
   try { pid = sessionStorage.getItem('qb_party_pid') || ''; } catch (_) {}
   if (!pid) { pid = `j${Math.random().toString(36).slice(2, 12)}`; try { sessionStorage.setItem('qb_party_pid', pid); } catch (_) {} }
   let net = null;
+  let netOk = false;
+  let relayNote = '';
   let last = null;
+  // The join form and every screen after it play in the full-screen frame with Exit (back to
+  // the page that linked here, or the home page). Leaving after joining asks first.
+  const gs = openGameScreen(main, {
+    title: t('party.joinTitle'),
+    backLink: '/',
+    confirmText: () => (net && last ? t('game.playerConfirm') : ''),
+    onClose: () => { net?.destroy(); net = null; },
+    stepOf: () => (root.dataset.step || '') + (root.querySelector('form') ? 'form' : ''),
+  });
+  addPartyMute(gs);
+  const barTitle = text => { const el = gs.info.querySelector('.gs-title'); if (el) el.textContent = text; };
 
   const form = (msg = '', busy = false) => {
     root.dataset.key = '';
     root.onclick = null;
     root.onchange = null;
     root.innerHTML = partyJoinFormHtml(code, name, msg, busy);
+    barTitle(t('party.joinTitle'));
     root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); join(); });
     if (!busy) root.querySelector(code ? '#party-me' : '#party-code')?.focus();
   };
@@ -40,6 +58,7 @@ export function init() {
     last = v;
     const lang = v.cert?.lang || 'en';
     if (lang !== document.documentElement.lang.slice(0, 2) && await loadLang(lang)) setLang(lang, v.cert.country);
+    barTitle(t('party.title', { name: v.name }));
     renderParty(root, v, { host: false, act: a => net?.send({ t: 'act', a }), local: () => {} });
   };
   function join() {
@@ -47,11 +66,33 @@ export function init() {
     name = String(root.querySelector('#party-me')?.value || '').trim().slice(0, PARTY.NAME_MAX);
     if (code.length !== PARTY.CODE_LEN) { form(t('party.badCode', { n: PARTY.CODE_LEN })); return; }
     try { localStorage.setItem('qb_party_name', name); } catch (_) {}
+    if (netOk) connect(); else preflight();
+  }
+  // Network preflight on the first Join (net/checkNetwork.js), never on page load: a network
+  // that blocks phone-to-phone play is named before anyone waits (partyNetHtml), with Check
+  // again and Try anyway. An ok network connects at once and is not checked again here.
+  function preflight() {
+    const netView = res => {
+      root.dataset.key = '';
+      root.innerHTML = `<h1 class="party-title">${t('party.joinTitle')}</h1>${partyNetHtml(res, false)}`;
+      root.onclick = e => {
+        const b = e.target.closest('[data-local]');
+        if (b?.dataset.local === 'recheck') preflight();
+        if (b?.dataset.local === 'anyway') { netOk = true; connect(); }
+      };
+    };
+    netView(null);
+    checkNetwork().then(res => {
+      if (!root.isConnected) return;
+      if (res.go) { netOk = true; relayNote = res.relayed ? t('party.netRelay') : ''; connect(); } else netView(res);
+    });
+  }
+  function connect() {
     net?.destroy();
-    form('', true);
+    form(relayNote, true);
     let open = false;
     const fail = msg => { if (!root.isConnected) return; net?.destroy(); net = null; form(msg); };
-    const timer = setTimeout(() => { if (!open) fail(t('party.joinWifi')); }, PARTY.CONNECT_MS);
+    const timer = setTimeout(() => { if (!open) fail(t('party.joinIsolation')); }, PARTY.CONNECT_MS);
     net = openJoinNet(code, {
       onOpen() { open = true; clearTimeout(timer); net.send({ t: 'hi', name, pid }); },
       onData(msg) {
@@ -60,7 +101,7 @@ export function init() {
         else if (msg?.t === 'bye') fail(t('party.hostLeft'));
       },
       onClose() { if (open) fail(last?.phase === 'over' ? t('party.hostLeft') : t('party.lost')); },
-      onFail(type) { clearTimeout(timer); fail(type === 'peer-unavailable' ? t('party.noRoom') : t('party.joinWifi')); },
+      onFail(type) { clearTimeout(timer); fail(type === 'peer-unavailable' ? t('party.noRoom') : t(type === 'webrtc' ? 'party.joinIsolation' : 'party.joinWifi')); },
     });
   }
   window.addEventListener('pagehide', () => net?.destroy());

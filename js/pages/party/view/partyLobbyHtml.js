@@ -1,11 +1,12 @@
 // Online lobby. Host: the room code, the QR code (drawn after), the join address, settings,
-// the players so far and Start; after PARTY.CONNECT_MS with nobody in, "Try the same Wi-Fi"
+// the players so far and Start; after PARTY.CONNECT_MS with nobody in, "Nobody has joined yet" (mobile data advice)
 // and pass the phone. A player: who is in and the host's settings, waiting for Start.
 import { PARTY } from '../../../data/party.js';
 import { partySettingsHtml } from './partySettingsHtml.js';
 import { partyPlayersHtml } from './partyPlayersHtml.js';
 import { partyNames } from './partyNames.js';
 import { partyEsc } from './partyEsc.js';
+import { partyNetHtml } from './partyNetHtml.js';
 import { t } from '../../../i18n/t.js';
 
 export function partyLobbyHtml(view, ui) {
@@ -14,6 +15,7 @@ export function partyLobbyHtml(view, ui) {
       ${partySettingsHtml(view, false)}
       <div class="party-live">${partyPlayersHtml(view, false)}</div>`;
   }
+  if (ui.net === 'checking' || ui.net === 'blocked') return partyNetHtml(ui.check, true);
   if (ui.net === 'failed') {
     return `<p class="party-big" role="alert">${t('party.failed')}</p>
       <p class="party-line">${t('party.tryWifiNote')}</p>
@@ -31,6 +33,7 @@ export function partyLobbyHtml(view, ui) {
       <div class="party-qr" aria-label="${t('party.qrAlt', { code: view.code })}" role="img"></div>
     </div>
     <p class="party-line">${t('party.best')}</p>
+    ${ui.check?.relayed ? `<p class="party-line" role="status">${t('party.netRelay')}</p>` : ''}
     ${hint}
     ${partySettingsHtml(view, true)}
     <div class="party-live">${partyPlayersHtml(view, false)}</div>

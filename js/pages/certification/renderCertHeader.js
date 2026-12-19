@@ -2,6 +2,7 @@
 // Reads progress from localStorage so the ring shows real % complete.
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
+import { renderOfflineSave } from '../../offline/renderOfflineSave.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { t } from '../../i18n/t.js';
@@ -109,6 +110,7 @@ export function renderCertHeader(cert, totalQ) {
   el.querySelector('.cert-hero-cta-primary').addEventListener('click', () =>
     trackEvent('mode_selected', { cert: cert.slug, domain: 'mix', mode: 'practice' }));
   renderModeEntry(cert.slug);
+  renderOfflineSave(cert.slug);
 
   loadPricing().then(pricing => {
     const slot = el.querySelector('[data-price]');

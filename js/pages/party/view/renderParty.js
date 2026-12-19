@@ -13,6 +13,12 @@ import { partyStandIntroHtml } from './partyStandIntroHtml.js';
 import { partyOverHtml } from './partyOverHtml.js';
 import { partyClock } from './partyClock.js';
 import { partyQr } from './partyQr.js';
+import { partyFxCss } from './partyFxCss.js';
+import { snapPartyRows } from './snapPartyRows.js';
+import { animatePartyRows } from './animatePartyRows.js';
+import { markNewTiles } from './markNewTiles.js';
+import { partyMoments } from './partyMoments.js';
+import { reducedMotion } from '../../../utils/reducedMotion.js';
 import { t } from '../../../i18n/t.js';
 
 export function renderParty(root, view, ui) {
@@ -28,6 +34,8 @@ export function renderParty(root, view, ui) {
     standIntro: () => partyStandIntroHtml(view, ui.host),
     over: () => partyOverHtml(view, ui.host),
   };
+  partyFxCss();
+  const snap = snapPartyRows(root);
   const title = `<h1 class="party-title">${t('party.title', { name: view.name })}</h1>`;
   if (root.dataset.key === key) {
     const live = document.createElement('div');
@@ -44,12 +52,23 @@ export function renderParty(root, view, ui) {
     const focus = root.querySelector('h1');
     if (focus && view.phase !== 'lobby') { focus.tabIndex = -1; focus.focus({ preventScroll: true }); }
   }
+  animatePartyRows(root, snap);
+  markNewTiles(root, view);
+  partyMoments(root._qbView, view);
+  root._qbView = view;
   if (['count', 'q'].includes(view.phase)) partyClock(root, endsIn);
   root.onclick = e => {
     const a = e.target.closest('[data-act]');
     if (a && !a.disabled) {
       const data = { col: Number(a.dataset.col), row: Number(a.dataset.row), c: a.dataset.c, n: view.serial };
       if (a.dataset.act === 'answer') root.querySelectorAll('.answer-btn').forEach(b => { b.disabled = true; });
+      // A picked board tile flips before the question opens (the host redraws right away).
+      if (a.dataset.act === 'pick' && !reducedMotion()) {
+        root.querySelectorAll('.party-cell').forEach(b => { b.disabled = true; });
+        a.classList.add('is-flipping');
+        setTimeout(() => ui.act({ type: 'pick', data }), 360);
+        return;
+      }
       ui.act({ type: a.dataset.act, data });
       return;
     }

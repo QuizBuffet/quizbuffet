@@ -1,6 +1,6 @@
 // Entry block under a test page's big Start (cert page: the hero CTA in renderCertHeader;
-// domain page: the primary button in renderDomainActions): a small button per available
-// 'entry' mode, and the Supercharge link that opens a panel with the options (questions per
+// domain page: the primary button in renderDomainActions): one row of two pill buttons, one
+// per available 'entry' mode ("Make it social") and Supercharge, which opens a panel with the options (questions per
 // session; difficulty on domain pages) and every other mode. The panel is closed by default
 // and its open state is remembered (qb_supercharge).
 import { MODES } from '../../data/modes.js';
@@ -13,19 +13,26 @@ import { renderSessionSizePicker } from '../../pages/certification/renderSession
 import { renderDifficultyPicker } from '../../pages/domain/renderDifficultyPicker.js';
 import { t } from '../../i18n/t.js';
 
-const BOLT = '<svg class="sc-bolt" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.6 0 2.4 9.2h4.7L5.9 16l7.7-9.6H8.8z"/></svg>';
+import { ORBIT_ICON, BOLT_ICON, CHEVRON, FLASH_ICON } from './modeEntryIcons.js';
+
+// Icon and one-line subtitle per entry mode; a mode not listed gets just its label.
+const ENTRY_LOOK = { social: { icon: ORBIT_ICON, sub: 'mode.socialSub' }, flashcards: { icon: FLASH_ICON, sub: 'mode.flashcardsSub' } };
+const pill = (icon, label, sub) => `<span class="mode-ico">${icon}</span>
+  <span class="mode-txt"><span class="mode-label">${label}</span>${sub ? `<span class="mode-sub">${sub}</span>` : ''}</span>`;
 
 export function renderModeEntry(certSlug, domainSlug = null) {
   const el = document.getElementById('mode-entry');
   if (!el) return;
   const scope = domainSlug ? 'domain' : 'cert';
   const entry = MODES.filter(m => m.place === 'entry' && m.available && m.scopes.includes(scope));
-  const small = entry.length ? `<div class="mode-small">${entry.map(m =>
-    `<a href="${modeLaunchUrl(m.id, certSlug, domainSlug)}" class="mode-small-btn" data-mode="${m.id}">${t(m.label)}</a>`).join('')}</div>` : '';
+  const small = entry.map(m => {
+    const look = ENTRY_LOOK[m.id] || {};
+    return `<a href="${modeLaunchUrl(m.id, certSlug, domainSlug)}" class="mode-pill mode-${m.id}" data-mode="${m.id}">${pill(look.icon || '', t(m.label), look.sub ? t(look.sub) : '')}</a>`;
+  }).join('');
   const { open } = getSupercharge();
 
-  el.innerHTML = `${small}
-    <button type="button" class="sc-toggle" aria-expanded="${open}" aria-controls="sc-panel">${BOLT}<span>${t('supercharge.link')}</span></button>
+  el.innerHTML = `<div class="mode-row">${small}
+    <button type="button" class="mode-pill sc-toggle" aria-expanded="${open}" aria-controls="sc-panel">${pill(BOLT_ICON, t('supercharge.link'), t('supercharge.sub'))}${CHEVRON}</button></div>
     <div class="sc-panel" id="sc-panel"${open ? '' : ' hidden'}>
       <div id="session-size-picker"></div>
       ${domainSlug ? '<div id="difficulty-picker"></div>' : ''}
@@ -44,6 +51,13 @@ export function renderModeEntry(certSlug, domainSlug = null) {
     toggle.setAttribute('aria-expanded', String(next));
     setSupercharge({ open: next });
   });
+
+  // The icon loops pause while the buttons are off screen (and never run with reduced motion).
+  el._qbIo?.disconnect();
+  if ('IntersectionObserver' in window) {
+    el._qbIo = new IntersectionObserver(([e]) => el.classList.toggle('mode-off', !e.isIntersecting));
+    el._qbIo.observe(el);
+  }
 
   // Mode links are plain hrefs (app.js navigates in-app); this only reports the choice.
   el.addEventListener('click', e => {

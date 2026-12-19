@@ -21,10 +21,10 @@ export function partyView(state, pool, pid, info, now) {
   return {
     phase: state.phase, conn: state.conn, format: state.format, finale: state.finale, rounds: state.rounds,
     code: state.code, ...info, me: pid,
-    players: state.players.map(p => ({ id: p.id, name: p.name, score: p.score, out: p.out, on: p.on })),
+    players: state.players.map(p => ({ id: p.id, name: p.name, score: p.score, out: p.out, on: p.on, streak: p.streak || 0, best: p.best || 0, fast: p.fast ?? null, spicy: p.spicy || 0 })),
     serial: state.serial, num: state.idx + (state.phase === 'reveal' && !last?.stand ? 0 : 1), total: state.total,
     endsIn: cur?.endsAt ? Math.max(0, cur.endsAt - now) : 0,
-    meta: open ? { value: open.value, stand: open.stand, cat: catLabel(state, open.cat), diff: find(open.k)?.difficulty || '' } : null,
+    meta: open ? { value: open.value, stand: open.stand, double: !!open.double, cat: catLabel(state, open.cat), diff: find(open.k)?.difficulty || '' } : null,
     q: pub(q),
     answered: cur ? Object.keys(cur.answers) : [],
     mine: mine === undefined ? null : mine,

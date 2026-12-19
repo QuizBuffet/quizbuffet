@@ -131,7 +131,7 @@ let chromeRendered = false;
 function applyRouteLang(page) {
   const slug = location.pathname.split('/').filter(Boolean)[0];
   const cert = ['cert', 'domain', 'quiz'].includes(page) ? certifications.find(c => c.slug === slug) : null;
-  // The Quiz Party join page takes the host test's language from its link (?lang=, see partyJoinUrl.js).
+  // The Make it social join page takes the host test's language from its link (?lang=, see partyJoinUrl.js).
   const partyLang = page === 'party' ? new URLSearchParams(location.search).get('lang') : null;
   const lang = cert?.lang || (/^[a-z]{2,3}$/.test(partyLang || '') ? partyLang : 'en');
   const apply = () => {
@@ -232,7 +232,9 @@ async function route() {
 
 window.__qbBootCanonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
 // Any in-app navigation hands the <head> to the SPA (see components/meta/keepStaticHead.js).
-window.addEventListener('popstate', () => { window.__qbNavigated = true; route(); });
+// A full-screen game (components/gameScreen/openGameScreen.js) sees Back first: it may confirm
+// and exit to the page it was started from instead of re-rendering the same game URL.
+window.addEventListener('popstate', () => { if (window.__qbGamePop?.()) return; window.__qbNavigated = true; route(); });
 route();
 
 // Footer + back-to-top are below the fold, defer to idle so they don't compete
@@ -273,7 +275,9 @@ document.addEventListener('click', e => {
   if (dest === location.pathname + location.search) return;
 
   e.preventDefault();
-  history.pushState({}, '', dest);
+  // from: the page this link was clicked on, so a game's Exit can step back to it (openGameScreen.js).
+  // The hash rides along so a page can scroll to it once drawn (/progress/#saved-courses).
+  history.pushState({ from: location.pathname + location.search }, '', dest + url.hash);
   window.dispatchEvent(new Event('popstate'));
 });
 

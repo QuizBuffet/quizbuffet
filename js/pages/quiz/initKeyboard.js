@@ -4,6 +4,9 @@ const keyMap = { a: 'a', b: 'b', c: 'c', d: 'd', 1: 'a', 2: 'b', 3: 'c', 4: 'd' 
 export function initKeyboard() {
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    // Typing in a box (Quiz Party nickname, the daily test finder) or using the /daily/ test
+    // chips never picks an answer or presses Next.
+    if (e.target.closest?.('input, textarea, select, [contenteditable], #dl-chips')) return;
     const key = e.key.toLowerCase();
 
     if (key === 'enter' || key === ' ') {

@@ -9,6 +9,8 @@ import { getRun } from './getRun.js';
 import { newRun } from './newRun.js';
 import { sdKey } from './sdKey.js';
 import { showRun } from './showRun.js';
+import { sdFxCss } from './sdFxCss.js';
+import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
 import { t } from '../../../i18n/t.js';
 
 export async function initSuddenDeath(certMeta, domainSlug) {
@@ -29,6 +31,18 @@ export async function initSuddenDeath(certMeta, domainSlug) {
     ],
   });
 
+  // Every Sudden Death screen plays in the full-screen frame. Exit while a run is on asks first;
+  // the run is not ended or recorded, it stays paused in this tab (same question, same clock).
+  const ctx = { name, backLink };
+  const gs = openGameScreen(document.querySelector('#app main'), {
+    backLink,
+    confirmText: () => (ctx.run?.status === 'play' ? t('game.sdConfirm') : ''),
+    stepOf: () => document.getElementById('question')?.firstElementChild || null,
+    shrink: '#question .question-text',
+  });
+  sdFxCss();
+  gs.info.append(document.getElementById('quiz-meta'), document.getElementById('question-timer'));
+
   const pool = isMix ? await loadAllDomains(certMeta)
     : (await loadDomain(certMeta.slug, domainSlug, certMeta)).map(q => ({ ...q, _storageKey: scope }));
   if (!pool.length) {
@@ -42,7 +56,7 @@ export async function initSuddenDeath(certMeta, domainSlug) {
     try { timer = localStorage.getItem('qb_sd_timer') === '1'; } catch (_) {}
     run = newRun(scope, timer);
   }
-  const ctx = { run, pool, name, backLink, byKey: Object.fromEntries(pool.map(q => [sdKey(q), q])) };
+  Object.assign(ctx, { run, pool, byKey: Object.fromEntries(pool.map(q => [sdKey(q), q])) });
   ctx.next = note => showRun(ctx, note);
   ctx.next();
 }

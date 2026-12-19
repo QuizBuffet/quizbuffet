@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>QuizBuffet</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#333333">
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';document.documentElement.dataset.color=localStorage.getItem('qb_color')||'buffet';}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.min.css?v=a05f936c">
+  <style>.off-wrap{max-width:36rem;margin:3rem auto;padding:0 1rem;color:var(--text)}.off-wrap ul{padding-left:1.2rem}.off-wrap li{margin:.5rem 0}.off-wrap a{color:var(--text);font-weight:600}.off-note{color:var(--text-mid)}</style>
+</head>
+<body>
+  <main class="off-wrap" id="off"></main>
+  <script>
+  (function(){
+    var S={"en":{"pageTitle":"You are offline","pageLead":"This page is not saved on this phone. These saved courses work without a connection:","pageNone":"No course is saved on this phone yet. When you are back online, open a test and tap Save this course to study it offline.","pageRetry":"Try again","pageHome":"Home page","listRow":"{mb} MB, version of {date}"},"es":{"pageTitle":"Está sin conexión","pageLead":"Esta página no está guardada en este teléfono. Estos cursos guardados funcionan sin conexión:","pageNone":"Todavía no hay cursos guardados en este teléfono. Cuando vuelva a tener conexión, abra un examen y toque Guardar este curso para estudiarlo sin conexión.","pageRetry":"Reintentar","pageHome":"Inicio","listRow":"{mb} MB, versión del {date}"},"fr":{"pageTitle":"Vous êtes hors ligne","pageLead":"Cette page n’est pas enregistrée sur ce téléphone. Ces cours enregistrés fonctionnent sans connexion :","pageNone":"Aucun cours n’est encore enregistré sur ce téléphone. Une fois de nouveau en ligne, ouvrez un test et touchez Enregistrer ce cours pour l’étudier hors ligne.","pageRetry":"Réessayer","pageHome":"Accueil","listRow":"{mb} Mo, version du {date}"}};
+    var lang=(navigator.language||'en').slice(0,2).toLowerCase();if(!S[lang])lang='en';var s=S[lang];
+    document.documentElement.lang=lang;
+    function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+    function mb(b){return new Intl.NumberFormat(lang==='en'?undefined:lang,{minimumFractionDigits:1,maximumFractionDigits:1}).format(Math.max(.1,b/1048576));}
+    function day(d){try{return new Date(d+'T00:00:00Z').toLocaleDateString(lang==='en'?'en-US':lang,{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});}catch(e){return d;}}
+    function fill(v,o){return v.replace(/\{(\w+)\}/g,function(m,k){return k in o?o[k]:m;});}
+    function draw(list){
+      var h='<h1>'+esc(s.pageTitle)+'</h1>';
+      if(list.length){h+='<p>'+esc(s.pageLead)+'</p><ul>'+list.map(function(c){return '<li><a href="/'+esc(c.slug)+'/">'+esc(c.name)+'</a> <span class="off-note">'+esc(fill(s.listRow,{mb:mb(c.bytes),date:day(c.date)}))+'</span></li>';}).join('')+'</ul>';}
+      else{h+='<p>'+esc(s.pageNone)+'</p>';}
+      h+='<p><a href="" id="off-retry">'+esc(s.pageRetry)+'</a> &middot; <a href="/">'+esc(s.pageHome)+'</a></p>';
+      document.getElementById('off').innerHTML=h;
+      document.getElementById('off-retry').addEventListener('click',function(e){e.preventDefault();location.reload();});
+    }
+    if(!('caches' in window)){draw([]);return;}
+    caches.keys().then(function(keys){
+      return Promise.all(keys.filter(function(k){return k.indexOf('qb-course-')===0;}).map(function(k){
+        var slug=k.slice(10);
+        return caches.open(k).then(function(c){return c.match('/data/offline/'+slug+'.json');}).then(function(r){return r?r.json():null;}).catch(function(){return null;});
+      }));
+    }).then(function(m){draw(m.filter(Boolean).sort(function(a,b){return String(a.name).localeCompare(String(b.name));}));},function(){draw([]);});
+  })();
+  </script>
+</body>
+</html>

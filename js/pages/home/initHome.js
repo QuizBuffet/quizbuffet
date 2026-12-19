@@ -15,6 +15,7 @@ import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { initFloatingEmoji } from '../../components/floatingEmoji/floatingEmoji.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
+import { renderHomeSaved } from '../../offline/renderHomeSaved.js';
 
 export async function init() {
   setMeta(
@@ -45,6 +46,7 @@ export async function init() {
   const list = filter => renderCertList(exams, comingSoon, filter);
   renderHero(comingSoon, filter => searchHome(filter, list));
   renderHomeSponsor();
+  renderHomeSaved();
   renderFeatured(null, certifications);
   renderAd('ad-top');
   renderTotalBadge('total-badge');

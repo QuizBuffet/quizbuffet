@@ -41,8 +41,29 @@ export async function init() {
     return;
   }
 
-  // ?mode=social ("Make it social") or ?mode=quiz-party: Quiz Party, the host phone runs a game.
-  if (['social', 'quiz-party'].includes(document.body.dataset.mode) && certMeta) {
+  // ?mode=flashcards: the questions as cards with a spaced-repetition schedule (./flash), own state.
+  if (document.body.dataset.mode === 'flashcards' && certMeta) {
+    const { initFlashcards } = await import('./flash/initFlashcards.js');
+    await initFlashcards(certMeta, domainSlug);
+    return;
+  }
+
+  // ?mode=listen: the phone reads the questions aloud (js/pages/listen), no practice progress.
+  if (document.body.dataset.mode === 'listen' && certMeta) {
+    const { initListen } = await import('../listen/initListen.js');
+    await initListen(certMeta, domainSlug);
+    return;
+  }
+
+  // ?mode=daily on /<cert>/mix/: today's Daily Challenge for this test (js/pages/daily), own state.
+  if (document.body.dataset.mode === 'daily' && certMeta && domainSlug === '__mix__') {
+    const { initDailyQuiz } = await import('../daily/initDailyQuiz.js');
+    await initDailyQuiz(certMeta);
+    return;
+  }
+
+  // ?mode=social ("Make it social"; old ?mode=quiz-party links alias to it): the host phone runs a game.
+  if (document.body.dataset.mode === 'social' && certMeta) {
     const { initPartyHost } = await import('../party/host/initPartyHost.js');
     await initPartyHost(certMeta, domainSlug, document.body.dataset.mode);
     return;

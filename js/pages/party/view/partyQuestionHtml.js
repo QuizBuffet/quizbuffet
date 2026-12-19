@@ -14,7 +14,7 @@ export function partyQuestionHtml(view) {
   const off = view.mine !== null || out || !me;
   const ref = q.ref ? ` data-qb-q="${q.ref}"` : '';
   const code = c => (c ? `<pre class="q-code">${partyEsc(c)}</pre>` : '');
-  const btns = q.answers.map(a => `<button type="button" class="answer-btn${view.mine === a.id ? ' party-picked' : ''}" data-act="answer" data-c="${a.id}"${ref}${off ? ' disabled' : ''} aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: partyEsc(a.text) })}">
+  const btns = q.answers.map(a => `<button type="button" class="answer-btn${view.mine === a.id ? ` party-picked${view.mineWrong ? ' wrong party-shake' : ''}` : ''}" data-act="answer" data-c="${a.id}"${ref}${off ? ' disabled' : ''} aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: partyEsc(a.text) })}">
       <span>${a.id.toUpperCase()}. ${formatQuizText(a.text)}${code(a.code)}</span><kbd class="answer-key">${a.id.toUpperCase()}</kbd></button>`).join('');
   const status = out ? t('party.youOut') : view.mineWrong ? t('party.notIt') : view.mine !== null ? t('party.lockedIn') : '';
   const timer = view.conn === 'online' ? '<p class="party-clock party-qclock" data-style="clock"></p>' : '';

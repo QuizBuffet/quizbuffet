@@ -21,7 +21,7 @@
 // buildSpaShellHtml, marked <html data-shell="1">) are the one deliberate exception to
 // rule 2. They are checked by their own rule instead, not skipped: a shell must be
 // noindex, carry exactly one canonical, and that canonical must be its parent page
-// (quiz -> the domain page, mix -> the cert page; progress -> itself; party, the Quiz Party
+// (quiz -> the domain page, mix -> the cert page; progress -> itself; party, the Make it social
 // join page -> the home page), which must exist
 // and must not be a shell. A page without the marker never gets this treatment, and a
 // shell that loses its noindex is reported, so the rule for real pages is not weakened.

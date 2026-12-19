@@ -80,8 +80,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=2c5f64ba" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2c5f64ba"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a05f936c" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a05f936c"></noscript>
   <style>#app{min-height:100vh}</style>
 </head>
 <body>
@@ -104,7 +104,7 @@
 
     <section class="cs-about">
       <h2>The short version</h2>
-      <p>QuizBuffet is a free, personal study tool. There are no user accounts, no logins, and no backend database. We do not collect, sell, or share personal information. The only third-party service is Google Analytics, used to count anonymous page visits, and it stays off until you explicitly consent. The one exception is Quiz Party played online, which you start yourself and which uses a free public connection server (see below).</p>
+      <p>QuizBuffet is a free, personal study tool. There are no user accounts, no logins, and no backend database. We do not collect, sell, or share personal information. The only third-party service is Google Analytics, used to count anonymous page visits, and it stays off until you explicitly consent. The one exception is Make it social played online, which you start yourself and which uses a free public connection server (see below).</p>
     </section>
 
     <section class="cs-about">
@@ -126,13 +126,15 @@
     </section>
 
     <section class="cs-about">
-      <h2>Quiz Party (playing with friends)</h2>
-      <p>Quiz Party lets a group play the same questions together. Nothing connects until you choose how to play, and the screen says so before it does.</p>
+      <h2>Make it social (playing with friends)</h2>
+      <p>Make it social lets a group play the same questions together. Nothing connects until you choose how to play, and the screen says so before it does.</p>
       <ul>
         <li><strong>Pass the phone:</strong> everything stays on the one phone. No network is used and nothing is sent anywhere.</li>
-        <li><strong>Play online:</strong> the phones find each other through PeerJS, a free public connection server run by the open-source PeerJS project (0.peerjs.com). Like any server you connect to, it sees each phone's IP address and the room code. After that the phones talk directly to each other (WebRTC), so the other players' phones also see your IP address, and Google's public STUN server (stun.l.google.com) sees it while the connection is set up. No relay server carries the game.</li>
+        <li><strong>Network check:</strong> right after you choose Play online (or press Join), the phone checks whether this network allows phone-to-phone games, so you are told before anyone waits. It asks two free public STUN servers, Google's (stun.l.google.com) and Cloudflare's (stun.cloudflare.com), how your phone looks from the internet, and briefly opens a connection to PeerJS (below). Like any server you connect to, they see your phone's IP address. The answers stay on your phone and are thrown away at once; no address is stored or sent to us. Nothing is checked when a page just loads.</li>
+        <li><strong>Play online:</strong> the phones find each other through PeerJS, a free public connection server run by the open-source PeerJS project (0.peerjs.com). Like any server you connect to, it sees each phone's IP address and the room code. After that the phones talk directly to each other (WebRTC), so the other players' phones also see your IP address, and Google's public STUN server (stun.l.google.com) sees it while the connection is set up.</li>
+        <li><strong>Relay server (only when it is switched on):</strong> some networks (business, store, school and public Wi-Fi, and some mobile carriers) block phones from reaching each other directly. For those, we may switch on a relay (TURN) server run by Metered (metered.ca, its free Open Relay service); when it is on, the notice under Play online and Join says so. The phones still try a direct connection first. If that fails, the game passes through Metered's relay: it sees each phone's IP address and carries the game messages (question numbers, the answers tapped, scores, and nicknames). While the relay is on, the network check also fetches short connection details from Metered and briefly tests whether its relay can be reached. We do not receive or store any of this.</li>
         <li><strong>What is shared:</strong> only the nickname you type, your answers in the game, and the scores, with the other players in that room. We ask for no real name, email, or account. Your nickname is remembered in your browser so you do not have to type it again.</li>
-        <li><strong>What we measure:</strong> Google Analytics (under the consent rules above) receives only that a party started (the test, and whether it was online or pass the phone) and how many players finished it. Never nicknames, answers, or room codes. Party answers are not saved to your practice progress.</li>
+        <li><strong>What we measure:</strong> Google Analytics (under the consent rules above) receives only that a party started (the test, and whether it was online or pass the phone), how many players finished it (and, for an online game, whether it went through the relay), and the network check's result (ok, may be blocked, blocked, or not supported). Never nicknames, answers, or room codes. Party answers are not saved to your practice progress.</li>
       </ul>
     </section>
 

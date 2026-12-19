@@ -70,6 +70,9 @@ const SHELLS = () => ({
       <div id="explanation" aria-live="polite"></div>
     </main>`,
 
+  party: `
+    <main class="container"></main>`,
+
   progress: `
     <main class="container container-wide">
       <div id="progress-overview"></div>
@@ -107,6 +110,7 @@ function getPage() {
 
   if (segments.length === 0) return 'home';
   if (segments[0] === 'progress') return 'progress';
+  if (segments[0] === 'party' && segments.length === 1) return 'party';
   if (segments.length === 1) return 'cert';
   if (segments.length === 2 && segments[1] === 'mix') return 'quiz';
   if (segments.length === 2) return 'domain';
@@ -127,7 +131,9 @@ let chromeRendered = false;
 function applyRouteLang(page) {
   const slug = location.pathname.split('/').filter(Boolean)[0];
   const cert = ['cert', 'domain', 'quiz'].includes(page) ? certifications.find(c => c.slug === slug) : null;
-  const lang = cert?.lang || 'en';
+  // The Quiz Party join page takes the host test's language from its link (?lang=, see partyJoinUrl.js).
+  const partyLang = page === 'party' ? new URLSearchParams(location.search).get('lang') : null;
+  const lang = cert?.lang || (/^[a-z]{2,3}$/.test(partyLang || '') ? partyLang : 'en');
   const apply = () => {
     if (setLang(lang, cert?.country) && chromeRendered) { renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); renderPromoTab(); renderRoadmapTab(); }
   };
@@ -205,6 +211,11 @@ async function route() {
     }
     case 'quiz': {
       const { init } = await import('./pages/quiz/initQuiz.js');
+      await init();
+      break;
+    }
+    case 'party': {
+      const { init } = await import('./pages/party/join/initPartyJoin.js');
       await init();
       break;
     }

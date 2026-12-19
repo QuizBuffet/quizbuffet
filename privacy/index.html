@@ -80,8 +80,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=a9b581cb" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a9b581cb"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=2c5f64ba" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2c5f64ba"></noscript>
   <style>#app{min-height:100vh}</style>
 </head>
 <body>
@@ -104,7 +104,7 @@
 
     <section class="cs-about">
       <h2>The short version</h2>
-      <p>QuizBuffet is a free, personal study tool. There are no user accounts, no logins, and no backend database. We do not collect, sell, or share personal information. The only third-party service is Google Analytics, used to count anonymous page visits, and it stays off until you explicitly consent.</p>
+      <p>QuizBuffet is a free, personal study tool. There are no user accounts, no logins, and no backend database. We do not collect, sell, or share personal information. The only third-party service is Google Analytics, used to count anonymous page visits, and it stays off until you explicitly consent. The one exception is Quiz Party played online, which you start yourself and which uses a free public connection server (see below).</p>
     </section>
 
     <section class="cs-about">
@@ -122,6 +122,17 @@
         <li><strong>Before you consent (EEA/UK):</strong> no analytics or ad cookies are written, and no identifiers are stored. Google receives only cookieless, aggregated pings (no personal data, no cross-site identifiers).</li>
         <li><strong>If you click "Accept":</strong> Google Analytics sets its standard first-party cookies (e.g., <code>_ga</code>, <code>_ga_*</code>) to measure repeat visits. IP addresses are not stored by GA4, and nothing here is used to build remarketing or personalized-ad audiences.</li>
         <li><strong>If you click "Decline" (or do nothing):</strong> for EEA/UK visitors analytics stays off and no analytics cookies are set. Visitors elsewhere can turn analytics off at any time with the reset control below.</li>
+      </ul>
+    </section>
+
+    <section class="cs-about">
+      <h2>Quiz Party (playing with friends)</h2>
+      <p>Quiz Party lets a group play the same questions together. Nothing connects until you choose how to play, and the screen says so before it does.</p>
+      <ul>
+        <li><strong>Pass the phone:</strong> everything stays on the one phone. No network is used and nothing is sent anywhere.</li>
+        <li><strong>Play online:</strong> the phones find each other through PeerJS, a free public connection server run by the open-source PeerJS project (0.peerjs.com). Like any server you connect to, it sees each phone's IP address and the room code. After that the phones talk directly to each other (WebRTC), so the other players' phones also see your IP address, and Google's public STUN server (stun.l.google.com) sees it while the connection is set up. No relay server carries the game.</li>
+        <li><strong>What is shared:</strong> only the nickname you type, your answers in the game, and the scores, with the other players in that room. We ask for no real name, email, or account. Your nickname is remembered in your browser so you do not have to type it again.</li>
+        <li><strong>What we measure:</strong> Google Analytics (under the consent rules above) receives only that a party started (the test, and whether it was online or pass the phone) and how many players finished it. Never nicknames, answers, or room codes. Party answers are not saved to your practice progress.</li>
       </ul>
     </section>
 

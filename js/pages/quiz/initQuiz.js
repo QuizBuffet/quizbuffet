@@ -41,6 +41,13 @@ export async function init() {
     return;
   }
 
+  // ?mode=social ("Make it social") or ?mode=quiz-party: Quiz Party, the host phone runs a game.
+  if (['social', 'quiz-party'].includes(document.body.dataset.mode) && certMeta) {
+    const { initPartyHost } = await import('../party/host/initPartyHost.js');
+    await initPartyHost(certMeta, domainSlug, document.body.dataset.mode);
+    return;
+  }
+
   // quiz_start: once per browser session per cert/domain, so reloads don't inflate it.
   const startedKey = `qb_ev_start_${storageKey}`;
   try {

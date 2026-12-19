@@ -29,7 +29,7 @@ function gitDate(relPath) {
   } catch { return TODAY; }
 }
 
-// SPA route shells (build-seo's buildSpaShellHtml): the quiz, mixed-quiz and progress routes
+// SPA route shells (build-seo's buildSpaShellHtml): the quiz, mixed-quiz, progress and party routes
 // get a real file so a shared link carries the parent page's card instead of a 404. Each must
 // be noindex, canonical to its parent, use the parent's exact og:image, and stay unlisted.
 const LISTINGS = ['sitemap.xml', 'feed.xml', 'llms.txt', 'llms-full.txt']
@@ -127,6 +127,7 @@ for (const cert of certifications) {
 }
 
 auditShell('progress', 'https://quizbuffet.com/progress/', null); shellsAudited++;
+auditShell('party', 'https://quizbuffet.com/', fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')); shellsAudited++;
 
 // Roadmaps (data/roadmaps.json, scripts/build-roadmaps.mjs): every live cert sits in at least one
 // path, and the hub and every path page were generated.

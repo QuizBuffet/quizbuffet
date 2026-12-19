@@ -1353,6 +1353,20 @@ function buildProgressShellHtml() {
   });
 }
 
+// /party/: the Quiz Party join page (players type the room code or arrive from the host's QR
+// code). Per-game and noindex; its parent is the home page, so the canonical is the home page
+// and the card is the site card.
+function buildPartyShellHtml() {
+  return buildSpaShellHtml({
+    url: `${SITE}/party/`,
+    canonical: `${SITE}/`,
+    title: t('party.joinTitle', {}, 'en'),
+    desc: t('party.joinMetaDesc', {}, 'en'),
+    ogImage: `${SITE}/icons/og/site.png`,
+    ogAlt: 'QuizBuffet',
+  });
+}
+
 function buildComingSoonOgSvg(cert) {
   const bg = '#444444';
   // Several coming-soon names run long ("Electrician License (Apprentice / Journeyman /
@@ -2349,6 +2363,7 @@ for (const cert of certifications) {
     writeClean(path.join(domDir, 'quiz', 'index.html'), buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
+  if (['party', 'progress'].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeClean(path.join(dir, 'mix', 'index.html'), buildMixQuizShellHtml(cert));
@@ -2363,7 +2378,10 @@ console.log(`  ✓ ${domainGenerated} domain pages generated`);
 fs.mkdirSync(path.join(ROOT, 'progress'), { recursive: true });
 writeClean(path.join(ROOT, 'progress', 'index.html'), buildProgressShellHtml());
 shellGenerated++;
-console.log(`  ✓ ${shellGenerated} noindex SPA route shells (domain quiz, mixed quiz, progress)`);
+fs.mkdirSync(path.join(ROOT, 'party'), { recursive: true });
+writeClean(path.join(ROOT, 'party', 'index.html'), buildPartyShellHtml());
+shellGenerated++;
+console.log(`  ✓ ${shellGenerated} noindex SPA route shells (domain quiz, mixed quiz, progress, party)`);
 
 const comingSoon = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'coming-soon.json'), 'utf8'));
 let csGenerated = 0;

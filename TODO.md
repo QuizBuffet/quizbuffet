@@ -152,6 +152,8 @@ Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hu
 - `#seo-static a { color: #06c }` fails AA on dark themes on the other static pages (roadmap pages override it).
 - The promo drawer's max-height has no effect; only matters if its content grows.
 - The Security+ page requests `js/data/services/comptia-security-plus.js`, which does not exist (404 in the console).
+- Shared quiz styles under AA: `.next-btn` (white on gold, 2.58:1 in buffet dark; used by practice, Sudden Death and Quiz Party) and the `.answer-key` letters in some themes.
+- Quiz Party online play (PeerJS signaling, direct WebRTC) was tested only with an in-memory transport, because the build Mac's firewall blocks WebRTC between headless browsers. Test it on two real phones (same Wi-Fi, then mobile data) and fix what breaks.
 
 ### M4. Texas DPS permit test
 - DL-7 (rev. January 2026) still says every vehicle is inspected yearly. The bank follows HB 3297 instead (no safety inspection for non-commercial vehicles since 2025-01-01, emissions test in 18 counties, $7.50 replacement fee). When DPS revises DL-7, recheck the vehicle domain (ids 145, 149, 164, 170, 174, 176, 182, 188, 194, 197, 202, 206, 207).

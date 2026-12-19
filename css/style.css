@@ -6131,3 +6131,58 @@ body[data-mode="sudden-death"] #quiz-meta { display: flex; flex-wrap: wrap; gap:
 .sd-record { margin: 8px 0; color: var(--text); font-weight: 600; font-size: clamp(15px, 3.8vw, 17px); }
 .sd-back { text-align: center; text-decoration: none; margin-top: 8px; }
 .sd-ended { margin: 28px 0 8px; color: var(--text); font-size: clamp(17px, 4.4vw, 20px); }
+
+/* Quiz Party (js/pages/party): theme tokens only. --party-link is the theme link pulled 20% toward --text (as --sc-link and --sd-link), 4.5:1 or better in all 14 variants. The join QR code is the one fixed-colour exception: black modules on a white quiet zone, so phone cameras read it in every theme */
+.party { --party-link: color-mix(in srgb, var(--link) 80%, var(--text)); padding-bottom: 32px; }
+.party-title { margin: 8px 0 10px; color: var(--text); font-size: clamp(20px, 5.4vw, 26px); line-height: 1.3; }
+.party-title:focus { outline: none; }
+.party-sub { margin: 16px 0 6px; color: var(--text); font-size: clamp(16px, 4.2vw, 19px); }
+.party-head { margin: 4px 0 8px; color: var(--text-mid); font-size: clamp(15px, 3.8vw, 17px); }
+.party-line, .party-note { margin: 8px 0; color: var(--text-mid); font-size: clamp(15px, 3.8vw, 17px); line-height: 1.6; }
+.party-line:empty { display: none; }
+.party-line a, .party-note a, .party-hint a { color: var(--party-link); }
+.party-big { margin: 10px 0; color: var(--text); font-size: clamp(22px, 6vw, 28px); font-weight: 600; line-height: 1.3; }
+.party-result { margin: 8px 0; color: var(--text); font-size: clamp(17px, 4.4vw, 20px); font-weight: 600; line-height: 1.4; }
+.party-result:empty { display: none; }
+.party-spicy { color: var(--text); }
+.party-choice { margin: 14px 0; padding: 4px 14px 14px; border: 1px solid var(--border-mid); }
+.party-label { display: block; margin: 12px 0 4px; color: var(--text); font-size: clamp(15px, 3.8vw, 17px); }
+.party-input { box-sizing: border-box; width: 100%; max-width: 360px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); font-family: inherit; font-size: 17px; }
+.party-code-input { max-width: 160px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 24px; letter-spacing: 4px; text-transform: uppercase; }
+.party-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.party-room { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 6px 0; }
+.party-code { margin: 0; color: var(--text); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: clamp(40px, 12vw, 56px); font-weight: 700; letter-spacing: 6px; line-height: 1.1; }
+.party-qr { width: 176px; height: 176px; flex: none; }
+.party-qr svg { display: block; width: 176px; height: 176px; }
+.party-hint { margin: 10px 0; padding: 4px 12px; border: 1px solid var(--border-mid); border-left: 3px solid var(--party-link); color: var(--text); font-size: clamp(15px, 3.8vw, 17px); line-height: 1.6; }
+.party-settings { margin: 14px 0; padding: 6px 12px 10px; border: 1px solid var(--border-mid); }
+.party-settings legend { padding: 0 4px; color: var(--text); font-size: clamp(15px, 3.8vw, 17px); font-weight: 600; }
+.party-opt { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--text); font-size: clamp(15px, 3.8vw, 17px); cursor: pointer; }
+.party-opt small { color: var(--text-mid); font-size: inherit; }
+.party-opt input { width: 20px; height: 20px; margin: 0; flex: none; }
+.party-select select { min-height: 40px; padding: 4px 8px; border: 1px solid var(--border-mid); background: var(--bg); color: var(--text); font-family: inherit; font-size: 16px; }
+.party-link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; background: none; border: none; color: var(--party-link); font-family: inherit; font-size: clamp(15px, 3.8vw, 17px); text-decoration: underline; cursor: pointer; }
+.party-names { margin: 8px 0; padding-left: 0; list-style: none; }
+.party-name-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.party-x { min-width: 44px; min-height: 44px; background: none; border: 1px solid var(--border-mid); color: var(--text); font-size: 20px; cursor: pointer; }
+.party-players { margin: 0; padding-left: 0; list-style: none; border-top: 1px solid var(--border); }
+.party-player { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--text); font-size: clamp(15px, 3.8vw, 17px); }
+.party-player small { color: var(--text-mid); font-size: inherit; }
+.party-player.is-out .party-pname { text-decoration: line-through; }
+.party-pscore { font-weight: 600; font-variant-numeric: tabular-nums; }
+.party-ready { margin: 18px 0 0; color: var(--text-mid); text-align: center; font-size: clamp(17px, 4.4vw, 20px); }
+.party-count { margin: 0 0 18px; color: var(--text); text-align: center; font-size: clamp(64px, 22vw, 110px); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.party-qclock { margin: 0 0 8px; color: var(--text-mid); text-align: right; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17px; min-height: 22px; }
+.party-answers { margin-top: 10px; }
+.answer-btn.party-picked { border-color: var(--text); font-weight: 600; }
+.party-why { margin: 12px 0 0; color: var(--text); line-height: 1.6; }
+.party-rules { margin: 6px 0 12px; padding-left: 20px; color: var(--text); font-size: clamp(15px, 4.0vw, 18px); line-height: 1.6; }
+.party-rules li { margin-bottom: 6px; }
+.party-board-wrap { overflow-x: auto; margin: 8px 0 14px; }
+.party-board { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.party-board th { padding: 4px 2px; color: var(--text); font-size: clamp(12px, 3.2vw, 15px); font-weight: 600; line-height: 1.25; vertical-align: bottom; overflow-wrap: anywhere; hyphens: auto; }
+.party-board td { padding: 0; }
+.party-cell { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 48px; padding: 4px 2px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text); font-family: inherit; font-size: clamp(15px, 4.2vw, 19px); font-weight: 700; font-variant-numeric: tabular-nums; cursor: pointer; }
+button.party-cell:is(:hover, :active):not(:disabled) { background: var(--subtle); border-color: var(--text); }
+button.party-cell:disabled { cursor: default; }
+.party-cell.is-used { border-style: dashed; background: none; cursor: default; }

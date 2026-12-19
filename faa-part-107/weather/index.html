@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/faa-part-107/weather/",
       "image": "https://quizbuffet.com/icons/og/faa-part-107-weather.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-10",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Weather"
@@ -212,14 +212,6 @@
         },
         {
           "@type": "Question",
-          "name": "A remote pilot reviews a METAR that shows '3SM' in the visibility group. Under 14 CFR Part 107, what is the minimum flight visibility required to operate an sUAS, and does the observed 3 SM satisfy that requirement?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The minimum visibility is 3 statute miles; the observed 3 SM exactly meets the regulatory minimum for Part 107 sUAS operations."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "The sky condition portion of a METAR reads 'FEW015 BKN040 OVC080.' A remote pilot needs to determine the ceiling for flight planning purposes. What is the ceiling, and which sky coverage type defines it?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -232,6 +224,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "A TAF is valid for 24 hours (or 30 hours for major airports) and covers a 5-statute-mile radius around the issuing airport."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A remote pilot observes a large cumulus cloud building rapidly over the operation area during a planned afternoon sUAS flight. Understanding thunderstorm development, which statement best describes when a thunderstorm becomes most hazardous and what characteristics indicate that stage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mature stage is the most hazardous, characterized by simultaneous updrafts and downdrafts, heavy precipitation, lightning, and possible hail and wind shear."
           }
         }
       ]
@@ -276,16 +276,6 @@
         </ul>
         <p class="seo-sample-explain">In a METAR, the wind group is formatted as direction in degrees true followed by speed and units; &#39;27015KT&#39; means wind from 270 degrees (west) at 15 knots.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/129">
-        <summary>A remote pilot reviews a METAR that shows &#39;3SM&#39; in the visibility group. Under 14 CFR Part 107, what is the minimum flight visibility required to operate an sUAS, and does the observed 3 SM satisfy that requirement?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. The minimum visibility is 3 statute miles; the observed 3 SM exactly meets the regulatory minimum for Part 107 sUAS operations</li>
-            <li class="seo-sample-answer">B. Part 107 imposes no visibility minimum; the remote pilot may fly in any observed visibility as long as VLOS is maintained</li>
-            <li class="seo-sample-answer">C. The minimum visibility is 5 statute miles; 3 SM falls below this and the operation cannot proceed without a waiver</li>
-            <li class="seo-sample-answer">D. The minimum visibility is 1 statute mile; 3 SM exceeds this, so the flight is authorized under Part 107</li>
-        </ul>
-        <p class="seo-sample-explain">Under 14 CFR 107.51(c), the minimum flight visibility for sUAS operations is 3 statute miles; an observed visibility of 3 SM exactly meets this regulatory minimum.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="faa-part-107/weather/128">
         <summary>The sky condition portion of a METAR reads &#39;FEW015 BKN040 OVC080.&#39; A remote pilot needs to determine the ceiling for flight planning purposes. What is the ceiling, and which sky coverage type defines it?</summary>
         <ul class="seo-sample-answers">
@@ -306,15 +296,25 @@
         </ul>
         <p class="seo-sample-explain">A standard TAF is valid for 24 hours from the time of issuance, with some major airports issuing 30-hour TAFs; the forecast covers conditions within approximately 5 statute miles of the center of the airport.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/133">
-        <summary>A remote pilot plans an sUAS agricultural survey in a high-elevation valley during a hot summer afternoon. The field elevation is 5,500 ft MSL, the outside temperature is 38°C (100°F), and humidity is high. The pilot notices the sUAS seems sluggish during hover. What meteorological condition best explains this performance reduction?</summary>
+      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/136">
+        <summary>A remote pilot observes a large cumulus cloud building rapidly over the operation area during a planned afternoon sUAS flight. Understanding thunderstorm development, which statement best describes when a thunderstorm becomes most hazardous and what characteristics indicate that stage?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The high humidity increases air mass weight, producing more lift than expected and reducing control responsiveness</li>
-            <li class="seo-sample-answer">B. High pressure associated with clear summer days at altitude compresses rotor downwash, reducing the effective thrust of the propellers</li>
-            <li class="seo-sample-answer">C. The extreme temperature heats the motor electronics, causing a thermal shutdown that limits available power to 60% of rated capacity</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The high elevation combined with high temperature and humidity creates a high density altitude, reducing air density and degrading propeller efficiency and lift</li>
+            <li class="seo-sample-answer">A. The dissipating stage is the most hazardous because rainfall is heaviest and lightning frequency reaches its maximum during cloud breakdown</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The mature stage is the most hazardous, characterized by simultaneous updrafts and downdrafts, heavy precipitation, lightning, and possible hail and wind shear</li>
+            <li class="seo-sample-answer">C. The cumulus stage is the most hazardous because updrafts are at their strongest and the cloud is still growing vertically</li>
+            <li class="seo-sample-answer">D. All three thunderstorm stages present equal hazard to aircraft; the safest policy is to avoid all cumulonimbus clouds regardless of stage</li>
         </ul>
-        <p class="seo-sample-explain">Density altitude combines pressure altitude with temperature and humidity effects; at high elevation with high temperature and humidity, density altitude is significantly higher than field elevation, meaning the air is less dense, propellers produce less thrust for a given RPM, and the sUAS experiences degraded performance.</p>
+        <p class="seo-sample-explain">The mature stage of a thunderstorm is characterized by both updrafts and downdrafts occurring simultaneously, creating extreme turbulence; heavy precipitation including hail, maximum lightning frequency, wind shear, and potential microbursts make the mature stage the most hazardous to aircraft.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/140">
+        <summary>A remote pilot notices that early morning visibility is reduced and smoke from a nearby industrial facility lies in a flat horizontal layer at approximately 200 ft AGL rather than dispersing vertically. What atmospheric condition is responsible for this phenomenon?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A frontal passage where the leading edge of a cold front acts as a physical barrier preventing smoke from rising above 200 ft AGL</li>
+            <li class="seo-sample-answer">B. A strong surface high-pressure system producing downburst winds that physically push smoke horizontally across the terrain</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A temperature inversion, where a warm air layer aloft traps cooler, denser air near the surface and prevents upward mixing of smoke and pollutants</li>
+            <li class="seo-sample-answer">D. A thermal layer caused by intense solar heating that creates a rotor zone at 200 ft AGL, circulating smoke in a confined horizontal band</li>
+        </ul>
+        <p class="seo-sample-explain">A temperature inversion occurs when temperature increases with altitude rather than decreasing normally; the warm air aloft acts as a cap, preventing cooler surface air and smoke from rising through the inversion layer, causing pollutants to concentrate near the surface.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="faa-part-107/weather/131">
         <summary>A remote pilot approaches weather briefing and must choose between ASOS and AWOS data for a flight near a small general aviation airport. What is the primary operational distinction between an ASOS and an AWOS station?</summary>
@@ -326,15 +326,15 @@
         </ul>
         <p class="seo-sample-explain">ASOS is a National Weather Service, FAA, and DOD joint program that provides more comprehensive weather observations including precipitation identification, while AWOS is an FAA system with various levels of sensor capability; both provide automated weather data but ASOS generally has more complete sensor suites.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/137">
-        <summary>During a late afternoon sUAS mapping mission, a remote pilot observes a rapidly developing cumulonimbus cloud approximately 5 miles away. Thunder is audible. The pilot considers continuing because the cloud is currently upwind. What is the correct action under sound aeronautical decision-making?</summary>
+      <details class="seo-sample-q" data-qb-q="faa-part-107/weather/133">
+        <summary>A remote pilot plans an sUAS agricultural survey in a high-elevation valley during a hot summer afternoon. The field elevation is 5,500 ft MSL, the outside temperature is 38°C (100°F), and humidity is high. The pilot notices the sUAS seems sluggish during hover. What meteorological condition best explains this performance reduction?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Continue the mission at reduced altitude because lightning typically strikes only in the precipitation core directly beneath the cloud</li>
-            <li class="seo-sample-answer">B. Continue only if VLOS is maintained and the cloud does not visibly approach the sUAS operating area within the next 10 minutes</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Immediately terminate the flight and shelter the crew; audible thunder means the storm is within approximately 10 miles and lightning can strike well ahead of visible precipitation</li>
-            <li class="seo-sample-answer">D. Reduce flight altitude to 50 ft AGL and fly directly away from the cloud at maximum speed to increase the safe separation distance</li>
+            <li class="seo-sample-answer">A. The high humidity increases air mass weight, producing more lift than expected and reducing control responsiveness</li>
+            <li class="seo-sample-answer">B. High pressure associated with clear summer days at altitude compresses rotor downwash, reducing the effective thrust of the propellers</li>
+            <li class="seo-sample-answer">C. The extreme temperature heats the motor electronics, causing a thermal shutdown that limits available power to 60% of rated capacity</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The high elevation combined with high temperature and humidity creates a high density altitude, reducing air density and degrading propeller efficiency and lift</li>
         </ul>
-        <p class="seo-sample-explain">If thunder is audible, the storm is within approximately 10 miles; lightning can strike 10 miles or more from the cloud, well ahead of visible precipitation; the safe action is to immediately terminate the sUAS flight and shelter personnel, &#39;When thunder roars, go indoors.&#39;</p>
+        <p class="seo-sample-explain">Density altitude combines pressure altitude with temperature and humidity effects; at high elevation with high temperature and humidity, density altitude is significantly higher than field elevation, meaning the air is less dense, propellers produce less thrust for a given RPM, and the sUAS experiences degraded performance.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="faa-part-107/weather/132">
         <summary>A remote pilot reviews a surface analysis chart and notices closely spaced isobars forming a pattern labeled &#39;L.&#39; What does this pattern indicate, and how should a remote pilot interpret it for operational planning?</summary>
@@ -378,7 +378,7 @@
       </ul>
       <p><a href="/faa-part-107/">&larr; Back to Part 107 practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published Part 107 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-10">Last updated: May 10, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

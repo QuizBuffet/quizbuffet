@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -220,18 +220,18 @@
         },
         {
           "@type": "Question",
-          "name": "A router has a static route to 10.5.0.0/16 via next-hop 192.168.1.1. OSPF also learns a route to 10.5.0.0/16 via 192.168.1.2. The network to 10.5.0.0/16 fails. What happens to traffic destined for 10.5.0.0/16 and what concept does this illustrate?",
+          "name": "An ISP needs to connect to three upstream providers and exchange routing tables with each. BGP is selected. What are the two types of BGP and how are they applied in this scenario?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Traffic is dropped, the static route has a lower administrative distance (1) than OSPF (110) meaning it is preferred; the static route remains in the routing table even though the network is unreachable; the router continues sending traffic via 192.168.1.1 into the failed…"
+            "text": "Internal BGP (iBGP) is used between the ISP's routers and External BGP (eBGP) is used between the ISP and its upstream providers, eBGP sessions are established between routers in different autonomous systems (different ASNs) and are typically between directly connected routers;…"
           }
         },
         {
           "@type": "Question",
-          "name": "A network engineer wants to add a backup route to 172.16.0.0/16 that activates only when the primary OSPF route fails. OSPF has an administrative distance of 110. How should the floating static route be configured?",
+          "name": "A router's table has: 10.1.0.0/16 via OSPF (AD 110, metric 20) and 10.1.5.0/24 via OSPF (AD 110, metric 100). A packet arrives for 10.1.5.200. Which route is selected and why?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Configure the static route with administrative distance 111 or higher, a floating static route uses an AD higher than the primary dynamic routing protocol (OSPF AD 110); when OSPF is operational the OSPF route (AD 110) is installed in the routing table; the static route (AD…"
+            "text": "The 10.1.5.0/24 route is selected because it is the longest prefix match, both routes have the same AD (110) from the same protocol; when AD is equal, longest prefix match (most specific route) takes precedence over metric; 10.1.5.0/24 matches 24 bits of the destination address…"
           }
         }
       ]
@@ -282,6 +282,36 @@
         </ul>
         <p class="seo-sample-explain">The IGP vs. EGP distinction defines the primary use case, OSPF (Open Shortest Path First) uses link-state algorithms to build a topology map within one AS; EIGRP (Enhanced Interior Gateway Routing Protocol) uses a diffusing computation algorithm within one AS; BGP (Border Gateway Protocol) is the only widely deployed EGP, exchanging routing information between autonomous systems at internet scale using path attributes for policy control. This is the correct answer.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/325">
+        <summary>An ISP needs to connect to three upstream providers and exchange routing tables with each. BGP is selected. What are the two types of BGP and how are they applied in this scenario?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Internal BGP (iBGP) is used between the ISP&#39;s routers and External BGP (eBGP) is used between the ISP and its upstream providers, eBGP sessions are established between routers in different autonomous systems (different ASNs) and are typically between directly connected routers; iBGP sessions are between routers within the same AS and distribute externally learned routes throughout the organization</li>
+            <li class="seo-sample-answer">B. Active BGP (ABGP) is used for primary upstream connections and Passive BGP (PBGP) is used for backup connections, the ISP establishes active sessions to two providers and passive sessions to one; passive BGP requires no configuration on the ISP&#39;s router</li>
+            <li class="seo-sample-answer">C. Public BGP (PBGP) is used for routing to internet destinations and Private BGP is used for routing to the ISP&#39;s internal customers, the distinction is based on whether the destination is publicly or privately addressed</li>
+            <li class="seo-sample-answer">D. There is only one type of BGP, the internal vs. external distinction is a configuration option within a single protocol; iBGP and eBGP sessions are identical in operation and only differ in which ASN they announce to neighboring routers</li>
+        </ul>
+        <p class="seo-sample-explain">iBGP and eBGP are the two fundamental BGP session types, eBGP (External BGP) runs between routers in different autonomous systems (different AS numbers); the ISP establishes eBGP sessions with each of the three upstream providers exchanging full internet routing tables; iBGP (Internal BGP) distributes externally learned routes among the ISP&#39;s own internal routers; iBGP has different loop prevention rules (requiring full mesh or route reflectors) since the AS_PATH loop prevention used by eBGP doesn&#39;t apply internally. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/328">
+        <summary>A router&#39;s table has: 10.1.0.0/16 via OSPF (AD 110, metric 20) and 10.1.5.0/24 via OSPF (AD 110, metric 100). A packet arrives for 10.1.5.200. Which route is selected and why?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The 10.1.0.0/16 route is selected because it has a lower metric (20 vs. 100), when both routes are from OSPF, metric is the primary selection criterion</li>
+            <li class="seo-sample-answer">B. Neither route is selected, the router requires an exact match between the destination address and a routing table entry; 10.1.5.200 does not exactly match either 10.1.0.0/16 or 10.1.5.0/24 so the packet is dropped</li>
+            <li class="seo-sample-answer">C. The router load-balances because both routes are from OSPF, equal AD routes from the same protocol always result in load balancing regardless of prefix length or metric</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The 10.1.5.0/24 route is selected because it is the longest prefix match, both routes have the same AD (110) from the same protocol; when AD is equal, longest prefix match (most specific route) takes precedence over metric; 10.1.5.0/24 matches 24 bits of the destination address while 10.1.0.0/16 matches only 16 bits; the more specific route is always preferred</li>
+        </ul>
+        <p class="seo-sample-explain">Longest prefix match is the fundamental IP forwarding rule, when a destination matches multiple routing table entries, the entry with the longest prefix (most specific match) is always selected regardless of metric; 10.1.5.200 is within both 10.1.0.0/16 and 10.1.5.0/24 but the /24 prefix is more specific and is selected; metric is compared only within the same prefix. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/330">
+        <summary>What is the administrative distance for directly connected routes, and why are they given this value?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Directly connected routes have AD 0, they represent networks physically attached to a router interface; since the router has direct knowledge of these networks through its own hardware there is no uncertainty about the route&#39;s validity; AD 0 (the lowest possible) ensures directly connected networks are always preferred over any learned route to the same prefix</li>
+            <li class="seo-sample-answer">B. Directly connected routes have AD 1, they share the same AD as static routes because both represent manually configured paths that an administrator has explicitly chosen</li>
+            <li class="seo-sample-answer">C. Directly connected routes have AD 110 matching OSPF, OSPF is used to install directly connected routes into the routing table; the AD of 110 reflects that OSPF verifies the directly connected network is operational before adding it</li>
+            <li class="seo-sample-answer">D. Directly connected routes have AD 255, the highest possible AD indicates maximum trustworthiness because directly connected networks are so reliable they receive the highest confidence score in Cisco&#39;s AD scale</li>
+        </ul>
+        <p class="seo-sample-explain">AD 0 for directly connected routes reflects absolute certainty, the router detects the connected network directly through its interface hardware without needing to trust any external information source; AD 255 is untrusted/unreachable; AD 0 means maximally trusted; this scale ensures directly connected routes always win in any route selection comparison. This is the correct answer.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/320">
         <summary>A router has a static route to 10.5.0.0/16 via next-hop 192.168.1.1. OSPF also learns a route to 10.5.0.0/16 via 192.168.1.2. The network to 10.5.0.0/16 fails. What happens to traffic destined for 10.5.0.0/16 and what concept does this illustrate?</summary>
         <ul class="seo-sample-answers">
@@ -302,16 +332,6 @@
         </ul>
         <p class="seo-sample-explain">A floating static route uses an AD greater than the primary protocol, when OSPF is active, the OSPF route (AD 110) wins and the static route (AD 111 or higher) is not installed in the routing table; when OSPF fails and removes its route, the floating static route with AD 111 is installed as the backup; the AD must be higher than 110 for OSPF to remain primary. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/324">
-        <summary>A large enterprise network has five locations connected in a hub-and-spoke topology. Engineers must choose between OSPF and EIGRP for the internal routing protocol. OSPF uses cost (based on bandwidth) as its metric while EIGRP uses a composite metric. What key operational difference should influence this decision?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. OSPF converges faster than EIGRP in all network scenarios, OSPF&#39;s HELLO interval is always shorter than EIGRP&#39;s making it the universally preferred choice for hub-and-spoke networks where fast failover is critical</li>
-            <li class="seo-sample-answer">B. OSPF requires more memory than EIGRP for the same topology, OSPF stores a complete link-state database requiring all routers to maintain a full topology map; EIGRP uses a simpler distance-vector approach storing only neighbor routes; in a memory-constrained environment EIGRP has lower RAM requirements</li>
-            <li class="seo-sample-answer">C. OSPF and EIGRP have identical convergence behavior, the metric calculation method does not affect how quickly either protocol responds to topology changes; the enterprise should choose based solely on which protocol the network team is more familiar with</li>
-            <li class="seo-sample-answer seo-sample-correct">D. EIGRP requires Cisco hardware at all locations while OSPF is vendor-neutral, if any location uses non-Cisco equipment OSPF must be used; if all locations use Cisco equipment EIGRP is preferred because it converges faster and supports unequal-cost load balancing which OSPF does not support</li>
-        </ul>
-        <p class="seo-sample-explain">Vendor neutrality is a critical differentiator, EIGRP was Cisco-proprietary for decades (now an IETF informational RFC but still primarily Cisco-implemented); if the enterprise has multi-vendor equipment OSPF is required; EIGRP&#39;s unequal-cost load balancing (variance command) is a genuine advantage over OSPF for traffic engineering in hub-and-spoke designs. This is the correct answer.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/322">
         <summary>A company has a hub-and-spoke WAN with 50 branch offices. The network architect considers using static routes at headquarters pointing to each branch subnet. A consultant recommends against this. What specific operational challenge makes static routing impractical for this design at scale?</summary>
         <ul class="seo-sample-answers">
@@ -321,26 +341,6 @@
             <li class="seo-sample-answer">D. Static routes prevent the use of DHCP at branch offices, when static routes exist on the hub router all branch devices must use statically assigned IP addresses; DHCP is incompatible with static routing at the WAN edge</li>
         </ul>
         <p class="seo-sample-explain">Manual management burden and lack of automatic convergence are the core problems with static routing at scale, with 50 branches and potentially multiple subnets per branch the administrator must maintain potentially hundreds of static routes; any change requires manual intervention at headquarters; a failed WAN link creates a black hole that persists until an administrator removes or corrects the static route; dynamic routing automates all of this. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/325">
-        <summary>An ISP needs to connect to three upstream providers and exchange routing tables with each. BGP is selected. What are the two types of BGP and how are they applied in this scenario?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Internal BGP (iBGP) is used between the ISP&#39;s routers and External BGP (eBGP) is used between the ISP and its upstream providers, eBGP sessions are established between routers in different autonomous systems (different ASNs) and are typically between directly connected routers; iBGP sessions are between routers within the same AS and distribute externally learned routes throughout the organization</li>
-            <li class="seo-sample-answer">B. Active BGP (ABGP) is used for primary upstream connections and Passive BGP (PBGP) is used for backup connections, the ISP establishes active sessions to two providers and passive sessions to one; passive BGP requires no configuration on the ISP&#39;s router</li>
-            <li class="seo-sample-answer">C. Public BGP (PBGP) is used for routing to internet destinations and Private BGP is used for routing to the ISP&#39;s internal customers, the distinction is based on whether the destination is publicly or privately addressed</li>
-            <li class="seo-sample-answer">D. There is only one type of BGP, the internal vs. external distinction is a configuration option within a single protocol; iBGP and eBGP sessions are identical in operation and only differ in which ASN they announce to neighboring routers</li>
-        </ul>
-        <p class="seo-sample-explain">iBGP and eBGP are the two fundamental BGP session types, eBGP (External BGP) runs between routers in different autonomous systems (different AS numbers); the ISP establishes eBGP sessions with each of the three upstream providers exchanging full internet routing tables; iBGP (Internal BGP) distributes externally learned routes among the ISP&#39;s own internal routers; iBGP has different loop prevention rules (requiring full mesh or route reflectors) since the AS_PATH loop prevention used by eBGP doesn&#39;t apply internally. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/326">
-        <summary>An OSPF network has an area 0 backbone with two other areas (area 1 and area 2). All inter-area traffic must pass through area 0. A network engineer adds a direct physical link between an area 1 router and an area 2 router to reduce latency for inter-area traffic. The shortcut link does not work as expected. Why?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The shortcut link fails because OSPF requires all area links to use fiber optic connections, copper links between areas are not supported in multi-area OSPF designs</li>
-            <li class="seo-sample-answer seo-sample-correct">B. OSPF&#39;s two-layer hierarchy requires all inter-area traffic to traverse area 0, a direct area 1 to area 2 link creates a &#39;virtual backdoor&#39; that OSPF&#39;s design prevents from being used for inter-area routing; OSPF will not advertise inter-area routes through a non-backbone path because all area border routers must connect to area 0 for proper route calculation; the solution is a virtual link through area 0 or redesigning the area topology</li>
-            <li class="seo-sample-answer">C. The shortcut link fails because EIGRP must be used for direct area-to-area links, OSPF handles only backbone connections while EIGRP handles non-backbone inter-area connectivity in multi-vendor environments</li>
-            <li class="seo-sample-answer">D. The shortcut works but only for unicast traffic, multicast and broadcast traffic between area 1 and area 2 still traverses area 0; the engineer must enable OSPF multicast on the direct link for full inter-area functionality</li>
-        </ul>
-        <p class="seo-sample-explain">OSPF&#39;s backbone area requirement is a fundamental design constraint, area 0 is the backbone and all other areas must connect to it; inter-area routing always goes through area 0 because ABRs (Area Border Routers) only generate inter-area routes via the backbone; a direct area 1 to area 2 link creates an intra-area link within those areas but cannot carry inter-area summary routes because OSPF&#39;s SPF calculation does not allow non-backbone inter-area paths; this is by design to prevent routing loops. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

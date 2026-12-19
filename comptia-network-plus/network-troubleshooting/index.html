@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -220,18 +220,18 @@
         },
         {
           "@type": "Question",
-          "name": "A network engineer has identified that intermittent packet loss affects 30 users on VLAN 20. They form two competing theories: (1) a failing switch uplink port, (2) a spanning tree topology change causing brief forwarding interruptions. How does the methodology guide testing both theories and what does divide and conquer mean in this context?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "CompTIA methodology requires testing each theory independently to confirm or deny it: for Theory 1 (failing port) the engineer checks interface error counters (show interface) looking for incrementing CRC errors, input errors, or output drops on the uplink; if errors are present…"
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A help desk ticket describes: My VPN keeps disconnecting every hour. The engineer asks when it started and the user says after the IT update last Tuesday. Which methodology step does determine if anything has changed serve and how does this information narrow the investigation?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Determine if anything has changed is part of the Identify the Problem step, gathering information about recent changes is critical because most network problems correlate with recent changes; knowing the IT update happened Tuesday and the VPN disconnections started Tuesday…"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A network engineer discovers a switch port in err-disabled state. The connected device is an IP camera. What typically causes err-disabled and how is it recovered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Err-disabled is an automated protection state that Cisco switches enter when a security or operational violation is detected on a port; common triggers include: port security violation (the port received a frame from an unauthorized MAC address exceeding the configured limit),…"
           }
         }
       ]
@@ -282,16 +282,6 @@
         </ul>
         <p class="seo-sample-explain">Attenuation, crosstalk, and improper termination all cause bit errors without showing as continuity failures; a continuity tester only verifies conductors connect end-to-end; a certification tester measures the actual electrical performance parameters (insertion loss, NEXT, return loss) needed to confirm Cat5e compliance. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/733">
-        <summary>A network engineer has identified that intermittent packet loss affects 30 users on VLAN 20. They form two competing theories: (1) a failing switch uplink port, (2) a spanning tree topology change causing brief forwarding interruptions. How does the methodology guide testing both theories and what does divide and conquer mean in this context?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The engineer should implement both solutions simultaneously; fixing both the switch port and the spanning tree configuration at the same time resolves the issue faster than testing one at a time</li>
-            <li class="seo-sample-answer">B. Divide and conquer means dividing the work between two engineers; one engineer tests Theory 1 while another simultaneously tests Theory 2 and implements both fixes; the divide refers to dividing the labor not the diagnostic approach</li>
-            <li class="seo-sample-answer seo-sample-correct">C. CompTIA methodology requires testing each theory independently to confirm or deny it: for Theory 1 (failing port) the engineer checks interface error counters (show interface) looking for incrementing CRC errors, input errors, or output drops on the uplink; if errors are present and correlate with the outage timing the theory is confirmed; for Theory 2 (STP topology changes) the engineer checks show spanning-tree detail for topology change counts and timing correlation; divide and conquer means starting testing at the most likely failure layer rather than always starting at Layer 1 or Layer 7, since both theories point to Layer 2 the engineer tests there directly instead of starting from physical cable inspection; if Theory 1 is confirmed the next step is replacing the port or cable; if not confirmed a new theory is established or escalation occurs; testing one theory at a time prevents confusion about which fix resolved the problem</li>
-            <li class="seo-sample-answer">D. Both theories should be dismissed and the engineer should start fresh with a bottom-to-top OSI approach beginning with physical layer inspection of every cable connected to VLAN 20 regardless of which theories have been formed</li>
-        </ul>
-        <p class="seo-sample-explain">Testing theories individually with specific diagnostic commands and divide-and-conquer starting at the most likely OSI layer are both correct methodology applications; interface error counters and STP topology change counters are the specific evidence sources for each theory. This is the correct answer.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/735">
         <summary>A help desk ticket describes: My VPN keeps disconnecting every hour. The engineer asks when it started and the user says after the IT update last Tuesday. Which methodology step does determine if anything has changed serve and how does this information narrow the investigation?</summary>
         <ul class="seo-sample-answers">
@@ -301,6 +291,36 @@
             <li class="seo-sample-answer">D. Determine if anything has changed is a separate step that occurs after establishing a theory; the timing information gathered from the user would only be used after the engineer has independently identified a suspected cause</li>
         </ul>
         <p class="seo-sample-explain">Change correlation is one of the most powerful troubleshooting shortcuts; when problem onset correlates with a known change the investigation starts at the change rather than at an open-ended search; the methodology explicitly includes Determine if anything has changed as part of information gathering for this reason. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/740">
+        <summary>A network engineer discovers a switch port in err-disabled state. The connected device is an IP camera. What typically causes err-disabled and how is it recovered?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Err-disabled is an automated protection state that Cisco switches enter when a security or operational violation is detected on a port; common triggers include: port security violation (the port received a frame from an unauthorized MAC address exceeding the configured limit), BPDU guard violation (the port received a spanning tree BPDU on a PortFast-enabled port), a unidirectional link detection failure, or inline power (PoE) budget exceeded; recovery options include: manually clearing the err-disabled state (shutdown then no shutdown on the port interface) after identifying and resolving the root cause, without fixing the root cause the port will immediately re-enter err-disabled; configuring errdisable recovery cause and errdisable recovery interval for automatic recovery after a timeout; the show interfaces status err-disabled command shows which ports are err-disabled and show log typically shows the reason</li>
+            <li class="seo-sample-answer">B. Err-disabled is a normal operational state that all switch ports enter after 24 hours of continuous operation; the port automatically recovers after a 5-minute cooling period; no administrator action is required</li>
+            <li class="seo-sample-answer">C. Err-disabled means the connected device has been manually disabled by an administrator; the administrator who disabled the port must re-enable it; there is no way to recover an err-disabled port without administrator action on the connected device</li>
+            <li class="seo-sample-answer">D. Err-disabled is exclusive to fiber optic ports; copper ports cannot enter err-disabled state; the IP camera must be using a fiber transceiver which has an incompatible wavelength causing the err-disabled condition</li>
+        </ul>
+        <p class="seo-sample-explain">Err-disabled is triggered by specific violations and requires root cause identification before recovery; the common triggers (port security, BPDU guard, PoE budget) with specific diagnostic commands and recovery methods are the complete answer. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/742">
+        <summary>A network engineer deploys 20 IP cameras on a switch with a total PoE budget of 370W. Each camera is rated for 15.4W (802.3af Class 3). The switch also powers 8 VoIP phones at 3.84W each. After adding the 20th camera, the last two cameras do not power up. What is the cause?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The cameras are defective; PoE switches can power unlimited devices as long as each device draws less than the per-port maximum; the total PoE budget is irrelevant when individual devices are within the per-port limit</li>
+            <li class="seo-sample-answer">B. The switch spanning tree is blocking the ports connected to cameras 19 and 20; spanning tree port blocking prevents PoE delivery to those ports; disable spanning tree on those ports to restore power</li>
+            <li class="seo-sample-answer">C. The cameras use the wrong PoE standard; IP cameras require 802.3at (PoE+) but the switch only supports 802.3af; upgrade the switch to 802.3at to power all cameras simultaneously</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The PoE budget has been exceeded: cameras 20 times 15.4W equals 308W plus phones 8 times 3.84W equals 30.72W totaling 338.72W; however most PoE switches reserve the configured class wattage not the actual drawn wattage; the switch may allocate power reservations that approach the 370W total budget; with 18 cameras (277.2W) plus 8 phones (30.72W) equals 307.92W the switch is within budget; adding cameras 19 and 20 pushes the allocated power over the budget causing the switch to deny PoE to those ports to protect the power supply; the show power inline command reveals current allocation vs budget; resolution involves either reducing the number of PoE devices, adding a second PoE switch, using higher-efficiency PoE devices, or adding a PoE injector for specific devices</li>
+        </ul>
+        <p class="seo-sample-explain">PoE budget exceeded is the correct diagnosis; the math confirms the total approaches the 370W budget; PoE switches deny power to additional devices when the budget is reached rather than overloading the power supply; show power inline is the correct diagnostic command. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/733">
+        <summary>A network engineer has identified that intermittent packet loss affects 30 users on VLAN 20. They form two competing theories: (1) a failing switch uplink port, (2) a spanning tree topology change causing brief forwarding interruptions. How does the methodology guide testing both theories and what does divide and conquer mean in this context?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The engineer should implement both solutions simultaneously; fixing both the switch port and the spanning tree configuration at the same time resolves the issue faster than testing one at a time</li>
+            <li class="seo-sample-answer">B. Divide and conquer means dividing the work between two engineers; one engineer tests Theory 1 while another simultaneously tests Theory 2 and implements both fixes; the divide refers to dividing the labor not the diagnostic approach</li>
+            <li class="seo-sample-answer seo-sample-correct">C. CompTIA methodology requires testing each theory independently to confirm or deny it: for Theory 1 (failing port) the engineer checks interface error counters (show interface) looking for incrementing CRC errors, input errors, or output drops on the uplink; if errors are present and correlate with the outage timing the theory is confirmed; for Theory 2 (STP topology changes) the engineer checks show spanning-tree detail for topology change counts and timing correlation; divide and conquer means starting testing at the most likely failure layer rather than always starting at Layer 1 or Layer 7, since both theories point to Layer 2 the engineer tests there directly instead of starting from physical cable inspection; if Theory 1 is confirmed the next step is replacing the port or cable; if not confirmed a new theory is established or escalation occurs; testing one theory at a time prevents confusion about which fix resolved the problem</li>
+            <li class="seo-sample-answer">D. Both theories should be dismissed and the engineer should start fresh with a bottom-to-top OSI approach beginning with physical layer inspection of every cable connected to VLAN 20 regardless of which theories have been formed</li>
+        </ul>
+        <p class="seo-sample-explain">Testing theories individually with specific diagnostic commands and divide-and-conquer starting at the most likely OSI layer are both correct methodology applications; interface error counters and STP topology change counters are the specific evidence sources for each theory. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/737">
         <summary>A fiber optic link between two switches shows the interface as up but experiences intermittent packet loss. The transceiver receive power is -18 dBm and the minimum receiver sensitivity is -20 dBm. The TX power is +1 dBm and fiber loss budget is 3 dB. What is the optical power budget situation and what could explain the intermittent packet loss?</summary>
@@ -321,26 +341,6 @@
             <li class="seo-sample-answer seo-sample-correct">D. After confirming the theory the methodology steps are: Establish a Plan of Action, determine whether to roll back the routing change (fastest resolution) or modify the configuration to achieve the intended goal without the performance impact; identify potential effects of each option; Implement the Solution, execute the plan; Verify Full System Functionality, confirm the performance issue is resolved, check that routing behaves as expected, verify no other services were affected; Document Findings, record in the change management system the root cause (routing change caused suboptimal path selection), the symptoms and their timeline, the diagnostic steps taken, the resolution applied, and lessons learned (perhaps improve change testing procedures to catch routing impact before production); documentation ensures the organization learns from the incident</li>
         </ul>
         <p class="seo-sample-explain">Plan of action, implementation, verification, and documentation are the final four steps of CompTIA&#39;s methodology after theory confirmation; each step serves a specific purpose; documentation is explicitly mandatory throughout the process. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/738">
-        <summary>A new 10GBase-T deployment fails certification testing on multiple cable runs. The tester shows ANEXT (Alien Near-End Crosstalk) failures on bundled cables but individual cables pass when tested alone. What does this indicate and what installation practice corrections are needed?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. ANEXT failures indicate the cables are too long; shorten all cable runs to under 50 meters and ANEXT will pass; length is the only factor affecting ANEXT in Cat6A deployments</li>
-            <li class="seo-sample-answer">B. ANEXT failures are caused by incorrect cable jacket color; Cat6A cables must use a specific jacket color for 10GBase-T certification; ensure all cables in the bundle use the same jacket color to resolve ANEXT failures</li>
-            <li class="seo-sample-answer">C. ANEXT failures indicate the wrong tester was used; ANEXT is not a real certification parameter and does not affect network performance; recertify with a standard Cat6 tester that does not measure ANEXT to pass the certification</li>
-            <li class="seo-sample-answer seo-sample-correct">D. ANEXT failures on bundled cables that pass individually indicate that electromagnetic coupling between adjacent cables is exceeding the Cat6A specification; 10GBase-T is uniquely sensitive to alien crosstalk because it uses all four pairs simultaneously for bidirectional transmission at high frequencies (500 MHz for Cat6A); individual cable testing isolates each cable removing the coupling effect; when bundled together the transmissions on neighboring cables induce interference in the test cable; installation practice corrections include: maintaining proper cable separation; using individually shielded Cat6A (F/UTP or S/FTP) instead of unshielded Cat6A which relies on physical separation for ANEXT compliance; avoiding tightly cinching cable bundles with zip ties which compress cables together increasing coupling; using horizontal cable managers that space cables rather than bundling them; verifying that Cat6A cable was used consistently and not mixed with Cat6 which cannot meet ANEXT specifications; re-testing with cables separated to confirm the bundling is the cause</li>
-        </ul>
-        <p class="seo-sample-explain">Bundling-induced ANEXT failure is the exact scenario that the Cat6A standard was developed to address; the 500 MHz bandwidth requirement for 10GBase-T made ANEXT a critical specification that Cat6 cannot meet; separation and shielding are the correct remediation approaches for ANEXT failures in bundled installations. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/739">
-        <summary>A switch interface shows incrementing CRC errors and occasional runts. What do these counters indicate and what physical layer causes should be investigated?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. CRC errors indicate software corruption in the switch operating system and runts indicate that the switch is overloaded; upgrade the switch firmware and add more RAM to resolve both counters</li>
-            <li class="seo-sample-answer seo-sample-correct">B. CRC (Cyclic Redundancy Check) errors indicate frames arrived with invalid checksums, the frame data was corrupted in transit and failed the integrity check; common causes include damaged cables, dirty or oxidized connectors, EMI interference on the cable, and duplex mismatches; runts are frames smaller than the minimum Ethernet frame size (64 bytes) indicating either collisions causing truncated frames (duplex mismatch) or a malfunctioning NIC generating undersized frames; both symptoms together strongly suggest a duplex mismatch between the switch port and the connected device (one side is full-duplex, the other is half-duplex causing collisions and corrupt short frames), cable damage or excessive length, or a failing NIC; verify the duplex setting on both the switch port and connected device as the first diagnostic step</li>
-            <li class="seo-sample-answer">C. CRC errors and runts are normal on all busy switch ports; any port transmitting more than 1000 frames per minute generates CRC errors and runts as a normal byproduct of high utilization; these counters do not require investigation unless they exceed 5 percent of total frames</li>
-            <li class="seo-sample-answer">D. CRC errors indicate the cable is too long and runts indicate the cable is too short; adjust the cable length to the correct specification for the interface type to clear both counters</li>
-        </ul>
-        <p class="seo-sample-explain">CRC and runt correlation pointing to duplex mismatch is the classic interface counter diagnostic pattern; duplex mismatches create a situation where the full-duplex side transmits continuously while the half-duplex side expects collision detection pauses, generating collisions that produce truncated frames (runts) and checksum failures (CRC errors). This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

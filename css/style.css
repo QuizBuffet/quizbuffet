@@ -1426,10 +1426,23 @@ a:is(:hover, :active) { text-decoration: underline; }
 
 /* ── Nav ───────────────────────────────────────────────────────────────────── */
 #nav { position: relative; }
-.nav { background: var(--nav-gradient, var(--nav-bg)); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 0; }
-.nav-logo { color: #fff; font-size: clamp(17px, 5vw, 20px); font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.nav { background: var(--nav-gradient, var(--nav-bg)); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 8px 12px; }
+.nav-logo { color: #fff; font-size: clamp(17px, 5vw, 20px); font-weight: bold; text-decoration: none; display: flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
 .nav-logo-img { width: 28px; height: 28px; }
-.nav-menu { display: flex; gap: 8px; align-items: center; }
+/* One row on every screen: the links scroll sideways when they do not fit beside the logo.
+   The 4px padding (cancelled by the negative margin) keeps focus rings inside the scroller. */
+.nav-menu {
+  display: flex; gap: 8px; align-items: center;
+  flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; white-space: nowrap;
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain; scrollbar-width: none;
+  padding: 4px; margin: -4px;
+}
+.nav-menu::-webkit-scrollbar { display: none; }
+.nav-menu > * { flex: 0 0 auto; }
+.nav-menu.nav-more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+.nav-menu.nav-more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+.nav-menu.nav-more-l.nav-more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 .nav-menu a {
   color: var(--nav-text);
   font-size: clamp(15px, 3.8vw, 17px);
@@ -2894,7 +2907,9 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 
 /* ── Responsive ────────────────────────────────────────────────────────────── */
 @media (max-width: 559px) {
-  .nav-menu { width: 100%; justify-content: space-between; }
+  .nav { padding: 10px 12px; }
+  .nav-menu a, .nav-settings-btn { min-height: 44px; display: inline-flex; align-items: center; box-sizing: border-box; }
+  .nav-settings-btn { min-width: 44px; justify-content: center; }
 }
 @media (min-width: 560px) {
   .container { padding: 0 24px 48px; }
@@ -5563,6 +5578,8 @@ body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; backgro
 #cs-marquee { min-height: 56px; }
 #cs-marquee.is-empty { min-height: 0; }
 .container-home #home-sponsor { min-height: 46px; }
+/* Gap under the jumbotron when no "Saved on this phone" row sits between them (that row brings its own 14px). */
+#home-jumbo + #home-sponsor { margin-top: 14px; }
 .container-home #featured { min-height: 300px; }
 
 /* Home search: while a filter is typed, fold away everything between the search box and the
@@ -6582,11 +6599,9 @@ html.jb-band body[data-page="home"] .qs-dock:not(:focus-within) { opacity: 0; vi
 /* ── College (coming soon): nav "Soon" tag and the /college/ page (scripts/build-college.mjs) ── */
 .nav-soon { display: inline-block; margin-left: 5px; padding: 0 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.6em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; vertical-align: 0.2em; }
 @media (max-width: 419px) {
-  .nav-menu { gap: 3px; }
-  .nav-menu a { padding: 5px 7px; font-size: 14px; }
-  .nav-soon { margin-left: 3px; padding: 0 3px; }
+  .nav-menu { gap: 6px; }
+  .nav-menu a { padding: 5px 11px; }
 }
-@media (max-width: 349px) { .nav-soon { display: none; } }
 #seo-static .col-grid { list-style: none; margin: 8px 0 28px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 .col-card { box-sizing: border-box; padding: 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border-mid); color: var(--text); scroll-margin-top: 16px; }
 #seo-static .col-name { margin: 0 0 4px; font-size: 1.2rem; color: var(--text); }

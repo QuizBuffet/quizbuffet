@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -266,9 +266,9 @@
         <summary>What is the shared responsibility model in cloud computing and why is it a critical security concept?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The shared responsibility model means the cloud provider is responsible for all security, customers have no security obligations</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The shared responsibility model divides security responsibilities between the cloud provider and the customer: the provider is always responsible for the physical infrastructure, hypervisor, and core cloud services; the customer is always responsible for their data, access management, and application security. The exact division of middle-layer responsibilities (OS patching, network configuration, encryption) varies by service model (IaaS, PaaS, SaaS), misunderstanding this division creates security gaps</li>
+            <li class="seo-sample-answer">B. The shared responsibility model is a legal concept only, it has no operational security implications</li>
             <li class="seo-sample-answer">C. The shared responsibility model only applies to public cloud, private cloud has no shared responsibilities</li>
-            <li class="seo-sample-answer">D. The shared responsibility model is a legal concept only, it has no operational security implications</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The shared responsibility model divides security responsibilities between the cloud provider and the customer: the provider is always responsible for the physical infrastructure, hypervisor, and core cloud services; the customer is always responsible for their data, access management, and application security. The exact division of middle-layer responsibilities (OS patching, network configuration, encryption) varies by service model (IaaS, PaaS, SaaS), misunderstanding this division creates security gaps</li>
         </ul>
         <p class="seo-sample-explain">The shared responsibility model defines exactly who secures what, customer and provider responsibilities are clearly delineated and vary by service model. This is the correct answer.</p>
       </details>
@@ -276,9 +276,9 @@
         <summary>What is a hybrid cloud architecture and what unique security challenges does it introduce?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A hybrid cloud combines public and private networks in an office building, it has no special security implications</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A hybrid cloud combines on-premises infrastructure with public cloud services, connected through VPN or private network links. Unique security challenges: maintaining consistent security policies across two environments with different control planes; identity federation across on-premises Active Directory and cloud IAM; data classification governance determining what data can reside in each environment; network security at the hybrid connection boundary; and visibility, security monitoring must span both environments with unified threat detection</li>
+            <li class="seo-sample-answer">B. Hybrid cloud is identical to multi-cloud, both terms describe the same architecture</li>
             <li class="seo-sample-answer">C. Hybrid cloud eliminates security concerns by combining the strengths of both environments</li>
-            <li class="seo-sample-answer">D. Hybrid cloud is identical to multi-cloud, both terms describe the same architecture</li>
+            <li class="seo-sample-answer seo-sample-correct">D. A hybrid cloud combines on-premises infrastructure with public cloud services, connected through VPN or private network links. Unique security challenges: maintaining consistent security policies across two environments with different control planes; identity federation across on-premises Active Directory and cloud IAM; data classification governance determining what data can reside in each environment; network security at the hybrid connection boundary; and visibility, security monitoring must span both environments with unified threat detection</li>
         </ul>
         <p class="seo-sample-explain">Hybrid environments require managing security across two different control planes, identity systems, and monitoring frameworks, creating unique complexity. This is the correct answer.</p>
       </details>
@@ -305,53 +305,55 @@
       <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/620">
         <summary>A security team scans a Terraform repository and discovers: database passwords hardcoded in variables, S3 buckets configured as public, and security groups allowing 0.0.0.0/0 on port 22. These configurations have been deploying to production for 6 months. What security failures does this represent?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. IaC repositories are development artifacts, production security is unaffected by repository configurations</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Multiple security failures: (1) Secrets in IaC, database passwords hardcoded in Terraform variables are exposed to anyone with repository access; stored in version control history even after removal; this is a critical credential exposure; (2) Public S3 buckets, misconfigured as public exposes data to the internet; deployed at scale by IaC, this affects all environments where the template was applied; (3) SSH open to 0.0.0.0/0, security groups allowing global SSH access expose all EC2 instances to internet-based brute force and exploitation. The 6-month deployment window means: all these misconfigurations are in every environment deployed from this template; credentials have been exposed; data may have been accessed; and internet-accessible SSH may have been exploited. Root cause: absence of IaC security scanning (tfsec, Checkov) in the CI/CD pipeline and no code review enforcing security standards</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Multiple security failures: (1) Secrets in IaC, database passwords hardcoded in Terraform variables are exposed to anyone with repository access; stored in version control history even after removal; this is a critical credential exposure; (2) Public S3 buckets, misconfigured as public exposes data to the internet; deployed at scale by IaC, this affects all environments where the template was applied; (3) SSH open to 0.0.0.0/0, security groups allowing global SSH access expose all EC2 instances to internet-based brute force and exploitation. The 6-month deployment window means: all these misconfigurations are in every environment deployed from this template; credentials have been exposed; data may have been accessed; and internet-accessible SSH may have been exploited. Root cause: absence of IaC security scanning (tfsec, Checkov) in the CI/CD pipeline and no code review enforcing security standards</li>
+            <li class="seo-sample-answer">B. IaC repositories are development artifacts, production security is unaffected by repository configurations</li>
             <li class="seo-sample-answer">C. These are minor configuration issues, no remediation is needed</li>
             <li class="seo-sample-answer">D. IaC security scanning is unnecessary, manual code review catches all configuration issues</li>
         </ul>
         <p class="seo-sample-explain">All three findings are critical security misconfigurations that have been actively deployed to production, each requires immediate remediation and a retrospective review. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/1862">
-        <summary>A healthcare organization classifies data into four tiers. Protected Health Information (PHI) is Restricted; employee HR records are Confidential; internal policies are Internal; and the organization&#39;s public website content is Public. A security team discovers an employee downloaded a file containing a mix of PHI and public policy text into a single document. How should this compound document be classified and why?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The document should be classified based on an average of its content classifications, mixed documents receive an intermediate classification</li>
-            <li class="seo-sample-answer">B. The document should retain the Public classification for its public portions only, the PHI content can be reclassified separately after redaction</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The compound document must be classified at the highest classification level of any of its components. Restricted, because the entire document must be handled according to the most sensitive data it contains. Mixing PHI with lower-classification content does not reduce the PHI&#39;s sensitivity; the whole document now carries PHI exposure risk and must be treated as Restricted. Best practice is to prevent mixing of classification tiers in a single document and to separate PHI into properly controlled repositories rather than combining it with lower-classification content</li>
-            <li class="seo-sample-answer">D. The document should be classified as Confidential because it contains both PHI and policy content and the average of Restricted and Internal equals Confidential</li>
-        </ul>
-        <p class="seo-sample-explain">Documents containing mixed classification levels must be classified at the highest level present, because any exposure of the document exposes all of its content including the most sensitive. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/1866">
-        <summary>An organization is choosing between three data-at-rest encryption approaches for a sensitive database: (1) full-disk encryption on the host server, (2) database transparent data encryption (TDE), and (3) application-layer column-level encryption. Which approach provides the strongest protection against a privileged database administrator who has full DBA credentials?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Full-disk encryption provides the strongest protection because it encrypts all data on the server including database files</li>
-            <li class="seo-sample-answer">B. Database TDE provides the strongest protection because it encrypts the database at the engine level, preventing OS-level access</li>
-            <li class="seo-sample-answer">C. All three approaches provide equivalent protection against a privileged DBA because DBA credentials grant access to all data in all encryption models</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Application-layer column-level encryption provides the strongest protection against a privileged DBA because encryption and decryption occur in the application layer before data reaches the database engine. A DBA querying the database sees only ciphertext in the encrypted columns, the decryption keys are held by the application, not the database. Full-disk encryption and TDE both decrypt data transparently for any process or user with OS or database credentials, a DBA with full credentials bypasses both. Column-level application encryption separates the key management authority from the database administration role, providing true defense against insider threat from DBAs</li>
-        </ul>
-        <p class="seo-sample-explain">Application-layer column encryption is the only approach where a privileged DBA with full database credentials still sees only ciphertext for encrypted columns, because key authority is separated from database administration. This is the correct answer.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/613">
         <summary>An organization uses AWS EC2 (IaaS). A security breach occurs, an attacker exploited an unpatched OS vulnerability on the EC2 instance and accessed customer data stored in an unencrypted EBS volume. Which party failed in their shared responsibility and what specifically was each party&#39;s obligation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS is responsible for all EC2 security, the breach is AWS&#39;s liability</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Responsibility analysis: AWS fulfilled its obligations, the EC2 hypervisor, physical infrastructure, and underlying hardware were secure; AWS provided the patched OS images and encryption capabilities. Customer failed in two areas: (1) OS patching, in IaaS (EC2), the customer is responsible for patching the guest OS; AWS provides the virtualization layer but the customer manages what runs inside the VM, including OS updates; (2) Data encryption, the customer chose unencrypted EBS storage; AWS provides encryption capabilities (EBS encryption at rest) but enabling encryption is a customer configuration responsibility. The breach is the customer&#39;s security failure, they did not patch their OS and did not enable available encryption features. AWS is not liable for customer configuration failures within the customer&#39;s shared responsibility domain</li>
+            <li class="seo-sample-answer">B. AWS is responsible for OS patching in EC2, customers only manage applications in IaaS</li>
             <li class="seo-sample-answer">C. Both parties share equal blame, the responsibility matrix means 50/50 liability</li>
-            <li class="seo-sample-answer">D. AWS is responsible for OS patching in EC2, customers only manage applications in IaaS</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Responsibility analysis: AWS fulfilled its obligations, the EC2 hypervisor, physical infrastructure, and underlying hardware were secure; AWS provided the patched OS images and encryption capabilities. Customer failed in two areas: (1) OS patching, in IaaS (EC2), the customer is responsible for patching the guest OS; AWS provides the virtualization layer but the customer manages what runs inside the VM, including OS updates; (2) Data encryption, the customer chose unencrypted EBS storage; AWS provides encryption capabilities (EBS encryption at rest) but enabling encryption is a customer configuration responsibility. The breach is the customer&#39;s security failure, they did not patch their OS and did not enable available encryption features. AWS is not liable for customer configuration failures within the customer&#39;s shared responsibility domain</li>
         </ul>
         <p class="seo-sample-explain">IaaS customers own the OS and everything above, patching and encryption configuration are definitively customer responsibilities in EC2. This is the correct answer.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/614">
+        <summary>A security architect must determine whether an organization should use IaaS, PaaS, or SaaS for a new application, considering their security team&#39;s capacity and expertise. How do the security responsibility requirements differ across these service models?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. IaaS, PaaS, and SaaS have identical security requirements, the service model does not affect security responsibility</li>
+            <li class="seo-sample-answer">B. SaaS eliminates all security concerns, choose SaaS for any security-sensitive application</li>
+            <li class="seo-sample-answer">C. IaaS always provides better security than SaaS, customer-managed infrastructure is inherently more secure</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Security responsibility comparison by service model: IaaS (e.g., EC2, Azure VMs), highest customer responsibility: customer manages OS, middleware, runtime, application, and data security; requires deepest cloud security expertise; most control but most responsibility. PaaS (e.g., AWS Elastic Beanstalk, Azure App Service), medium customer responsibility: provider manages OS and runtime; customer manages application code, data, and access; less infrastructure expertise needed. SaaS (e.g., Salesforce, Office 365), lowest customer responsibility: provider manages everything except access management, data governance, and configuration. Decision framework: limited security team capacity/expertise → SaaS or PaaS reduces security overhead; need for maximum control over security configuration → IaaS; regulatory requirements for specific encryption/isolation → IaaS or PaaS; and the organization must honestly assess their ability to fulfill responsibilities at each model level</li>
+        </ul>
+        <p class="seo-sample-explain">The responsibility gradient from IaaS (maximum customer responsibility) to SaaS (minimum customer responsibility) should directly inform architecture decisions based on team capacity and expertise. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/621">
+        <summary>An organization implements &#39;infrastructure drift detection&#39;, continuously comparing deployed infrastructure state against IaC templates and alerting on differences. A security engineer detects that a production security group has been manually widened (0.0.0.0/0 added to a previously restricted group). What does this drift indicate and why is its detection security-critical?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Infrastructure drift is a normal operational occurrence, administrators frequently update configurations outside IaC</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Infrastructure drift in security groups indicates either: (1) Unauthorized change, an attacker who gained cloud console access modified security groups to open access for their own use or to establish persistence; (2) Unauthorized admin action, an administrator bypassed change management to quickly &#39;fix&#39; something, creating a security gap without review; (3) Account compromise, cloud credentials compromised and used to modify security groups to enable subsequent access. Why detection is security-critical: manual changes to IaC-managed infrastructure circumvent the security review process embedded in the CI/CD pipeline; widening a security group to 0.0.0.0/0 could be an attacker establishing a backdoor after initial compromise; drift in security-sensitive resources (security groups, IAM policies, encryption settings) is a high-priority security indicator. Response: immediately revert the unauthorized change (redeploy from IaC); investigate who made the change (CloudTrail); assess whether the change enabled any unauthorized access during the drift window</li>
+            <li class="seo-sample-answer">C. The drift should be accepted and the IaC template updated to match, deployed state is the authoritative configuration</li>
+            <li class="seo-sample-answer">D. Drift detection is a compliance tool only, it has no operational security significance</li>
+        </ul>
+        <p class="seo-sample-explain">Security group drift is a high-priority security indicator, the widening could indicate attacker backdoor establishment requiring immediate investigation. This is the correct answer.</p>
+      </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
-          <li><strong>CIA Triad:</strong> Confidentiality, integrity, and availability: the three core security goals</li>
-          <li><strong>Gap Analysis:</strong> Comparing current security controls with a target standard to find what is missing</li>
           <li><strong>Technical Controls:</strong> Security measures carried out by technology, such as firewalls and encryption</li>
+          <li><strong>Shared Responsibility Model:</strong> The cloud provider secures the platform; the customer secures data and access</li>
           <li><strong>SASE:</strong> Secure Access Service Edge: networking and security delivered from the cloud</li>
-          <li><strong>SOAR:</strong> Automates response playbooks across security tools</li>
-          <li><strong>Security Governance:</strong> Policies, standards, procedures, and the boards and committees that oversee them</li>
-          <li><strong>Third-party Risk Assessment:</strong> Checking a vendor security before and during a contract</li>
-          <li><strong>Security Awareness Training:</strong> Teaching staff to spot phishing and follow policy, often with simulated phishing</li>
+          <li><strong>CIA Triad:</strong> Confidentiality, integrity, and availability: the three core security goals</li>
+          <li><strong>Symmetric Encryption:</strong> One shared secret key both encrypts and decrypts, such as AES</li>
+          <li><strong>Segmentation:</strong> Dividing a network into zones so a breach in one cannot spread easily</li>
+          <li><strong>Infrastructure as Code:</strong> Defining servers and networks in versioned files for consistent, repeatable builds</li>
+          <li><strong>AAA:</strong> Authentication, authorization, and accounting of user and system access</li>
+          <li><strong>Gap Analysis:</strong> Comparing current security controls with a target standard to find what is missing</li>
+          <li><strong>Public Key Infrastructure:</strong> Certificate authorities, certificates, and keys that bind identities to public keys</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>

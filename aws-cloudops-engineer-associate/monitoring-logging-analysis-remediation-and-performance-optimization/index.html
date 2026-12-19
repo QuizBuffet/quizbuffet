@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/",
       "image": "https://quizbuffet.com/icons/og/aws-cloudops-engineer-associate-monitoring-logging-analysis-remediation-and-performance-optimization.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Monitoring, Logging, Analysis, Remediation, and Performance Optimization"
@@ -204,14 +204,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A CloudOps engineer must collect application latency metrics from an EC2-hosted service and retain API activity history for incident investigations. Which combination should the engineer configure?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Amazon CloudWatch metrics for latency and AWS CloudTrail trails for API activity."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A workload owner needs a dashboard that combines Lambda error metrics, ALB target response times, and RDS CPU metrics. Which service should be the primary visualization layer?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -220,18 +212,26 @@
         },
         {
           "@type": "Question",
-          "name": "A team needs centralized visibility into container metrics from ECS tasks and Kubernetes-style metrics from EKS workloads. Which service pairing should be prioritized?",
+          "name": "The operations team wants process-level metrics from EC2 instances for troubleshooting. Which CloudWatch agent feature supports this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Amazon CloudWatch Container Insights and Amazon Managed Service for Prometheus."
+            "text": "Procstat plugin configuration."
           }
         },
         {
           "@type": "Question",
-          "name": "A regulated application must retain a record of IAM API calls across all Regions. Which configuration is most appropriate?",
+          "name": "A CloudOps engineer must collect application latency metrics from an EC2-hosted service and retain API activity history for incident investigations. Which combination should the engineer configure?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Create a multi-Region AWS CloudTrail trail and store the logs in an S3 bucket."
+            "text": "Amazon CloudWatch metrics for latency and AWS CloudTrail trails for API activity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "An application emits custom business metrics from EC2. The operations team wants the metrics available for alarms and dashboards. Which API should the application use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PutMetricData to publish custom metrics to Amazon CloudWatch."
           }
         }
       ]
@@ -262,6 +262,26 @@
       <p><strong>110 exam-style questions</strong> covering <strong>22% of the SOA-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-cloudops-engineer-associate/">AWS Certified CloudOps Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/4">
+        <summary>A workload owner needs a dashboard that combines Lambda error metrics, ALB target response times, and RDS CPU metrics. Which service should be the primary visualization layer?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">D. Amazon CloudWatch dashboards</li>
+            <li class="seo-sample-answer">A. AWS CloudTrail event history</li>
+            <li class="seo-sample-answer">B. AWS Cost Explorer reports</li>
+            <li class="seo-sample-answer">C. AWS Systems Manager Patch Manager</li>
+        </ul>
+        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Amazon CloudWatch dashboards, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/15">
+        <summary>The operations team wants process-level metrics from EC2 instances for troubleshooting. Which CloudWatch agent feature supports this?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">C. Procstat plugin configuration</li>
+            <li class="seo-sample-answer">A. CloudTrail Insights event detection</li>
+            <li class="seo-sample-answer">B. S3 Lifecycle transition rules</li>
+            <li class="seo-sample-answer">D. Route 53 weighted routing</li>
+        </ul>
+        <p class="seo-sample-explain">CloudWatch agent is best addressed by procstat plugin configuration, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/1">
         <summary>A CloudOps engineer must collect application latency metrics from an EC2-hosted service and retain API activity history for incident investigations. Which combination should the engineer configure?</summary>
         <ul class="seo-sample-answers">
@@ -272,15 +292,25 @@
         </ul>
         <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Amazon CloudWatch metrics for latency and AWS CloudTrail trails for API activity, because it matches the operational requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/4">
-        <summary>A workload owner needs a dashboard that combines Lambda error metrics, ALB target response times, and RDS CPU metrics. Which service should be the primary visualization layer?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/7">
+        <summary>An application emits custom business metrics from EC2. The operations team wants the metrics available for alarms and dashboards. Which API should the application use?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. Amazon CloudWatch dashboards</li>
-            <li class="seo-sample-answer">A. AWS CloudTrail event history</li>
-            <li class="seo-sample-answer">B. AWS Cost Explorer reports</li>
-            <li class="seo-sample-answer">C. AWS Systems Manager Patch Manager</li>
+            <li class="seo-sample-answer seo-sample-correct">C. PutMetricData to publish custom metrics to Amazon CloudWatch</li>
+            <li class="seo-sample-answer">A. PutObject to write metrics to an S3 bucket only</li>
+            <li class="seo-sample-answer">B. StartLogging to create a CloudTrail trail for the application metrics</li>
+            <li class="seo-sample-answer">D. CreateSnapshot to capture the metrics from the EBS volume</li>
         </ul>
-        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Amazon CloudWatch dashboards, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by PutMetricData to publish custom metrics to Amazon CloudWatch, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/8">
+        <summary>A platform team needs Prometheus-compatible metrics for EKS workloads without managing Prometheus servers. Which service should be selected?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">D. Amazon Managed Service for Prometheus</li>
+            <li class="seo-sample-answer">A. AWS Config advanced queries</li>
+            <li class="seo-sample-answer">B. Amazon S3 Inventory</li>
+            <li class="seo-sample-answer">C. AWS Backup Audit Manager</li>
+        </ul>
+        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Amazon Managed Service for Prometheus, because it matches the operational requirement in the scenario. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/2">
         <summary>A team needs centralized visibility into container metrics from ECS tasks and Kubernetes-style metrics from EKS workloads. Which service pairing should be prioritized?</summary>
@@ -302,16 +332,6 @@
         </ul>
         <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Create a multi-Region AWS CloudTrail trail and store the logs in an S3 bucket, because it matches the operational requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/8">
-        <summary>A platform team needs Prometheus-compatible metrics for EKS workloads without managing Prometheus servers. Which service should be selected?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. Amazon Managed Service for Prometheus</li>
-            <li class="seo-sample-answer">A. AWS Config advanced queries</li>
-            <li class="seo-sample-answer">B. Amazon S3 Inventory</li>
-            <li class="seo-sample-answer">C. AWS Backup Audit Manager</li>
-        </ul>
-        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Amazon Managed Service for Prometheus, because it matches the operational requirement in the scenario. This is the correct answer.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/3">
         <summary>An operations team wants to detect unauthorized changes to security groups and also monitor CPUUtilization for EC2 instances. Which approach meets both needs?</summary>
         <ul class="seo-sample-answers">
@@ -321,26 +341,6 @@
             <li class="seo-sample-answer">D. Use Amazon VPC Flow Logs for security group API events and Amazon CloudFront logs for CPUUtilization</li>
         </ul>
         <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by Use AWS CloudTrail for security group API events and Amazon CloudWatch metrics for CPUUtilization, because it matches the operational requirement in the scenario. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/6">
-        <summary>A CloudOps engineer needs to query historical CloudTrail events for troubleshooting access changes without building a custom query platform. What should the engineer use?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. AWS CloudTrail Lake</li>
-            <li class="seo-sample-answer">A. Amazon EFS lifecycle management</li>
-            <li class="seo-sample-answer">C. EC2 detailed monitoring</li>
-            <li class="seo-sample-answer">D. Amazon CloudFront standard logs</li>
-        </ul>
-        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by AWS CloudTrail Lake, because it matches the operational requirement in the scenario. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/7">
-        <summary>An application emits custom business metrics from EC2. The operations team wants the metrics available for alarms and dashboards. Which API should the application use?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. PutMetricData to publish custom metrics to Amazon CloudWatch</li>
-            <li class="seo-sample-answer">A. PutObject to write metrics to an S3 bucket only</li>
-            <li class="seo-sample-answer">B. StartLogging to create a CloudTrail trail for the application metrics</li>
-            <li class="seo-sample-answer">D. CreateSnapshot to capture the metrics from the EBS volume</li>
-        </ul>
-        <p class="seo-sample-explain">CloudWatch and CloudTrail configuration is best addressed by PutMetricData to publish custom metrics to Amazon CloudWatch, because it matches the operational requirement in the scenario. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -370,7 +370,7 @@
       </ul>
       <p><a href="/aws-cloudops-engineer-associate/">&larr; Back to SOA-C03 practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published SOA-C03 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

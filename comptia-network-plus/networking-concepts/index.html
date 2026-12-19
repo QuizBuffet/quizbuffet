@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -312,6 +312,26 @@
         </ul>
         <p class="seo-sample-explain">Attenuation is the loss of signal strength over distance. Cat5e/Cat6 copper Ethernet is rated to a maximum of 100 meters; a 130-meter run exceeds this limit, causing the signal to degrade below the threshold needed for reliable bit interpretation at Layer 1. This is the correct answer.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/22">
+        <summary>A user is transferring a large 10 GB file over a network using a protocol that supports session checkpointing. The transfer fails at 7 GB due to a network interruption. After the connection is restored, the transfer resumes from the 7 GB checkpoint rather than restarting from the beginning. Which OSI layer feature enables this behavior?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Layer 4 TCP acknowledgment numbers, TCP tracks exactly which bytes have been received and resumes transmission from the last acknowledged byte after reconnection</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Layer 5 Session layer checkpointing, the Session layer inserts synchronization points into the data stream; when a session is interrupted and re-established, communication can resume from the last checkpoint rather than restarting the entire transfer</li>
+            <li class="seo-sample-answer">C. Layer 3 packet fragmentation and reassembly, the Network layer tracks all fragments and only retransmits missing fragments after the connection is restored</li>
+            <li class="seo-sample-answer">D. Layer 2 CRC error detection, the Data Link layer detects the exact point where data corruption occurred and requests only the corrupted frames to be retransmitted</li>
+        </ul>
+        <p class="seo-sample-explain">The Session layer (Layer 5) provides synchronization through checkpoint insertion, these checkpoints mark positions in the data stream so that if a session is interrupted and later re-established, the transfer can resume from the last successfully acknowledged checkpoint rather than retransmitting all data from the beginning. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/23">
+        <summary>A network engineer is analyzing why a remote desktop session (RDP) disconnects after exactly 30 minutes of idle time, even though the underlying TCP connection and IP routing remain fully functional. At which OSI layer is this behavior configured, and what is the mechanism responsible?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Layer 1, the physical switch port is configured with a 30-minute power timeout that disables the port during idle periods</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Layer 5, the session idle timeout is a Session layer parameter that terminates the application dialogue after a defined period of inactivity; the TCP connection (Layer 4) and IP routing (Layer 3) remain intact, but the Session layer ends the logical session between the client and server applications</li>
+            <li class="seo-sample-answer">C. Layer 4, the TCP keepalive timer is set to 30 minutes and terminates the connection when no keepalive response is received within that window</li>
+            <li class="seo-sample-answer">D. Layer 3, a router ACL is configured to drop all packets from idle connections after 30 minutes to conserve routing table resources</li>
+        </ul>
+        <p class="seo-sample-explain">Session idle timeouts operate at Layer 5 (Session), they define how long an application dialogue can remain inactive before the session is terminated; the RDP server&#39;s session timeout policy ends the logical session between client and server applications while the underlying TCP connection (Layer 4) and IP routing (Layer 3) remain fully operational. This is the correct answer.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/3">
         <summary>A user reports they can reach a web server at 203.0.113.50 by typing the IP address directly in their browser, but navigating to www.company.com fails with a &#39;server not found&#39; error. Using the OSI model, which layers are involved in diagnosing this issue and what is the most likely root cause?</summary>
         <ul class="seo-sample-answers">
@@ -321,26 +341,6 @@
             <li class="seo-sample-answer">D. Only Layer 2 is involved, the MAC address table on the local switch is corrupt and only allows traffic to known IP addresses</li>
         </ul>
         <p class="seo-sample-explain">This scenario requires OSI analysis across multiple layers: Layer 3 (Network) is confirmed functional because the direct IP address routes correctly to the server; Layer 7 (Application) is where DNS operates, the failure to resolve www.company.com to an IP address is a DNS service failure at the Application layer. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/7">
-        <summary>Which of the following devices operates exclusively at Layer 1 of the OSI model?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A managed switch, which reads MAC addresses to make intelligent forwarding decisions</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A hub, which simply repeats electrical signals out of all ports without any awareness of MAC addresses, IP addresses, or logical structure</li>
-            <li class="seo-sample-answer">C. A router, which forwards packets between networks using logical IP addresses</li>
-            <li class="seo-sample-answer">D. A firewall, which inspects traffic up to Layer 7 to make allow or deny decisions</li>
-        </ul>
-        <p class="seo-sample-explain">A hub operates exclusively at Layer 1 (Physical), it has no awareness of MAC addresses, IP addresses, or any logical structure; it simply receives an electrical signal on one port and repeats it out of all other ports, functioning as a multiport repeater. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/8">
-        <summary>A network engineer is upgrading a wiring closet by replacing a hub with a managed switch. Beyond the obvious performance improvement, which statement best describes how this change affects the OSI layer at which the device operates and the resulting network behavior?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Both the hub and the switch operate at Layer 1, so replacing one with the other provides no change in OSI layer behavior, only raw throughput speed improves</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The hub operates at Layer 1 and broadcasts all signals to every port creating a shared collision domain; the managed switch operates at Layer 2 and uses MAC address learning to create individual collision domains per port, segmenting traffic and improving security and performance simultaneously</li>
-            <li class="seo-sample-answer">C. The switch operates at Layer 3, so replacing the hub introduces routing capabilities between all devices connected to the switch without any additional configuration</li>
-            <li class="seo-sample-answer">D. Replacing a hub with a switch changes the broadcast domain, devices that were previously in the same broadcast domain are now isolated into separate broadcast domains automatically</li>
-        </ul>
-        <p class="seo-sample-explain">The hub operates at Layer 1 and retransmits all signals to all ports, creating a single collision domain shared by all connected devices; the managed switch operates at Layer 2, learns MAC addresses, and forwards frames only to the destination port, creating individual collision domains per port while all ports remain in the same broadcast domain unless VLANs are configured. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

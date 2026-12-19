@@ -5,6 +5,7 @@ import { getColorTheme, applyColorTheme } from '../../utils/applyColorTheme.js';
 import { getSoundEnabled, toggleSound } from '../../utils/soundPref.js';
 import { getCursor, setCursor, CURSORS } from '../../utils/cursorPref.js';
 import { t } from '../../i18n/t.js';
+import { bindNavScroll } from './bindNavScroll.js';
 
 function getNavStats() {
   const totalDomains = certifications.reduce((sum, c) => sum + c.domains.length, 0);
@@ -113,6 +114,8 @@ export function renderNav(active) {
       </div>
       ${rightLabel}
     </div>`;
+
+  bindNavScroll(el.querySelector('.nav-menu'));
 
   // ── Settings dropdown toggle ──────────────────────────────────────────────
   const settingsBtn      = document.getElementById('settings-btn');

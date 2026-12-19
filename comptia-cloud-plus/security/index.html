@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -267,9 +267,9 @@
         <summary>What does scanning scope define in a cloud vulnerability management program?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The speed at which vulnerability scans must complete</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The boundaries of what is included in vulnerability scans, which cloud resources, networks, applications, and environments are assessed for vulnerabilities</li>
+            <li class="seo-sample-answer">B. The frequency at which vulnerability reports are shared with management</li>
             <li class="seo-sample-answer">C. The number of security engineers required to review scan results</li>
-            <li class="seo-sample-answer">D. The frequency at which vulnerability reports are shared with management</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The boundaries of what is included in vulnerability scans, which cloud resources, networks, applications, and environments are assessed for vulnerabilities</li>
         </ul>
         <p class="seo-sample-explain">Scanning scope establishes the boundaries of vulnerability assessment, which assets, environments, IP ranges, applications, and cloud services are included or excluded from scans. Without defined scope, critical assets may be missed or scans may violate boundaries. This is the correct answer.</p>
       </details>
@@ -277,9 +277,9 @@
         <summary>What does vulnerability identification involve in a cloud security program?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Physically inspecting cloud hardware for defects</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Discovering and cataloging security weaknesses in cloud resources, including misconfigured services, unpatched software, weak credentials, and insecure network configurations, through automated scanning, manual review, and threat intelligence</li>
+            <li class="seo-sample-answer">B. Determining the monthly cost of each cloud service</li>
             <li class="seo-sample-answer">C. Identifying which engineers are responsible for each cloud resource</li>
-            <li class="seo-sample-answer">D. Determining the monthly cost of each cloud service</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Discovering and cataloging security weaknesses in cloud resources, including misconfigured services, unpatched software, weak credentials, and insecure network configurations, through automated scanning, manual review, and threat intelligence</li>
         </ul>
         <p class="seo-sample-explain">Vulnerability identification discovers and catalogs security weaknesses, misconfigurations, outdated software, weak authentication, exposed services, creating the inventory of issues that must be assessed and remediated. This is the correct answer.</p>
       </details>
@@ -303,23 +303,23 @@
         </ul>
         <p class="seo-sample-explain">Authenticated scanning accesses the system internals with credentials, inspecting installed packages, running services, registry settings, and configuration files. This discovers vulnerabilities that are invisible from outside the system, providing significantly more complete identification. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/766">
-        <summary>A vulnerability scanner reports 500 vulnerabilities. 50 have CVSS scores above 9.0, 150 score 7.0-8.9, and 300 score below 7.0. A CVE with score 8.5 has a public exploit and affects an internet-facing payment processing server. How should assessment rank this vulnerability relative to others with higher CVSS scores but no public exploits?</summary>
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/770">
+        <summary>A critical vulnerability cannot be patched immediately because the patch breaks a critical business application. The remediation deadline is 72 hours. What is the MOST appropriate interim remediation approach?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Always prioritize by CVSS score alone regardless of exploit availability or system criticality</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The CVE 8.5 with a public exploit on an internet-facing payment server should be prioritized above many 9.0+ vulnerabilities without public exploits, exploit availability and system criticality are critical contextual factors that can outweigh raw CVSS score in real-world risk prioritization</li>
-            <li class="seo-sample-answer">C. CVSS score 8.5 is too low to prioritize before any score 9.0+ vulnerabilities</li>
-            <li class="seo-sample-answer">D. Vulnerabilities on payment servers are automatically handled by PCI DSS and do not require manual assessment</li>
+            <li class="seo-sample-answer">A. Accept the risk with no action until the application is fixed</li>
+            <li class="seo-sample-answer">B. Disable the application immediately to eliminate the vulnerability</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Implement compensating controls: network isolation restricting access to the vulnerable service to minimum necessary sources, IPS/WAF rules to block known exploit patterns, enhanced monitoring and alerting for exploitation attempts, formal documented risk acceptance, and an accelerated timeline for application compatibility testing to enable patching</li>
+            <li class="seo-sample-answer">D. Apply the patch anyway and accept application breakage</li>
         </ul>
-        <p class="seo-sample-explain">Risk-based assessment factors in exploit availability (active exploitation possible immediately with public exploit), network exposure (internet-facing), and business impact (payment processing). These factors can elevate a lower CVSS score vulnerability above higher-score theoretical vulnerabilities with no known exploits. This is the correct answer.</p>
+        <p class="seo-sample-explain">When direct patching is blocked by application compatibility, compensating controls reduce exploitability: network isolation limits who can reach the vulnerability, IPS/WAF rules block known exploit patterns, monitoring detects exploitation attempts, and formal documentation creates accountability for the interim risk period. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/759">
         <summary>A cloud team plans to conduct penetration testing against their production environment. Before beginning, they must define scanning scope. Which elements are MOST critical to include in the scope definition?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the IP addresses of servers that have previously experienced incidents</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Specific IP ranges, domain names, cloud resource IDs, and services in scope; explicit exclusions (production databases to avoid data corruption, third-party services outside testing authority); testing windows; notification contacts; and cloud provider penetration testing authorization if required</li>
+            <li class="seo-sample-answer">B. The budget allocated for penetration testing services</li>
             <li class="seo-sample-answer">C. The names of engineers who will review the penetration test report</li>
-            <li class="seo-sample-answer">D. The budget allocated for penetration testing services</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Specific IP ranges, domain names, cloud resource IDs, and services in scope; explicit exclusions (production databases to avoid data corruption, third-party services outside testing authority); testing windows; notification contacts; and cloud provider penetration testing authorization if required</li>
         </ul>
         <p class="seo-sample-explain">Penetration test scope must precisely define included and excluded targets (to prevent unintended system disruption or testing of systems without authorization), testing windows (to coordinate with operations), notification contacts (for immediate response if critical issues found), and cloud provider authorization (major providers require pre-approval for penetration testing). This is the correct answer.</p>
       </details>
@@ -327,9 +327,9 @@
         <summary>A vulnerability management program scans on-premises systems thoroughly but only scans cloud resources quarterly due to perceived complexity. A cloud-hosted application is compromised through an unscanned vulnerability. What scanning scope principle was violated?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Cloud resources are inherently more secure than on-premises and require less frequent scanning</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Scanning frequency and coverage must be consistent across all environments, cloud resources face the same (or greater) threat exposure as on-premises due to internet accessibility, and must be included in the same continuous or frequent scanning cadence as traditional infrastructure</li>
+            <li class="seo-sample-answer">B. Quarterly scanning is sufficient for any environment that uses managed cloud services</li>
             <li class="seo-sample-answer">C. Cloud providers are responsible for vulnerability scanning all customer cloud resources</li>
-            <li class="seo-sample-answer">D. Quarterly scanning is sufficient for any environment that uses managed cloud services</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Scanning frequency and coverage must be consistent across all environments, cloud resources face the same (or greater) threat exposure as on-premises due to internet accessibility, and must be included in the same continuous or frequent scanning cadence as traditional infrastructure</li>
         </ul>
         <p class="seo-sample-explain">Vulnerability scanning scope must treat cloud resources with the same rigor as on-premises, attackers do not distinguish between environments. Quarterly cloud scanning versus continuous on-premises scanning creates a systematic coverage gap that attackers exploit. This is the correct answer.</p>
       </details>
@@ -337,16 +337,24 @@
         <summary>A CSPM (Cloud Security Posture Management) tool identifies 847 misconfigurations across a cloud environment. 312 are labeled as critical, 285 as high, 150 as medium, and 100 as low. A security analyst must decide how to approach identification reporting to leadership. Which identification reporting approach provides the MOST actionable intelligence?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Report the total count of 847 misconfigurations without prioritization</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Present findings segmented by severity with business context, highlighting critical findings by affected business service, exploitation likelihood, and potential impact, rather than raw counts, enabling leadership to understand business risk and prioritize resource allocation accordingly</li>
+            <li class="seo-sample-answer">B. Wait until all 847 vulnerabilities are remediated before reporting anything</li>
             <li class="seo-sample-answer">C. Report only the 100 low-severity findings to avoid alarming leadership</li>
-            <li class="seo-sample-answer">D. Wait until all 847 vulnerabilities are remediated before reporting anything</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Present findings segmented by severity with business context, highlighting critical findings by affected business service, exploitation likelihood, and potential impact, rather than raw counts, enabling leadership to understand business risk and prioritize resource allocation accordingly</li>
         </ul>
         <p class="seo-sample-explain">Severity-segmented reporting with business impact context transforms vulnerability identification data into actionable intelligence, leadership understands which vulnerabilities pose the greatest business risk and can prioritize remediation investment accordingly. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
-          <li><strong>Shared Responsibility Model:</strong> Split of security duties between the cloud provider and the customer, which changes by service model</li>
           <li><strong>Security Group:</strong> A stateful virtual firewall attached to instances</li>
+          <li><strong>Storage Tiers:</strong> Hot, cool, and archive classes that trade access speed for lower cost</li>
+          <li><strong>Autoscaling:</strong> Adding or removing instances automatically based on load metrics</li>
+          <li><strong>Shared Responsibility Model:</strong> Split of security duties between the cloud provider and the customer, which changes by service model</li>
+          <li><strong>Availability Zone:</strong> An isolated data center group inside a region, used to survive a site failure</li>
+          <li><strong>Block Storage:</strong> Raw volumes attached to a VM, used for operating systems and databases</li>
+          <li><strong>Object Storage:</strong> Files stored as objects with metadata in buckets, reached over HTTP; scales cheaply</li>
+          <li><strong>File Storage:</strong> Shared file systems mounted over the network with NFS or SMB</li>
+          <li><strong>Thin Provisioning:</strong> Allocating storage space only as data is actually written</li>
+          <li><strong>Load Balancer:</strong> Spreads incoming traffic across several instances for performance and availability</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>

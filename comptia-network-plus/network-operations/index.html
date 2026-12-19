@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -322,6 +322,16 @@
         </ul>
         <p class="seo-sample-explain">Change management integration with documentation is the systematic solution; documentation drift occurs when the change process does not enforce documentation updates as a completion criterion; automated discovery tools reduce the burden of manual updates; both process controls and automation are necessary for sustained accuracy in large networks. This is the correct answer.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/443">
+        <summary>An organization suffers a network outage affecting 300 users. The incident commander needs to brief executives and simultaneously direct technical engineers to restore service. How do different diagram layers serve these two audiences differently during the incident?</summary>
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. All three diagram layers are shown to both audiences simultaneously; executives and engineers require identical information during an incident and using different diagrams for different audiences creates information asymmetry that slows incident resolution</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Executives receive a high-level logical diagram showing the business impact scope (which sites, which user groups, which applications are affected) without technical routing or VLAN details; engineers receive Layer 2 and Layer 3 diagrams showing the specific switching topology, routing relationships, and IP addressing needed to diagnose and restore services; the Layer 1 physical diagram helps engineers identify if a physical component (failed switch, cut fiber) is the root cause; appropriate abstraction of technical detail for each audience enables parallel tracks of executive briefing and technical recovery without one blocking the other</li>
+            <li class="seo-sample-answer">C. Layer 1 diagrams are for executives because they show physical pictures of equipment that non-technical stakeholders can understand; Layers 2 and 3 are too abstract for executives and should only be shown to engineers</li>
+            <li class="seo-sample-answer">D. During an active incident all diagrams are locked in change management and unavailable; incident response procedures prohibit making changes to documentation during outages to preserve the pre-incident state for root cause analysis</li>
+        </ul>
+        <p class="seo-sample-explain">Effective incident management uses layered communication; executive stakeholders need business impact scope (which users, sites, applications are affected and what the estimated recovery time is) not BGP route attributes; technical engineers need precise topology information to isolate and resolve the fault; using appropriate diagram abstraction for each audience enables parallel workstreams that speed resolution. This is the correct answer.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/437">
         <summary>A network manager is auditing documentation accuracy. They find the rack diagram shows a router in rack 3, unit 15, but physically the router is in rack 3, unit 17. This type of inaccuracy is common across multiple racks. What documentation governance approach prevents rack diagram inaccuracy at scale?</summary>
         <ul class="seo-sample-answers">
@@ -331,16 +341,6 @@
             <li class="seo-sample-answer seo-sample-correct">D. Automated discovery tools integrated with a network documentation platform (such as Netbox, Racktables, or DCIM software) continuously update rack diagrams by correlating LLDP/CDP neighbor data, SNMP OID queries, and barcode/RFID asset scans with physical location databases; change management integration requires technicians to scan asset tags when moving equipment automatically updating the rack diagram in real time; physical audit reconciliation compares diagram data against physical reality on a scheduled basis; combining automation with mandatory update workflows during change execution prevents the accumulative drift that creates widespread inaccuracy</li>
         </ul>
         <p class="seo-sample-explain">Automation combined with process controls is the scalable solution; DCIM (Data Center Infrastructure Management) platforms automate discovery and track physical location changes; barcode/RFID scanning during moves enforces documentation updates as part of the physical change; scheduled audits catch errors that automation misses; this combination addresses both the technical and procedural causes of documentation drift. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/438">
-        <summary>What is a cable map and what information does it typically contain?</summary>
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. A cable map documents the physical routing and termination details of network cabling including cable ID or label, origin (source port/panel), destination (destination port/panel), cable type (Cat6A, OM4 fiber), cable length, physical path (conduit, cable tray, or plenum), and test results; cable maps allow technicians to trace specific cables without visual inspection of the entire run and are essential for troubleshooting, capacity planning, and moves/adds/changes</li>
-            <li class="seo-sample-answer">B. A cable map is a diagram showing wireless signal coverage areas throughout a building; it uses color gradients to show Wi-Fi signal strength and is used to plan access point placement</li>
-            <li class="seo-sample-answer">C. A cable map is a spreadsheet of IP addresses assigned to each network cable; since each cable represents one device connection the cable map is essentially an IP address inventory organized by physical cable identifier</li>
-            <li class="seo-sample-answer">D. A cable map documents only fiber optic cables; copper cables are tracked in a separate wiring schedule because copper and fiber require different termination techniques and are managed by different teams</li>
-        </ul>
-        <p class="seo-sample-explain">Cable maps are the detailed reference for the physical cabling plant; knowing where every cable runs, what type it is, and what it connects allows rapid identification of the correct cable during troubleshooting or modifications; labeled cables cross-referenced in a cable map eliminate guesswork and reduce the risk of accidentally disconnecting the wrong cable. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

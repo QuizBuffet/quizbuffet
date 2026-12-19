@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6af63931" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6af63931"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/faa-part-107/remote-identification/",
       "image": "https://quizbuffet.com/icons/og/faa-part-107-remote-identification.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-10",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Remote Identification"
@@ -270,9 +270,9 @@
         <summary>A remote pilot is reviewing the broadcast requirements under 14 CFR Part 89 to ensure their Standard Remote ID sUAS is transmitting the correct information during flight. Which set of data elements must a Standard Remote ID sUAS broadcast throughout its operation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the UAS serial number and the geographic coordinates of the control station at one-second intervals</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The UAS identity (serial number or session ID), latitude and longitude of the UA and control station, altitude of both, velocity, and a timestamp</li>
+            <li class="seo-sample-answer">B. The aircraft&#39;s make, model, maximum takeoff weight, and the operator&#39;s Part 107 certificate number</li>
             <li class="seo-sample-answer">C. Only the operator&#39;s FAA-issued registration number and the aircraft&#39;s current groundspeed and heading</li>
-            <li class="seo-sample-answer">D. The aircraft&#39;s make, model, maximum takeoff weight, and the operator&#39;s Part 107 certificate number</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The UAS identity (serial number or session ID), latitude and longitude of the UA and control station, altitude of both, velocity, and a timestamp</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR 89.305, a Standard Remote ID UAS must broadcast the UAS&#39;s unique identifier, the latitude and longitude and altitude of both the UA and the control station, the velocity of the UA, and a time mark, among other required elements.</p>
       </details>
@@ -280,8 +280,8 @@
         <summary>A community-based organization that manages a model aircraft flying field wants its members to continue flying older sUAS without Remote ID capability. The organization plans to apply to the FAA for designation as a FRIA. Under 14 CFR Part 89, which entities are eligible to apply for FRIA designation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only individual Part 107 remote pilots who own the property where the flying site is located</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Community-based organizations recognized by the FAA and educational institutions</li>
-            <li class="seo-sample-answer">C. Any registered sUAS owner who submits an application through the FAA DroneZone portal</li>
+            <li class="seo-sample-answer">B. Any registered sUAS owner who submits an application through the FAA DroneZone portal</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Community-based organizations recognized by the FAA and educational institutions</li>
             <li class="seo-sample-answer">D. Only local governments and federal agencies with jurisdiction over the proposed FRIA boundaries</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR 89.210, only FAA-recognized community-based organizations (such as the Academy of Model Aeronautics) and educational institutions may apply for FRIA designation.</p>
@@ -290,9 +290,9 @@
         <summary>A remote pilot operating a Standard Remote ID sUAS wants to understand precisely when the Remote ID broadcast must be active. Under 14 CFR Part 89, from what point to what point must the Remote ID broadcast be continuously transmitted?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. From the moment the aircraft is powered on until it is powered off, including any time spent on the ground between flights</li>
-            <li class="seo-sample-answer">B. Only during portions of the flight when the sUAS is operating within controlled airspace where ATC monitoring is required</li>
+            <li class="seo-sample-answer seo-sample-correct">B. From the moment the sUAS becomes airborne until it is no longer airborne, broadcasting throughout the entire flight</li>
             <li class="seo-sample-answer">C. From takeoff until the sUAS lands and comes to a complete stop at the conclusion of the operation</li>
-            <li class="seo-sample-answer seo-sample-correct">D. From the moment the sUAS becomes airborne until it is no longer airborne, broadcasting throughout the entire flight</li>
+            <li class="seo-sample-answer">D. Only during portions of the flight when the sUAS is operating within controlled airspace where ATC monitoring is required</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR 89.315, a Standard Remote ID UAS must broadcast the required Remote ID message elements from takeoff until the aircraft is no longer airborne, throughout the entire flight operation.</p>
       </details>
@@ -310,8 +310,8 @@
         <summary>A remote pilot attaches an FAA-accepted Remote ID broadcast module to a non-compliant sUAS before flight. During a long mapping mission, battery management is a concern and the pilot considers temporarily powering off the module to extend the sUAS battery life. Under Part 89, may the pilot power down the Remote ID broadcast module during flight?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Yes, the module may be powered off for segments of the flight that occur entirely within Class G airspace below 400 ft AGL</li>
-            <li class="seo-sample-answer">B. Yes, if a visual observer is positioned at the control station to maintain manual situational awareness during the non-broadcasting segment</li>
-            <li class="seo-sample-answer seo-sample-correct">C. No, the broadcast module must remain operational and transmitting throughout the entire duration of the flight</li>
+            <li class="seo-sample-answer seo-sample-correct">B. No, the broadcast module must remain operational and transmitting throughout the entire duration of the flight</li>
+            <li class="seo-sample-answer">C. Yes, if a visual observer is positioned at the control station to maintain manual situational awareness during the non-broadcasting segment</li>
             <li class="seo-sample-answer">D. Yes, but only during the outbound leg of a round-trip flight when the sUAS is traveling away from populated areas</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR Part 89, a Remote ID broadcast module must broadcast the required message elements throughout the entire flight; powering it down mid-flight eliminates Remote ID compliance and is not authorized.</p>
@@ -320,18 +320,18 @@
         <summary>A remote pilot owns an older sUAS that does not have built-in Standard Remote ID capability. The pilot wants to continue operating it outside of a FRIA. Under 14 CFR Part 89, what hardware solution allows an existing sUAS without built-in Remote ID to comply with Remote ID requirements?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A third-party GPS logger that records flight telemetry and uploads the data to an FAA server within 24 hours of each flight</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A Remote ID broadcast module, a separate device attached to the sUAS that broadcasts the required Remote ID messages during flight</li>
+            <li class="seo-sample-answer">B. A subscription to an FAA-approved Network Remote ID service that receives telemetry via cellular uplink during the operation</li>
             <li class="seo-sample-answer">C. An ADS-B Out transponder installed on the sUAS, which provides equivalent position broadcast capability acceptable under Part 89</li>
-            <li class="seo-sample-answer">D. A subscription to an FAA-approved Network Remote ID service that receives telemetry via cellular uplink during the operation</li>
+            <li class="seo-sample-answer seo-sample-correct">D. A Remote ID broadcast module, a separate device attached to the sUAS that broadcasts the required Remote ID messages during flight</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR Part 89 Subpart F, a Remote ID broadcast module is an FAA-accepted device that can be attached to a non-compliant sUAS to transmit the required Remote ID messages, allowing the aircraft to operate outside a FRIA.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="faa-part-107/remote-identification/63">
         <summary>During a commercial sUAS mapping flight, a remote pilot&#39;s Standard Remote ID broadcast system malfunctions and stops transmitting. The pilot is currently operating outside any FRIA. Under 14 CFR Part 89, what is the correct course of action when Remote ID broadcast capability is lost during flight?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Continue the operation at reduced speed and notify the FAA of the malfunction within 24 hours of landing</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Land the sUAS as soon as practicable; continuing to operate without Remote ID broadcast outside a FRIA is not authorized</li>
             <li class="seo-sample-answer">B. Immediately maneuver the sUAS to a FRIA and complete the remaining mission from within that area</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Land the sUAS as soon as practicable; continuing to operate without Remote ID broadcast outside a FRIA is not authorized</li>
+            <li class="seo-sample-answer">C. Continue the operation at reduced speed and notify the FAA of the malfunction within 24 hours of landing</li>
             <li class="seo-sample-answer">D. Reduce altitude to 100 ft AGL and proceed directly to the home point; the reduced altitude restores technical compliance</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR Part 89, sUAS operating outside a FRIA must broadcast Remote ID throughout the flight; if the broadcast capability is lost, the operation cannot continue legally, and the remote pilot must land the aircraft as soon as practicable.</p>
@@ -339,9 +339,9 @@
       <details class="seo-sample-q" data-qb-q="faa-part-107/remote-identification/64">
         <summary>A law enforcement officer approaches a remote pilot during an sUAS operation and asks to inspect the aircraft and verify Remote ID compliance. Under 14 CFR Part 107 and Part 89, which statement accurately describes the remote pilot&#39;s obligation in this situation?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. The remote pilot must immediately land the aircraft to allow inspection and present their remote pilot certificate upon request</li>
+            <li class="seo-sample-answer">A. The remote pilot must verbally confirm Remote ID compliance but is not required to present the physical aircraft or any documents</li>
             <li class="seo-sample-answer">B. The remote pilot may continue the flight uninterrupted and schedule a post-flight meeting with the officer at their earliest convenience</li>
-            <li class="seo-sample-answer">C. The remote pilot must verbally confirm Remote ID compliance but is not required to present the physical aircraft or any documents</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The remote pilot must immediately land the aircraft to allow inspection and present their remote pilot certificate upon request</li>
             <li class="seo-sample-answer">D. The remote pilot has no obligation to cooperate with law enforcement officers who are not FAA aviation safety inspectors</li>
         </ul>
         <p class="seo-sample-explain">Under 14 CFR 107.7, a remote pilot must present their remote pilot certificate for inspection upon request by an FAA representative, a federal, state, or local law enforcement officer, or any authorized representative; terminating the flight for inspection is the required response.</p>
@@ -378,7 +378,7 @@
       </ul>
       <p><a href="/faa-part-107/">&larr; Back to Part 107 practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published Part 107 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-10">Last updated: May 10, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

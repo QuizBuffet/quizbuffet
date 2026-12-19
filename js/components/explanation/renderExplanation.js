@@ -3,6 +3,7 @@ import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
 import { reportQuestionHtml } from '../reportQuestion/reportQuestionHtml.js';
+import { askFriendHtml } from '../askFriend/askFriendHtml.js';
 
 export function renderExplanation(question, onNext) {
   const items = question.answers.map(a => {
@@ -22,6 +23,7 @@ export function renderExplanation(question, onNext) {
   el.innerHTML =
     `<button class="next-btn" id="next-btn">${t('quiz.next')}</button>
      <div class="explanation"${questionRefAttr(question)}>${items}</div>
+     ${askFriendHtml(question, 'after_answer')}
      ${report}`;
 
   document.getElementById('next-btn').addEventListener('click', onNext);

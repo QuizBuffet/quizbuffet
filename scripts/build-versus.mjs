@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { t } from '../js/i18n/t.js';
 import { loadRoadmaps } from './build-roadmaps.mjs';
+import { buildDate, resolveDated, latestSwitch } from './lib/resolveDated.mjs';
 
 export const VS_DIR = 'vs';
 const LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'];
@@ -21,8 +22,14 @@ const ROWS = [
   ['delivery', 'vs.rowDelivery'], ['validity', 'vs.rowValidity'], ['next', 'vs.rowNext'],
 ];
 
-export function loadVersus(ROOT) {
+// Raw file (dated { now, on, then } values unresolved), for the audit and the build log.
+export function loadVersusRaw(ROOT) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'versus.json'), 'utf8'));
+}
+
+// Facts as of the build date (scripts/lib/resolveDated.mjs).
+export function loadVersus(ROOT, date = buildDate()) {
+  return resolveDated(loadVersusRaw(ROOT), date);
 }
 
 export function versusUrl(pair) { return `/${VS_DIR}/${pair.slug}/`; }
@@ -70,7 +77,7 @@ export function buildVersusPages({ ROOT, SITE, ORG, htmlEscape: esc, buildStatic
   const roadmaps = loadRoadmaps(ROOT);
   const T = (k, v) => t(k, v, 'en');
   const checked = displayDate(vs.checked);
-  const modified = [lastCommitDate('data/versus.json'), lastCommitDate('scripts/build-versus.mjs')].sort().pop();
+  const modified = [lastCommitDate('data/versus.json'), lastCommitDate('scripts/build-versus.mjs'), latestSwitch(loadVersusRaw(ROOT))].sort().pop();
   const label = p => T('vs.pairName', pairNames(vs, p));
   const out = [];
 

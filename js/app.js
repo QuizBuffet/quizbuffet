@@ -14,6 +14,7 @@ import { sendPageView } from './analytics/sendPageView.js';
 import { certifications } from './data/certifications/index.js';
 import { t } from './i18n/t.js';
 import { homeBannerHtml } from './components/homeBanner/homeBannerHtml.js';
+import { jumbotronHtml } from './components/jumbotron/jumbotronHtml.js';
 import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
 import { routeMode } from './router/routeMode.js';
@@ -26,7 +27,7 @@ const SHELLS = () => ({
   home: `
     <div id="cs-marquee"></div>
     <main class="container container-home">${homeBannerHtml()}
-      <div id="hero"></div>
+      <div id="hero"></div>${jumbotronHtml()}
       <div id="home-sponsor"></div>
       <div id="featured"></div>
       <h2 class="section-title">${t('shell.allCertifications')}</h2>

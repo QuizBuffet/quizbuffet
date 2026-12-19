@@ -35,7 +35,9 @@ ABCD = {'a', 'b', 'c', 'd'}
 # Correct medical/technical lowercase-then-uppercase tokens. Do not flag.
 ACRONYM_WHITELIST = {'pVT', 'mGy', 'mIU', 'kPa', 'pH', 'mL', 'mRNA', 'tRNA', 'rRNA', 'kWh', 'mAh', 'dBA', 'eGFR',
                      'iOS', 'ePHI', 'mPOS', 'eSIM', 'iFIX', 'gRPC', 'nSELECT', 'uXXXX', 'xHH', 'mTLS', 'iXBRL',
-                     'iSCSI', 'eSATA', 'aPTT', 'aVR', 'aVL', 'aVF', 'tPA', 'hCG', 'hGH'}
+                     'iSCSI', 'eSATA', 'aPTT', 'aVR', 'aVL', 'aVF', 'tPA', 'hCG', 'hGH',
+                     'sUAS', 'eBGP', 'iBGP', 'mTOR', 'gNMI', 'mDNS', 'vSAN', 'vCPU', 'vPC', 'eAPI',
+                     'eDRX', 'iLO', 'iDRAC', 'uRPF', 'iCLASS', 'mSATA'}
 
 TAG_PREFIX = re.compile(r'^(?:[A-Z][a-z]+(?:-[A-Z]?[a-z]+)*)\s(?:review|check|note|clue|logic|tip):\s+')
 BROKEN_ACR = re.compile(r'\b([a-z][A-Z]{2,})\b')

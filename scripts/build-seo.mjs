@@ -12,12 +12,15 @@ import { buildRoadmapPages, loadRoadmaps, pathsByCert, pathName } from './build-
 import { buildDailyPage } from './build-daily.mjs';
 import { buildScramble } from './build-scramble.mjs';
 import { buildBookingPages, bookingLinkHtml } from './build-booking.mjs';
-import { buildVersusPages, loadVersus, versusLinksHtml, VS_DIR } from './build-versus.mjs';
+import { buildVersusPages, loadVersus, loadVersusRaw, versusLinksHtml, VS_DIR } from './build-versus.mjs';
+import { buildDate, resolveDated, listDated, latestSwitch } from './lib/resolveDated.mjs';
 import { buildEmbedPages } from './build-embed.mjs';
 import { buildTeachersPages } from './build-teachers.mjs';
+import { buildCollegePage } from './build-college.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
+import { jumbotronHtml } from '../js/components/jumbotron/jumbotronHtml.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
 import { loadLang } from '../js/i18n/loadLang.js';
@@ -37,9 +40,15 @@ const SITE = 'https://quizbuffet.com';
 // do, and the same order-of-truth build-certs.mjs uses to generate that bundle.
 const CERTS_DIR = path.join(ROOT, 'js', 'data', 'certifications');
 const { order: CERT_ORDER } = await import(pathToFileURL(path.join(CERTS_DIR, '_manifest.js')).href);
-const certifications = await Promise.all(
+const RAW_CERTS = await Promise.all(
   CERT_ORDER.map(async slug => (await import(pathToFileURL(path.join(CERTS_DIR, `${slug}.js`)).href)).cert)
 );
+// Dated changes (scripts/lib/resolveDated.mjs): every { now, on, then } value in the metadata is
+// resolved against the build date here, once, so nothing below ever sees the raw form.
+const BUILD_DATE = buildDate();
+const certifications = RAW_CERTS.map(c => resolveDated(c, BUILD_DATE));
+// slug -> latest dated change already applied ('' if none): the page content changed that day.
+const DATED_SWITCH = new Map(RAW_CERTS.map(c => [c.slug, latestSwitch(c, BUILD_DATE)]));
 const TODAY = new Date().toISOString().slice(0, 10);
 // Roadmaps (scripts/build-roadmaps.mjs): cert slug -> path slugs, for the link on each cert page.
 const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
@@ -593,7 +602,7 @@ function buildCertHtml(cert) {
   // D1/D2: real per-page freshness. modified = last commit touching either the question
   // data or the metadata file; published = first-publish date, persisted in published.json.
   const metaRelPath = `js/data/certifications/${cert.slug}.js`;
-  const modified = maxDate(lastCommitDate(`data/certifications/${cert.slug}`), lastCommitDate(metaRelPath));
+  const modified = maxDate(maxDate(lastCommitDate(`data/certifications/${cert.slug}`), lastCommitDate(metaRelPath)), DATED_SWITCH.get(cert.slug) || '');
   const publishedDate = firstPublishDate(cert.slug, metaRelPath);
 
   // Registered certs with zero questions are scaffolds, not real pages, noindex so
@@ -2154,6 +2163,7 @@ function buildSitemap(comingSoon) {
   for (const g of guideList) urls.push({ loc: `${SITE}/guides/${g.slug}/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(`content/guides/${g.slug}.json`) });
   urls.push({ loc: `${SITE}/daily/`, priority: '0.7', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-daily.mjs') });
   urls.push({ loc: `${SITE}/teachers/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-teachers.mjs') });
+  urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
   for (const v of VERSUS_URLS) urls.push({ loc: v.loc, priority: '0.6', changefreq: 'monthly', lastmod: v.lastmod });
   for (const loc of ROADMAP_URLS) urls.push({ loc, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('data/roadmaps.json'), lastCommitDate('scripts/build-roadmaps.mjs')) });
@@ -2167,7 +2177,7 @@ function buildSitemap(comingSoon) {
       return { slug: d.slug, n };
     });
     if (certTotal === 0) continue;
-    const certModified = maxDate(lastCommitDate(`data/certifications/${cert.slug}`), lastCommitDate(`js/data/certifications/${cert.slug}.js`));
+    const certModified = maxDate(maxDate(lastCommitDate(`data/certifications/${cert.slug}`), lastCommitDate(`js/data/certifications/${cert.slug}.js`)), DATED_SWITCH.get(cert.slug) || '');
     urls.push({ loc: `${SITE}/${cert.slug}/`, priority: '0.8', changefreq: 'monthly', lastmod: certModified });
     for (const d of domainCounts) {
       if (d.n > 0) {
@@ -2273,6 +2283,9 @@ function updateHomeIndex(certs) {
   // inline script that reveals the dated slides before first paint. Empty between the markers
   // when js/data/homeSlides.js lists no slide.
   html = html.replace(/(<!-- BEGIN home-banner -->)[\s\S]*?(<!-- END home-banner -->)/, (m, a, b) => `${a}${homeBannerHtml({ inlineScript: true })}\n        ${b}`);
+  // Home jumbotron (the ways-to-study screen under the hero): same markup as the in-app home shell
+  // (js/components/jumbotron/), with this build's counts in its ticker.
+  html = html.replace(/(<!-- BEGIN home-jumbo -->)[\s\S]*?(<!-- END home-jumbo -->)/, (m, a, b) => `${a}${jumbotronHtml({ total: grandTotal, tests: n })}\n        ${b}`);
 
   // 3. Static, crawlable cert grid inside #cert-list (S2/E1). The SPA replaces it with the
   // richer card grid on hydrate; the static markup is what Googlebot and no-JS readers get.
@@ -2431,9 +2444,11 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ daily/ + js/data/dailyPool.js (${daily.pool} tests in the Daily Mix pool)`);
   buildTeachersPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, buildSpaShellHtml, writeClean });
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');
+  buildCollegePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon });
+  console.log('  ✓ college/ (College section, coming soon)');
   const scramble = await buildScramble(ROOT, certifications);
   console.log(`  ✓ js/data/scrambleTests.js (Word Scramble on ${scramble.tests} tests; too few terms: ${scramble.short.join(', ') || 'none'})`);
-  BOOKING_URLS = buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
+  BOOKING_URLS = buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate, datedSwitch: slug => DATED_SWITCH.get(slug) || '' });
   console.log(`  ✓ ${BOOKING_URLS.length} how-to-book pages`);
   VERSUS_URLS = buildVersusPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
   console.log(`  ✓ vs/ (hub + ${VERSUS_URLS.length - 1} versus pages)`);
@@ -2441,7 +2456,7 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),
-    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', VS_DIR])};\n`);
+    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', 'college', VS_DIR])};\n`);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(comingSoon));
 console.log(`  ✓ sitemap.xml`);
@@ -2515,3 +2530,15 @@ console.log(`  ✓ index.html (cert count + ItemList + FAQ + offerCount synced t
 buildOffline(ROOT, certifications, TODAY);
 
 console.log(`\nGenerated ${generated} live cert pages + ${csGenerated} coming-soon stubs.`);
+
+// Dated changes (scripts/lib/resolveDated.mjs): which ones this build applied and which are still to come.
+{
+  const dated = [
+    ...RAW_CERTS.flatMap(c => listDated(c).map(d => ({ ...d, where: `${c.slug} ${d.path}` }))),
+    ...listDated(loadVersusRaw(ROOT)).map(d => ({ ...d, where: `versus.json ${d.path}` })),
+  ].sort((a, b) => a.on.localeCompare(b.on));
+  const upcoming = dated.filter(d => d.on > BUILD_DATE);
+  console.log(`\nDated changes (build date ${BUILD_DATE}): ${dated.length - upcoming.length} applied, ${upcoming.length} upcoming.`);
+  for (const d of upcoming) console.log(`  ${d.on}  ${d.where}`);
+  if (upcoming.length) console.log('  Pages change only on a build: rebuild on or after each date (.github/workflows/scheduled-rebuild.yml).');
+}

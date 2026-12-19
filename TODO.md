@@ -138,7 +138,7 @@ Considered and skipped (2026-12-04): CKA (hands-on lab exam, not multiple choice
 Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hub with 18 paths and the left-edge Roadmaps tab (commit 5026dafd4). These are what was left.
 
 ### M1. Owner decisions waiting
-- Remove `microsoft-az-500` from `data/coming-soon.json`: Microsoft retired the AZ-500 exam and certification on 2026-08-31, so it is not in the cyber roadmap.
+- AZ-500: Microsoft retired the exam on 2026-08-31. Owner decision 2026-12-19: keep it in coming-soon as it is.
 - English California motorcycle test: the English handbook DL-665-R2-2024 is in Downloads (tagged Green); build only on a yes.
 - `Using-the-NextGenNCLEX-Test-Bank-for-Students.pdf` and the Faculty .pptx in Downloads are how-to guides for Maryland's bank, not exam content. Tag them Green or leave them.
 
@@ -370,6 +370,8 @@ If the brand query still loses to BuzzFeed after S2, the name itself is the prob
 - CySA+ CS0-003 (our bank) retires in English on 2026-12-22; CS0-004 is live. Decide: new CS0-004 bank.
 - Security+ SY0-801 launched 2026-11-17; SY0-701 (our bank) retires 2027-06-11. New SY0-801 bank before then.
 - Tech+ (FC0-U71) replaced ITF+ (FC0-U61, our bank), retired 2025. Decide: new Tech+ bank or retire the page.
-- Price and date changes: NCLEX US fee $350 from 2027-02-01, NMLS test fee $120 from 2027-03-01, CCNA v2.0 from 2027-02-03 (booking and versus pages).
-- ITIL 4 Foundation cost in metadata (~$300-450) vs PeopleCert $690 bundle; CCST validity now 5 years (from 2025-07-15). Verify and update metadata.
-- Flashcard backs: some explanations name a letter or say "This is the correct answer"; consider a card-only cleanup.
+- Done 2026-12-19: price and date changes are dated values (`{ now, on, then }`, `scripts/lib/resolveDated.mjs`, CLAUDE.md "Dated changes") and switch on their own at the first build on or after the date: NCLEX fee (US/Australia $350, Canada $570 CAD) 2027-02-01 in `nclex-rn` and `nclex-rn-fr`; NMLS test fee $120 2027-03-01; CCNA v2.0 2027-02-03 (about, a FAQ item and a booking step that drop out, versus note); AHIMA CCS fee $309/$409 2027-01-01; versus notes for CySA+ (2026-12-22), CISSP (2027-04-15), Security+ (2027-06-11). `.github/workflows/scheduled-rebuild.yml` rebuilds, commits and deploys on those dates. After each date, still recheck the official page.
+- Done 2026-12-19: ITIL 4 Foundation cost is now PeopleCert's US$690 exam bundle (exam alone not listed); CCST validity (5 years from 2025-07-15, earlier ones for life) added to all three CCST certs.
+- Done 2026-12-19: flashcard backs go through `js/pages/quiz/flash/cardExplanation.js` (27,030 of 73,876 correct-answer explanations change on the card: 23,477 "This is the correct answer.", 3,528 leading "Correct."/"Correcto.", 26 with a choice letter). JSON untouched.
+- Found by that scan, owner decision: some cpa-bar, cpa-reg and cpa-tcp correct explanations carry generator scratch work ("Let me check", "Hmm", "Setting correct = 'b'", "Actually the correct answer should be"), e.g. cpa-bar/business-analysis #11, #13; cpa-reg/taxation-of-property-transactions #8; cpa-tcp/entity-tax-compliance #22, #24, #31, #48, #50; cpa-tcp/property-transactions #8. Their keys may be wrong too; they need a content fix, which the card cleanup cannot do.
+- Done 2026-12-19: Daily Challenge plays in the shared game screen (`dailyFrame.js` over `openGameScreen`, `.dl-full`/`dl-lock` removed); `/progress/` radar charts are plain SVG (no d3 CDN, work offline, output byte-identical); `/daily/` is in the offline core and reloads offline.

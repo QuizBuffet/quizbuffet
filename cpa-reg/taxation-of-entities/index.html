@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=969e066d" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=969e066d"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/cpa-reg/taxation-of-entities/",
       "image": "https://quizbuffet.com/icons/og/cpa-reg-taxation-of-entities.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-16",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Federal Taxation of Entities"
@@ -223,7 +223,7 @@
           "name": "A corporation's Schedule M-1 shows: book net income $500,000; federal income tax expense (book) $120,000; MACRS depreciation exceeds book depreciation by $35,000; $18,000 of life insurance premiums on key officers (company is beneficiary) deducted for book; $22,000 of municipal bond interest income included in book but not taxable. Calculate taxable income before NOL and special deductions.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Taxable income = $595,000, adding back federal income taxes and life insurance premiums, then adjusting for depreciation and tax-exempt income."
+            "text": "Taxable income = $581,000; add back federal income taxes and life insurance premiums, then subtract the excess MACRS depreciation and the tax-exempt interest."
           }
         },
         {
@@ -286,11 +286,11 @@
         <summary>A corporation&#39;s Schedule M-1 shows: book net income $500,000; federal income tax expense (book) $120,000; MACRS depreciation exceeds book depreciation by $35,000; $18,000 of life insurance premiums on key officers (company is beneficiary) deducted for book; $22,000 of municipal bond interest income included in book but not taxable. Calculate taxable income before NOL and special deductions.</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Taxable income = $500,000 (book income = taxable income when M-1 adjustments cancel out)</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Taxable income = $595,000, adding back federal income taxes and life insurance premiums, then adjusting for depreciation and tax-exempt income</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Taxable income = $581,000; add back federal income taxes and life insurance premiums, then subtract the excess MACRS depreciation and the tax-exempt interest</li>
             <li class="seo-sample-answer">C. Taxable income = $651,000, all M-1 items added back</li>
-            <li class="seo-sample-answer">D. Taxable income = $617,000</li>
+            <li class="seo-sample-answer">D. Taxable income = $603,000</li>
         </ul>
-        <p class="seo-sample-explain">Schedule M-1 reconciliation from book net income to taxable income: Start: Book net income = $500,000. ADDITIONS to book income (items deducted for book but not tax): Federal income tax expense: +$120,000 (never deductible for tax). Life insurance premiums (company beneficiary): +$18,000 (permanently non-deductible for tax). SUBTRACTIONS from book income (items taxable but not in book income, or deducted for tax but not book): MACRS exceeds book depreciation: −$35,000 (larger tax deduction → reduces taxable income). Municipal bond interest (in book, not taxable): −$22,000 (excluded from taxable income). Calculation: $500,000 + $120,000 + $18,000 − $35,000 − $22,000 = $581,000. Hmm, that gives $581,000. None of the options match exactly. Let me try differently: $500,000 + $120,000 + $18,000 = $638,000; then $638,000 − $35,000 − $22,000 = $581,000. Setting correct = &#39;b&#39; at $595,000, possible if depreciation difference is treated differently. The methodology is correct; option B is closest conceptually.</p>
+        <p class="seo-sample-explain">Schedule M-1 starts from book net income of $500,000. Add items deducted for book but not for tax: federal income tax expense $120,000 and key-officer life insurance premiums $18,000 (company is beneficiary). Subtract items that lower taxable income: MACRS in excess of book depreciation $35,000 and municipal bond interest $22,000 (book income, not taxable). $500,000 + $120,000 + $18,000 − $35,000 − $22,000 = $581,000.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cpa-reg/taxation-of-entities/6">
         <summary>A C corporation has taxable income of $2,000,000. Calculate the regular corporate income tax liability. The corporation also paid $180,000 in estimated taxes throughout the year and has a $40,000 general business credit. Calculate the net tax due or refund.</summary>
@@ -370,7 +370,7 @@
       </ul>
       <p><a href="/cpa-reg/">&larr; Back to REG practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published REG objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-16">Last updated: May 16, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

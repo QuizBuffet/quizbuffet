@@ -1,7 +1,7 @@
-// Clears quiz progress after 90 days of inactivity, preserves theme/color/cursor/sound/Supercharge preferences, Sudden Death records, Daily Challenge streaks and my tests, flashcard schedules (qb_flash_<cert>), Listen settings (qb_listen), reported questions (qb_reported), Word Scramble best rounds (qb_scramble_best) and a teacher's class links (qb_class_links)
+// Clears quiz progress after 90 days of inactivity, preserves theme/color/cursor/sound/Supercharge preferences, Sudden Death records, Daily Challenge streaks and my tests, flashcard schedules (qb_flash_<cert>), Listen settings (qb_listen), reported questions (qb_reported), Word Scramble best rounds (qb_scramble_best) a teacher's class links (qb_class_links) and the College page vote (qb_college_vote)
 const KEY = 'qb_last_active';
 const NINETY_DAYS = 90 * 24 * 60 * 60 * 1000;
-const PREFS = new Set(['qb_theme', 'qb_color', 'qb_cursor', 'qb_sound', 'qb_difficulty', 'qb_supercharge', 'qb_sudden_best', 'qb_sd_timer', 'qb_daily', 'qb_daily_tests', 'qb_listen', 'qb_reported', 'qb_scramble_best', 'qb_class_links', KEY]);
+const PREFS = new Set(['qb_theme', 'qb_color', 'qb_cursor', 'qb_sound', 'qb_difficulty', 'qb_supercharge', 'qb_sudden_best', 'qb_sd_timer', 'qb_daily', 'qb_daily_tests', 'qb_listen', 'qb_reported', 'qb_scramble_best', 'qb_class_links', 'qb_college_vote', KEY]);
 
 export function checkInactivityReset() {
   const last = Number(localStorage.getItem(KEY));

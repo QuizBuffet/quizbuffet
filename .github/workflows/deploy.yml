@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Started by scheduled-rebuild.yml after it pushes (a GITHUB_TOKEN push triggers no workflow).
+  workflow_dispatch:
 
 permissions:
   contents: read

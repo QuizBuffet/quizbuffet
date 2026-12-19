@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { buildDate, resolveDated, listDated, latestSwitch, allStrings } from './lib/resolveDated.mjs';
+import { loadDatedScopes, bannedStrings, staleOutputs } from './lib/datedScopes.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -98,7 +100,8 @@ for (const cert of certifications) {
   // Same source as build-seo's cert dateModified: the later of the question data and the metadata.
   const certJsPath = `js/data/certifications/${cert.slug}.js`;
   const certDataPath = `data/certifications/${cert.slug}`;
-  const realCertDate = [gitDate(certJsPath), gitDate(certDataPath)].sort().pop();
+  // A dated change that switched today (scripts/lib/resolveDated.mjs) honestly changed the page today.
+  const realCertDate = [gitDate(certJsPath), gitDate(certDataPath), latestSwitch(cert, TODAY)].sort().pop();
   const dateModMatches = [...certHtml.matchAll(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]);
   if (dateModMatches.some(d => d === TODAY) && realCertDate !== TODAY) {
     failures.push(`${cert.slug}/index.html: dateModified is TODAY (${TODAY}) but ${certJsPath} and ${certDataPath} last changed ${realCertDate}`);
@@ -189,6 +192,32 @@ for (const cert of certifications) {
     const f = path.join(ROOT, slug, 'index.html');
     if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes('class="cert-vs"')) failures.push(`${slug}/index.html: no "Compare with" line for its versus pages`);
   }
+}
+
+// Dated changes (scripts/lib/resolveDated.mjs): every { now, on, then } value is well formed; once its
+// date is reached nothing else in the same cert (or in data/versus.json) still says the old value (the
+// `now` text and its `old` tokens), so every mention goes through the resolver; and once the date has
+// passed the generated pages no longer show it (else the site needs a rebuild). Upcoming ones are listed.
+{
+  const AUDIT_DATE = buildDate();
+  const scopes = await loadDatedScopes(ROOT);
+  const upcoming = [];
+  for (const sc of scopes) for (const d of listDated(sc.raw)) {
+    const where = `${sc.name} ${d.path}`;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.on) || isNaN(Date.parse(d.on))) { failures.push(`${where}: dated change "on" is not a real YYYY-MM-DD date`); continue; }
+    if (JSON.stringify(d.now) === JSON.stringify(d.then)) failures.push(`${where}: dated change has the same now and then`);
+    if (!Array.isArray(d.old) || d.old.some(o => typeof o !== 'string' || !o)) failures.push(`${where}: dated change "old" must be a list of strings`);
+    const banned = bannedStrings(d);
+    for (const [at, v] of allStrings(resolveDated(sc.raw, d.on))) {
+      const hit = banned.find(b => v.includes(b));
+      if (hit) failures.push(`${sc.name} ${at}: still says "${hit.slice(0, 60)}" from ${d.on} on; write it as a dated value too (${where})`);
+    }
+    if (d.on > AUDIT_DATE) upcoming.push(`${d.on}  ${where}`);
+  }
+  for (const st of staleOutputs(ROOT, scopes, AUDIT_DATE)) failures.push(`${st.rel}: still shows "${st.hit.slice(0, 60)}", but ${st.where} switched on ${st.on}: run npm run build:seo`);
+  console.log(`Dated changes upcoming (audit date ${AUDIT_DATE}): ${upcoming.length ? '' : 'none'}`);
+  for (const u of upcoming.sort()) console.log(`  ${u}`);
+  console.log();
 }
 
 console.log(`Audited ${certifications.length} live certs, ${shellsAudited} noindex SPA route shells and ${embedsAudited} embed pages.\n`);

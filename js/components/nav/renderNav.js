@@ -42,7 +42,10 @@ export function renderNav(active) {
     { id: 'home', href: '/', label: t('nav.home') },
     { id: 'progress', href: '/progress', label: t('nav.progress') },
     { id: 'about', href: '/about/', label: t('nav.about') },
+    { id: 'college', href: '/college/', label: `${t('nav.college')} <span class="nav-soon">${t('nav.soon')}</span>`, aria: t('nav.collegeAria') },
   ];
+  // Static pages pass no active id; the College page still marks its own link.
+  const current = active || (location.pathname.startsWith('/college/') ? 'college' : '');
 
   // Stats need a localStorage scan + counts.json fetch, defer to keep nav painting fast.
   // Initial render uses neutral placeholders; an idle callback below fills the real values.
@@ -80,7 +83,7 @@ export function renderNav(active) {
     <nav class="nav">
       <a href="/" class="nav-logo"><img src="/favicon-32x32.png" width="28" height="28" alt="" class="nav-logo-img">QuizBuffet</a>
       <div class="nav-menu">
-        ${links.map(l => `<a href="${l.href}" ${active === l.id ? 'class="active"' : ''}>${l.label}</a>`).join('')}
+        ${links.map(l => `<a href="${l.href}" class="nav-${l.id}${current === l.id ? ' active' : ''}"${current === l.id ? ' aria-current="page"' : ''}${l.aria ? ` aria-label="${l.aria}"` : ''}>${l.label}</a>`).join('')}
         <button class="nav-settings-btn" id="settings-btn" aria-label="${t('nav.settings')}" aria-expanded="false">⚙</button>
       </div>
     </nav>

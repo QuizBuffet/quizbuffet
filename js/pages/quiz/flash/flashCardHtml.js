@@ -2,12 +2,13 @@
 // both faces, decorative and hidden from screen readers).
 // The question on the front (domain chip on a cert-wide deck, difficulty chip with a
 // four-step meter, the stem, code, a "Tap to flip" cue), the correct answer on the back (the answer,
-// then the explanation; no choice letter, since a card shows no choices). Both faces fill the same card; each
+// then the explanation through cardExplanation.js; no choice letter, since a card shows no choices). Both faces fill the same card; each
 // face's .flc-in is its own scroll box (data-fit: fitFlash.js sizes its text). Every face
 // carries the copy-credit marker.
 import { formatQuizText } from '../../../utils/formatQuizText.js';
 import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.js';
 import { t } from '../../../i18n/t.js';
+import { cardExplanation } from './cardExplanation.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LEVELS = ['easy', 'medium', 'medium-hard', 'hard'];
@@ -34,7 +35,7 @@ export function flashCardHtml(q, flipped, showDomain) {
       <div class="flc-head"><span class="flc-kicker">${t('flash.answer')}</span></div>
       <div class="flc-in" data-fit><div class="flc-mid">
         <p class="flc-a"${ref}>${formatQuizText(right.text)}</p>${code(right.code, 'q-code-answer')}
-        <p class="flc-exp"${ref}>${formatQuizText(q.explanations?.[q.correct] || '')}</p>
+        <p class="flc-exp"${ref}>${formatQuizText(cardExplanation(q))}</p>
       </div></div>
     </div>
   </div>`;

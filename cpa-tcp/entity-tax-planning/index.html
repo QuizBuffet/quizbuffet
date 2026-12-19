@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=969e066d" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=969e066d"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/cpa-tcp/entity-tax-planning/",
       "image": "https://quizbuffet.com/icons/og/cpa-tcp-entity-tax-planning.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-16",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Entity Tax Planning"
@@ -215,7 +215,7 @@
           "name": "A C corporation expects taxable income of $500,000 in the current year and has $300,000 of NOL carryforwards from prior years (all post-2017). The corporation wants to minimize its current-year federal income tax. What is the maximum NOL deduction the corporation may claim?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "$400,000, the corporation may deduct 80% of the $500,000 taxable income, which is more than the available $300,000 NOL carryforward, so the full $300,000 is deductible."
+            "text": "$300,000; the 80% limit ($500,000 × 80% = $400,000) is more than the $300,000 carryforward, so the full carryforward is deductible."
           }
         },
         {
@@ -274,9 +274,9 @@
       <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-planning/5">
         <summary>A C corporation expects taxable income of $500,000 in the current year and has $300,000 of NOL carryforwards from prior years (all post-2017). The corporation wants to minimize its current-year federal income tax. What is the maximum NOL deduction the corporation may claim?</summary>
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. $400,000, the corporation may deduct 80% of the $500,000 taxable income, which is more than the available $300,000 NOL carryforward, so the full $300,000 is deductible</li>
-            <li class="seo-sample-answer">B. $300,000, the corporation can deduct the full NOL carryforward in a single year</li>
-            <li class="seo-sample-answer">C. $240,000, the 80% limitation on taxable income ($500,000 × 80% = $400,000) exceeds the available carryforward ($300,000), so the entire $300,000 carryforward is usable; wait, the 80% cap is $400,000 and the carryforward is $300,000, so the full $300,000 is deductible</li>
+            <li class="seo-sample-answer seo-sample-correct">A. $300,000; the 80% limit ($500,000 × 80% = $400,000) is more than the $300,000 carryforward, so the full carryforward is deductible</li>
+            <li class="seo-sample-answer">B. $400,000; the corporation may always deduct 80% of current taxable income, whatever carryforward is available</li>
+            <li class="seo-sample-answer">C. $240,000; the 80% limitation applies to the $300,000 carryforward ($300,000 × 80%)</li>
             <li class="seo-sample-answer">D. $0, C corporations may not carry NOLs forward under current law; they can only carry them back</li>
         </ul>
         <p class="seo-sample-explain">Post-2017 NOL deduction analysis: (1) 80% limitation = $500,000 taxable income × 80% = $400,000 maximum NOL deduction; (2) Available NOL carryforward = $300,000; (3) Actual NOL deduction = min($400,000 limitation, $300,000 available) = $300,000; (4) Taxable income after NOL deduction = $500,000 − $300,000 = $200,000; (5) Federal tax = $200,000 × 21% = $42,000. The full $300,000 NOL is usable because the 80% cap ($400,000) exceeds the available carryforward. No NOL remains for future years. If the NOL had been $600,000, only $400,000 could be used in the current year (80% of $500,000), with $200,000 carried forward to subsequent years.</p>
@@ -368,7 +368,7 @@
       </ul>
       <p><a href="/cpa-tcp/">&larr; Back to TCP practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published TCP objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-16">Last updated: May 16, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

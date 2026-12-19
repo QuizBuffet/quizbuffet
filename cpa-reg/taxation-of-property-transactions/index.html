@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=969e066d" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=969e066d"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/cpa-reg/taxation-of-property-transactions/",
       "image": "https://quizbuffet.com/icons/og/cpa-reg-taxation-of-property-transactions.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-16",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Federal Taxation of Property Transactions"
@@ -231,7 +231,7 @@
           "name": "A business purchases $1,800,000 of 7-year MACRS equipment in January. The §179 expensing limit is $1,220,000 (with phase-out starting at $3,050,000). Bonus depreciation under §168(k) is 60% for the current year. The business has $900,000 of taxable income before any depreciation. Calculate the maximum first-year cost recovery deduction.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "§179 deduction: $1,220,000 (no phase-out since $1,800,000 < $3,050,000); remaining basis: $580,000; bonus depreciation: 60% × $580,000 = $348,000; regular MACRS on remaining: ($580,000 − $348,000) × 14.29% = $33,153; total first-year: $1,601,153, but limited to not create NOL?…"
+            "text": "§179 deduction: $900,000 (limited to business taxable income); bonus depreciation: 60% × $900,000 remaining basis = $540,000; regular MACRS: $360,000 × 14.29% = $51,444; total first-year: $1,491,444, because bonus and regular MACRS may create a loss. No phase-out applies, since…"
           }
         }
       ]
@@ -296,11 +296,11 @@
         <summary>A business purchases $1,800,000 of 7-year MACRS equipment in January. The §179 expensing limit is $1,220,000 (with phase-out starting at $3,050,000). Bonus depreciation under §168(k) is 60% for the current year. The business has $900,000 of taxable income before any depreciation. Calculate the maximum first-year cost recovery deduction.</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. §179 deduction: $1,220,000; remaining basis: $580,000; bonus depreciation: 60% × $580,000 = $348,000; regular MACRS on remaining: $580,000 − $348,000 = $232,000 × 14.29% = $33,153; total: $1,220,000 + $348,000 + $33,153 = $1,601,153</li>
-            <li class="seo-sample-answer seo-sample-correct">B. §179 deduction: $1,220,000 (no phase-out since $1,800,000 &lt; $3,050,000); remaining basis: $580,000; bonus depreciation: 60% × $580,000 = $348,000; regular MACRS on remaining: ($580,000 − $348,000) × 14.29% = $33,153; total first-year: $1,601,153, but limited to not create NOL? §179 is limited to taxable income but bonus and regular MACRS can create a loss</li>
-            <li class="seo-sample-answer">C. §179 deduction: $900,000 (limited to business taxable income before depreciation); remaining basis: $900,000; bonus: 60% × $900,000 = $540,000; total limited by taxable income</li>
+            <li class="seo-sample-answer seo-sample-correct">B. §179 deduction: $900,000 (limited to business taxable income); bonus depreciation: 60% × $900,000 remaining basis = $540,000; regular MACRS: $360,000 × 14.29% = $51,444; total first-year: $1,491,444, because bonus and regular MACRS may create a loss</li>
+            <li class="seo-sample-answer">C. §179 deduction: $900,000 (limited to business taxable income); bonus and regular MACRS are subject to the same taxable income limit, so the total first-year deduction is $900,000</li>
             <li class="seo-sample-answer">D. Total deduction = $1,080,000 (60% × $1,800,000 bonus only), §179 is not combined with bonus depreciation</li>
         </ul>
-        <p class="seo-sample-explain">Full calculation using §179 up to $1,220,000 (no phase-out) then bonus on remainder: §179 = $1,220,000; remaining basis = $580,000; bonus = 60% × $580,000 = $348,000; regular MACRS on $232,000 remaining × 14.29% = $33,153; total = $1,601,153. §179 income limitation: §179 cannot exceed business taxable income before §179 ($900,000). So §179 is capped at $900,000. But bonus depreciation has no income limitation and can create/increase an NOL. This makes the total deduction complex to compute without more information about applying the $900,000 §179 cap. The key insight: §179 limited by income; bonus depreciation not limited by income.</p>
+        <p class="seo-sample-explain">No phase-out applies, since $1,800,000 of purchases is below $3,050,000, but the §179 deduction cannot exceed $900,000 of business taxable income, so the business elects $900,000. Bonus depreciation applies to the remaining basis: 60% × ($1,800,000 − $900,000) = $540,000. Regular 7-year MACRS applies to what is left: ($900,000 − $540,000) × 14.29% = $51,444. Total = $900,000 + $540,000 + $51,444 = $1,491,444. Bonus and regular MACRS have no taxable income limit, so they can create a net operating loss.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cpa-reg/taxation-of-property-transactions/10">
         <summary>A taxpayer sells commercial real estate (non-residential) for $800,000. The property cost $500,000 and straight-line MACRS depreciation of $120,000 has been taken. Adjusted basis = $380,000. Calculate the total gain and characterize each portion.</summary>
@@ -370,7 +370,7 @@
       </ul>
       <p><a href="/cpa-reg/">&larr; Back to REG practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published REG objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-16">Last updated: May 16, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

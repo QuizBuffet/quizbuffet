@@ -145,8 +145,12 @@ Shape (write minified — single line — on disk):
 9. NO broken acronyms (single lowercase letter followed by uppercase letters).
    Write AED not aED, CPR not cPR, OSHA not oSHA, GFCI not gFCI.
    EXCEPTIONS — these lowercase-then-uppercase tokens are correct and must
-   stay as-is: pVT, mGy, kPa, pH, mRNA, tRNA, rRNA, kWh, mAh, dBA. When in
-   doubt about another token, leave it.
+   stay as-is: pVT, mGy, mIU, kPa, pH, mL, mRNA, tRNA, rRNA, kWh, mAh, dBA,
+   eGFR, aPTT, aVR, aVL, aVF, tPA, hCG, hGH, mTOR, iOS, ePHI, mPOS, eSIM,
+   iFIX, gRPC, mTLS, iXBRL, iSCSI, eSATA, mSATA, sUAS, eBGP, iBGP, gNMI,
+   mDNS, vSAN, vCPU, vPC, eAPI, eDRX, iLO, iDRAC, uRPF, iCLASS (the full
+   list is ACRONYM_WHITELIST in docs/validate-domain.py; keep both in sync).
+   When in doubt about another token, leave it.
 10. NO capitalized question words after a comma. Write "During X, which Y"
     not "During X, Which Y".
 11. Distractors are plausible-but-wrong (off-by-one numeric values, swapped

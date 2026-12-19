@@ -3,7 +3,8 @@
 //
 // data/offline/core.json   the shared app shell every saved course needs: the JS module graph
 //                          reached from js/app.js (minus per-cert lazy files), the CSS, the
-//                          small data JSON the app fetches, icons, home, /progress/, /offline.html
+//                          small data JSON the app fetches, icons, home, /progress/, /daily/
+//                          (with its own initDailyPage.js graph), /offline.html
 // data/offline/<slug>.json one live cert: its landing page, domain pages, quiz and mix shells,
 //                          domain question JSON, and its lazy full/acronyms/services modules
 //
@@ -28,11 +29,11 @@ const IMPORT_RES = [
 const TEMPLATE_RE = /import\(\s*`([^`]+)`\s*\)/g;
 const FETCH_RE = /fetch\(\s*['"`](\/data\/[^'"`$]+\.json)['"`]/g;
 
-function crawl(root, entry) {
+function crawl(root, entries) {
   const seen = new Set();
   const perCert = new Set(); // templates like js/data/acronyms/${slug}.js
   const dataUrls = new Set();
-  const stack = [entry];
+  const stack = [...entries];
   while (stack.length) {
     const rel = stack.pop();
     if (seen.has(rel)) continue;
@@ -151,7 +152,8 @@ export async function writeOfflinePage(root) {
 export function buildOffline(root, certs, today) {
   const outDir = path.join(root, 'data', 'offline');
   fs.mkdirSync(outDir, { recursive: true });
-  const { modules, perCert, dataUrls } = crawl(root, 'js/app.js');
+  // /daily/ boots its own module beside app.js (a <script> tag), so its graph is crawled too.
+  const { modules, perCert, dataUrls } = crawl(root, ['js/app.js', 'js/pages/daily/initDailyPage.js']);
 
   // Tab icons only: the install icons in manifest.json are fetched by the browser itself at install.
   const icons = ['/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png', '/apple-icon-180x180.png'];
@@ -159,7 +161,7 @@ export function buildOffline(root, certs, today) {
   const flags = fs.readdirSync(path.join(root, 'icons', 'flags')).filter(f => f.endsWith('.svg')).map(f => `/icons/flags/${f}`);
 
   const coreUrls = [
-    '/', '/progress/', '/offline.html', '/manifest.json', '/css/style.min.css',
+    '/', '/progress/', '/daily/', '/offline.html', '/manifest.json', '/css/style.min.css',
     ...icons, ...flags, ...dataUrls, ...modules.map(m => '/' + m),
   ];
   const core = describe(root, coreUrls);

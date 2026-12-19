@@ -2,6 +2,7 @@
 import { renderHero } from './renderHero.js';
 import { renderNewYear } from '../../components/newYear/renderNewYear.js';
 import { initHomeBanner } from '../../components/homeBanner/initHomeBanner.js';
+import { initJumbotron } from '../../components/jumbotron/initJumbotron.js';
 import { renderFeatured } from './renderFeatured.js';
 import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
@@ -45,6 +46,7 @@ export async function init() {
   const exams = [...certifications, ...EXTRA_EXAMS];
   const list = filter => renderCertList(exams, comingSoon, filter);
   renderHero(comingSoon, filter => searchHome(filter, list));
+  initJumbotron();
   renderHomeSponsor();
   renderHomeSaved();
   renderFeatured(null, certifications);

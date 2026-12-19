@@ -3,10 +3,12 @@
 // page block except the game (nav, footer, side tabs, search pill, toasts) is display:none, so
 // the document has nothing to scroll; the cookie banner stays above the game. --gs-k is the
 // fit scale set by fitGameScreen.js (zoom on .gs-fit), and tap targets divide by it to stay 44px.
+// A game inside a static page (#seo-static, /daily/) keeps its own ancestors shown (:has).
 const CSS = `
 html.gs-lock, html.gs-lock body { overflow: hidden !important; overscroll-behavior: none; }
 html.gs-lock body > :not(#main-content):not(#qb-consent):not(script):not(style) { display: none !important; }
-html.gs-lock #main-content > :not(#app), html.gs-lock #app > :not(.game-screen) { display: none !important; }
+html.gs-lock #main-content > :not(#app):not(:has(.game-screen)), html.gs-lock #app > :not(.game-screen) { display: none !important; }
+html.gs-lock #seo-static > :not(.game-screen):not(:has(.game-screen)), html.gs-lock #daily-app > :not(.game-screen) { display: none !important; }
 .game-screen { position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; z-index: 9000; max-width: none; margin: 0; display: flex; flex-direction: column; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: var(--bg); color: var(--text); overscroll-behavior: contain; }
 .gs-bar { flex: none; display: flex; align-items: center; gap: 10px; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 6px 12px; border-bottom: 1px solid var(--border); }
 .gs-info { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; font-size: 14px; line-height: 1.35; color: var(--text-mid); }

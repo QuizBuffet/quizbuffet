@@ -7,6 +7,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { buildDate, resolveDated } from './lib/resolveDated.mjs';
+const BUILD_DATE = buildDate();
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIR = path.join(ROOT, 'js', 'data', 'certifications');
@@ -37,8 +39,9 @@ const lightCerts = [];
 for (const slug of order) {
   const file = path.join(DIR, `${slug}.js`);
   const mod = await import(pathToFileURL(file).href);
-  const cert = mod.cert;
-  if (!cert) throw new Error(`Could not find \`export const cert\` in ${slug}.js`);
+  if (!mod.cert) throw new Error(`Could not find \`export const cert\` in ${slug}.js`);
+  // Dated { now, on, then } values resolve against the build date (scripts/lib/resolveDated.mjs).
+  const cert = resolveDated(mod.cert, BUILD_DATE);
 
   const light = {};
   for (const f of LIGHT_FIELDS) if (cert[f] !== undefined) light[f] = cert[f];

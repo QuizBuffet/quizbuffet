@@ -97,6 +97,13 @@ function sourcesHtml(road, data, esc) {
     </section>`;
 }
 
+// "Majors that lead here": the College page's majors (data/college.json) that list this road.
+function majorsLine(ROOT, road, esc) {
+  const majors = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'college.json'), 'utf8')).majors.filter(m => m.roads.includes(road));
+  return majors.length ? `
+      <p>${esc(t('college.roadMajors'))} ${majors.map(m => `<a href="/college/#${m.slug}">${esc(t(`college.major.${m.slug}`))}</a>`).join(', ')}</p>` : '';
+}
+
 function crumbs(items) {
   return { '@type': 'BreadcrumbList', 'itemListElement': items.map(([name, item], i) => ({ '@type': 'ListItem', 'position': i + 1, 'name': name, 'item': item })) };
 }
@@ -133,7 +140,7 @@ export function buildCareerPages({ ROOT, SITE, ORG, esc, buildStaticPageHtml, wr
     <section class="cr-notes">
       <p class="rm-disclaimer">${esc(t('career.honest'))}</p>
       <p class="rm-disclaimer">${esc(t('career.usData'))}</p>
-      <p>${fill(esc, 'career.pathLink', {}, `<a href="/roadmap/${road.path}/">${esc(t('roadmap.pathH1', { name: t(`roadmap.path.${road.path}.name`) }))}</a>`)}</p>
+      <p>${fill(esc, 'career.pathLink', {}, `<a href="/roadmap/${road.path}/">${esc(t('roadmap.pathH1', { name: t(`roadmap.path.${road.path}.name`) }))}</a>`)}</p>${majorsLine(ROOT, road.slug, esc)}
     </section>${sourcesHtml(road, data, esc)}
     <section class="rm-others">
       <h2>${esc(t('career.otherRoads'))}</h2>

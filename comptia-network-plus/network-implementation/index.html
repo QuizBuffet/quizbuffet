@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=969e066d" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=969e066d"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=183d46fa" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=183d46fa"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -173,7 +173,7 @@
       "url": "https://quizbuffet.com/comptia-network-plus/network-implementation/",
       "image": "https://quizbuffet.com/icons/og/comptia-network-plus-network-implementation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-19",
       "about": {
         "@type": "Thing",
         "name": "Network Implementation"
@@ -326,8 +326,8 @@
         <summary>An ISP needs to connect to three upstream providers and exchange routing tables with each. BGP is selected. What are the two types of BGP and how are they applied in this scenario?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Internal BGP (iBGP) is used between the ISP&#39;s routers and External BGP (eBGP) is used between the ISP and its upstream providers, eBGP sessions are established between routers in different autonomous systems (different ASNs) and are typically between directly connected routers; iBGP sessions are between routers within the same AS and distribute externally learned routes throughout the organization</li>
-            <li class="seo-sample-answer">B. Active BGP (aBGP) is used for primary upstream connections and Passive BGP (pBGP) is used for backup connections, the ISP establishes active sessions to two providers and passive sessions to one; passive BGP requires no configuration on the ISP&#39;s router</li>
-            <li class="seo-sample-answer">C. Public BGP (pBGP) is used for routing to internet destinations and Private BGP (prBGP) is used for routing to the ISP&#39;s internal customers, the distinction is based on whether the destination is publicly or privately addressed</li>
+            <li class="seo-sample-answer">B. Active BGP (ABGP) is used for primary upstream connections and Passive BGP (PBGP) is used for backup connections, the ISP establishes active sessions to two providers and passive sessions to one; passive BGP requires no configuration on the ISP&#39;s router</li>
+            <li class="seo-sample-answer">C. Public BGP (PBGP) is used for routing to internet destinations and Private BGP is used for routing to the ISP&#39;s internal customers, the distinction is based on whether the destination is publicly or privately addressed</li>
             <li class="seo-sample-answer">D. There is only one type of BGP, the internal vs. external distinction is a configuration option within a single protocol; iBGP and eBGP sessions are identical in operation and only differ in which ASN they announce to neighboring routers</li>
         </ul>
         <p class="seo-sample-explain">iBGP and eBGP are the two fundamental BGP session types, eBGP (External BGP) runs between routers in different autonomous systems (different AS numbers); the ISP establishes eBGP sessions with each of the three upstream providers exchanging full internet routing tables; iBGP (Internal BGP) distributes externally learned routes among the ISP&#39;s own internal routers; iBGP has different loop prevention rules (requiring full mesh or route reflectors) since the AS_PATH loop prevention used by eBGP doesn&#39;t apply internally. This is the correct answer.</p>
@@ -370,7 +370,7 @@
       </ul>
       <p><a href="/comptia-network-plus/">&larr; Back to N10-009 practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published N10-009 objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
     <div id="app"></div>
   </main>

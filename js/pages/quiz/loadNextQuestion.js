@@ -4,6 +4,7 @@ import { renderResults } from './renderResults.js';
 import { handleAnswer } from './handleAnswer.js';
 import { startTimer } from '../../utils/questionTimer.js';
 import { t } from '../../i18n/t.js';
+import { askFriendHtml } from '../../components/askFriend/askFriendHtml.js';
 
 export function loadNextQuestion(queue, index, domainSlug, domainName, backLink, totalCount) {
   if (index >= queue.length) {
@@ -16,9 +17,10 @@ export function loadNextQuestion(queue, index, domainSlug, domainName, backLink,
     `<span>${t('quiz.remaining', { name: domainName, count: remaining })}</span>
      <span class="kbd-hint">${t('quiz.kbdHint')}</span>`;
 
-  document.getElementById('explanation').innerHTML = '';
-
   const q = queue[index];
+  // "Ask a friend" sits under the choices until the answer; renderExplanation then redraws it.
+  document.getElementById('explanation').innerHTML = askFriendHtml(q, 'before_answer');
+
   startTimer();
   renderQuestion(q, chosen =>
     handleAnswer(q, chosen, domainSlug, totalCount, () =>

@@ -9,6 +9,9 @@
 // app.js's link handler recorded as history.state.from) or, after a direct landing, to backLink.
 // History: the entry the game loaded on is tagged qbBase and a same-URL entry tagged qbGame is
 // pushed on top, so Back lands on qbBase, which app.js hands to window.__qbGamePop.
+// backLink null: Exit, Escape and Back close the frame and stay on the page (onExit draws what
+// comes next; the Daily Challenge on /daily/). handle.dismiss() closes it the same way from code,
+// without confirm or onExit, and drops the history guard entry.
 import { gameScreenCss } from './gameScreenCss.js';
 import { fitGameScreen } from './fitGameScreen.js';
 import { confirmGameExit } from './confirmGameExit.js';
@@ -66,10 +69,12 @@ export function openGameScreen(main, { title = '', backLink = '/', confirmText =
   ro.observe(body);
   document.fonts?.ready.then(schedule);
 
+  let dismissing = false;
   function leave() {
     const from = history.state?.from;
-    onExit();
+    if (!dismissing) onExit();
     close();
+    if (dismissing || backLink === null) return;
     if (from && from !== gameUrl) { history.back(); return; }
     history.replaceState({}, '', backLink);
     window.dispatchEvent(new PopStateEvent('popstate'));
@@ -86,6 +91,13 @@ export function openGameScreen(main, { title = '', backLink = '/', confirmText =
     if (asking || exiting) return;
     if (!(await ask())) return;
     exiting = true;
+    if (history.state?.qbGame === gid) history.back();
+    else leave();
+  }
+  function dismiss() {
+    if (exiting || active !== handle) return;
+    exiting = true;
+    dismissing = true;
     if (history.state?.qbGame === gid) history.back();
     else leave();
   }
@@ -124,7 +136,7 @@ export function openGameScreen(main, { title = '', backLink = '/', confirmText =
   }
 
   window.addEventListener('resize', schedule);
-  const handle = { info: bar.querySelector('.gs-info'), bar, body, box, fit: schedule, close };
+  const handle = { info: bar.querySelector('.gs-info'), bar, body, box, fit: schedule, close, dismiss };
   active = handle;
   fit();
   return handle;

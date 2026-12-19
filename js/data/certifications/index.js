@@ -90,6 +90,35 @@ export const certifications = [
     ]
   },
   {
+    "slug": "comptia-cysa-plus-cs0-004",
+    "name": "CompTIA CySA+ (CS0-004)",
+    "code": "CS0-004",
+    "vendor": "CompTIA",
+    "tagline": "The current CySA+ exam: threat detection, vulnerability management, and incident response, now with AI in the SOC",
+    "domains": [
+      {
+        "slug": "security-operations",
+        "name": "Security Operations",
+        "weight": 34
+      },
+      {
+        "slug": "vulnerability-management",
+        "name": "Vulnerability Management",
+        "weight": 26
+      },
+      {
+        "slug": "incident-response-and-management",
+        "name": "Incident Response and Management",
+        "weight": 24
+      },
+      {
+        "slug": "reporting-and-communication",
+        "name": "Reporting and Communication",
+        "weight": 16
+      }
+    ]
+  },
+  {
     "slug": "comptia-cysa-plus",
     "name": "CompTIA CySA+",
     "code": "CS0-003",

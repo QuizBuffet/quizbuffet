@@ -4,6 +4,7 @@
 export const order = [
   'comptia-cloud-plus',
   'comptia-itf-plus',
+  'comptia-cysa-plus-cs0-004',
   'comptia-cysa-plus',
   'comptia-pentest-plus',
   'comptia-a-plus-core-1',

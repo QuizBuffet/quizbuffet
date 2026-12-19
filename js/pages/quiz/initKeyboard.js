@@ -5,8 +5,9 @@ export function initKeyboard() {
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     // Typing in a box (Quiz Party nickname, the daily test finder) or using the /daily/ test
-    // chips or the "Report this question" buttons (.rq) never picks an answer or presses Next.
-    if (e.target.closest?.('input, textarea, select, [contenteditable], #dl-chips, .rq')) return;
+    // chips or the "Report this question" (.rq) and "Ask a friend" (.af) controls never picks an
+    // answer or presses Next.
+    if (e.target.closest?.('input, textarea, select, [contenteditable], #dl-chips, .rq, .af')) return;
     const key = e.key.toLowerCase();
 
     if (key === 'enter' || key === ' ') {

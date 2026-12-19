@@ -4,7 +4,10 @@ export const cert = {
   code: '200-301',
   vendor: 'Cisco',
   tagline: 'The industry-standard entry into network engineering careers',
-  about: 'CCNA (Cisco Certified Network Associate, exam 200-301 v1.1) certifies professionals who can install, configure, operate, and troubleshoot small- to medium-sized networks. It covers network fundamentals, network access, IP connectivity (routing, OSPF), IP services (NAT, NTP, DHCP, QoS), security fundamentals, and automation and programmability, including AI/ML in network operations and REST APIs.',
+  // Dated change (scripts/lib/resolveDated.mjs): Cisco CCNA page, checked 2026-12-19: v2.0 released February 3, 2027; last day for v1.1 February 2, 2027.
+  about: { on: '2027-02-03', old: ['200-301 v1.1)'],
+    now: 'CCNA (Cisco Certified Network Associate, exam 200-301 v1.1) certifies professionals who can install, configure, operate, and troubleshoot small- to medium-sized networks. It covers network fundamentals, network access, IP connectivity (routing, OSPF), IP services (NAT, NTP, DHCP, QoS), security fundamentals, and automation and programmability, including AI/ML in network operations and REST APIs. Cisco releases CCNA v2.0 on February 3, 2027; you can take v1.1 until February 2, 2027.',
+    then: 'CCNA (Cisco Certified Network Associate, exam 200-301) certifies professionals who can install, configure, operate, and troubleshoot small- to medium-sized networks. It covers network fundamentals, network access, IP connectivity (routing, OSPF), IP services (NAT, NTP, DHCP, QoS), security fundamentals, and automation and programmability, including AI/ML in network operations and REST APIs. Cisco released CCNA v2.0 on February 3, 2027; the practice questions here were written against the v1.1 exam topics.' },
   details: '120 minutes · Multiple-choice and performance-based · Recommended prep: Implementing and Administering Cisco Solutions (CCNA) course',
   exam: { questions: '~100-120', minutes: 120, passing: 'Not published (varies by exam form)', cost: '$300', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required', retake: '5-day wait after each failed attempt (calendar days); no published attempt limit', source: 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html' },
   faq: [
@@ -16,6 +19,9 @@ export const cert = {
       a: 'The CCNA 200-301 exam costs $300 USD, though pricing can vary by country.' },
     { q: 'How hard is the CCNA exam?',
       a: 'It has a reputation as a tough associate-level exam because it packs networking fundamentals, IP connectivity, security, automation, and hands-on simulations into one 120-minute test. Most candidates study for two to four months, longer without prior networking experience.' },
+    { on: '2027-02-03', then: null,
+      now: { q: 'Is the CCNA exam changing in 2027?',
+        a: 'Yes. Cisco releases CCNA v2.0 on February 3, 2027, and you can still register for and take v1.1 until February 2, 2027. Cisco lists the same $300 price for both versions, and the exam number stays 200-301.' } },
     { q: 'How long is CCNA certification valid?',
       a: 'CCNA certification is valid for 3 years, renewed through Cisco Continuing Education credits or by passing a qualifying exam.' },
     { q: 'Is this CCNA practice test free?',
@@ -51,6 +57,8 @@ export const cert = {
     "steps": [
       "Create your Cisco account on cisco.com.",
       "Log in to the Cisco Certification Tracking System and choose exam 200-301 CCNA.",
+      { "on": "2027-02-03", "then": null,
+        "now": "Pick your version: v1.1 can be taken until February 2, 2027; v2.0 is delivered from February 3, 2027." },
       "Pick a Pearson VUE test center or online proctoring, and a date.",
       "Pay $300 with Pearson VUE, or use Cisco Learning Credits.",
       "Bring the required ID on exam day."

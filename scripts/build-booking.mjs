@@ -20,7 +20,7 @@ const ROWS = [
 
 export function bookingUrl(cert) { return `/${cert.slug}/${BOOK_SLUG}/`; }
 
-export function buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate }) {
+export function buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate, datedSwitch = () => '' }) {
   const out = [];
   for (const cert of certifications) {
     if (cert.domains.some(d => d.slug === BOOK_SLUG)) throw new Error(`${cert.slug}: a domain slug "${BOOK_SLUG}" collides with the booking page`);
@@ -35,7 +35,8 @@ export function buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPage
     // booking.name: optional short test name for the title and the cert page link (else the exam code).
     const vars = { name: cert.name, code: b.name || cert.code };
     const rel = `js/data/certifications/${cert.slug}.js`;
-    const modified = lastCommitDate(rel);
+    // A dated change (scripts/lib/resolveDated.mjs) that already switched changed the page that day.
+    const modified = [lastCommitDate(rel), datedSwitch(cert.slug)].sort().pop();
     const published = firstPublishDate(`${cert.slug}/${BOOK_SLUG}`, rel);
     const checked = displayDate(b.checked, cert);
     const url = `${SITE}${bookingUrl(cert)}`;

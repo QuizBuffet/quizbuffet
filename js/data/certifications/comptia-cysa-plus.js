@@ -8,6 +8,8 @@ export const cert = {
   details: 'Multiple-choice and performance-based · Recommended 4 years SOC/IR experience · Passing score 750/900',
   exam: { passing: '750 of 900', cost: '$439', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required; Network+, Security+, and 4 years SOC/incident-response experience recommended', retake: 'No wait for first retake; 14-day wait after each subsequent attempt', source: 'https://www.comptia.org/en-us/certifications/' },
   faq: [
+    { q: 'Is CS0-003 still the current CySA+ exam?',
+      a: { now: 'No. CompTIA released CySA+ CS0-004 on June 23, 2026, and the English CS0-003 exam retires on December 22, 2026 (translated versions on March 23, 2027). These questions cover CS0-003; for the current exam, use our CySA+ CS0-004 practice test at quizbuffet.com/comptia-cysa-plus-cs0-004/.', on: '2026-12-22', then: 'No. CompTIA released CySA+ CS0-004 on June 23, 2026, and the English CS0-003 exam retired on December 22, 2026 (translated versions retire on March 23, 2027). These questions cover CS0-003; for the current exam, use our CySA+ CS0-004 practice test at quizbuffet.com/comptia-cysa-plus-cs0-004/.' } },
     { q: 'Is CompTIA CySA+ CS0-003 being retired?',
       a: 'Yes. CompTIA launched CySA+ v4 (CS0-004) on June 23, 2026. Providers report CS0-003 retiring around December 22, 2026, though some report a same-day switchover, so confirm the date on CompTIA\'s site before you schedule. If you have not scheduled your exam yet, check CompTIA\'s site for which version you\'ll actually sit, since this practice bank is built around CS0-003\'s objectives and CS0-004 adds updated cloud/hybrid and AI-related security content.' },
     { q: 'What is the passing score for CySA+?',

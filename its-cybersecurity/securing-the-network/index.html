@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the ITS Cybersecurity exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cybersecurity/">IT Specialist Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/121">
         <summary>A network team still manages switches with Telnet. What is the main security problem with that?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Telnet cannot reach switches on other subnets</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Telnet has no encryption, so anyone capturing traffic can read passwords.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/122">
         <summary>A company transfers payroll files with FTP. Which protocol should replace it to encrypt both credentials and data?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. TFTP, the trivial file transfer protocol</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">SFTP runs over SSH and encrypts both the login and the file contents.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/124">
         <summary>Why can an attacker on a local subnet so easily convince hosts to send traffic through the attacker&#39;s machine using ARP?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. ARP encrypts replies with a weak key</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Hosts update their ARP cache from replies they never asked for, allowing spoofing.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/128">
         <summary>Spam is being sent through a company mail server from senders who have no accounts there. What misconfiguration is most likely?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An expired TLS certificate</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">An open relay forwards mail for anyone, which spammers abuse.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/133">
         <summary>A scan finds that many printers answer SNMPv2c requests using the community string &quot;public&quot;. What is the risk?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The printers will run out of paper faster</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">SNMPv1 and v2c send community strings unencrypted, and &quot;public&quot; is a well-known default.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/125">
         <summary>Several users suddenly get IP settings pointing to an unfamiliar default gateway and DNS server. A small unauthorized router was found plugged into a conference room jack. Which switch feature prevents this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Turning off DNS on all clients</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">DHCP snooping drops server replies arriving on untrusted ports, stopping rogue DHCP servers.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/129">
         <summary>Attackers keep sending email that claims to come from the company&#39;s own domain. Which set of DNS-published controls helps receiving servers detect and reject these forgeries?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. FTP, TFTP, and SFTP</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">SPF lists allowed senders, DKIM signs messages, and DMARC tells receivers what to do when checks fail.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-the-network/126">
         <summary>Users who type the correct domain of a bank are sent to an attacker&#39;s IP, and the bad mapping was traced to the company&#39;s caching DNS resolver. Which control helps validate DNS answers?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disabling the browser cache on every PC</li>

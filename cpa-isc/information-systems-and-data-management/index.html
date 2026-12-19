@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -260,7 +260,7 @@
       <p><strong>112 exam-style questions</strong> covering <strong>37% of the ISC exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/cpa-isc/">CPA Information Systems and Controls (ISC) practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/1">
         <summary>Which of the following BEST describes the role of network infrastructure within an organization&#39;s IT architecture?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Network infrastructure encompasses the hardware and software components, including routers, switches, firewalls, and cabling, that enable communication and data transfer between devices and systems within the organization</li>
@@ -270,7 +270,7 @@
         </ul>
         <p class="seo-sample-explain">Network infrastructure is the foundational communications layer of IT architecture, encompassing routers (directing traffic between networks), switches (connecting devices within a network), firewalls (controlling traffic flow based on security rules), cabling/wireless systems (physical/wireless transmission media), and supporting software and protocols. Together, these components enable all data communication between servers, end-user devices, cloud resources, and external networks. Understanding network infrastructure is essential for evaluating IT general controls, system availability, and cybersecurity posture.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/5">
         <summary>A company contracts with a cloud vendor to use the vendor&#39;s servers, storage, and networking equipment, but the company installs and manages its own operating systems, middleware, and applications. Which cloud computing service model does this arrangement BEST describe?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Software as a Service (SaaS), because the company is accessing software functionality provided by the vendor over the internet</li>
@@ -280,7 +280,7 @@
         </ul>
         <p class="seo-sample-explain">Infrastructure as a Service (IaaS) provides virtualized computing resources, servers (compute), storage, and networking, as a service. The vendor manages the physical hardware and virtualization layer. The customer is responsible for everything above: installing the OS, configuring middleware, deploying applications, and managing data. This model provides the most customer control and is used when organizations want to &#39;lift and shift&#39; their existing on-premises systems to the cloud while maintaining control over their software configurations.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/2">
         <summary>A company&#39;s IT architecture includes web servers, application servers, a database server, end-user workstations, and network switches. An IS auditor is evaluating which components require the most rigorous access controls to protect the integrity and confidentiality of financial data. Which component should receive the HIGHEST priority for access restriction?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The database server, because it stores the actual financial data and therefore represents the highest concentration of data confidentiality and integrity risk</li>
@@ -290,7 +290,7 @@
         </ul>
         <p class="seo-sample-explain">The database server contains the financial data itself, general ledger balances, transaction records, customer information, payroll data. Any unauthorized access, modification, or exfiltration directly affects data confidentiality, integrity, and availability. For an IS auditor evaluating IT general controls, the database server warrants the most stringent access controls: role-based access, privileged access management, database activity monitoring, and separation of duties between DBAs and end users.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/6">
         <summary>A software development firm uses a cloud environment that provides a pre-configured development platform including programming language runtimes, databases, testing frameworks, and deployment pipelines. The firm&#39;s developers write and deploy application code without provisioning or managing servers. Which cloud service model BEST describes this arrangement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Infrastructure as a Service (IaaS), because the cloud provider is supplying computing resources that the development firm uses to build its application</li>
@@ -300,7 +300,7 @@
         </ul>
         <p class="seo-sample-explain">Platform as a Service (PaaS) provides a managed development and deployment environment, including OS, language runtimes, databases, integration services, and deployment pipelines, so that developers can focus entirely on writing application code. Examples include AWS Elastic Beanstalk, Google App Engine, Microsoft Azure App Service, and Heroku. The provider manages all infrastructure and platform layers; the customer manages application code and data. This model maximizes developer productivity while eliminating infrastructure management overhead.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/10">
         <summary>A federal government agency wants to use cloud services for non-classified workloads but is required by regulation to use infrastructure shared only with other federal agencies that meet FedRAMP compliance standards. Which cloud deployment model MOST directly meets this requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Public cloud with enhanced encryption, adding encryption to a public cloud deployment provides sufficient isolation to meet government sharing restrictions</li>
@@ -310,7 +310,7 @@
         </ul>
         <p class="seo-sample-explain">A community cloud is infrastructure shared among organizations with common characteristics, regulatory requirements, or missions. In the federal government context, community clouds like AWS GovCloud or Microsoft Azure Government restrict tenancy to US government entities and contractors meeting FedRAMP requirements. This exactly matches the scenario: shared infrastructure, restricted to a defined community (federal agencies), meeting specific compliance standards. FedRAMP itself was designed to enable this community cloud model for government.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/3">
         <summary>An organization is performing an IT risk assessment. The assessment team discovers that the company&#39;s operating system on its primary accounting server has not received security patches in 18 months. Which risk does this MOST directly create?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Vulnerability to exploits targeting known security weaknesses in the unpatched operating system, which could allow unauthorized access, privilege escalation, or malware installation on the accounting server</li>
@@ -320,7 +320,7 @@
         </ul>
         <p class="seo-sample-explain">When an operating system goes 18 months without security patches, all vulnerabilities discovered and disclosed during that period remain unaddressed. Attackers can use publicly available exploit code targeting these known vulnerabilities to: gain unauthorized access to the accounting server, escalate privileges to administrator level, install malware or ransomware, exfiltrate financial data, or establish persistent backdoors. This is among the most common attack vectors in real-world breaches and represents a critical IT general control deficiency that would concern an IS auditor.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/7">
         <summary>A mid-sized company uses cloud-based accounting software that employees access through a web browser. The vendor hosts all servers, manages the database, provides automatic updates, and charges a monthly per-user subscription fee. The company&#39;s IT department is not involved in any technical administration of the software. Which cloud service model applies, and what is the PRIMARY responsibility retained by the company?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. IaaS, the company retains responsibility for configuring the operating system and installing security patches on the cloud servers</li>
@@ -330,7 +330,7 @@
         </ul>
         <p class="seo-sample-explain">Software as a Service (SaaS) delivers a fully managed application over the internet. The vendor manages everything: infrastructure, OS, database, application code, security patches, and updates. Under the shared responsibility model for SaaS, the customer&#39;s retained responsibilities are: (1) Identity and access management, provisioning users, assigning appropriate roles, revoking access when employees leave; (2) Data quality, ensuring transactions are entered accurately and that the data processed represents the organization&#39;s actual activity; (3) Output verification, reviewing reports and financial statements produced by the software for reasonableness and accuracy; (4) Contractual and compliance requirements, ensuring the SaaS arrangement meets data residency, privacy, and audit rights requirements.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-isc/information-systems-and-data-management/4">
         <summary>A company&#39;s three-tier architecture places web servers in a public-facing DMZ, application servers in an internal zone, and a database server in a restricted zone. A penetration test reveals that the web server can directly query the database server on port 1433 (SQL Server) without passing through the application server. Which conclusion does this finding support, and what remediation is MOST appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The three-tier architecture has been bypassed, direct web-to-database connectivity eliminates the application server&#39;s role as a security control layer; remediation requires firewall rules blocking direct web-to-database connections and routing all database queries through the application server tier</li>

@@ -17,6 +17,8 @@ import { loadNextQuestion } from './loadNextQuestion.js';
 import { certifications } from '../../data/certifications/index.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { t } from '../../i18n/t.js';
+import { takeDeepLinkId } from '../../router/takeDeepLinkId.js';
+import { pinQuestion } from '../../state/pinQuestion.js';
 
 export async function init() {
   renderAd('ad-top');
@@ -166,9 +168,18 @@ export async function init() {
     });
   }
 
+  // ?q=<id> (link in a copy credit): open the session on that question, skipping the
+  // completed, results, and pending-explanation screens.
+  const deepId = takeDeepLinkId();
+  const deep = deepId === null ? null : questions.find(q => String(q.id) === deepId);
+  if (deep) {
+    sessionStorage.removeItem(`qbs_${storageKey}_screen`);
+    clearWrongAnswer(storageKey);
+  }
+
   const prog = getDomainProgress(storageKey);
 
-  if (prog.completed) {
+  if (prog.completed && !deep) {
     document.getElementById('quiz-meta').textContent = t('quiz.completed', { name: domainName });
     renderDomainComplete(questions, prog.failed, storageKey, backLink, certMeta);
     return;
@@ -184,7 +195,11 @@ export async function init() {
     return;
   }
 
-  const queue = getSessionQueue(questions, prog.correct, storageKey, limit);
+  let queue = getSessionQueue(questions, prog.correct, storageKey, limit);
+  if (deep) {
+    pinQuestion(storageKey, deep.id);
+    queue = [deep, ...getSessionQueue(questions, prog.correct, storageKey, limit).filter(q => q.id !== deep.id)];
+  }
 
   const pending = getWrongAnswer(storageKey);
   if (pending) {

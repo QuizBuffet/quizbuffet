@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the ITS Databases exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-databases/">IT Specialist Databases practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/153">
         <summary>Which statement removes a table and all of its data?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. DELETE TABLE</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">DROP TABLE deletes the structure and its rows.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/157">
         <summary>What does NOT NULL on a column do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Requires every value to be unique across rows</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Rows without a value for the column are rejected.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/154">
         <summary>Which statement adds an Email column to Customers in ANSI SQL?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. UPDATE TABLE Customers ADD Email VARCHAR(100);</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">ANSI uses ADD COLUMN; SQL Server writes ADD without COLUMN.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/158">
         <summary>How does a UNIQUE constraint differ from a PRIMARY KEY?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. UNIQUE allows duplicate values</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Only one primary key is allowed and it is NOT NULL; UNIQUE is more flexible (SQL Server allows a single NULL).</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/162">
         <summary>Adding a NOT NULL column with no DEFAULT to a table that already has rows usually fails. Why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The existing rows would have no value for it</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Existing rows would hold NULL, which the constraint forbids; add a DEFAULT or fill values first.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/151">
         <summary>Which CREATE TABLE statement is valid?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. CREATE TABLE Pets (PetID INT PRIMARY KEY Name VARCHAR(30));</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Columns are separated by commas inside parentheses.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/155">
         <summary>What is stored in Status for task 1?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. NULL</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">The column was omitted, so its DEFAULT is used.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-object-management/152">
         <summary>Which INSERT fails?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. INSERT INTO Books (BookID, Title) VALUES (4, &#39;Dune&#39;);</li>

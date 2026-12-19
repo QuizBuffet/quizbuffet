@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>120 exam-style questions</strong> covering <strong>24% of the ITS Cybersecurity exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cybersecurity/">IT Specialist Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/222">
         <summary>A developer sets a web application&#39;s upload folder to chmod 777 to fix an error. Why is that a problem?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Any user or process can change files there</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">777 grants read, write, and execute to everyone, so any account can plant or alter files.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/226">
         <summary>A Windows laptop fleet needs full-disk encryption managed by the operating system. Which feature provides it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. BitLocker</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">BitLocker is Windows&#39; built-in full-volume encryption.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/221">
         <summary>A Linux administrator runs chmod 640 on a configuration file. What permissions result?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Owner read, write, and execute; group read and execute; others read</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">6 is read plus write, 4 is read, and 0 is no access, in owner, group, others order.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/228">
         <summary>A Linux laptop must keep its data unreadable if stolen. Which technology is the standard choice for encrypting its disk partitions?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. SELinux in enforcing mode</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">LUKS is the standard Linux disk encryption format used with dm-crypt.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/230">
         <summary>A technician finds Microsoft Defender Antivirus real-time protection turned off on a workstation, and the user says it slowed down a game. What should the technician do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Turn it back on and enforce it by policy</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Real-time protection is a core endpoint control and should be centrally enforced so users cannot disable it.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/223">
         <summary>An analyst runs ls -l on a Linux server and sees the output below. What is the security concern?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The file is owned by root, which is wrong</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The final r makes /etc/shadow world-readable, letting any user copy hashes for offline cracking.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/225">
         <summary>A sudoers entry reads: devuser ALL=(ALL) NOPASSWD: ALL. What risk does this create?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It disables the root account</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Unrestricted passwordless sudo turns any compromise of that account into full root control.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/securing-endpoint-devices/224">
         <summary>A hardening review runs find / -perm -4000 on a Linux server and spots /usr/bin/vim in the results along with the usual passwd and sudo entries. Why is this a concern?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The editor will run more slowly for all users</li>

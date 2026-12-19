@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>132 exam-style questions</strong> covering <strong>22% of the DOP-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-devops-engineer-professional/">AWS Certified DevOps Engineer Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/1">
         <summary>A DevOps team is redesigning a release process for a regulated application. The team wants every change to move from commit, to build, to automated validation, to approval, and then to deployment with clear evidence. Which pipeline design best matches the SDLC objective?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A staged CI/CD pipeline with source, build, test, approval, and deploy actions</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">A staged pipeline maps SDLC phases to auditable automation, making each promotion decision traceable before production deployment. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/5">
         <summary>A company is moving from waterfall-style releases to DevOps practices. What pipeline behavior best reflects the desired SDLC change?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Automate build, test, and deployment feedback loops around version-controlled changes</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">DevOps-oriented SDLC automation shortens feedback loops and makes version-controlled changes the unit of release. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/2">
         <summary>A company wants developers to receive feedback as soon as code is pushed, but production releases must occur only after broader validation. Which SDLC model should the pipeline implement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Manual integration only at the end of each quarter</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Continuous integration gives early build and test feedback, while continuous delivery keeps production promotion controlled by later validation or approval. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/6">
         <summary>A company deploys applications into separate development, staging, and production AWS accounts. The security team wants the pipeline to build once and promote the same artifact across accounts. Which pattern should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Build a new artifact independently inside every target account</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">A central pipeline with cross-account roles preserves artifact identity while separating duties across target accounts. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/10">
         <summary>A team wants to deploy to three Regions from one pipeline. What design consideration is most important?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Assume one Regional artifact bucket is automatically available to all pipeline actions</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Multi-Region pipelines need artifact availability and permissions aligned to the Region where each action runs. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/3">
         <summary>A release manager needs to know exactly which commit produced a deployed Lambda version. What SDLC practice supports this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Overwrite the same artifact name for every build</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Linking source revision, build execution, artifact, and deployment target provides release traceability across the SDLC. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/7">
         <summary>A startup uses a single AWS account with separate development and production environments. What pipeline pattern is sufficient while maintaining environment boundaries?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use the root user for every environment deployment</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">A single-account pipeline can still separate environments through stages, approvals, and least-privilege deployment roles. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/4">
         <summary>An organization wants feature teams to merge small changes frequently while keeping production stable. Which pipeline structure best supports this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Long-lived branches that merge only after months of development</li>

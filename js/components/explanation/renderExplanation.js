@@ -1,6 +1,7 @@
 // Shows why each answer is correct or wrong after the user submits an answer
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
+import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
 
 export function renderExplanation(question, onNext) {
   const items = question.answers.map(a => {
@@ -21,7 +22,7 @@ export function renderExplanation(question, onNext) {
   const el = document.getElementById('explanation');
   el.innerHTML =
     `<button class="next-btn" id="next-btn">${t('quiz.next')}</button>
-     <div class="explanation">${items}</div>
+     <div class="explanation"${questionRefAttr(question)}>${items}</div>
      ${report}`;
 
   document.getElementById('next-btn').addEventListener('click', onNext);

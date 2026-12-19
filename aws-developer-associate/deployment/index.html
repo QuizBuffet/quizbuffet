@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>120 exam-style questions</strong> covering <strong>24% of the DVA-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-developer-associate/">AWS Certified Developer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/291">
         <summary>A Lambda deployment ZIP fails because the handler imports a library that was not included. What should be added to the artifact?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The required runtime dependency or a referenced Lambda layer</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Lambda can import the library only if it is packaged with the function or supplied by a layer available at runtime. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/295">
         <summary>A Lambda function needs a shared observability extension across multiple functions. Which packaging option fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A Lambda layer or extension included with the functions</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Layers and extensions can distribute shared runtime components without copying the same files into every function package. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/292">
         <summary>A containerized application must use a specific application configuration file at startup. Where should the file be handled?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only in the CodeCommit pull request description</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">The runtime needs the configuration file through the image or task definition so the application can read it when the container starts. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/296">
         <summary>A SAM application has multiple Lambda functions and shared source code. What directory practice helps deployment?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Store all files in one untracked desktop folder</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">A predictable structure lets build tools locate handlers, dependencies, templates, and shared modules during packaging. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/300">
         <summary>A container build fails because the Dockerfile copies files from paths that do not exist in the build context. What should be fixed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. API Gateway throttling limits</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">The Docker build context controls which files are available, so COPY instructions must match the repository layout. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/293">
         <summary>A Node.js Lambda deployment uses native dependencies compiled for a laptop OS and fails in AWS. What should the developer do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increase the API Gateway timeout</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">Native packages must match the Lambda runtime and architecture, so they should be built in a compatible environment. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/297">
         <summary>A CodeBuild project cannot find the buildspec file. What should be checked?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The Lambda reserved concurrency value</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">CodeBuild needs the buildspec at the configured path so it can run the install, build, and artifact phases. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/deployment/294">
         <summary>A deployment artifact includes dev-only test frameworks and becomes too large. What should be adjusted?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable all unit tests permanently</li>

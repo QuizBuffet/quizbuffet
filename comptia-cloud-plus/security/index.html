@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>232 exam-style questions</strong> covering <strong>19% of the CV0-004 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-cloud-plus/">CompTIA Cloud+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/757">
         <summary>What does scanning scope define in a cloud vulnerability management program?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The speed at which vulnerability scans must complete</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Scanning scope establishes the boundaries of vulnerability assessment, which assets, environments, IP ranges, applications, and cloud services are included or excluded from scans. Without defined scope, critical assets may be missed or scans may violate boundaries. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/761">
         <summary>What does vulnerability identification involve in a cloud security program?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Physically inspecting cloud hardware for defects</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Vulnerability identification discovers and catalogs security weaknesses, misconfigurations, outdated software, weak authentication, exposed services, creating the inventory of issues that must be assessed and remediated. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/758">
         <summary>A security team runs vulnerability scans on their cloud environment but misses a critical internet-facing API gateway because it was not included in the scan scope. What scanning scope practice would MOST directly prevent this gap?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Run scans more frequently to increase the chance of discovering missed assets</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Cloud asset discovery tools automatically enumerate all cloud resources including dynamically provisioned ones. Reconciling discovered assets against scan scope ensures internet-facing resources are never inadvertently excluded. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/762">
         <summary>A cloud security team uses both authenticated and unauthenticated vulnerability scans. Which statement BEST explains why authenticated scanning provides more complete vulnerability identification?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Authenticated scans run faster than unauthenticated scans</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Authenticated scanning accesses the system internals with credentials, inspecting installed packages, running services, registry settings, and configuration files. This discovers vulnerabilities that are invisible from outside the system, providing significantly more complete identification. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/766">
         <summary>A vulnerability scanner reports 500 vulnerabilities. 50 have CVSS scores above 9.0, 150 score 7.0-8.9, and 300 score below 7.0. A CVE with score 8.5 has a public exploit and affects an internet-facing payment processing server. How should assessment rank this vulnerability relative to others with higher CVSS scores but no public exploits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Always prioritize by CVSS score alone regardless of exploit availability or system criticality</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Risk-based assessment factors in exploit availability (active exploitation possible immediately with public exploit), network exposure (internet-facing), and business impact (payment processing). These factors can elevate a lower CVSS score vulnerability above higher-score theoretical vulnerabilities with no known exploits. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/759">
         <summary>A cloud team plans to conduct penetration testing against their production environment. Before beginning, they must define scanning scope. Which elements are MOST critical to include in the scope definition?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the IP addresses of servers that have previously experienced incidents</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Penetration test scope must precisely define included and excluded targets (to prevent unintended system disruption or testing of systems without authorization), testing windows (to coordinate with operations), notification contacts (for immediate response if critical issues found), and cloud provider authorization (major providers require pre-approval for penetration testing). This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/760">
         <summary>A vulnerability management program scans on-premises systems thoroughly but only scans cloud resources quarterly due to perceived complexity. A cloud-hosted application is compromised through an unscanned vulnerability. What scanning scope principle was violated?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Cloud resources are inherently more secure than on-premises and require less frequent scanning</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Vulnerability scanning scope must treat cloud resources with the same rigor as on-premises, attackers do not distinguish between environments. Quarterly cloud scanning versus continuous on-premises scanning creates a systematic coverage gap that attackers exploit. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/security/763">
         <summary>A CSPM (Cloud Security Posture Management) tool identifies 847 misconfigurations across a cloud environment. 312 are labeled as critical, 285 as high, 150 as medium, and 100 as low. A security analyst must decide how to approach identification reporting to leadership. Which identification reporting approach provides the MOST actionable intelligence?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Report the total count of 847 misconfigurations without prioritization</li>

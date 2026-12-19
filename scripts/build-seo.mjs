@@ -1070,7 +1070,7 @@ async function buildDomainHtml(cert, domain, questions) {
       return `<li class="seo-sample-answer${isCorrect ? ' seo-sample-correct' : ''}">${a.id.toUpperCase()}. ${htmlEscape(a.text)}</li>`;
     }).join('\n            ');
     const explanation = q.explanations?.[q.correct] || '';
-    return `<details class="seo-sample-q">
+    return `<details class="seo-sample-q" data-qb-q="${cert.slug}/${domain.slug}/${q.id}">
         <summary>${htmlEscape(q.text)}</summary>
         <ul class="seo-sample-answers">
             ${answersHtml}

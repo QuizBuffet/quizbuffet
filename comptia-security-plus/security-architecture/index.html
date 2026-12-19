@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>199 exam-style questions</strong> covering <strong>18% of the SY0-701 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-security-plus/">CompTIA Security+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/611">
         <summary>What is the shared responsibility model in cloud computing and why is it a critical security concept?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The shared responsibility model means the cloud provider is responsible for all security, customers have no security obligations</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">The shared responsibility model defines exactly who secures what, customer and provider responsibilities are clearly delineated and vary by service model. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/615">
         <summary>What is a hybrid cloud architecture and what unique security challenges does it introduce?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A hybrid cloud combines public and private networks in an office building, it has no special security implications</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Hybrid environments require managing security across two different control planes, identity systems, and monitoring frameworks, creating unique complexity. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/612">
         <summary>A company migrates from an on-premises application to SaaS. In the on-premises model, the security team managed OS patching, database encryption, network controls, and application access. Which of these responsibilities shift to the SaaS provider and which remain with the customer?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. All four responsibilities transfer entirely to the SaaS provider, customers have no security obligations in SaaS</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">SaaS shifts infrastructure responsibilities to the provider while keeping access management and data governance with the customer, understanding this division is critical. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/616">
         <summary>An organization&#39;s hybrid architecture connects their on-premises data center to AWS via AWS Direct Connect. Sensitive financial data processes on-premises; non-sensitive web applications run in AWS. A security architect must secure the hybrid connection. What security controls are critical at this boundary?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Direct Connect is inherently secure, no additional security controls are needed for the hybrid connection</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Hybrid boundaries require layered security controls, segmentation, inspection, encryption, identity governance, and monitoring together secure the critical connection point. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/620">
         <summary>A security team scans a Terraform repository and discovers: database passwords hardcoded in variables, S3 buckets configured as public, and security groups allowing 0.0.0.0/0 on port 22. These configurations have been deploying to production for 6 months. What security failures does this represent?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. IaC repositories are development artifacts, production security is unaffected by repository configurations</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">All three findings are critical security misconfigurations that have been actively deployed to production, each requires immediate remediation and a retrospective review. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/1862">
         <summary>A healthcare organization classifies data into four tiers. Protected Health Information (PHI) is Restricted; employee HR records are Confidential; internal policies are Internal; and the organization&#39;s public website content is Public. A security team discovers an employee downloaded a file containing a mix of PHI and public policy text into a single document. How should this compound document be classified and why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The document should be classified based on an average of its content classifications, mixed documents receive an intermediate classification</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Documents containing mixed classification levels must be classified at the highest level present, because any exposure of the document exposes all of its content including the most sensitive. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/1866">
         <summary>An organization is choosing between three data-at-rest encryption approaches for a sensitive database: (1) full-disk encryption on the host server, (2) database transparent data encryption (TDE), and (3) application-layer column-level encryption. Which approach provides the strongest protection against a privileged database administrator who has full DBA credentials?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Full-disk encryption provides the strongest protection because it encrypts all data on the server including database files</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Application-layer column encryption is the only approach where a privileged DBA with full database credentials still sees only ciphertext for encrypted columns, because key authority is separated from database administration. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-architecture/613">
         <summary>An organization uses AWS EC2 (IaaS). A security breach occurs, an attacker exploited an unpatched OS vulnerability on the EC2 instance and accessed customer data stored in an unencrypted EBS volume. Which party failed in their shared responsibility and what specifically was each party&#39;s obligation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS is responsible for all EC2 security, the breach is AWS&#39;s liability</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>108 exam-style questions</strong> covering <strong>18% of the SCS-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-security-specialty/">AWS Certified Security Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/409">
         <summary>A public ALB must reject clients that use obsolete TLS versions while preserving HTTPS for modern browsers. What should the security engineer configure?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. An ELB security policy that permits only approved TLS versions and ciphers</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">ELB security policies define the TLS protocol and cipher suites used by HTTPS listeners.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/413">
         <summary>A company wants end users to know they are connecting to the intended public application domain. What data-in-transit control is required?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A trusted public certificate on the HTTPS endpoint that matches the application domain</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">A valid certificate lets clients authenticate the endpoint and establish an encrypted session.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/410">
         <summary>A compliance requirement states that all connections to an Amazon RDS database must use TLS. What should be implemented?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use public subnets for the database</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Database-side TLS enforcement and trusted certificates ensure clients establish encrypted database sessions.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/414">
         <summary>An ALB listener supports TLS, but scanners report weak ciphers. What should be changed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Rotate the application database password</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">The listener&#39;s security policy controls which cipher suites the ALB offers during TLS negotiation.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/418">
         <summary>A private application must consume an AWS service without traversing the public internet. What should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A public NAT gateway route to every service</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">VPC endpoints provide private connectivity to supported AWS services and can be scoped by policy.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/411">
         <summary>A CloudFront distribution serves an API. The company requires viewers to use HTTPS and origins to receive encrypted traffic. What configuration satisfies this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use a wider cache TTL for API responses</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront can enforce HTTPS from viewers and use encrypted connections to origins.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/415">
         <summary>An application sends customer data to an external partner API. The security team requires encryption and server identity validation. What should the client verify?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the HTTP response body length</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Client-side certificate validation prevents encrypted connections to an untrusted or impersonated endpoint.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/data-protection/412">
         <summary>A private API endpoint must be accessible only with TLS 1.2 or later. Which control should be selected?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Enable DynamoDB point-in-time recovery</li>

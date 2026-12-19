@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>170 exam-style questions</strong> covering <strong>34% of the DEA-C01 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-data-engineer-associate/">AWS Certified Data Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/1">
         <summary>A data engineering team must ingest clickstream events continuously from thousands of clients and allow multiple consumers to process the stream independently. Which AWS service should be used for the streaming source?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Amazon Kinesis Data Streams</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon Kinesis Data Streams stores ordered records in shards and lets multiple consumers read the clickstream with controllable retention and replay for downstream processing. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/5">
         <summary>A streaming pipeline must deliver events into Apache Flink processing with low latency and later archive raw data to S3. Which ingestion source is most appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Kinesis Data Streams feeding stream processing and archival consumers</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Kinesis Data Streams can act as the durable streaming source for low-latency consumers while also supporting additional consumers that archive records to S3. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/2">
         <summary>A company already runs Apache Kafka producers on premises and wants an AWS-managed Kafka-compatible ingestion layer. Which service should the data engineer select?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS Glue Data Quality</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon MSK provides managed Kafka brokers, so existing Kafka producers and consumers can continue using Kafka protocols while AWS operates the cluster infrastructure. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/6">
         <summary>A nightly data load reads several terabytes of CSV files from Amazon S3 into an ETL job. Which source pattern is being used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS PrivateLink</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon S3 batch ingestion fits scheduled processing of files that have already landed in object storage rather than continuous event-by-event processing. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/10">
         <summary>A company needs to ingest database tables in bulk from an Oracle source before enabling ongoing replication. Which AWS service is suitable?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon Q</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">AWS DMS full load copies existing source tables into AWS targets and is appropriate before enabling ongoing change replication. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/3">
         <summary>A DynamoDB-backed application needs downstream processing whenever table items are inserted or updated. Which source should be read?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon MSK</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">DynamoDB Streams captures item-level changes from the table in time order, which gives the pipeline a native change stream for inserts and updates. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/7">
         <summary>A partner SaaS application must periodically export customer records into an AWS data lake with minimal custom code. Which service should be considered?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon Managed Service for Apache Flink</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon AppFlow provides managed integrations from SaaS applications to AWS destinations, reducing custom extraction code for scheduled batch transfers. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/4">
         <summary>A migration pipeline must continuously replicate changes from an on-premises relational database into AWS for analytics. Which source capability fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS Glue workflows</li>

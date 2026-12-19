@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>120 exam-style questions</strong> covering <strong>24% of the ITS Cybersecurity exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cybersecurity/">IT Specialist Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/1">
         <summary>An attacker changes the dollar amount on a payment record while it sits in a database. The record is still readable and the system never goes offline. Which part of the CIA triad was violated?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Integrity</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Integrity means data stays accurate and unaltered by unauthorized parties, and the amount was altered.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/2">
         <summary>A traffic flood keeps employees from reaching the company web portal for six hours. No data is read or changed during the event. Which security goal was harmed most directly?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Confidentiality of customer data</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Availability means authorized users can reach systems when they need them, which the flood prevented.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/3">
         <summary>A technician is preparing a new file server before it joins the production network. Which set of actions best describes hardening it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Install every optional role so the server can handle any future request</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Hardening shrinks the attack surface by removing what is not needed and replacing insecure defaults.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/4">
         <summary>A payroll system sits behind a perimeter firewall and also uses host firewalls, MFA, encrypted disks, and log monitoring. Which principle does this layering show?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Security through obscurity, since attackers cannot see every control</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Several independent layers mean one failed control does not expose the system.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/9">
         <summary>Support staff have started pasting full customer records into a free public AI chatbot to draft replies faster. What is the main privacy concern?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Personal data may be kept or reused by the AI provider</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Public AI services may store prompts and use them for training, outside the company&#39;s privacy obligations.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/5">
         <summary>An employee sitting at a desk on the office LAN must reauthenticate, and their laptop&#39;s health is checked, before a finance app opens. Being inside the building earns no extra trust. Which security model is in use?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Zero Trust</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Zero Trust ignores network location and verifies identity and device posture for each access request.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/8">
         <summary>A friend asks a junior analyst to check whether the friend&#39;s employer&#39;s public website can be hacked, without telling the employer. The analyst has the skills to do it. What should the analyst do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Test at night when the site has the fewest visitors</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Testing without the owner&#39;s authorization is unethical and likely illegal, no matter the intent.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/security-principles/6">
         <summary>A security architect is asked to summarize the core idea of a Zero Trust architecture for leadership. Which statement is most accurate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Skip reauthentication for users connected through the corporate VPN</li>

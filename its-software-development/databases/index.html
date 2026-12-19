@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>120 exam-style questions</strong> covering <strong>24% of the ITS Software Development exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-software-development/">IT Specialist Software Development practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/381">
         <summary>Why does every table in a well-designed relational database have a primary key?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To keep rows in alphabetical order</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">A primary key is unique and not null, so every row can be found and referenced.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/382">
         <summary>The Orders table has a CustomerID column that refers to Customers. What does declaring it a foreign key do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It makes CustomerID unique in Orders</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Foreign keys enforce referential integrity between tables.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/386">
         <summary>Students take many courses, and each course has many students. How is this modeled in a relational database?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Course columns named Course1, Course2, Course3 in Students</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Many-to-many relationships are split into two one-to-many relationships through a linking table.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/387">
         <summary>A Contacts table stores several phone numbers in one column as 555-0101, 555-0199. Which normal form does this break?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Third normal form</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">1NF requires atomic values in each column, with no lists or repeating groups.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/388">
         <summary>In an OrderLine table, neither OrderID nor LineNumber is unique alone, but each pair is. What kind of key fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A two-column composite key</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">A composite key uses several columns together to identify a row.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/390">
         <summary>OrderLine(OrderID, ProductID, ProductName, Qty) has the primary key (OrderID, ProductID). ProductName depends only on ProductID. Which normal form is broken?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. BCNF only, while 3NF holds</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">A non-key column that depends on part of a composite key is a partial dependency, which 2NF forbids.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/391">
         <summary>Employee(EmpID, Name, DeptID, DeptName) has the key EmpID, and DeptName depends on DeptID. How do you bring it to 3NF?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Store DeptName in uppercase</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">DeptName depends on EmpID only through DeptID, a transitive dependency that 3NF removes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/databases/395">
         <summary>OrderLine(OrderID, ProductID, ProductName, UnitPrice, Qty) has the key (OrderID, ProductID). ProductName and UnitPrice depend only on ProductID. Which design fixes this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. OrderLine(OrderID, ProductName, UnitPrice, Qty) with the key OrderID</li>

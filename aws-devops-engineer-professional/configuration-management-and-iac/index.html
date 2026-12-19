@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>102 exam-style questions</strong> covering <strong>17% of the DOP-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-devops-engineer-professional/">AWS Certified DevOps Engineer Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/133">
         <summary>A platform team wants every application stack to define resources, dependencies, parameters, and exported values in a repeatable way. Which CloudFormation design should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A version-controlled template with Resources, Parameters, Outputs, and explicit dependencies where needed</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">A complete template makes the stack reproducible and lets CloudFormation understand resource creation order, configuration inputs, and values exported to other stacks. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/137">
         <summary>A CloudFormation template must expose a database endpoint to a dependent application stack. What template section supports this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Outputs with an export or a consumed stack output pattern</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Outputs publish useful values after stack creation, and exports can allow other stacks to reference them. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/134">
         <summary>A team repeatedly copies the same VPC resources into many templates and mistakes are increasing. Which IaC component pattern should reduce duplication?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Copy and paste the VPC resources into every template release</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Reusable components keep shared infrastructure definitions consistent while allowing teams to pass environment-specific inputs. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/138">
         <summary>A company wants a reusable template component but also wants teams to control allowed input values. What should be included?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Hardcoded production values in every property</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Parameter constraints restrict valid inputs and defaults improve usability without hardcoding every environment value. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/142">
         <summary>A team uses Terraform for some infrastructure but must deploy CloudFormation StackSets for AWS-managed account baselines. What is the DevOps concern?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Let every tool update every resource whenever it detects drift</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Multiple IaC tools can coexist when ownership is explicit and the same resource is not managed by competing systems. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/135">
         <summary>A CloudFormation template creates an Auto Scaling group and an Application Load Balancer target group. The group should not launch instances until the target group exists. What should the template use if implicit references are insufficient?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A random sleep command in a developer laptop script</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Dependency declarations or intrinsic references help CloudFormation order creation when one resource depends on another being ready. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/139">
         <summary>A team wants to model AWS infrastructure in TypeScript and synthesize CloudFormation templates in a pipeline. Which framework is most appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS CodeArtifact</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">AWS CDK lets teams define cloud infrastructure in programming languages and synthesize CloudFormation templates. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/configuration-management-and-iac/136">
         <summary>A security team wants infrastructure templates to be reviewed like application code. What template management practice is best?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Allow operators to edit live stack resources directly for speed</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>80 exam-style questions</strong> covering <strong>16% of the ITS Java exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-java/">IT Specialist Java practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/1">
         <summary>A class must be runnable with the `java` command. Which method header does the launcher look for?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `public static void main(String[] args)`</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">This is the standard entry point the launcher calls.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/2">
         <summary>Why is the standard `main` method declared `static`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Static methods run faster than instance methods</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Static methods belong to the class, so no instance is needed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/4">
         <summary>`java Sum 4 5` runs a main that executes `System.out.println(args[0] + args[1]);`. What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `9`</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Both arguments are Strings, so + joins them.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/5">
         <summary>`java Sum 4 5` runs `System.out.println(Integer.parseInt(args[0]) + Integer.parseInt(args[1]));`. What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Prints `9`</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Both Strings are parsed to int before adding.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/6">
         <summary>A program runs `System.out.println(args[0]);` but is started with `java Report` and no arguments. What happens?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It prints an empty line</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">args is empty, so index 0 does not exist.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/7">
         <summary>What does `System.out.println(args == null ? &quot;null&quot; : &quot;&quot; + args.length);` print when the program gets no arguments?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `1`</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The launcher passes an empty array, so args is not null.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/9">
         <summary>Does `static public void main(String[] values)` work as an entry point?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Yes; modifier order and the parameter name do not matter</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Only the types and the name main are fixed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/java-fundamentals/8">
         <summary>Which header is also a valid entry point the launcher accepts?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `public static void main(Object[] args)`</li>

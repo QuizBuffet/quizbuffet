@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>108 exam-style questions</strong> covering <strong>18% of the SCS-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-security-specialty/">AWS Certified Security Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/181">
         <summary>A retail site expects credential stuffing against its login endpoint during a sale. Which edge strategy should the security architect select?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use AWS WAF rate-based and bot-control protections at CloudFront with authentication failure monitoring</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Credential stuffing is a layer 7 abuse pattern, so edge filtering and rate controls near CloudFront can reduce malicious login attempts before they reach the origin.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/185">
         <summary>A globally distributed API must block requests from embargoed countries and known malicious IP ranges. Which edge strategy fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use CloudFront geographic restrictions and AWS WAF IP sets with logging</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Geographic and IP-based edge controls can enforce location and source restrictions before requests reach the application.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/182">
         <summary>An API is targeted by SQL injection and path traversal probes. Which edge security strategy aligns with the anticipated attack?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use only Shield Advanced without any web-layer rules</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Managed web exploit rules can block OWASP-style attacks while logs support safe tuning for legitimate traffic.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/186">
         <summary>An IoT platform needs to prevent devices with invalid policies from publishing to sensitive topics. Which edge-adjacent strategy applies?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use CloudFront cache behaviors for MQTT authorization</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">AWS IoT policies authorize device communication at the IoT service edge and limit topic access.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/190">
         <summary>An S3-backed web application allows browser uploads only from https://app.example.com. Which protection should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Wildcard CORS origins and methods for ease of integration</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">CORS rules should allow only the required browser origin and operations for the application.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/183">
         <summary>A media company expects volumetric HTTP floods against a public origin. Which edge strategy provides the strongest first line of defense?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Expose the origin directly and scale only the database</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront and AWS WAF reduce origin exposure, while Shield Advanced adds DDoS response capabilities for protected resources.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/187">
         <summary>A public API uses third-party clients with highly variable request rates. The team needs protection without blocking legitimate bursts from trusted partners. Which strategy should be selected?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Set one very low global rate limit for all clients</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">A blended edge strategy can limit abusive rates while making explicit allowance for known trusted client patterns.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/infrastructure-security/184">
         <summary>A company hosts public static content in S3 and wants controlled browser access from a specific application domain. Which threat should guide the edge strategy?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. EC2 instance metadata abuse from the browser</li>

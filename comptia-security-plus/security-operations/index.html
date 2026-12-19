@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>644 exam-style questions</strong> covering <strong>28% of the SY0-701 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-security-plus/">CompTIA Security+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/769">
         <summary>What is a secure baseline and what three activities are required to maintain it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A secure baseline is the minimum password length required by policy, it applies only to authentication</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Establish, deploy, and maintain are the three lifecycle activities for secure baselines, each is required for effective baseline management. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/773">
         <summary>What are the key security hardening measures for corporate mobile devices (smartphones and tablets)?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Mobile devices require no security hardening, the app store vetting process provides sufficient protection</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Mobile device hardening spans encryption, authentication, MDM controls, network security, and update management, a comprehensive approach. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/770">
         <summary>An organization adopts CIS Benchmark Level 2 as their Windows Server baseline. A compliance scan after deployment shows 94% of controls pass, with 6% failing due to conflicts with legacy application requirements. How should the baseline maintenance process handle these failures?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable the failing controls globally, application compatibility takes priority over all security controls</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Formal exception management with risk assessment, documentation, compensating controls, and periodic review is the correct process for baseline compliance failures. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/774">
         <summary>An MDM solution is deployed to manage corporate mobile devices. A security review finds that 15% of enrolled devices have jailbroken/rooted status detected. What actions should the MDM policy enforce and what does jailbreak detection enable?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Jailbroken devices should continue to have full corporate access, jailbreaking is a user choice that doesn&#39;t affect security</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">MDM policy for jailbroken devices must automatically remove corporate data access and notify security, the OS security model these devices depend on has been compromised. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/778">
         <summary>A penetration tester compromises a corporate workstation through a phishing email. Despite the user being a standard (non-admin) user, the tester is able to dump NTLM hashes from the system and use them for lateral movement. What hardening control would have prevented this specific attack?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Standard user accounts cannot have their credentials harvested, credential protection is only relevant for admin accounts</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Credential Guard&#39;s VBS-isolated LSASS specifically prevents NTLM hash extraction, it is the hardening control directly addressing this attack. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/771">
         <summary>An organization wants to implement baseline-as-code, defining secure baselines in version-controlled configuration files and automatically deploying them through CI/CD pipelines. What security benefits and risks does this approach introduce compared to manually-applied baselines?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Baseline-as-code provides no advantages over manual baseline application, automation introduces more errors than humans</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Baseline-as-code improves consistency and auditability while introducing code repository security and blast radius risks that require specific controls. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/772">
         <summary>A security team discovers that 200 servers deployed 18 months ago have significant configuration drift from the approved baseline, accumulated through ad-hoc changes made to resolve operational issues. Re-applying the baseline may break operational dependencies that have grown up around the drift. What is the correct approach to baseline remediation in this situation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Re-apply the baseline immediately to all 200 servers, configuration compliance is non-negotiable</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Systematic drift categorization, priority-based remediation, dependency assessment, and continuous monitoring prevent future drift while safely recovering from historical accumulation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-security-plus/security-operations/775">
         <summary>An organization allows BYOD (Bring Your Own Device) but must implement mobile security controls without accessing personal data on employee-owned devices. What technical architecture achieves this balance?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. BYOD is incompatible with security requirements, prohibit personal devices for corporate use</li>

@@ -111,8 +111,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>100 questions de type examen</strong> sur un domaine qui représente <strong>20 % de l’examen EXETAT-ELN</strong>. Correction immédiate à chaque réponse, suivi de progression, sans inscription.</p>
       <p>Ce domaine fait partie du <a href="/exetat-electronique/">test d’entraînement EXETAT : Électronique</a>. Chaque question est classée par objectif d’examen et par niveau de difficulté, pour vous permettre de travailler précisément les points à renforcer.</p>
       <h2>Exemples de questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/304">
         <summary>Une porte NON-ET (NAND) à deux entrées reçoit A = 1 et B = 1. Quelle est sa sortie ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Sortie NON-ET : 2</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">NAND est l&#39;inverse de ET : ET donne 1, donc NAND donne 0.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/308">
         <summary>Une porte OU à deux entrées reçoit A = 1 et B = 0. Quelle est sa sortie ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Sortie OU : 2</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">La sortie d&#39;une porte OU vaut 1 dès qu&#39;une entrée au moins vaut 1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/305">
         <summary>Quelle expression est équivalente à NON(X + Y) ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. NON X · NON Y</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">De Morgan : le complément d&#39;une somme est le produit des compléments.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/307">
         <summary>Combien de combinaisons des deux entrées donnent 1 à la sortie d&#39;une porte OU exclusif ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Une combinaison</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Seules les combinaisons 01 et 10 donnent 1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/309">
         <summary>Simplifier l&#39;expression M · N + M · NON N.</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. N</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">M · N + M · NON N = M (N + NON N) = M × 1 = M.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/302">
         <summary>Pour quelle combinaison de A, B, C la sortie d&#39;un NOR à trois entrées vaut-elle 1 ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A = 1, B = 1, C = 1</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Un NOR ne vaut 1 que si toutes ses entrées valent 0.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/303">
         <summary>Que vaut NON(NON(E · G + H)) ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. NON E + NON G + H</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Le double complément s&#39;annule : NON(NON X) = X.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/electronique-numerique/301">
         <summary>Combien de fonctions logiques distinctes peut-on définir avec deux variables d&#39;entrée ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 4 fonctions</li>

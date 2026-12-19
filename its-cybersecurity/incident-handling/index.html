@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the ITS Cybersecurity exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cybersecurity/">IT Specialist Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/401">
         <summary>A security team wants one system that collects logs from firewalls, servers, and endpoints, and correlates them to raise alerts. What should it deploy?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A SOAR platform that runs response playbooks</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">A security information and event management system centralizes and correlates log data to detect threats.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/402">
         <summary>Analysts repeat the same 12 steps for every phishing report. Which tool can run those steps automatically through playbooks?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A SIEM dashboard</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Security orchestration, automation, and response tools run playbooks across connected systems.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/406">
         <summary>Which SIEM correlation rule is most likely to catch password spraying across the company?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Successful logins during business hours</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Spraying spreads attempts across accounts, so correlating by source across accounts reveals it.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/407">
         <summary>Which alert most clearly needs escalation to the incident response team?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A blocked internet port scan</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">A confirmed compromise with active C2 is a true incident that needs response.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/408">
         <summary>Which set of actions fits a SOAR phishing playbook?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Analyze the email and purge copies</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Playbooks automate repeatable steps like analysis and cleanup across mailboxes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/411">
         <summary>An impossible travel alert fires because a user logged in from New York and then from Frankfurt 20 minutes later. The Frankfurt address belongs to the company&#39;s own VPN exit point. What is the best classification?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A true negative with no action needed</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The second login came through company infrastructure, so the travel was not real.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/412">
         <summary>A post-incident review finds that attackers used a remote admin tool that no detection rule covered. What should the team do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Add a detection for that tool and its behavior, and test it</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Missed activity should become new detection content, verified against the real technique.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-cybersecurity/incident-handling/416">
         <summary>A SOC queue shows the four alerts below. Which should be handled first?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Domain admin login from an unmanaged host</li>

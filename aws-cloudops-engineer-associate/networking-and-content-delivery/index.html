@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>90 exam-style questions</strong> covering <strong>18% of the SOA-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-cloudops-engineer-associate/">AWS Certified CloudOps Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/411">
         <summary>A CloudOps engineer creates private subnets for application servers that need outbound internet access for patching but must not accept inbound internet connections. Which VPC component should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A NAT gateway in a public subnet with private subnet routes pointing to it</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">A CloudOps engineer creates private subnets for application servers that need outbound internet access for patching but must not accept inbound internet connections. A NAT gateway in a public subnet gives private-subnet instances outbound IPv4 internet access while route tables still prevent unsolicited inbound internet connections to those instances. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/415">
         <summary>An EC2 instance in a private subnet cannot reach Amazon S3, and the company wants to avoid NAT data processing charges for S3 traffic. Which configuration helps?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. An S3 gateway VPC endpoint and route table entries for the private subnets</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">An EC2 instance in a private subnet cannot reach Amazon S3, and the company wants to avoid NAT data processing charges for S3 traffic. An S3 gateway endpoint keeps S3 traffic on the AWS network through route table entries and avoids sending that traffic through a NAT gateway. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/412">
         <summary>A new public web tier in a VPC cannot reach the internet even though instances have public IPv4 addresses. What route table entry is required?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A default route to an egress-only internet gateway for IPv4</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">A new public web tier in a VPC cannot reach the internet even though instances have public IPv4 addresses. Public IPv4 instances need a subnet route table path to the internet gateway before their public addresses can be used for internet connectivity. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/416">
         <summary>A security group should allow HTTPS from an Application Load Balancer to EC2 targets. What source should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 0.0.0.0/0 for all ports</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">A security group should allow HTTPS from an Application Load Balancer to EC2 targets. Referencing the load balancer security group allows only traffic forwarded by the ALB to reach the targets on HTTPS. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/420">
         <summary>Two VPCs need private connectivity and their CIDR ranges do not overlap. Which option can connect them directly?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS WAF</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Two VPCs need private connectivity and their CIDR ranges do not overlap. VPC peering provides private, direct connectivity between two non-overlapping VPCs when transitive routing is not required. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/413">
         <summary>An IPv6-only private subnet needs outbound internet access without allowing unsolicited inbound connections. Which component should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A NAT gateway for IPv6-only traffic</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">An IPv6-only private subnet needs outbound internet access without allowing unsolicited inbound connections. Public IPv4 instances need a subnet route table path to the internet gateway before their public addresses can be used for internet connectivity. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/417">
         <summary>A stateless network ACL blocks return traffic for application requests. What should be corrected?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Add an IAM permission boundary</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">A stateless network ACL blocks return traffic for application requests. Network ACLs are stateless, so both request traffic and return traffic on ephemeral ports must be explicitly allowed. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/414">
         <summary>A subnet should host public load balancers. What must be true about its route table?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It has no default route</li>

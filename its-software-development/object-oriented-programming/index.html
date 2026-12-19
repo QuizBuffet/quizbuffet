@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>70 exam-style questions</strong> covering <strong>14% of the ITS Software Development exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-software-development/">IT Specialist Software Development practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/216">
         <summary>A developer writes class Invoice { ... } and later runs var inv = new Invoice();. How do Invoice and inv relate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. inv is the class and Invoice is the object</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">A class is the blueprint, and each object created with new is a separate instance.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/217">
         <summary>Which statement about a C# constructor is correct?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. It has the same name as the class, no return type, and runs when an object is created</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Constructors initialize a new object&#39;s state as part of new.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/222">
         <summary>A class declares public decimal Balance { get; private set; }. What can code outside the class do with Balance?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Neither read nor assign it from outside</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">The getter is public, while the private setter lets only the class itself change the value.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/223">
         <summary>One constructor chains to another with : this(1). What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 0,5, since X keeps its default</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">this(1) runs first and sets X = 1 and Y = 2, then the calling constructor&#39;s body sets Y = 5.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/224">
         <summary>Each new Ticket increments a static field and copies it into an instance field. What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 1 3</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Count is shared, so it reaches 3; the third ticket stored 3 in its own Id.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/229">
         <summary>A property setter rejects negative values. What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. E10 is printed</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The setter throws before assigning, so the catch prints E and the balance keeps its starting 10.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/230">
         <summary>A class has an instance field int total and a static method static void Reset() { total = 0; }. What happens when it builds?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It compiles and resets total on every object</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">A static method has no this object, so it cannot touch instance fields directly.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/object-oriented-programming/235">
         <summary>A static class with a static constructor is used twice. What is the full output?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. ASNSN</li>

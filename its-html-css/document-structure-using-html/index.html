@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>25% of the ITS HTML and CSS exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-html-css/">IT Specialist HTML and CSS practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/101">
         <summary>Which element holds a single row inside an HTML table?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `&lt;tr&gt;`</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">The tr element represents one table row that contains cells.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/102">
         <summary>A data table needs column labels at the top that screen readers announce as headers. Which cell element should the first row use?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `&lt;td&gt;` with bold text</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Header cells are marked with th, which browsers render bold and assistive technology treats as headers.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/103">
         <summary>Review `&lt;table&gt;&lt;td&gt;Price&lt;/td&gt;&lt;td&gt;9.99&lt;/td&gt;&lt;/table&gt;`. What is wrong with the structure?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Tables may contain only `&lt;th&gt;` cells in the first row, so data cells there are an error</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Td and th elements belong inside tr; the parser repairs the markup by creating the missing row.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/105">
         <summary>What is the benefit of grouping table rows with `&lt;thead&gt;`, `&lt;tbody&gt;`, and `&lt;tfoot&gt;`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. They add semantic row groups for styling and let browsers repeat headers on printed pages</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Row groups add structure for styling, scripting, and printing while keeping header and footer rows distinct from data.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/109">
         <summary>An author separates paragraphs by ending each one with `&lt;br&gt;&lt;br&gt;` inside a single `&lt;p&gt;`. Why is this discouraged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Breaks carry no paragraph meaning, so screen readers hear one long paragraph and margins cannot control spacing</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Br is for breaks within a paragraph such as addresses or poetry; separate paragraphs need separate p elements.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/104">
         <summary>A table has three columns, and the designer wants a single title cell across the entire top row. Which cell markup does that?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `&lt;th rowspan=&quot;3&quot;&gt;Quarterly Sales&lt;/th&gt;`</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">The colspan attribute makes a cell span the stated number of columns.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/107">
         <summary>A page uses `&lt;h1&gt;` for the title and then jumps straight to `&lt;h4&gt;` for section names because the author likes the smaller size. What is the correct assessment?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Browsers refuse to render an `&lt;h4&gt;` without a preceding `&lt;h3&gt;`</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Heading levels convey structure, so sections under an h1 should be h2, with appearance controlled by CSS.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/document-structure-using-html/120">
         <summary>A countdown list must display 5, 4, 3, 2, 1 next to five items written in that order. Which markup produces those markers without CSS?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `&lt;ol type=&quot;reverse&quot;&gt;`</li>

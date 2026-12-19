@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>134 exam-style questions</strong> covering <strong>27% of the MO-210 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/mos-excel/">Microsoft Office Specialist: Excel Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/1">
         <summary>An office assistant received a comma-separated file of vendor contacts and wants to bring it into the open workbook. They want to preview the columns before anything lands on a sheet. Which command should they use?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Insert &gt; Object &gt; Create from File</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">From Text/CSV, in the Get &amp; Transform Data group on the Data tab, opens a preview of the file with delimiter and data type settings before loading.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/2">
         <summary>A clerk imports a CSV file with From Text/CSV and clicks Load in the preview window without changing any settings. Where does the imported data appear?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. As a table on a new worksheet</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">By default, Load places the data as an Excel table on a new worksheet and keeps a query that can be refreshed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/5">
         <summary>In the From Text/CSV preview, names such as José and Müller show strange symbols in place of the accented letters. The file was saved in UTF-8 by another program. Which setting most likely fixes the preview?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Change File Origin to 65001: Unicode (UTF-8)</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">File Origin sets the character encoding Excel uses to read the file; choosing UTF-8 makes the accented letters display correctly.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/6">
         <summary>A planner is importing a CSV file and wants the data to start at cell B4 of an existing Summary sheet rather than on a new sheet. What should they do in the preview window?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Choose Load To, pick Table, then Existing worksheet and enter Summary!$B$4</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Load To opens the Import Data dialog, where Existing worksheet lets you choose the exact starting cell for the table.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/7">
         <summary>A team imported a CSV file of weekly orders with From Text/CSV. Each Monday the same file on the shared drive is overwritten with new data. How can the workbook show the new orders without importing the file again?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Data &gt; Refresh All</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Imported data is backed by a query, so Refresh All rereads the source file and updates the table in place.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/9">
         <summary>A shipping list in a CSV file has ZIP codes such as 02134 and 07030. After a quick import, the codes appear as 2134 and 7030. The analyst wants to keep the leading zeros in a refreshable import. What should the analyst do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Transform Data, then set the ZIP column to Text</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Power Query detected the column as a number, which drops leading zeros; changing the column type to Text keeps them on every refresh.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/10">
         <summary>An analyst enters a URL in From Web. The Navigator window lists Document, Table 0, Table 1, and Table 2. Only one of them holds the population figures the analyst wants. How can they make sure they load the right one?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Load all of them and delete the extra sheets afterward</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Selecting an item in the Navigator shows its contents in the preview pane, so the analyst can confirm the right table before clicking Load.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/13">
         <summary>A CSV file has 5,000 rows. In the Product Code column, rows 1 to 300 hold whole numbers, and later rows hold codes such as A-7781. With default settings, the later codes load as errors. Which preview setting best prevents this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Set File Origin to 1252: Western European (Windows)</li>

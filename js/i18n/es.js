@@ -315,6 +315,7 @@ export default {
   'quiz.incorrectAria': '{letter}: incorrecta',
   'quiz.next': 'Siguiente pregunta →',
   'quiz.report': 'Reportar esta pregunta',
+  'copy.credit': 'Tomado de QuizBuffet.com: {url}',
   'quiz.reportSubject': 'QuizBuffet - Reporte de pregunta: {id}',
   'quiz.reportBody': 'ID de la pregunta: {id}\n\nProblema:\n',
 

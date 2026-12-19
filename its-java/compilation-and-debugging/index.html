@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>70 exam-style questions</strong> covering <strong>14% of the ITS Java exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-java/">IT Specialist Java practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/431">
         <summary>javac reports `error: &#39;;&#39; expected` for the line `int total = 0`. What is wrong?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The statement is missing its semicolon</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Every Java statement ends with a semicolon.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/432">
         <summary>Which kind of error stops javac from producing a .class file?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A logic error in a formula</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">The compiler rejects code that breaks the language rules.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/436">
         <summary>javac reports `package system does not exist` for `system.out.println(&quot;x&quot;);`. What is the fix?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Change println to print</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Java names are case-sensitive, and the class is System.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/437">
         <summary>In a stack trace, what does the first `at` line show?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The line javac compiled first, before the program started</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Traces list the deepest call first.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/440">
         <summary>`int a = 4, b = 5; double avg = (a + b) / 2;` gives 4.0 instead of 4.5. What fixes it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Add parentheses around the 2 in the division</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">A double operand keeps the fraction.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/438">
         <summary>A trace reads `java.lang.ArithmeticException: / by zero` then `at Calc.divide(Calc.java:12)` then `at Calc.main(Calc.java:5)`. Where did the division happen?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Line 1 of Calc.java</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The top frame is where the exception was thrown.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/446">
         <summary>What does `incompatible types: possible lossy conversion from double to int` mean?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An int is assigned to a double, which always needs a cast</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Narrowing needs an explicit cast.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/compilation-and-debugging/442">
         <summary>What does `boolean done = false; if (done = true) System.out.print(&quot;yes&quot;); else System.out.print(&quot;no&quot;);` print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `false`</li>

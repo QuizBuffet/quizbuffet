@@ -316,6 +316,7 @@ export default {
   'quiz.incorrectAria': '{letter}\u202f: réponse incorrecte',
   'quiz.next': 'Question suivante →',
   'quiz.report': 'Signaler cette question',
+  'copy.credit': 'Extrait de QuizBuffet.com\u202f: {url}',
   'quiz.reportSubject': 'QuizBuffet - Signalement de question\u202f: {id}',
   'quiz.reportBody': 'Identifiant de la question\u202f: {id}\n\nProblème\u202f:\n',
 

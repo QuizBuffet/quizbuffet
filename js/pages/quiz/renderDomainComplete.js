@@ -6,6 +6,7 @@ import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
+import { questionRefAttr } from '../../components/copyCredit/questionRefAttr.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
   const failedSet  = new Set(failedIds);
@@ -15,7 +16,7 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
   const rows = questions.map(q => {
     const ok = !failedSet.has(q.id);
     return `
-      <div class="result-item">
+      <div class="result-item"${questionRefAttr(q)}>
         <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? t('results.pass') : t('results.fail')}</span>
         <span class="result-question">${formatQuizText(q.text)}</span>
       </div>`;

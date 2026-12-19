@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>60 exam-style questions</strong> covering <strong>15% of the CSSGB exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/six-sigma-green-belt/">Six Sigma Green Belt practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/341">
         <summary>What is the main purpose of using statistical process control on an improved process?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To remove variation from the process, so that each unit is identical to the others</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Control charts separate signals from routine variation so the team can respond quickly.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/344">
         <summary>What is the goal of rational subgrouping when charting a process?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Variation within a subgroup is mostly common cause, so differences between subgroups point to special causes</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Subgroups are formed so that routine variation stays inside them and changes show up between them.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/342">
         <summary>On an X-bar chart that has been stable for weeks, one point falls above the upper control limit while the other points look random. What is the best response?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Adjust the process setting downward by the amount the point lies above the center line</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">A point beyond a 3-sigma limit is a signal, so the team investigates what changed at that time.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/347">
         <summary>An X-bar and R chart uses subgroups of 5. The grand mean is 50.0 and R-bar is 4.0. Use limits of grand mean plus or minus A2 times R-bar with A2 = 0.577. What are the X-bar chart control limits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. UCL 50.577 and LCL 49.423</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">A2 times R-bar = 0.577 times 4.0 = 2.308, so the limits are 50.0 + 2.308 = 52.308 and 50.0 - 2.308 = 47.692.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/348">
         <summary>A p chart tracks the fraction of defective units in samples of 200. The average fraction defective is 0.04. Use limits of p-bar plus or minus 3 times the square root of p-bar times (1 - p-bar) divided by n, and set any negative limit to 0. What are the control limits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. UCL 0.0416 and LCL 0</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">The standard error is the square root of 0.04 times 0.96 / 200 = 0.01386, so UCL = 0.04 + 0.0416 = 0.0816, and the LCL of -0.0016 is set to 0.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/345">
         <summary>A bottle filler has four heads that run at slightly different average fill volumes. Each hourly subgroup on an X-bar and R chart holds one bottle from each head. What is the most likely result?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Head differences inflate the ranges, so the limits are too wide and a real shift in one head is hard to see</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Differences between heads sit inside each subgroup, so R-bar and the limits grow and real shifts in a single head are masked.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/349">
         <summary>Five subgroups of 5 have ranges of 3, 5, 4, 6, and 2. Use the R chart upper limit D4 times R-bar, with D4 = 2.114 for subgroups of 5, and 2.282 for subgroups of 4. A new subgroup of 5 has a range of 9. Which statement is correct?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The UCL is 8.456, so the new range of 9 signals a special cause</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">R-bar = (3 + 5 + 4 + 6 + 2) / 5 = 4.0, so UCL = 2.114 times 4.0 = 8.456, and 9 is above it.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="six-sigma-green-belt/control-phase/343">
         <summary>An X-bar chart has a center line of 50.0 and control limits of 47.0 and 53.0. A signal occurs at the eighth consecutive point on the same side of the center line. The first ten subgroup means are 49.6, 50.4, 50.3, 50.9, 50.2, 51.1, 50.6, 50.8, 50.5, and 50.2. At which point does the first signal occur?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Point 10, the eighth mean in a run that starts at point 3</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>112 exam-style questions</strong> covering <strong>20% of the N10-009 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-network-plus/">CompTIA Network+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/319">
         <summary>What is a static route and when is it most appropriate to use?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A static route is a manually configured route that tells the router how to reach a specific destination network, it does not change unless an administrator modifies it; static routes are most appropriate for small stable networks with few routes, stub networks with only one path to the rest of the network, and providing a default route (0.0.0.0/0) to the internet</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Static routes are manually configured entries in the routing table specifying a destination network, subnet mask, and next-hop address or exit interface, they are ideal for stub networks (one path in/out), point-to-point WAN links, default routes to internet gateways, and small networks where the simplicity of static routing outweighs the management overhead. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/323">
         <summary>What is the primary distinction between OSPF, EIGRP, and BGP in terms of their use cases?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. OSPF and EIGRP are Interior Gateway Protocols (IGPs) used for routing within a single organization&#39;s network (autonomous system); BGP is an Exterior Gateway Protocol (EGP) used for routing between autonomous systems, BGP is the protocol of the internet backbone exchanging routes between ISPs and large organizations; OSPF is link-state and vendor-neutral; EIGRP is advanced distance-vector and Cisco-proprietary (now open standard)</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">The IGP vs. EGP distinction defines the primary use case, OSPF (Open Shortest Path First) uses link-state algorithms to build a topology map within one AS; EIGRP (Enhanced Interior Gateway Routing Protocol) uses a diffusing computation algorithm within one AS; BGP (Border Gateway Protocol) is the only widely deployed EGP, exchanging routing information between autonomous systems at internet scale using path attributes for policy control. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/320">
         <summary>A router has a static route to 10.5.0.0/16 via next-hop 192.168.1.1. OSPF also learns a route to 10.5.0.0/16 via 192.168.1.2. The network to 10.5.0.0/16 fails. What happens to traffic destined for 10.5.0.0/16 and what concept does this illustrate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Traffic automatically fails over to the OSPF route via 192.168.1.2, static routes automatically yield to dynamic routes when the static route&#39;s next-hop becomes unreachable; OSPF reconvergence provides seamless failover</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">The static route with AD 1 is preferred over OSPF with AD 110, since the static route is still present in the routing table (the router can still reach next-hop 192.168.1.1 even if the ultimate destination is unreachable), traffic continues forwarding to a black hole; this illustrates why static routes require careful management and why floating static routes (configured with higher AD than the primary dynamic protocol) are used for backup purposes. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/321">
         <summary>A network engineer wants to add a backup route to 172.16.0.0/16 that activates only when the primary OSPF route fails. OSPF has an administrative distance of 110. How should the floating static route be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Configure the static route with administrative distance 1 (default for static routes), since 1 is lower than OSPF&#39;s 110, the static route will be preferred and OSPF will serve as backup</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">A floating static route uses an AD greater than the primary protocol, when OSPF is active, the OSPF route (AD 110) wins and the static route (AD 111 or higher) is not installed in the routing table; when OSPF fails and removes its route, the floating static route with AD 111 is installed as the backup; the AD must be higher than 110 for OSPF to remain primary. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/324">
         <summary>A large enterprise network has five locations connected in a hub-and-spoke topology. Engineers must choose between OSPF and EIGRP for the internal routing protocol. OSPF uses cost (based on bandwidth) as its metric while EIGRP uses a composite metric. What key operational difference should influence this decision?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. OSPF converges faster than EIGRP in all network scenarios, OSPF&#39;s HELLO interval is always shorter than EIGRP&#39;s making it the universally preferred choice for hub-and-spoke networks where fast failover is critical</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Vendor neutrality is a critical differentiator, EIGRP was Cisco-proprietary for decades (now an IETF informational RFC but still primarily Cisco-implemented); if the enterprise has multi-vendor equipment OSPF is required; EIGRP&#39;s unequal-cost load balancing (variance command) is a genuine advantage over OSPF for traffic engineering in hub-and-spoke designs. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/322">
         <summary>A company has a hub-and-spoke WAN with 50 branch offices. The network architect considers using static routes at headquarters pointing to each branch subnet. A consultant recommends against this. What specific operational challenge makes static routing impractical for this design at scale?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Static routes cannot be used across WAN links, they only function on LAN segments within the same broadcast domain; WAN connections require dynamic routing protocols regardless of network size</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Manual management burden and lack of automatic convergence are the core problems with static routing at scale, with 50 branches and potentially multiple subnets per branch the administrator must maintain potentially hundreds of static routes; any change requires manual intervention at headquarters; a failed WAN link creates a black hole that persists until an administrator removes or corrects the static route; dynamic routing automates all of this. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/325">
         <summary>An ISP needs to connect to three upstream providers and exchange routing tables with each. BGP is selected. What are the two types of BGP and how are they applied in this scenario?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Internal BGP (iBGP) is used between the ISP&#39;s routers and External BGP (eBGP) is used between the ISP and its upstream providers, eBGP sessions are established between routers in different autonomous systems (different ASNs) and are typically between directly connected routers; iBGP sessions are between routers within the same AS and distribute externally learned routes throughout the organization</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">iBGP and eBGP are the two fundamental BGP session types, eBGP (External BGP) runs between routers in different autonomous systems (different AS numbers); the ISP establishes eBGP sessions with each of the three upstream providers exchanging full internet routing tables; iBGP (Internal BGP) distributes externally learned routes among the ISP&#39;s own internal routers; iBGP has different loop prevention rules (requiring full mesh or route reflectors) since the AS_PATH loop prevention used by eBGP doesn&#39;t apply internally. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-implementation/326">
         <summary>An OSPF network has an area 0 backbone with two other areas (area 1 and area 2). All inter-area traffic must pass through area 0. A network engineer adds a direct physical link between an area 1 router and an area 2 router to reduce latency for inter-area traffic. The shortcut link does not work as expected. Why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The shortcut link fails because OSPF requires all area links to use fiber optic connections, copper links between areas are not supported in multi-area OSPF designs</li>

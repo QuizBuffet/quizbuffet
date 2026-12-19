@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>110 exam-style questions</strong> covering <strong>22% of the DEA-C01 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-data-engineer-associate/">AWS Certified Data Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/301">
         <summary>A daily ETL pipeline has extract, validation, transform, and load steps with retries and conditional branches. Which service can coordinate these steps?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. AWS Step Functions</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Step Functions provides durable workflow state, retries, branching, and execution history for multi-step ETL orchestration. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/305">
         <summary>An MWAA DAG stays queued and never starts after a deployment. What should be checked first?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. DAG syntax, scheduler health, worker capacity, and environment logs</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Queued Airflow tasks can result from parse errors, scheduler issues, insufficient workers, or execution failures that are visible in MWAA logs. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/302">
         <summary>A team already maintains Airflow DAGs for dependent data jobs and wants AWS to operate the Airflow environment. Which service should they use?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon Aurora</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon MWAA runs managed Apache Airflow so existing DAG-based pipeline dependencies and schedules can be operated without self-managing Airflow infrastructure. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/306">
         <summary>A Step Functions execution fails on a Glue job task and retries do not occur. What should the engineer inspect?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon DynamoDB Streams</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Step Functions retries only when configured errors match the task failure, so the state definition and failure name must be reviewed. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/310">
         <summary>A Lambda function needs to write items to DynamoDB after cleaning records. Which coding approach is appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS DMS</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">The AWS SDK provides DynamoDB APIs that Lambda code can call to write transformed records into the table. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/303">
         <summary>Several AWS Glue jobs and crawlers must run as a single dependent workflow. Which feature is most direct?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS Step Functions</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">AWS Glue workflows coordinate Glue jobs and crawlers with triggers, dependencies, and run visibility inside the Glue service. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/307">
         <summary>An Airflow task fails because it cannot assume the role used for an AWS operation. What area should be reviewed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon Redshift materialized views</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">MWAA tasks use AWS permissions assigned to the environment or task integration, so the execution role must allow the attempted operation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-data-engineer-associate/data-operations-and-support/304">
         <summary>A simple serverless pipeline needs to start when an event arrives and then call AWS services in sequence. Which orchestration pattern fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. AWS Lambda</li>

@@ -9,6 +9,7 @@ import { formatQuizText } from '../../utils/formatQuizText.js';
 import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
+import { questionRefAttr } from '../../components/copyCredit/questionRefAttr.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
   const failedIds = new Set(JSON.parse(sessionStorage.getItem(`qbs_${domainSlug}_failed`) || '[]'));
@@ -31,7 +32,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     const ok = !failedIds.has(q.id);
     const domainTag = q._domainName ? `<span class="result-domain">${q._domainName}</span>` : '';
     return `
-      <div class="result-item">
+      <div class="result-item"${questionRefAttr(q)}>
         <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? t('results.pass') : t('results.fail')}</span>
         <span class="result-question">${domainTag}${formatQuizText(q.text)}</span>
       </div>`;

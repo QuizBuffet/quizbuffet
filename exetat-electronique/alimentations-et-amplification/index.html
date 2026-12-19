@@ -111,8 +111,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>100 questions de type examen</strong> sur un domaine qui représente <strong>20 % de l’examen EXETAT-ELN</strong>. Correction immédiate à chaque réponse, suivi de progression, sans inscription.</p>
       <p>Ce domaine fait partie du <a href="/exetat-electronique/">test d’entraînement EXETAT : Électronique</a>. Chaque question est classée par objectif d’examen et par niveau de difficulté, pour vous permettre de travailler précisément les points à renforcer.</p>
       <h2>Exemples de questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/104">
         <summary>Dans une alimentation de poste radio, quel est le rôle du transformateur placé avant les diodes ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Abaisser la tension du secteur</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Il ramène 220 V à quelques volts et sépare le montage du réseau.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/106">
         <summary>Un pont de diodes redresse la tension du secteur à 50 Hz. Quelle est la fréquence de l&#39;ondulation obtenue ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 50 Hz</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Le redressement double alternance donne deux bosses par période : 2 × 50 = 100 Hz.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/103">
         <summary>Dans une alimentation filtrée par condensateur, on augmente le courant demandé par la charge. Que devient l&#39;ondulation ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Elle disparaît</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Le condensateur se décharge plus vite entre deux crêtes : ΔU ≈ I/(f C) augmente avec I.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/105">
         <summary>Un redresseur simple alternance sans filtrage reçoit une tension de valeur maximale 31,4 V. Quelle est la valeur moyenne de la tension redressée ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Umoy = 20 V</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Simple alternance : Umoy = Umax/π = 31,4/3,14 = 10 V.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/108">
         <summary>Un pont redresseur sans filtrage fournit une tension de valeur maximale 47,1 V. Quelle est sa valeur moyenne ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Umoy ≈ 15 V</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Double alternance : Umoy = 2 Umax/π = 94,2/3,14 = 30 V.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/109">
         <summary>Dans un redresseur double alternance à transformateur à point milieu, chaque demi-secondaire donne 17 V crête. Quelle tension inverse maximale supporte chaque diode ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Environ 34 V</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">La diode bloquée reçoit la crête des deux demi-secondaires : 2 × 17 = 34 V.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/110">
         <summary>Une alimentation à pont sur le secteur à 50 Hz doit débiter 1 A avec une ondulation de 1 V. Avec C ≈ I/(f ΔU), où f est la fréquence de l&#39;ondulation, quelle capacité faut-il ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. C = 20 000 µF</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">f = 100 Hz après le pont : C = 1/(100 × 1) = 0,01 F = 10 000 µF.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-electronique/alimentations-et-amplification/101">
         <summary>Un pont de Graetz alimente une charge sous un courant continu de 2 A. Quel courant moyen traverse chaque diode ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 4 A</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>130 exam-style questions</strong> covering <strong>26% of the DVA-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-developer-associate/">AWS Certified Developer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/161">
         <summary>A web application must let employees sign in with a corporate SAML identity provider and receive temporary access to AWS-backed application resources. Which approach fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use Amazon Cognito federation with the corporate identity provider</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Amazon Cognito can federate users from a SAML identity provider and issue tokens that the application can use for authenticated access. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/165">
         <summary>A developer wants application users to authenticate through a social provider but keep authorization decisions in the application. Which split is appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use the identity provider for authentication and application logic for authorization</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">The identity provider proves who the user is; the application can still enforce resource-level decisions from claims and its own data. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/162">
         <summary>A mobile app needs users to sign in with Google and then access AWS resources through temporary credentials. Which service can broker this flow?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. IAM access keys embedded in the app</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Cognito identity pools can exchange authenticated identities from supported providers for temporary AWS credentials. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/166">
         <summary>An application uses Cognito groups to place users into Admin and Viewer categories. What should the backend check?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The user&#39;s plaintext password</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Cognito group membership can appear in token claims, letting the backend enforce role-specific behavior after token validation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/170">
         <summary>A developer stores an access token in browser local storage and is concerned about XSS exposure. Which mitigation is relevant?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increase DynamoDB read capacity</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Bearer tokens can be used by anyone who obtains them, so storage choices and XSS defenses directly affect token safety. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/163">
         <summary>A customer-facing app must support sign-up, sign-in, and JWT issuance without building a user directory from scratch. Which feature should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. IAM group with console password policy</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">A Cognito user pool provides managed user registration, authentication, and token issuance for application users. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/167">
         <summary>A federation setup fails because tokens are issued for a different application client. Which token field is most relevant?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. SQS message group ID</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">The audience or client ID claim identifies the intended application client and must match what the API trusts. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/security/164">
         <summary>An API should accept tokens from an OpenID Connect provider. What should validate the token before business logic runs?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Lambda reserved concurrency</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>90 exam-style questions</strong> covering <strong>15% of the DOP-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-devops-engineer-professional/">AWS Certified DevOps Engineer Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/235">
         <summary>A production web application runs in one Availability Zone behind an Application Load Balancer. The business requires the service to remain available during an Availability Zone impairment. What should the DevOps engineer implement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Deploy the application across multiple Availability Zones with the load balancer enabled in each zone</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Multi-AZ placement reduces dependency on a single zone, and the load balancer can route requests to healthy targets in remaining zones. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/239">
         <summary>A company wants the lowest downtime regional failover and is willing to operate full capacity in two Regions. Which pattern fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Multi-Region active-active architecture</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Active-active operation keeps multiple Regions ready to serve live traffic, reducing failover time at the cost of complexity. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/236">
         <summary>A company wants regional disaster recovery for a customer-facing application. The current architecture is Multi-AZ in one Region. What gap remains?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The application cannot survive a single instance failure</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Multi-AZ architecture improves resilience inside one Region, but regional disaster recovery requires a strategy for another Region. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/240">
         <summary>A pilot light DR design is proposed. What should remain running or ready in the recovery Region?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Full production capacity serving all traffic continuously</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Pilot light keeps essential components available while most compute capacity can be scaled out when a disaster is declared. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/244">
         <summary>An Auto Scaling group should scale on the amount of work waiting in a queue. Which metric is usually most relevant?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The number of IAM policies in the account</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Backlog metrics represent unprocessed work and align worker capacity with demand. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/237">
         <summary>A workload uses Amazon RDS in Multi-AZ mode. What resilience behavior should the DevOps engineer expect?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Read scaling from the standby in every engine mode</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">RDS Multi-AZ deployments are designed to improve database availability through managed failover within a Region. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/241">
         <summary>An ECS service experiences predictable traffic peaks every weekday morning. Which scaling approach helps capacity be ready before the peak?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Scale only after users report errors</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Scheduled scaling can add capacity before known demand, while metric-based scaling handles unexpected variation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/resilient-cloud-solutions/238">
         <summary>An application stores user uploads on an EC2 instance&#39;s local volume while compute runs across two Availability Zones. What resilience issue remains?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The load balancer cannot route HTTP requests</li>

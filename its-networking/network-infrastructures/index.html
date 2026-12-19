@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the ITS Networking exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-networking/">IT Specialist Networking practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/61">
         <summary>What is the purpose of a DMZ in a business network?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To speed up internal file transfers</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">A DMZ, or perimeter network, lets outsiders reach public services without touching the internal LAN.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/62">
         <summary>What does a VLAN let an administrator do on a managed switch?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Connect wireless clients without an access point</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">A VLAN groups ports into their own broadcast domain regardless of physical location.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/67">
         <summary>A company will host its public website on its own server. Where should the server be placed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. On the same VLAN as the accounting PCs</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Public facing servers belong in the DMZ, so a compromise does not land inside the LAN.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/68">
         <summary>PCs on VLAN 10 and VLAN 20 sit on the same switch but cannot reach each other. What is required for them to communicate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A router or Layer 3 switch</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Each VLAN is its own subnet, so traffic between them must be routed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/69">
         <summary>An exam guide uses the terms perimeter network and screened subnet. What do both refer to?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A VLAN for printers</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Perimeter network and screened subnet are other names for the DMZ.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/73">
         <summary>A design places one firewall between the internet and the DMZ and a second firewall between the DMZ and the internal LAN. What is the benefit?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Two barriers stand before the LAN</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Back-to-back firewalls add a second barrier, ideally from a different vendor.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/74">
         <summary>A small company has one firewall with three interfaces: one to the ISP, one to the LAN, and one to a web server segment. What is this design?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Three-legged DMZ</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">This is a three-legged firewall: one firewall can create a DMZ by giving it its own interface and rule set.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-networking/network-infrastructures/79">
         <summary>Sales, finance, and engineering share one flat 10.10.0.0/22 network on two managed switches. Finance wants isolation and broadcasts are high, but there is no budget for new switches. What should the admin do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Replace the switches with hubs</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>156 exam-style questions</strong> covering <strong>26% of the ANS-C01 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-advanced-networking-specialty/">AWS Certified Advanced Networking Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/181">
         <summary>A Direct Connect dedicated connection has been ordered and the colocation provider is ready to patch the circuit. What must be supplied to complete the physical handoff?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Provide the LOA-CFA and confirm the port location, cross-connect details, optics, and speed settings</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">The facility can complete the cross-connect only when the authorization, port assignment, and physical interface details align.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/185">
         <summary>A replication workload will use jumbo frames over Direct Connect. What must be validated before production traffic is moved?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. End-to-end MTU compatibility across routers, VIFs, AWS paths, and instances</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Large frames work only when every segment in the data path supports the selected MTU.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/182">
         <summary>A company wants two 10 Gbps Direct Connect connections to behave as a single logical bundle. What should the engineer create?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Treat AWS PrivateLink as a layer 3 routed mesh between VPCs</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">A link aggregation group combines supported Direct Connect circuits for a single logical bundle with greater aggregate capacity.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/186">
         <summary>The AWS Direct Connect port is available, but the customer router does not show link up. What should be checked first?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use an external CA without ACM Private CA for AWS-native certificate distribution</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">A physical link failure is most likely corrected by verifying the facility patch, transceivers, and interface negotiation.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/190">
         <summary>A static VPN route to a newly added on-premises CIDR is missing. What action is required?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use sticky sessions to compensate for missing identity tokens in API calls</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Static routing does not learn new prefixes automatically, so each side must include the new destination.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/183">
         <summary>A private virtual interface remains down after the circuit comes up. Which settings should be matched on the customer router?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Place the customer gateway IP inside the VPC CIDR range</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">A VIF requires the logical VLAN and BGP parameters to match before route exchange can occur.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/187">
         <summary>A design requires resilience to a colocation facility failure. What implementation meets the requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use the AWS CLI from a developer laptop as the production deployment automation tool</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">Facility and equipment diversity reduces the chance that one site or router failure removes all private connectivity.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-implementation/184">
         <summary>A hosted connection appears in the customer account but cannot be used yet. What is the required AWS-side step?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use AS_PATH prepending to make a path more preferred than its peer</li>

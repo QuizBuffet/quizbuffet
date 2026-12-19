@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>60 exam-style questions</strong> covering <strong>12% of the ITS Databases exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-databases/">IT Specialist Databases practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/361">
         <summary>Which statement adds a new row to a table?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. ADD ROW</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">INSERT INTO adds rows.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/365">
         <summary>Without a column list, the VALUES must be given:</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. In the table&#39;s column order</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Values map to columns by position.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/362">
         <summary>What is stored in PetID after INSERT INTO Pets (Name, PetID) VALUES (&#39;Rex&#39;, 9); runs?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. 9</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Values match the listed columns in order, so PetID gets 9.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/366">
         <summary>Phone is nullable and has no default. What is stored in Phone?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An empty string</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">An omitted nullable column with no default gets NULL.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/370">
         <summary>What is wrong with INSERT INTO Archive VALUES (SELECT * FROM Orders);?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Archive must be empty</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Write INSERT INTO Archive SELECT * FROM Orders; instead.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/363">
         <summary>Which statement inserts two rows in one statement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. INSERT INTO Colors (ID, Name) VALUES (1, &#39;Red&#39;) AND (2, &#39;Blue&#39;);</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Row value lists are separated by commas.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/367">
         <summary>Which statement copies names from Leads into the Name column of Customers?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. INSERT INTO Customers (Name) VALUES (SELECT LeadName FROM Leads);</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">INSERT INTO ... SELECT adds one row per selected row.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/data-manipulation-dml/364">
         <summary>How many rows does this statement insert into OldOrders?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 3 orders, including 2024-01-01</li>

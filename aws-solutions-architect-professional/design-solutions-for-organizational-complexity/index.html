@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>156 exam-style questions</strong> covering <strong>26% of the SAP-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-solutions-architect-professional/">AWS Certified Solutions Architect Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/1">
         <summary>A regulated financial services company has an existing AWS environment that must be redesigned for AWS Global Infrastructure. What should the solutions architect recommend?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use multiple AWS Regions with Regional service endpoints, data replication, and Route 53 or Global Accelerator routing based on latency and recovery requirements</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">A multi-Region design can place workloads closer to users and provide Regional failure isolation when data and routing are designed together.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/5">
         <summary>A steering committee asks for a recommendation for AWS Global Infrastructure after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Model Regional dependencies, service availability, and data residency before committing to the target Regions</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Professional architecture decisions must account for service availability, legal constraints, and operational dependencies across Regions.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/2">
         <summary>A media platform is reviewing a proposed architecture and finds that the current design does not satisfy AWS Global Infrastructure. What change should be made?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use AWS Budgets to enforce IAM permission boundaries on engineering teams</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Availability Zones protect against zonal failures inside a Region without adding the operational complexity of active multi-Region operation.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/6">
         <summary>A public sector agency is designing a platform for multiple business units. The requirement focuses on AWS networking concepts. Which architecture decision is most appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use AWS WAF as a layer 4 firewall for non-HTTP TCP traffic</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Transit Gateway provides centralized routing and segmentation for many VPCs and hybrid attachments.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/10">
         <summary>A steering committee asks for a recommendation for AWS networking concepts after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use Amazon Macie to continuously block all data at rest from leaving the account</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Container services can consume VPC IPs and expose services differently, so networking must be part of the architecture.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/3">
         <summary>A retail organization must choose between several AWS architecture patterns for AWS Global Infrastructure. Which option best satisfies the requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use a single shared Internet Gateway across multiple VPCs by sharing it via AWS RAM</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">Regional placement and edge delivery reduce round trips while keeping the origin architecture manageable.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/7">
         <summary>A workload review identifies conflicting requirements across security, availability, cost, and team ownership. Which option best supports AWS networking concepts in a complex organization?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use scale-up only on a single EC2 instance to handle unpredictable traffic spikes</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">Direct Connect is designed for dedicated private connectivity when throughput and consistency matter.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/4">
         <summary>A fast-growing startup has an existing AWS environment that must be redesigned for AWS Global Infrastructure. What should the solutions architect recommend?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use IAM password policy as the authoritative identity provider for federated users</li>

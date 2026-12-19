@@ -111,8 +111,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>100 questions de type examen</strong> sur un domaine qui représente <strong>20 % de l’examen EXETAT-MP</strong>. Correction immédiate à chaque réponse, suivi de progression, sans inscription.</p>
       <p>Ce domaine fait partie du <a href="/exetat-math-physique/">test d’entraînement EXETAT : Math-Physique</a>. Chaque question est classée par objectif d’examen et par niveau de difficulté, pour vous permettre de travailler précisément les points à renforcer.</p>
       <h2>Exemples de questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/3">
         <summary>Quel est le degré du polynôme P(x) = 3x⁴ − 2x² + x − 7 ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. −7, le terme constant</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Le degré est le plus grand exposant de x dont le coefficient n&#39;est pas nul : ici x⁴, donc 4.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/4">
         <summary>Quel est le reste de la division de P(x) = x³ − 2x + 5 par x − 1 ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. R = 1 + 2 + 5 = 8</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">D&#39;après le théorème du reste, ce reste vaut P(1) = 1 − 2 + 5 = 4.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/2">
         <summary>Développe et réduis (x − 3)(2x + 1).</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. 2x² − 5x − 3</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">2x² + x − 6x − 3 = 2x² − 5x − 3 : on multiplie chaque terme par chaque terme.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/6">
         <summary>On divise x² + 5x + 7 par x + 2. Quels sont le quotient Q et le reste R ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Q = x + 5 et R = 7</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">x(x + 2) = x² + 2x, il reste 3x + 7. Puis 3(x + 2) = 3x + 6, il reste 1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/7">
         <summary>On écrit 1/(x(x + 1)) = a/x + b/(x + 1). Que valent a et b ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. a = 0 et b = 1</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">1 = a(x + 1) + bx. Pour x = 0 : a = 1. Pour x = −1 : 1 = −b, donc b = −1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/1">
         <summary>Pour quelle valeur de m le polynôme x³ + mx − 4 est-il divisible par x − 2 ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. m = −4</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Il faut P(2) = 0 : 8 + 2m − 4 = 0, donc 2m = −4 et m = −2.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/5">
         <summary>Pour x ≠ −2, à quoi se simplifie la fraction (x² − 4)/(x² + 4x + 4) ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. (x + 2)/(x − 2)</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">x² − 4 = (x − 2)(x + 2) et x² + 4x + 4 = (x + 2)². On simplifie par x + 2.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="exetat-math-physique/algebre/10">
         <summary>Pour quelles valeurs de a et b a-t-on x³ + ax + b = (x − 1)²(x + 2) pour tout réel x ?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. a = −4 et b = 2</li>

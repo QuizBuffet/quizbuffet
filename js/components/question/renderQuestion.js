@@ -2,13 +2,14 @@ import { getFlaggedQuestions } from '../../storage/getFlaggedQuestions.js';
 import { toggleFlag } from '../../storage/toggleFlag.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
+import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function codeBlock(code) {
-  return code ? `<pre class="q-code">${escapeHtml(code)}</pre>` : '';
+function codeBlock(code, ref) {
+  return code ? `<pre class="q-code"${ref}>${escapeHtml(code)}</pre>` : '';
 }
 
 export function renderQuestion(question, onAnswer, storageKey) {
@@ -17,6 +18,7 @@ export function renderQuestion(question, onAnswer, storageKey) {
   const badge       = diff ? `<span class="badge-difficulty badge-${diff}">${diffLabel}</span>` : '';
   const domainBadge = question._domainName ? `<span class="badge-domain">${question._domainName}</span>` : '';
   const objBadge    = question.objective   ? `<span class="badge-objective">${t('quiz.objective', { objective: question.objective })}</span>` : '';
+  const ref = questionRefAttr(question);
   const flagged = storageKey && getFlaggedQuestions(storageKey).includes(question.id);
 
   document.getElementById('question').innerHTML =
@@ -27,11 +29,11 @@ export function renderQuestion(question, onAnswer, storageKey) {
         <button class="flag-btn${flagged ? ' flagged' : ''}" id="flag-btn" title="${t('quiz.flagTitle')}" aria-label="${flagged ? t('quiz.unflagAria') : t('quiz.flagAria')}" aria-pressed="${flagged}">&#9873;</button>
       </div>
     </div>
-    <p class="question-text">${formatQuizText(question.text)}</p>
-    ${codeBlock(question.code)}`;
+    <p class="question-text"${ref}>${formatQuizText(question.text)}</p>
+    ${codeBlock(question.code, ref)}`;
 
   document.getElementById('answers').innerHTML = question.answers
-    .map(a => `<button class="answer-btn" data-id="${a.id}" aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: escapeHtml(a.text) })}">
+    .map(a => `<button class="answer-btn" data-id="${a.id}"${ref} aria-label="${t('quiz.answerAria', { letter: a.id.toUpperCase(), text: escapeHtml(a.text) })}">
       <span>${a.id.toUpperCase()}. ${formatQuizText(a.text)}${a.code ? `<pre class="q-code q-code-answer">${escapeHtml(a.code)}</pre>` : ''}</span>
       <kbd class="answer-key">${a.id.toUpperCase()}</kbd>
     </button>`)

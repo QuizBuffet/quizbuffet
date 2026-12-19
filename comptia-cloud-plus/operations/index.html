@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>164 exam-style questions</strong> covering <strong>17% of the CV0-004 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-cloud-plus/">CompTIA Cloud+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/593">
         <summary>What is the PRIMARY purpose of logging in a cloud environment?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To automatically fix application errors when they occur</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Logging captures a persistent, time-stamped record of system and application events, enabling post-incident investigation, security forensics, compliance auditing, and performance analysis. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/597">
         <summary>What is log collection in a cloud observability architecture?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The process of deleting old logs to free up storage space</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Log collection gathers log data from all sources in a distributed environment and forwards it to a centralized platform (ELK stack, Splunk, CloudWatch Logs) for unified storage, search, and analysis. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/594">
         <summary>A production incident occurs and the engineering team cannot determine the root cause because application logs are not available. Which logging practice would MOST directly have prevented this investigative gap?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increasing the size of production servers to prevent incidents</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Structured logging with appropriate verbosity, shipped to a centralized platform outside the instance, ensures logs survive instance termination and are searchable during post-incident investigation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/598">
         <summary>A microservices application runs 50 containers across 10 nodes. Each container writes logs to its local stdout. After a container restarts, its previous logs are lost. Which log collection architecture prevents this data loss?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increase container storage so logs persist longer before being overwritten</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Node-level log collection agents continuously forward logs to an external platform in real time. By the time a container restarts, its logs are already safely stored outside the container lifecycle, preventing data loss on restart. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/602">
         <summary>A team has 30 microservices each writing logs to their own separate log streams. During an incident, engineers must check 30 different locations to trace a failed request across services. Which aggregation solution MOST directly resolves this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Reduce the number of microservices to reduce the number of log streams</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">A centralized aggregation platform with trace ID correlation allows engineers to search all 30 services simultaneously, following a single request ID across all service logs in one query rather than checking 30 separate locations. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/595">
         <summary>A security team discovers an unauthorized configuration change in their cloud environment. The change occurred 3 weeks ago. Which logging approach enables them to identify who made the change and when?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Application performance logs from the current week</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Cloud audit logs record every API call against cloud infrastructure, including IAM identity, timestamp, action taken, and source IP. With 90+ day retention, changes from 3 weeks ago are recoverable for forensic investigation. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/596">
         <summary>An application generates 10GB of logs per day. Engineers complain that finding specific error events requires manually searching gigabytes of unstructured text. Which logging improvement MOST directly addresses this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Reduce log verbosity so fewer logs are generated</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Structured logging with consistent fields enables query engines to efficiently find specific events across millions of records in seconds, transforming an unmanageable text search problem into a precise database-style query. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/operations/599">
         <summary>A team deploys log collection agents across 500 application servers. During a traffic spike, the log collection agents consume 40% of server CPU, impacting application performance. Which collection design improvement MOST directly addresses this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Stop collecting logs during traffic spikes to reduce agent CPU overhead</li>

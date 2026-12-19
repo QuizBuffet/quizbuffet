@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>130 exam-style questions</strong> covering <strong>26% of the ITS Java exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-java/">IT Specialist Java practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/301">
         <summary>A class declares no constructor at all. What can code still do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Nothing; every class must declare at least one constructor of its own</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">An empty no-argument constructor is supplied.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/306">
         <summary>What happens when one .java file declares two `public` top-level classes?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Compile error: one public class per file</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">A file may hold at most one public top-level class.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/302">
         <summary>Given `class P { P(int x) { } }`, what happens with `new P()`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Compile error: no constructor P() exists</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Writing any constructor removes the automatic default one.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/307">
         <summary>`public class Car` is saved in a file named Vehicle.java. What happens?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It compiles; names are not checked</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">The file name must match the public class.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/310">
         <summary>Given `class A { A() { System.out.print(&quot;A&quot;); } }` and `class B extends A { B() { System.out.print(&quot;B&quot;); } }`, what does `new B();` print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `AB`</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">B() starts with an implicit super() call, so A() runs first.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/304">
         <summary>Given `class B { B() { this(5); System.out.print(&quot;A&quot;); } B(int n) { System.out.print(n); } }`, what does `new B();` print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Prints `A5`</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">this(5) runs the other constructor first, then the rest of B().</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/305">
         <summary>Compiling with Java 8, what happens with `class B { B() { System.out.print(&quot;A&quot;); this(5); } B(int n) { } }`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It runs B(int) twice</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Constructor chaining calls must come first. (Java 25 relaxed this rule for statements that do not use the object, but the exam targets classic Java.)</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-java/object-oriented-programming/303">
         <summary>Given `class P { int x; void P() { x = 5; } }`, what does `System.out.println(new P().x);` print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `5`</li>

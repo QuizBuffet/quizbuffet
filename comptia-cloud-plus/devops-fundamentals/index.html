@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>112 exam-style questions</strong> covering <strong>10% of the CV0-004 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-cloud-plus/">CompTIA Cloud+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/989">
         <summary>What is version management in the context of cloud DevOps source control?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Managing the version numbers displayed in application user interfaces</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Version management through systems like Git maintains a complete, auditable history of all code and configuration changes, who changed what, when, and with what justification, enabling rollback, parallel development, and change tracking. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/993">
         <summary>What is the purpose of code review in cloud DevOps workflows?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To measure how fast developers write code for performance evaluations</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Code review is a peer quality gate, reviewers catch logic errors, security vulnerabilities (hardcoded credentials, SQL injection, insecure API calls), architectural issues, and policy violations before code reaches production, while simultaneously distributing knowledge of the codebase across the team. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/990">
         <summary>A team deploys a new application version that breaks production. They need to quickly revert to the previous working state. How does version management in Git enable this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Git automatically reverts failed deployments without human intervention</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Git&#39;s immutable commit history makes rollback straightforward: identify the last stable commit, use revert (adds a new commit undoing changes, preserving history) or reset (moves HEAD pointer back, potentially losing history), then redeploy, enabling rapid recovery from broken deployments. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/994">
         <summary>During a code review, a reviewer notices that a developer is storing database connection strings directly in the application source code. What is the reviewer&#39;s responsibility and appropriate action?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Approve the pull request since the connection string is needed for the application to work</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Code reviewers are responsible for blocking security vulnerabilities, hardcoded credentials are a critical security finding that must be rejected. The reviewer blocks the PR, documents the issue, requires remediation using secrets management, and verifies the fix before approving. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/998">
         <summary>A cloud team requires all pull requests to pass automated checks before merging. Which set of automated PR checks provides the MOST comprehensive quality gate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only spell-checking commit messages</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Comprehensive PR automation validates multiple dimensions: functional correctness (tests), code quality (linting), security (SAST, credential scanning), coverage (regression detection), infrastructure validity (IaC validation), and container security (image scanning), all automated before human review focuses on logic and design. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/991">
         <summary>A team uses semantic versioning (SemVer) for their cloud application, format MAJOR.MINOR.PATCH. Which version change is appropriate when adding a new feature that is backward-compatible with the existing API?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increment MAJOR (e.g., 2.0.0) to signal the new feature&#39;s importance</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">SemVer convention: MAJOR.MINOR.PATCH, MAJOR for breaking changes, MINOR for backward-compatible new features, PATCH for backward-compatible bug fixes. A new backward-compatible feature increments MINOR. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/992">
         <summary>A cloud team manages IaC templates in Git alongside application code. An infrastructure change breaks production. Version management shows the IaC change was made directly to the main branch without a pull request 3 hours ago. What governance failure does this reveal?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Git version management cannot be used for IaC templates, only for application code</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Direct commits to main branches bypass the peer review safety net that catches errors before production impact. Branch protection rules with required pull requests and reviewer approvals prevent this, the same governance applied to application code must apply to IaC changes that directly affect production infrastructure. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/995">
         <summary>A team implements mandatory code review for all changes but finds reviews are rubber-stamped, reviewers approve within seconds without meaningful examination. Which practices MOST effectively improve code review quality?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Reduce the number of required reviewers to speed up the process</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>150 exam-style questions</strong> covering <strong>30% of the ITS Databases exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-databases/">IT Specialist Databases practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/1">
         <summary>In database design, what is an entity?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A person, place, thing, or event the business keeps data about</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Entities are the things a business tracks, and each usually becomes a table.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/5">
         <summary>In a table, a row is also called a:</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Field or column</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Each row holds one record, one instance of the entity.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/2">
         <summary>A library tracks books, members, and loans. Which item is best stored as a column rather than as its own table?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Members, who borrow and return many books over time</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Publication year is a single fact about a book, so it is an attribute.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/6">
         <summary>A column in a table is also called a:</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Record holding one customer&#39;s complete data</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Each column is a field that holds one attribute.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/10">
         <summary>Why store FirstName and LastName as separate columns instead of one FullName column?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Two columns always use less storage than one column</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Atomic columns make sorting by last name and searching simple.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/3">
         <summary>A pizza shop records each order&#39;s date, the customer&#39;s name and phone, and every pizza on the order. Which set of tables fits best?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. One Orders table with columns Pizza1 through Pizza10 for the items</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Each entity gets a table, and OrderItems holds one row per pizza on an order.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/7">
         <summary>An events company stores the venue name and venue address in every Booking row. What happens when a venue moves?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the newest booking needs the new address</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">The address is repeated, so each copy must be updated or the data will disagree.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/database-design/4">
         <summary>What is the design problem in this table, and what is the better design?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Too few rows; add more students before using it</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>50 exam-style questions</strong> covering <strong>12% of the ITS HTML and CSS exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-html-css/">IT Specialist HTML and CSS practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/51">
         <summary>Which markup applies an inline style that makes one heading red?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `&lt;h2 css=&quot;color: red;&quot;&gt;Sale&lt;/h2&gt;`</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">The style attribute holds CSS declarations that apply to that single element.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/53">
         <summary>Which snippet defines an internal (embedded) style sheet?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `&lt;style&gt; p { margin: 0; } &lt;/style&gt;` placed in `&lt;head&gt;`</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">An internal style sheet is CSS written inside a style element within the document.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/52">
         <summary>A developer must set a progress bar&#39;s width to a value computed by JavaScript on every update. Which approach fits best?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Write a new class in the external style sheet for every possible width value</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">A per-element, runtime-computed value is the classic case for an inline style written by script.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/55">
         <summary>A page uses `style=&quot;font-size: 14px; color: #333;&quot;` on 200 paragraphs. The client now wants 16px text. What is the main drawback exposed here?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The browser caps inline styles at 100 per page</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Inline styles tie presentation to each element, so global changes require touching every instance.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/62">
         <summary>A developer notices unexpected space around the edges of every page even though no CSS sets margins. What is the usual cause?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Every block element inherits a 10px margin from the browser window object</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Browsers apply a default body margin, which is why resets often zero it.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/56">
         <summary>A `.css` file begins with `@import url(&quot;base.css&quot;);` after several rules. Why does `base.css` never load?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The `url()` wrapper is not allowed in import; only a bare string works</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">CSS requires import rules at the top of a style sheet; an import that follows other rules is invalid and ignored.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/63">
         <summary>A team debates adding a CSS reset versus a normalize style sheet. Which statement correctly distinguishes them?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A reset only affects font properties, while normalize only affects margins and padding, so most projects need both files</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Resets zero out margins and other defaults; normalize preserves sensible defaults while fixing cross-browser differences.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/css-fundamentals/57">
         <summary>A head contains `&lt;link rel=&quot;stylesheet&quot; href=&quot;a.css&quot;&gt;` with `h1 { color: navy; }` and then a `&lt;style&gt;` element with `h1 { color: teal; }`. Which color wins and why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Teal, because the declarations tie on specificity and the later one wins</li>

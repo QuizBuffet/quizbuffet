@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>50 exam-style questions</strong> covering <strong>13% of the ITS HTML and CSS exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-html-css/">IT Specialist HTML and CSS practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/1">
         <summary>A page shows accented names as garbage characters like `Ã©` even though the file was saved as UTF-8. The developer wants the browser to decode the file correctly. Which element in `&lt;head&gt;` fixes it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `&lt;meta charset=&quot;utf-8&quot;&gt;`</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">The charset meta declares the document encoding so the browser decodes the UTF-8 bytes as the right characters.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/3">
         <summary>On a phone, a site renders as a tiny desktop layout that users must pinch to read. The CSS already uses responsive units. Which head element is most likely missing?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `&lt;meta name=&quot;description&quot; content=&quot;Mobile site&quot;&gt;`</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Without a viewport meta, mobile browsers lay the page out at a desktop width and scale it down, defeating responsive CSS.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/4">
         <summary>Review `&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;`. What does the `initial-scale=1` part control?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The maximum zoom the user is allowed to reach</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">initial-scale sets the starting zoom factor, and 1 means the CSS pixel ratio is unscaled on load.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/6">
         <summary>A student adds `&lt;meta name=&quot;keywords&quot; content=&quot;shoes, cheap shoes, buy shoes&quot;&gt;` to improve search ranking. What is the accurate expectation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The browser highlights those words on the page for visitors</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">The keywords meta was abused for stuffing, and major engines publicly stopped using it as a ranking signal.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/8">
         <summary>Which statement about the `&lt;title&gt;` element is correct?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It can appear multiple times so that each section of the page gets its own title in the tab</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">The title element is head metadata that browsers show in the tab and history and search engines use as the result heading.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/10">
         <summary>Read `&lt;link rel=&quot;stylesheet&quot; href=&quot;print.css&quot; media=&quot;print&quot;&gt;`. When does that style sheet apply?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Never, because print is not a valid media type</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">The media attribute scopes the sheet to the print media type, so screens ignore its rules.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/17">
         <summary>Compare `&lt;script src=&quot;a.js&quot;&gt;&lt;/script&gt;` placed in `&lt;head&gt;` with `&lt;script defer src=&quot;a.js&quot;&gt;&lt;/script&gt;` in the same spot. What changes with `defer`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. It downloads in parallel and runs after parsing finishes, in document order</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Defer lets parsing continue during download and runs deferred scripts in order once parsing completes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html-css/html-fundamentals/2">
         <summary>A developer places `&lt;meta charset=&quot;utf-8&quot;&gt;` as the last line of a `&lt;head&gt;` that already holds 2 KB of inline CSS and several meta tags. The validator reports a warning. What is the rule being broken?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The charset declaration must be the last child of the head element</li>

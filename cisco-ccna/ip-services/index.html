@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>80 exam-style questions</strong> covering <strong>10% of the 200-301 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/cisco-ccna/">Cisco CCNA practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/521">
         <summary>Which description best matches Inside source NAT in CCNA Objective 4.0 IP Services?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Inside source NAT translates addresses for traffic sourced from inside the network as it exits toward an outside network.</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">Inside source NAT translates addresses for traffic sourced from inside the network as it exits toward an outside network. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/525">
         <summary>Which option correctly defines Static NAT?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Simple Network Management Protocol lets network management systems monitor and manage devices using managed objects and queries.</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Static NAT creates a one-to-one translation between an inside local address and an inside global address. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/522">
         <summary>A Cisco router must translate inside addresses using Inside source NAT. Which answer best describes the NAT behavior?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. DHCP relay is the best match when the IP services scenario requires this behavior: A DHCP relay forwards DHCP messages between clients and a DHCP server on another subnet.</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">Inside source NAT translates addresses for traffic sourced from inside the network as it exits toward an outside network. This matches the IP services scenario without confusing address translation, time sync, address assignment, monitoring, logging, QoS, secure access, or file transfer. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/526">
         <summary>A Cisco router must translate inside addresses using Static NAT. Which answer best describes the NAT behavior?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. TFTP and FTP is the best match when the IP services scenario requires this behavior: TFTP and FTP transfer files such as configurations or Cisco IOS images across the network, with FTP providing authentication and TCP-based reliability while TFTP is simpler and uses UDP.</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Static NAT creates a one-to-one translation between an inside local address and an inside global address. This matches the IP services scenario without confusing address translation, time sync, address assignment, monitoring, logging, QoS, secure access, or file transfer. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/530">
         <summary>A Cisco router must translate inside addresses using Dynamic NAT pool. Which answer best describes the NAT behavior?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. DNS is the best match when the IP services scenario requires this behavior: Domain Name System resolves names to IP addresses and supports name-based access to network resources.</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">A dynamic NAT pool provides a set of inside global addresses that inside hosts can use for translation. This matches the IP services scenario without confusing address translation, time sync, address assignment, monitoring, logging, QoS, secure access, or file transfer. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/523">
         <summary>Inside hosts can reach outside networks only if the correct translation behavior is configured. Which scenario best matches Inside source NAT?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A scenario points to NTP client mode when service behavior or verification depends on this distinction: NTP client mode allows a device to synchronize its clock from an NTP server.</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Inside source NAT translates addresses for traffic sourced from inside the network as it exits toward an outside network. This distinction matters because the wrong concept would lead to the wrong service configuration, verification command, or troubleshooting conclusion. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/527">
         <summary>Inside hosts can reach outside networks only if the correct translation behavior is configured. Which scenario best matches Static NAT?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A scenario points to DHCP client when service behavior or verification depends on this distinction: A DHCP client requests addressing information from a DHCP server.</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Static NAT creates a one-to-one translation between an inside local address and an inside global address. This distinction matters because the wrong concept would lead to the wrong service configuration, verification command, or troubleshooting conclusion. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccna/ip-services/524">
         <summary>A NAT configuration must support the exact address and port translation behavior required. Which answer applies Inside source NAT most accurately?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Queuing is the correct operational interpretation when the NAT, NTP, DHCP, DNS, SNMP, syslog, QoS, SSH, or file-transfer decision depends on this exact meaning: Queuing places packets into output queues so higher-priority or selected traffic can be serviced appropriately during congestion.</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>388 exam-style questions</strong> covering <strong>24% of the N10-009 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-network-plus/">CompTIA Network+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/732">
         <summary>A user calls the help desk reporting their computer cannot access the internet but can access the internal file server. What CompTIA troubleshooting methodology step comes first and what questions should be asked?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The first step is Identify the Problem, gathering information by questioning the user: When did the problem start? What were you doing when it first occurred? Has anything changed recently (new software installed, Windows update, cable moved)? Does anyone else in your area have the same problem? Can you access any internet site or just some? This information narrows the scope, the fact that the file server is accessible but the internet is not suggests the workstation IP configuration, default gateway, or DNS may be the issue rather than the physical connection; approaching systematically with questions before taking action prevents wasted effort chasing the wrong cause</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Identify the Problem is explicitly step one in CompTIA&#39;s troubleshooting methodology; gathering information through user questions provides the data needed to form an intelligent theory; the symptom pattern (internal works, internet fails) already provides diagnostic value before any technical investigation begins. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/736">
         <summary>A network technician installs a 90-meter Cat5e cable run. Users on that run report slow and unreliable connectivity. Testing shows high error rates but the cable tests pass continuity. What physical layer issues could cause this and what is the likely cause?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Several physical layer issues could cause high error rates on a passing-continuity cable: attenuation, at 90 meters (near the 100m Cat5e limit) signal strength is reduced and combined with any connector losses, patch cable lengths, or aging cable quality could push the channel over the attenuation limit causing bit errors; crosstalk, if the cable was installed near fluorescent lights, power cables, or other EMI sources interference causes errors that do not show as opens or shorts in continuity testing; improper termination, if pairs were untwisted beyond 13mm at terminations the reduced twist degrades crosstalk performance causing near-end crosstalk (NEXT) errors; the most likely cause at 90m with existing errors is that the total channel length (90m plus patch cables at each end) may exceed 100m or the cable quality and termination combined are insufficient for the attenuation budget; verify with a cable certification tester not just continuity tester</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Attenuation, crosstalk, and improper termination all cause bit errors without showing as continuity failures; a continuity tester only verifies conductors connect end-to-end; a certification tester measures the actual electrical performance parameters (insertion loss, NEXT, return loss) needed to confirm Cat5e compliance. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/733">
         <summary>A network engineer has identified that intermittent packet loss affects 30 users on VLAN 20. They form two competing theories: (1) a failing switch uplink port, (2) a spanning tree topology change causing brief forwarding interruptions. How does the methodology guide testing both theories and what does divide and conquer mean in this context?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The engineer should implement both solutions simultaneously; fixing both the switch port and the spanning tree configuration at the same time resolves the issue faster than testing one at a time</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Testing theories individually with specific diagnostic commands and divide-and-conquer starting at the most likely OSI layer are both correct methodology applications; interface error counters and STP topology change counters are the specific evidence sources for each theory. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/735">
         <summary>A help desk ticket describes: My VPN keeps disconnecting every hour. The engineer asks when it started and the user says after the IT update last Tuesday. Which methodology step does determine if anything has changed serve and how does this information narrow the investigation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Determine if anything has changed is the final step in the methodology used only after all other approaches have failed; the IT update information should be gathered last not early in the troubleshooting process</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Change correlation is one of the most powerful troubleshooting shortcuts; when problem onset correlates with a known change the investigation starts at the change rather than at an open-ended search; the methodology explicitly includes Determine if anything has changed as part of information gathering for this reason. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/737">
         <summary>A fiber optic link between two switches shows the interface as up but experiences intermittent packet loss. The transceiver receive power is -18 dBm and the minimum receiver sensitivity is -20 dBm. The TX power is +1 dBm and fiber loss budget is 3 dB. What is the optical power budget situation and what could explain the intermittent packet loss?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The link is fine; -18 dBm receive power is above the -20 dBm minimum sensitivity providing 2 dB of margin; no investigation is needed as the link meets specifications</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Power budget analysis revealing 16 dB of unexplained loss alongside inadequate margin is the correct diagnostic approach; contaminated connectors are the most common cause of high fiber optic connector loss and are easily remediated with proper cleaning. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/734">
         <summary>A change management system shows that a routing protocol configuration was changed at 2 PM yesterday. Network performance issues began at 2:15 PM and continue. The network engineer confirms the theory that the routing change caused suboptimal path selection. What are the next methodology steps and what documentation is required?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Immediately roll back the routing change without further analysis; any change that correlates with a problem should be automatically reverted without establishing a plan of action</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Plan of action, implementation, verification, and documentation are the final four steps of CompTIA&#39;s methodology after theory confirmation; each step serves a specific purpose; documentation is explicitly mandatory throughout the process. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/738">
         <summary>A new 10GBase-T deployment fails certification testing on multiple cable runs. The tester shows ANEXT (Alien Near-End Crosstalk) failures on bundled cables but individual cables pass when tested alone. What does this indicate and what installation practice corrections are needed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. ANEXT failures indicate the cables are too long; shorten all cable runs to under 50 meters and ANEXT will pass; length is the only factor affecting ANEXT in Cat6A deployments</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Bundling-induced ANEXT failure is the exact scenario that the Cat6A standard was developed to address; the 500 MHz bandwidth requirement for 10GBase-T made ANEXT a critical specification that Cat6 cannot meet; separation and shielding are the correct remediation approaches for ANEXT failures in bundled installations. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/739">
         <summary>A switch interface shows incrementing CRC errors and occasional runts. What do these counters indicate and what physical layer causes should be investigated?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. CRC errors indicate software corruption in the switch operating system and runts indicate that the switch is overloaded; upgrade the switch firmware and add more RAM to resolve both counters</li>

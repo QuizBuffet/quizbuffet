@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the ITS JavaScript exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/1">
         <summary>A checkout script runs `let x = 10; x += 5; x *= 2; console.log(x);` to double a subtotal. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `30`</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">x becomes 15 after += 5, then 30 after *= 2.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/2">
         <summary>A loop helper needs the remainder of a division. What does `console.log(17 % 5);` log?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `3`</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">17 divided by 5 is 3 with 2 left over, and % returns the leftover.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/6">
         <summary>A form value is still a string when this runs: `let s = &quot;5&quot;; s += 2; console.log(s);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `5 2`</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">With a string on one side, + joins text, so 2 is appended to give 52.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/7">
         <summary>A script subtracts from a string by mistake: `console.log(&quot;10&quot; - 4);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `NaN (not a number)`</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">The - operator only works on numbers, so the string 10 is converted first.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/8">
         <summary>Trace the counter in `let i = 3; let r = ++i + i++; console.log(r, i);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `8 4`</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">++i makes i 4 and gives 4; i++ then gives 4 and moves i to 5, so r is 8.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/11">
         <summary>This line nests one assignment in another: `let a = 2; a += a *= 3; console.log(a);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Logs `18`</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The left a is read as 2 first, then a *= 3 yields 6, so a becomes 2 + 6.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/12">
         <summary>A report label is built with `console.log(1 + 2 + &quot;3&quot; + 4 + 5);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Logs `15`</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">1 + 2 is 3, then each later + joins text: 33, 334, 3345.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/16">
         <summary>Trace both decrements in `let p = 10; let q = p-- - --p; console.log(p, q);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `8 0`</li>

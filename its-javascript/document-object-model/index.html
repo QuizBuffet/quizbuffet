@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>125 exam-style questions</strong> covering <strong>25% of the ITS JavaScript exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/301">
         <summary>In a browser, one object sits above the page and holds document as one of its properties. Which object is it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `document.body`</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">window is the global object, and window.document is the page.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/302">
         <summary>A script needs the root html element of the page. Which expression returns it?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Returns `document.documentElement`</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">documentElement is the root element, html.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/308">
         <summary>Given `&lt;div id=&quot;box&quot;&gt;&lt;p&gt;One&lt;/p&gt;&lt;p&gt;Two&lt;/p&gt;&lt;/div&gt;`, a script runs `console.log(document.getElementById(&quot;box&quot;).children.length);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `4`</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">children holds only element nodes, the two p elements.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/309">
         <summary>A div is written with its paragraph on its own indented line: `&lt;div id=&quot;box&quot;&gt;`, then `&lt;p&gt;One&lt;/p&gt;`, then `&lt;/div&gt;`. What does `document.getElementById(&quot;box&quot;).childNodes.length` give?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Returns `0`</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">The line breaks before and after the p become two text nodes around it.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/310">
         <summary>A menu is `&lt;ul id=&quot;m&quot;&gt;&lt;li&gt;Home&lt;/li&gt;&lt;li&gt;Shop&lt;/li&gt;&lt;/ul&gt;`. What does `document.getElementById(&quot;m&quot;).firstElementChild.textContent` give?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `Home`</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">firstElementChild is the first li, whose text is Home.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/314">
         <summary>Given `&lt;ul&gt;&lt;li id=&quot;a&quot;&gt;A&lt;/li&gt; &lt;li&gt;B&lt;/li&gt;&lt;/ul&gt;` with a space between the items, a script logs `a.nextSibling.nodeName` and `a.nextElementSibling.nodeName` for that first li. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `#text LI`</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">The space is a text node; nextElementSibling skips to the next element.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/315">
         <summary>A script in the head runs `console.log(document.body);` before the body tag is parsed. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An empty body element</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">The body element does not exist yet while the head is parsed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/320">
         <summary>The markup is `&lt;table id=&quot;t&quot;&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`. What does `document.getElementById(&quot;t&quot;).firstElementChild.nodeName` give?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `TD`</li>

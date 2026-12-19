@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the 100-160 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/cisco-ccst-cybersecurity/">Cisco Certified Support Technician Cybersecurity practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/101">
         <summary>Which sequence opens a normal TCP connection?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. SYN, SYN-ACK, ACK</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">The client sends SYN, the server answers SYN-ACK, and the client sends ACK.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/105">
         <summary>Why is UDP easier than TCP to use with spoofed source addresses?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. UDP encrypts every packet with a session key</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Without a handshake, a forged source address is accepted as is.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/102">
         <summary>A web server is hit by a SYN flood from spoofed addresses. Which defense targets this attack directly?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Longer passwords for every web user account</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">SYN cookies and connection limits stop half-open entries from filling the table.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/106">
         <summary>An attacker sends small DNS queries with a victim&#39;s spoofed address to open resolvers, which send large answers to the victim. What attack is this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. ARP poisoning</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Spoofed small requests trigger large replies aimed at the victim.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/110">
         <summary>Which switch feature checks ARP packets against trusted DHCP bindings to block ARP spoofing?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Port mirroring</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">DAI drops ARP replies that do not match known IP-to-MAC bindings.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/103">
         <summary>An attacker on the same network predicts TCP sequence numbers and injects packets into an open Telnet session. What is this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A DNS amplification attack</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Guessing sequence numbers lets an attacker take over an existing session.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/107">
         <summary>A login form posts to a site over plain HTTP on port 80. What can an attacker on the same Wi-Fi do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Nothing, since HTTP is encrypted</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">HTTP sends data unencrypted, so credentials can be sniffed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cisco-ccst-cybersecurity/network-security-concepts/104">
         <summary>An attacker sends forged TCP packets with the RST flag to break users&#39; connections. Which goal does this attack serve?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Stealing passwords carried inside the forged packets</li>

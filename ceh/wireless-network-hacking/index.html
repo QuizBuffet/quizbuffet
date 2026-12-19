@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -266,7 +266,7 @@
       <p><strong>36 exam-style questions</strong> covering <strong>5% of the CEH exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/ceh/">Certified Ethical Hacker (CEH) practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/1">
         <summary>In wireless networking, what does the term SSID (Service Set Identifier) refer to?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The human-readable name that identifies a wireless network, broadcast in AP beacon frames</li>
@@ -276,7 +276,7 @@
         </ul>
         <p class="seo-sample-explain">The SSID (Service Set Identifier) is the logical name assigned to a wireless network, the human-readable label (up to 32 characters) that appears in device Wi-Fi menus. It is included in beacon frames broadcast by the AP approximately 10 times per second, in probe responses, and in association/reassociation frames. Multiple APs sharing the same SSID form an Extended Service Set (ESS).</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/5">
         <summary>Which wireless encryption protocol is considered completely broken and cryptographically defeated, due to its use of short 24-bit initialization vectors (IVs) with the RC4 stream cipher that allows passive attackers to recover the encryption key by collecting sufficient traffic?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. WEP (Wired Equivalent Privacy)</li>
@@ -286,7 +286,7 @@
         </ul>
         <p class="seo-sample-explain">WEP (Wired Equivalent Privacy, IEEE 802.11 1997) is completely broken. Its 24-bit IV space means IVs repeat frequently in busy networks, and the weak RC4 key scheduling algorithm (discovered by Fluhrer, Mantin, and Shamir in 2001) allows statistical analysis of IV-key pairs to recover the full WEP key. Tools like aircrack-ng can crack WEP keys in under 60 seconds with as few as 20,000-40,000 captured packets. WEP should never be used.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/4">
         <summary>A wireless survey reveals that two neighboring access points are operating on 2.4GHz channels 4 and 6 respectively. What is the security and performance consequence of this channel configuration?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. OFDMA allows the two APs to share overlapping channels with zero performance impact</li>
@@ -296,7 +296,7 @@
         </ul>
         <p class="seo-sample-explain">In the 2.4GHz band, the only three non-overlapping channels are 1, 6, and 11 (in North America). Channels 4 and 6 overlap spectrally, causing adjacent-channel interference (ACI), radio energy from one AP bleeds into the other&#39;s channel, corrupting frames, forcing retransmissions, and reducing throughput for both networks. From a security perspective, ACI can also interfere with wireless monitoring tools operating on these channels.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/13">
         <summary>According to wireless penetration testing methodology, what is the correct FIRST step before attempting any active attacks against a target wireless network?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Capturing the WPA2 4-way handshake immediately to begin offline password cracking</li>
@@ -306,7 +306,7 @@
         </ul>
         <p class="seo-sample-explain">Passive wireless reconnaissance is the mandatory first step in wireless penetration testing methodology. Using tools like airodump-ng or Kismet in monitor mode, the tester identifies all nearby networks (SSIDs, BSSIDs, operating channels, encryption types, signal strengths, and connected clients) without transmitting any frames. This intelligence guides all subsequent attack decisions.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/15">
         <summary>A wireless attacker uses aireplay-ng -0 to send forged IEEE 802.11 deauthentication frames to a WPA2-connected client, forcing it to disconnect and reconnect to the AP. What is the PRIMARY purpose of this deauthentication attack in a WPA2-Personal cracking workflow?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To permanently deny the client access to the network by blacklisting its MAC at the AP</li>
@@ -316,7 +316,7 @@
         </ul>
         <p class="seo-sample-explain">WPA2 handshake capture requires observing the 4-way handshake between a client and the AP, an event that only occurs during authentication. If no new client is connecting, the attacker must force one. Sending forged deauthentication frames (exploiting the lack of management frame authentication in pre-802.11w networks) causes the client to disconnect and immediately re-initiate the 4-way handshake, which airodump-ng captures for subsequent offline hashcat/aircrack-ng dictionary attack.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/2">
         <summary>An access point is configured to suppress its SSID from beacon frames (hidden SSID). A wireless auditor needs to discover the network&#39;s SSID. Which technique MOST reliably reveals a hidden SSID?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Scanning for beacon frames on all 802.11 channels in passive mode, hidden SSIDs still appear in beacons with empty SSID fields</li>
@@ -326,7 +326,7 @@
         </ul>
         <p class="seo-sample-explain">When a client that knows the hidden SSID connects to the AP, it sends a directed probe request containing the SSID in plaintext. The AP responds with a probe response also containing the SSID. Additionally, association and reassociation frames include the SSID. An auditor using airodump-ng in monitor mode will capture these frames and extract the SSID. Alternatively, sending a deauthentication frame to force a reconnection will trigger this exchange.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/3">
         <summary>Which IEEE 802.11 standard introduced OFDMA (Orthogonal Frequency Division Multiple Access) to enable simultaneous multi-user transmissions, significantly improving efficiency in dense environments, and is marketed as Wi-Fi 6?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 802.11ac (Wi-Fi 5), introduced MU-MIMO on the 5GHz band</li>
@@ -336,7 +336,7 @@
         </ul>
         <p class="seo-sample-explain">802.11ax (Wi-Fi 6, released 2019) introduced OFDMA, which subdivides wireless channels into smaller resource units (RUs) that can be simultaneously allocated to different clients. This dramatically improves efficiency in dense environments (airports, stadiums, enterprise offices) by serving multiple users in parallel rather than sequentially. Wi-Fi 6E extends this to the 6GHz band.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/wireless-network-hacking/10">
         <summary>An attacker at a coffee shop deploys an evil twin AP that matches the SSID of a corporate VPN network and broadcasts with a stronger signal. A victim&#39;s laptop automatically connects to the evil twin. What attack does the attacker MOST likely launch after the victim connects?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A deauthentication flood against the legitimate corporate AP to permanently block the victim&#39;s MAC</li>

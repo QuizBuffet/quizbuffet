@@ -319,6 +319,7 @@ export default {
   'quiz.incorrectAria': '{letter}: Incorrect',
   'quiz.next': 'Next Question →',
   'quiz.report': 'Report this question',
+  'copy.credit': 'From QuizBuffet.com: {url}',
   'quiz.reportSubject': 'QuizBuffet - Question report: {id}',
   'quiz.reportBody': 'Question ID: {id}\n\nIssue:\n',
 

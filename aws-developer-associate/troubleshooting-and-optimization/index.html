@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>90 exam-style questions</strong> covering <strong>18% of the DVA-C02 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-developer-associate/">AWS Certified Developer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/411">
         <summary>A Lambda function returns successful responses but sometimes writes duplicate orders after SDK timeouts. What should the developer inspect first?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Retry and idempotency logic around the write operation</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Network timeouts can leave the original write outcome unknown, so duplicate orders often point to missing idempotency around retried writes. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/415">
         <summary>A user reports a slow checkout request. Which evidence best connects the request across services?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Trace with correlated application logs and latency metrics</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">A trace shows the service path, logs provide request-level context, and metrics reveal where latency increased. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/412">
         <summary>A unit test fails because a parser treats the string &quot;0&quot; as missing input. What is the likely defect?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. DynamoDB provisioned throughput</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">A common code defect is checking general truthiness instead of validating explicitly for null, undefined, or empty values. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/416">
         <summary>A Lambda function&#39;s error count rises after deployment. Which data should be compared?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. S3 Lifecycle transition history</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Metrics identify the increase, and logs for the deployed version show the exceptions or failed inputs behind it. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/420">
         <summary>A structured log stores level, route, and latencyMs fields. What query finds slow errors for one route?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Search only for the word Lambda</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Filtering by fields narrows the failures and sorting latency identifies the slowest error events. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/413">
         <summary>A Lambda handler catches every exception and still returns HTTP 200. What should be changed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increase memory for every function</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">Successful HTTP responses should not hide validation or dependency failures from clients and monitors. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/417">
         <summary>An X-Ray trace shows most time spent in a DynamoDB subsegment. What does this indicate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The API authorizer always failed</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">A long downstream subsegment points to that dependency as a candidate bottleneck for the traced request. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/414">
         <summary>A containerized API crashes only when an optional JSON field is absent. What should the developer add?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A larger API Gateway usage quota</li>

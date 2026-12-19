@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>75 exam-style questions</strong> covering <strong>15% of the ITS JavaScript exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/226">
         <summary>An eligibility check runs `console.log(5 &gt; 3 &amp;&amp; 2 &gt; 4);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `false`</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">&amp;&amp; needs both sides true, and 2 &gt; 4 is false.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/227">
         <summary>A discount rule runs `console.log(5 &gt; 3 || 2 &gt; 4);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Logs `false`</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">|| needs at least one true side, and 5 &gt; 3 is true.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/232">
         <summary>Types are compared strictly: `console.log(&quot;5&quot; === 5, &quot;5&quot; !== 5);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Logs `true true`</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">=== and !== do not convert types, so a string never equals a number.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/233">
         <summary>A data check runs `console.log(null == undefined, null === undefined);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `true true` is logged</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Loose equality treats null and undefined as equal; strict equality does not.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/234">
         <summary>A flag is coerced: `console.log(!!&quot;0&quot;, !!0);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Output: `true false`</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Any non-empty string is truthy, even 0 in quotes, while the number 0 is falsy.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/239">
         <summary>Precedence matters in `console.log(false &amp;&amp; true || true);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Logged: `false`</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">&amp;&amp; runs first, giving false, and false || true is true.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/240">
         <summary>A validation step runs `console.log(NaN == NaN, NaN != NaN);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The output is `true false`</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">NaN is never equal to anything, including itself.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/245">
         <summary>Edge cases appear in `console.log(null &gt;= 0, null == 0);`. What is logged?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `true true` in the console</li>

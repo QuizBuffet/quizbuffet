@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -263,7 +263,7 @@
       <p><strong>96 exam-style questions</strong> covering <strong>16% of the SCS-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-security-specialty/">AWS Certified Security Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/1">
         <summary>A payment API handles cardholder-adjacent metadata and is exposed through API Gateway and Lambda. The security team needs near-real-time detection of suspicious access patterns and failed authorization. Which monitoring requirement should be prioritized?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Capture API access logs, Lambda application errors, authentication outcomes, and security findings with alerting on abnormal patterns</li>
@@ -273,7 +273,7 @@
         </ul>
         <p class="seo-sample-explain">The workload includes an internet-facing API and sensitive transaction context, so monitoring must cover request activity, application failures, authentication behavior, and security findings together.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/5">
         <summary>A workload processes confidential documents and stores them in S3. The team must detect accidental exposure and sensitive data placement. What monitoring requirement is most relevant?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Monitor S3 public access changes, object-level activity where required, and Amazon Macie findings</li>
@@ -283,7 +283,7 @@
         </ul>
         <p class="seo-sample-explain">Confidential document monitoring should include exposure detection, object access visibility, and sensitive data discovery.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/2">
         <summary>A batch analytics workload runs once per night in a private subnet and reads encrypted S3 data. The business asks for security monitoring without high-volume debug logs. Which approach fits the workload?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Enable verbose application debug logging forever for every record processed</li>
@@ -293,7 +293,7 @@
         </ul>
         <p class="seo-sample-explain">The workload is scheduled and data-sensitive, so monitoring should focus on execution outcome, protected data access, KMS usage, and meaningful failures rather than continuous debug noise.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/6">
         <summary>A security operations team is onboarding a new workload. Which question best helps define detection requirements?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Which dashboard color does the application team prefer?</li>
@@ -303,7 +303,7 @@
         </ul>
         <p class="seo-sample-explain">Detection design starts by identifying what matters, how it can be accessed, and which failure or attack paths must be visible.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/10">
         <summary>A VPC workload has strict egress requirements. The team wants monitoring for unexpected outbound connections. Which strategy is appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Monitor only AWS Billing console logins</li>
@@ -313,7 +313,7 @@
         </ul>
         <p class="seo-sample-explain">Flow logs provide network metadata that can reveal unexpected outbound paths and destinations.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/3">
         <summary>A multi-account organization has workloads with different criticality. The security team wants to set alert thresholds. What should drive the monitoring requirements?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The alphabetical order of account names</li>
@@ -323,7 +323,7 @@
         </ul>
         <p class="seo-sample-explain">Monitoring requirements should reflect business impact and threat exposure so alerting is aligned to the actual risk of each workload.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/7">
         <summary>A workload uses generative AI features through Amazon Bedrock and stores prompts and outputs. The security team must monitor for abuse while limiting sensitive logging. What is the best monitoring requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Log every prompt and response in plaintext forever</li>
@@ -333,7 +333,7 @@
         </ul>
         <p class="seo-sample-explain">Generative AI monitoring should include who invoked the model, which controls acted, and safe diagnostic context without storing unnecessary sensitive prompt content.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-security-specialty/detection/4">
         <summary>A public application uses CloudFront, AWS WAF, and an ALB. The team needs to detect credential stuffing and layer 7 attacks. Which monitoring signals matter most?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only EBS volume throughput on backend instances</li>

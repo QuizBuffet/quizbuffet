@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>95 exam-style questions</strong> covering <strong>19% of the ITS Software Development exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-software-development/">IT Specialist Software Development practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/1">
         <summary>A developer is estimating memory for an array of one million C# int values. How much space does each int element take?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. 4 bytes</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">An int is System.Int32, a 32-bit signed integer, so it always takes 4 bytes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/2">
         <summary>A team wants a small type whose variables hold their data directly, so assigning one variable to another makes an independent copy. What should they declare in C#?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A class, because classes are copied field by field on assignment</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Structs are value types, so assignment copies the whole value into the target variable.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/3">
         <summary>A struct is assigned to a second variable and then one field is changed through the second variable. What does the program print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 5 5</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">b receives a copy of a, so setting b.X to 5 leaves a.X at 1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/4">
         <summary>Two variables are assigned from the same object of a class, and the object is changed through the second variable. What is printed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. 2, because b received its own copy when it was assigned</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Box is a class, so a and b refer to the same heap object; the change through b is visible through a.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/6">
         <summary>A method declares two local int variables and then returns to its caller. What happens to the storage for those locals?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. It is kept so the next call reuses the old values</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Local value types live in the method&#39;s stack frame, which is discarded on return without involving the GC.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/7">
         <summary>A method opens a StreamWriter to write a log file. The team needs the file handle released immediately after the method finishes writing, even if an exception occurs. What should they do?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Call GC.Collect() after each write so the writer is finalized</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">using calls Dispose when the block ends, including when an exception leaves it, which releases the handle right away.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/9">
         <summary>Two string variables start out referring to the same text, and then one of them is changed with +=. What does the code print?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. code</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Strings are immutable; t += &quot;r&quot; builds a new string and points t at it, so s still refers to &quot;code&quot;.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-software-development/core-programming-concepts/8">
         <summary>A service allocates a byte array of 100,000 bytes for an image buffer. Where does .NET place this array, and how is it collected?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. In generation 0, like every new object, and it is compacted on each gen 0 collection</li>

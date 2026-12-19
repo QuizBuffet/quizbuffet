@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>180 exam-style questions</strong> covering <strong>30% of the ANS-C01 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-advanced-networking-specialty/">AWS Certified Advanced Networking Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/1">
         <summary>A company is designing global inbound content distribution design. The requirement is low latency, high availability, and clear operational ownership. Which design should the network specialist recommend?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It matches the traffic pattern and avoids adding unrelated control planes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/5">
         <summary>A hybrid and cloud networking team is choosing a pattern for global inbound content distribution design. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It keeps the data path aligned with the required scope and failure model.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/2">
         <summary>A proposed architecture for global inbound content distribution design causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use an ACM public certificate to sign internal mTLS traffic between EC2 instances</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It addresses the stated availability and operational constraints directly.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/6">
         <summary>An application migration depends on global inbound content distribution design. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable VPC route propagation and manage every prefix manually at scale</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It reduces unnecessary exposure while preserving the required connectivity behavior.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/10">
         <summary>A multi-account AWS environment must support global outbound content distribution design while meeting low latency, high availability, and clear operational ownership. What should be included in the design?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable BGP MD5 authentication on a Direct Connect connection</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements is appropriate for global outbound content distribution design. It uses AWS networking features for the purpose they are designed to serve.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/3">
         <summary>During design review, the team identifies controlled failover and predictable traffic paths during impairment for global inbound content distribution design. Which option provides the most appropriate AWS networking design?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Deploy CloudFront origins as private resources without OAC or signed origins</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It gives the architecture a supportable control point for scaling and troubleshooting.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/7">
         <summary>A company is designing global outbound content distribution design. The requirement is low latency, high availability, and clear operational ownership. Which design should the network specialist recommend?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable health checks to reduce latency to backend targets</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements is appropriate for global outbound content distribution design. It matches the traffic pattern and avoids adding unrelated control planes.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/4">
         <summary>A multi-account AWS environment must support global inbound content distribution design while meeting low latency, high availability, and clear operational ownership. What should be included in the design?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use Reachability Analyzer to send synthetic TCP traffic and measure RTT</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>110 exam-style questions</strong> covering <strong>22% of the SOA-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-cloudops-engineer-associate/">AWS Certified CloudOps Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/111">
         <summary>A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling group with a target tracking scaling policy</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by An Auto Scaling group with a target tracking scaling policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/114">
         <summary>An Auto Scaling group scales in too aggressively and terminates instances before requests complete. Which adjustment is most appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">D. Tune cooldowns, health checks, and termination policies</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Tune cooldowns, health checks, and termination policies, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/112">
         <summary>An ECS service must maintain the desired number of tasks during variable load. Which configuration supports this requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">B. ECS service auto scaling based on CloudWatch metrics</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by ECS service auto scaling based on CloudWatch metrics, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/115">
         <summary>A stateless application must run across multiple Availability Zones and add instances when average request count per target rises. Which policy should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling target tracking policy using ALBRequestCountPerTarget</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by An Auto Scaling target tracking policy using ALBRequestCountPerTarget, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/118">
         <summary>An EC2 Auto Scaling group has instances failing health checks but not being replaced. Which setting should be reviewed?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">D. The Auto Scaling health check type, grace period, and load balancer health check integration</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by The Auto Scaling health check type, grace period, and load balancer health check integration, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/113">
         <summary>A Lambda-based workload is throttled during bursts because concurrent executions exceed the configured limit. What should be evaluated?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">C. Reserved concurrency, account concurrency quotas, and upstream retry behavior</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Reserved concurrency, account concurrency quotas, and upstream retry behavior, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/116">
         <summary>An operations team wants predictable extra capacity before a planned marketing event. Which scaling option should be added?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">B. Scheduled scaling for the Auto Scaling group</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Scheduled scaling for the Auto Scaling group, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/117">
         <summary>A Kubernetes workload on EKS needs pod replicas to increase based on CPU. Which component should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">C. Horizontal Pod Autoscaler with metrics available to the cluster</li>

@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -266,7 +266,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>14% of the CEH exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/ceh/">Certified Ethical Hacker (CEH) practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/1">
         <summary>Which type of vulnerability assessment tests a system from the perspective of an unauthenticated external attacker with no prior knowledge of or credentials for the target environment?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. External black-box assessment, simulates an outside attacker with no credentials or internal knowledge</li>
@@ -276,7 +276,7 @@
         </ul>
         <p class="seo-sample-explain">An external black-box vulnerability assessment simulates an unauthenticated attacker approaching the target from the internet. The assessor has no prior credentials, no network diagrams, and no system knowledge, they discover the attack surface entirely through scanning and enumeration. This approach identifies vulnerabilities that an external attacker could exploit without insider assistance.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/3">
         <summary>A compliance team needs continuous monitoring of all 2,000 servers in their datacenter for new vulnerabilities as patches are released and CVEs are published daily. Which vulnerability assessment deployment model BEST supports this ongoing requirement?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Continuous automated scanning, a vulnerability management platform (e.g., Tenable.sc, Rapid7 InsightVM) scans assets on a scheduled or agent-based basis and correlates results with the live NVD CVE feed</li>
@@ -286,7 +286,7 @@
         </ul>
         <p class="seo-sample-explain">Enterprise vulnerability management platforms (Tenable.sc, Rapid7 InsightVM, Qualys, Microsoft Defender Vulnerability Management) are specifically designed for continuous, large-scale monitoring. They integrate with the NIST NVD and vendor security advisories to immediately correlate newly published CVEs against the current asset inventory and patch state, providing daily or real-time visibility into emerging exposures across thousands of assets.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/5">
         <summary>The Common Vulnerability Scoring System (CVSS) v3.1 Base Score ranges from 0.0 to 10.0. Which CVSS Base Score range corresponds to a &#39;Critical&#39; severity rating?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. 9.0-10.0</li>
@@ -296,7 +296,7 @@
         </ul>
         <p class="seo-sample-explain">CVSS v3.1 defines five severity ratings: None (0.0), Low (0.1-3.9), Medium (4.0-6.9), High (7.0-8.9), and Critical (9.0-10.0). A Critical rating (9.0-10.0) indicates the vulnerability is remotely exploitable with no authentication required, results in complete compromise of confidentiality, integrity, and availability, and requires no user interaction, the most severe class of vulnerabilities requiring immediate remediation.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/7">
         <summary>A vulnerability with a CVSS Base Score of 9.8 (Critical) affects a server in a DMZ that has no internet-facing connection and is only accessible via jump server with MFA from a small number of administrators. When the security team applies Environmental Score metrics reflecting these access controls, how does this affect the effective score for prioritization?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Environmental metrics allow the organization to adjust the score based on their specific deployment context, the restricted access controls likely reduce the effective exploitability, producing a lower adjusted score for this specific deployment</li>
@@ -306,7 +306,7 @@
         </ul>
         <p class="seo-sample-explain">CVSS v3.1 Environmental metrics allow organizations to modify Base Score metrics to reflect their actual deployment: Modified Attack Vector (a network-only-exploitable vulnerability in a completely isolated network could be modified to Local), Modified Privileges Required (if MFA limits who can actually reach the service), and Confidentiality/Integrity/Availability Requirements (if the server holds low-value data, CIA requirements are lower). These modifications produce an Environmental Score that accurately reflects the actual risk to that specific organization&#39;s deployment, enabling more accurate prioritization.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/12">
         <summary>A security team uses OpenVAS to scan a production environment and the scan causes a critical application server to crash, disrupting 500 active user sessions. Which scanning configuration parameter was MOST likely responsible, and how should future scans be configured to prevent this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The scan used an incorrect vulnerability signature database, updating the NVT feed resolves the crash issue without changing scan parameters</li>
@@ -316,7 +316,7 @@
         </ul>
         <p class="seo-sample-explain">OpenVAS (and Nessus) include a safe_checks parameter that, when enabled, uses passive or non-destructive tests to infer vulnerability presence. When safe_checks is disabled, the scanner runs active verification tests, sending malformed packets, fuzzing protocol inputs, or simulating denial-of-service conditions to confirm vulnerabilities. These aggressive checks can crash vulnerable services or overwhelm production servers not designed for high-volume probe traffic. For production environment scanning, safe_checks must always be enabled, scans should be conducted during maintenance windows, and aggressive checks should be reserved for dedicated test environments.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/6">
         <summary>A vulnerability is classified as: Attack Vector: Network, Attack Complexity: Low, Privileges Required: None, User Interaction: None, Scope: Changed, Confidentiality: High, Integrity: High, Availability: High. Without calculating the exact score, which CVSS severity rating does this combination MOST likely produce, and why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Medium, because the Changed scope reduces the severity of the base score calculation</li>
@@ -326,7 +326,7 @@
         </ul>
         <p class="seo-sample-explain">This combination represents the most severe CVSS v3.1 profile: AV:N (remotely exploitable), AC:L (no special conditions), PR:N (no authentication), UI:N (no user interaction required), S:C (changed scope, affects beyond vulnerable component), C:H/I:H/A:H (complete impact on all CIA components). This combination produces a CVSS Base Score of 10.0, the maximum Critical rating. CVE-2021-44228 (Log4Shell) has this profile.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/10">
         <summary>A security engineer runs an unauthenticated Nessus scan against a Windows Server 2019 host and receives 12 vulnerabilities. They then run the same scan with valid domain administrator credentials and receive 87 vulnerabilities. What explains this dramatic difference?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The credentialed scan ran more slowly, giving Nessus additional time to detect vulnerabilities the faster unauthenticated scan missed</li>
@@ -336,7 +336,7 @@
         </ul>
         <p class="seo-sample-explain">Unauthenticated scans probe only what is visible from the network, open ports, service banners, and externally accessible service behavior. They cannot see installed software versions, missing Windows patches (KB numbers), local user account configurations, audit policy settings, or service configurations inside the OS. Credentialed scans use the provided account to authenticate via WMI, SMB, or SSH, then read the registry (software install records, patch levels), file system (software version files), and system configuration, revealing the full patch and configuration vulnerability landscape invisible from outside.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="ceh/system-hacking/2">
         <summary>A security team runs a vulnerability scanner against a web server and receives 200 findings flagged as &#39;Critical&#39; or &#39;High.&#39; Upon manual verification, 170 of these are confirmed vulnerabilities while 30 are benign conditions the scanner misidentified as vulnerabilities. What are the 30 incorrectly flagged items called?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. False negatives, vulnerabilities that exist but were not detected by the scanner</li>

@@ -6,6 +6,7 @@ import { renderConsent } from './components/consent/renderConsent.js';
 import { renderQuickSearch } from './components/quickSearch/renderQuickSearch.js';
 import { renderPromoTab } from './components/promoTab/renderPromoTab.js';
 import { renderRoadmapTab } from './components/roadmapTab/renderRoadmapTab.js';
+import { initCopyCredit } from './components/copyCredit/initCopyCredit.js';
 import { checkInactivityReset } from './storage/checkInactivityReset.js';
 import { loadComingSoon } from './data/comingSoon/loadComingSoon.js';
 import { STATIC_PAGES as STATIC_PAGE_SEGMENTS } from './data/staticPages.js';
@@ -17,6 +18,7 @@ import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
 
 checkInactivityReset();
+initCopyCredit();
 
 // Built at render time so the strings follow the current language (see js/i18n).
 const SHELLS = () => ({

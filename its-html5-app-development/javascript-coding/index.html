@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>200 exam-style questions</strong> covering <strong>40% of the ITS HTML5 App Dev exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-html5-app-development/">IT Specialist HTML5 Application Development practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/301">
         <summary>Which line declares a class named `Player`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. `class Player { }`</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">class declarations use the class keyword and a body.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/302">
         <summary>What is the `constructor` method in a class for?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Deleting the object when it is no longer used</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">constructor runs once per instance.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/306">
         <summary>When is a class a better choice than a single object literal?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. When the data must be sent as JSON</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">A class is a template for many instances.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/308">
         <summary>In `class Admin extends User`, what must the constructor do before using `this`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Return this at the end</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">A derived constructor must call super before touching this.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/312">
         <summary>`class Admin extends User {}` and `const a = new Admin();`. What does `a instanceof User` return?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A TypeError, because a was created from Admin, not User</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">instanceof checks the whole prototype chain.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/309">
         <summary>What happens when this runs: `class B extends A { constructor() { this.x = 1; super(); } }` then `new B()`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A ReferenceError, because this is used before super()</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Derived classes must call super first.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/310">
         <summary>How does an overriding `describe()` method in `Admin` call the parent&#39;s `describe()`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. `describe.super()`, called on the method itself</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">super.method() calls the parent version.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-html5-app-development/javascript-coding/315">
         <summary>A class has only `get total()`. In a module (strict mode), what happens on `cart.total = 10`?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. total becomes 10 until the next read</li>

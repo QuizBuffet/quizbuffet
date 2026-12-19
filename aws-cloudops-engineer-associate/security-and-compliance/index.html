@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>80 exam-style questions</strong> covering <strong>16% of the SOA-C03 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-cloudops-engineer-associate/">AWS Certified CloudOps Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/331">
         <summary>A company requires console users to use an additional authentication factor before accessing AWS accounts. Which IAM feature should be enforced?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Multi-factor authentication</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Multi-factor authentication. AWS designs this control specifically for IAM features use cases.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/335">
         <summary>An operations team needs workforce users to access multiple AWS accounts through centralized federation. Which service should be considered?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. AWS IAM Identity Center</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">AWS IAM Identity Center. This is the textbook AWS pattern for IAM features.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/332">
         <summary>An EC2 application must access an S3 bucket without storing long-term access keys on the instance. What should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">B. An IAM role attached through an instance profile</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Choose An IAM role attached through an instance profile. This is the AWS-recommended fit for this IAM features need.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/336">
         <summary>A policy should allow access to an S3 prefix only when the request uses a specific resource tag. What IAM capability supports this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">B. Policy conditions</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Policy conditions. This is the AWS-recommended approach for IAM features.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/340">
         <summary>A security team needs to identify whether an S3 bucket policy allows access from outside the organization. Which service can help?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">B. IAM Access Analyzer</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Choose IAM Access Analyzer. This is the AWS-recommended fit for this Access troubleshooting and auditing need.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/333">
         <summary>A workload in one account needs to read an S3 bucket in another account. Which policy combination is commonly required?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">C. An IAM role or principal policy plus an S3 bucket resource policy that allows the access</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">An IAM role or principal policy plus an S3 bucket resource policy that allows the access is the standard AWS answer. It addresses IAM features cleanly here.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/337">
         <summary>A security team wants to prevent weak account passwords for IAM users. Which setting should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">C. IAM account password policy</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Use IAM account password policy. It directly satisfies the IAM features requirement in this scenario.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/334">
         <summary>A company wants to restrict IAM role assumption to requests that include a specific external ID from a third-party vendor. Which policy element should be used?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">D. A trust policy condition that checks sts:ExternalId</li>

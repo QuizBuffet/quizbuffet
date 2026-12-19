@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>201 exam-style questions</strong> covering <strong>19% of the N10-009 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-network-plus/">CompTIA Network+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/431">
         <summary>What is the difference between a physical network diagram and a logical network diagram?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A physical diagram shows the actual physical layout of hardware including device locations, rack positions, cable runs, and physical connections between equipment; a logical diagram shows how the network functions including IP addressing, VLANs, routing protocols, and traffic flows without regard to physical location; both are necessary because a physical diagram tells you where equipment is while a logical diagram tells you how it communicates</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Physical and logical diagrams serve complementary purposes; a physical diagram answers &#39;where is the equipment and how is it physically connected&#39; while a logical diagram answers &#39;how does the network communicate and what are the addressing and protocol relationships&#39;; maintaining both types is a documentation best practice. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/435">
         <summary>What information does a rack diagram document and why is it important for data center operations?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A rack diagram documents the physical layout of equipment within a rack including which devices occupy which rack units (U positions), device models and serial numbers, cable connections between devices, power draw per device, and patch panel port assignments; it is important for capacity planning (knowing how many U remain), hardware replacement (finding the correct device without trial and error), power management (ensuring circuits are not overloaded), and troubleshooting (identifying which physical port connects to which device)</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">Rack diagrams are the authoritative reference for physical data center organization; they enable efficient operations by eliminating guesswork during hardware work; modern rack diagram tools (like Netbox, Racktables, or Visio rack shapes) link rack diagrams to asset inventory providing a single reference for all rack-related information. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/432">
         <summary>A network engineer is troubleshooting a connectivity issue between two buildings. They have both physical and logical diagrams available. Which diagram helps identify the physical cable path and which helps verify the routing configuration?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The logical diagram shows the cable path because cables are logical connections between devices; the physical diagram shows routing configuration because routing protocols determine the physical path packets take through the network</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">Each diagram type serves a specific troubleshooting purpose; physical diagrams help locate the fault physically (which cable, which port, which patch panel) while logical diagrams help verify the configuration (correct subnet, routing entry, VLAN assignment); experienced network engineers use both simultaneously during complex troubleshooting. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/433">
         <summary>A new network technician joins a company and is given only a logical diagram of the network. They are asked to locate a specific switch in the building to replace a failed transceiver. What documentation gap does this reveal?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The logical diagram should contain equipment location information; the technician is using the wrong section of the document; logical diagrams always include floor plan overlays showing device locations</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Physical documentation gap is the core issue; logical diagrams are effective for understanding network architecture but provide no information about physical location; organizations without current physical diagrams waste significant time during hardware replacement, troubleshooting, and audits because staff must physically search for equipment. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/436">
         <summary>A data center technician needs to install a new 2U server in a rack that currently houses a firewall (2U), two switches (1U each), a patch panel (2U), a KVM (1U), and two cable managers (1U each) in a 20U rack. How should a rack diagram help plan this installation?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The rack diagram shows the IP address plan for the new server; the technician uses the diagram to select an available IP address before physically installing the server</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Rack diagrams enable pre-installation planning; calculating available U space prevents the technician from arriving at the rack only to discover the position is already occupied; position selection based on airflow and cable routing improves operational outcomes; mandatory diagram updates after installation maintain accuracy. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/434">
         <summary>An organization experiences a major network outage. The post-incident review finds that the logical diagram was last updated 18 months ago and does not reflect significant network changes made since then. What process failure does this represent and what controls prevent documentation drift?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. This represents a hardware failure; network diagrams are automatically updated by the network management system and an 18-month gap indicates the NMS software has a bug that must be patched</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Change management integration with documentation is the systematic solution; documentation drift occurs when the change process does not enforce documentation updates as a completion criterion; automated discovery tools reduce the burden of manual updates; both process controls and automation are necessary for sustained accuracy in large networks. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/437">
         <summary>A network manager is auditing documentation accuracy. They find the rack diagram shows a router in rack 3, unit 15, but physically the router is in rack 3, unit 17. This type of inaccuracy is common across multiple racks. What documentation governance approach prevents rack diagram inaccuracy at scale?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Rack diagrams should only be updated quarterly during scheduled maintenance windows; frequent updates introduce more errors than they correct; the quarterly review cycle is the industry-standard documentation cadence for data centers</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">Automation combined with process controls is the scalable solution; DCIM (Data Center Infrastructure Management) platforms automate discovery and track physical location changes; barcode/RFID scanning during moves enforces documentation updates as part of the physical change; scheduled audits catch errors that automation misses; this combination addresses both the technical and procedural causes of documentation drift. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-operations/438">
         <summary>What is a cable map and what information does it typically contain?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A cable map documents the physical routing and termination details of network cabling including cable ID or label, origin (source port/panel), destination (destination port/panel), cable type (Cat6A, OM4 fiber), cable length, physical path (conduit, cable tray, or plenum), and test results; cable maps allow technicians to trace specific cables without visual inspection of the entire run and are essential for troubleshooting, capacity planning, and moves/adds/changes</li>

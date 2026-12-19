@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>144 exam-style questions</strong> covering <strong>24% of the ANS-C01 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-advanced-networking-specialty/">AWS Certified Advanced Networking Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/457">
         <summary>A public application behind an ALB receives HTTP floods and SQL injection attempts. Which control should be placed at the edge or load balancer path?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. AWS WAF with managed rules, rate-based rules, and logging for the web ACL</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">AWS WAF can inspect HTTP requests, block common web exploits, rate-limit abusive clients, and provide rule-level logs.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/461">
         <summary>A public API needs throttling and request validation before traffic reaches private services. Which service combination is appropriate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Amazon API Gateway with authorizers, throttling, AWS WAF, and private integration as needed</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">API Gateway and AWS WAF can enforce web request controls while keeping backend services private.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/458">
         <summary>A gaming service uses UDP on custom ports and is exposed through public endpoints. The team needs DDoS protection beyond web-layer rules. What should be enabled?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Transit Gateway route propagation without inspection</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Shield Advanced adds enhanced DDoS detection, mitigation support, and operational protections for eligible public resources.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/462">
         <summary>A compliance rule requires TLS and approved ciphers for inbound HTTPS. Which setting should be maintained?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. NAT gateway routing for inbound clients</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Listener security policies and certificates determine the inbound TLS versions, ciphers, and server identity.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/466">
         <summary>A workload should access only approved external domains over HTTP and HTTPS. What design supports this?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. S3 object lock on firewall logs only</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Domain-aware egress controls can restrict destinations while providing evidence for review.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/459">
         <summary>Inbound internet traffic must pass through centralized inspection before reaching application VPCs. What architecture fits?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A Route 53 private hosted zone for the public hostname</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">A perimeter inspection layer can enforce policy before traffic reaches application subnets.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/463">
         <summary>A network firewall must inspect inbound traffic before it reaches a three-tier application. What must route tables enforce?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An IAM password policy for application users only</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">Inspection is effective only when route tables make the firewall part of the inbound traffic path.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/460">
         <summary>An internet-facing ALB should not be reachable directly except through CloudFront and AWS WAF. What should be configured?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. VPC peering between the internet and the application VPC</li>

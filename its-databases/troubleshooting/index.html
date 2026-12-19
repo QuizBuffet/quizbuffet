@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>80 exam-style questions</strong> covering <strong>16% of the ITS Databases exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-databases/">IT Specialist Databases practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/421">
         <summary>Why does this CREATE TABLE fail?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. VARCHAR cannot have a length</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Each column definition must be separated by a comma.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/425">
         <summary>Why does this statement fail?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. INT needs a length</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">The column list opened with ( but never closed.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/422">
         <summary>Why does CREATE TABLE T (ID INTEGR PRIMARY KEY); fail?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Tables must have at least two columns</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">The type is misspelled; INTEGER or INT is valid.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/426">
         <summary>This CREATE TABLE for Users fails. What is wrong?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. VARCHAR(100) is too long</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Column names must be unique in a table.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/430">
         <summary>FOREIGN KEY (CustID) REFERENCES Customers(ID) fails. CustID is VARCHAR(10) and ID is INT. What is wrong?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The column types do not match</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Foreign key and referenced key must have compatible types.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/423">
         <summary>CREATE TABLE Orders fails with the error shown. What is the cause?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Orders has more columns than the server allows</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Object names must be unique within the schema.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/427">
         <summary>In MySQL, CREATE TABLE T (Name VARCHAR); fails. Why?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. VARCHAR needs a length, such as VARCHAR(50)</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">MySQL requires a maximum length for VARCHAR; SQL Server quietly defaults to 1.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="its-databases/troubleshooting/424">
         <summary>DROP TABLE Customers fails with this error. Which fix works?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Drop the foreign key on Orders, or drop Orders first</li>

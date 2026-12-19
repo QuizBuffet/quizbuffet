@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -262,7 +262,7 @@
       <p><strong>100 exam-style questions</strong> covering <strong>14% of the N10-009 exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/comptia-network-plus/">CompTIA Network+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/632">
         <summary>A company policy requires encryption for all sensitive data. Which scenario describes data in transit and which describes data at rest, and what protocol protects each?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Data in transit is data actively moving across a network, for example credit card numbers sent from a browser to a payment server (protected by TLS/HTTPS) or credentials sent from a branch office to headquarters (protected by IPSec VPN); data at rest is data stored on a device or media, for example customer records stored in a database (protected by AES encryption at the tablespace or column level) or an employee laptop&#39;s hard drive (protected by BitLocker or FileVault full disk encryption); both must be protected because an attacker who steals a hard drive bypasses transit encryption and an attacker who intercepts network traffic bypasses at-rest encryption</li>
@@ -272,7 +272,7 @@
         </ul>
         <p class="seo-sample-explain">Both states require independent encryption controls; TLS/HTTPS and IPSec protect data moving across networks; full disk encryption and database encryption protect stored data; an attacker with physical access to storage media can bypass network encryption completely while a network eavesdropper cannot access properly encrypted stored data. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/636">
         <summary>What is the difference between a certificate signed by a Public Key Infrastructure (PKI) Certificate Authority and a self-signed certificate?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A PKI certificate is signed by a trusted Certificate Authority (CA) that vouches for the binding between the certificate&#39;s public key and the claimed identity; browsers and operating systems ship with a pre-installed list of trusted root CAs so any certificate signed by those CAs is automatically trusted; a self-signed certificate is signed by the same entity that created it with no third-party vouching for the identity; browsers display security warnings for self-signed certificates because there is no trusted CA in the chain to verify the server&#39;s identity; PKI certificates provide authentication (who are you) in addition to enabling encryption; self-signed certificates enable encryption but not trusted authentication</li>
@@ -282,7 +282,7 @@
         </ul>
         <p class="seo-sample-explain">The chain of trust is the defining difference; CAs verify the identity of certificate requestors before signing; browsers trust CAs; therefore browsers trust CA-signed certificates transitively; self-signed certificates break this chain, there is no trusted party verifying the identity claim. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/633">
         <summary>A healthcare provider encrypts data in transit using TLS 1.3 for all web portals. A HIPAA auditor still flags a finding. The auditor points to PHI (Protected Health Information) stored in plaintext in the database. Why does TLS alone not satisfy HIPAA encryption requirements?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. TLS 1.3 is not HIPAA-approved; only TLS 1.2 satisfies HIPAA requirements; upgrading to TLS 1.2 resolves the finding and makes database encryption unnecessary</li>
@@ -292,7 +292,7 @@
         </ul>
         <p class="seo-sample-explain">TLS terminates at the web server or load balancer; beyond that point data flows in cleartext to the database and is stored unencrypted; HIPAA&#39;s addressable implementation specification for encryption covers both states; at-rest encryption protects against the significant threat of database server compromise and backup media theft. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/634">
         <summary>An organization&#39;s security policy requires encrypting all sensitive data at rest on laptops and all sensitive data in transit on the corporate WAN. An employee uses a personal cloud storage service (unencrypted) to sync work files from their laptop. What encryption gap does this create?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. No gap exists; the laptop&#39;s full disk encryption protects all files including those synced to cloud storage; disk encryption follows the data wherever it goes</li>
@@ -302,7 +302,7 @@
         </ul>
         <p class="seo-sample-explain">Cloud sync creates uncontrolled copies of data outside the organization&#39;s encryption and access control perimeter; both in-transit (upload) and at-rest (cloud storage) encryption gaps may exist; DLP controls prevent this data exfiltration while authorized corporate cloud storage provides a compliant alternative. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/637">
         <summary>A company deploys an internal CA and issues certificates for all internal web applications. Employees no longer see browser warnings. Six months later a new contractor joins and sees warnings on all internal sites. What is the likely cause and what is the fix?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The contractor&#39;s computer has a newer browser version that does not support the company&#39;s certificate format; downgrading the contractor&#39;s browser to match the employees&#39; version resolves the warnings</li>
@@ -312,7 +312,7 @@
         </ul>
         <p class="seo-sample-explain">Root certificate distribution to managed devices via Group Policy or MDM is how internal CAs work transparently; the contractor&#39;s unmanaged device lacks the internal root CA in its trust store; this is the standard onboarding requirement for contractor devices on networks using internal PKI. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/635">
         <summary>An organization must encrypt a 5TB database (data at rest) and all replication traffic to the DR site (data in transit). The security architect proposes AES-256 for storage and TLS 1.3 for replication. A developer suggests using the same AES-256 key for both to simplify key management. Why is key reuse between data-at-rest and data-in-transit encryption a security risk?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Key reuse is acceptable and recommended; using the same key reduces management complexity and the same AES-256 strength protects both states equally; the developer&#39;s suggestion should be implemented</li>
@@ -322,7 +322,7 @@
         </ul>
         <p class="seo-sample-explain">Key separation is a fundamental cryptographic principle; each key should have one purpose, one context, and one rotation schedule; cross-context key reuse means a single compromise breaks multiple security controls simultaneously; TLS uses keys in fundamentally different ways from symmetric storage encryption making raw key sharing technically problematic. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/638">
         <summary>An organization&#39;s PKI has a two-tier hierarchy: an offline Root CA and an online Issuing CA. The Issuing CA certificate expires in 30 days. The security team must renew it. What is the procedure and why is the Root CA kept offline?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The Issuing CA automatically renews its own certificate from the Root CA through an online renewal protocol; no human intervention is needed; the 30-day warning is informational only and the renewal completes automatically before expiration</li>
@@ -332,7 +332,7 @@
         </ul>
         <p class="seo-sample-explain">The offline Root CA protects the PKI&#39;s ultimate trust anchor; the Issuing CA&#39;s controlled renewal from the offline Root CA is a formal security procedure that should be documented in a Certificate Practice Statement; the infrequency of Root CA operations (only for Issuing CA certificate renewal every few years) justifies the offline complexity. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/639">
         <summary>A penetration tester intercepts traffic and finds that a web application accepts connections with certificates signed by any CA including their own test CA. What vulnerability does this reveal and what should the fix be?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Accepting certificates from any CA is the correct default behavior; browsers maintain a list of hundreds of trusted CAs and trusting all of them provides maximum compatibility; restricting to specific CAs would break connectivity for many users</li>

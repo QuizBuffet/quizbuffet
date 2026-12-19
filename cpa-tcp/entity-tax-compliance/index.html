@@ -110,8 +110,8 @@
        specific way first, not just the class's existence somewhere in css/style.css. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=4bd4c698" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=4bd4c698"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=a3605fc4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=a3605fc4"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -261,7 +261,7 @@
       <p><strong>52 exam-style questions</strong> covering <strong>42% of the TCP exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/cpa-tcp/">CPA Tax Compliance and Planning (TCP) practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/1">
         <summary>Under current federal tax law applicable to C corporations, what are the carryover rules for a net operating loss (NOL) generated in a tax year beginning after December 31, 2017?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. NOLs may only be carried forward indefinitely, with the deduction in any carryover year limited to 80% of the corporation&#39;s taxable income (computed before the NOL deduction) for that year</li>
@@ -271,7 +271,7 @@
         </ul>
         <p class="seo-sample-explain">Under TCJA §13302, for NOLs arising in taxable years beginning after December 31, 2017: (1) Carryback: generally eliminated for C corporations (exceptions remain for farming losses, which retain a 2-year carryback); (2) Carryforward: indefinite, NOLs do not expire; (3) Annual deduction limitation: 80% of the corporation&#39;s taxable income (computed without regard to the NOL deduction) for each carryover year. These changes replaced the prior-law rules that allowed 2-year carryback and 20-year carryforward with no percentage limitation on the annual deduction amount.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/5">
         <summary>Under IRC §351, a taxpayer contributes property with a fair market value of $90,000 and an adjusted basis of $30,000 to a newly formed corporation in exchange for 100% of the stock. No other consideration is received. What is the tax treatment for the contributing taxpayer?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The taxpayer recognizes no gain or loss; the taxpayer&#39;s basis in the stock received equals $30,000 (substituted basis equal to the adjusted basis of the property contributed)</li>
@@ -281,7 +281,7 @@
         </ul>
         <p class="seo-sample-explain">Under §351(a), no gain or loss is recognized when property is transferred to a corporation solely in exchange for stock if the transferors are in control (≥80%) immediately after the exchange. The taxpayer&#39;s basis in the stock received equals the adjusted basis of the property contributed ($30,000) under §358, a substituted (carryover) basis. The $60,000 of built-in gain is deferred, not eliminated; it will be recognized when the stock is later sold. The corporation&#39;s basis in the received property is also a carryover basis of $30,000 under §362.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/2">
         <summary>XYZ Corporation has a $500,000 NOL carryforward from a prior year (post-2017). In the current year, XYZ has taxable income of $300,000 before applying the NOL deduction. What is XYZ&#39;s taxable income after applying the NOL deduction, and what amount of NOL carries forward to future years?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Taxable income = $0; NOL carryforward = $200,000, the full NOL offsets income until exhausted</li>
@@ -291,7 +291,7 @@
         </ul>
         <p class="seo-sample-explain">Post-2017 NOL deduction calculation: (1) Taxable income before NOL = $300,000; (2) 80% limitation = $300,000 × 80% = $240,000 maximum NOL deduction; (3) Available NOL = $500,000 &gt; $240,000 limitation, so deduction = $240,000; (4) Taxable income after NOL = $300,000 − $240,000 = $60,000; (5) NOL carryforward to future years = $500,000 − $240,000 = $260,000 (indefinite carryforward). The 80% limitation intentionally ensures that corporations with NOL carryforwards still pay some corporate tax in profitable years, at least on 20% of their current income.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/6">
         <summary>GreenCo Corporation distributes property (land) with a fair market value of $120,000 and an adjusted basis of $45,000 to its sole shareholder as a nonliquidating distribution. GreenCo has current and accumulated E&amp;P of $200,000. What are the tax consequences to GreenCo and to the shareholder?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. GreenCo recognizes no gain on the distribution; the shareholder recognizes $75,000 of ordinary dividend income</li>
@@ -301,7 +301,7 @@
         </ul>
         <p class="seo-sample-explain">Corporation-level tax consequences under §311(b): (1) GreenCo recognizes $75,000 gain ($120,000 FMV − $45,000 basis) as if it sold the land; (2) E&amp;P adjustment: E&amp;P is first increased by the $75,000 recognized gain, then reduced by the FMV of the distributed property ($120,000); net E&amp;P reduction = $120,000 − $75,000 = $45,000 (essentially the property&#39;s adjusted basis). Shareholder tax consequences: (1) Since E&amp;P ($200,000 + $75,000 gain increase = $275,000) exceeds the distribution amount ($120,000), the full $120,000 distribution is a dividend; (2) The shareholder&#39;s basis in the land is its FMV at the distribution date ($120,000) under §301(d). Contrast with §311(a): a corporation does not recognize loss when it distributes property that has declined in value (FMV &lt; basis), losses are disallowed on nonliquidating distributions.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/10">
         <summary>ParentCo and its wholly owned subsidiary SubCo file a consolidated return. During the year, ParentCo sells inventory to SubCo for $500,000. The inventory cost ParentCo $350,000 to produce. By year end, SubCo has sold 60% of this inventory to unrelated third-party customers and still holds 40% in ending inventory. How is this intercompany transaction treated in the consolidated return?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The full $150,000 intercompany profit ($500,000 − $350,000) is recognized in the consolidated return in the year of the original sale from ParentCo to SubCo</li>
@@ -311,7 +311,7 @@
         </ul>
         <p class="seo-sample-explain">Consolidated return intercompany transaction rules: (1) The $150,000 intercompany profit is deferred at the time of the ParentCo-to-SubCo sale, no current recognition in the consolidated return; (2) As SubCo sells inventory to third-party customers, the deferred intercompany profit is ratably recognized: 60% sold = $150,000 × 60% = $90,000 recognized; (3) 40% still in ending inventory = $150,000 × 40% = $60,000 remains deferred; (4) SubCo&#39;s cost basis in the inventory for consolidated return purposes is the arm&#39;s-length intercompany price ($500,000), with the deferred profit reducing this to the $350,000 original cost for tax purposes. This deferral mechanism prevents the group from manipulating the timing of income recognition through intercompany transactions.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/3">
         <summary>ABC Corporation has a $600,000 NOL carryforward attributable to pre-ownership-change periods. During the current year, an ownership change within the meaning of IRC §382 occurred. The fair market value of ABC&#39;s stock immediately before the ownership change was $4,000,000. The applicable long-term tax-exempt rate is 3.5%. What is ABC&#39;s §382 annual limitation on its pre-change NOL?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. $600,000, the full NOL is available because §382 only limits NOLs if the ownership change was a hostile takeover</li>
@@ -321,7 +321,7 @@
         </ul>
         <p class="seo-sample-explain">The §382 annual limitation = FMV of loss corporation&#39;s stock immediately before the ownership change × long-term tax-exempt rate. Calculation: $4,000,000 × 3.5% = $140,000 per year. This $140,000 annual limit restricts how much of the pre-change NOL can be used to offset income in each post-change year. Rationale: §382 approximates the return the acquiring party could have earned investing in tax-exempt bonds, preventing the purchase of loss corporations primarily for their tax benefits. Unused annual limitations accumulate (if income is less than the limitation in a year, the excess carries over to increase the next year&#39;s limitation).</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/7">
         <summary>A shareholder owns 1,000 shares of RedCo, a C corporation, with an adjusted basis of $40,000. RedCo distributes $60,000 cash to the shareholder. RedCo has no current or accumulated E&amp;P. What are the tax consequences to the shareholder?</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The shareholder recognizes $60,000 of ordinary dividend income because all corporate distributions are taxable as dividends</li>
@@ -331,7 +331,7 @@
         </ul>
         <p class="seo-sample-explain">Distribution ordering rules under §301(c): (1) Dividend to extent of current and accumulated E&amp;P = $0 (no E&amp;P); (2) Return of capital to extent of the shareholder&#39;s adjusted basis: $40,000, the shareholder&#39;s basis in the stock is reduced to $0; (3) Treated as gain from the sale or exchange of property for the excess: $60,000 − $40,000 = $20,000 of capital gain (long-term if the stock has been held more than one year). The shareholder&#39;s basis in RedCo stock after the distribution = $0 (reduced by the $40,000 return of basis). The capital gain character reflects that the shareholder has received more than their investment in the stock, similar to receiving excess proceeds from selling the stock.</p>
       </details>
-      <details class="seo-sample-q">
+      <details class="seo-sample-q" data-qb-q="cpa-tcp/entity-tax-compliance/4">
         <summary>DEF Corporation has the following history: Year 1, $80,000 net capital gain; Year 2, $0 capital gain/loss; Year 3, $150,000 net capital loss; Year 4, $60,000 net capital gain. Apply the C corporation capital loss carryback and carryforward rules to determine DEF&#39;s capital gain or loss for tax purposes in Years 3 and 4.</summary>
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Year 3: deduct $150,000 capital loss against ordinary income; Year 4: $0 capital loss carryforward remains</li>

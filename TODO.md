@@ -409,3 +409,11 @@ Still to do after the current batch:
 - Decisions recorded: country pages skipped; kids section skipped (COPPA); no ads until about 1,000 visitors a day for two weeks and after the #1 fix, then one manual unit on the score screen only, Auto ads off.
 - #16 measured 2026-12-19 (live site, slow 3G 400 kbps/400 ms, 4x CPU, cold cache): Security+ domain quiz first question 15.5 s (621 KB), Security+ mix 44.1 s (2.0 MB: every domain file is fetched before the first question). Largest domain files gzip: Security+ security-operations 519 KB, program-management 491 KB, Network+ troubleshooting 314 KB, Project+ concepts 286 KB. Next: chunk big banks into about 50-question files with a small index, mix fetches one chunk per domain (Security+ mix to about 100-150 KB); quick win first: show the first question as soon as one domain file arrives. Offline save list, daily pool, embed and teacher links read whole domain files and must follow.
 - IndexNow done 2026-12-19 (scripts/indexnow.mjs, deploy step pings changed sitemap URLs). Owner call: delete the old scripts/indexnow-submit.mjs (sends every URL)?
+
+### Q4. Search Console read (export 2026-09-19 to 2026-12-18, web, last 3 months)
+
+- Totals: 442 impressions, 2 clicks (bls, forklift-certification), average position about 70. Desktop 395 impressions, mobile 47. US 194; Netherlands 80 and Belgium 27 look like data-center traffic.
+- Biggest queries are tests we already have, on page 7 to 10: "aed quiz" 105 (cpr-aed, pos 84), CPR/BLS test wording, Security+ practice test (about 30 impressions across variants, pos 70 to 90), forklift test, NMLS, QuickBooks, ITIL.
+- Titles, H1s and descriptions of those pages already carry the searched words ("AED quiz", "CPR test", "BLS practice test", "forklift certification practice test", "Security+ practice test"). This is a ranking problem (authority, links, age), not a wording problem, so no title rewrite was made.
+- New-test signals are too thin to act on: "simulado itil 4 foundation" 12 and "simulador examen itil v4 gratis" 2 (Portuguese and Spanish ITIL), "small engine certification test" 2, "ccfr" 1. Recheck with the next export; a Portuguese ITIL 4 Foundation bank is the only candidate so far.
+- Levers that fit the data: backlinks (embed widget, teacher links, sister sites), Bing/IndexNow, and a fresh export in about 6 weeks to compare positions.

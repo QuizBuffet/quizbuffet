@@ -60,7 +60,9 @@ async function savedMatch(req) {
 async function networkOrSaved(req, store) {
   const saved = await savedMatch(req);
   if (saved && self.navigator && self.navigator.onLine === false) return saved;
-  const net = fetch(req).then(res => {
+  // Assets skip the browser's HTTP cache (GitHub Pages: max-age=600) and revalidate with the server
+  // (a 304 when unchanged), so the "updated, Refresh" toast really loads the new deploy's modules.
+  const net = (store ? fetch(req, { cache: 'no-cache' }) : fetch(req)).then(res => {
     if (store && res && res.ok) {
       const clone = res.clone();
       caches.open(CACHE).then(c => c.put(req, clone));

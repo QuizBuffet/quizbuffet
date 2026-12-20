@@ -6113,6 +6113,69 @@ html, body {
 .qs-hit-code { flex: none; font-size: 13px; color: var(--text-muted); }
 .qs-empty { margin: 0; padding: 12px; color: var(--text-muted); font-size: 15px; }
 body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
+/* Install app pill (js/components/installApp/): beside the search pill, same look. Icon only under
+   600px, label and close button from 600px. .qs-inst-wait keeps its room invisible until the
+   browser's install offer arrives; the bar's height never changes (48px row). */
+.qs-inst {
+  flex: none; display: flex; align-items: stretch; height: 48px; pointer-events: auto;
+  border-radius: 999px; overflow: hidden; color: var(--text);
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .qs-inst {
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+  }
+}
+.qs-inst[hidden], .qs-off .qs-inst, .qs-off .qs-inst-sheet { display: none; }
+.qs-inst.qs-inst-wait { visibility: hidden; pointer-events: none; }
+.qs-inst button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; border: 0; margin: 0; background: transparent; color: var(--text);
+  font: 700 15px/1 Nunito, system-ui, sans-serif; cursor: pointer;
+}
+.qs-inst-go { width: 46px; padding: 0; }
+.qs-inst .qs-inst-label, .qs-inst .qs-inst-x { display: none; }
+.qs-inst button:is(:hover, :focus-visible) { background: var(--subtle); color: var(--text); }
+.qs-inst button:focus-visible { outline: 2px solid var(--accent, #2e9b4a); outline-offset: -3px; }
+[data-color="neon"] #qs-install button:is(:hover, :focus-visible), [data-color="neon"] #qs-inst-sheet .qs-inst-not:is(:hover, :focus-visible) { color: var(--text) !important; text-shadow: none; }
+@media (min-width: 600px) {
+  .qs-inst-go { width: auto; padding: 0 12px 0 16px; }
+  .qs-inst .qs-inst-label { display: inline; white-space: nowrap; }
+  .qs-inst .qs-inst-x { display: inline-flex; width: 44px; border-left: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+}
+@media (max-width: 419px) {
+  .qs-has-inst { gap: 6px; padding-left: 8px; padding-right: 8px; }
+  .qs-has-inst .qs-form { padding: 0 12px; gap: 6px; }
+}
+@media (max-width: 359px) { .qs-has-inst .qs-icon { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .qs-inst:not(.qs-inst-wait) { animation: qs-inst-in 0.3s ease-out; }
+}
+@keyframes qs-inst-in { from { opacity: 0; } to { opacity: 1; } }
+.qs-inst-sheet {
+  position: absolute; right: 12px; bottom: calc(100% - 2px); width: min(340px, calc(100vw - 24px));
+  box-sizing: border-box; padding: 16px; pointer-events: auto;
+  border-radius: 18px; background: var(--bg); color: var(--text);
+  border: 1px solid var(--border-mid); box-shadow: 0 12px 36px rgba(0,0,0,0.22);
+  font-size: 15px; line-height: 1.45;
+}
+.qs-inst-sheet[hidden] { display: none; }
+.qs-inst-sheet p { margin: 0 0 10px; color: var(--text); }
+.qs-inst-title { font-weight: 800; font-size: 16px; }
+.qs-inst-step { display: flex; gap: 8px; align-items: flex-start; }
+.qs-inst-share { flex: none; margin-top: 2px; }
+.qs-inst-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.qs-inst-row button {
+  min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+  font: 700 15px/1 Nunito, system-ui, sans-serif;
+}
+.qs-inst-not { background: transparent; color: var(--text); border: 1px solid var(--border-mid); }
+.qs-inst-not:is(:hover, :focus-visible) { background: var(--subtle); }
+.qs-inst-ok { background: var(--text); color: var(--bg); border: 1px solid var(--text); }
 
 /* Home exam cards: compact and even. Empty optional rows (salary, price)
    take no space, spare row height collects at the bottom of the card, and

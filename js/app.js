@@ -4,6 +4,8 @@ import { renderFooter } from './components/footer/renderFooter.js';
 import { renderBackToTop } from './components/backToTop/renderBackToTop.js';
 import { renderConsent } from './components/consent/renderConsent.js';
 import { renderQuickSearch } from './components/quickSearch/renderQuickSearch.js';
+// Static import: its beforeinstallprompt listener (offline/installPrompt.js) is on from page load.
+import { renderInstallApp } from './components/installApp/renderInstallApp.js';
 import { renderPromoTab } from './components/promoTab/renderPromoTab.js';
 import { renderRoadmapTab } from './components/roadmapTab/renderRoadmapTab.js';
 import { sideTabsFade } from './utils/sideTabsFade.js';
@@ -152,7 +154,7 @@ function applyRouteLang(page) {
   const partyLang = page === 'party' ? new URLSearchParams(location.search).get('lang') : null;
   const lang = cert?.lang || (/^[a-z]{2,3}$/.test(partyLang || '') ? partyLang : 'en');
   const apply = () => {
-    if (setLang(lang, cert?.country) && chromeRendered) { renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); renderPromoTab(); renderRoadmapTab(); loadSavedTab(); }
+    if (setLang(lang, cert?.country) && chromeRendered) { renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); renderInstallApp(); renderPromoTab(); renderRoadmapTab(); loadSavedTab(); }
   };
   if (lang === 'en') { apply(); return null; }
   return loadLang(lang).then(apply);
@@ -264,7 +266,7 @@ route();
 // Footer + back-to-top are below the fold, defer to idle so they don't compete
 // with the initial render and break up the main-thread task budget.
 const idle = window.requestIdleCallback || (cb => setTimeout(cb, 200));
-idle(() => { chromeRendered = true; renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); renderPromoTab(); renderRoadmapTab(); loadSavedTab(); sideTabsFade(); });
+idle(() => { chromeRendered = true; renderFooter(); renderBackToTop(); renderConsent(); renderQuickSearch(); renderInstallApp(); renderPromoTab(); renderRoadmapTab(); loadSavedTab(); sideTabsFade(); });
 
 // Set of coming-soon slugs: loaded once. Clicks to these URLs do a NATIVE
 // navigation, not a pushState, so the static rich coming-soon HTML loads

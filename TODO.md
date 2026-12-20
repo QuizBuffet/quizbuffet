@@ -408,7 +408,7 @@ Still to do after the current batch:
 - LAST: section 15 French and Spanish /fr/ /es/ versions; section 19 "Exam day" section.
 - Decisions recorded: country pages skipped; kids section skipped (COPPA); no ads until about 1,000 visitors a day for two weeks and after the #1 fix, then one manual unit on the score screen only, Auto ads off.
 - #16 measured 2026-12-19 (live site, slow 3G 400 kbps/400 ms, 4x CPU, cold cache): Security+ domain quiz first question 15.5 s (621 KB), Security+ mix 44.1 s (2.0 MB: every domain file is fetched before the first question). Largest domain files gzip: Security+ security-operations 519 KB, program-management 491 KB, Network+ troubleshooting 314 KB, Project+ concepts 286 KB. Next: chunk big banks into about 50-question files with a small index, mix fetches one chunk per domain (Security+ mix to about 100-150 KB); quick win first: show the first question as soon as one domain file arrives. Offline save list, daily pool, embed and teacher links read whole domain files and must follow.
-- IndexNow done 2026-12-19 (scripts/indexnow.mjs, deploy step pings changed sitemap URLs). Owner call: delete the old scripts/indexnow-submit.mjs (sends every URL)?
+- IndexNow done 2026-12-19 (scripts/indexnow.mjs, deploy step pings changed sitemap URLs). Old scripts/indexnow-submit.mjs deleted 2026-12-20 (owner). All 950 sitemap URLs sent once to IndexNow on 2026-12-20 (accepted, 200).
 
 ### Q4. Search Console read (export 2026-09-19 to 2026-12-18, web, last 3 months)
 
@@ -417,3 +417,10 @@ Still to do after the current batch:
 - Titles, H1s and descriptions of those pages already carry the searched words ("AED quiz", "CPR test", "BLS practice test", "forklift certification practice test", "Security+ practice test"). This is a ranking problem (authority, links, age), not a wording problem, so no title rewrite was made.
 - New-test signals are too thin to act on: "simulado itil 4 foundation" 12 and "simulador examen itil v4 gratis" 2 (Portuguese and Spanish ITIL), "small engine certification test" 2, "ccfr" 1. Recheck with the next export; a Portuguese ITIL 4 Foundation bank is the only candidate so far.
 - Levers that fit the data: backlinks (embed widget, teacher links, sister sites), Bing/IndexNow, and a fresh export in about 6 weeks to compare positions.
+
+### Owner decisions 2026-12-20
+- Nav stays unpinned on phones (do not make #nav sticky).
+- Home banner keeps its height on phones (stats may end under the search bar on 375x667 and 360x640).
+- Small category hubs stay indexable (no noindex).
+- CompTIA CySA+ CS0-004 voucher: $439 US retail (set in exam.cost and the FAQ).
+- The site did not exist before 2026-04-28: git-based Published dates are correct.

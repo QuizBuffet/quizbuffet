@@ -7,7 +7,7 @@ export const cert = {
   tagline: 'The current CySA+ exam: threat detection, vulnerability management, and incident response, now with AI in the SOC',
   about: 'CySA+ (Cybersecurity Analyst+) V4, exam CS0-004, is the current version of CompTIA\'s security analyst certification, launched June 23, 2026. It certifies analysts who detect and analyze malicious activity, run and prioritize vulnerability management, respond to incidents, and report findings to stakeholders. New in this version: a dedicated objective on AI in security operations (use cases, risks, and governance), EPSS-based vulnerability prioritization, wider Zero Trust (ZTNA) and SASE coverage, and more on SBOMs and software supply chain risk. Aimed at professionals with about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst.',
   details: 'Up to 85 questions, multiple-choice and performance-based · 165 minutes · Passing score 750/900 · Recommended 4 years as a SOC or vulnerability analyst',
-  exam: { questions: 'Up to 85 (multiple-choice and performance-based)', minutes: 165, passing: '750 of 900', cost: '$425 (US retail)', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required; about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst recommended', retake: 'No wait for first retake; 14-day wait after each subsequent attempt', source: 'https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/' },
+  exam: { questions: 'Up to 85 (multiple-choice and performance-based)', minutes: 165, passing: '750 of 900', cost: '$439 (US retail)', delivery: 'Pearson VUE, online or test center', validity: '3 years', prerequisites: 'None required; about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst recommended', retake: 'No wait for first retake; 14-day wait after each subsequent attempt', source: 'https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/' },
   faq: [
     { q: 'Should I take CySA+ CS0-003 or CS0-004?',
       a: 'Take CS0-004 (CySA+ V4), the current version, which launched June 23, 2026. CompTIA retires the English CS0-003 (V3) exam on December 22, 2026, and its translations on March 23, 2027.' },
@@ -18,7 +18,7 @@ export const cert = {
     { q: 'What is the passing score for CySA+ CS0-004?',
       a: 'You need 750 on a scale of 100 to 900.' },
     { q: 'How much does the CySA+ CS0-004 exam cost?',
-      a: 'CompTIA lists the CySA+ V4 exam voucher at $425 US retail. Prices vary by country and change from time to time, so check the CompTIA Store before you buy.' },
+      a: 'CompTIA lists the CySA+ V4 exam voucher at $439 US retail. Prices vary by country and change from time to time, so check the CompTIA Store before you buy.' },
     { q: 'Do you need Security+ before CySA+?',
       a: 'No. CySA+ has no required prerequisites, but CompTIA recommends about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst. Many candidates earn Security+ first.' },
     { q: 'How long is CySA+ valid?',

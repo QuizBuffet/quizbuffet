@@ -71,8 +71,6 @@ export default {
   'offline.listNone': 'No course saved on this phone yet. Open a test and tap Save this course to study it without a connection.',
   'offline.lead': 'Study without internet: save this course on your phone.',
   'offline.seeAll': 'See all saved courses',
-  'offline.homeTitle': 'Saved on this phone',
-  'offline.homeNote': 'These courses open even with no internet.',
   'offline.install': 'Add to home screen',
   'offline.installIos': 'To open it like an app, tap Share, then Add to Home Screen.',
   'offline.pageTitle': 'You are offline',

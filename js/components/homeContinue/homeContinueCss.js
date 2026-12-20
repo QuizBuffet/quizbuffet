@@ -1,5 +1,5 @@
 // Styles for #home-continue (theme tokens only; injected once by renderHomeContinue). Below 800px the
-// 18px side margin keeps the left and right pull-out tabs off it, like #home-saved. Sub lines
+// 18px side margin keeps the left and right pull-out tabs off it. Sub lines
 // use --text-mid mixed 25% toward --text and links --link mixed 20% toward --text, the same
 // mixes the rest of the site measured at 4.5:1 or better in all 14 theme variants.
 export const HOME_CONTINUE_CSS = `

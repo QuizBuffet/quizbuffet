@@ -68,8 +68,6 @@ export default {
   'offline.listNone': 'Todavía no hay cursos guardados en este teléfono. Abra un examen y toque Guardar este curso para estudiarlo sin conexión.',
   'offline.lead': 'Estudie sin internet: guarde este curso en su teléfono.',
   'offline.seeAll': 'Ver todos los cursos guardados',
-  'offline.homeTitle': 'Guardado en este teléfono',
-  'offline.homeNote': 'Estos cursos se abren incluso sin internet.',
   'offline.install': 'Añadir a la pantalla de inicio',
   'offline.installIos': 'Para abrirlo como una aplicación, toque Compartir y luego Añadir a pantalla de inicio.',
   'offline.pageTitle': 'Está sin conexión',

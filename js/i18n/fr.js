@@ -69,8 +69,6 @@ export default {
   'offline.listNone': 'Aucun cours enregistré sur ce téléphone pour le moment. Ouvrez un test et touchez Enregistrer ce cours pour l’étudier sans connexion.',
   'offline.lead': 'Étudiez sans internet : enregistrez ce cours sur votre téléphone.',
   'offline.seeAll': 'Voir tous les cours enregistrés',
-  'offline.homeTitle': 'Enregistré sur ce téléphone',
-  'offline.homeNote': 'Ces cours s’ouvrent même sans internet.',
   'offline.install': 'Ajouter à l’écran d’accueil',
   'offline.installIos': 'Pour l’ouvrir comme une application, touchez Partager, puis Sur l’écran d’accueil.',
   'offline.pageTitle': 'Vous êtes hors ligne',

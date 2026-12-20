@@ -14,11 +14,6 @@ export const OFFLINE_CSS = `
 .qb-off a{color:var(--text);text-decoration:underline}
 #saved-courses{margin:24px 0;scroll-margin-top:72px}
 #saved-courses h2{font-size:1.15rem;margin:0 0 8px}
-#home-saved{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:14px 0;padding:4px 16px;border:1px solid var(--border-mid);border-radius:12px}
-#home-saved h2{font-size:1rem;margin:0}
-#home-saved .qb-off-links{margin:0}
-#home-saved .qb-off-links a{padding:12px 0}
 .qb-off-links{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
 .qb-off-links a{display:inline-block;padding:6px 0;color:var(--text);font-weight:600}
-#home-saved .qb-off-all a{font-weight:400;text-decoration:underline}
 `;

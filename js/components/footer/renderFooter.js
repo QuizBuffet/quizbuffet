@@ -74,9 +74,6 @@ export async function renderFooter() {
 
   el.innerHTML = `
     <footer class="footer">
-      <div class="footer-orbs" aria-hidden="true">
-        <span class="footer-orb"></span><span class="footer-orb"></span><span class="footer-orb"></span><span class="footer-orb"></span>
-      </div>
       <div class="container">
 
         <div class="footer-hero">

@@ -8,6 +8,8 @@ import { renderCertWhatYouLearn } from './renderCertWhatYouLearn.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
+import { renderCertSamples } from './renderCertSamples.js';
+import { renderTermsList } from './renderTermsList.js';
 import { domainCount } from '../../loader/domainCount.js';
 import { getRouteParams } from '../../router/initRouter.js';
 import { setMeta } from '../../components/meta/setMeta.js';
@@ -68,6 +70,8 @@ export async function init() {
 
     // Render immediately with placeholder, then update once all domains are fetched
     renderCertHeader(cert, null);
+    // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples.
+    renderCertSamples(cert);
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
     document.documentElement.classList.add('js');
@@ -76,10 +80,10 @@ export async function init() {
     renderCertDomainList(cert);
     renderCertWhatYouLearn(cert);
     import(`../../data/acronyms/${cert.slug}.js`)
-      .then(m => renderAcronymDrill(m.acronyms))
+      .then(m => { renderAcronymDrill(m.acronyms); renderTermsList('acronym-list', m.acronyms, 'cert.acronymListShow', true); })
       .catch(() => {});
     import(`../../data/services/${cert.slug}.js`)
-      .then(m => renderServiceDrill(m.services))
+      .then(m => { renderServiceDrill(m.services); renderTermsList('service-list', m.services, 'cert.termListShow', false); })
       .catch(() => {});
     renderCertFAQ(cert, null);
     renderRelatedCerts(cert);

@@ -233,6 +233,8 @@ export default {
   'cert.cardBusyMeta': '{attempted} / {total} · Justes\u202f: {correct}',
   'cert.cardNewMeta': { one: '{count} question', other: '{count} questions' },
   'cert.sessionSize': 'Questions par session\u202f:',
+  'cert.acronymListShow': { one: 'Afficher le sigle ({count})', other: 'Afficher la liste complète des sigles ({count})' },
+  'cert.termListShow': { one: 'Afficher le terme clé ({count})', other: 'Afficher tous les termes clés ({count})' },
   'cert.weakTitle': 'Points faibles',
   'cert.weakHint': 'À travailler en priorité',
   'cert.weakMeta': 'Réussite\u202f: <strong>{pct}</strong> · Erreurs\u202f: {wrong} sur {attempted}',

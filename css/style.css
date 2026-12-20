@@ -794,8 +794,7 @@ a:active, button:active { opacity: 0.75; }
   opacity: 0.55;
   pointer-events: none;
   z-index: -1;
-  animation: vegas-pulse-opacity 2.4s ease-in-out infinite;
-  will-change: opacity;
+  /* Static halo: an animated one made everything painted after it a page-tall GPU layer. */
 }
 @keyframes vegas-pulse-opacity {
   0%, 100% { opacity: 0.45; }
@@ -855,9 +854,7 @@ a:active, button:active { opacity: 0.75; }
       var(--vegas-cyan) 50%, var(--accent) 75%, var(--vegas-gold) 100%);
   background-size: 14px 100%, 100% 100%;
   filter: drop-shadow(0 0 4px var(--vegas-gold));
-  animation: vegas-marquee 1.6s linear infinite;
   pointer-events: none;
-  will-change: background-position;
 }
 @keyframes vegas-marquee {
   from { background-position: 0 0, 0 0; }
@@ -954,8 +951,7 @@ a:active, button:active { opacity: 0.75; }
   opacity: 0.5;
   pointer-events: none;
   z-index: -1;
-  animation: vegas-pulse-opacity 2.4s ease-in-out infinite;
-  will-change: opacity;
+  /* Static halo: an animated one made everything painted after it a page-tall GPU layer. */
 }
 
 /* Privacy-list strong terms — cyan accent tube */
@@ -994,9 +990,7 @@ a:active, button:active { opacity: 0.75; }
       var(--vegas-cyan) 50%, var(--accent) 75%, var(--vegas-gold) 100%);
   background-size: 14px 100%, 100% 100%;
   filter: drop-shadow(0 0 4px var(--vegas-gold));
-  animation: vegas-marquee 1.6s linear infinite;
   pointer-events: none;
-  will-change: background-position;
 }
 
 /* Footer bottom copy — soft text-mid glow */
@@ -1380,6 +1374,11 @@ a:active, button:active { opacity: 0.75; }
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 html, body { background-color: var(--bg); }
+/* The fixed body::before/::after backdrops (bg-dots.css, inlined in every page head, and the theme
+   layers above) sit at z-index -1 under body's own opaque background, so they never showed, but
+   being fixed and animated they made the browser composite the whole page (15,000px tall on a
+   cert page) as a second GPU layer. Phones ran out of tile memory and painted holes (2026-12-19). */
+body::before, body::after { display: none; }
 
 /* Buffet coffee stains: removed.
    They were causing scroll-stuck issues on mobile (large fixed-position GPU
@@ -1814,19 +1813,26 @@ a:is(:hover, :active) { text-decoration: underline; }
 .seo-sample-explain { margin: 0; padding: 10px 16px 16px; line-height: 1.6; color: var(--text-mid, #555); font-size: 14px; }
 /* Cert page static blocks (scripts/lib/certStatic.mjs): sample questions with a Show answer
    <details>, and the acronym and concept lists. Inside #seo-static, so ID weight; tokens only. */
-#seo-static .seo-cq { border: 1px solid var(--border-mid); border-radius: 8px; padding: 10px 14px 4px; margin: 0 0 10px; color: var(--text); }
-#seo-static .seo-cq-dom { margin: 0 0 4px; font-size: 13px; }
-#seo-static .seo-cq-text { margin: 0 0 6px; }
-#seo-static .seo-cq-code { white-space: pre-wrap; overflow-x: auto; font-size: 13px; background: var(--subtle); color: var(--text); padding: 8px 10px; border-radius: 6px; margin: 0 0 6px; }
-#seo-static .seo-cq-choices { list-style: none; margin: 0 0 2px; padding: 0; }
-#seo-static .seo-cq-choices li { margin: 3px 0; }
-#seo-static .seo-cq-ans > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
-#seo-static .seo-cq-ans p { margin: 0 0 8px; }
-#seo-static .seo-terms { margin: 0.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
-#seo-static .seo-terms dt { font-weight: 700; color: var(--text); }
-#seo-static .seo-terms dd { margin: 0 0 8px; color: var(--text); }
+#seo-static .seo-cq, #cert-samples .seo-cq { border: 1px solid var(--border-mid); border-radius: 8px; padding: 10px 14px 4px; margin: 0 0 10px; color: var(--text); }
+#seo-static .seo-cq-dom, #cert-samples .seo-cq-dom { margin: 0 0 4px; font-size: 13px; }
+#seo-static .seo-cq-text, #cert-samples .seo-cq-text { margin: 0 0 6px; }
+#seo-static .seo-cq-code, #cert-samples .seo-cq-code { white-space: pre-wrap; overflow-x: auto; font-size: 13px; background: var(--subtle); color: var(--text); padding: 8px 10px; border-radius: 6px; margin: 0 0 6px; }
+#seo-static .seo-cq-choices, #cert-samples .seo-cq-choices { list-style: none; margin: 0 0 2px; padding: 0; }
+#seo-static .seo-cq-choices li, #cert-samples .seo-cq-choices li { margin: 3px 0; }
+#seo-static .seo-cq-ans > summary, #cert-samples .seo-cq-ans > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
+#seo-static .seo-cq-ans p, #cert-samples .seo-cq-ans p { margin: 0 0 8px; }
+#seo-static .seo-terms, .cert-terms .seo-terms { margin: 0.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
+#seo-static .seo-terms dt, .cert-terms .seo-terms dt { font-weight: 700; color: var(--text); }
+#seo-static .seo-terms dd, .cert-terms .seo-terms dd { margin: 0 0 8px; color: var(--text); }
 #seo-static .toefl-blank { white-space: nowrap; }
-#seo-static .seo-terms-fold > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
+#seo-static .seo-terms-fold > summary, .cert-terms .seo-terms-fold > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; }
+/* The same blocks in the SPA cert page (renderCertSamples.js, renderTermsList.js). Links take
+   #seo-static's colour (--link mixed 20% toward --text); neon's white hover glow is reset. */
+#cert-samples { margin: 0 0 8px; }
+#cert-samples a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
+[data-color="neon"] #cert-samples a:hover { color: color-mix(in srgb, var(--link) 80%, var(--text)) !important; text-shadow: none; }
+.cert-terms { margin: 0 0 18px; color: var(--text); }
+.cert-terms > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; color: var(--text); }
 
 /* === Domain page sibling nav (G4) === */
 .seo-domain-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
@@ -2602,6 +2608,8 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 /* Three pills (Flashcards, Make it social, Supercharge): the last one takes the whole second row */
 .mode-row > .mode-pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mode-pill { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; min-height: 56px; padding: 7px 14px 7px 8px; border: 1.5px solid color-mix(in srgb, var(--sc-link) 45%, var(--border-mid)); border-radius: 999px; background: linear-gradient(135deg, color-mix(in srgb, var(--sc-link) 9%, var(--bg)), var(--bg) 70%); color: var(--text); font-family: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+/* Each pill is its own paint box: without it the animated icons made Chrome promote everything below them (a 10,000px layer plus the footer) to GPU layers, and phones dropped tiles off screen (owner report 2026-12-19). */
+.mode-pill { isolation: isolate; contain: paint; }
 .mode-pill:is(:hover, :focus-visible) { border-color: var(--sc-link); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc-link) 18%, transparent); text-decoration: none; }
 .mode-pill:focus-visible { outline: 2px solid var(--sc-link); outline-offset: 2px; }
 .mode-pill:active { opacity: 1; background: var(--subtle); }
@@ -2817,24 +2825,22 @@ a.seo-domain-pill:hover { text-decoration: underline; }
     var(--footer-line-a) 100%
   );
   background-size: 200% 100%;
-  animation: footer-line-scroll 4s linear infinite;
+  /* Static on purpose: the scrolling line glitched phone rendering (owner, 2026-12-19). */
   box-shadow: 0 0 12px 2px var(--footer-line-a);
 }
 
-.footer-orbs { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.footer-orbs { display: none; position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 /* Orbs: blur reduced 60→32px, GPU-promoted so the scale+opacity animation
    composites a cached blurred texture instead of re-rasterizing per frame. */
 .footer-orb  {
   position: absolute;
   border-radius: 50%;
   filter: blur(32px);
-  will-change: transform, opacity;
-  transform: translateZ(0);
 }
-.footer-orb:nth-child(1) { width: 420px; height: 420px; top: -80px;  left: -60px;  background: var(--footer-orb-a); animation: orb-a 9s ease-in-out infinite; }
-.footer-orb:nth-child(2) { width: 260px; height: 260px; bottom: -40px; right: 5%;  background: var(--footer-orb-b); animation: orb-b 6s ease-in-out infinite; }
-.footer-orb:nth-child(3) { width: 180px; height: 180px; top: 30%;    right: 25%;   background: var(--footer-orb-c); animation: orb-c 4s ease-in-out infinite; }
-.footer-orb:nth-child(4) { width: 320px; height: 320px; bottom: 0;   left: 30%;    background: var(--footer-orb-d); animation: orb-d 11s ease-in-out infinite 1s; }
+.footer-orb:nth-child(1) { width: 420px; height: 420px; top: -80px;  left: -60px;  background: var(--footer-orb-a); }
+.footer-orb:nth-child(2) { width: 260px; height: 260px; bottom: -40px; right: 5%;  background: var(--footer-orb-b); }
+.footer-orb:nth-child(3) { width: 180px; height: 180px; top: 30%;    right: 25%;   background: var(--footer-orb-c); }
+.footer-orb:nth-child(4) { width: 320px; height: 320px; bottom: 0;   left: 30%;    background: var(--footer-orb-d); }
 
 .footer .container { max-width: none; padding-bottom: 0; padding-top: 36px; padding-left: clamp(16px, 4vw, 64px); padding-right: clamp(16px, 4vw, 64px); position: relative; z-index: 1; }
 .footer-grid { display: grid; grid-template-columns: 1fr; gap: 36px; margin-bottom: 36px; }
@@ -2874,7 +2880,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 .footer-cert-soon { opacity: 0.78; padding: 4px 8px !important; font-size: 13px !important; gap: 4px; display: inline-flex !important; align-items: center; }
 .footer-cert-rank { display: inline-block; font-size: 10px; font-weight: 700; color: #c9920c; background: rgba(201, 146, 12, 0.18); padding: 1px 5px; border-radius: 6px; }
 .footer-cert-more { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--footer-cert-color); opacity: 0.6; font-style: italic; text-decoration: underline; }
-.footer-rss-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 12px; font-size: 14px; font-weight: 600; color: #fff; background: #ee802f; border-radius: 8px; text-decoration: none !important; transition: background 0.15s, transform 0.1s; overflow: hidden; isolation: isolate; animation: rss-pulse 2.6s ease-out infinite; }
+.footer-rss-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 12px; font-size: 14px; font-weight: 600; color: #fff; background: #ee802f; border-radius: 8px; text-decoration: none !important; transition: background 0.15s, transform 0.1s; overflow: hidden; isolation: isolate; }
 .footer-rss-btn:hover, .footer-rss-btn:focus-visible { background: #d96b1a; transform: translateY(-1px); }
 .footer-rss-btn svg { flex-shrink: 0; position: relative; z-index: 2; }
 .footer-rss-btn > * { position: relative; z-index: 2; }
@@ -2891,7 +2897,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   background-position: -120% 0;
   pointer-events: none;
   z-index: 1;
-  animation: rss-sheen 3.4s ease-in-out infinite;
+  background: none;
 }
 
 /* Soft outer glow that pulses (the "light going around it") */
@@ -5529,10 +5535,12 @@ html, body {
   border-radius: 14px;
   border: 1px solid var(--footer-cert-bd);
   background: var(--footer-cert-bg);
-  backdrop-filter: blur(6px);
+  /* No backdrop-filter: on ~30 cards each one made a footer-sized GPU layer and phones dropped
+     tiles (clipped text, footer top on the page background). The card sits on a flat colour anyway. */
   transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.footer-cat:hover { border-color: var(--footer-accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+.footer-cat:hover { border-color: var(--footer-accent); }
+/* Footer is static on purpose: blurred animated orbs, pulses and hover lifts made phones drop paint tiles (footer background cut off, text clipped). Owner, 2026-12-19. */
 .footer-cat-title {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   margin-bottom: 8px; padding-bottom: 8px;
@@ -5555,7 +5563,7 @@ html, body {
 .footer-soon { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 6px 0 22px; font-size: 14px; color: var(--footer-text-sub); }
 .footer-soon .footer-rss-btn { margin: 0 0 0 8px; color: #fff !important; text-decoration: none; }
 .footer-soon-hint { font-size: 13px; color: var(--footer-text-dim); }
-.footer-soon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--footer-accent); box-shadow: 0 0 0 0 var(--footer-accent); animation: footer-ping 2.4s ease-out infinite; }
+.footer-soon-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--footer-accent); }
 @keyframes footer-ping { 0% { box-shadow: 0 0 0 0 var(--footer-accent); } 80%, 100% { box-shadow: 0 0 0 8px transparent; } }
 
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 22px; border-top: 1px solid var(--footer-border); margin-bottom: 16px; }
@@ -5590,9 +5598,9 @@ html, body {
   .footer-cat, .footer-cat li a { transition: none; }
 }
 /* Snow spilling out of the New Year banner and drifting down the page (startSnowDrift.js) */
-.ny-snow-drift { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
-/* Snow falls behind the text: lift page content above the canvas while it runs. */
-body:has(.ny-snow-drift) #main-content { position: relative; z-index: 1; background: transparent; }
+.ny-snow-drift { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+/* The canvas sits ABOVE the page (it ignores taps). Behind the page it made Chrome lift the whole
+   34,000px home page onto a GPU layer, and phones dropped tiles off screen (owner report 2026-12-19). */
 
 /* Home: hold room for blocks JS fills after load, so the hero and lists do not jump on first paint.
    Each value sits at or under the block's real height, so the settled layout is unchanged. */

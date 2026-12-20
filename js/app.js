@@ -41,10 +41,13 @@ const SHELLS = () => ({
       <div id="progress-summary"></div>
       <h2 class="section-title" id="domains-label">${t('shell.examDomains')}</h2>
       <div id="domain-list"></div>
+      <div id="cert-samples"></div>
       <div id="cert-what-you-learn"></div>
       <div id="salary-panel"></div>
       <div id="acronym-drill"></div>
+      <div id="acronym-list"></div>
       <div id="service-drill"></div>
+      <div id="service-list"></div>
       <div id="cert-faq"></div>
       <div id="affiliates"></div>
       <div id="cert-related"></div>

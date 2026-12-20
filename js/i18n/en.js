@@ -235,6 +235,8 @@ export default {
   'cert.cardBusyMeta': '{attempted} / {total} · {correct} correct',
   'cert.cardNewMeta': { one: '{count} questions', other: '{count} questions' },
   'cert.sessionSize': 'Questions per session:',
+  'cert.acronymListShow': { one: 'Show the acronym ({count})', other: 'Show full acronym list ({count})' },
+  'cert.termListShow': { one: 'Show the key term ({count})', other: 'Show all key terms ({count})' },
   'cert.weakTitle': 'Weak spots',
   'cert.weakHint': 'Drill these first',
   'cert.weakMeta': '<strong>{pct}</strong> accuracy · {wrong} wrong of {attempted}',

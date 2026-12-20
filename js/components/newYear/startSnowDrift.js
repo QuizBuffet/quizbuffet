@@ -11,7 +11,6 @@ export function startSnowDrift(banner) {
   const canvas = document.createElement('canvas');
   canvas.className = 'ny-snow-drift';
   canvas.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(canvas);
   const ctx = canvas.getContext('2d');
 
   let w = 0, h = 0;
@@ -69,6 +68,14 @@ export function startSnowDrift(banner) {
       if (acc[li] > 1) acc[li] = 1;
     });
 
+    // No snow on screen: take the canvas out. While it is in the page, the content lifted above it
+    // becomes one page-tall GPU layer, and phones dropped its tiles further down (2026-12-19).
+    if (!flakes.length) {
+      if (canvas.isConnected) canvas.remove();
+      requestAnimationFrame(frame);
+      return;
+    }
+    if (!canvas.isConnected) document.body.appendChild(canvas);
     ctx.clearRect(0, 0, w, h);
     for (let i = flakes.length - 1; i >= 0; i--) {
       const f = flakes[i];

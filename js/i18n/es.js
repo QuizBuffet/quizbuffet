@@ -334,7 +334,7 @@ export default {
   'supercharge.lock1': 'Responde {count} preguntas para desbloquear (llevas {done})',
   'supercharge.lock2': 'Completa una sección para desbloquear',
   'supercharge.unlockAll': 'Desbloquear todo',
-  'supercharge.sub': 'Más formas de jugar',
+  'supercharge.sub': 'Más formas de aprender',
   // Mode registry labels (js/data/modes.js), planned modes included
   'mode.practice': 'Práctica',
   'mode.flashcards': 'Tarjetas de estudio',

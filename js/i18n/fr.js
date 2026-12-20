@@ -335,7 +335,7 @@ export default {
   'supercharge.lock1': 'Répondez à {count} questions pour débloquer (déjà {done})',
   'supercharge.lock2': 'Terminez un domaine pour débloquer',
   'supercharge.unlockAll': 'Tout débloquer',
-  'supercharge.sub': 'Plus de façons de jouer',
+  'supercharge.sub': 'Plus de façons d’apprendre',
   // Mode registry labels (js/data/modes.js), planned modes included
   'mode.practice': 'Entraînement',
   'mode.flashcards': 'Fiches',

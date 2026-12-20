@@ -338,7 +338,7 @@ export default {
   'supercharge.lock1': 'Answer {count} questions to unlock ({done} so far)',
   'supercharge.lock2': 'Complete one domain to unlock',
   'supercharge.unlockAll': 'Unlock all',
-  'supercharge.sub': 'More ways to play',
+  'supercharge.sub': 'More ways to learn',
   // Mode registry labels (js/data/modes.js), planned modes included
   'mode.practice': 'Practice',
   'mode.flashcards': 'Flashcards',

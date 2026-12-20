@@ -6114,8 +6114,8 @@ html, body {
 .qs-empty { margin: 0; padding: 12px; color: var(--text-muted); font-size: 15px; }
 body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
 /* Install app pill (js/components/installApp/): beside the search pill, same look. Icon only under
-   600px, label and close button from 600px. .qs-inst-wait keeps its room invisible until the
-   browser's install offer arrives; the bar's height never changes (48px row). */
+   600px, label and close button from 600px. Always shown until installed or turned off; the
+   bar's height never changes (48px row). */
 .qs-inst {
   flex: none; display: flex; align-items: stretch; height: 48px; pointer-events: auto;
   border-radius: 999px; overflow: hidden; color: var(--text);
@@ -6131,7 +6131,6 @@ body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
   }
 }
 .qs-inst[hidden], .qs-off .qs-inst, .qs-off .qs-inst-sheet { display: none; }
-.qs-inst.qs-inst-wait { visibility: hidden; pointer-events: none; }
 .qs-inst button {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 44px; border: 0; margin: 0; background: transparent; color: var(--text);
@@ -6153,7 +6152,7 @@ body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
 }
 @media (max-width: 359px) { .qs-has-inst .qs-icon { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .qs-inst:not(.qs-inst-wait) { animation: qs-inst-in 0.3s ease-out; }
+  .qs-inst { animation: qs-inst-in 0.3s ease-out; }
 }
 @keyframes qs-inst-in { from { opacity: 0; } to { opacity: 1; } }
 .qs-inst-sheet {

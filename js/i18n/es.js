@@ -76,6 +76,7 @@ export default {
   'install.lead': 'Tenga QuizBuffet en su pantalla de inicio: se abre con un toque y los cursos guardados funcionan sin conexión.',
   'install.notNow': 'Ahora no',
   'install.gotIt': 'Entendido',
+  'install.stepOther': 'En el menú del navegador, elija Instalar aplicación o Agregar a la pantalla de inicio. En una computadora, use el icono de instalación a la derecha de la barra de direcciones.',
   'offline.pageTitle': 'Está sin conexión',
   'offline.pageLead': 'Esta página no está guardada en este teléfono. Estos cursos guardados funcionan sin conexión:',
   'offline.pageNone': 'Todavía no hay cursos guardados en este teléfono. Cuando vuelva a tener conexión, abra un examen y toque Guardar este curso para estudiarlo sin conexión.',

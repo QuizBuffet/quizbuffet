@@ -79,6 +79,7 @@ export default {
   'install.lead': 'Get QuizBuffet on your home screen: one tap opens it, and saved courses work with no connection.',
   'install.notNow': 'Not now',
   'install.gotIt': 'Got it',
+  'install.stepOther': "In your browser's menu, choose Install app or Add to Home Screen. On a computer, use the install icon at the right of the address bar.",
   'offline.pageTitle': 'You are offline',
   'offline.pageLead': 'This page is not saved on this phone. These saved courses work without a connection:',
   'offline.pageNone': 'No course is saved on this phone yet. When you are back online, open a test and tap Save this course to study it offline.',

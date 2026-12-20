@@ -3,11 +3,10 @@
 // the browser's install prompt (installPrompt.js, listening from page load); a dismissed prompt
 // hides the pill for 30 days. iPhone and iPad: a tap opens a small sheet with the Share, then Add
 // to Home Screen step, Not now (30 days) and Got it. Never shown when the site runs installed or
-// after appinstalled. While a browser that can offer install has not yet, the pill's room is kept
-// invisible (installMode 'wait') so it fades in without moving the search pill; the room is let go
-// on the first tap or key press, or after 6 s. Rendered from app.js's idle callback right after
+// after appinstalled. Any other browser (no install offer yet, Firefox, desktop Safari) gets the
+// same sheet with browser-menu steps (installMode 'help'), so the pill always shows. Rendered from app.js's idle callback right after
 // renderQuickSearch (static import, so the offline core crawl keeps it). Events: app_install_click
-// (platform prompt or ios); app_installed is sent by installPrompt.js.
+// (platform prompt, ios or help); app_installed is sent by installPrompt.js.
 import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { installPrompt } from '../../offline/installPrompt.js';
@@ -17,7 +16,6 @@ import { installSheetHtml } from './installSheetHtml.js';
 import { syncInstallApp } from './syncInstallApp.js';
 
 const OFF_DAYS = 30;
-let waitOver = false;
 
 export function renderInstallApp() {
   const dock = document.getElementById('qs-dock');
@@ -29,7 +27,7 @@ export function renderInstallApp() {
     const open = !sheet.hidden;
     sheet.innerHTML = installSheetHtml();
     sheet.hidden = !open;
-    syncInstallApp(waitOver);
+    syncInstallApp();
     return;
   }
   box = document.createElement('div');
@@ -47,7 +45,7 @@ export function renderInstallApp() {
   sheet.innerHTML = installSheetHtml();
   dock.appendChild(sheet);
 
-  const sync = () => syncInstallApp(waitOver);
+  const sync = () => syncInstallApp();
   const setSheet = open => {
     sheet.hidden = !open;
     box.querySelector('.qs-inst-go')?.setAttribute('aria-expanded', String(open));
@@ -57,8 +55,9 @@ export function renderInstallApp() {
   box.addEventListener('click', async e => {
     if (e.target.closest('.qs-inst-x')) return turnOff();
     if (!e.target.closest('.qs-inst-go')) return;
-    if (box.dataset.mode === 'ios') {
-      if (sheet.hidden) trackEvent('app_install_click', { platform: 'ios' });
+    const mode = box.dataset.mode;
+    if (mode === 'ios' || mode === 'help') {
+      if (sheet.hidden) trackEvent('app_install_click', { platform: mode });
       setSheet(sheet.hidden);
       if (!sheet.hidden) sheet.querySelector('.qs-inst-ok').focus();
       return;
@@ -80,9 +79,6 @@ export function renderInstallApp() {
   });
   document.addEventListener('click', e => { if (!sheet.hidden && !box.contains(e.target) && !sheet.contains(e.target)) setSheet(false); });
 
-  const release = () => { if (waitOver) return; waitOver = true; sync(); };
-  ['pointerdown', 'keydown'].forEach(type => window.addEventListener(type, release, { once: true, capture: true, passive: true }));
-  setTimeout(release, 6000);
   window.addEventListener('qb-install-change', sync);
   // Route changes (body[data-page]) and a tab coming back (a choice made in another tab).
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-page'] });

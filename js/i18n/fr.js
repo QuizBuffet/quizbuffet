@@ -77,6 +77,7 @@ export default {
   'install.lead': 'Placez QuizBuffet sur votre écran d’accueil, il s’ouvre d’un seul geste et les cours enregistrés fonctionnent sans connexion.',
   'install.notNow': 'Plus tard',
   'install.gotIt': 'Compris',
+  'install.stepOther': 'Dans le menu du navigateur, choisissez Installer l’application ou Ajouter à l’écran d’accueil. Sur un ordinateur, utilisez l’icône d’installation à droite de la barre d’adresse.',
   'offline.pageTitle': 'Vous êtes hors ligne',
   'offline.pageLead': 'Cette page n’est pas enregistrée sur ce téléphone. Ces cours enregistrés fonctionnent sans connexion :',
   'offline.pageNone': 'Aucun cours n’est encore enregistré sur ce téléphone. Une fois de nouveau en ligne, ouvrez un test et touchez Enregistrer ce cours pour l’étudier hors ligne.',

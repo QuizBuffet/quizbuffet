@@ -1,15 +1,15 @@
-// What the Install app pill should be right now: 'prompt' (the browser's install offer is ready),
-// 'ios' (iPhone or iPad: opens the Add to Home Screen steps), 'wait' (a browser that can offer
-// install has not yet: the pill's room is kept, invisible, so it can appear without moving the
-// search pill), or '' (no pill: already installed, turned off, or a browser with no install offer).
+// What the Install app pill should be right now: 'prompt' (the browser's install offer is ready:
+// a tap opens it), 'ios' (iPhone or iPad: a tap opens the Share, Add to Home Screen steps), 'help'
+// (any other browser not yet offering install: a tap opens the browser-menu steps), or '' (no pill:
+// already installed or turned off). The pill always shows until installed or turned off.
 import { installPrompt } from '../../offline/installPrompt.js';
 import { isStandalone } from '../../utils/isStandalone.js';
 import { isIosDevice } from '../../utils/isIosDevice.js';
 import { getInstallOff } from '../../storage/getInstallOff.js';
 
-export function installMode(waitOver) {
+export function installMode() {
   if (isStandalone() || getInstallOff()) return '';
   if (installPrompt()) return 'prompt';
   if (isIosDevice()) return 'ios';
-  return 'onbeforeinstallprompt' in window && !waitOver ? 'wait' : '';
+  return 'help';
 }

@@ -16,6 +16,7 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { splitStorageKey } from '../../analytics/splitStorageKey.js';
 import { t } from '../../i18n/t.js';
 import { recordPace } from './recordPace.js';
+import { sessionQid } from '../../state/sessionQid.js';
 
 // Fires answered_10 once per browser session, the first time the visitor crosses 10
 // answered questions (any domain): the "actually studying" engagement milestone.
@@ -56,7 +57,7 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     else if (isChosen) { btn.classList.add('wrong'); btn.setAttribute('aria-label', t('quiz.incorrectAria', { letter: btn.dataset.letter })); }
   });
 
-  saveWrongAnswer(domainSlug, question.id, chosen, order);
+  saveWrongAnswer(domainSlug, sessionQid(question), chosen, order);
   const { cert, domain } = splitStorageKey(questionStorageKey);
   const isRight = chosen === question.correct;
   trackEvent('question_answered', {
@@ -84,7 +85,7 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     if (streak % 5 === 0) showStreakToast(streak, 'correct');
   } else {
     playWrong();
-    trackFailedAnswer(domainSlug, question.id);
+    trackFailedAnswer(domainSlug, sessionQid(question));
     saveFailedAnswer(questionStorageKey, question.id);
     incrementErrorCount(questionStorageKey, question.id);
     const streak = recordWrong();

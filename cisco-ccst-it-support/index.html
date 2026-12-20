@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -639,6 +639,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Cisco Certified Support Technician IT Support</nav>
       <h1>Cisco CCST IT Support Practice Test and Practice Exam Questions (<span translate="no">100-140</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">100-140</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free Cisco CCST IT Support practice test with <strong>500+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">100-140</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Cisco Certified Support Technician (CCST) IT Support, exam 100-140, validates the foundational knowledge of an entry-level help desk or desktop support technician. It covers help desk concepts such as queues, ticketing, SLAs, and KPIs, documenting customer interactions, and the problem solving process; hardware safety, device information tools on Windows and macOS, ports and cables, installing and upgrading desktop components, and hardware troubleshooting; access to network resources (Active Directory, Entra ID, AWS IAM, MFA, mapped and cloud drives, group policy, permissions), peripherals and printers, and end-device network connectivity (DNS, DHCP, APIPA, IPv6 link-local addresses, ping, tracert, nslookup, netstat, ip); Windows, macOS, and mobile device issues, virtualization and cloud terms, and application issues; phishing, malware, social engineering, and confidential data; and remote access tools plus researching issues with AI, search engines, forums, and knowledge bases. Some scenarios also test professional communication and active listening.</p>
       <p><em>50 minutes · Pass or fail score report · Six domains: job tasks, hardware, connectivity and resource access, operating systems and applications, threats and prevention, job tools · Cisco exam delivered by Pearson VUE and Certiport</em></p>

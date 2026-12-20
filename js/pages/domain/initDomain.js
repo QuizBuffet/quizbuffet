@@ -11,6 +11,7 @@ import { renderSessionHistory } from './renderSessionHistory.js';
 import { renderWeakSpots } from './renderWeakSpots.js';
 import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
 import { renderOfflineSave } from '../../offline/renderOfflineSave.js';
+import { renderStarredEntry } from '../../components/starred/renderStarredEntry.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
@@ -79,6 +80,7 @@ export async function init() {
   renderDomainProgress(prog, questions.length);
   renderDomainActions(storageKey, prog, questions, quizUrl);
   renderModeEntry(certSlug, domainSlug);
+  renderStarredEntry(certMeta, domainSlug, questions.map(q => q.id));
   renderOfflineSave(certSlug);
   renderSessionHistory(storageKey);
   renderWeakSpots(storageKey, questions);

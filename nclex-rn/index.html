@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -674,6 +674,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; NCLEX-RN (Registered Nurse)</nav>
       <h1>NCLEX-RN Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">NCLEX-RN</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free NCLEX-RN practice test with <strong>1000+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">NCLEX-RN</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The NCLEX-RN is the computerized adaptive exam that US and Canadian candidates pass to be licensed as a registered nurse. It tests whether you can make safe, entry-level nursing decisions, not whether you can recite facts. Questions are organized by the eight Client Needs categories of the 2026 RN Test Plan (effective April 1, 2026 through March 31, 2029): Management of Care, Safety and Infection Prevention and Control, Health Promotion and Maintenance, Psychosocial Integrity, Basic Care and Comfort, Pharmacological and Parenteral Therapies, Reduction of Risk Potential, and Physiological Adaptation. The real exam also measures clinical judgment through case studies that walk you from recognizing cues to evaluating outcomes, and it uses several item formats beyond standard multiple choice, such as select all that apply, bow-tie, matrix, drag and drop, and drop-down items. This practice bank uses four-option multiple choice questions, written in original wording, so you can build the knowledge and reasoning those formats depend on.</p>
       <p><em>85 to 150 items (computerized adaptive) · 5 hours including breaks · No fixed percent-correct passing score · Management of Care 18%, Safety and Infection Prevention and Control 13%, Health Promotion and Maintenance 9%, Psychosocial Integrity 9%, Basic Care and Comfort 9%, Pharmacological and Parenteral Therapies 16%, Reduction of Risk Potential 12%, Physiological Adaptation 14%</em></p>

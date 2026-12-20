@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -674,6 +674,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Nail Technology License</nav>
       <h1>Nail Technology License Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">Nail Tech</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free Nail Technology License practice test with <strong>300+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">Nail Tech</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Nail Technology licensing covers manicures, pedicures, acrylic and gel enhancements, dip powder, sanitation, and anatomy of the hand and foot. States that use national testing give the NIC (National-Interstate Council of State Boards of Cosmetology) National Nail Technology Theory Examination, and many add the NIC Practical or Written Practical examination. The theory outline has eight areas: Infection Control and Safety Practices, Anatomy and Physiology, Chemistry of Nail Products, Pre-Service Process, Nail Service Tools, Manicure and Pedicure Services, Nail Enhancement Services (nail tips, acrylics, gels, and powder dip), and Post-Service Procedures. The practical sections (work area and client preparation, basic water manicure and polish, full-well nail tip application and blending, sculptured nail, sculptured nail removal, and the blood exposure procedure) are covered inside the matching theory areas.</p>
       <p><em>NIC National Nail Technology Theory exam · 110 items (100 weighted) · 90 minutes · 8 content areas · State-specific passing score</em></p>

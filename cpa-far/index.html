@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -598,6 +598,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Financial Accounting and Reporting (FAR)</nav>
       <h1>CPA FAR Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">FAR</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free CPA FAR practice test with <strong>280+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">FAR</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Financial Accounting and Reporting (FAR) section is one of three Core sections of the Uniform CPA Examination administered by the AICPA. Every CPA candidate must pass FAR regardless of chosen Discipline. The 4-hour exam consists of 50 multiple-choice questions and 7 task-based simulations, weighted 50/50 in scoring. Content covers three areas: Financial Reporting: preparation, adjustment, and analysis of financial statements for for-profit business entities and nongovernmental not-for-profit entities under the FASB Accounting Standards Codification, public company reporting under SEC rules (Forms 10-Q, 10-K, 8-K, EPS), special-purpose frameworks, financial statement ratios, and state and local government measurement focus and basis of accounting under GASB; Select Balance Sheet Accounts: cash and cash equivalents, trade receivables, inventory, property plant and equipment, investments (fair value, amortized cost, equity method), intangible assets, payables and accrued liabilities, debt covenants, and equity transactions; and Select Transactions: accounting changes and error corrections, contingencies and commitments, revenue recognition (five-step model and not-for-profit contributions), accounting for income taxes, fair value measurements, lessee accounting, and subsequent events. References include the FASB Accounting Standards Codification, FASB Concepts Statements, U.S. SEC Regulation S-X and S-K, GASB Codification, and AICPA Practice Aids.</p>
       <p><em>AICPA Uniform CPA Examination · Core section · 4 hours · 50 MCQs + 7 TBSs · 50/50 MCQ/TBS scoring · Skill mix: 5-15% Remembering &amp; Understanding, 45-55% Application, 35-45% Analysis · Effective January 2025 blueprint</em></p>

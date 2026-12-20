@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -627,6 +627,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Cisco Certified Support Technician Cybersecurity</nav>
       <h1>Cisco CCST Cybersecurity Practice Test and Practice Exam Questions (<span translate="no">100-160</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">100-160</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free Cisco CCST Cybersecurity practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">100-160</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Cisco Certified Support Technician (CCST) Cybersecurity, exam 100-160, validates the foundational knowledge of an entry-level cybersecurity technician and leads toward Cisco Certified CyberOps Associate. It covers essential security principles (the CIA triad, defense in depth, threats, vulnerabilities, and attacker types, malware and social engineering, AAA, RADIUS, MFA, encryption, hashing, and PKI); basic network security (TCP/IP protocol weaknesses, addressing, segmentation, NAT, DMZs, IDS and IPS, secure SOHO wireless, ACLs, firewalls, VPNs, and NAC); endpoint security (Windows, macOS, and Linux security features, permissions, netstat, nslookup, tcpdump, compliance with PCI DSS, HIPAA, and GDPR, BYOD, patching, logs, and malware removal); vulnerability assessment and risk management (reconnaissance, scanning, CVEs and threat intelligence, risk ranking and mitigation, disaster recovery and business continuity); and incident handling (SIEM and SOAR, the Cyber Kill Chain, MITRE ATT&amp;CK, the Diamond Model, evidence handling and chain of custody, compliance reporting, and the NIST SP 800-61 incident response lifecycle).</p>
       <p><em>50 minutes · Pass or fail score report · Five domains: security principles, network security, endpoint security, vulnerability and risk management, incident handling · Cisco exam delivered by Pearson VUE and Certiport</em></p>

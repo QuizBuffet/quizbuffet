@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -622,6 +622,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Taxation and Regulation (REG)</nav>
       <h1>CPA REG Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">REG</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free CPA REG practice test with <strong>112+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">REG</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Taxation and Regulation (REG) section is one of three Core sections of the Uniform CPA Examination administered by the AICPA. Every CPA candidate must pass REG regardless of chosen Discipline. The 4-hour exam consists of 72 multiple-choice questions and 8 task-based simulations, weighted 50/50 in scoring. Content covers five areas: Ethics, Professional Responsibilities and Federal Tax Procedures (10-20%). Treasury Department Circular 230, tax return preparer rules and penalties, state board licensing, IRS audits and appeals, tax authoritative hierarchy, privileged communications; Business Law (15-25%): agency, contracts (UCC), debtor-creditor relationships, bankruptcy under BAPCPA 2005, employment taxes, qualified health plans, worker classifications, anti-bribery under FCPA 1977, business entity formation and termination; Federal Taxation of Property Transactions (5-15%): tax basis of purchased and converted assets, gifted and inherited property, wash sales, intangible assets, MACRS depreciation, Section 179, amortization; Federal Taxation of Individuals (22-32%): Form 1040 gross income inclusions and exclusions, pass-through income, AGI adjustments, itemized deductions, QBI deduction, loss limitations, filing status, tax credits, estimated tax safe harbor; and Federal Taxation of Entities (23-33%): Schedule M-1/M-3 book-tax differences, C corporation taxable income and state nexus, S corporation eligibility and ordinary business income, partnership separately stated items and partner basis, LLCs, tax-exempt organizations. References include the Internal Revenue Code of 1986 as amended, Treasury Regulations, Uniform Commercial Code, Revised Model Business Corporation Act, FCPA, and ACA.</p>
       <p><em>AICPA Uniform CPA Examination · Core section · 4 hours · 72 MCQs + 8 TBSs · 50/50 MCQ/TBS scoring · Skill mix: 25-35% Remembering &amp; Understanding, 35-45% Application, 25-35% Analysis · Candidates are not tested on specific tax rate percentages indexed to inflation · Effective January 2025 blueprint</em></p>

@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -638,6 +638,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IC3 Digital Literacy Level 2</nav>
       <h1>IC3 GS6 Level 2 Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">IC3 GS6 Level 2</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free IC3 GS6 Level 2 practice test with <strong>500+ exam-style questions</strong> across 7 domains, organized like the real <span translate="no">IC3 GS6 Level 2</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>IC3 Digital Literacy Global Standard 6 (GS6) is Certiport&#39;s current digital literacy program, made of three stackable exams that each award their own certificate. Level 2 requires a working knowledge of each of the seven skill groups: customizing devices and browsers, digital calendars, automation, cloud computing, autocorrect and autocomplete, printers, multiple digital identities and credentials, etiquette and cultural sensitivity, search filtering and judging accuracy, bias, and credibility, online forms and central storage, documents, workbooks, image and video editing, shortcuts, track changes, compression, read-only files, versioning, file formats, email and digital communities, online payments and in-app purchases, coauthoring, video conference and webinar etiquette, catfishing, FOMO, encryption, untrusted portable media, and file protection. The objectives are grouped into the same seven domains at every level: Technology Basics, Digital Citizenship, Information Management, Content Creation, Communication, Collaboration, and Safety and Security. Passing all three levels earns the IC3 Digital Literacy Master Certification.</p>
       <p><em>Seven domains · Technology basics, digital citizenship, information management, content creation, communication, collaboration, safety and security · IC3 Global Standard 6 · Certiport exam</em></p>

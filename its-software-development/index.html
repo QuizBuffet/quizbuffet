@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -622,6 +622,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Software Development</nav>
       <h1>Certiport ITS Software Development Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">ITS Software Development</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free Certiport ITS Software Development practice test with <strong>500+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">ITS Software Development</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Certiport Information Technology Specialist (ITS) Software Development certification shows core software development skills across programming, object-oriented design, web applications, and databases. Candidates are expected to have some experience with C# and ANSI SQL, working knowledge of HTML, CSS, JavaScript, XML, and JSON, and at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Core Programming Concepts (memory, stacks and heaps, data types, decision structures, loops, recursion, flowcharts, exception handling, debugging, events, delegates, promises, and asynchronous code), Software Development Principles (the software development life cycle, Agile and Scrum, types of testing, application specifications, data structures, sorting and searching algorithms, version control, and secure coding), Object-Oriented Programming (classes, constructors, access modifiers, static members, encapsulation, inheritance, abstract and generic classes, interfaces, overriding, and overloading), Web Applications (HTML5, CSS3, and JavaScript ES6, HTTP, state management, cookies and web storage, hosting, REST and JSON web services, OAuth, and MVC, MVVM, and SPA patterns), and Databases (ERDs, normalization to 3NF, keys and indexes, ANSI SQL queries, stored procedures and triggers, transactions and isolation levels, Entity Framework and LINQ, and document and key-value NoSQL databases).</p>
       <p><em>Five objective areas · Core programming, software development principles, object-oriented programming, web applications, databases · C# and ANSI SQL · Certiport IT Specialist exam</em></p>

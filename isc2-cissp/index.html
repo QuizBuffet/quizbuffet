@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -149,7 +149,7 @@
       "description": "CISSP (Certified Information Systems Security Professional) validates deep technical and managerial knowledge across eight domains: security and risk management (governance, risk, BCP, ethics), asset security (classification, handling, data lifecycle), security architecture and engineering (security models, cryptography, site/facility design), communication and network security (OSI, secure protocols, segmentation), identity and access management (AAA, federation, RBAC/ABAC), security assessment and testing (vulnerability, pen testing, audits), security operations (logging, incident management, DR/BC), and software development security (SDLC, SAST/DAST, secure coding).",
       "url": "https://quizbuffet.com/isc2-cissp/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "educationalCredentialAwarded": "Certified Information Systems Security Professional",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -629,7 +629,7 @@
       "description": "Free CISSP practice test online: 800 ISC2 exam-style questions across all eight domains with explanations. No account, no paywall.",
       "url": "https://quizbuffet.com/isc2-cissp/",
       "datePublished": "2026-05-07",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-20",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/isc2-cissp.png",
       "author": {
@@ -679,6 +679,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Certified Information Systems Security Professional</nav>
       <h1>CISSP Practice Test and Practice Exam: ISC2 Certified Information Systems Security Professional</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CISSP</span><span aria-hidden="true"> · </span>Updated Dec 2026</span> <span class="exam-badge exam-badge-next" data-next="2027-04-15">New exam outline coming April 15, 2027</span></p>
       <p>Free CISSP (ISC2) practice test with <strong>800+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">CISSP</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>CISSP (Certified Information Systems Security Professional) validates deep technical and managerial knowledge across eight domains: security and risk management (governance, risk, BCP, ethics), asset security (classification, handling, data lifecycle), security architecture and engineering (security models, cryptography, site/facility design), communication and network security (OSI, secure protocols, segmentation), identity and access management (AAA, federation, RBAC/ABAC), security assessment and testing (vulnerability, pen testing, audits), security operations (logging, incident management, DR/BC), and software development security (SDLC, SAST/DAST, secure coding).</p>
       <p><em>125-150 adaptive items · 3 hours · Multiple-choice and advanced innovative items · Pass score 700/1000</em></p>
@@ -1002,7 +1003,7 @@
       <p>QuizBuffet's Certified Information Systems Security Professional practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-20">Last updated: December 20, 2026</time></p>
     </section>
     <div id="app"></div>
     <article class="cert-guide-content">
@@ -1100,7 +1101,7 @@
       <p class="cert-vs">Compare with other tests: <a href="/vs/cissp-vs-security-plus/">CISSP vs Security+</a>, <a href="/vs/cissp-vs-ceh/">CISSP vs CEH</a></p>
       <p class="cert-book"><a href="/isc2-cissp/how-to-book/">How to book the CISSP exam: where to register, cost, ID and retakes</a></p>
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-07">Published: May 7, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-07">Published: May 7, 2026</time> · <time datetime="2026-12-20">Updated: December 20, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

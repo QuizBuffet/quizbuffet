@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,8 +104,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -719,6 +719,7 @@
     <section id="seo-static">
       <nav aria-label="Ruta de navegación"><a href="/">Inicio</a> &rsaquo; Examen del permiso del DMV de California (en español)</nav>
       <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="Estados Unidos" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">Examen teórico del DMV de California en español: práctica gratis 2026 para el permiso de instrucción</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CA DMV</span><span aria-hidden="true"> · </span>Actualizado en dic 2026</span></p>
       <p>Práctica gratis en español para el examen teórico del permiso de instrucción del DMV de California (Clase C, automóvil), escrita a partir del “Manual del automovilista de California” vigente. Las preguntas están divididas en 9 temas del manual, desde las señales de tránsito y la preferencia de paso hasta el estacionamiento, los límites de velocidad y las leyes sobre manejar bajo los efectos (DUI), con una explicación para cada respuesta. Resultados al instante y sin necesidad de crear una cuenta.</p>
       <p>El examen teórico del permiso de instrucción de California es el examen escrito que debe aprobar en el DMV para obtener su permiso de instrucción para un automóvil común (licencia no comercial Clase C). El DMV indica que todas las preguntas de sus exámenes provienen del “Manual del automovilista de California”, por eso esta práctica está escrita en español a partir de la edición vigente de 2025 (DL 600 SPANISH) y está dividida por temas del manual: permisos, licencias y exámenes; control del vehículo, señales y luces; carriles, vueltas y rebasar; estacionamiento y paradas policiales; semáforos, señales y preferencia de paso; compartir la vía; límites de velocidad, zonas especiales e infracciones; manejo seguro, condiciones viales y emergencias; y alcohol, drogas, seguro y choques. Cada pregunta de práctica incluye una explicación para cada opción de respuesta. Los porcentajes que se muestran son nuestra propia proporción de preguntas por tema, ya que el DMV no publica una ponderación. Esta práctica cubre solamente el examen Clase C para automóviles, no los exámenes de motocicleta, de licencia comercial ni de renovación. QuizBuffet es un sitio de estudio independiente. No está afiliado, respaldado ni relacionado con el DMV de California, y estas son preguntas de práctica originales, no preguntas reales del examen. Confirme siempre las reglas, tarifas y trámites vigentes en dmv.ca.gov.</p>
       <p><em>Examen teórico del permiso de instrucción Clase C (automóvil) · Opción múltiple · Basado en el Manual del automovilista de California 2025 · Edad mínima de 15 ½ años (menores de 18) o 18 años y mayores</em></p>

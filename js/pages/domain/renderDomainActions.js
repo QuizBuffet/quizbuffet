@@ -49,6 +49,7 @@ export function renderDomainActions(storageKey, prog, questions, quizUrl) {
     sessionStorage.removeItem(`qbs_${storageKey}_session_ids`);
     sessionStorage.removeItem(`qbs_${storageKey}_wrong`);
     sessionStorage.removeItem(`qbs_${storageKey}_retake`);
+    sessionStorage.removeItem(`qbs_${storageKey}_sq`);
   }
 
   function startRetake(ids) {

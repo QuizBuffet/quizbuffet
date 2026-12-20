@@ -2,6 +2,9 @@ export const cert = {
   slug: 'comptia-cysa-plus',
   name: 'CompTIA CySA+',
   code: 'CS0-003',
+  // Exam version badge (js/components/examBadge/examBadgeHtml.js). Dated value: CompTIA, checked 2026-12-19
+  // (data/versus.json note): CS0-004 launched June 23, 2026; CS0-003 retires in English December 22, 2026.
+  versionNext: { on: '2026-12-22', old: ['data-next="2026-12-22"'], now: { kind: 'retire', code: 'CS0-004', date: '2026-12-22' }, then: null },
   aliases: ['CySA', 'Cybersecurity Analyst'],
   vendor: 'CompTIA',
   tagline: 'Threat detection and incident response for security analysts',

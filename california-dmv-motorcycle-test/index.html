@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -718,6 +718,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; California DMV Motorcycle Test</nav>
       <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="United States" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">California DMV Motorcycle Test: Free Class M1 Written Test Practice</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CA DMV M1</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free practice for the California DMV motorcycle knowledge test (Class M1 license), written from the current California Motorcycle Handbook. Questions are split into 9 handbook topics, from license classes and protective gear to lane position, the SEE strategy, dangerous surfaces, passengers, and alcohol, with an explanation for every answer. Instant feedback, no account.</p>
       <p>The California motorcycle knowledge test is the written test you pass at the DMV to get a motorcycle instruction permit or a Class M1 license, which lets you ride any two-wheel motorcycle. The handbook says test questions are based on the California Motorcycle Handbook and the California Driver&#39;s Handbook, so this practice bank is written from the current motorcycle handbook (DL 665) and split by handbook topic: two-wheel vehicles and licensing; protective gear and the motorcycle; basic motorcycle control; lane position and following distance; the SEE strategy, intersections, and visibility; collision avoidance and dangerous surfaces; mechanical problems and emergencies; passengers, cargo, and group riding; and alcohol, fatigue, insurance, and the law. Each practice question comes with an explanation for every answer choice. The weights shown are our own share of questions per topic, because the DMV does not publish a weighting. This bank covers the motorcycle knowledge test only, not the motorcycle skills test or the Class C car knowledge test. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the California DMV, and these are original practice questions, not real test questions. Always confirm current rules, fees, and procedures at dmv.ca.gov.</p>
       <p><em>Class M1 motorcycle knowledge test · Multiple choice · Based on the California Motorcycle Handbook · Minimum age 15 1/2; CMSP training course required under 21</em></p>

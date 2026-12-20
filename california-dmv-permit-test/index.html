@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -718,6 +718,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; California DMV Permit Test</nav>
       <h1>California DMV Permit Test: Free 2026 Practice Test and Written Test Prep</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CA DMV</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free practice for the California DMV learner&#39;s permit written test (Class C, car), built from the current California Driver&#39;s Handbook. Questions are split into 9 handbook topics, from road signs and right-of-way to parking, speed limits, and DUI laws, with an explanation for every answer. Instant feedback, no account.</p>
       <p>The California learner&#39;s permit knowledge test is the written test you pass at the DMV to get your instruction permit for a regular car (noncommercial Class C). The DMV says all of its test questions are taken from the California Driver&#39;s Handbook, so this practice bank is written from the current 2025 edition (DL 600) and split by handbook topic: permits, licenses, and testing; vehicle control, signals, and lights; lanes, turns, and passing; parking and law enforcement stops; traffic signals, signs, and right-of-way; sharing the road; speed limits, special zones, and violations; safe driving, road conditions, and emergencies; and alcohol, drugs, insurance, and collisions. Each practice question comes with an explanation for every answer choice. The weights shown are our own share of questions per topic, because the DMV does not publish a weighting. This bank covers the Class C car test only, not motorcycle, commercial, or senior renewal tests. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to the California DMV, and these are original practice questions, not real test questions. Always confirm current rules, fees, and procedures at dmv.ca.gov.</p>
       <p><em>Class C (car) learner&#39;s permit written test · Multiple choice · Based on the 2025 California Driver&#39;s Handbook · Minimum age 15 1/2 (under 18) or 18 and older</em></p>

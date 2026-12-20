@@ -1,13 +1,12 @@
 // Round done: how many cards were known out of those gone through (a big score and a bar), the deck counts now, Next round
 // (straight into the next due and new cards, when there are any) and Back to the test.
-import { FLASH } from '../../../data/flashcards.js';
 import { getFlashDeck } from '../../../storage/getFlashDeck.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
 import { t } from '../../../i18n/t.js';
 import { flashDay } from './flashDay.js';
 import { flashCounts } from './flashCounts.js';
 import { flashCountsHtml } from './flashCountsHtml.js';
-import { buildDeck } from './buildDeck.js';
+import { deckKeys } from './deckKeys.js';
 import { caughtUpHtml } from './caughtUpHtml.js';
 import { newFlashSession } from './newFlashSession.js';
 import { saveFlashSession } from './saveFlashSession.js';
@@ -16,7 +15,7 @@ export function renderFlashDone(ctx) {
   const { s } = ctx;
   const today = flashDay();
   const deck = getFlashDeck(ctx.cert);
-  const keys = buildDeck(ctx.pool, deck, today, FLASH.SESSION);
+  const keys = deckKeys(ctx, deck, today);
   const c = flashCounts(ctx.pool, deck, today);
   ctx.setInfo('');
   const more = keys.length
@@ -38,7 +37,7 @@ export function renderFlashDone(ctx) {
   </div>`;
   const btn = ctx.root.querySelector('#flc-again');
   btn?.addEventListener('click', () => {
-    ctx.s = newFlashSession(s.scope, keys, 'play');
+    ctx.s = { ...newFlashSession(s.scope, keys, 'play'), starred: !!ctx.starred };
     saveFlashSession(ctx.s);
     ctx.show();
     ctx.root.querySelector('.flc-card')?.focus();

@@ -10,6 +10,7 @@ import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
 import { renderCertSamples } from './renderCertSamples.js';
 import { renderTermsList } from './renderTermsList.js';
+import { renderStarredEntry } from '../../components/starred/renderStarredEntry.js';
 import { domainCount } from '../../loader/domainCount.js';
 import { getRouteParams } from '../../router/initRouter.js';
 import { setMeta } from '../../components/meta/setMeta.js';
@@ -77,6 +78,7 @@ export async function init() {
     document.documentElement.classList.add('js');
     renderSalaryPanel('salary-panel', cert.slug);
     renderCertProgressSummary(cert);
+    renderStarredEntry(cert);
     renderCertDomainList(cert);
     renderCertWhatYouLearn(cert);
     import(`../../data/acronyms/${cert.slug}.js`)

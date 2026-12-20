@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -666,6 +666,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; NextGen Uniform Bar Exam</nav>
       <h1>NextGen Bar Exam Practice Test and Practice Exam Questions (<span translate="no">NextGen UBE</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">NextGen UBE</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free NextGen Bar Exam practice test with <strong>500+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">NextGen UBE</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The NextGen Uniform Bar Exam is the new bar exam from the National Conference of Bar Examiners (NCBE), first given in July 2026 and replacing the current exam as jurisdictions switch through July 2028. It tests eight foundational subjects (Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law and Constitutional Protections of Accused Persons, Evidence, Real Property, and Torts) together with lawyering skills such as issue spotting, investigation, client counseling, negotiation, legal research, and legal writing. Questions come as standalone multiple-choice items, integrated question sets built around a shared fact pattern, and performance tasks. These practice questions are applied, fact-based multiple-choice items across the eight subjects, following NCBE&#39;s Content Scope for July 2026 through February 2028.</p>
       <p><em>Eight foundational subjects · Business Associations, Civil Procedure, Constitutional Law, Contracts, Criminal Law, Evidence, Real Property, Torts · Skills-based, fact-pattern questions · Scored on a 500-750 scale</em></p>

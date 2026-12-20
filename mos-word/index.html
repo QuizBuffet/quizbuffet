@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -639,6 +639,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Office Specialist: Word Associate</nav>
       <h1>MOS Word Associate Practice Test and Practice Exam Questions (<span translate="no">MO-110</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">MO-110</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free MOS Word Associate practice test with <strong>500+ exam-style questions</strong> across 6 domains, organized like the real <span translate="no">MO-110</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Microsoft Office Specialist (MOS) Word Associate certification, exam MO-110 for Microsoft 365 Apps, shows that you can create and edit professional reports, multicolumn newsletters, resumes, and business letters in Word. Microsoft expects about 150 hours of instruction and hands-on use. The exam covers six areas: Manage Documents (navigation, page setup, style sets, headers and footers, saving in other formats, properties, printing, sharing, and the Document Inspector, Accessibility Checker, and Compatibility Checker), Insert and Format Text, Paragraphs, and Sections (find and replace, symbols, text effects, Format Painter, spacing and indents, styles, columns, and breaks), Manage Tables and Lists (converting text and tables, sorting, cell margins, merging and splitting, header rows, and bulleted and numbered lists), Create and Manage References (footnotes, endnotes, and tables of contents), Insert and Format Graphic Elements (shapes, pictures, 3D models, SmartArt, screenshots, text boxes, icons, wrapping, and alt text), and Manage Document Collaboration (comments and tracked changes). The real exam is performance-based inside Word, so this practice test drills which feature, tab, and setting does each job.</p>
       <p><em>Six skill areas · Documents, text and sections, tables and lists, references, graphics, collaboration · Word for Microsoft 365 · Performance-based Certiport exam</em></p>

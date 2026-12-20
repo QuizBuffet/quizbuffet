@@ -32,6 +32,7 @@ import { fmtDate } from '../js/i18n/fmtDate.js';
 import { ogLocale } from '../js/i18n/ogLocale.js';
 import { certLocale } from '../js/i18n/certLocale.js';
 import { flagHTML } from '../js/components/flag/flagHTML.js';
+import { examBadgeHtml } from '../js/components/examBadge/examBadgeHtml.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://quizbuffet.com';
@@ -52,6 +53,13 @@ const certifications = RAW_CERTS.map(c => resolveDated(c, BUILD_DATE));
 // slug -> latest dated change already applied ('' if none): the page content changed that day.
 const DATED_SWITCH = new Map(RAW_CERTS.map(c => [c.slug, latestSwitch(c, BUILD_DATE)]));
 const TODAY = new Date().toISOString().slice(0, 10);
+// Light/dark before first paint, in every page's inline <head> script: a stored qb_theme wins, else
+// the system setting (prefers-color-scheme). In dark mode it also paints <html> with that colour
+// theme's dark --bg and sets color-scheme, because the stylesheet loads async (preload + onload) and
+// the page would otherwise show white until it arrives. The colours must equal the dark --bg of each
+// [data-color][data-theme="dark"] block in css/style.css (scripts/audit.mjs checks it); the same
+// string is in build-offline.mjs, index.html, about/, cpa/, privacy/ and 404.html.
+const THEME_HEAD_JS = "var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}";
 // Roadmaps (scripts/build-roadmaps.mjs): cert slug -> path slugs, for the link on each cert page.
 const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
 let ROADMAP_URLS = [];
@@ -622,6 +630,10 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   const metaRelPath = `js/data/certifications/${cert.slug}.js`;
   const modified = maxDate(maxDate(lastCommitDate(`data/certifications/${cert.slug}`), lastCommitDate(metaRelPath)), DATED_SWITCH.get(cert.slug) || '');
   const publishedDate = firstPublishDate(cert.slug, metaRelPath);
+  // Exam version badge: the code, "Updated <month year>" from the bank's own git date (the same
+  // date as the sitemap lastmod of its pages, never the build day) and any announced version change.
+  const examBadge = examBadgeHtml({ ...cert, bankDate: lastCommitDate(`data/certifications/${cert.slug}`) },
+    { lang: certLang(cert), locale: isEnCert(cert) ? 'en' : certLocale(cert), today: BUILD_DATE });
 
   // Registered certs with zero questions are scaffolds, not real pages, noindex so
   // Google doesn't flag them as "Crawled - currently not indexed". noindex clears
@@ -816,7 +828,7 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -866,6 +878,7 @@ ${JSON.stringify(jsonLd, null, 2)}
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
       <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: noTr(htmlEscape(cert.code)) })}</h1>
+      ${total > 0 ? `<p class="exam-badges">${examBadge}</p>` : ''}
       <p>${cert.seoIntro ? htmlEscape(cert.seoIntro) : T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: noTr(htmlEscape(cert.code)) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
@@ -1173,7 +1186,7 @@ async function buildDomainHtml(cert, domain, questions) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1317,7 +1330,7 @@ function buildSpaShellHtml({ cert = null, url, canonical, title, desc, ogImage, 
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-title" content="QuizBuffet">
   <meta name="theme-color" content="#333333">
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1600,7 +1613,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1980,7 +1993,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 

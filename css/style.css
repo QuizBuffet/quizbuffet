@@ -720,7 +720,7 @@ a:active, button:active { opacity: 0.75; }
 
 /* Code chips, exam codes, numbers — Gold marquee */
 [data-color="neon"] .featured-code,
-[data-color="neon"] .cert-hero-code,
+[data-color="neon"] .exam-badge > [translate="no"],
 [data-color="neon"] .cert-stat-value,
 [data-color="neon"] .cert-ring-pct,
 [data-color="neon"] .featured-poster-code,
@@ -1466,6 +1466,11 @@ a:is(:hover, :active) { text-decoration: underline; }
   width: 42px; height: 42px; border-radius: 8px; transition: border-color 0.15s, color 0.15s;
 }
 .nav-settings-btn .nav-gear { width: 24px; height: 24px; display: block; }
+/* Light/dark button beside the gear (js/components/nav/themeIcons.js): moon in light mode, sun in dark */
+.nav-theme-btn .nav-theme-i { width: 22px; height: 22px; display: block; }
+.nav-theme-btn .i-sun, [data-theme="dark"] .nav-theme-btn .i-moon { display: none; }
+[data-theme="dark"] .nav-theme-btn .i-sun { display: block; }
+@media (min-width: 560px) { .nav-theme-btn { width: 44px; height: 44px; margin: -1px 0; } }
 .nav-settings-btn:is(:hover, :active) { color: #fff; border-color: #fff; }
 
 /* Settings dropdown panel */
@@ -1585,11 +1590,15 @@ a:is(:hover, :active) { text-decoration: underline; }
 .cert-hero-meta {
   display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; margin-bottom: 18px;
 }
-.cert-hero-code {
-  font-weight: 700; font-size: 14px; padding: 3px 10px;
+/* Exam version badge (js/components/examBadge/examBadgeHtml.js): SPA hero (in .cert-hero-meta) and
+   the static cert page (#seo-static .exam-badges, under the H1). --text on --surface only. */
+.exam-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.exam-badge, #seo-static .exam-badge {
+  display: inline-block; font-weight: 700; font-size: 14px; line-height: 1.5; padding: 3px 10px;
   background: var(--surface, #f4f4f4); border: 1px solid var(--border-sub);
   border-radius: 6px; color: var(--text);
 }
+.exam-badge-next, #seo-static .exam-badge-next { font-weight: 600; border-style: dashed; border-color: var(--border-mid); }
 .cert-hero-tagline { color: var(--text-muted, #666); font-size: 15px; line-height: 1.5; }
 .cert-hero-stats {
   display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 20px 28px;
@@ -1833,6 +1842,9 @@ a:is(:hover, :active) { text-decoration: underline; }
    #seo-static's colour (--link mixed 20% toward --text); neon's white hover glow is reset. */
 #cert-samples { margin: 0 0 8px; }
 #cert-samples a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
+/* Its heading takes .section-title's --text-muted, under 4.5:1 in navy/terminal/pink light and
+   amber dark; mixed toward --text it measures 4.5:1 or better in all 14 variants. */
+#domains-label, #cert-samples .section-title { color: color-mix(in srgb, var(--text-muted) 70%, var(--text)); }
 [data-color="neon"] #cert-samples a:hover { color: color-mix(in srgb, var(--link) 80%, var(--text)) !important; text-shadow: none; }
 .cert-terms { margin: 0 0 18px; color: var(--text); }
 .cert-terms > summary { cursor: pointer; font-weight: 600; padding: 11px 0; line-height: 1.5; color: var(--text); }

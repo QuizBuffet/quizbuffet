@@ -17,5 +17,5 @@ export async function resolveStub(stub) {
     q = find(await loadDomain(stub._cert, stub._domain, meta));
   }
   if (!q) return null;
-  return { ...q, _domainName: stub._domainName, ...(stub._storageKey ? { _storageKey: stub._storageKey } : {}) };
+  return { ...q, _domainName: stub._domainName, ...(stub._storageKey ? { _storageKey: stub._storageKey } : {}), ...(stub._xq ? { _xq: true } : {}) };
 }

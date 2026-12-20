@@ -6,6 +6,9 @@ import { getSoundEnabled, toggleSound } from '../../utils/soundPref.js';
 import { getCursor, setCursor, CURSORS } from '../../utils/cursorPref.js';
 import { t } from '../../i18n/t.js';
 import { bindNavScroll } from './bindNavScroll.js';
+import { syncThemeControls } from './syncThemeControls.js';
+import { THEME_ICONS } from './themeIcons.js';
+import { watchSystemTheme } from '../../utils/watchSystemTheme.js';
 
 function getNavStats() {
   const totalDomains = certifications.reduce((sum, c) => sum + c.domains.length, 0);
@@ -85,6 +88,7 @@ export function renderNav(active) {
       <a href="/" class="nav-logo"><img src="/favicon-32x32.png" width="28" height="28" alt="" class="nav-logo-img">QuizBuffet</a>
       <div class="nav-menu">
         ${links.map(l => `<a href="${l.href}" class="nav-${l.id}${current === l.id ? ' active' : ''}"${current === l.id ? ' aria-current="page"' : ''}${l.aria ? ` aria-label="${l.aria}"` : ''}>${l.label}</a>`).join('')}
+        <button type="button" class="nav-settings-btn nav-theme-btn" id="theme-btn" aria-pressed="${isDark}" aria-label="${t('nav.darkMode')}" title="${t('nav.darkMode')}">${THEME_ICONS}</button>
         <button class="nav-settings-btn" id="settings-btn" aria-label="${t('nav.settings')}" aria-expanded="false"><svg class="nav-gear" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
     </nav>
@@ -141,11 +145,14 @@ export function renderNav(active) {
   });
 
   // ── Theme ─────────────────────────────────────────────────────────────────
-  document.getElementById('theme-toggle').addEventListener('click', () => {
-    const next = getTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    document.getElementById('theme-toggle').textContent = next === 'dark' ? t('nav.themeLight') : t('nav.themeDark');
-  });
+  // The moon/sun button beside the gear and the Light/Dark row in the panel do the same thing.
+  const flipTheme = () => {
+    applyTheme(getTheme() === 'dark' ? 'light' : 'dark');
+    syncThemeControls();
+  };
+  document.getElementById('theme-btn').addEventListener('click', flipTheme);
+  document.getElementById('theme-toggle').addEventListener('click', flipTheme);
+  watchSystemTheme(syncThemeControls);
 
   // ── Sound ─────────────────────────────────────────────────────────────────
   document.getElementById('sound-toggle').addEventListener('click', () => {

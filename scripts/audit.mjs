@@ -220,6 +220,25 @@ for (const cert of certifications) {
   console.log();
 }
 
+// Dark mode before first paint: the inline <head> script paints <html> with the colour theme's dark
+// --bg (the stylesheet loads async). Its colour map must match css/style.css, in every source of it.
+{
+  const css = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8');
+  const want = {};
+  for (const m of css.matchAll(/^\[data-color="(\w+)"\]\[data-theme="dark"\] \{([^}]*)\}/gm)) {
+    const bg = (m[2].match(/--bg:\s*(#[0-9a-f]{3,6})/i) || [])[1];
+    if (bg) want[m[1]] = bg.toLowerCase();
+  }
+  const norm = c => { c = c.toLowerCase(); return c.length === 4 ? `#${c[1]}${c[1]}${c[2]}${c[2]}${c[3]}${c[3]}` : c; };
+  for (const rel of ['scripts/build-seo.mjs', 'scripts/build-offline.mjs', 'index.html', 'about/index.html', 'cpa/index.html', 'privacy/index.html', '404.html', 'comptia-security-plus/index.html']) {
+    const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const lit = (text.match(/backgroundColor=\{([^}]*)\}/) || [])[1];
+    if (!lit) { failures.push(`${rel}: no dark-mode pre-paint script (prefers-color-scheme) in <head>`); continue; }
+    const got = Object.fromEntries([...lit.matchAll(/(\w+):'(#[0-9a-f]+)'/gi)].map(([, k, v]) => [k, norm(v)]));
+    for (const [k, v] of Object.entries(want)) if (got[k] !== norm(v)) failures.push(`${rel}: dark pre-paint colour for ${k} is ${got[k] || 'missing'}, css/style.css has ${v}`);
+  }
+}
+
 console.log(`Audited ${certifications.length} live certs, ${shellsAudited} noindex SPA route shells and ${embedsAudited} embed pages.\n`);
 
 if (warnings.length) {

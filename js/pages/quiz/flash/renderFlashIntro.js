@@ -2,7 +2,6 @@
 // steps (both centred in the space, text sized by fitFlash.js), and Start pinned at the bottom (every due
 // card first, then new ones, FLASH.SESSION at most), or "all caught up" with when the next
 // card comes back.
-import { FLASH } from '../../../data/flashcards.js';
 import { getFlashDeck } from '../../../storage/getFlashDeck.js';
 import { modeLaunchUrl } from '../../../utils/modeLaunchUrl.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
@@ -10,14 +9,14 @@ import { t } from '../../../i18n/t.js';
 import { flashDay } from './flashDay.js';
 import { flashCounts } from './flashCounts.js';
 import { flashCountsHtml } from './flashCountsHtml.js';
-import { buildDeck } from './buildDeck.js';
+import { deckKeys } from './deckKeys.js';
 import { caughtUpHtml } from './caughtUpHtml.js';
 import { saveFlashSession } from './saveFlashSession.js';
 
 export function renderFlashIntro(ctx) {
   const today = flashDay();
   const deck = getFlashDeck(ctx.cert);
-  const keys = buildDeck(ctx.pool, deck, today, FLASH.SESSION);
+  const keys = deckKeys(ctx, deck, today);
   const c = flashCounts(ctx.pool, deck, today);
   ctx.setInfo('');
   const start = keys.length

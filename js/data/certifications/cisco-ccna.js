@@ -2,6 +2,9 @@ export const cert = {
   slug: 'cisco-ccna',
   name: 'Cisco CCNA',
   code: '200-301',
+  // Exam version badge (js/components/examBadge/examBadgeHtml.js). Dated value: Cisco CCNA page, checked
+  // 2026-12-19: v2.0 released February 3, 2027 (exam number stays 200-301).
+  versionNext: { on: '2027-02-03', old: ['data-next="2027-02-03"'], now: { kind: 'new', code: 'v2.0', date: '2027-02-03' }, then: null },
   vendor: 'Cisco',
   tagline: 'The industry-standard entry into network engineering careers',
   // Dated change (scripts/lib/resolveDated.mjs): Cisco CCNA page, checked 2026-12-19: v2.0 released February 3, 2027; last day for v1.1 February 2, 2027.

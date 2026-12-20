@@ -54,6 +54,7 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     sessionStorage.removeItem(`qbs_${domainSlug}_screen`);
     sessionStorage.removeItem(`qbs_${domainSlug}_session_ids`);
     sessionStorage.removeItem(`qbs_${domainSlug}_wrong`);
+    sessionStorage.removeItem(`qbs_${domainSlug}_sq`);
     refresh();
   }
 

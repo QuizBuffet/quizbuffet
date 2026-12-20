@@ -10,13 +10,16 @@ import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../../components/copyCredit/questionRefAttr.js';
+import { sessionQid } from '../../state/sessionQid.js';
+import { finishSessionSlot } from '../../state/finishSessionSlot.js';
 
 export function renderResults(queue, domainSlug, backLink = 'index.html', totalCount = 0) {
   const failedIds = new Set(JSON.parse(sessionStorage.getItem(`qbs_${domainSlug}_failed`) || '[]'));
-  const passCount = queue.filter(q => !failedIds.has(q.id)).length;
+  const passCount = queue.filter(q => !failedIds.has(sessionQid(q))).length;
   const failedList = [...failedIds];
 
-  saveScreenState(domainSlug, queue.map(q => q.id));
+  finishSessionSlot(domainSlug);
+  saveScreenState(domainSlug, queue.map(sessionQid));
   saveSessionHistory(domainSlug, passCount, queue.length);
   const { cert, domain } = splitStorageKey(domainSlug);
   trackEvent('quiz_session_complete', {
@@ -29,7 +32,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
   const remaining = totalCount > 0 ? totalCount - correct.length : 0;
 
   const rows = queue.map(q => {
-    const ok = !failedIds.has(q.id);
+    const ok = !failedIds.has(sessionQid(q));
     const domainTag = q._domainName ? `<span class="result-domain">${q._domainName}</span>` : '';
     return `
       <div class="result-item"${questionRefAttr(q)}>
@@ -38,7 +41,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
       </div>`;
   }).join('');
 
-  const passedList = queue.filter(q => !failedIds.has(q.id)).map(q => q.id);
+  const passedList = queue.filter(q => !failedIds.has(sessionQid(q))).map(sessionQid);
 
   const continueBtn = remaining > 0
     ? `<button class="next-btn" id="continue-btn" style="margin-bottom:8px">${t('results.continue', { count: remaining })}</button>`
@@ -71,6 +74,7 @@ export function renderResults(queue, domainSlug, backLink = 'index.html', totalC
     sessionStorage.removeItem(`qbs_${domainSlug}_session_ids`);
     sessionStorage.removeItem(`qbs_${domainSlug}_wrong`);
     sessionStorage.removeItem(`qbs_${domainSlug}_retake`);
+    sessionStorage.removeItem(`qbs_${domainSlug}_sq`);
   }
 
   if (remaining > 0) {

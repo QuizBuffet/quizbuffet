@@ -6,6 +6,12 @@ import { LIVE_CATEGORY, CATEGORY_ORDER } from '../../data/certifications/liveCat
 import { rankCerts } from '../../utils/search/rankCerts.js';
 import { flagHTML } from '../../components/flag/flagHTML.js';
 import { t } from '../../i18n/t.js';
+import { getHomeCats } from '../../components/homeCats/getHomeCats.js';
+import { sortCatGroups } from '../../components/homeCats/sortCatGroups.js';
+import { catHeadingHtml } from '../../components/homeCats/catHeadingHtml.js';
+import { syncArrangeBar } from '../../components/homeCats/syncArrangeBar.js';
+import { bindHomeCats } from '../../components/homeCats/bindHomeCats.js';
+import { arrangeBtnHtml } from '../../components/homeCats/arrangeBtnHtml.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';
@@ -133,13 +139,15 @@ function getColumnCount() {
 // sort by weight desc, then drop each category into the currently-shortest column.
 // Within each column, restore the original CATEGORY_ORDER so reading order stays stable.
 // Each heading is ~1.5 cards tall, so headingWeight=1.5 makes 1-item categories feel real.
-function packIntoColumns(groups, columnCount, headingWeight = 1.5) {
+// When the visitor numbered sections (homeCats), categories go in their order instead (each to the
+// shortest column), so the first ones sit in the top row. A collapsed category weighs its heading only.
+function packIntoColumns(groups, columnCount, headingWeight = 1.5, inOrder = false, closed = () => false) {
   if (columnCount <= 1 || groups.length <= 1) return [{ groups: [...groups] }];
   const orderIndex = new Map(groups.map((g, i) => [g[0], i]));
-  const sorted = [...groups].sort((a, b) => b[1].length - a[1].length);
+  const sorted = inOrder ? [...groups] : [...groups].sort((a, b) => b[1].length - a[1].length);
   const columns = Array.from({ length: columnCount }, () => ({ groups: [], weight: 0 }));
   for (const g of sorted) {
-    const w = g[1].length + headingWeight;
+    const w = (closed(g[0]) ? 0 : g[1].length) + headingWeight;
     let target = columns[0];
     for (const col of columns) if (col.weight < target.weight) target = col;
     target.groups.push(g);
@@ -149,19 +157,22 @@ function packIntoColumns(groups, columnCount, headingWeight = 1.5) {
   return columns;
 }
 
-function renderCategorizedSection(label, dotClass, total, groups, cardFn) {
+// kind: 'live' or 'soon' (section ids in qb_home_cats). toggle: false while a search is typed,
+// so every match shows whatever the visitor collapsed.
+function renderCategorizedSection(label, dotClass, total, groups, cardFn, kind, toggle) {
   if (!total) return '';
-  const columns = packIntoColumns(groups, getColumnCount());
-  const renderCat = ([cat, items]) => `
-    <div class="cert-category">
-      <h4 class="cert-category-heading">${cat} <span class="cert-list-count">${items.length}</span></h4>
-      <div class="cert-category-cards">${items.map(cardFn).join('')}</div>
-    </div>`;
+  const { collapsed, order } = getHomeCats();
+  const shut = new Set(toggle ? collapsed : []);
+  const closed = cat => shut.has(`${kind}:${cat}`);
+  const ordered = sortCatGroups(groups, order);
+  const columns = packIntoColumns(ordered, getColumnCount(), 1.5, Object.keys(order).length > 0, closed);
+  const renderCat = ([cat, items]) => catHeadingHtml(`${kind}:${cat}`, `hcat-${kind}-${ordered.findIndex(g => g[0] === cat)}`,
+    cat, items.length, items.map(cardFn).join(''), { toggle, collapsed: closed(cat) });
   const inner = columns.map(col => `
     <div class="cert-column">${col.groups.map(renderCat).join('')}</div>`).join('');
   return `
     <section class="cert-list-section">
-      <h3 class="cert-list-heading"><span class="dot ${dotClass}"></span> ${label} <span class="cert-list-count">${total}</span></h3>
+      <h3 class="cert-list-heading"><span class="dot ${dotClass}"></span> ${label} <span class="cert-list-count">${total}</span>${toggle && kind === 'live' && groups.length > 1 ? arrangeBtnHtml() : ''}</h3>
       <div class="cert-categories" data-cols="${columns.length}">${inner}</div>
     </section>`;
 }
@@ -193,6 +204,8 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   if (!el) return;
 
   const f = filter.trim().toLowerCase();
+  bindHomeCats(() => lastCall && renderCertList(lastCall.live, lastCall.comingSoon, lastCall.filter));
+  syncArrangeBar(groupByCategory(live, true).map(g => g[0]), !!f);
   // One ranking over live and coming soon together, so typo-only hits drop out when anything matches outright.
   const hit = f ? new Set(rankCerts([...live, ...comingSoon], f)) : null;
   const matches = c => hit.has(c);
@@ -212,11 +225,11 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   // Render the live section first: it's above the fold. The coming-soon
   // section + post-processing get pushed to subsequent frames so the initial
   // paint doesn't run as one long main-thread task.
-  el.innerHTML = renderCategorizedSection('Available now', 'dot-live', liveFiltered.length, liveGroups, renderLiveCard);
+  el.innerHTML = renderCategorizedSection('Available now', 'dot-live', liveFiltered.length, liveGroups, renderLiveCard, 'live', !f);
 
   const idle = window.requestIdleCallback || (cb => setTimeout(cb, 50));
   idle(() => {
-    el.insertAdjacentHTML('beforeend', renderCategorizedSection('Coming soon', 'dot-soon', csFiltered.length, csGroups, c => renderCsCard(c, comingSoon)));
+    el.insertAdjacentHTML('beforeend', renderCategorizedSection('Coming soon', 'dot-soon', csFiltered.length, csGroups, c => renderCsCard(c, comingSoon), 'soon', !f));
     idle(() => fillSalaries(el));
     idle(() => fillPricing(el));
     idle(() => attachCertPreview(el, live));

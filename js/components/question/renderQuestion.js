@@ -22,7 +22,9 @@ export function renderQuestion(question, onAnswer, storageKey, order) {
   const domainBadge = question._domainName ? `<span class="badge-domain">${question._domainName}</span>` : '';
   const objBadge    = question.objective   ? `<span class="badge-objective">${t('quiz.objective', { objective: question.objective })}</span>` : '';
   const ref = questionRefAttr(question);
-  const flagged = storageKey && getFlaggedQuestions(storageKey).includes(question.id);
+  // Flags belong to the question's own domain (a mixed quiz's session key is <cert>--__mix__).
+  const flagKey = storageKey && (question._storageKey || storageKey);
+  const flagged = flagKey && getFlaggedQuestions(flagKey).includes(question.id);
 
   document.getElementById('question').innerHTML =
     `<div class="question-header">
@@ -48,7 +50,7 @@ export function renderQuestion(question, onAnswer, storageKey, order) {
 
   if (storageKey) {
     document.getElementById('flag-btn').addEventListener('click', () => {
-      const nowFlagged = toggleFlag(storageKey, question.id);
+      const nowFlagged = toggleFlag(flagKey, question.id);
       const btn = document.getElementById('flag-btn');
       btn.classList.toggle('flagged', nowFlagged);
       btn.setAttribute('aria-label', nowFlagged ? t('quiz.unflagAria') : t('quiz.flagAria'));

@@ -1,4 +1,4 @@
-// Styles for the Saved courses tab, injected once by renderSavedTab. Same look family as the
+// Styles for the Saved tab (saved courses and My starred), injected once by renderSavedTab. Same look family as the
 // Roadmaps tab (roadmapTabCss.js) on the same LEFT edge; placeSideStack.js moves the two labels
 // apart (--rmt-dy up, --svt-dy down) so they sit one under the other with a small gap and never
 // overlap, both inside the strip that ends 76px above the bottom search bar. z-index 249 keeps it
@@ -61,6 +61,19 @@ html.svt-on #roadmap-tab .rmt-panel{max-height:max(120px,calc(100dvh - 140px + 2
 .svt-name{font-size:14px;font-weight:700;line-height:1.25}
 .svt-size{font-size:12px;color:var(--text-mid,#555)}
 .svt-all{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:14px;font-weight:700;color:var(--link,#06c);color:color-mix(in srgb,var(--link,#06c) 80%,var(--text,#333))}
+.svt-sub{margin-top:16px}
+.svt-stars{list-style:none;margin:0;padding:0}
+.svt-star{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:6px;padding:4px 10px 8px;border-radius:10px;
+  background:var(--surface,#f9f9f9);border:1px solid var(--border-mid,#ccc)}
+#saved-tab a.svt-star-name{flex:1 1 100%;display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;line-height:1.25;color:var(--text,#333);text-decoration:none;text-shadow:none}
+.svt-star-count{font-size:12px;color:var(--text-mid,#555);margin-right:auto}
+.svt-star-go{display:flex;gap:6px}
+#saved-tab a.svt-star-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:700;
+  background:var(--bg,#fff);border:1px solid var(--border-mid,#ccc);color:var(--text,#333);text-decoration:none;text-shadow:none}
+#saved-tab a.svt-star-btn:hover,#saved-tab a.svt-star-name:hover{color:var(--text,#333)!important;text-shadow:none}
+#saved-tab a.svt-star-btn:hover{background:var(--subtle,#f5f5f5)}
+#saved-tab a.svt-star-name:hover{text-decoration:underline}
+.svt-star-name:focus-visible,.svt-star-btn:focus-visible{outline:2px solid var(--accent,#2e9b4a);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.svt-slide,.svt-chev{transition:none}}
 @media print{#saved-tab{display:none}}
 `;

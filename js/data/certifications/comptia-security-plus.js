@@ -2,6 +2,10 @@ export const cert = {
   slug: 'comptia-security-plus',
   name: 'CompTIA Security+',
   code: 'SY0-701',
+  // Exam version badge (js/components/examBadge/examBadgeHtml.js). Dated value: CompTIA, checked 2026-12-19
+  // (data/versus.json note): SY0-801 launched November 17, 2026; SY0-701 retires in English June 11, 2027.
+  // old: the badge's marker, so the audit and the scheduled rebuild catch a page still showing it.
+  versionNext: { on: '2027-06-11', old: ['data-next="2027-06-11"'], now: { kind: 'retire', code: 'SY0-801', date: '2027-06-11' }, then: null },
   aliases: ['Sec+', 'Security Plus'],
   seoDescription: 'Free CompTIA Security+ practice test online: 1,900 SY0-701 questions across all five domains with explanations. No account, no paywall.',
   vendor: 'CompTIA',

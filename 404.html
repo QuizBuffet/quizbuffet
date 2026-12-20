@@ -52,6 +52,8 @@
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <!-- Dark mode before paint (same rule as every page's head script), so the redirect never flashes white. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}}catch(e){}</script>
   <script>
     sessionStorage.setItem('gh_spa_path', location.pathname + location.search);
     location.replace('/');

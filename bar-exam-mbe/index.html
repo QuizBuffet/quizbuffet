@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -646,6 +646,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Bar Exam: Multistate Bar Examination (MBE)</nav>
       <h1>Bar Exam MBE Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">MBE</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free Bar Exam MBE practice test with <strong>700+ exam-style questions</strong> across 7 domains, organized like the real <span translate="no">MBE</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Multistate Bar Examination (MBE) is the multiple-choice part of the bar exam in most US jurisdictions, developed by the National Conference of Bar Examiners (NCBE). It is a six-hour, 200-question exam with 175 scored questions and 25 unscored pretest questions, split into morning and afternoon sessions. The 175 scored questions are spread evenly, 25 each, across seven subjects: Civil Procedure (jurisdiction, venue, Erie, pleadings, joinder, discovery, motions, and preclusion under the Federal Rules of Civil Procedure), Constitutional Law (judicial review, separation of powers, federalism, due process, equal protection, and the First Amendment), Contracts (formation, defenses, the parol evidence rule, performance and breach, remedies, third-party rights, and UCC Article 2), Criminal Law and Procedure (homicide, other crimes, inchoate offenses, defenses, and the Fourth, Fifth, and Sixth Amendments), Evidence (relevance, character, impeachment, privileges, and hearsay under the Federal Rules of Evidence), Real Property (estates and future interests, landlord and tenant, easements and covenants, sales contracts, mortgages, and recording acts), and Torts (intentional torts, negligence, strict and products liability, nuisance, and defamation). NCBE is replacing the current exam with the NextGen bar exam; the MBE is offered through the February 2028 administration, and jurisdictions switch on their own schedules.</p>
       <p><em>Seven subjects, 25 scored questions each · Civil Procedure, Constitutional Law, Contracts, Criminal Law and Procedure, Evidence, Real Property, Torts · 200 questions in six hours · Part of the Uniform Bar Exam</em></p>

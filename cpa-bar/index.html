@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -598,6 +598,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Business Analysis and Reporting (BAR)</nav>
       <h1>CPA Business Analysis and Reporting (BAR) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">BAR</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free CPA Business Analysis and Reporting (BAR) practice test with <strong>100+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">BAR</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>The Business Analysis and Reporting (BAR) section is one of three Discipline sections of the Uniform CPA Examination administered by the AICPA. Candidates pass three Core sections (AUD, FAR, REG) plus one Discipline of their choice, BAR is most often selected by candidates planning a career in audit, advisory, financial reporting, or work with state and local governments. The 4-hour exam consists of 50 multiple-choice questions and 7 task-based simulations, weighted 50/50 in scoring. Content covers three areas: Business Analysis: current-period financial statement analysis, non-financial and non-GAAP performance measures (balanced scorecard, EBITDA, customer retention, free cash flow), managerial and cost accounting, variance analysis, budgeting and forecasting, capital structure, cost of capital, investment valuation (NPV, IRR, payback), COSO Enterprise Risk Management framework and ESG-related risks, and the impact of economic and market influences on business; Technical Accounting and Reporting: indefinite-lived intangible assets and goodwill, internally developed software, advanced revenue recognition, stock compensation, research and development costs, business combinations, consolidated financial statements (variable interest entities, noncontrolling interests, foreign currency translation), derivatives and hedge accounting, lessor accounting, SEC public company reporting (Regulation S-X, S-K, segments), and financial statements of employee benefit plans; and State and Local Governments: government-wide, governmental fund, proprietary fund, and fiduciary fund financial statements under the GASB Codification, including capital assets, long-term liabilities, interfund activity, nonexchange revenue, and budgetary accounting. References include the FASB Accounting Standards Codification, GASB Statements, U.S. SEC Regulations, and the COSO ERM framework.</p>
       <p><em>AICPA Uniform CPA Examination · Discipline section · 4 hours · 50 MCQs + 7 TBSs · 50/50 MCQ/TBS scoring · Skill mix: 10-20% Remembering &amp; Understanding, 45-55% Application, 30-40% Analysis · Most aligned with audit, advisory, and not-for-profit/government career tracks · Effective January 2025 blueprint</em></p>

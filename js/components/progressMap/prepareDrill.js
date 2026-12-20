@@ -8,7 +8,7 @@ import { domainScore } from './domainScore.js';
 export function prepareDrill(certSlug, domainSlug) {
   const key = `${certSlug}--${domainSlug}`;
   try {
-    for (const k of ['_idx', '_failed', '_screen', '_session_ids', '_wrong', '_retake']) sessionStorage.removeItem(`qbs_${key}${k}`);
+    for (const k of ['_idx', '_failed', '_screen', '_session_ids', '_wrong', '_retake', '_sq']) sessionStorage.removeItem(`qbs_${key}${k}`);
     const { failed } = domainScore(key);
     if (!failed.length) return;
     const prog = getDomainProgress(key);

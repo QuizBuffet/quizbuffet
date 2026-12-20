@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark')document.documentElement.dataset.theme='dark';var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,8 +104,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=89062742" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=89062742"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6ecbf45f" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6ecbf45f"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}
@@ -639,6 +639,7 @@
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Électronique</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Électronique : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">EXETAT-ELN</span><span aria-hidden="true"> · </span>Mis à jour en déc. 2026</span></p>
       <p>Test d’entraînement gratuit EXETAT Électronique, avec <strong>plus de 500 questions de type examen</strong> réparties sur 5 domaines et organisées comme le véritable examen <span translate="no">EXETAT-ELN</span>. Utilisez-le comme examen blanc, comme épreuve d’essai ou comme quiz rapide. Correction immédiate, sans compte.</p>
       <p>L&#39;option Électronique est une option technique des humanités en République démocratique du Congo. Elle prépare aux métiers de l&#39;électronique : montage, réglage et dépannage des circuits et des appareils électroniques. À l&#39;Examen d&#39;État, les finalistes de cette option sont évalués sur ces branches en plus des épreuves communes. Ces questions d&#39;entraînement couvrent les composants et les semi-conducteurs, les alimentations et l&#39;amplification, les oscillateurs, les impulsions et les mesures, l&#39;électronique numérique, ainsi que la radio, la télévision et leurs applications. Elles sont écrites à partir des programmes nationaux du secondaire. Chaque item est un exercice à choix multiple suivi de son corrigé expliqué. Le quiz est gratuit et s&#39;utilise sur téléphone, sans inscription, pour préparer les interrogations et les examens de l&#39;année comme l&#39;Examen d&#39;État. Ce ne sont pas des questions officielles de l&#39;examen.</p>
       <p><em>Fin des humanités techniques, option Électronique · Généralement en juin · Composants, circuits analogiques et numériques, radio et télévision</em></p>

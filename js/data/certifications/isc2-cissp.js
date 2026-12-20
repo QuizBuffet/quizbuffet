@@ -4,6 +4,9 @@ export const cert = {
   seoName: 'CISSP (ISC2)',
   seoH1: 'CISSP Practice Test and Practice Exam: ISC2 Certified Information Systems Security Professional',
   code: 'CISSP',
+  // Exam version badge (js/components/examBadge/examBadgeHtml.js). Dated value: ISC2 CISSP exam outline page,
+  // checked 2026-12-19 (data/versus.json note): a new exam outline takes effect April 15, 2027.
+  versionNext: { on: '2027-04-15', old: ['data-next="2027-04-15"'], now: { kind: 'outline', date: '2027-04-15' }, then: null },
   aliases: ['CISSP'],
   seoDescription: 'Free CISSP practice test online: 800 ISC2 exam-style questions across all eight domains with explanations. No account, no paywall.',
   vendor: 'ISC2',

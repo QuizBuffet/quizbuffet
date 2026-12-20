@@ -21,6 +21,11 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { t } from '../../i18n/t.js';
 import { takeDeepLinkId } from '../../router/takeDeepLinkId.js';
 import { pinQuestion } from '../../state/pinQuestion.js';
+import { sessionQid } from '../../state/sessionQid.js';
+import { pickSessionQuestion } from '../../state/pickSessionQuestion.js';
+import { saveSessionSlot } from '../../state/saveSessionSlot.js';
+import { resumeSessionSlot } from '../../state/resumeSessionSlot.js';
+import { mountStarButton } from '../../components/starred/mountStarButton.js';
 
 export async function init() {
   renderAd('ad-top');
@@ -78,6 +83,14 @@ export async function init() {
     return;
   }
 
+  // ?starred=all on a mixed quiz URL: "Practice all starred", one practice session over the stars
+  // of every test (./starred). Practice rules; its own session key, no quiz_start for this cert.
+  if (domainSlug === '__mix__' && new URLSearchParams(location.search).get('starred') === 'all') {
+    const { initStarredAll } = await import('./starred/initStarredAll.js');
+    await initStarredAll();
+    return;
+  }
+
   // quiz_start: once per browser session per cert/domain, so reloads don't inflate it.
   const startedKey = `qb_ev_start_${storageKey}`;
   try {
@@ -125,14 +138,16 @@ export async function init() {
         },
       ],
     });
-    const qMap  = Object.fromEntries(allQ.map(q => [q.id, q]));
+    // Keyed "<domain>#<id>" (sessionQid): ids repeat between domain files of some certs.
+    const qMap  = Object.fromEntries(allQ.map(q => [sessionQid(q), q]));
+    const pick  = id => pickSessionQuestion(qMap, allQ, id);
 
     // Re-show results screen if user navigates back to a finished session
     const screen = sessionStorage.getItem(`qbs_${storageKey}_screen`);
     if (screen === 'results') {
       document.getElementById('quiz-meta').textContent = t('quiz.sessionResults', { name: mixName });
       const sessionIds = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}_session_ids`) || '[]');
-      const sessionQueue = await fillQueue(sessionIds.filter(id => qMap[id]).map(id => qMap[id]));
+      const sessionQueue = await fillQueue(sessionIds.map(pick).filter(Boolean));
       renderResults(sessionQueue, storageKey, backLink, 0);
       return;
     }
@@ -141,14 +156,16 @@ export async function init() {
     const pending = getWrongAnswer(storageKey);
     const savedOrder = JSON.parse(sessionStorage.getItem(`qbs_${storageKey}`) || 'null');
     const pos = parseInt(sessionStorage.getItem(`qbs_${storageKey}_idx`) || '0');
-    const isRetake = !!sessionStorage.getItem(`qbs_${storageKey}_retake`);
-
-    let queue;
+    // The saved order is this session (size already applied): resume it whole at the position
+    // reached, so the count and the results cover the session, not just what is left of it.
+    let queue, start = 0;
     if (savedOrder) {
-      queue = savedOrder.slice(pos).filter(id => qMap[id]).map(id => qMap[id]);
+      const kept = savedOrder.map(id => [id, pick(id)]);
+      start = kept.slice(0, pos).filter(([, q]) => q).length;
+      queue = kept.map(([, q]) => q).filter(Boolean);
     } else {
       queue = limit ? allQ.slice(0, limit) : allQ;
-      sessionStorage.setItem(`qbs_${storageKey}`, JSON.stringify(queue.map(q => q.id)));
+      sessionStorage.setItem(`qbs_${storageKey}`, JSON.stringify(queue.map(sessionQid)));
     }
 
     if (!queue.length) {
@@ -157,18 +174,19 @@ export async function init() {
     }
 
     if (pending) {
-      const wrongQ = await resolveStub(qMap[pending.questionId]);
+      const wrongQ = await resolveStub(pick(pending.questionId));
       if (wrongQ) {
         showPendingExplanation(wrongQ, pending.chosen, () => {
           clearWrongAnswer(storageKey);
-          loadNextQuestion(queue, 0, storageKey, mixName, backLink, 0);
+          loadNextQuestion(queue, start, storageKey, mixName, backLink, 0);
         }, pending.order);
+        mountStarButton(wrongQ, storageKey);
         return;
       }
       clearWrongAnswer(storageKey);
     }
 
-    loadNextQuestion(queue, 0, storageKey, mixName, backLink, 0);
+    loadNextQuestion(queue, start, storageKey, mixName, backLink, 0);
     return;
   }
 
@@ -246,11 +264,16 @@ export async function init() {
     return;
   }
 
-  let queue = getSessionQueue(questions, prog.correct, storageKey, limit);
+  // A session already under way (a reload) resumes whole at its position (saveSessionSlot);
+  // otherwise a new one is cut from the saved order.
+  const slot = deep ? null : resumeSessionSlot(storageKey, questions);
+  let queue = slot ? slot.queue : getSessionQueue(questions, prog.correct, storageKey, limit);
+  const start = slot ? slot.index : 0;
   if (deep) {
     pinQuestion(storageKey, deep.id);
     queue = [deep, ...getSessionQueue(questions, prog.correct, storageKey, limit).filter(q => q.id !== deep.id)];
   }
+  if (!slot) saveSessionSlot(storageKey, queue);
 
   const pending = getWrongAnswer(storageKey);
   if (pending) {
@@ -258,8 +281,9 @@ export async function init() {
     if (wrongQ) {
       showPendingExplanation(wrongQ, pending.chosen, () => {
         clearWrongAnswer(storageKey);
-        loadNextQuestion(queue, 0, storageKey, domainName, backLink, questions.length);
+        loadNextQuestion(queue, start, storageKey, domainName, backLink, questions.length);
       }, pending.order);
+      mountStarButton(wrongQ, storageKey);
       return;
     }
     clearWrongAnswer(storageKey);
@@ -270,5 +294,5 @@ export async function init() {
     return;
   }
 
-  loadNextQuestion(queue, 0, storageKey, domainName, backLink, questions.length);
+  loadNextQuestion(queue, start, storageKey, domainName, backLink, questions.length);
 }

@@ -10,6 +10,8 @@ import { renderPracticeNotes } from './renderPracticeNotes.js';
 import { resolveStub } from '../../loader/resolveStub.js';
 import { fillQueue } from '../../loader/fillQueue.js';
 import { awaitQuestion } from './awaitQuestion.js';
+import { clearWrongAnswer } from '../../state/clearWrongAnswer.js';
+import { mountStarButton } from '../../components/starred/mountStarButton.js';
 
 export function loadNextQuestion(queue, index, domainSlug, domainName, backLink, totalCount) {
   const again = () => loadNextQuestion(queue, index, domainSlug, domainName, backLink, totalCount);
@@ -41,14 +43,18 @@ export function loadNextQuestion(queue, index, domainSlug, domainName, backLink,
   const order = shownOrder(domainSlug, q);
   startTimer();
   renderQuestion(q, chosen =>
-    handleAnswer(q, chosen, domainSlug, totalCount, () =>
-      loadNextQuestion(queue, index + 1, domainSlug, domainName, backLink, totalCount),
+    handleAnswer(q, chosen, domainSlug, totalCount, () => {
+      // Next: the explanation is done with, so a reload must not show it again.
+      clearWrongAnswer(domainSlug);
+      loadNextQuestion(queue, index + 1, domainSlug, domainName, backLink, totalCount);
+    },
       q._storageKey,  // per-question domain key for saves; undefined = same as session key
       order
     ),
     domainSlug,
     order
   );
+  mountStarButton(q, domainSlug);
   // Fetch the next two questions' chunks while this one is read.
   queue.slice(index + 1, index + 3).forEach(n => resolveStub(n).catch(() => {}));
 }

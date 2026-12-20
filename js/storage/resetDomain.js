@@ -7,4 +7,5 @@ export function resetDomain(domainSlug) {
   sessionStorage.removeItem(`qbs_${domainSlug}_failed`);
   sessionStorage.removeItem(`qbs_${domainSlug}_screen`);
   sessionStorage.removeItem(`qbs_${domainSlug}_session_ids`);
+  sessionStorage.removeItem(`qbs_${domainSlug}_sq`);
 }

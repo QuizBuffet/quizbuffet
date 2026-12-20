@@ -49,7 +49,8 @@ export const certifications = [
         "weight": 12
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-itf-plus",
@@ -93,7 +94,8 @@ export const certifications = [
       "ITF",
       "IT Fundamentals"
     ],
-    "pace": 48
+    "pace": 48,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-cysa-plus-cs0-004",
@@ -127,7 +129,8 @@ export const certifications = [
       "CySA",
       "Cybersecurity Analyst"
     ],
-    "pace": 116
+    "pace": 116,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-cysa-plus",
@@ -160,7 +163,13 @@ export const certifications = [
     "aliases": [
       "CySA",
       "Cybersecurity Analyst"
-    ]
+    ],
+    "versionNext": {
+      "kind": "retire",
+      "code": "CS0-004",
+      "date": "2026-12-22"
+    },
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-pentest-plus",
@@ -199,7 +208,8 @@ export const certifications = [
       "PenTest",
       "Pen Test Plus"
     ],
-    "pace": 110
+    "pace": 110,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-a-plus-core-1",
@@ -238,7 +248,8 @@ export const certifications = [
       "A+",
       "A Plus"
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-a-plus-core-2",
@@ -272,7 +283,8 @@ export const certifications = [
       "A+",
       "A Plus"
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-network-plus",
@@ -316,7 +328,8 @@ export const certifications = [
       "Net+",
       "Network Plus"
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-security-plus",
@@ -360,7 +373,13 @@ export const certifications = [
       "Sec+",
       "Security Plus"
     ],
-    "pace": 60
+    "versionNext": {
+      "kind": "retire",
+      "code": "SY0-801",
+      "date": "2027-06-11"
+    },
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-data-plus",
@@ -395,7 +414,8 @@ export const certifications = [
         "weight": 14
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cisco-ccna",
@@ -441,7 +461,13 @@ export const certifications = [
         "weight": 10
       }
     ],
-    "pace": 60
+    "versionNext": {
+      "kind": "new",
+      "code": "v2.0",
+      "date": "2027-02-03"
+    },
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-cloud-practitioner",
@@ -480,7 +506,8 @@ export const certifications = [
       "CCP",
       "Cloud Practitioner"
     ],
-    "pace": 83
+    "pace": 83,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-solutions-architect-associate",
@@ -518,7 +545,8 @@ export const certifications = [
       "AWS SAA",
       "SAA"
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-ai-practitioner",
@@ -558,7 +586,8 @@ export const certifications = [
         "weight": 14
       }
     ],
-    "pace": 83
+    "pace": 83,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-ml-engineer-associate",
@@ -592,7 +621,8 @@ export const certifications = [
         "weight": 24
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-genai-developer-professional",
@@ -632,7 +662,8 @@ export const certifications = [
         "weight": 11
       }
     ],
-    "pace": 144
+    "pace": 144,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-cloudops-engineer-associate",
@@ -672,7 +703,8 @@ export const certifications = [
         "weight": 18
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-data-engineer-associate",
@@ -706,7 +738,8 @@ export const certifications = [
         "weight": 18
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-05-06"
   },
   {
     "slug": "aws-developer-associate",
@@ -740,7 +773,8 @@ export const certifications = [
         "weight": 18
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-devops-engineer-professional",
@@ -786,7 +820,8 @@ export const certifications = [
         "weight": 17
       }
     ],
-    "pace": 144
+    "pace": 144,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-security-specialty",
@@ -832,7 +867,8 @@ export const certifications = [
         "weight": 14
       }
     ],
-    "pace": 157
+    "pace": 157,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "aws-advanced-networking-specialty",
@@ -866,7 +902,8 @@ export const certifications = [
         "weight": 24
       }
     ],
-    "pace": 157
+    "pace": 157,
+    "bankDate": "2026-05-06"
   },
   {
     "slug": "aws-solutions-architect-professional",
@@ -900,7 +937,8 @@ export const certifications = [
         "weight": 20
       }
     ],
-    "pace": 144
+    "pace": 144,
+    "bankDate": "2026-05-06"
   },
   {
     "slug": "microsoft-az-900",
@@ -928,7 +966,8 @@ export const certifications = [
         "weight": 36
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-05-07"
   },
   {
     "slug": "microsoft-az-104",
@@ -968,7 +1007,8 @@ export const certifications = [
         "weight": 19
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "microsoft-ab-900",
@@ -996,7 +1036,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 28
       }
-    ]
+    ],
+    "bankDate": "2026-12-11"
   },
   {
     "slug": "microsoft-pl-900",
@@ -1036,7 +1077,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 23
       }
-    ]
+    ],
+    "bankDate": "2026-12-11"
   },
   {
     "slug": "microsoft-sc-900",
@@ -1070,7 +1112,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 22
       }
-    ]
+    ],
+    "bankDate": "2026-12-11"
   },
   {
     "slug": "isc2-cissp",
@@ -1131,7 +1174,12 @@ export const certifications = [
     "aliases": [
       "CISSP"
     ],
-    "pace": 72
+    "versionNext": {
+      "kind": "outline",
+      "date": "2027-04-15"
+    },
+    "pace": 72,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "itil-foundation",
@@ -1183,7 +1231,8 @@ export const certifications = [
         "weight": 42
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "osha-10-construction",
@@ -1240,7 +1289,8 @@ export const certifications = [
         "number": "8.0",
         "weight": 21
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "osha-30-construction",
@@ -1309,7 +1359,8 @@ export const certifications = [
         "number": "10.0",
         "weight": 30
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "forklift-certification",
@@ -1360,7 +1411,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 17
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cdl-class-a",
@@ -1415,7 +1467,8 @@ export const certifications = [
     "aliases": [
       "Commercial Driver License",
       "CDL test"
-    ]
+    ],
+    "bankDate": "2026-05-07"
   },
   {
     "slug": "california-dmv-permit-test",
@@ -1485,7 +1538,8 @@ export const certifications = [
       "CA permit",
       "California driving test",
       "learner permit"
-    ]
+    ],
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "california-dmv-permit-test-es",
@@ -1552,7 +1606,8 @@ export const certifications = [
     ],
     "lang": "es",
     "country": "US",
-    "bankWeights": true
+    "bankWeights": true,
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "california-dmv-motorcycle-test",
@@ -1619,7 +1674,8 @@ export const certifications = [
     ],
     "lang": "en",
     "country": "US",
-    "bankWeights": true
+    "bankWeights": true,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "california-dmv-motorcycle-test-es",
@@ -1686,7 +1742,8 @@ export const certifications = [
     ],
     "lang": "es",
     "country": "US",
-    "bankWeights": true
+    "bankWeights": true,
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "texas-dps-permit-test",
@@ -1756,7 +1813,8 @@ export const certifications = [
       "TX permit",
       "Texas driving test",
       "learner permit"
-    ]
+    ],
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "asvab",
@@ -1826,7 +1884,8 @@ export const certifications = [
         "number": "10.0",
         "weight": 10
       }
-    ]
+    ],
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "ielts",
@@ -1891,7 +1950,8 @@ export const certifications = [
         "weight": 11
       }
     ],
-    "bankWeights": true
+    "bankWeights": true,
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "real-estate-license",
@@ -1960,7 +2020,8 @@ export const certifications = [
         "number": "10.0",
         "weight": 9
       }
-    ]
+    ],
+    "bankDate": "2026-05-08"
   },
   {
     "slug": "nmls-mlo",
@@ -2000,7 +2061,8 @@ export const certifications = [
         "weight": 18
       }
     ],
-    "pace": 95
+    "pace": 95,
+    "bankDate": "2026-05-08"
   },
   {
     "slug": "faa-part-107",
@@ -2068,7 +2130,8 @@ export const certifications = [
       "drone license",
       "drone pilot"
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "faa-airframe-powerplant",
@@ -2096,7 +2159,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 39
       }
-    ]
+    ],
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "faa-private-pilot",
@@ -2167,7 +2231,8 @@ export const certifications = [
         "weight": 3
       }
     ],
-    "pace": 150
+    "pace": 150,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "personal-trainer-nasm",
@@ -2213,7 +2278,8 @@ export const certifications = [
         "weight": 11
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpr-aed",
@@ -2268,7 +2334,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 10
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "quickbooks-proadvisor",
@@ -2331,7 +2398,8 @@ export const certifications = [
         "number": "9.0",
         "weight": 3
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "bls",
@@ -2388,7 +2456,8 @@ export const certifications = [
         "number": "8.0",
         "weight": 8
       }
-    ]
+    ],
+    "bankDate": "2026-05-11"
   },
   {
     "slug": "nclex-rn",
@@ -2451,7 +2520,8 @@ export const certifications = [
       "NCLEX",
       "RN exam"
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "nclex-rn-fr",
@@ -2511,7 +2581,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-18"
   },
   {
     "slug": "cosmetology-license",
@@ -2544,7 +2615,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 15
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "micropigmentation",
@@ -2571,7 +2643,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 4
       }
-    ]
+    ],
+    "bankDate": "2026-05-13"
   },
   {
     "slug": "barber-license",
@@ -2605,7 +2678,8 @@ export const certifications = [
         "weight": 14
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-05-13"
   },
   {
     "slug": "barber-no-chemical",
@@ -2639,7 +2713,8 @@ export const certifications = [
         "weight": 18
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-05-18"
   },
   {
     "slug": "tattoo-license",
@@ -2684,7 +2759,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 13
       }
-    ]
+    ],
+    "bankDate": "2026-05-13"
   },
   {
     "slug": "cosmetology-salon-manager",
@@ -2719,7 +2795,8 @@ export const certifications = [
         "weight": 15
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "esthetics-combined-practice",
@@ -2742,7 +2819,8 @@ export const certifications = [
         "weight": 45
       }
     ],
-    "pace": 77
+    "pace": 77,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "esthetics-advanced-practice",
@@ -2765,7 +2843,8 @@ export const certifications = [
         "weight": 70
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "cosmetology-instructor-license",
@@ -2794,7 +2873,8 @@ export const certifications = [
         "weight": 34
       }
     ],
-    "pace": 64
+    "pace": 64,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "hair-removal-license",
@@ -2816,7 +2896,8 @@ export const certifications = [
         "number": "2.0",
         "weight": 40
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "cpa-aud",
@@ -2849,7 +2930,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 22
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpa-far",
@@ -2876,7 +2958,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 20
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpa-reg",
@@ -2915,7 +2998,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 25
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpa-bar",
@@ -2942,7 +3026,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 24
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpa-isc",
@@ -2969,7 +3054,8 @@ export const certifications = [
         "number": "3.0",
         "weight": 26
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "cpa-tcp",
@@ -3002,7 +3088,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 10
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "ceh",
@@ -3066,7 +3153,8 @@ export const certifications = [
         "weight": 5
       }
     ],
-    "pace": 115
+    "pace": 115,
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "comptia-project-plus",
@@ -3096,7 +3184,8 @@ export const certifications = [
         "weight": 21
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-05-18"
   },
   {
     "slug": "pmp",
@@ -3125,7 +3214,8 @@ export const certifications = [
         "weight": 26
       }
     ],
-    "pace": 80
+    "pace": 80,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "capm",
@@ -3160,7 +3250,8 @@ export const certifications = [
         "weight": 27
       }
     ],
-    "pace": 72
+    "pace": 72,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "scrum-master-psm",
@@ -3189,7 +3280,8 @@ export const certifications = [
         "weight": 20
       }
     ],
-    "pace": 45
+    "pace": 45,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "six-sigma-green-belt",
@@ -3236,7 +3328,8 @@ export const certifications = [
         "weight": 15
       }
     ],
-    "pace": 141
+    "pace": 141,
+    "bankDate": "2026-12-05"
   },
   {
     "slug": "six-sigma-black-belt",
@@ -3301,7 +3394,8 @@ export const certifications = [
         "weight": 4
       }
     ],
-    "pace": 94
+    "pace": 94,
+    "bankDate": "2026-12-05"
   },
   {
     "slug": "six-sigma-yellow-belt",
@@ -3342,7 +3436,8 @@ export const certifications = [
         "weight": 17
       }
     ],
-    "pace": 92
+    "pace": 92,
+    "bankDate": "2026-12-07"
   },
   {
     "slug": "six-sigma-white-belt",
@@ -3377,7 +3472,8 @@ export const certifications = [
         "weight": 37
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-12-07"
   },
   {
     "slug": "its-html-css",
@@ -3423,7 +3519,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 13
       }
-    ]
+    ],
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "its-html5-app-development",
@@ -3463,7 +3560,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 40
       }
-    ]
+    ],
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "its-java",
@@ -3503,7 +3601,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 14
       }
-    ]
+    ],
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "its-javascript",
@@ -3543,7 +3642,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 15
       }
-    ]
+    ],
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "its-artificial-intelligence",
@@ -3589,7 +3689,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 15
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "its-cloud-computing",
@@ -3629,7 +3730,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 14
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "its-computational-thinking",
@@ -3675,7 +3777,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 16
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-cybersecurity",
@@ -3715,7 +3818,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 20
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-data-analytics",
@@ -3755,7 +3859,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 16
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-databases",
@@ -3795,7 +3900,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 16
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-device-configuration",
@@ -3835,7 +3941,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 18
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-network-security",
@@ -3869,7 +3976,8 @@ export const certifications = [
         "number": "4.0",
         "weight": 16
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-networking",
@@ -3909,7 +4017,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 18
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-python",
@@ -3955,7 +4064,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 12
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "its-software-development",
@@ -3995,7 +4105,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 24
       }
-    ]
+    ],
+    "bankDate": "2026-12-19"
   },
   {
     "slug": "mos-word",
@@ -4041,7 +4152,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 8
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "mos-excel",
@@ -4081,7 +4193,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 17
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "mos-powerpoint",
@@ -4121,7 +4234,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 13
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "bar-exam-mbe",
@@ -4174,7 +4288,8 @@ export const certifications = [
         "weight": 15
       }
     ],
-    "pace": 108
+    "pace": 108,
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "nextgen-bar-exam",
@@ -4232,7 +4347,8 @@ export const certifications = [
         "number": "8.0",
         "weight": 12
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "mpre",
@@ -4315,7 +4431,8 @@ export const certifications = [
         "weight": 5
       }
     ],
-    "pace": 120
+    "pace": 120,
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "medical-billing-coding",
@@ -4356,7 +4473,8 @@ export const certifications = [
         "weight": 10
       }
     ],
-    "pace": 135
+    "pace": 135,
+    "bankDate": "2026-12-08"
   },
   {
     "slug": "agriscience-foundations",
@@ -4402,7 +4520,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 12
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "ic3-level-1",
@@ -4454,7 +4573,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 14
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "ic3-level-2",
@@ -4506,7 +4626,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 14
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "ic3-level-3",
@@ -4558,7 +4679,8 @@ export const certifications = [
         "number": "7.0",
         "weight": 10
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "cisco-ccst-it-support",
@@ -4604,7 +4726,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 10
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "cisco-ccst-cybersecurity",
@@ -4645,7 +4768,8 @@ export const certifications = [
         "number": "5.0",
         "weight": 20
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "cisco-ccst-networking",
@@ -4691,7 +4815,8 @@ export const certifications = [
         "number": "6.0",
         "weight": 12
       }
-    ]
+    ],
+    "bankDate": "2026-12-09"
   },
   {
     "slug": "enafep",
@@ -4728,7 +4853,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "tenasosp",
@@ -4765,7 +4891,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat",
@@ -4817,7 +4944,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat-pedagogie-generale",
@@ -4859,7 +4987,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat-chimie-biologie",
@@ -4901,7 +5030,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat-math-physique",
@@ -4938,7 +5068,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat-petrochimie",
@@ -4980,7 +5111,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-13"
   },
   {
     "slug": "exetat-commerciale-et-gestion",
@@ -5022,7 +5154,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "exetat-electricite",
@@ -5064,7 +5197,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "exetat-electronique",
@@ -5101,7 +5235,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "exetat-techniques-sociales",
@@ -5143,7 +5278,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "exetat-secretariat-administration",
@@ -5185,7 +5321,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "exetat-latin-philosophie",
@@ -5227,7 +5364,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "infirmier-rdc",
@@ -5269,7 +5407,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "concours-enseignants-rdc",
@@ -5306,7 +5445,8 @@ export const certifications = [
       }
     ],
     "lang": "fr",
-    "country": "CD"
+    "country": "CD",
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "us-citizenship-test",
@@ -5357,7 +5497,8 @@ export const certifications = [
     "aliases": [
       "civics test",
       "naturalization test"
-    ]
+    ],
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "ear-piercing-license",
@@ -5380,7 +5521,8 @@ export const certifications = [
         "weight": 45
       }
     ],
-    "pace": 60
+    "pace": 60,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "body-piercing-license",
@@ -5403,7 +5545,8 @@ export const certifications = [
         "weight": 45
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "eyelash-eyebrow-technician",
@@ -5426,7 +5569,8 @@ export const certifications = [
         "weight": 45
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "blow-dry-styling",
@@ -5449,7 +5593,8 @@ export const certifications = [
         "weight": 65
       }
     ],
-    "pace": 90
+    "pace": 90,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "natural-hair-styling",
@@ -5472,7 +5617,8 @@ export const certifications = [
         "weight": 55
       }
     ],
-    "pace": 64
+    "pace": 64,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "permanent-makeup-license",
@@ -5495,7 +5641,8 @@ export const certifications = [
         "weight": 55
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "electrology",
@@ -5518,7 +5665,8 @@ export const certifications = [
         "weight": 55
       }
     ],
-    "pace": 64
+    "pace": 64,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "barber-styling",
@@ -5553,7 +5701,8 @@ export const certifications = [
         "weight": 15
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "hair-design",
@@ -5576,7 +5725,8 @@ export const certifications = [
         "weight": 55
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "nail-technology",
@@ -5635,7 +5785,8 @@ export const certifications = [
         "weight": 4
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   },
   {
     "slug": "esthetician-license",
@@ -5658,6 +5809,7 @@ export const certifications = [
         "weight": 45
       }
     ],
-    "pace": 49
+    "pace": 49,
+    "bankDate": "2026-12-15"
   }
 ];

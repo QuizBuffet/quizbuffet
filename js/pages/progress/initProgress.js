@@ -4,6 +4,7 @@ import { renderResetButtons } from './renderResetButtons.js';
 import { renderCertRadars } from './renderCertRadars.js';
 import { renderProgressMaps } from '../../components/progressMap/renderProgressMaps.js';
 import { renderSavedCourses } from '../../offline/renderSavedCourses.js';
+import { renderStarredProgress } from '../../components/starred/renderStarredProgress.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { t } from '../../i18n/t.js';
 
@@ -16,6 +17,7 @@ export function init() {
     renderCertRadars();
     renderStorageView(render);
     renderResetButtons(render);
+    renderStarredProgress();
     renderSavedCourses();
   }
 

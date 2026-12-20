@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildDate, resolveDated } from './lib/resolveDated.mjs';
 import { examPace } from './lib/examPace.mjs';
+import { execSync } from 'node:child_process';
 const BUILD_DATE = buildDate();
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -26,7 +27,21 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // bankWeights (set on a bank whose domain weights are our own section shares, not official exam
 // weights) makes the cert, domain, home and progress views drop the "X% of exam" wording.
 // aliases: extra search names ("Sec+", "AWS CP") read by the home search and the quick-search pill.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights', 'aliases'];
+// versionNext: the exam version badge's "new version coming" pill (js/components/examBadge/), a
+// dated value resolved here like every other one.
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights', 'aliases', 'versionNext'];
+
+// bankDate: the latest commit touching the cert's question bank (data/certifications/<slug>/),
+// the same git date build-seo.mjs uses for the sitemap lastmod, shown as "Updated <month year>" on
+// the exam version badge. Today only when the bank has uncommitted changes or no history yet.
+const TODAY = new Date().toISOString().slice(0, 10);
+function bankDate(slug) {
+  const rel = `data/certifications/${slug}`;
+  try {
+    if (execSync(`git status --porcelain -- "${rel}"`, { cwd: ROOT }).toString().trim()) return TODAY;
+    return execSync(`git log -1 --format=%cs -- "${rel}"`, { cwd: ROOT }).toString().trim() || TODAY;
+  } catch { return TODAY; }
+}
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
 // results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.
@@ -52,6 +67,7 @@ for (const slug of order) {
   // single clean pace.
   const pace = examPace(cert.exam);
   if (pace) light.pace = pace;
+  light.bankDate = bankDate(slug);
   lightCerts.push(light);
 
   const full = {};

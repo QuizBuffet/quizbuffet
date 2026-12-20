@@ -6,4 +6,5 @@ export async function removeCourse(slug) {
   await caches.delete(offlineCacheName(slug));
   const left = (await caches.keys()).some(k => k.startsWith('qb-course-'));
   if (!left) await caches.delete(offlineCacheName('core'));
+  dispatchEvent(new Event('qb-saved-change')); // the Saved courses tab redraws (renderSavedTab.js)
 }

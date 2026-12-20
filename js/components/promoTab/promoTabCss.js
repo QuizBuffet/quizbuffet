@@ -20,7 +20,7 @@ export function promoTabCss() {
   --pf4:oklch(from color-mix(in srgb,var(--pa) 62%,black) min(l,.48) c h)}}
 #promo-tab[hidden]{display:none}
 .promo-slide{display:flex;align-items:center;max-height:100%;pointer-events:auto;
-  transform:translateX(var(--pw));transition:transform .42s cubic-bezier(.22,1,.36,1)}
+  transform:translateX(var(--pw));transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .promo-open .promo-slide{transform:translateX(0)}
 .promo-label{flex:none;display:flex;align-items:center;gap:6px;writing-mode:vertical-rl;
   transform:rotate(180deg);margin:0;padding:14px 8px 12px;border-radius:0 12px 12px 0;cursor:pointer;

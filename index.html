@@ -88,8 +88,8 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=7f885981" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7f885981"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=dc592317" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=dc592317"></noscript>
   <style>
     /* Reserve space for SPA mounts so injected content doesn't shift everything below (CLS). */
     #app{min-height:100vh}
@@ -103,19 +103,20 @@
     :where(.hb-slide){flex:0 0 100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 16px 40px;overflow:hidden;text-align:center;text-decoration:none;color:#fff}
     :where(.hb-art){display:none}
     .hb-slide[hidden],.hb-dots[hidden]{display:none}
+    @media (max-width:719px){:where(.hb){margin-top:12px}}
     @media (min-width:720px){:where(.hb){height:304px}}
     /* Home jumbotron: its fixed box (same as css/style.css), contents invisible until the stylesheet lands, so no shift. */
-    :where(.jb){max-width:980px;height:660px;margin:12px auto 8px;border-radius:16px;overflow:hidden;background:#07090e}
+    :where(.jb){max-width:980px;height:608px;margin:12px auto 8px;border-radius:16px;overflow:hidden;background:#07090e}
     :where(.jb-in){visibility:hidden}
-    @media (min-width:360px){:where(.jb){height:616px}}
-    @media (min-width:375px){:where(.jb){height:576px}}
-    @media (min-width:560px){:where(.jb){height:554px}}
-    @media (min-width:660px){:where(.jb){height:496px}}
+    @media (max-width:719px){:where(.jb){max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0}}
+    @media (min-width:360px){:where(.jb){height:566px}}
+    @media (min-width:375px){:where(.jb){height:546px}}
+    @media (min-width:560px){:where(.jb){height:512px}}
     @media (min-width:720px){:where(.jb){height:428px}}
-    #home-sponsor{min-height:64px}
+    /* The quick-search pill's place under the hero stats (same as css/style.css). */
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:440px}#home-sponsor{min-height:88px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:440px}#total-badge{min-height:140px}}
     /* Inlined bg-dots.css: small, render-blocking otherwise. */
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
@@ -1278,7 +1279,6 @@
           </div>
         </section>
         <!-- END home-jumbo -->
-        <div id="home-sponsor"></div>
         <div id="featured"></div>
         <section class="home-cat">
           <h2 class="section-title">Most practiced</h2>

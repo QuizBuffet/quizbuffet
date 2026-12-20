@@ -4,7 +4,6 @@ import { renderNewYear } from '../../components/newYear/renderNewYear.js';
 import { initHomeBanner } from '../../components/homeBanner/initHomeBanner.js';
 import { initJumbotron } from '../../components/jumbotron/initJumbotron.js';
 import { renderFeatured } from './renderFeatured.js';
-import { renderHomeSponsor } from './renderHomeSponsor.js';
 import { renderComingSoonMarquee } from './renderComingSoonMarquee.js';
 import { renderCertList } from './renderCertList.js';
 import { searchHome } from './searchHome.js';
@@ -48,7 +47,6 @@ export async function init() {
   const list = filter => renderCertList(exams, comingSoon, filter);
   renderHero(comingSoon, filter => searchHome(filter, list));
   initJumbotron();
-  renderHomeSponsor();
   renderHomeContinue();
   renderHomeSaved();
   renderFeatured(null, certifications);

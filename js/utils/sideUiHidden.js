@@ -1,4 +1,5 @@
-// The one rule for the floating side UI (quick-search pill, "More from us" tab, Roadmaps tab):
+// The one rule for the floating side UI (quick-search pill, "More from us" tab, Roadmaps tab,
+// Saved courses tab):
 // hidden while a test is running (the SPA quiz route, first question through results, the Quiz
 // Party join page, and the TOEFL practice test) and while the cookie banner is open.
 export function sideUiHidden() {

@@ -78,6 +78,13 @@ export default {
   'offline.pageNone': 'Aucun cours n’est encore enregistré sur ce téléphone. Une fois de nouveau en ligne, ouvrez un test et touchez Enregistrer ce cours pour l’étudier hors ligne.',
   'offline.pageRetry': 'Réessayer',
   'offline.pageHome': 'Accueil',
+  'savedTab.tab': 'Enregistrés',
+  'savedTab.aria': 'Cours enregistrés sur cet appareil',
+  'savedTab.title': 'Cours enregistrés',
+  'savedTab.note': 'Les cours enregistrés fonctionnent sans connexion.',
+  'savedTab.size': '{mb} Mo sur cet appareil',
+  'savedTab.manage': 'Gérer les cours enregistrés',
+  'savedTab.close': 'Fermer',
   // Embed widget (/embed/<slug>/ page, js/embed/; cert page control, js/components/embed/)
   'embed.title': 'Intégrer ce quiz',
   'embed.lead': 'Ajoutez un court quiz {name} à votre site, votre blog ou la page de votre classe. Copiez ce code et collez-le à l’endroit où le quiz doit apparaître. C’est gratuit.',

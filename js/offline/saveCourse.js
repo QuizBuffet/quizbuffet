@@ -2,6 +2,7 @@
 // its fonts, then the course itself. onProgress(fraction 0..1). Asks the browser to keep
 // the storage (navigator.storage.persist) so a full phone does not silently evict it.
 // A first save that fails is removed again, so a half-saved course never shows as saved.
+// Fires qb-saved-change on window once saved.
 import { fetchOfflineMeta } from './fetchOfflineMeta.js';
 import { readSavedMeta } from './readSavedMeta.js';
 import { syncCache } from './syncCache.js';
@@ -24,5 +25,6 @@ export async function saveCourse(slug, onProgress = () => {}) {
     throw err;
   }
   onProgress(1);
+  dispatchEvent(new Event('qb-saved-change')); // the Saved courses tab redraws (renderSavedTab.js)
   return course;
 }

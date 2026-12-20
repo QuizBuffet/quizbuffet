@@ -9,6 +9,7 @@ import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { jumboTickerHtml } from './jumboTickerHtml.js';
+import { bindJumboTabs } from './bindJumboTabs.js';
 
 export function initJumbotron() {
   const root = document.getElementById('home-jumbo');
@@ -41,8 +42,9 @@ export function initJumbotron() {
       slides[n].hidden = n !== current;
     });
     const tab = tabs[current];
-    list.scrollTo?.({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: 'auto' });
-    if (focus) tab.focus();
+    // Phones: the tab row scrolls sideways, so bring the selected tab to its middle.
+    list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    if (focus) tab.focus({ preventScroll: true });
   };
   const take = (i, focus) => { root.classList.add('is-stopped'); label(); show(i, focus); };
 
@@ -61,6 +63,7 @@ export function initJumbotron() {
   root.classList.add('is-live');
   show(0);
   fit();
+  bindJumboTabs(list);
   let lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== lastW && root.isConnected) { lastW = innerWidth; fit(); } });
   if (still) pause.hidden = true;
@@ -107,15 +110,6 @@ export function initJumbotron() {
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => root.classList.toggle('is-away', !es[es.length - 1].isIntersecting)).observe(root);
-    // html.jb-band while the jumbotron or the hero's own search box fills the bottom strip of the
-    // screen, where the fixed quick-search bar sits: the CSS fades that bar out so it never covers
-    // the tabs, the buttons or the search box it repeats.
-    const under = new Set();
-    const band = new IntersectionObserver(es => {
-      es.forEach(e => (e.isIntersecting ? under.add(e.target) : under.delete(e.target)));
-      document.documentElement.classList.toggle('jb-band', [...under].some(el => el.isConnected));
-    }, { rootMargin: '-88% 0px 0px 0px' });
-    [root, document.getElementById('hero-search-form')].forEach(el => el && band.observe(el));
   }
   loadCounts().then(c => {
     if (!c || !root.isConnected) return;

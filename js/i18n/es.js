@@ -77,6 +77,13 @@ export default {
   'offline.pageNone': 'Todavía no hay cursos guardados en este teléfono. Cuando vuelva a tener conexión, abra un examen y toque Guardar este curso para estudiarlo sin conexión.',
   'offline.pageRetry': 'Reintentar',
   'offline.pageHome': 'Inicio',
+  'savedTab.tab': 'Guardados',
+  'savedTab.aria': 'Cursos guardados en este dispositivo',
+  'savedTab.title': 'Cursos guardados',
+  'savedTab.note': 'Los cursos guardados funcionan sin conexión.',
+  'savedTab.size': '{mb} MB en este dispositivo',
+  'savedTab.manage': 'Gestionar los cursos guardados',
+  'savedTab.close': 'Cerrar',
   // Embed widget (/embed/<slug>/ page, js/embed/; cert page control, js/components/embed/)
   'embed.title': 'Inserte este cuestionario',
   'embed.lead': 'Ponga un cuestionario corto de {name} en su sitio web, blog o página de clase. Copie este código y péguelo donde debe aparecer el cuestionario. Es gratis.',

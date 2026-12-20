@@ -1,7 +1,7 @@
 // Styles for the Roadmaps tab, injected once by renderRoadmapTab. Same look family as the
 // "More from us" tab (promoTabCss.js), mirrored onto the LEFT edge so the two never overlap,
 // and ending above the bottom search bar like it. Every colour is a theme token; --rf1/--rf2
-// cap the accent's lightness (both at .52, measured 4.5:1 or better for the white label text
+// cap the accent's lightness (both at .5, measured 4.76:1 or better for the white label text
 // in all 14 theme variants) so the label stays readable on pale accents.
 export function roadmapTabCss() {
   return `
@@ -11,11 +11,11 @@ export function roadmapTabCss() {
   font-family:Nunito,system-ui,sans-serif;
   --ra:var(--accent,#2e9b4a);--rf1:color-mix(in srgb,var(--ra) 66%,black);--rf2:color-mix(in srgb,var(--ra) 84%,black)}
 @supports (color:oklch(from red l c h)){#roadmap-tab{
-  --rf1:oklch(from color-mix(in srgb,var(--ra) 66%,black) min(l,.52) c h);
-  --rf2:oklch(from color-mix(in srgb,var(--ra) 84%,black) min(l,.52) c h)}}
+  --rf1:oklch(from color-mix(in srgb,var(--ra) 66%,black) min(l,.5) c h);
+  --rf2:oklch(from color-mix(in srgb,var(--ra) 84%,black) min(l,.5) c h)}}
 #roadmap-tab[hidden]{display:none}
 .rmt-slide{display:flex;align-items:center;max-height:100%;pointer-events:auto;
-  transform:translateX(calc(var(--pw) * -1));transition:transform .42s cubic-bezier(.22,1,.36,1)}
+  transform:translateX(calc(var(--pw) * -1));transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .rmt-open .rmt-slide{transform:translateX(0)}
 .rmt-label{flex:none;display:flex;align-items:center;gap:6px;writing-mode:vertical-rl;
   transform:rotate(180deg);margin:0;padding:14px 8px 12px;border-radius:12px 0 0 12px;cursor:pointer;

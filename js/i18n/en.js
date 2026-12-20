@@ -80,6 +80,13 @@ export default {
   'offline.pageNone': 'No course is saved on this phone yet. When you are back online, open a test and tap Save this course to study it offline.',
   'offline.pageRetry': 'Try again',
   'offline.pageHome': 'Home page',
+  'savedTab.tab': 'Saved',
+  'savedTab.aria': 'Courses saved on this device',
+  'savedTab.title': 'Saved courses',
+  'savedTab.note': 'Saved courses work with no connection.',
+  'savedTab.size': '{mb} MB on this device',
+  'savedTab.manage': 'Manage saved courses',
+  'savedTab.close': 'Close',
   // Embed widget (/embed/<slug>/ page, js/embed/; cert page control, js/components/embed/)
   'embed.title': 'Embed this quiz',
   'embed.lead': 'Put a short {name} quiz on your website, blog or class page. Copy this code and paste it where the quiz should appear. It is free.',

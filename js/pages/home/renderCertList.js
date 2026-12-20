@@ -12,6 +12,7 @@ import { catHeadingHtml } from '../../components/homeCats/catHeadingHtml.js';
 import { syncArrangeBar } from '../../components/homeCats/syncArrangeBar.js';
 import { bindHomeCats } from '../../components/homeCats/bindHomeCats.js';
 import { arrangeBtnHtml } from '../../components/homeCats/arrangeBtnHtml.js';
+import { foldAllBtnsHtml } from '../../components/homeCats/foldAllBtnsHtml.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';
@@ -172,7 +173,7 @@ function renderCategorizedSection(label, dotClass, total, groups, cardFn, kind, 
     <div class="cert-column">${col.groups.map(renderCat).join('')}</div>`).join('');
   return `
     <section class="cert-list-section">
-      <h3 class="cert-list-heading"><span class="dot ${dotClass}"></span> ${label} <span class="cert-list-count">${total}</span>${toggle && kind === 'live' && groups.length > 1 ? arrangeBtnHtml() : ''}</h3>
+      <h3 class="cert-list-heading"><span class="dot ${dotClass}"></span> ${label} <span class="cert-list-count">${total}</span>${toggle && kind === 'live' ? `<span class="hcat-tools">${groups.length > 1 ? arrangeBtnHtml() : ''}${foldAllBtnsHtml()}</span>` : ''}</h3>
       <div class="cert-categories" data-cols="${columns.length}">${inner}</div>
     </section>`;
 }
@@ -205,7 +206,9 @@ export function renderCertList(live, comingSoon = [], filter = '') {
 
   const f = filter.trim().toLowerCase();
   bindHomeCats(() => lastCall && renderCertList(lastCall.live, lastCall.comingSoon, lastCall.filter));
-  syncArrangeBar(groupByCategory(live, true).map(g => g[0]), !!f);
+  const liveCats = groupByCategory(live, true).map(g => g[0]);
+  const allIds = [...liveCats.map(c => `live:${c}`), ...groupByCategory(comingSoon, false).map(g => `soon:${g[0]}`)];
+  syncArrangeBar(liveCats, !!f, allIds);
   // One ranking over live and coming soon together, so typo-only hits drop out when anything matches outright.
   const hit = f ? new Set(rankCerts([...live, ...comingSoon], f)) : null;
   const matches = c => hit.has(c);

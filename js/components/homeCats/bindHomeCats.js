@@ -3,10 +3,13 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { getHomeCats } from './getHomeCats.js';
 import { saveHomeCats } from './saveHomeCats.js';
 import { openArrangePanel } from './openArrangePanel.js';
+import { syncFoldBtns } from './syncFoldBtns.js';
+import { foldAll } from './foldAll.js';
 
 let bound = false;
 
-// One set of delegated listeners for the home list: section toggles and the arrange panel.
+// One set of delegated listeners for the home list: section toggles, Collapse all / Expand all
+// and the arrange panel.
 // redraw() renders the cert list again after the order changed.
 export function bindHomeCats(redraw) {
   if (bound) return;
@@ -34,9 +37,12 @@ export function bindHomeCats(redraw) {
       state.collapsed = state.collapsed.filter(x => x !== id);
       if (!open) state.collapsed.push(id);
       saveHomeCats(state);
+      syncFoldBtns();
       trackEvent('home_sections_changed', { action: open ? 'expand' : 'collapse', section: id });
       return;
     }
+    const fold = e.target.closest('.hcat-fold');
+    if (fold) { foldAll(fold.dataset.fold === 'collapse', redraw); return; }
     if (e.target.closest('.hcat-arrange')) {
       openArrangePanel(e.target.closest('.hcat-arrange').getAttribute('aria-expanded') !== 'true');
       return;

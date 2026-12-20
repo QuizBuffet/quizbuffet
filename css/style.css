@@ -1796,6 +1796,9 @@ a:is(:hover, :active) { text-decoration: underline; }
 .cert-faq-item > summary::after { content: '+'; color: #c47828; font-weight: 700; font-size: 18px; flex-shrink: 0; }
 .cert-faq-item[open] > summary::after { content: '−'; }
 .cert-faq-item p { margin: 0; padding: 0 16px 16px; line-height: 1.6; color: var(--text-mid, #555); font-size: 14px; }
+/* Static FAQ (build-seo writes h3 + p, not details/summary): same padding as the summary rows. */
+.cert-faq-item > h3, #seo-static .cert-faq-item > h3 { margin: 0; padding: 14px 16px 6px; font-size: 17px; line-height: 1.35; color: var(--text); }
+.cert-faq > .cert-faq-item + .cert-faq-item { margin-top: 8px; }
 
 /* === Domain page sample questions (G2: 8 mixed-difficulty, collapsed by default) === */
 .seo-sample-q { border: 1px solid var(--border-sub); border-radius: 8px; background: var(--surface, #fafafa); overflow: hidden; margin: 0 0 8px; }

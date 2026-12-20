@@ -5654,8 +5654,19 @@ html, body {
 .fc-dot::before { content: ''; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 50%; background: var(--border-mid); }
 .fc-dot.is-on::before { background: var(--text); }
 @media (max-width: 720px) {
-  .fc-slide { grid-template-columns: minmax(0, 1fr); }
+  .fc-slide { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
   .fc-side { display: none; }
+  /* Phones: every slide shares the tallest slide's height, so long names and taglines are capped
+     (2 and 3 lines, the full text is on the cert page), the copy starts at the top (no empty band
+     above the kicker) and the button sits at the bottom, so a shorter slide's spare room is the
+     space above its button. */
+  .fc-main { display: flex; flex-direction: column; align-items: flex-start; }
+  .fc-main > * { max-width: 100%; }
+  .fc-cta { margin-top: auto; }
+  .fc-name, .fc-desc { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+  .fc-name { -webkit-line-clamp: 2; line-clamp: 2; }
+  .fc-desc { -webkit-line-clamp: 3; line-clamp: 3; }
+  .fc-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .fc-slide { transition: none; } }
 
@@ -6432,8 +6443,11 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 #home-jumbo .jb-tab { position: relative; flex: none; min-height: 44px; padding: 0 11px; border: 0; border-radius: 8px 8px 0 0; background: none; color: var(--jb-mid); font: 700 14px/1 Nunito, system-ui, sans-serif; white-space: nowrap; }
 #home-jumbo .jb-tab:hover { color: var(--jb-text); }
 #home-jumbo .jb-tab[aria-selected="true"] { color: var(--jb-amber); background: rgba(255, 197, 77, 0.09); }
-.jb-timer { position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 2px; background: transparent; transform-origin: left center; }
+.jb-timer { position: absolute; left: 8px; right: 8px; bottom: 0; z-index: 1; height: 3px; border-radius: 2px; background: transparent; transform-origin: left center; }
 .jb-tab[aria-selected="true"] .jb-timer { background: var(--jb-amber); box-shadow: 0 0 8px rgba(255, 197, 77, 0.7); }
+/* The selected tab's underline always spans its label (a dim amber rail, its own box, so fonts
+   loading or the tab row scrolling never shorten it); the rotation clock (.jb-timer) fills it. */
+#home-jumbo .jb-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px; border-radius: 2px; background: rgba(255, 197, 77, 0.45); }
 #home-jumbo .jb-tab:focus-visible, #home-jumbo .jb-pause:focus-visible, #home-jumbo a:focus-visible { outline: 2px solid var(--jb-cyan); outline-offset: 2px; }
 #home-jumbo .jb-tab:focus-visible { outline-offset: -3px; }
 .jb-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -6536,7 +6550,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
    that hides more tabs, by mask only). The side pull tabs fade when the page is still
    (sideTabsFade.js), so the panel keeps the usual 18px phone padding. */
 @media (max-width: 719px) {
-  .jb { max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); border-radius: 0; box-shadow: 0 -1px 0 #2a3140, 0 1px 0 #2a3140; }
+  .jb { max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); margin-bottom: 22px; border-radius: 0; box-shadow: 0 -1px 0 #2a3140, 0 1px 0 #2a3140; }
   .jb-head { padding: 6px 12px 0 18px; }
   .jb-tabs { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 8px 0; }
   .jb-tabs::-webkit-scrollbar { display: none; }

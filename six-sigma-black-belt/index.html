@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -715,6 +716,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Six Sigma Black Belt</nav>
       <h1>Six Sigma Black Belt (CSSBB) Practice Test and Practice Exam Questions</h1>
@@ -739,7 +741,7 @@
       
       <h2 id="sample-questions">CSSBB Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/organization-wide-planning-and-deployment/9">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/organization-wide-planning-and-deployment/9" data-key="0">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/organization-wide-planning-and-deployment/">1.0 Organization-Wide Planning and Deployment</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A claims system has four steps in sequence with these weekly capacities: intake 500, validation 400, adjudication 450, and payment 300. The team can fund one change. Which change raises the weekly capacity of the whole system by the most?</p>
         
@@ -749,7 +751,7 @@
           <p>Payment limits the system at 300, and raising it to 380 makes the system limit min(500, 400, 450, 380) = 380.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/organizational-process-management-and-measures/74">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/organizational-process-management-and-measures/74" data-key="1">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/organizational-process-management-and-measures/">2.0 Organizational Process Management and Measures</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A chemical plant starts a project to cut emissions from a drying step. The team has already listed customers, suppliers, and employees. Which other stakeholders should the team add, and why?</p>
         
@@ -759,7 +761,7 @@
           <p>Both groups are affected by emissions or control them, so they belong on the stakeholder list.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/team-management/146">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/team-management/146" data-key="2">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/team-management/">3.0 Team Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A course on control charts needs a learning objective that can be measured. The Black Belt drafts four options. Which objective is best written?</p>
         
@@ -769,7 +771,7 @@
           <p>It names who will do what, and the result can be observed and measured.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/define/192">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/define/192" data-key="3">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/define/">4.0 Define</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A network has these tasks: A (4 days, first), B (6 days, after A), C (3 days, after A), D (5 days, after B), E (7 days, after C), and F (2 days, after both D and E). The team can shorten task B by 3 days. By how many days does the project finish earlier?</p>
         
@@ -779,7 +781,7 @@
           <p>A-B-D-F = 17 days and A-C-E-F = 16 days, and with B cut by 3 the first path is 14, so the project is 16.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/measure/312">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/measure/312" data-key="0">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/measure/">5.0 Measure</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A claims process has a total lead time of 240 minutes, and only 12 minutes of that time add value for the customer. Process cycle efficiency equals value-added time divided by lead time. What is the efficiency?</p>
         
@@ -789,7 +791,7 @@
           <p>PCE = 12 / 240 = 0.05, which shows that most of the lead time is waiting.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/analyze/398">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/analyze/398" data-key="2">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/analyze/">6.0 Analyze</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A risk matrix scores probability from 1 to 5 and impact from 1 to 5, and the risk score is their product. A risk has a probability of 4 and an impact of 5, and a score of 15 or more is called high. How should the risk be rated?</p>
         
@@ -799,7 +801,7 @@
           <p>Score = 4 times 5 = 20, which is at least 15.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/improve/485">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/improve/485" data-key="3">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/improve/">7.0 Improve</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Demand is 120 parts a day, replenishment takes 0.5 day, a safety factor of 10 percent is added, and a container holds 20 parts. The number of kanban cards is demand times lead time times (1 + safety factor), divided by the container size. How many cards are needed?</p>
         
@@ -809,7 +811,7 @@
           <p>The calculation gives 66 parts, or 3.3 containers, and a whole number of cards is needed.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/control/529">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/control/529" data-key="1">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/control/">8.0 Control</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A call center audits a different number of calls each day, between 80 and 150, and records how many calls did not meet the standard. Which chart is the best choice?</p>
         
@@ -819,7 +821,7 @@
           <p>A p chart plots the proportion defective and allows the sample size to change.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="six-sigma-black-belt/design-for-six-sigma/594">
+      <div class="seo-cq" data-qb-q="six-sigma-black-belt/design-for-six-sigma/594" data-key="1">
         <p class="seo-cq-dom"><a href="/six-sigma-black-belt/design-for-six-sigma/">9.0 Design for Six Sigma Framework and Methodologies</a></p>
         <p class="seo-cq-text"><strong>9.</strong> A designer lists ambient temperature, user handling, and component aging as sources of variation that cannot be controlled during use. How are these classified in robust design?</p>
         
@@ -949,7 +951,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CSSBB</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-05">Last updated: December 5, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

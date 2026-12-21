@@ -30,5 +30,15 @@ export const certFull = {
       "label": "Guías de estudio del examen de motocicleta de California en español en Amazon",
       "url": "https://www.amazon.com/s?k=examen+motocicleta+california+en+espanol&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Opción múltiple, basado en el Manual del motociclista de California",
+    "passing": "80% de respuestas correctas",
+    "cost": "$46 de tarifa de solicitud para una licencia Clase M1/M2 original o para agregar una licencia de motociclista a una licencia Clase C (no reembolsable; la solicitud y la tarifa son válidas por 12 meses)",
+    "delivery": "Examen teórico de opción múltiple en una oficina del DMV, más un examen de la vista; después, el examen de manejo de motocicleta o el certificado DL 389 del curso CMSP",
+    "validity": "La solicitud y la tarifa son válidas por 12 meses; el certificado DL 389 sirve para exentar el examen de manejo durante 12 meses desde su emisión",
+    "prerequisites": "Por lo menos 15 ½ años; de 15 ½ a 17 ½ años, certificados de educación vial y entrenamiento de manejo; menores de 21 años, curso de entrenamiento CMSP (certificado DL 389) y permiso de instrucción por lo menos 6 meses; menores de 18 años, firma de uno de los padres o tutor legal; de 21 años o más, no se necesita permiso y el curso CMSP es opcional",
+    "retake": "Tres intentos por solicitud; si reprueba el mismo examen tres veces, la solicitud deja de ser válida y debe volver a solicitar",
+    "source": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/motorcycle-license/"
+  }
 };

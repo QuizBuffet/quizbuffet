@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01/"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-machine-learning-engineer-associate-mla-c01/",
+  "exam": {
+    "questions": 65,
+    "minutes": 130,
+    "passing": "720 of 1000",
+    "cost": "$150",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; hands-on experience building/deploying ML on AWS recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/"
+  }
 };

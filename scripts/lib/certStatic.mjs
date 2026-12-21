@@ -77,7 +77,7 @@ export function certSamplesHtml({ cert, samples, T, N, esc }) {
     const letter = q.correct.toUpperCase();
     const choices = q.answers.map(a => `<li>${a.id.toUpperCase()}. ${esc(a.text)}</li>`).join('');
     const label = esc(domain.number ? `${domain.number} ${domain.name}` : domain.name);
-    return `<div class="seo-cq" data-qb-q="${cert.slug}/${domain.slug}/${q.id}">
+    return `<div class="seo-cq" data-qb-q="${cert.slug}/${domain.slug}/${q.id}" data-key="${q.answers.findIndex(a => a.id === q.correct)}">
         <p class="seo-cq-dom"><a href="/${cert.slug}/${domain.slug}/">${label}</a></p>
         <p class="seo-cq-text"><strong>${N(n + 1)}.</strong> ${esc(q.text)}</p>
         ${q.code ? `<pre class="seo-cq-code">${esc(q.code)}</pre>` : ''}

@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -632,6 +633,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified CloudOps Engineer Associate</nav>
       <h1>AWS CloudOps Engineer Associate Practice Test and Practice Exam Questions (<span translate="no">SOA-C03</span>)</h1>
@@ -656,7 +658,7 @@
       
       <h2 id="sample-questions">SOA-C03 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/32">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/32" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/">1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A manager needs a dashboard that explains runbook links and shows live metrics. Which combination is appropriate?</p>
         
@@ -666,7 +668,7 @@
           <p>CloudWatch dashboards is best addressed by Text widgets for runbook context and metric widgets for live CloudWatch data, because it matches the operational requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/64">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/64" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/">1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</a></p>
         <p class="seo-cq-text"><strong>2.</strong> An EC2 fleet is consistently underutilized, and tags identify the application owner. Which tool helps recommend better instance sizes?</p>
         
@@ -676,7 +678,7 @@
           <p>compute performance optimization is best addressed by AWS Compute Optimizer, because it matches the operational requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A company wants DNS failover based on the health of an ALB endpoint. Which Route 53 configuration is suitable?</p>
         
@@ -686,7 +688,7 @@
           <p>ELB and Route 53 health checks is best addressed by An alias record with Evaluate Target Health or an associated health check, depending on the routing design, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>4.</strong> An ElastiCache cluster is experiencing node memory pressure and evictions. What should be considered?</p>
         
@@ -696,7 +698,7 @@
           <p>caching for dynamic scalability is best addressed by Scale the cache nodes, adjust TTLs, or review the eviction policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/295">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/295" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A CloudOps engineer wants Terraform to manage AWS resources using least privilege. What should be created?</p>
         
@@ -706,7 +708,7 @@
           <p>third-party deployment automation tools is best addressed by An IAM role or credentials with only the permissions required for the managed resources, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/320">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/320" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A CloudTrail event for security group changes should trigger a Systems Manager Automation runbook. What should be created?</p>
         
@@ -716,7 +718,7 @@
           <p>event-driven automation is best addressed by An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/349">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/349" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/security-and-compliance/">4.0 Security and Compliance</a></p>
         <p class="seo-cq-text"><strong>7.</strong> An organization wants to deny use of unapproved services in a child account even if an administrator in that account allows them. What should be configured?</p>
         
@@ -726,7 +728,7 @@
           <p>A service control policy is the standard AWS answer. It addresses Secure multi-account strategies cleanly here.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/452">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/452" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/networking-and-content-delivery/">5.0 Networking and Content Delivery</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A team wants to split 10% of DNS responses to a new endpoint for testing. Which routing policy should be used?</p>
         
@@ -935,7 +937,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

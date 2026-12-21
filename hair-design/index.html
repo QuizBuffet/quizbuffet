@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -599,6 +600,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Hair Designer License</nav>
       <h1>Hair Designer License Practice Test and Practice Exam Questions</h1>
@@ -618,7 +620,7 @@
       
       <h2 id="sample-questions">Hair Designer Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/20">
+      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/20" data-key="0">
         <p class="seo-cq-dom"><a href="/hair-design/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A new assistant drops used combs straight into the disinfectant jar with hair and product still on them. The salon manager stops her and explains that a step was skipped. Why must implements be cleaned before they are disinfected?</p>
         
@@ -628,7 +630,7 @@
           <p>Disinfectant must touch the surface, and hair and product block contact and contaminate the solution.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/100">
+      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/100" data-key="2">
         <p class="seo-cq-dom"><a href="/hair-design/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A student is labeling a diagram of the hair root. One small cone-shaped structure at the base of the follicle contains the blood and nerve supply that feeds the growing hair. What is this structure called?</p>
         
@@ -638,7 +640,7 @@
           <p>The dermal papilla fits into the bulb and carries the blood and nerve supply needed for growth.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/36">
+      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/36" data-key="2">
         <p class="seo-cq-dom"><a href="/hair-design/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>3.</strong> While trimming around the ear, a stylist&#39;s shears nick the client&#39;s skin and a drop of blood appears. What should the stylist do first?</p>
         
@@ -648,7 +650,7 @@
           <p>The service stops at once and gloves go on so the stylist has a barrier before handling the injury.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/4">
+      <div class="seo-cq" data-qb-q="hair-design/scientific-concepts/4" data-key="3">
         <p class="seo-cq-dom"><a href="/hair-design/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>4.</strong> During a consultation a stylist finds tiny eggs glued to hair shafts close to the scalp and small moving insects behind the ears. The client complains of constant itching. Which type of organism is responsible, and how should the service proceed?</p>
         
@@ -658,7 +660,7 @@
           <p>Head lice are parasites that spread by contact, so the service is declined and the client is referred.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/278">
+      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/278" data-key="2">
         <p class="seo-cq-dom"><a href="/hair-design/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>5.</strong> After processing, a stylist rinses the waving lotion briefly and skips towel blotting because the client is in a hurry. She applies the neutralizer to dripping rods. What problem is most likely?</p>
         
@@ -668,7 +670,7 @@
           <p>Thorough rinsing and blotting remove lotion and water, since water left on the rods dilutes the neutralizer and weakens the result.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/283">
+      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/283" data-key="0">
         <p class="seo-cq-dom"><a href="/hair-design/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>6.</strong> In a permanent wave, what mainly determines the size of the finished curl?</p>
         
@@ -678,7 +680,7 @@
           <p>The hair takes the shape of the tool, so a small rod gives a small, tight curl and a large rod gives a wide wave.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/163">
+      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/163" data-key="1">
         <p class="seo-cq-dom"><a href="/hair-design/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>7.</strong> After months of long cutting days, a stylist feels numbness and tingling in her thumb and first fingers. She tends to grip her shears tightly and cut with her wrist bent. Which change targets this repetitive-motion problem?</p>
         
@@ -688,7 +690,7 @@
           <p>A neutral wrist, a relaxed grip and regular breaks reduce pressure on the nerves of the wrist.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/174">
+      <div class="seo-cq" data-qb-q="hair-design/hair-care-and-services/174" data-key="2">
         <p class="seo-cq-dom"><a href="/hair-design/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>8.</strong> What is the function of the concentrator nozzle on a blow dryer?</p>
         
@@ -750,7 +752,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Hair Designer</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

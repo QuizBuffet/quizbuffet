@@ -23,5 +23,16 @@ export const certFull = {
       "label": "PSI Exams: FAA Knowledge Testing",
       "url": "https://faa.psiexams.com/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": 60,
+    "minutes": 150,
+    "passing": "70%",
+    "cost": "Knowledge test fee set by PSI; practical test fee set by the examiner",
+    "delivery": "Knowledge test at a PSI testing center; practical test (oral and flight) with a Designated Pilot Examiner or FAA inspector",
+    "validity": "Certificate does not expire; a flight review every 24 calendar months keeps you current, and a passed knowledge test is good for 24 calendar months toward the practical test",
+    "prerequisites": "Age 15 to take the knowledge test with an instructor endorsement (or a home-study course); age 17, read, speak, write, and understand English, a medical certificate or BasicMed, and at least 40 hours of flight time for the certificate",
+    "retake": "Retest after an endorsement from an authorized instructor who gave you additional training in the failed areas",
+    "source": "https://www.faa.gov/training_testing/testing/acs"
+  }
 };

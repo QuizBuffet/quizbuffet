@@ -18,5 +18,15 @@ export const certFull = {
       "label": "AAMVA Model CDL Manual",
       "url": "https://www.aamva.org/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "General knowledge 50 + Air Brakes 25 + Combination Vehicles 20 (state-dependent)",
+    "passing": "80% per section (most states)",
+    "cost": "Varies by state DMV",
+    "delivery": "State DMV or approved testing location",
+    "validity": "Set by state (CLP valid up to 1 year; CDL renews with license)",
+    "prerequisites": "Valid driver's license; DOT medical certification",
+    "retake": "Set by state DMV",
+    "source": "https://www.fmcsa.dot.gov/registration/commercial-drivers-license"
+  }
 };

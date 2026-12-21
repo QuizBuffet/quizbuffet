@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/ultimate-aws-certified-security-specialty/"
+  "udemyCourseUrl": "https://www.udemy.com/course/ultimate-aws-certified-security-specialty/",
+  "exam": {
+    "questions": "65 (50 scored + 15 unscored)",
+    "minutes": 170,
+    "passing": "750 of 1000",
+    "cost": "$300",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; 5 years general IT security + 2 years securing AWS workloads recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-security-specialty/"
+  }
 };

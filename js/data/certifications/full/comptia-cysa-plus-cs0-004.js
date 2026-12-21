@@ -36,5 +36,16 @@ export const certFull = {
       "label": "CertMaster Learn",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Up to 85 (multiple-choice and performance-based)",
+    "minutes": 165,
+    "passing": "750 of 900",
+    "cost": "$439 (US retail)",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; about 4 years of hands-on experience as a SOC analyst (level 2) or vulnerability analyst recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/v4/"
+  }
 };

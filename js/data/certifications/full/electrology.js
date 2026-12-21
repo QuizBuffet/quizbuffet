@@ -14,5 +14,11 @@ export const certFull = {
       "label": "Shop Electrology Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+electrology+and+hair+removal&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "85 (75 weighted)",
+    "minutes": 90,
+    "delivery": "Your state board or its examination provider, plus a separate practical exam where required",
+    "source": "https://www.nictesting.org/"
+  }
 };

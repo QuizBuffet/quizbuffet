@@ -8,5 +8,15 @@ export const certFull = {
       "label": "Shop MOS Excel Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=mos+excel+study+guide&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "minutes": 50,
+    "passing": "700 of 1000 (scaled)",
+    "cost": "$104 per exam voucher, $120 with a retake (Certiport US store; testing centers may add a proctoring fee)",
+    "delivery": "Certiport, performance-based tasks in Excel",
+    "validity": "60-month renewal frequency, per Microsoft Learn",
+    "prerequisites": "None; about 150 hours of Excel experience recommended",
+    "retake": "24 hours after a first failed attempt; longer waits after later attempts",
+    "source": "https://learn.microsoft.com/en-us/credentials/exams/mo-210/"
+  }
 };

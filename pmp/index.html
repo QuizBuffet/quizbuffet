@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -616,6 +617,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Project Management Professional (PMP)</nav>
       <h1>Project Management Professional (PMP) Practice Test and Practice Exam Questions</h1>
@@ -639,7 +641,7 @@
       <p class="cert-book"><a href="/pmp/how-to-book/">How to book the PMP exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">PMP Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="pmp/people/74">
+      <div class="seo-cq" data-qb-q="pmp/people/74" data-key="2">
         <p class="seo-cq-dom"><a href="/pmp/people/">1.0 People</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A market event leads a customer to request delivery earlier than planned on a predictive project. The project manager has analyzed the schedule. What should the project manager do?</p>
         
@@ -649,7 +651,7 @@
           <p>Presenting options with their effects lets the customer choose, and change control keeps the baseline in order.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/people/63">
+      <div class="seo-cq" data-qb-q="pmp/people/63" data-key="0">
         <p class="seo-cq-dom"><a href="/pmp/people/">1.0 People</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A customer expects the project&#39;s solution to meet environmental criteria that are not in the contract, and the supplier says they are not required. What should the project manager do?</p>
         
@@ -659,7 +661,7 @@
           <p>Facilitated clarification brings the expectation into the open, and change control handles any scope effect.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/people/82">
+      <div class="seo-cq" data-qb-q="pmp/people/82" data-key="3">
         <p class="seo-cq-dom"><a href="/pmp/people/">1.0 People</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A team uses an AI assistant to summarize meeting notes into the project knowledge base. A review finds several summaries contain errors. What should the project manager do?</p>
         
@@ -669,7 +671,7 @@
           <p>Human review and clear ownership keep AI-assisted knowledge accurate and trustworthy.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/process/386">
+      <div class="seo-cq" data-qb-q="pmp/process/386" data-key="0">
         <p class="seo-cq-dom"><a href="/pmp/process/">2.0 Process</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A project manager wants to show the team when each activity starts and finishes and how the activities overlap along a calendar. Which tool BEST does this?</p>
         
@@ -679,7 +681,7 @@
           <p>A Gantt chart displays activity durations and overlaps on a calendar.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/process/430">
+      <div class="seo-cq" data-qb-q="pmp/process/430" data-key="0">
         <p class="seo-cq-dom"><a href="/pmp/process/">2.0 Process</a></p>
         <p class="seo-cq-text"><strong>5.</strong> At closure, the project manager must make sure that the financial records of a predictive project are complete. Which action belongs in this step?</p>
         
@@ -689,7 +691,7 @@
           <p>Financial closure means reconciling the final costs and closing the accounts.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/process/299">
+      <div class="seo-cq" data-qb-q="pmp/process/299" data-key="1">
         <p class="seo-cq-dom"><a href="/pmp/process/">2.0 Process</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A project manager must buy an analytics service but does not yet know what solutions the market offers or how they are priced. Which procurement document should they issue first?</p>
         
@@ -699,7 +701,7 @@
           <p>An RFI gathers information from vendors when the buyer&#39;s needs and the market are not yet clear.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/business-environment/592">
+      <div class="seo-cq" data-qb-q="pmp/business-environment/592" data-key="1">
         <p class="seo-cq-dom"><a href="/pmp/business-environment/">3.0 Business Environment</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A government consultation on a data rule closes next month, and the outcome could require changes to the project&#39;s database design. The design work starts in two months. What should the project manager do?</p>
         
@@ -709,7 +711,7 @@
           <p>Scenarios and monitoring let the decision be made on the best information at the right time.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="pmp/business-environment/513">
+      <div class="seo-cq" data-qb-q="pmp/business-environment/513" data-key="0">
         <p class="seo-cq-dom"><a href="/pmp/business-environment/">3.0 Business Environment</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A project manager scores issues by impact times urgency, each on a scale of 1 to 5. Issue A has impact 4 and urgency 2, Issue B has impact 3 and urgency 4, and Issue C has impact 5 and urgency 1. Which issue should be handled first?</p>
         
@@ -796,7 +798,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">PMP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

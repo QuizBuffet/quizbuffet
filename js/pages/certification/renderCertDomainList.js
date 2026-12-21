@@ -1,8 +1,10 @@
-// Dashboard-style domain cards: number badge, progress bar (real %), state-driven CTA.
+// "Exam domains" on the cert page: the section heading (#domains-label) and one card per domain
+// with its number, exam weight, name, progress bar (real %), question count and a state-driven CTA.
 import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { domainCount } from '../../loader/domainCount.js';
 import { t } from '../../i18n/t.js';
 import { fmtPct } from '../../i18n/fmtPct.js';
+import { cpHeadHtml } from './cpHeadHtml.js';
 
 function cardState(prog, attempted) {
   if (prog.completed) return { tone: 'done',  cta: t('cert.cardReview') };
@@ -13,6 +15,9 @@ function cardState(prog, attempted) {
 export function renderCertDomainList(cert) {
   const el = document.getElementById('domain-list');
   if (!el) return;
+  const head = document.getElementById('domains-head');
+  // bankWeights: the weights are our bank's share, so the note leaves the exam weight out.
+  if (head) head.innerHTML = cpHeadHtml(t('cert.domainsTitle'), 'domains-label', `<p>${t(cert.bankWeights ? 'cert.domainsNoteBank' : 'cert.domainsNote')}</p>`);
 
   el.innerHTML = cert.domains.map((d, i) => {
     const key = `${cert.slug}--${d.slug}`;
@@ -26,14 +31,16 @@ export function renderCertDomainList(cert) {
       <a href="${url}" class="dcard dcard-${tone}" data-domain-key="${key}">
         <div class="dcard-head">
           <span class="dcard-num">${num}</span>
-          ${cert.bankWeights ? '' : `<span class="dcard-weight">${t('common.weightOfExam', { pct: fmtPct(d.weight) })}</span>`}
+          ${cert.bankWeights ? '' : `<span class="dcard-weight" title="${t('common.weightOfExam', { pct: fmtPct(d.weight) })}">${fmtPct(d.weight)}</span>`}
         </div>
         <div class="dcard-title">${d.name}</div>
         <div class="dcard-progress" aria-hidden="true">
           <div class="dcard-bar"><div class="dcard-bar-fill" data-fill-key="${key}" style="width:0%"></div></div>
-          <div class="dcard-meta" data-meta-key="${key}">${prog.completed ? t('cert.cardCompleted') : (attempted ? t('cert.cardCorrectSoFar', { count: prog.correct.length }) : t('cert.cardNotStarted'))}</div>
         </div>
-        <div class="dcard-cta">${cta}</div>
+        <div class="dcard-foot">
+          <span class="dcard-meta" data-meta-key="${key}">${prog.completed ? t('cert.cardCompleted') : (attempted ? t('cert.cardCorrectSoFar', { count: prog.correct.length }) : t('cert.cardNotStarted'))}</span>
+          <span class="dcard-cta">${cta}</span>
+        </div>
       </a>`;
   }).join('');
 

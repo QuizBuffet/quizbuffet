@@ -8,5 +8,14 @@ export const certFull = {
       "label": "Shop Waxing and Hair Removal Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+hair+removal+techniques&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "70 (60 weighted)",
+    "passing": "Set by state board (typically 70-75%)",
+    "delivery": "PSI or state-designated testing vendor, plus a separate practical where required",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "Set by state board; usually a state-approved hair removal or waxing course",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

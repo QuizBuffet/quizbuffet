@@ -14,5 +14,11 @@ export const certFull = {
       "label": "Shop Milady Standard Barbering Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+barbering&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 weighted)",
+    "minutes": 90,
+    "delivery": "Proctored Theory exam; NIC also publishes a hands-on Practical (9 core sections) and a 60-item, 120-minute Written Practical, so check which your state requires",
+    "source": "https://nictesting.org/examination-information/"
+  }
 };

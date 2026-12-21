@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -624,6 +625,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Office Specialist: Excel Associate</nav>
       <h1>MOS Excel Associate Practice Test and Practice Exam Questions (<span translate="no">MO-210</span>)</h1>
@@ -647,7 +649,7 @@
       
       <h2 id="sample-questions">MO-210 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/12">
+      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/12" data-key="2">
         <p class="seo-cq-dom"><a href="/mos-excel/worksheets-and-workbooks/">1.0 Manage Worksheets and Workbooks</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A legacy report saved as .txt lines up its columns with spaces: the account number always fills characters 1 to 8 and the name fills characters 9 to 30. In the From Text/CSV preview, which Delimiter choice handles this layout?</p>
         
@@ -657,7 +659,7 @@
           <p>Fixed Width splits each line at set character positions, which matches a file whose columns are aligned by position.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/114">
+      <div class="seo-cq" data-qb-q="mos-excel/worksheets-and-workbooks/114" data-key="0">
         <p class="seo-cq-dom"><a href="/mos-excel/worksheets-and-workbooks/">1.0 Manage Worksheets and Workbooks</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Before publishing a report, an editor runs Review &gt; Check Accessibility. The pane lists Missing alternative text for a chart. What fixes this issue?</p>
         
@@ -667,7 +669,7 @@
           <p>Alternative text describes the chart for people who use screen readers, which clears the Missing alternative text error.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/184">
+      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/184" data-key="2">
         <p class="seo-cq-dom"><a href="/mos-excel/data-cells-and-ranges/">2.0 Manage Data Cells and Ranges</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A cell shows 3/14/2025. A manager wants it to read Friday, March 14, 2025 instead, without retyping it. Which number format does this?</p>
         
@@ -677,7 +679,7 @@
           <p>Long Date shows the full day name, month name, day, and year.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/160">
+      <div class="seo-cq" data-qb-q="mos-excel/data-cells-and-ranges/160" data-key="0">
         <p class="seo-cq-dom"><a href="/mos-excel/data-cells-and-ranges/">2.0 Manage Data Cells and Ranges</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Cell B12 contains =SUM(B2:B10). A user inserts a new row by right-clicking the row 5 heading and choosing Insert. What does the formula in B13 now read?</p>
         
@@ -687,7 +689,7 @@
           <p>Inserting a row inside a referenced range expands the reference, and the formula itself moves down one row.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/tables-and-table-data/300">
+      <div class="seo-cq" data-qb-q="mos-excel/tables-and-table-data/300" data-key="1">
         <p class="seo-cq-dom"><a href="/mos-excel/tables-and-table-data/">3.0 Manage Tables and Table Data</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A table should shade alternating columns and also emphasize its final column, which holds totals. Which two Table Style Options should be checked?</p>
         
@@ -697,7 +699,7 @@
           <p>Banded Columns shades alternating columns, and Last Column applies special formatting to the final column.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/351">
+      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/351" data-key="1">
         <p class="seo-cq-dom"><a href="/mos-excel/formulas-and-functions/">4.0 Perform Operations by using Formulas and Functions</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A rate table has amounts in A3:A20 and rates in B2:H2. A single formula in B3 must be copied across and down to fill B3:H20, multiplying each amount by its rate. Which formula works?</p>
         
@@ -707,7 +709,7 @@
           <p>Fixing column A and row 2 lets the amount stay in column A and the rate stay in row 2 as the formula is copied.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/354">
+      <div class="seo-cq" data-qb-q="mos-excel/formulas-and-functions/354" data-key="3">
         <p class="seo-cq-dom"><a href="/mos-excel/formulas-and-functions/">4.0 Perform Operations by using Formulas and Functions</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Cells B2:B5 hold 10, 20, 30, and 40. What does =SUM(B2:B5) return?</p>
         
@@ -717,7 +719,7 @@
           <p>SUM adds every number in the range: 10 + 20 + 30 + 40 = 100.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="mos-excel/charts/444">
+      <div class="seo-cq" data-qb-q="mos-excel/charts/444" data-key="2">
         <p class="seo-cq-dom"><a href="/mos-excel/charts/">5.0 Manage Charts</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A user clicks a chart and wants the quickest way to turn data labels on with a checkbox. Which button beside the chart offers this?</p>
         
@@ -786,7 +788,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

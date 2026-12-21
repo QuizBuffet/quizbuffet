@@ -37,23 +37,21 @@ const SHELLS = () => ({
       <div id="cert-list"></div>
     </main>`,
 
+  // Cert page layout (owner blueprint 2026-12-21, see "Cert page layout" in CLAUDE.md). Section
+  // numbers are a CSS counter on .cp-num; each block draws its own heading.
   cert: `
-    <main class="container container-wide">
+    <main class="container container-wide cp">
       <div id="cert-header"></div>
+      <div id="cert-previews"></div>
       <div id="progress-summary"></div>
-      <h2 class="section-title" id="domains-label">${t('shell.examDomains')}</h2>
-      <div id="domain-list"></div>
+      <div id="cert-about"></div>
+      <section class="cp-sec" id="cert-domains"><div id="domains-head"></div><div id="domain-list"></div></section>
       <div id="cert-samples"></div>
-      <div id="cert-what-you-learn"></div>
       <div id="salary-panel"></div>
-      <div id="acronym-drill"></div>
-      <div id="acronym-list"></div>
-      <div id="service-drill"></div>
-      <div id="service-list"></div>
-      <div id="cert-faq"></div>
-      <div id="affiliates"></div>
+      <section class="cp-sec cp-match"><div id="acronym-drill"></div><div id="acronym-list"></div></section>
+      <section class="cp-sec cp-match"><div id="service-drill"></div><div id="service-list"></div></section>
+      <div class="cp-faq-row"><div id="cert-faq"></div><div id="affiliates"></div></div>
       <div id="cert-related"></div>
-      <div id="cert-share"></div>
       <div id="cert-embed"></div>
     </main>`,
 

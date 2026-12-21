@@ -8,5 +8,10 @@ export const certFull = {
       "label": "Shop Beginner Software Development Books on Amazon",
       "url": "https://www.amazon.com/s?k=software+development+fundamentals+book&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "cost": "$133 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)",
+    "delivery": "Certiport Authorized Testing Center, in person or remotely proctored",
+    "source": "https://store.certiport.com/it-specialist-exam-voucher-retake/p/12007233"
+  }
 };

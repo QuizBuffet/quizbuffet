@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -716,6 +717,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navegación principal"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Ruta de navegación"><a href="/">Inicio</a> &rsaquo; Examen de motocicleta del DMV de California (en español)</nav>
       <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="Estados Unidos" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">Examen teórico de motocicleta del DMV de California en español: práctica gratis para la licencia Clase M1</h1>
@@ -739,7 +741,7 @@
       
       <h2 id="sample-questions">Preguntas de muestra del examen CA DMV M1</h2>
       <p>Pruebe 9 preguntas tomadas de las distintas secciones del examen. Elija su respuesta y luego abra Ver respuesta para comprobarla.</p>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/vehiculos-de-dos-ruedas-y-licencias/81">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/vehiculos-de-dos-ruedas-y-licencias/81" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/vehiculos-de-dos-ruedas-y-licencias/">1.0 Vehículos de dos ruedas y licencias</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Usted tiene solo licencia Clase C. Quiere alquilar un día una bicicleta motorizada, manejar una motocicleta de tres ruedas y probar la motocicleta de dos ruedas de su primo. ¿Qué puede manejar sin otra licencia?</p>
         
@@ -749,7 +751,7 @@
           <p>Correcto. La Clase C permite una motocicleta de tres ruedas, y cualquier licencia permite una bicicleta motorizada de alquiler por 48 horas o menos; la de dos ruedas requiere Clase M1.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/equipo-protector-y-la-motocicleta/136">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/equipo-protector-y-la-motocicleta/136" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/equipo-protector-y-la-motocicleta/">2.0 Equipo protector y la motocicleta</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Usted duda entre comprar unos visores o una careta de plástico a prueba de impactos. ¿Cuál es la diferencia principal según el manual?</p>
         
@@ -759,7 +761,7 @@
           <p>Correcto. A diferencia de los visores, que solo protegen los ojos, una careta protege la cara cuando está cerrada y asegurada.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/control-basico-de-la-motocicleta/293">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/control-basico-de-la-motocicleta/293" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/control-basico-de-la-motocicleta/">3.0 Control básico de la motocicleta</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Usted va inclinado en una curva de una carretera mojada y aparece un obstáculo lejos adelante. ¿Qué respeta mejor las advertencias del manual sobre frenar en curvas y en superficies resbaladizas?</p>
         
@@ -769,7 +771,7 @@
           <p>Correcto: al ir inclinado queda menos tracción para frenar, y en carreteras resbaladizas debe apretar ligeramente la palanca con precaución.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/ubicacion-en-el-carril-y-distancia/329">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/ubicacion-en-el-carril-y-distancia/329" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/ubicacion-en-el-carril-y-distancia/">4.0 Ubicación en el carril y distancia</a></p>
         <p class="seo-cq-text"><strong>4.</strong> En un letrero de la autopista ve las letras HOV sobre un carril. ¿Qué tipo de carril indican?</p>
         
@@ -779,7 +781,7 @@
           <p>Correcto. HOV es el carril para vehículos con un mínimo de dos o tres pasajeros, también llamado carril de transporte colectivo (carpool).</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/estrategia-ver-intersecciones-y-visibilidad/461">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/estrategia-ver-intersecciones-y-visibilidad/461" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/estrategia-ver-intersecciones-y-visibilidad/">5.0 Estrategia VER, intersecciones y visibilidad</a></p>
         <p class="seo-cq-text"><strong>5.</strong> ¿Qué distancia de seguimiento recomienda el manual cuando maneja de noche?</p>
         
@@ -789,7 +791,7 @@
           <p>Correcto. El manual pide dejar una distancia de seguimiento de tres segundos o más de noche, y más distancia al rebasar o al permitir que lo rebasen.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/evitar-choques-y-superficies-peligrosas/541">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/evitar-choques-y-superficies-peligrosas/541" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/evitar-choques-y-superficies-peligrosas/">6.0 Evitar choques y superficies peligrosas</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Un auto se detiene de golpe adelante y usted debe parar repentinamente en línea recta. ¿Cómo usa los frenos?</p>
         
@@ -799,7 +801,7 @@
           <p>Correcto. Para detenerse repentinamente aplique ambos frenos a la vez, apretando la palanca delantera con firmeza y presión continua.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/problemas-mecanicos-y-emergencias/615">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/problemas-mecanicos-y-emergencias/615" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/problemas-mecanicos-y-emergencias/">7.0 Problemas mecánicos y emergencias</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Si sospecha que una llanta de repente perdió aire, ¿cuándo debe revisarla según el manual?</p>
         
@@ -809,7 +811,7 @@
           <p>Correcto. El manual dice que reaccione de inmediato, deje de manejar y revise las llantas lo más pronto posible.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/pasajeros-carga-y-caravanas/638">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/pasajeros-carga-y-caravanas/638" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/pasajeros-carga-y-caravanas/">8.0 Pasajeros, carga y caravanas</a></p>
         <p class="seo-cq-text"><strong>8.</strong> En una caravana de cuatro motociclistas en formación escalonada, ¿dónde va el tercero?</p>
         
@@ -819,7 +821,7 @@
           <p>Correcto. El tercer motociclista se ubica a la izquierda, a dos segundos detrás del primer motociclista.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/alcohol-fatiga-seguro-y-leyes/775">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test-es/alcohol-fatiga-seguro-y-leyes/775" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test-es/alcohol-fatiga-seguro-y-leyes/">9.0 Alcohol, fatiga, seguro y leyes</a></p>
         <p class="seo-cq-text"><strong>9.</strong> ¿Qué agencia representa la sigla USFS en el manual del motociclista?</p>
         
@@ -1067,7 +1069,6 @@
       <p class="cert-trust">Las preguntas se redactan según los objetivos publicados del examen <span translate="no">CA DMV M1</span> y se revisan por exactitud y equilibrio antes de publicarse. <a href="/about/">Cómo QuizBuffet redacta y revisa sus preguntas</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-18">Última actualización: 18 de diciembre de 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

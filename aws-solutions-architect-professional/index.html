@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -620,6 +621,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Solutions Architect Professional</nav>
       <h1>AWS Solutions Architect Professional Practice Test and Practice Exam Questions (<span translate="no">SAP-C02</span>)</h1>
@@ -644,7 +646,7 @@
       
       <h2 id="sample-questions">SAP-C02 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/35">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/35" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A steering committee asks for a recommendation for Region and Availability Zone selection after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
         
@@ -654,7 +656,7 @@
           <p>Region choice affects user experience, legal constraints, and available AWS services.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/25">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/25" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A steering committee asks for a recommendation for multiple VPC connectivity options after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
         
@@ -664,7 +666,7 @@
           <p>Transit Gateway reduces peering sprawl and supports route-table segmentation.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/246">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/246" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A financial services company is building a new risk-analysis platform. The architecture team must choose a new-solution pattern for inbound and outbound network flow controls. Which recommendation best fits a professional-level design?</p>
         
@@ -674,7 +676,7 @@
           <p>Managed security services provide different layers of prevention, detection, and response.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/314">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/314" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A manufacturing company is modernizing a new plant operations platform. The proposed design creates risk around caching buffering and replicas. Which change should be made before production approval?</p>
         
@@ -684,7 +686,7 @@
           <p>Performance design should be driven by observed or predicted workload behavior.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/339">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/339" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A healthcare SaaS provider has passed initial launch and is remediating findings from a Well-Architected review. A post-incident review identifies monitoring and logging solutions as the highest-value improvement area. Which recommendation is most appropriate?</p>
         
@@ -694,7 +696,7 @@
           <p>Automation investment should target recurring operational pain with clear success criteria.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/469">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/469" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A data analytics company is reducing operational toil in a mature AWS environment. A post-incident review identifies usage report analysis for utilization as the highest-value improvement area. Which recommendation is most appropriate?</p>
         
@@ -704,7 +706,7 @@
           <p>Pricing models should match workload predictability and reliability requirements.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/596">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/596" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A SaaS vendor is modernizing a monolithic application into independently deployable services. The team must improve the migration and modernization plan around governance controls for modernization initiatives. What should the solutions architect recommend?</p>
         
@@ -714,7 +716,7 @@
           <p>Modernized systems need operational visibility before teams can safely move faster.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/520">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/520" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A global enterprise is moving several data center applications to AWS after a portfolio review. The target AWS architecture must address hybrid connectivity for migration while reducing migration risk. What is the best recommendation?</p>
         
@@ -949,7 +951,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">SAP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

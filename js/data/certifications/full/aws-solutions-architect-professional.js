@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-solutions-architect-professional/"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-solutions-architect-professional/",
+  "exam": {
+    "questions": "75 (65 scored + 10 unscored)",
+    "minutes": 180,
+    "passing": "750 of 1000",
+    "cost": "$300",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; 2+ years designing AWS solutions recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-solutions-architect-professional/"
+  }
 };

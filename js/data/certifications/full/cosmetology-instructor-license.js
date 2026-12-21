@@ -8,5 +8,15 @@ export const certFull = {
       "label": "Shop Milady Professional Educator on Amazon",
       "url": "https://www.amazon.com/s?k=milady+professional+educator&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "85 (75 weighted)",
+    "minutes": 90,
+    "passing": "Set by state board (typically 70-75%)",
+    "delivery": "PSI or state-designated testing vendor, plus a separate practical where required",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "Set by state board; usually a current cosmetology, barber, esthetics, or nail license plus instructor training hours",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

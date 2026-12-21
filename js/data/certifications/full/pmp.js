@@ -19,5 +19,15 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/complete-pmp/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/complete-pmp/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": "180 (170 scored, 10 pretest)",
+    "minutes": 240,
+    "cost": "$675 for non-members; lower for PMI members (see PMI for the current member fee)",
+    "delivery": "Pearson VUE test center or online proctored (OnVUE); two 10-minute breaks",
+    "validity": "3 years; renew with 60 professional development units (PDUs)",
+    "prerequisites": "Secondary diploma with 60 months leading projects, associate-level with 48, bachelor's with 36, or a GAC-accredited degree with 24, all within the past 10 years, plus 35 hours of project management training (waived for active CAPM holders)",
+    "retake": "Up to 3 attempts within your 1-year eligibility period; after 3 attempts, wait 1 year before reapplying",
+    "source": "https://www.pmi.org/certifications/project-management-pmp"
+  }
 };

@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -648,6 +649,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Chimie-Biologie</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Chimie-Biologie (biochimie) : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
@@ -659,7 +661,7 @@
       
       <h2 id="sample-questions">Exemples de questions de l’examen EXETAT-CB</h2>
       <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-generale-et-minerale/57">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-generale-et-minerale/57" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/chimie-generale-et-minerale/">Chimie générale et minérale</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Quel est le nom du composé Fe2O3, présent dans la rouille ?</p>
         
@@ -669,7 +671,7 @@
           <p>Avec O²⁻, la neutralité impose Fe³⁺ : 2 × (+3) = 3 × (−2).</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-generale-et-minerale/88">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-generale-et-minerale/88" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/chimie-generale-et-minerale/">Chimie générale et minérale</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Quelle est la masse de 0,25 mol de carbonate de calcium CaCO3 ? (M = 100 g/mol)</p>
         
@@ -679,7 +681,7 @@
           <p>m = n × M = 0,25 × 100 = 25 g.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-organique/148">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-organique/148" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/chimie-organique/">Chimie organique</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Quel groupe fonctionnel caractérise les acides carboxyliques ?</p>
         
@@ -689,7 +691,7 @@
           <p>Le groupe carboxyle associe un C=O et un -OH sur le même carbone.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-organique/151">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-organique/151" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/chimie-organique/">Chimie organique</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Quel est le nom de l&#39;ester CH3-COO-CH2-CH3 ?</p>
         
@@ -699,7 +701,7 @@
           <p>La partie acide (CH3-COO-) vient de l&#39;acide éthanoïque ; la partie alcool (-CH2-CH3) est un éthyle.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-des-solutions-et-analyse/266">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/chimie-des-solutions-et-analyse/266" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/chimie-des-solutions-et-analyse/">Chimie des solutions et analyse</a></p>
         <p class="seo-cq-text"><strong>5.</strong> L&#39;hélianthine vire entre pH 3,1 et 4,4. Pour quel titrage convient-elle le mieux ?</p>
         
@@ -709,7 +711,7 @@
           <p>Le pH à l&#39;équivalence est alors acide, dans la zone de virage de l&#39;hélianthine.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/biologie-cellulaire-et-physiologie/307">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/biologie-cellulaire-et-physiologie/307" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/biologie-cellulaire-et-physiologie/">Biologie cellulaire et physiologie</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Quel est le rôle du nucléole, visible dans le noyau ?</p>
         
@@ -719,7 +721,7 @@
           <p>Le nucléole fabrique l&#39;ARN ribosomique et assemble les sous-unités des ribosomes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/genetique-et-evolution/423">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/genetique-et-evolution/423" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/genetique-et-evolution/">Génétique et évolution</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Où se trouve le gène de l&#39;hémophilie ?</p>
         
@@ -729,7 +731,7 @@
           <p>L&#39;hémophilie est une maladie récessive liée au chromosome X.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/ecologie-et-geologie/454">
+      <div class="seo-cq" data-qb-q="exetat-chimie-biologie/ecologie-et-geologie/454" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-chimie-biologie/ecologie-et-geologie/">Écologie et géologie</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Une coulée de lave refroidie est peu à peu colonisée par des lichens, des herbes, des arbustes puis une forêt. Comment appelle-t-on le stade final et stable ?</p>
         
@@ -789,7 +791,6 @@
       <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">EXETAT-CB</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Dernière mise à jour : 15 décembre 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

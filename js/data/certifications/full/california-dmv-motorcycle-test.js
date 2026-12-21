@@ -30,5 +30,15 @@ export const certFull = {
       "label": "California motorcycle test study guides on Amazon",
       "url": "https://www.amazon.com/s?k=california+motorcycle+permit+test+study+guide&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Multiple choice, based on the California Motorcycle Handbook and the California Driver's Handbook",
+    "passing": "80% correct",
+    "cost": "$46 application fee for an original Class M1/M2 license or to add a motorcycle license to a noncommercial Class C license (nonrefundable; the application and fee are valid for 12 months)",
+    "delivery": "Multiple-choice knowledge test at a DMV office, plus a vision exam; then the motorcycle skills test, or a DL 389 from the CMSP training course",
+    "validity": "Application and fee valid for 12 months; a DL 389 can waive the skills test for 12 months from its issue date",
+    "prerequisites": "At least 15 1/2; ages 15 1/2 to 17 1/2 need driver education and driver training certificates (or a Class C license); under 21 must complete the CMSP training course (DL 389) and hold the instruction permit at least 6 months; under 18 needs a parent or guardian signature; 21 and older need no permit and the CMSP course is optional",
+    "retake": "Three attempts per application; if you fail the same test three times, the application is no longer valid and you must reapply",
+    "source": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/motorcycle-license/"
+  }
 };

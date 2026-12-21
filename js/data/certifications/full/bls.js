@@ -9,5 +9,15 @@ export const certFull = {
       "url": "https://www.amazon.com/s?k=aha+bls+provider+manual&tag=0003aa-20"
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/cpr-aed/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/cpr-aed/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": 25,
+    "passing": "84% (21 of 25)",
+    "cost": "Varies by training provider (course + card)",
+    "delivery": "AHA authorized training center or HeartCode blended online + in-person skills check",
+    "validity": "2 years",
+    "prerequisites": "None",
+    "retake": "Set by your training provider; usually an immediate retake after instructor review",
+    "source": "https://cpr.heart.org/en/courses/basic-life-support-course-options"
+  }
 };

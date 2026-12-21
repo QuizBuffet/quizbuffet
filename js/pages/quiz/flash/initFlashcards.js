@@ -19,6 +19,9 @@ import { saveFlashSession } from './saveFlashSession.js';
 import { showFlash } from './showFlash.js';
 import { fitFlash } from './fitFlash.js';
 import { getStarred } from '../../../storage/getStarred.js';
+import { setFlashTop } from './setFlashTop.js';
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export async function initFlashcards(certMeta, domainSlug) {
   const isMix = domainSlug === '__mix__';
@@ -44,7 +47,7 @@ export async function initFlashcards(certMeta, domainSlug) {
   flashCss();
   const main = document.querySelector('#app main');
   main.innerHTML = '<div id="flash" class="flc-root"></div>';
-  const ctx = { cert: certMeta.slug, certSlug: certMeta.slug, domainSlug: isMix ? null : domainSlug, name, backLink, key: null, starred };
+  const ctx = { cert: certMeta.slug, certSlug: certMeta.slug, domainSlug: isMix ? null : domainSlug, domainName: domainMeta?.name || '', name, backLink, key: null, starred };
   const onKey = e => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest?.('input, textarea, select, dialog, [contenteditable]')) return;
@@ -52,10 +55,9 @@ export async function initFlashcards(certMeta, domainSlug) {
   };
   const onResize = () => requestAnimationFrame(() => fitFlash(ctx.gs));
   const gs = openGameScreen(main, {
-    title: t('flash.title', { name }),
     backLink,
     onExit: () => { sendFlashEnd(ctx.s); if (ctx.s) saveFlashSession(newFlashSession(scope)); },
-    onClose: () => { document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); },
+    onClose: () => { main.classList.remove('flc-table'); document.removeEventListener('keydown', onKey); removeEventListener('resize', onResize); },
     stepOf: () => ctx.root?.firstElementChild || null,
   });
   ctx.gs = gs;
@@ -65,11 +67,19 @@ export async function initFlashcards(certMeta, domainSlug) {
     const el = e.target;
     if (el.matches?.('[data-fit]')) el.classList.toggle('flc-more', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
   }, true);
-  const info = document.createElement('span');
-  info.className = 'flc-info';
-  info.setAttribute('role', 'status');
-  gs.info.append(info);
+  // The card table look (fixed colours, see flashCss.js) and its top bar: "QuizBuffet / Flashcards
+  // · <name>" on wide screens, "Flashcards" over "Card n of N" (the live status) on phones, the
+  // score and combo pills during a round, and Exit labelled "Leave table" (a round X on phones).
+  main.classList.add('flc-table');
+  gs.info.innerHTML = `<span class="flc-brand"><span class="flc-logo">QuizBuffet</span><span class="flc-slash" aria-hidden="true">/</span><span class="flc-bname">${esc(t('flash.bar', { name }))}</span></span>
+    <span class="flc-ptitle"><span class="flc-pname">${t('flash.short')}</span><span class="flc-info" role="status"></span></span>
+    <span class="flc-tpills"></span>`;
+  const exitLabel = gs.bar.querySelector('.gs-exit span');
+  if (exitLabel) exitLabel.textContent = t('flash.leave');
+  const info = gs.info.querySelector('.flc-info');
+  const tpills = gs.info.querySelector('.flc-tpills');
   ctx.setInfo = text => { info.textContent = text; };
+  ctx.setTop = s => setFlashTop(tpills, s);
   ctx.exit = () => gs.info.parentElement.querySelector('.gs-exit')?.click();
   ctx.show = () => showFlash(ctx);
 

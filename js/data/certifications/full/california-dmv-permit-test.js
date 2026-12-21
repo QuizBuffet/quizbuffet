@@ -26,5 +26,15 @@ export const certFull = {
       "label": "Shop California Driver Handbook Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=california+dmv+permit+test+study+guide&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Multiple choice, all taken from the California Driver's Handbook",
+    "passing": "80% correct",
+    "cost": "$46 application fee for an original Class C application (non-refundable; the application and fee are valid for 12 months)",
+    "delivery": "Multiple-choice knowledge test at a DMV office, plus a vision test; no handbook or cell phone allowed",
+    "validity": "Application and fee valid for 12 months; a minor must hold the permit at least 6 months before the drive test",
+    "prerequisites": "Age 15 1/2 to under 18 (driver education and a parent or guardian signature) or 18 and older; proof of identity, two proofs of residency, and a social security number",
+    "retake": "Three attempts per application; minors wait 7 days after a failed attempt; after three failures you must reapply",
+    "source": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/"
+  }
 };

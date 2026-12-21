@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -619,6 +620,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Data Analytics</nav>
       <h1>Certiport ITS Data Analytics Practice Test and Practice Exam Questions</h1>
@@ -637,7 +639,7 @@
       
       <h2 id="sample-questions">ITS Data Analytics Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-basics/80">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-basics/80" data-key="3">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-basics/">1.0 Data Basics</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A survey stores free-text comments, star ratings, and the date of each response. Which grouping is correct?</p>
         
@@ -647,7 +649,7 @@
           <p>Free text is unstructured, star ratings are ordered categories, and dates belong in a date/time type.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-basics/78">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-basics/78" data-key="2">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-basics/">1.0 Data Basics</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A hospital team is studying its own emergency room wait times. Which of these is a secondary data source for the study?</p>
         
@@ -657,7 +659,7 @@
           <p>The report was produced by others for another purpose, so it is secondary data.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-manipulation/174">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-manipulation/174" data-key="0">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-manipulation/">2.0 Data Manipulation</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Which rows does a LEFT JOIN keep?</p>
         
@@ -667,7 +669,7 @@
           <p>Every row in the left table is kept, with right-side columns filled where a match exists.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-manipulation/184">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-manipulation/184" data-key="3">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-manipulation/">2.0 Data Manipulation</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Why does a PivotTable show Count of Sales instead of Sum of Sales when a numeric-looking field is added?</p>
         
@@ -677,7 +679,7 @@
           <p>Excel defaults to Count when a field holds any text or blank cells.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-analysis/306">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-analysis/306" data-key="2">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-analysis/">3.0 Data Analysis</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A two-sample t-test comparing two training programs gives p = 0.002. What is the conclusion at alpha 0.05?</p>
         
@@ -687,7 +689,7 @@
           <p>A p-value below alpha means the difference is unlikely to be chance alone.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-analysis/329">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-analysis/329" data-key="2">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-analysis/">3.0 Data Analysis</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A model predicts next month&#39;s demand for each store. Which part of analysis is this AI supporting?</p>
         
@@ -697,7 +699,7 @@
           <p>Estimating future demand is predictive analysis.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/data-visualization-communication/382">
+      <div class="seo-cq" data-qb-q="its-data-analytics/data-visualization-communication/382" data-key="3">
         <p class="seo-cq-dom"><a href="/its-data-analytics/data-visualization-communication/">4.0 Data Visualization and Communication</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A chart shows cumulative sign-ups, which can only rise, and the presenter says growth is accelerating. What should a careful reader check?</p>
         
@@ -707,7 +709,7 @@
           <p>A cumulative line rises even when new sign-ups shrink, so the monthly figures show the real trend.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-data-analytics/responsible-analytics/477">
+      <div class="seo-cq" data-qb-q="its-data-analytics/responsible-analytics/477" data-key="2">
         <p class="seo-cq-dom"><a href="/its-data-analytics/responsible-analytics/">5.0 Responsible Analytics Practices</a></p>
         <p class="seo-cq-text"><strong>8.</strong> What is confirmation bias?</p>
         
@@ -783,7 +785,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Data Analytics</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

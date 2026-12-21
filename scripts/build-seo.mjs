@@ -59,7 +59,7 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // the page would otherwise show white until it arrives. The colours must equal the dark --bg of each
 // [data-color][data-theme="dark"] block in css/style.css (scripts/audit.mjs checks it); the same
 // string is in build-offline.mjs, index.html, about/, cpa/, privacy/ and 404.html.
-const THEME_HEAD_JS = "var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}";
+const THEME_HEAD_JS = "var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}";
 // Roadmaps (scripts/build-roadmaps.mjs): cert slug -> path slugs, for the link on each cert page.
 const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
 let ROADMAP_URLS = [];
@@ -828,7 +828,7 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -847,13 +847,14 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -875,6 +876,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   </noscript>
   <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
       <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: noTr(htmlEscape(cert.code)) })}</h1>
@@ -918,7 +920,6 @@ ${JSON.stringify(jsonLd, null, 2)}
       <p class="cert-trust">${T('seo.trust', { code: noTr(htmlEscape(cert.code)) })}</p>
       <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       ${buildCertGuideHtml(cert)}
       ${cert.faq ? buildFaqHtml(cert, faq) : ''}
@@ -1186,7 +1187,7 @@ async function buildDomainHtml(cert, domain, questions) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1212,13 +1213,14 @@ async function buildDomainHtml(cert, domain, questions) {
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -1239,6 +1241,7 @@ ${JSON.stringify(jsonLd, null, 2)}
   </noscript>
   <div id="nav" role="navigation" aria-label="${T('seo.navAria')}"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; <a href="/${cert.slug}/">${htmlEscape(cert.name)}</a> &rsaquo; ${htmlEscape(domain.name)}</nav>
       <h1>${flagHTML(cert.country, certLang(cert))}${domain.seoH1 ? htmlEscape(domain.seoH1) : T('seo.domain.h1', { domain: htmlEscape(domNum + domain.name), code: noTr(htmlEscape(cert.code)) })}</h1>
@@ -1267,7 +1270,6 @@ ${JSON.stringify(jsonLd, null, 2)}
       <p class="cert-trust">${T('seo.trust', { code: noTr(htmlEscape(cert.code)) })}</p>
       <p class="cert-byline">${bylineHtml(modified, publishedDate, cert)}</p>
     </section>
-    <div id="app"></div>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>
@@ -1330,7 +1332,7 @@ function buildSpaShellHtml({ cert = null, url, canonical, title, desc, ogImage, 
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-title" content="QuizBuffet">
   <meta name="theme-color" content="#333333">
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1613,7 +1615,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -1993,7 +1995,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 

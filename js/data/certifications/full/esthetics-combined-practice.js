@@ -8,5 +8,15 @@ export const certFull = {
       "label": "Shop Advanced Esthetics Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+advanced+esthetics&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "140 (130 weighted)",
+    "minutes": 180,
+    "passing": "Set by state board (typically 70-75%)",
+    "delivery": "PSI or state-designated testing vendor, plus a separate practical where required",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "State-required training hours (varies by state)",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

@@ -8,5 +8,14 @@ export const certFull = {
       "label": "Shop CCST IT Support Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=cisco+ccst+it+support&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "minutes": 50,
+    "cost": "$125 (US)",
+    "delivery": "Pearson VUE, online or test center; Certiport at schools and training centers",
+    "validity": "5 years for certifications earned from July 15, 2025 (earlier ones stay valid for life); recertify by passing any CCST, associate, professional or expert Cisco exam",
+    "prerequisites": "None; Cisco suggests entry-level knowledge of the exam topics",
+    "retake": "Unlimited attempts, per Cisco's CCST FAQ",
+    "source": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-it-support.html"
+  }
 };

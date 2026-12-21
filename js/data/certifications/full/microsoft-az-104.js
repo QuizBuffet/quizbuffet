@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/70533-azure/"
+  "udemyCourseUrl": "https://www.udemy.com/course/70533-azure/",
+  "exam": {
+    "questions": "40-60",
+    "minutes": 120,
+    "passing": "700 of 1000",
+    "cost": "$165",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "1 year (free online renewal assessment)",
+    "prerequisites": "None required; 6 months hands-on Azure administration recommended",
+    "retake": "24-hour wait after 1st attempt; 14-day wait between later attempts; max 5 attempts per 12 months",
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/"
+  }
 };

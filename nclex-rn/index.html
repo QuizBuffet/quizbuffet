@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -671,6 +672,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; NCLEX-RN (Registered Nurse)</nav>
       <h1>NCLEX-RN Practice Test and Practice Exam Questions</h1>
@@ -695,7 +697,7 @@
       <p class="cert-book"><a href="/nclex-rn/how-to-book/">How to book the NCLEX-RN exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">NCLEX-RN Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="nclex-rn/management-of-care/125">
+      <div class="seo-cq" data-qb-q="nclex-rn/management-of-care/125" data-key="1">
         <p class="seo-cq-dom"><a href="/nclex-rn/management-of-care/">1.0 Management of Care</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A new RN reviews the licensed practical or vocational nurse role. Which statement about an LPN/LVN is accurate?</p>
         
@@ -705,7 +707,7 @@
           <p>LPN/LVNs are licensed after a practical nursing program and the NCLEX-PN, with a narrower scope than the RN.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/safety-and-infection-prevention-and-control/196">
+      <div class="seo-cq" data-qb-q="nclex-rn/safety-and-infection-prevention-and-control/196" data-key="1">
         <p class="seo-cq-dom"><a href="/nclex-rn/safety-and-infection-prevention-and-control/">2.0 Safety and Infection Prevention and Control</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A client with epilepsy has a generalized seizure that has lasted more than five minutes. What is the nurse&#39;s best action?</p>
         
@@ -715,7 +717,7 @@
           <p>A seizure over five minutes is status epilepticus, which is an emergency needing airway support and rapid IV medication such as lorazepam.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/health-promotion-and-maintenance/362">
+      <div class="seo-cq" data-qb-q="nclex-rn/health-promotion-and-maintenance/362" data-key="0">
         <p class="seo-cq-dom"><a href="/nclex-rn/health-promotion-and-maintenance/">3.0 Health Promotion and Maintenance</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A client who is overweight says, &quot;I want to be more active, but I do not know where to start.&quot; Which response by the nurse is best?</p>
         
@@ -725,7 +727,7 @@
           <p>Small, specific, achievable goals improve confidence and the chance of sticking with a change.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/psychosocial-integrity/431">
+      <div class="seo-cq" data-qb-q="nclex-rn/psychosocial-integrity/431" data-key="1">
         <p class="seo-cq-dom"><a href="/nclex-rn/psychosocial-integrity/">4.0 Psychosocial Integrity</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A client with schizophrenia refuses a meal tray and says, &quot;The voices say the nurses are putting poison in my food.&quot; Which response is best?</p>
         
@@ -735,7 +737,7 @@
           <p>The nurse accepts the client&#39;s feelings, states a different perception honestly, and finds a way to meet nutritional needs, which respects the client without feeding the delusion.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/basic-care-and-comfort/529">
+      <div class="seo-cq" data-qb-q="nclex-rn/basic-care-and-comfort/529" data-key="0">
         <p class="seo-cq-dom"><a href="/nclex-rn/basic-care-and-comfort/">5.0 Basic Care and Comfort</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A nurse is teaching a UAP who cares for a client receiving a continuous tube feeding. Which action by the UAP reduces the risk of aspiration?</p>
         
@@ -745,7 +747,7 @@
           <p>Keeping the head elevated during feeding limits reflux, and reporting coughing or gagging lets the nurse stop the feeding and assess for aspiration.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/pharmacological-and-parenteral-therapies/720">
+      <div class="seo-cq" data-qb-q="nclex-rn/pharmacological-and-parenteral-therapies/720" data-key="0">
         <p class="seo-cq-dom"><a href="/nclex-rn/pharmacological-and-parenteral-therapies/">6.0 Pharmacological and Parenteral Therapies</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A client is admitted with suspected pneumonia, and the provider orders IV ceftriaxone and a sputum culture. What should the nurse do before giving the first antibiotic dose?</p>
         
@@ -755,7 +757,7 @@
           <p>Cultures should be obtained before antibiotics because the drug can suppress growth and give false-negative results; treatment is not delayed once the specimen is collected.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/reduction-of-risk-potential/838">
+      <div class="seo-cq" data-qb-q="nclex-rn/reduction-of-risk-potential/838" data-key="0">
         <p class="seo-cq-dom"><a href="/nclex-rn/reduction-of-risk-potential/">7.0 Reduction of Risk Potential</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A client with a severe traumatic brain injury has an ICP monitor that reads 22 mm Hg and has stayed there for 10 minutes. The expected range is 5 to 15 mm Hg. What should the nurse do?</p>
         
@@ -765,7 +767,7 @@
           <p>A sustained reading well above normal needs measures that aid venous drainage plus prompt provider involvement for further treatment.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="nclex-rn/physiological-adaptation/911">
+      <div class="seo-cq" data-qb-q="nclex-rn/physiological-adaptation/911" data-key="2">
         <p class="seo-cq-dom"><a href="/nclex-rn/physiological-adaptation/">8.0 Physiological Adaptation</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A client has a new arteriovenous fistula in the left forearm for hemodialysis. Which action should the nurse include in the care plan?</p>
         
@@ -1123,7 +1125,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">NCLEX-RN</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

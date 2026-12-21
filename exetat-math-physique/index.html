@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -636,6 +637,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Math-Physique</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Math-Physique : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
@@ -647,7 +649,7 @@
       
       <h2 id="sample-questions">Exemples de questions de l’examen EXETAT-MP</h2>
       <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/algebre/50">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/algebre/50" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/algebre/">Algèbre</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Quelle est la négation de « Pour tout réel x, x² ≥ 0 » ?</p>
         
@@ -657,7 +659,7 @@
           <p>On change « pour tout » en « il existe » et on nie x² ≥ 0, ce qui donne x² &lt; 0.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/algebre/39">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/algebre/39" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/algebre/">Algèbre</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Résous le système : x + y = 10 et x − y = 2.</p>
         
@@ -667,7 +669,7 @@
           <p>En additionnant : 2x = 12, donc x = 6, puis y = 10 − 6 = 4.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/analyse/119">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/analyse/119" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/analyse/">Analyse</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Quel est le domaine de définition de f(x) = √(4 − x²) ?</p>
         
@@ -677,7 +679,7 @@
           <p>Il faut 4 − x² ≥ 0, soit x² ≤ 4, donc −2 ≤ x ≤ 2.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/analyse/142">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/analyse/142" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/analyse/">Analyse</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Le coût de production de q sacs de farine est C(q) = q² + 20q + 100, en milliers de FC. Quel est le coût marginal C&#39;(q) pour q = 10 ?</p>
         
@@ -687,7 +689,7 @@
           <p>C&#39;(q) = 2q + 20, donc C&#39;(10) = 20 + 20 = 40.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/geometrie-trigonometrie-et-probabilites/265">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/geometrie-trigonometrie-et-probabilites/265" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/geometrie-trigonometrie-et-probabilites/">Géométrie, trigonométrie et probabilités</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Que vaut cos 60° ?</p>
         
@@ -697,7 +699,7 @@
           <p>C&#39;est une valeur à connaître : cos 60° = 1/2.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/geometrie-trigonometrie-et-probabilites/281">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/geometrie-trigonometrie-et-probabilites/281" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/geometrie-trigonometrie-et-probabilites/">Géométrie, trigonométrie et probabilités</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Une série a pour moyenne 10 et pour écart-type 2. On multiplie toutes les valeurs par 3, puis on ajoute 5. Que deviennent la moyenne et l&#39;écart-type ?</p>
         
@@ -707,7 +709,7 @@
           <p>La moyenne devient 3 × 10 + 5 = 35. L&#39;écart-type est multiplié par 3 ; l&#39;ajout de 5 ne le change pas.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/mecanique-et-chaleur/371">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/mecanique-et-chaleur/371" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/mecanique-et-chaleur/">Mécanique et chaleur</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Une bille part du repos et descend sans frottement une pente de 1,8 m de dénivelé (g = 10 m/s²). Quelle est sa vitesse en bas ?</p>
         
@@ -717,7 +719,7 @@
           <p>v = √(2 g h) = √36 = 6 m/s, quelle que soit la forme de la pente.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-math-physique/electricite-ondes-et-optique/418">
+      <div class="seo-cq" data-qb-q="exetat-math-physique/electricite-ondes-et-optique/418" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-math-physique/electricite-ondes-et-optique/">Électricité, ondes et optique</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Une résistance de 2 Ω est montée en série avec un ensemble formé de 6 Ω et 3 Ω en parallèle. Quelle est la résistance équivalente du montage ?</p>
         
@@ -776,7 +778,6 @@
       <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">EXETAT-MP</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Dernière mise à jour : 15 décembre 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

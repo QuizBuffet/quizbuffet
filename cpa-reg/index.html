@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -619,6 +620,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Taxation and Regulation (REG)</nav>
       <h1>CPA REG Practice Test and Practice Exam Questions</h1>
@@ -643,7 +645,7 @@
       
       <h2 id="sample-questions">REG Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cpa-reg/ethics-and-federal-tax-procedures/8">
+      <div class="seo-cq" data-qb-q="cpa-reg/ethics-and-federal-tax-procedures/8" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-reg/ethics-and-federal-tax-procedures/">1.0 Ethics, Professional Responsibilities and Federal Tax Procedures</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A CPA is advising a client on a tax shelter transaction. The CPA evaluates the position and believes it has a 45% probability of being sustained if challenged. The transaction is a listed transaction designated by the IRS as a tax avoidance scheme. Identify the applicable disclosure standard and assess the risk to both the taxpayer and the CPA.</p>
         
@@ -653,7 +655,7 @@
           <p>Analysis of listed transaction obligations: (1) Listed transactions: the IRS formally designates certain transactions as tax avoidance schemes requiring mandatory disclosure. These receive the highest scrutiny level; (2) Taxpayer disclosure: §6011 requires taxpayers participating in listed transactions to attach Form 8886 (Reportable Transaction Disclosure Statement) to their return, mandatory regardless of probability; failure to disclose: penalty equal to 75% of the tax benefit ($10,000 minimum for individuals, $25,000 for others); (3) Material advisor disclosure: §6111 requires material advisors (CPAs, attorneys, financial advisors who provide substantial assistance) to file Form 8918 (Material Advisor Disclosure Statement) and maintain lists of clients under §6112; material advisor penalty for non-disclosure: the GREATER of $200,000 or 50% of the fees from the transaction; (4) Penalty standard: for undisclosed tax shelter positions, the penalty standard is MLTN (&gt;50%). At 45%, the MLTN standard is NOT met, §6662A imposes a 20% penalty (or 30% for undisclosed transactions); (5) Both the taxpayer and the CPA face significant penalties even if the transaction has some merit.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/business-law/9">
+      <div class="seo-cq" data-qb-q="cpa-reg/business-law/9" data-key="0">
         <p class="seo-cq-dom"><a href="/cpa-reg/business-law/">2.0 Business Law</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A contract provides that &#39;this contract is conditioned upon the buyer obtaining mortgage financing within 30 days.&#39; The buyer fails to obtain financing within 30 days. Which type of condition is this, and what is the legal effect?</p>
         
@@ -663,7 +665,7 @@
           <p>A condition precedent is an event that must occur before a contractual duty arises. Here, the buyer&#39;s duty to purchase the property does not arise unless and until the buyer obtains mortgage financing within 30 days. If the financing condition fails: (1) The buyer has no duty to purchase (the condition precedent did not occur); (2) The seller has no duty to sell (neither party&#39;s duty ripened); (3) The contract is discharged, neither party is in breach; (4) Any earnest money deposited may be returned to the buyer. Financing contingencies are common in real estate contracts, they protect buyers from being bound to purchase when financing cannot be obtained.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/business-law/19">
+      <div class="seo-cq" data-qb-q="cpa-reg/business-law/19" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-reg/business-law/">2.0 Business Law</a></p>
         <p class="seo-cq-text"><strong>3.</strong> An individual files for Chapter 7 bankruptcy. Which of the following debts is generally NOT dischargeable in a Chapter 7 bankruptcy proceeding?</p>
         
@@ -673,7 +675,7 @@
           <p>Student loans are GENERALLY NON-DISCHARGEABLE in Chapter 7 bankruptcy under §523(a)(8). The only exception is if the debtor proves &#39;undue hardship&#39;, an extremely difficult burden to meet. Courts apply the Brunner test in most circuits: (1) the debtor cannot maintain a minimal standard of living if required to repay; (2) the circumstances are likely to persist for a significant portion of the repayment period; (3) the debtor has made good faith efforts to repay. A teacher earning $55,000 annually who has not demonstrated specific hardship does not meet this standard, the student loans remain non-dischargeable. Other non-dischargeable debts: alimony/child support, debts from fraud, debts from willful/malicious injury, recent taxes, fines, DUI-related debts.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-property-transactions/16">
+      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-property-transactions/16" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-reg/taxation-of-property-transactions/">3.0 Federal Taxation of Property Transactions</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A taxpayer relinquishes investment land on March 1 in a deferred §1031 exchange using a qualified intermediary. The taxpayer identifies three potential replacement properties on April 15 (45 days later). The taxpayer completes the purchase of Replacement Property #1 on July 20. Analyze whether the exchange satisfies §1031 timing requirements, and identify what would happen if the taxpayer failed to close on any identified property by August 28 (180 days after March 1).</p>
         
@@ -683,7 +685,7 @@
           <p>(1) Identification: replacement property must be identified in writing within 45 days of the transfer. March 1 plus 45 days is April 15, so the April 15 identification is timely. (2) Exchange period: the replacement must be received within 180 days, which ends August 28. July 20 is day 141, so the closing is timely. (3) If nothing closed by August 28, the exchange would fail: the qualified intermediary would release the proceeds and the taxpayer would recognize the realized gain.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-individuals/11">
+      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-individuals/11" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-reg/taxation-of-individuals/">4.0 Federal Taxation of Individuals</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A sole proprietor has qualified business income (QBI) of $180,000 from her consulting practice. Her taxable income before the §199A deduction is $160,000 (single filer, below the §199A phase-out threshold of $182,050 for 2024). The business has no W-2 wages and no qualified property. Calculate the §199A deduction.</p>
         
@@ -693,7 +695,7 @@
           <p>Her taxable income ($160,000) is below the 2024 single threshold ($182,050), so the W-2 wage and qualified property limits do not apply. The deduction is the lesser of (1) 20% × QBI = 20% × $180,000 = $36,000 or (2) 20% × taxable income before §199A (less net capital gain) = 20% × $160,000 = $32,000. The deduction is $32,000.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-individuals/22">
+      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-individuals/22" data-key="1">
         <p class="seo-cq-dom"><a href="/cpa-reg/taxation-of-individuals/">4.0 Federal Taxation of Individuals</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A taxpayer has the following capital gains and losses for the year: short-term capital gain $8,000; short-term capital loss $12,000; long-term capital gain $15,000; long-term capital loss $6,000. The taxpayer is in the 22% ordinary income bracket. Calculate the net capital gain or loss, the tax on any net gain, and any carryover.</p>
         
@@ -703,7 +705,7 @@
           <p>Capital gain/loss netting procedure: Step 1. Net within each category: Net STCG/(STCL): $8,000 STCG − $12,000 STCL = ($4,000) net STCL. Net LTCG/(LTCL): $15,000 LTCG − $6,000 LTCL = $9,000 net LTCG. Step 2. Net across categories: Net STCL ($4,000) offsets net LTCG ($9,000): $9,000 − $4,000 = $5,000 net LTCG. Step 3. Tax on net LTCG: The taxpayer is in the 22% ordinary income bracket. For 2024, LTCG rates: 15% rate applies to most taxpayers in the 22% bracket. Tax on $5,000 LTCG = $5,000 × 15% = $750. Step 4. Carryover: No net capital loss remains → $0 carryover. The $4,000 STCL was fully absorbed against the LTCG. The overall result is a $5,000 net LTCG at the preferential 15% rate.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-entities/26">
+      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-entities/26" data-key="1">
         <p class="seo-cq-dom"><a href="/cpa-reg/taxation-of-entities/">5.0 Federal Taxation of Entities</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A construction company enters a $2,000,000 long-term contract (spanning more than one tax year). By year-end, 40% of total estimated costs ($800,000 of $2,000,000 estimated total costs) have been incurred. The contract does not qualify for the home construction exception. Under the percentage-of-completion method (PCM), how much revenue is recognized in Year 1?</p>
         
@@ -713,7 +715,7 @@
           <p>§460 Percentage-of-Completion Method (PCM): For long-term contracts (spanning more than one tax year), C corporations generally must use PCM (exceptions include home construction contracts, small contractors meeting gross receipts tests). PCM Revenue recognized = (Costs incurred to date / Total estimated costs) × Total contract price = ($800,000 / $2,000,000) × $2,000,000 = 40% × $2,000,000 = $800,000. Year 1 gross profit = Revenue recognized ($800,000) − Costs incurred ($800,000) = $0. (In this specific example, because actual costs equal estimated costs × percentage, gross profit is zero in Year 1. If actual costs were $750,000 for 40% completion, gross profit = $800,000 revenue − $750,000 costs = $50,000.)</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-entities/25">
+      <div class="seo-cq" data-qb-q="cpa-reg/taxation-of-entities/25" data-key="0">
         <p class="seo-cq-dom"><a href="/cpa-reg/taxation-of-entities/">5.0 Federal Taxation of Entities</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Under IRC §448, C corporations are generally required to use which method of accounting?</p>
         
@@ -799,7 +801,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">REG</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

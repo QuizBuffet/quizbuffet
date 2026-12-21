@@ -22,5 +22,11 @@ export const certFull = {
       "label": "Shop Piercing Study Guides and References on Amazon",
       "url": "https://www.amazon.com/s?k=the+piercing+bible+elayne+angel&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 (50 weighted)",
+    "minutes": 60,
+    "delivery": "Administered in a testing environment",
+    "source": "https://www.nictesting.org/"
+  }
 };

@@ -18,5 +18,16 @@ export const certFull = {
       "label": "CSSC Official Training",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": "20 (multiple-choice and true/false)",
+    "minutes": 30,
+    "passing": "56 of 80 points (70%)",
+    "cost": "Free (the CSSC currently waives the fee)",
+    "delivery": "Online or at a testing center, open book",
+    "validity": "No expiration",
+    "prerequisites": "None; no project required",
+    "retake": "Unlimited attempts within 12 months of registering",
+    "source": "https://www.sixsigmacouncil.org/six-sigma-white-belt-certification/"
+  }
 };

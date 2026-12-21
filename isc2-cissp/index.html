@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -676,6 +677,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Certified Information Systems Security Professional</nav>
       <h1>CISSP Practice Test and Practice Exam: ISC2 Certified Information Systems Security Professional</h1>
@@ -700,7 +702,7 @@
       <p class="cert-book"><a href="/isc2-cissp/how-to-book/">How to book the CISSP exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">CISSP Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="isc2-cissp/security-and-risk-management/74">
+      <div class="seo-cq" data-qb-q="isc2-cissp/security-and-risk-management/74" data-key="1">
         <p class="seo-cq-dom"><a href="/isc2-cissp/security-and-risk-management/">1.0 Security and Risk Management</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A regional pharmacy benefit manager is updating its incident communications playbook. A cross-functional team is evaluating Business Continuity requirements. Which decision provides the strongest governance-aligned outcome?</p>
         
@@ -710,7 +712,7 @@
           <p>Business continuity requirements must stay aligned with the current business. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/asset-security/172">
+      <div class="seo-cq" data-qb-q="isc2-cissp/asset-security/172" data-key="3">
         <p class="seo-cq-dom"><a href="/isc2-cissp/asset-security/">2.0 Asset Security</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A regional pharmacy benefit manager is updating member-data sharing rules with sponsors. The CISO asks how to strengthen data lifecycle management without disrupting business operations. What should be recommended?</p>
         
@@ -720,7 +722,7 @@
           <p>Owners understand business value and legal obligations for the data. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/security-architecture-and-engineering/233">
+      <div class="seo-cq" data-qb-q="isc2-cissp/security-architecture-and-engineering/233" data-key="0">
         <p class="seo-cq-dom"><a href="/isc2-cissp/security-architecture-and-engineering/">3.0 Security Architecture and Engineering</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A community hospital is reviewing the architecture of a new telehealth platform with a third-party vendor. A proposed solution creates risk around controls based on systems security requirements. Which design change best addresses the concern?</p>
         
@@ -730,7 +732,7 @@
           <p>Control type should match the expected security outcome. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/communication-and-network-security/384">
+      <div class="seo-cq" data-qb-q="isc2-cissp/communication-and-network-security/384" data-key="3">
         <p class="seo-cq-dom"><a href="/isc2-cissp/communication-and-network-security/">4.0 Communication and Network Security</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A specialty broadcaster is reviewing affiliate-feed network connectivity. A network architecture review identifies a weakness in secure network components. Which action should be prioritized?</p>
         
@@ -740,7 +742,7 @@
           <p>Overloaded controls can create outages or bypass pressure. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/identity-and-access-management/431">
+      <div class="seo-cq" data-qb-q="isc2-cissp/identity-and-access-management/431" data-key="2">
         <p class="seo-cq-dom"><a href="/isc2-cissp/identity-and-access-management/">5.0 Identity and Access Management (IAM)</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A large law firm is implementing client-matter ethical-wall enforcement in its document management system. The security team must make an IAM decision involving physical and logical access to assets. What is the best recommendation?</p>
         
@@ -750,7 +752,7 @@
           <p>Physical controls must protect assets without violating life safety obligations. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/security-assessment-and-testing/534">
+      <div class="seo-cq" data-qb-q="isc2-cissp/security-assessment-and-testing/534" data-key="1">
         <p class="seo-cq-dom"><a href="/isc2-cissp/security-assessment-and-testing/">6.0 Security Assessment and Testing</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A specialty broker-dealer is preparing for a FINRA cybersecurity examination. The security team must make an assurance decision involving assessment test and audit strategies. What is the best recommendation?</p>
         
@@ -760,7 +762,7 @@
           <p>Traceability makes findings defensible and helps owners understand the requirement. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/security-operations/681">
+      <div class="seo-cq" data-qb-q="isc2-cissp/security-operations/681" data-key="0">
         <p class="seo-cq-dom"><a href="/isc2-cissp/security-operations/">7.0 Security Operations</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A specialty retailer is reviewing operations of its clienteling app. The security operations team must make a decision involving change management processes. What is the best recommendation?</p>
         
@@ -770,7 +772,7 @@
           <p>Security-sensitive changes can create exposure even when the business function works. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="isc2-cissp/software-development-security/795">
+      <div class="seo-cq" data-qb-q="isc2-cissp/software-development-security/795" data-key="2">
         <p class="seo-cq-dom"><a href="/isc2-cissp/software-development-security/">8.0 Software Development Security</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A national air carrier is reviewing application security in its self-service rebooking flow. An application security review identifies a weakness in security in software development methodologies. Which action should be prioritized?</p>
         
@@ -1005,7 +1007,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-20">Last updated: December 20, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

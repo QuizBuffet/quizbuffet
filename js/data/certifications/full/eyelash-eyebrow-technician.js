@@ -18,5 +18,11 @@ export const certFull = {
       "label": "Shop Eyelash Extension Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+advanced+services+eyelashes&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 (50 weighted)",
+    "minutes": 90,
+    "delivery": "Administered in a testing environment",
+    "source": "https://www.nictesting.org/"
+  }
 };

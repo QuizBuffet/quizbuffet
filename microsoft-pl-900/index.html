@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -624,6 +625,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Power Platform Fundamentals</nav>
       <h1>PL-900 Power Platform Fundamentals Practice Test and Practice Exam Questions</h1>
@@ -646,7 +648,7 @@
       
       <h2 id="sample-questions">PL-900 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/business-value/37">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/business-value/37" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/business-value/">1.0 Describe the business value of Microsoft Power Platform</a></p>
         <p class="seo-cq-text"><strong>1.</strong> An agent answers vacation questions, and an employee asks it to submit a leave request. How can Power Platform handle the request?</p>
         
@@ -656,7 +658,7 @@
           <p>Agents can use flows as tools to take actions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-platform-environment/111">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-platform-environment/111" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-platform-environment/">2.0 Manage the Microsoft Power Platform environment</a></p>
         <p class="seo-cq-text"><strong>2.</strong> In Dataverse, how is a user allowed to read but not delete rows in a table?</p>
         
@@ -666,7 +668,7 @@
           <p>Security roles define privileges such as create, read, write, and delete.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-platform-environment/60">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-platform-environment/60" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-platform-environment/">2.0 Manage the Microsoft Power Platform environment</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A maker types &#39;track equipment loans with borrower, item, and due date&#39; and Copilot proposes a table. What should the maker do next?</p>
         
@@ -676,7 +678,7 @@
           <p>Copilot drafts tables, and makers review and refine them.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-apps/168">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-apps/168" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-apps/">3.0 Demonstrate the capabilities of Power Apps</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Employees want to open a canvas app without leaving Microsoft Teams. What can the maker do?</p>
         
@@ -686,7 +688,7 @@
           <p>Canvas apps can be added to Teams.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-apps/269">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-apps/269" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-apps/">3.0 Demonstrate the capabilities of Power Apps</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A maker starts from a Help Desk template and changes the fields. What is the benefit?</p>
         
@@ -696,7 +698,7 @@
           <p>Templates speed up building.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-automate/339">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-automate/339" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-automate/">4.0 Demonstrate the capabilities of Power Automate</a></p>
         <p class="seo-cq-text"><strong>6.</strong> An automated flow fires for every new SharePoint item, but it should only run for items marked Urgent. What is an efficient fix?</p>
         
@@ -706,7 +708,7 @@
           <p>Trigger conditions stop unneeded runs before they start.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-automate/331">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/power-automate/331" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/power-automate/">4.0 Demonstrate the capabilities of Power Automate</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A flow emails a summary of each new SharePoint item. How does the maker insert the item&#39;s title into the email body?</p>
         
@@ -716,7 +718,7 @@
           <p>Dynamic content inserts values from earlier steps.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-pl-900/copilot-studio-agents/483">
+      <div class="seo-cq" data-qb-q="microsoft-pl-900/copilot-studio-agents/483" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-pl-900/copilot-studio-agents/">5.0 Describe features and capabilities of agents in Microsoft Copilot Studio</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Before adding a SharePoint site as knowledge, why should a maker check the site&#39;s permissions?</p>
         
@@ -776,7 +778,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">PL-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -22,5 +22,11 @@ export const certFull = {
       "label": "Shop Natural Hair Care and Braiding Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+natural+hair+care+and+braiding&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "85 (75 weighted)",
+    "minutes": 90,
+    "delivery": "In a testing environment, through your state's official examination provider",
+    "source": "https://www.nictesting.org/"
+  }
 };

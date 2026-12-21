@@ -64,6 +64,7 @@ export function renderNav(active) {
   const colorTheme   = getColorTheme();
 
   const SWATCHES = [
+    { id: 'white',    label: t('swatch.white')    },
     { id: 'buffet',   label: t('swatch.buffet')   },
     { id: 'navy',     label: t('swatch.navy')     },
     { id: 'terminal', label: t('swatch.terminal') },

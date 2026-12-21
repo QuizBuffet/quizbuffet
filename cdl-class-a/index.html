@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -651,6 +652,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CDL Class A</nav>
       <h1>CDL Class A Practice Test and Practice Exam Questions (<span translate="no">CDL-A</span>)</h1>
@@ -674,7 +676,7 @@
       
       <h2 id="sample-questions">CDL-A Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cdl-class-a/driver-qualifications-and-cdl-fundamentals/13">
+      <div class="seo-cq" data-qb-q="cdl-class-a/driver-qualifications-and-cdl-fundamentals/13" data-key="0">
         <p class="seo-cq-dom"><a href="/cdl-class-a/driver-qualifications-and-cdl-fundamentals/">1.0 Driver Qualifications and CDL Fundamentals</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Most CDL holders who drive in interstate commerce must carry a specific document to prove they meet federal physical-qualification standards. Which document is that?</p>
         
@@ -684,7 +686,7 @@
           <p>Non-excepted interstate CDL holders must carry a current medical examiner&#39;s certificate (the DOT card) issued under 49 CFR 391.45.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/driving-safely-and-on-road-operation/62">
+      <div class="seo-cq" data-qb-q="cdl-class-a/driving-safely-and-on-road-operation/62" data-key="1">
         <p class="seo-cq-dom"><a href="/cdl-class-a/driving-safely-and-on-road-operation/">2.0 Driving Safely and On-Road Operation</a></p>
         <p class="seo-cq-text"><strong>2.</strong> The CDL manual gives a typical clearance time for a tractor-trailer to traverse a single railroad track. About how many seconds does the manual say it takes for a typical tractor-trailer to clear a single track?</p>
         
@@ -694,7 +696,7 @@
           <p>The manual states it takes a typical tractor-trailer at least 14 seconds to clear a single track and more than 15 seconds to clear a double track.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/driving-safely-and-on-road-operation/82">
+      <div class="seo-cq" data-qb-q="cdl-class-a/driving-safely-and-on-road-operation/82" data-key="3">
         <p class="seo-cq-dom"><a href="/cdl-class-a/driving-safely-and-on-road-operation/">2.0 Driving Safely and On-Road Operation</a></p>
         <p class="seo-cq-text"><strong>3.</strong> At a crash scene where an injured occupant is bleeding heavily and no emergency responders have yet arrived, the CDL manual provides simple first-aid guidance. Which step does the manual recommend?</p>
         
@@ -704,7 +706,7 @@
           <p>The manual instructs drivers to stop heavy bleeding by applying direct pressure to the wound and to keep the injured person warm.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/transporting-cargo-safely/114">
+      <div class="seo-cq" data-qb-q="cdl-class-a/transporting-cargo-safely/114" data-key="3">
         <p class="seo-cq-dom"><a href="/cdl-class-a/transporting-cargo-safely/">3.0 Transporting Cargo Safely</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Hauling livestock at less than full trailer capacity creates a known handling problem. According to the CDL manual, what loading practice does the manual recommend to manage this problem?</p>
         
@@ -714,7 +716,7 @@
           <p>The CDL manual instructs drivers to use false bulkheads to keep livestock bunched together when carrying less than a full load, since livestock can lean on curves and shift the center of gravity.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/air-brakes/153">
+      <div class="seo-cq" data-qb-q="cdl-class-a/air-brakes/153" data-key="1">
         <p class="seo-cq-dom"><a href="/cdl-class-a/air-brakes/">4.0 Air Brakes</a></p>
         <p class="seo-cq-text"><strong>5.</strong> For a combination vehicle, the CDL manual sets a different static air leakage limit than for a single vehicle. With a fully charged system and engine off, what is the maximum allowable static leakage rate for a combination vehicle?</p>
         
@@ -724,7 +726,7 @@
           <p>The CDL manual states the static leakage rate for a combination vehicle should be less than 3 psi in one minute.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/combination-vehicles/214">
+      <div class="seo-cq" data-qb-q="cdl-class-a/combination-vehicles/214" data-key="2">
         <p class="seo-cq-dom"><a href="/cdl-class-a/combination-vehicles/">5.0 Combination Vehicles</a></p>
         <p class="seo-cq-text"><strong>6.</strong> When inspecting the upper fifth wheel and the kingpin area, the CDL manual gives several specific checks. Which set matches the manual?</p>
         
@@ -734,7 +736,7 @@
           <p>The CDL manual lists checks for the upper fifth wheel including that the glide plate is securely mounted to the trailer frame and the kingpin is not damaged.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/pre-trip-vehicle-inspection/256">
+      <div class="seo-cq" data-qb-q="cdl-class-a/pre-trip-vehicle-inspection/256" data-key="3">
         <p class="seo-cq-dom"><a href="/cdl-class-a/pre-trip-vehicle-inspection/">6.0 Pre-Trip Vehicle Inspection</a></p>
         <p class="seo-cq-text"><strong>7.</strong> After starting the engine in Step 3, the CDL manual describes how warning lights and buzzers should behave if the vehicle is in good condition. Which behavior matches the manual?</p>
         
@@ -744,7 +746,7 @@
           <p>The CDL manual states that oil, coolant, charging circuit warning, and antilock brake system lights should go out right away after engine start on a vehicle in good condition.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cdl-class-a/basic-vehicle-control-and-maneuvering/284">
+      <div class="seo-cq" data-qb-q="cdl-class-a/basic-vehicle-control-and-maneuvering/284" data-key="2">
         <p class="seo-cq-dom"><a href="/cdl-class-a/basic-vehicle-control-and-maneuvering/">7.0 Basic Vehicle Control and Maneuvering</a></p>
         <p class="seo-cq-text"><strong>8.</strong> In contrast to driver-side parallel parking, the CDL manual describes parallel park conventional. Which feature distinguishes conventional from driver-side parallel parking?</p>
         
@@ -956,7 +958,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CDL-A</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -14,5 +14,10 @@ export const certFull = {
       "label": "Shop Permanent Makeup Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=permanent+makeup+tips+and+techniques+pamela+hill&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 weighted)",
+    "minutes": 90,
+    "source": "https://www.nictesting.org/"
+  }
 };

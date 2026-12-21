@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-cloud-practitioner-clf-c02-complete-course/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-cloud-practitioner-clf-c02-complete-course/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": "65 (50 scored + 15 unscored)",
+    "minutes": 90,
+    "passing": "700 of 1000",
+    "cost": "$100",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; up to 6 months AWS exposure recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-cloud-practitioner/"
+  }
 };

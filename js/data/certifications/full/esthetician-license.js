@@ -18,5 +18,10 @@ export const certFull = {
       "label": "Shop Milady Standard Esthetics Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+esthetics+fundamentals&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 weighted)",
+    "minutes": 90,
+    "source": "https://www.nictesting.org/"
+  }
 };

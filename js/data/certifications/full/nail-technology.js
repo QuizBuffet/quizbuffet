@@ -18,5 +18,15 @@ export const certFull = {
       "label": "Shop Nail Technology Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+nail+technology&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 weighted)",
+    "minutes": 90,
+    "passing": "Set by state board",
+    "delivery": "State-designated testing vendor; many states add the NIC Practical or Written Practical examination",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "Set by state board; usually a state-approved nail technology program",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

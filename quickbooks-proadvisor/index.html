@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -688,6 +689,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; QuickBooks ProAdvisor (Online Certification)</nav>
       <h1>QuickBooks Online ProAdvisor Practice Test and Practice Exam Questions (<span translate="no">QuickBooks ProAdvisor</span>)</h1>
@@ -711,7 +713,7 @@
       
       <h2 id="sample-questions">QuickBooks ProAdvisor Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/setup-and-subscriptions/11">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/setup-and-subscriptions/11" data-key="2">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/setup-and-subscriptions/">1.0 QBO Setup &amp; Subscriptions</a></p>
         <p class="seo-cq-text"><strong>1.</strong> An accounting firm manages QBO company files for clients across various subscription tiers, including Simple Start, Essentials, and Plus. A partner asks the firm&#39;s administrator how many accountant users or firms can be invited to each of these three subscription levels. How many accountant users or firms can be invited to a QBO Simple Start, Essentials, or Plus company?</p>
         
@@ -721,7 +723,7 @@
           <p>QBO Simple Start, Essentials, and Plus each permit up to two accountant users or firms to be invited.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/navigation-and-settings/20">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/navigation-and-settings/20" data-key="3">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/navigation-and-settings/">2.0 Navigation &amp; Settings</a></p>
         <p class="seo-cq-text"><strong>2.</strong> The left navigation bar in QuickBooks Online, located below the +New icon, provides access to all major functional areas of the software. A new QBO user wants to know exactly how many tabs appear in the left navigation bar. How many tabs are in the QBO left navigation bar?</p>
         
@@ -731,7 +733,7 @@
           <p>The left navigation bar contains eleven tabs: Dashboard, Banking, Expenses, Sales, Projects, Workers, Reports, Taxes, Mileage, Accounting, and My Accountant.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/list-management/58">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/list-management/58" data-key="1">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/list-management/">3.0 List Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A QuickBooks Online Plus subscriber wants to start tracking inventory in QBO. According to the Student Guide, what specific setting must be enabled, and where is it found?</p>
         
@@ -741,7 +743,7 @@
           <p>Correct, per the Student Guide, inventory tracking is enabled under Gear icon → Account and Settings → Sales → Products and Services → Track inventory quantity on hand. It is only available in Plus and Advanced.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/chart-of-accounts-and-products/69">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/chart-of-accounts-and-products/69" data-key="2">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/chart-of-accounts-and-products/">4.0 Chart of Accounts &amp; Products/Services</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A bookkeeper is creating a product in QuickBooks Online Plus that the company both buys from vendors and sells to customers. They want to map the same item to an income account for sales and an expense account for purchases. What is this feature called, and in which subscriptions is it available?</p>
         
@@ -751,7 +753,7 @@
           <p>Correct, two-sided items allow one product name to be mapped to an income account when selling and an expense account when buying; this feature is available in Plus and Advanced only.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/customers-and-sales/89">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/customers-and-sales/89" data-key="0">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/customers-and-sales/">5.0 Customers &amp; Sales Transactions</a></p>
         <p class="seo-cq-text"><strong>5.</strong> When recording a Receive Payment in QuickBooks Online, the Deposit to field has a default that holds all received funds together until they are batched into a single bank deposit. What is this default account called?</p>
         
@@ -761,7 +763,7 @@
           <p>The Student Guide states the default Deposit to selection in Receive Payment is Undeposited Funds, a holding account used to batch multiple payments into a single deposit that matches the bank statement.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/vendors-and-purchases/140">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/vendors-and-purchases/140" data-key="3">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/vendors-and-purchases/">6.0 Vendors &amp; Purchase Transactions</a></p>
         <p class="seo-cq-text"><strong>6.</strong> The money bar at the top of the Vendor Center displays colored segments that can be clicked to expand transaction lists. Which three categories of vendor activity are represented by those segments?</p>
         
@@ -771,7 +773,7 @@
           <p>The Student Guide states the Vendor Center money bar allows clicking colored segments to expand lists of purchase orders, accounts payable (open bills), and bills paid within the last 30 days.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/banking-and-reconciliation/162">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/banking-and-reconciliation/162" data-key="3">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/banking-and-reconciliation/">7.0 Banking, Feeds &amp; Reconciliation</a></p>
         <p class="seo-cq-text"><strong>7.</strong> When beginning a bank reconciliation in QuickBooks Online, which two pieces of information from the bank statement must be entered into the opening reconciliation screen?</p>
         
@@ -781,7 +783,7 @@
           <p>The Student Guide states the bookkeeper enters the statement ending balance and the statement ending date from the bank statement when initiating a new reconciliation in QBO.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/reports/193">
+      <div class="seo-cq" data-qb-q="quickbooks-proadvisor/reports/193" data-key="0">
         <p class="seo-cq-dom"><a href="/quickbooks-proadvisor/reports/">8.0 Reports</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A QBO trainer explains that QuickBooks Online reports can be categorized into four fundamental types based on how they present data. Understanding report types helps users select the right report for the information needed. Which set correctly identifies the four report types in QBO?</p>
         
@@ -976,7 +978,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">QuickBooks ProAdvisor</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

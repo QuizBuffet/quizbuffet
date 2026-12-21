@@ -8,5 +8,14 @@ export const certFull = {
       "label": "Shop Microsoft 365 Copilot Books on Amazon",
       "url": "https://www.amazon.com/s?k=microsoft+365+copilot+administration&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "minutes": 45,
+    "passing": "700 of 1000",
+    "cost": "$99 (US; varies by country)",
+    "delivery": "Pearson VUE (students can also schedule through Certiport)",
+    "prerequisites": "None required; familiarity with Microsoft 365 admin centers recommended",
+    "retake": "24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months",
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/"
+  }
 };

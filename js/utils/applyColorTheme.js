@@ -1,5 +1,5 @@
 export function getColorTheme() {
-  return localStorage.getItem('qb_color') || 'buffet';
+  return localStorage.getItem('qb_color') || 'white';
 }
 
 export function applyColorTheme(c) {

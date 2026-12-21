@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -599,6 +600,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Permanent Makeup License</nav>
       <h1>Permanent Makeup License Practice Test and Practice Exam Questions</h1>
@@ -617,7 +619,7 @@
       
       <h2 id="sample-questions">Permanent Makeup Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/65">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/65" data-key="1">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A study guide lists two functions of the skin that candidates often mix up. Which pairing is correct?</p>
         
@@ -627,7 +629,7 @@
           <p>In the six functions of the skin, secretion means the oil glands releasing sebum, and excretion means the sweat glands eliminating salts and wastes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/87">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/87" data-key="3">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A supplier at a trade show offers a technician a low-priced brown pigment in a plain bottle with a handwritten shade name. There is no ingredient list, lot number, expiration date or statement of sterility, but the color is exactly what she wants. What should she do?</p>
         
@@ -637,7 +639,7 @@
           <p>Without ingredients, lot, expiration and sterility information the product cannot be judged safe or traced, so it is not implanted.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/64">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/64" data-key="1">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>3.</strong> On a hot day sweat reaches the surface of the skin and evaporates. Which function of the skin does the evaporation serve?</p>
         
@@ -647,7 +649,7 @@
           <p>Evaporating sweat carries heat away, which helps keep body temperature steady.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/39">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/scientific-concepts/39" data-key="0">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Which OSHA standard protects workers who may come into contact with blood on the job?</p>
         
@@ -657,7 +659,7 @@
           <p>The Bloodborne Pathogens Standard covers exposure control plans, protective equipment, sharps handling and follow-up after exposure.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/121">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/121" data-key="1">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/permanent-makeup-services/">2.0 Permanent Makeup Services</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Midway through a lip procedure, a client turns pale, begins to sweat, and says she feels sick and lightheaded. The technician still has one section left to complete. What should be done first?</p>
         
@@ -667,7 +669,7 @@
           <p>Pallor, sweating and nausea warn of fainting, so the work stops and she rests reclined until the feeling passes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/106">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/106" data-key="2">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/permanent-makeup-services/">2.0 Permanent Makeup Services</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Informed consent is best described as:</p>
         
@@ -677,7 +679,7 @@
           <p>Consent is informed when the client agrees in writing after the procedure, its risks, its benefits and the alternatives have been explained and understood.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/197">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/197" data-key="1">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/permanent-makeup-services/">2.0 Permanent Makeup Services</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A client with oily skin and large pores wants eyebrows done and asks for very fine hair strokes. The technician knows crisp strokes tend to blur and fade unevenly in this skin type. Which technique is the better recommendation?</p>
         
@@ -687,7 +689,7 @@
           <p>Shading does not depend on thin lines staying crisp, so it heals more evenly on oily, large-pored skin.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/129">
+      <div class="seo-cq" data-qb-q="permanent-makeup-license/permanent-makeup-services/129" data-key="1">
         <p class="seo-cq-dom"><a href="/permanent-makeup-license/permanent-makeup-services/">2.0 Permanent Makeup Services</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Before a lip procedure, a nervous client asks the technician to leave the numbing cream on for twice the labeled time and to spread it well beyond the lips. She says a friend had it done that way. How should the technician respond?</p>
         
@@ -759,7 +761,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Permanent Makeup</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

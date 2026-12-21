@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -613,6 +614,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Advanced Networking Specialty</nav>
       <h1>AWS Advanced Networking Specialty Practice Test and Practice Exam Questions (<span translate="no">ANS-C01</span>)</h1>
@@ -637,7 +639,7 @@
       
       <h2 id="sample-questions">ANS-C01 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/152">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/152" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A proposed architecture for multi-VPC connectivity service selection causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?</p>
         
@@ -647,7 +649,7 @@
           <p>VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements is appropriate for multi-VPC connectivity service selection. It addresses the stated availability and operational constraints directly.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/113">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/113" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A hybrid and cloud networking team is choosing a pattern for network visibility logging. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?</p>
         
@@ -657,7 +659,7 @@
           <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It keeps the data path aligned with the required scope and failure model.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/114">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/114" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
         <p class="seo-cq-text"><strong>3.</strong> An application migration depends on network visibility logging. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?</p>
         
@@ -667,7 +669,7 @@
           <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It reduces unnecessary exposure while preserving the required connectivity behavior.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/330">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/330" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A sandbox account receives production-grade inspection appliances by default.</p>
         
@@ -677,7 +679,7 @@
           <p>Environment-aware deployment balances cost with required security.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/312">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/312" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Network baseline templates change often.</p>
         
@@ -687,7 +689,7 @@
           <p>Controlled promotion gives teams rollback, history, and validation evidence.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/241">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/241" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Spokes must reach shared services but not other spokes.</p>
         
@@ -697,7 +699,7 @@
           <p>Route table segmentation enforces the hub-and-spoke reachability model.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/591">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/591" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A compromised private key is suspected. What should be done?</p>
         
@@ -707,7 +709,7 @@
           <p>Compromised key material requires removing trust in that key and replacing it safely.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/551">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/551" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
         <p class="seo-cq-text"><strong>8.</strong> An IP address appears in multiple accounts&#39; logs. What improves correlation?</p>
         
@@ -917,7 +919,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

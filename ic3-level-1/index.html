@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -635,6 +636,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IC3 Digital Literacy Level 1</nav>
       <h1>IC3 GS6 Level 1 Practice Test and Practice Exam Questions</h1>
@@ -653,7 +655,7 @@
       
       <h2 id="sample-questions">IC3 GS6 Level 1 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="ic3-level-1/technology-basics/138">
+      <div class="seo-cq" data-qb-q="ic3-level-1/technology-basics/138" data-key="3">
         <p class="seo-cq-dom"><a href="/ic3-level-1/technology-basics/">1.0 Technology Basics</a></p>
         <p class="seo-cq-text"><strong>1.</strong> In a home where every other device is online, one phone cannot load anything over Wi-Fi. What should be tried first?</p>
         
@@ -663,7 +665,7 @@
           <p>When only one device fails, resetting that device&#39;s connection often fixes it.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/technology-basics/78">
+      <div class="seo-cq" data-qb-q="ic3-level-1/technology-basics/78" data-key="2">
         <p class="seo-cq-dom"><a href="/ic3-level-1/technology-basics/">1.0 Technology Basics</a></p>
         <p class="seo-cq-text"><strong>2.</strong> How does a solid-state drive (SSD) differ from a traditional hard disk drive (HDD)?</p>
         
@@ -673,7 +675,7 @@
           <p>SSDs use flash memory, while HDDs use spinning disks and a moving arm.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/digital-citizenship/161">
+      <div class="seo-cq" data-qb-q="ic3-level-1/digital-citizenship/161" data-key="0">
         <p class="seo-cq-dom"><a href="/ic3-level-1/digital-citizenship/">2.0 Digital Citizenship</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A user never posts anything, yet sites still record what pages they visit and what they search for. What is this record part of?</p>
         
@@ -683,7 +685,7 @@
           <p>A passive footprint is data collected about someone without them choosing to share it.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/information-management/244">
+      <div class="seo-cq" data-qb-q="ic3-level-1/information-management/244" data-key="3">
         <p class="seo-cq-dom"><a href="/ic3-level-1/information-management/">3.0 Information Management</a></p>
         <p class="seo-cq-text"><strong>4.</strong> In Microsoft Excel, a user searches for an invoice number but Find reports nothing, though it is on another sheet. Which Find option fixes this?</p>
         
@@ -693,7 +695,7 @@
           <p>Find searches the current sheet by default; Workbook searches every sheet.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/content-creation/276">
+      <div class="seo-cq" data-qb-q="ic3-level-1/content-creation/276" data-key="3">
         <p class="seo-cq-dom"><a href="/ic3-level-1/content-creation/">4.0 Content Creation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A student copies a sentence word for word from an article into their essay. What must they do?</p>
         
@@ -703,7 +705,7 @@
           <p>Exact words need quotation marks plus a citation.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/communication/366">
+      <div class="seo-cq" data-qb-q="ic3-level-1/communication/366" data-key="0">
         <p class="seo-cq-dom"><a href="/ic3-level-1/communication/">5.0 Communication</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A student emails a teacher about an absence and wants a parent to see it without needing to act. Where should the parent&#39;s address go?</p>
         
@@ -713,7 +715,7 @@
           <p>CC, or carbon copy, keeps someone informed.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/collaboration/420">
+      <div class="seo-cq" data-qb-q="ic3-level-1/collaboration/420" data-key="2">
         <p class="seo-cq-dom"><a href="/ic3-level-1/collaboration/">6.0 Collaboration</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Several students add images to a shared presentation. Which practice keeps it looking professional?</p>
         
@@ -723,7 +725,7 @@
           <p>Matching style and proper credit make shared slides clear and respectful.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ic3-level-1/safety-and-security/442">
+      <div class="seo-cq" data-qb-q="ic3-level-1/safety-and-security/442" data-key="2">
         <p class="seo-cq-dom"><a href="/ic3-level-1/safety-and-security/">7.0 Safety and Security</a></p>
         <p class="seo-cq-text"><strong>8.</strong> What is the difference between locking a computer and signing out?</p>
         
@@ -799,7 +801,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">IC3 GS6 Level 1</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

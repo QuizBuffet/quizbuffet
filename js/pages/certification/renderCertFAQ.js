@@ -2,6 +2,7 @@
 // so search snippets and on-page content align.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
+import { cpHeadHtml } from './cpHeadHtml.js';
 
 export function renderCertFAQ(cert, totalQ) {
   const el = document.getElementById('cert-faq');
@@ -24,8 +25,8 @@ export function renderCertFAQ(cert, totalQ) {
   ];
 
   el.innerHTML = `
-    <section class="cert-faq">
-      <h2 class="cert-section-title">${t('certFaq.title')}</h2>
+    <section class="cert-faq cp-sec">
+      ${cpHeadHtml(t('certFaq.title'), 'faq')}
       <div class="cert-faq-list">
         ${faq.map((f, i) => `
           <details class="cert-faq-item"${i === 0 ? ' open' : ''}>

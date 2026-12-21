@@ -1,4 +1,6 @@
-// Cert page dashboard hero: vendor tag, name, code, stats row, progress ring, primary CTA.
+// Cert page hero (blueprint 2026-12-21): category chip, H1, version badge, tagline, three stats,
+// the green Start, the price line, the mode pills (#mode-entry) and Save this course; on the right
+// (heroAsideHtml, once the counts are known) the progress card and the Daily Challenge card.
 // Reads progress from localStorage so the ring shows real % complete.
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
@@ -8,19 +10,11 @@ import { getDomainProgress } from '../../storage/getDomainProgress.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { fmtPct } from '../../i18n/fmtPct.js';
-import { fmtDate } from '../../i18n/fmtDate.js';
 import { flagHTML } from '../../components/flag/flagHTML.js';
 import { examBadgeHtml } from '../../components/examBadge/examBadgeHtml.js';
-
-// "Last updated" byline: emits ISO date for <time datetime> attribute and a
-// human-readable display version. Both represent the same day so Google's byline
-// pipeline can match the visible byline to JSON-LD `dateModified`.
-function buildIsoToday() {
-  return new Date().toISOString().slice(0, 10);
-}
-function buildDisplayToday() {
-  return fmtDate(new Date(), 'long');
-}
+import { heroTitleHtml } from './heroTitleHtml.js';
+import { heroAsideHtml } from './heroAsideHtml.js';
+import { selectMode } from '../../utils/selectMode.js';
 
 function computeOverallProgress(cert) {
   let domainsDone = 0;
@@ -55,61 +49,45 @@ function progressRingSvg(pct) {
     </svg>`;
 }
 
-export function renderCertHeader(cert, totalQ) {
+export function renderCertHeader(cert, totalQ, counts = null) {
   const el = document.getElementById('cert-header');
   if (!el) return;
 
-  const { domainsDone, totalCorrect, domainsPct } = computeOverallProgress(cert);
+  const prog = computeOverallProgress(cert);
+  const { domainsDone, totalCorrect } = prog;
   const hasProgress = domainsDone > 0 || totalCorrect > 0;
   const primaryCtaLabel = hasProgress ? t('cert.ctaContinue') : t('cert.ctaStart');
   const totalQuestionsLabel = totalQ ? fmtNum(totalQ) : '…';
+  const stat = (v, label) => `<div class="cert-stat"><div class="cert-stat-value">${v}</div><div class="cert-stat-label">${label}</div></div>`;
 
   el.innerHTML = `
     <section class="cert-hero">
       <div class="cert-hero-main">
         <div class="cert-hero-vendor">${cert.vendor}</div>
-        <h1 class="cert-hero-title">${flagHTML(cert.country)}${cert.name}</h1>
-        <div class="cert-hero-meta">
-          ${examBadgeHtml(cert)}
-          ${cert.tagline ? `<span class="cert-hero-tagline">${cert.tagline}</span>` : ''}
-        </div>
+        <h1 class="cert-hero-title">${flagHTML(cert.country)}${heroTitleHtml(cert.name)}</h1>
+        <div class="cert-hero-meta">${examBadgeHtml(cert)}</div>
+        ${cert.tagline ? `<p class="cert-hero-tagline">${cert.tagline}</p>` : ''}
         <div class="cert-hero-stats">
-          <div class="cert-stat">
-            <div class="cert-stat-value">${totalQuestionsLabel}</div>
-            <div class="cert-stat-label">${t('cert.statQuestions')}</div>
-          </div>
-          <div class="cert-stat">
-            <div class="cert-stat-value">${cert.domains.length}</div>
-            <div class="cert-stat-label">${t('cert.statDomains')}</div>
-          </div>
-          <div class="cert-stat">
-            <div class="cert-stat-value">${domainsDone}/${cert.domains.length}</div>
-            <div class="cert-stat-label">${t('cert.statComplete')}</div>
-          </div>
+          ${stat(totalQuestionsLabel, t('cert.statQuestions'))}
+          ${stat(fmtNum(cert.domains.length), t('cert.statDomains'))}
+          ${stat(`${fmtNum(domainsDone)}/${fmtNum(cert.domains.length)}`, t('cert.statComplete'))}
         </div>
         <div class="cert-hero-cta-row">
-          <a href="/${cert.slug}/mix/" class="cert-hero-cta cert-hero-cta-primary">${primaryCtaLabel} <span aria-hidden="true">→</span></a>
+          <a href="/${cert.slug}/mix/" class="cert-hero-cta cert-hero-cta-primary">${primaryCtaLabel} <span class="cert-cta-arrow" aria-hidden="true">→</span></a>
           <p class="cert-hero-price" data-price="${cert.slug}"></p>
         </div>
         <div id="mode-entry"></div>
       </div>
-      <div class="cert-hero-ring">
-        ${progressRingSvg(domainsPct)}
-        <div class="cert-ring-caption">${hasProgress ? t('cert.ringProgress') : t('cert.ringStart')}</div>
-      </div>
-    </section>
-    <section class="cert-about">
-      <h2 class="cert-section-title">${t('cert.aboutTitle')}</h2>
-      ${cert.about ? `<p class="cert-about-lead">${cert.about}</p>` : ''}
-      ${cert.details ? `<p class="cert-about-details"><strong>${t('cert.examFormat')}</strong> ${cert.details}</p>` : ''}
-      ${Array.isArray(cert.officialSources) && cert.officialSources.length ? `
-      <p class="cert-about-details"><strong>${t('cert.officialSources')}</strong> ${cert.officialSources.map(s => `<a href="${s.url}" target="_blank" rel="noopener nofollow">${s.label}</a>`).join(' · ')}</p>` : ''}
-      <p class="cert-byline"><time datetime="${buildIsoToday()}">${t('cert.lastUpdated', { date: buildDisplayToday() })}</time></p>
+      ${counts ? heroAsideHtml(cert, counts, totalQ, prog, progressRingSvg(totalQ ? Math.min(100, Math.round((prog.totalAttempted / totalQ) * 100)) : 0)) : '<div class="cp-aside cp-aside-wait"></div>'}
     </section>`;
 
   // The CTA above is this page's Start (plain practice, the mixed quiz); Supercharge sits under it.
   el.querySelector('.cert-hero-cta-primary').addEventListener('click', () =>
     trackEvent('mode_selected', { cert: cert.slug, domain: 'mix', mode: 'practice' }));
+  el.querySelector('.cp-aside')?.addEventListener('click', e => {
+    const a = e.target.closest('a[data-mode]');
+    if (a) selectMode(a.dataset.mode, cert.slug, null);
+  });
   renderModeEntry(cert.slug);
   renderOfflineSave(cert.slug);
 

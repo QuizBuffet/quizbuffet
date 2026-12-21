@@ -8,5 +8,10 @@ export const certFull = {
       "label": "Shop Agriscience Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=agriscience+fundamentals+textbook&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "cost": "$110 for a voucher with one retake (Certiport US store; testing centers may add a proctoring fee)",
+    "delivery": "Certiport Authorized Testing Center, in person or remotely proctored",
+    "source": "https://store.certiport.com/agriscience-and-technology-careers-exam-voucher-retake/p/12009982"
+  }
 };

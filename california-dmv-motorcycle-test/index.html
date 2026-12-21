@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -715,6 +716,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; California DMV Motorcycle Test</nav>
       <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="United States" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">California DMV Motorcycle Test: Free Class M1 Written Test Practice</h1>
@@ -738,7 +740,7 @@
       
       <h2 id="sample-questions">CA DMV M1 Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/two-wheel-vehicles-and-licensing/111">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/two-wheel-vehicles-and-licensing/111" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/two-wheel-vehicles-and-licensing/">1.0 Two-Wheel Vehicles and Licensing</a></p>
         <p class="seo-cq-text"><strong>1.</strong> You arrive at the DMV office 20 minutes before closing and ask to take your motorcycle knowledge test. What should you expect?</p>
         
@@ -748,7 +750,7 @@
           <p>The DMV does not give knowledge tests within 30 minutes of closing, so 20 minutes before closing is too late.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/protective-gear-and-the-motorcycle/190">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/protective-gear-and-the-motorcycle/190" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/protective-gear-and-the-motorcycle/">2.0 Protective Gear and the Motorcycle</a></p>
         <p class="seo-cq-text"><strong>2.</strong> You borrow a friend&#39;s motorcycle. Which controls should you be able to find without looking for them?</p>
         
@@ -758,7 +760,7 @@
           <p>The handbook says to find the turn signals, horn, headlight dimmer switch, fuel-supply valve, and engine cut-off switch so you can find them without looking.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/basic-motorcycle-control/287">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/basic-motorcycle-control/287" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/basic-motorcycle-control/">3.0 Basic Motorcycle Control</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Which clutch technique does the handbook connect with better control in a tight U-turn?</p>
         
@@ -768,7 +770,7 @@
           <p>The handbook says riding within the friction zone, between fully engaged and fully released, gives more control through the turn.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/lane-position-and-following-distance/355">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/lane-position-and-following-distance/355" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/lane-position-and-following-distance/">4.0 Lane Position and Following Distance</a></p>
         <p class="seo-cq-text"><strong>4.</strong> What other names does the handbook give for lane splitting?</p>
         
@@ -778,7 +780,7 @@
           <p>The handbook says lane splitting is also known as lane sharing, filtering, or white-lining.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/see-strategy-intersections-and-visibility/448">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/see-strategy-intersections-and-visibility/448" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/see-strategy-intersections-and-visibility/">5.0 SEE Strategy, Intersections, and Visibility</a></p>
         <p class="seo-cq-text"><strong>5.</strong> What role should mirror checks play in your riding?</p>
         
@@ -788,7 +790,7 @@
           <p>Frequent mirror checks should be part of your normal searching routine.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/collision-avoidance-and-dangerous-surfaces/538">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/collision-avoidance-and-dangerous-surfaces/538" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/collision-avoidance-and-dangerous-surfaces/">6.0 Collision Avoidance and Dangerous Surfaces</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Which is usually the safer way to cross trolley tracks that run across your street at a slight angle?</p>
         
@@ -798,7 +800,7 @@
           <p>The handbook says it is usually safer to ride straight within your lane to cross tracks.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/mechanical-problems-and-emergencies/607">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/mechanical-problems-and-emergencies/607" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/mechanical-problems-and-emergencies/">7.0 Mechanical Problems and Emergencies</a></p>
         <p class="seo-cq-text"><strong>7.</strong> When you cannot tell whether a roadside surface is firm, what does the handbook say to do before turning onto it?</p>
         
@@ -808,7 +810,7 @@
           <p>The handbook groups not being sure with soft grass, leaves, and loose sand: in each case, slow way down before turning onto the roadside.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/passengers-cargo-and-group-riding/671">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/passengers-cargo-and-group-riding/671" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/passengers-cargo-and-group-riding/">8.0 Passengers, Cargo, and Group Riding</a></p>
         <p class="seo-cq-text"><strong>8.</strong> In a large group, riders at the back keep speeding up to catch up after red lights. What does the handbook suggest?</p>
         
@@ -818,7 +820,7 @@
           <p>The handbook says in a small group some riders won&#39;t always be hurrying to catch up, and groups larger than four or five should divide into smaller groups.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/alcohol-fatigue-insurance-and-the-law/735">
+      <div class="seo-cq" data-qb-q="california-dmv-motorcycle-test/alcohol-fatigue-insurance-and-the-law/735" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-motorcycle-test/alcohol-fatigue-insurance-and-the-law/">9.0 Alcohol, Fatigue, Insurance, and the Law</a></p>
         <p class="seo-cq-text"><strong>9.</strong> Which test determines whether you are riding legally after drinking?</p>
         
@@ -1014,7 +1016,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CA DMV M1</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

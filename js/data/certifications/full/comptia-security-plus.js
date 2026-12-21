@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/securityplus/"
+  "udemyCourseUrl": "https://www.udemy.com/course/securityplus/",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "750 of 900",
+    "cost": "$439 (USD list price)",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; Network+ and 2 years of security-focused IT experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/security/"
+  }
 };

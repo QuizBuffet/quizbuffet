@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -720,6 +721,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; FAA Part 107 / 14 CFR Part 107</nav>
       <h1>FAA Part 107 Drone Practice Test and Practice Exam Questions</h1>
@@ -744,7 +746,7 @@
       
       <h2 id="sample-questions">Part 107 Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="faa-part-107/regulations-core/8">
+      <div class="seo-cq" data-qb-q="faa-part-107/regulations-core/8" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/regulations-core/">1.0 Regulations: Core</a></p>
         <p class="seo-cq-text"><strong>1.</strong> After registering an sUAS under 14 CFR Part 48, a remote pilot receives a Certificate of Aircraft Registration and wants to know when renewal is required. According to Part 48, this registration certificate is valid for how long?</p>
         
@@ -754,7 +756,7 @@
           <p>Under 14 CFR Part 48, a Certificate of Aircraft Registration for an sUAS is valid for 3 years from the date it is issued, after which it must be renewed.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/operations-over-people/56">
+      <div class="seo-cq" data-qb-q="faa-part-107/operations-over-people/56" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/operations-over-people/">2.0 Operations Over People</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A film production crew uses a Category 3 sUAS on a closed set. The camera operators, director, and other crew members are all participants in the operation and have been briefed accordingly. Can the Category 3 sUAS conduct sustained flight directly over the participating crew members?</p>
         
@@ -764,7 +766,7 @@
           <p>Under 14 CFR 107.110 and 107.120, the restrictions on operations over human beings apply to persons who are not participants in the operation; participants who are aware of and part of the sUAS operation are not subject to the same restrictions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/remote-identification/65">
+      <div class="seo-cq" data-qb-q="faa-part-107/remote-identification/65" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/remote-identification/">3.0 Remote Identification</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A drone manufacturer asks what serial number format the FAA requires for Remote ID broadcast purposes on Standard Remote ID UAS. Under 14 CFR Part 89, what serial number standard must be used on UAS subject to Remote ID requirements?</p>
         
@@ -774,7 +776,7 @@
           <p>Under 14 CFR 89.305, the UAS identification required for Remote ID broadcast must be a serial number that complies with the ANSI/CTA-2063-A standard for small unmanned aircraft serial numbers.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/airspace-classification-and-operational-requirements/115">
+      <div class="seo-cq" data-qb-q="faa-part-107/airspace-classification-and-operational-requirements/115" data-key="2">
         <p class="seo-cq-dom"><a href="/faa-part-107/airspace-classification-and-operational-requirements/">4.0 Airspace Classification and Operational Requirements</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A remote pilot obtains a LAANC authorization for a 1-hour window beginning at 10:00 AM in Class D airspace. Due to equipment setup delays, the pilot is unable to launch until 11:15 AM. The LAANC authorization has expired. Under Part 107, what must the pilot do?</p>
         
@@ -784,7 +786,7 @@
           <p>An expired LAANC authorization is no longer valid; the remote pilot must obtain a new authorization covering the actual intended launch time before beginning the flight in controlled airspace.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/weather/143">
+      <div class="seo-cq" data-qb-q="faa-part-107/weather/143" data-key="3">
         <p class="seo-cq-dom"><a href="/faa-part-107/weather/">5.0 Weather</a></p>
         <p class="seo-cq-text"><strong>5.</strong> On a hot day at a high-elevation airport, a remote pilot calculates a density altitude of 7,500 ft while the field elevation is only 4,200 ft MSL. What performance change should the remote pilot anticipate for the sUAS compared to operations at sea level on a standard day?</p>
         
@@ -794,7 +796,7 @@
           <p>At high density altitude, air is less dense, so propellers must spin faster to generate the same thrust; battery consumption increases, flight times decrease, payload capacity is reduced, and hover ceilings may be exceeded more quickly, all resulting in significantly degraded performance.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/loading-and-performance/188">
+      <div class="seo-cq" data-qb-q="faa-part-107/loading-and-performance/188" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/loading-and-performance/">6.0 Loading and Performance</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A remote pilot&#39;s LiPo battery is rated at 5,000 mAh with a 25C continuous discharge rate. During a demanding flight with the sUAS drawing peak currents, the pilot wants to know the maximum continuous current draw the battery is rated to supply. What is the battery&#39;s rated continuous discharge current?</p>
         
@@ -804,7 +806,7 @@
           <p>Battery C-rating represents the multiple of the battery&#39;s capacity that can be discharged continuously; for a 5,000 mAh (5 Ah) battery at 25C: 5 Ah × 25 = 125 A maximum continuous discharge current; this is the fundamental C-rating calculation.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/radio-communications-and-airport-operations/209">
+      <div class="seo-cq" data-qb-q="faa-part-107/radio-communications-and-airport-operations/209" data-key="3">
         <p class="seo-cq-dom"><a href="/faa-part-107/radio-communications-and-airport-operations/">7.0 Radio Communications and Airport Operations</a></p>
         <p class="seo-cq-text"><strong>7.</strong> While reviewing airport diagrams, a remote pilot sees signs with black backgrounds and white numerals positioned along a runway. These signs display the number &#39;5&#39;. What information do these signs provide to pilots?</p>
         
@@ -814,7 +816,7 @@
           <p>Runway distance remaining signs have black backgrounds with white numerals and display the remaining runway length in thousands of feet; a &#39;5&#39; sign means 5,000 feet of runway remain ahead, helping pilots monitor their position during landing or takeoff rolls.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/emergency-procedures-and-aeronautical-decision-making/231">
+      <div class="seo-cq" data-qb-q="faa-part-107/emergency-procedures-and-aeronautical-decision-making/231" data-key="3">
         <p class="seo-cq-dom"><a href="/faa-part-107/emergency-procedures-and-aeronautical-decision-making/">8.0 Emergency Procedures and Aeronautical Decision-Making</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A remote pilot who is experiencing repeated equipment issues during a complex mission says, &#39;These things always go wrong for me, there&#39;s nothing I can do about it.&#39; This statement reflects which hazardous attitude?</p>
         
@@ -824,7 +826,7 @@
           <p>Resignation is the hazardous attitude of feeling that nothing one does matters and that fate or bad luck controls outcomes; the antidote is &#39;I&#39;m not helpless, I can make a difference&#39;; pilots who feel resigned may fail to take corrective action when it could prevent an accident.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/physiology-and-maintenance/293">
+      <div class="seo-cq" data-qb-q="faa-part-107/physiology-and-maintenance/293" data-key="1">
         <p class="seo-cq-dom"><a href="/faa-part-107/physiology-and-maintenance/">9.0 Physiology and Maintenance</a></p>
         <p class="seo-cq-text"><strong>9.</strong> During a GPS-assisted automated sUAS mission near a military installation, the aircraft begins drifting slowly in one direction and the GCS shows GPS accuracy degrading with increasing position error radius. The pilot suspects GPS jamming. What immediate action should the pilot take?</p>
         
@@ -1032,7 +1034,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Part 107</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -19,5 +19,14 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/comptia-cysa-003/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/comptia-cysa-003/?couponCode=KEEPLEARNING",
+  "exam": {
+    "passing": "750 of 900",
+    "cost": "$439",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; Network+, Security+, and 4 years SOC/incident-response experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/"
+  }
 };

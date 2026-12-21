@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -643,6 +644,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Bar Exam: Multistate Bar Examination (MBE)</nav>
       <h1>Bar Exam MBE Practice Test and Practice Exam Questions</h1>
@@ -664,7 +666,7 @@
       
       <h2 id="sample-questions">MBE Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/civil-procedure/32">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/civil-procedure/32" data-key="2">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/civil-procedure/">1.0 Civil Procedure</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A court issued a temporary restraining order without notice to the defendant. Without the defendant&#39;s consent, how long can it last?</p>
         
@@ -674,7 +676,7 @@
           <p>Rule 65(b)(2) limits an ex parte TRO to 14 days, which the court may extend once for a like period for good cause.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/constitutional-law/174">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/constitutional-law/174" data-key="0">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/constitutional-law/">2.0 Constitutional Law</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A state requires that all public school teachers be U.S. citizens. A lawful permanent resident who is a qualified teacher is rejected and sues. How should the court rule?</p>
         
@@ -684,7 +686,7 @@
           <p>States may limit positions that go to the heart of representative government, such as police, probation officers, and public school teachers, to citizens. These political-function restrictions get rational basis review.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/contracts/255">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/contracts/255" data-key="2">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/contracts/">3.0 Contracts</a></p>
         <p class="seo-cq-text"><strong>3.</strong> An insurance policy stated that the insurer would pay a claim only if the insured gave written notice of loss within 30 days. The insured suffered a covered loss and gave written notice on day 45. The insurer suffered no prejudice from the delay. The jurisdiction has no statute or case law adopting a notice-prejudice rule. Under the general rule for express conditions, must the insurer pay?</p>
         
@@ -694,7 +696,7 @@
           <p>Express conditions require strict compliance, so a party&#39;s duty does not arise until the condition occurs. Late notice means the condition failed, unless an excuse such as forfeiture applies, which some courts use for insurance policies.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/criminal-law-procedure/332">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/criminal-law-procedure/332" data-key="1">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/criminal-law-procedure/">4.0 Criminal Law and Procedure</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A defendant set up a bomb near a building and set the timer. Moments later, feeling remorse, the defendant disarmed it before anyone was in danger and told police. No one else was involved. Under the Model Penal Code, does the defendant have a defense to attempt?</p>
         
@@ -704,7 +706,7 @@
           <p>Under the MPC, voluntary and complete renunciation of criminal purpose is an affirmative defense to attempt if the defendant prevents the crime. Abandonment due to remorse, not fear of capture, qualifies.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/evidence/466">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/evidence/466" data-key="0">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/evidence/">5.0 Evidence</a></p>
         <p class="seo-cq-text"><strong>5.</strong> After a customer slipped on a wet floor, a store installed non-slip mats. In the customer&#39;s negligence suit, the customer offers evidence of the new mats to prove the store was negligent. Is it admissible?</p>
         
@@ -714,7 +716,7 @@
           <p>Measures taken after an event that would have made it less likely are not admissible to prove negligence, culpable conduct, or a defect, though they may be used for other purposes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/real-property/560">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/real-property/560" data-key="3">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/real-property/">6.0 Real Property</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A seller contracted to convey marketable title. The seller&#39;s title rested on adverse possession that had never been confirmed by a court in a quiet title action. The buyer refuses to close. In most jurisdictions, is title marketable?</p>
         
@@ -724,7 +726,7 @@
           <p>Title based on adverse possession is generally not marketable unless it has been confirmed by a quiet title judgment, because the buyer may have to litigate.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/real-property/554">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/real-property/554" data-key="2">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/real-property/">6.0 Real Property</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A seller contracted to sell 100 acres. At closing, the seller could convey only 90 acres because a stranger owned the other 10. The buyer still wants the 90 acres. What remedy is available?</p>
         
@@ -734,7 +736,7 @@
           <p>When a seller cannot convey all promised land, the buyer may obtain specific performance of what the seller can convey with an abatement of the price.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="bar-exam-mbe/torts/658">
+      <div class="seo-cq" data-qb-q="bar-exam-mbe/torts/658" data-key="1">
         <p class="seo-cq-dom"><a href="/bar-exam-mbe/torts/">7.0 Torts</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A plaintiff injured by a negligent driver had $20,000 in medical bills paid by health insurance. At trial, the driver seeks to reduce damages by the insurance payment. Under the traditional rule, may the driver do so?</p>
         
@@ -816,7 +818,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">MBE</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

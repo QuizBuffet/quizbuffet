@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/microsoft-az-900-fundamentals/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/microsoft-az-900-fundamentals/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": "40-60",
+    "minutes": 60,
+    "passing": "700 of 1000",
+    "cost": "$99",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "Does not expire",
+    "prerequisites": "None",
+    "retake": "24-hour wait after 1st attempt; 14-day wait between later attempts; max 5 attempts per 12 months",
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/"
+  }
 };

@@ -18,5 +18,16 @@ export const certFull = {
       "label": "NASM CPT Exam Content Outline",
       "url": "https://www.nasm.org/resources/free-content"
     }
-  ]
+  ],
+  "exam": {
+    "questions": 120,
+    "minutes": 120,
+    "passing": "70%",
+    "cost": "Bundled into study packages (~$600-$1,000+)",
+    "delivery": "PSI, computer-based testing center",
+    "validity": "2 years (continuing education units)",
+    "prerequisites": "None required (18+, high school diploma/GED, current CPR/AED certification to practice)",
+    "retake": "Retake fee applies; set by NASM",
+    "source": "https://www.nasm.org/certified-personal-trainer"
+  }
 };

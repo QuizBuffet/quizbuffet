@@ -8,5 +8,13 @@ export const certFull = {
       "label": "Shop MPRE Prep Books on Amazon",
       "url": "https://www.amazon.com/s?k=mpre+prep+book&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 (50 scored, 10 unscored)",
+    "minutes": 120,
+    "passing": "Set by each jurisdiction on a 50 to 150 scale",
+    "cost": "$185",
+    "delivery": "Pearson testing centers, three times a year",
+    "source": "https://www.ncbex.org/exams/mpre"
+  }
 };

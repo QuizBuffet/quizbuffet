@@ -18,5 +18,15 @@ export const certFull = {
       "label": "Scrum.org Official Training",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": 80,
+    "minutes": 60,
+    "passing": "85% (68 of 80)",
+    "cost": "$200 per attempt",
+    "delivery": "Online, launched from your Scrum.org account with a one-time password; English, Japanese, or Simplified Chinese",
+    "validity": "Lifetime; no renewal fee",
+    "prerequisites": "None; a Scrum.org course is recommended but not required",
+    "source": "https://www.scrum.org/assessments/professional-scrum-master-i-certification"
+  }
 };

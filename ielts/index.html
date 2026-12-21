@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -715,6 +716,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IELTS (International English Language Testing System)</nav>
       <h1>IELTS Practice Test and Practice Exam Questions</h1>
@@ -737,7 +739,7 @@
       <p class="cert-book"><a href="/ielts/how-to-book/">How to book the IELTS exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">IELTS Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="ielts/test-format-and-scoring/19">
+      <div class="seo-cq" data-qb-q="ielts/test-format-and-scoring/19" data-key="1">
         <p class="seo-cq-dom"><a href="/ielts/test-format-and-scoring/">1.0 Test Format and Scoring</a></p>
         <p class="seo-cq-text"><strong>1.</strong> What is the highest band on the IELTS scale, and how is it described?</p>
         
@@ -747,7 +749,7 @@
           <p>Bands run from 0 to 9, and band 9 is described as Expert.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/listening/85">
+      <div class="seo-cq" data-qb-q="ielts/listening/85" data-key="1">
         <p class="seo-cq-dom"><a href="/ielts/listening/">2.0 Listening</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Transcript: Tutor: Which site should we use for the field trip? Ali: The forest is closer, but I&#39;m worried the paths will be muddy. Sun: The coast is further away, but it gives us much more data, so I&#39;d go there. Ali: Fair point. Data matters more than mud. Which statement is correct?</p>
         
@@ -757,7 +759,7 @@
           <p>Sun says &quot;I&#39;d go there&quot; about the coast, and Ali replies &quot;Fair point. Data matters more than mud&quot;, so Ali comes round to the coast too.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/academic-reading/190">
+      <div class="seo-cq" data-qb-q="ielts/academic-reading/190" data-key="2">
         <p class="seo-cq-dom"><a href="/ielts/academic-reading/">3.0 Academic Reading</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Desert locusts usually live alone. When heavy rain produces lush vegetation and their numbers rise, crowding triggers a change in their behaviour and colour, and they begin to form huge swarms that can travel long distances. Question: Which ending best completes the sentence &#39;Locusts begin to form swarms when ...&#39;?</p>
         
@@ -767,7 +769,7 @@
           <p>Correct. When &#39;their numbers rise, crowding triggers a change&#39; and &#39;they begin to form huge swarms&#39;.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/general-training-reading/229">
+      <div class="seo-cq" data-qb-q="ielts/general-training-reading/229" data-key="0">
         <p class="seo-cq-dom"><a href="/ielts/general-training-reading/">4.0 General Training Reading</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A General Training candidate is planning how to use the 60 minutes of the Reading paper. Which time plan best reflects how the three sections are built?</p>
         
@@ -777,7 +779,7 @@
           <p>Correct. The paper moves from short everyday texts to workplace texts to one longer general interest text, so saving time for Section 3 makes sense.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/academic-writing-task-1/278">
+      <div class="seo-cq" data-qb-q="ielts/academic-writing-task-1/278" data-key="0">
         <p class="seo-cq-dom"><a href="/ielts/academic-writing-task-1/">5.0 Academic Writing Task 1</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A line graph shows a company&#39;s monthly sales: 200 units in January, 205 in February, 198 in March, 202 in April and 201 in May. Which sentence describes the trend most accurately?</p>
         
@@ -787,7 +789,7 @@
           <p>Correct. All five figures are between 198 and 205, so &quot;fairly stable at around 200&quot; is accurate.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/general-training-writing-task-1/363">
+      <div class="seo-cq" data-qb-q="ielts/general-training-writing-task-1/363" data-key="3">
         <p class="seo-cq-dom"><a href="/ielts/general-training-writing-task-1/">6.0 General Training Writing Task 1</a></p>
         <p class="seo-cq-text"><strong>6.</strong> You missed a deadline for a report and are writing to your manager. Which sentence offers a suitable solution?</p>
         
@@ -797,7 +799,7 @@
           <p>A firm new deadline plus an update today is a practical solution to the missed deadline.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/writing-task-2/450">
+      <div class="seo-cq" data-qb-q="ielts/writing-task-2/450" data-key="2">
         <p class="seo-cq-dom"><a href="/ielts/writing-task-2/">7.0 Writing Task 2</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Some students prefer studying alone, while others prefer group study. Which sentence correctly follows, referring to studying alone?</p>
         
@@ -807,7 +809,7 @@
           <p>Correct. &#39;The former&#39; refers to the first of two items, studying alone, an accurate use of the reference the Coherence and Cohesion descriptors credit.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/speaking/517">
+      <div class="seo-cq" data-qb-q="ielts/speaking/517" data-key="0">
         <p class="seo-cq-dom"><a href="/ielts/speaking/">8.0 Speaking</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Which way of preparing for IELTS Speaking is most likely to help a candidate?</p>
         
@@ -817,7 +819,7 @@
           <p>Correct. Broad practice builds the flexible language that the descriptors reward across all three parts, instead of a script that may not fit.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ielts/grammar-and-vocabulary/582">
+      <div class="seo-cq" data-qb-q="ielts/grammar-and-vocabulary/582" data-key="1">
         <p class="seo-cq-dom"><a href="/ielts/grammar-and-vocabulary/">9.0 Grammar and Vocabulary</a></p>
         <p class="seo-cq-text"><strong>9.</strong> Which sentence best suits the register of an academic essay?</p>
         
@@ -1018,7 +1020,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">IELTS</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

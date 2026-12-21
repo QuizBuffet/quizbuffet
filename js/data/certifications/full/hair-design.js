@@ -18,5 +18,11 @@ export const certFull = {
       "label": "Shop Milady Standard Cosmetology Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+cosmetology&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 weighted)",
+    "minutes": 90,
+    "delivery": "Written theory exam given by your state board or its testing vendor; a practical or written practical exam where the state requires one",
+    "source": "https://nictesting.org/examination-information/"
+  }
 };

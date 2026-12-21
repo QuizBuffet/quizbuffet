@@ -9,5 +9,14 @@ export const certFull = {
       "url": "https://www.amazon.com/s?k=cisco+ccst+cybersecurity+100-160&tag=0003aa-20"
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/cisco-certified-support-technician-ccst-cybersecurity-t/"
+  "udemyCourseUrl": "https://www.udemy.com/course/cisco-certified-support-technician-ccst-cybersecurity-t/",
+  "exam": {
+    "minutes": 50,
+    "cost": "$125 (US)",
+    "delivery": "Pearson VUE, online or test center; Certiport at schools and training centers",
+    "validity": "5 years for certifications earned from July 15, 2025 (earlier ones stay valid for life); recertify by passing any CCST, associate, professional or expert Cisco exam",
+    "prerequisites": "None; about 150 hours of instruction and hands-on practice recommended",
+    "retake": "Unlimited attempts, per Cisco's CCST FAQ",
+    "source": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html"
+  }
 };

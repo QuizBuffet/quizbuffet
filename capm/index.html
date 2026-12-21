@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -628,6 +629,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Certified Associate in Project Management (CAPM)</nav>
       <h1>Certified Associate in Project Management (CAPM) Practice Test and Practice Exam Questions</h1>
@@ -651,7 +653,7 @@
       
       <h2 id="sample-questions">CAPM Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="capm/project-management-fundamentals-and-core-concepts/199">
+      <div class="seo-cq" data-qb-q="capm/project-management-fundamentals-and-core-concepts/199" data-key="0">
         <p class="seo-cq-dom"><a href="/capm/project-management-fundamentals-and-core-concepts/">1.0 Project Management Fundamentals and Core Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A daily stand-up keeps drifting into long design discussions between two members, and others wait with nothing to say. Which technique best keeps the meeting short?</p>
         
@@ -661,7 +663,7 @@
           <p>A parking lot keeps the meeting focused while saving the topic.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/project-management-fundamentals-and-core-concepts/145">
+      <div class="seo-cq" data-qb-q="capm/project-management-fundamentals-and-core-concepts/145" data-key="3">
         <p class="seo-cq-dom"><a href="/capm/project-management-fundamentals-and-core-concepts/">1.0 Project Management Fundamentals and Core Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> The procurement plan requires three quotes for any purchase over 10,000 dollars. The team wants to buy a 15,000 dollar tool from its preferred vendor without competing quotes. What should the project manager do?</p>
         
@@ -671,7 +673,7 @@
           <p>The plan sets the rule, and fair evaluation applies to all vendors.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/predictive-plan-based-methodologies/251">
+      <div class="seo-cq" data-qb-q="capm/predictive-plan-based-methodologies/251" data-key="3">
         <p class="seo-cq-dom"><a href="/capm/predictive-plan-based-methodologies/">2.0 Predictive, Plan-Based Methodologies</a></p>
         <p class="seo-cq-text"><strong>3.</strong> The critical path of a project is 20 days. A parallel path, Y, takes 18 days. An activity on path Y slips by 5 days. What is the duration of the project now?</p>
         
@@ -681,7 +683,7 @@
           <p>Path Y grows to 18 plus 5, which is 23, and it now sets the duration.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/predictive-plan-based-methodologies/268">
+      <div class="seo-cq" data-qb-q="capm/predictive-plan-based-methodologies/268" data-key="2">
         <p class="seo-cq-dom"><a href="/capm/predictive-plan-based-methodologies/">2.0 Predictive, Plan-Based Methodologies</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Activities P and Q are on different paths and both need the same specialist in the same week. P is on the critical path, and Q has 4 days of float and takes 3 days. What should the project manager do?</p>
         
@@ -691,7 +693,7 @@
           <p>Protecting the critical activity and using the float of Q keeps the end date.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/agile-frameworks-and-methodologies/407">
+      <div class="seo-cq" data-qb-q="capm/agile-frameworks-and-methodologies/407" data-key="0">
         <p class="seo-cq-dom"><a href="/capm/agile-frameworks-and-methodologies/">3.0 Agile Frameworks and Methodologies</a></p>
         <p class="seo-cq-text"><strong>5.</strong> The Developers cannot estimate a backlog item because nobody knows if a new technology will work. They plan a short, time-boxed piece of work to find out. What is this called, and what does it produce?</p>
         
@@ -701,7 +703,7 @@
           <p>A spike is a time-boxed investigation, and its result is the learning that the team needs.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/agile-frameworks-and-methodologies/348">
+      <div class="seo-cq" data-qb-q="capm/agile-frameworks-and-methodologies/348" data-key="2">
         <p class="seo-cq-dom"><a href="/capm/agile-frameworks-and-methodologies/">3.0 Agile Frameworks and Methodologies</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A new Developer asks what the product backlog is and who looks after it. Which answer is correct?</p>
         
@@ -711,7 +713,7 @@
           <p>The backlog is the single, ordered list of needs and is owned by the Product Owner.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/business-analysis-frameworks/486">
+      <div class="seo-cq" data-qb-q="capm/business-analysis-frameworks/486" data-key="0">
         <p class="seo-cq-dom"><a href="/capm/business-analysis-frameworks/">4.0 Business Analysis Frameworks</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A business analyst needs to find the person who approves the business case, provides the funds, and champions the project at senior level. Which stakeholder does this describe?</p>
         
@@ -721,7 +723,7 @@
           <p>The sponsor provides funds and senior backing for the project.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="capm/business-analysis-frameworks/467">
+      <div class="seo-cq" data-qb-q="capm/business-analysis-frameworks/467" data-key="1">
         <p class="seo-cq-dom"><a href="/capm/business-analysis-frameworks/">4.0 Business Analysis Frameworks</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A contract fixes high-level scope and three milestone dates, while the delivery teams work in iterations. A business analyst is asked how to support both. What is the best approach?</p>
         
@@ -801,7 +803,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CAPM</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

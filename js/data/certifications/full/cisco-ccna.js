@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/ccna-complete/"
+  "udemyCourseUrl": "https://www.udemy.com/course/ccna-complete/",
+  "exam": {
+    "questions": "~100-120",
+    "minutes": 120,
+    "passing": "Not published (varies by exam form)",
+    "cost": "$300",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required",
+    "retake": "5-day wait after each failed attempt (calendar days); no published attempt limit",
+    "source": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html"
+  }
 };

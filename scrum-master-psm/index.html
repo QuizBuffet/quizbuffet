@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -611,6 +612,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Professional Scrum Master I (PSM I)</nav>
       <h1>Professional Scrum Master I (PSM I) Practice Test and Practice Exam Questions</h1>
@@ -634,7 +636,7 @@
       
       <h2 id="sample-questions">PSM I Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/290">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/290" data-key="3">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/understanding-and-applying-the-scrum-framework/">1.0 Understanding and Applying the Scrum Framework</a></p>
         <p class="seo-cq-text"><strong>1.</strong> At the Retrospective, the Scrum Master notices they are being criticized for the way they facilitate, and wonders whether to leave the room. What fits Scrum?</p>
         
@@ -644,7 +646,7 @@
           <p>The Scrum Master is a member of the Scrum Team and learns from the feedback.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/15">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/15" data-key="2">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/understanding-and-applying-the-scrum-framework/">1.0 Understanding and Applying the Scrum Framework</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A senior stakeholder emails an urgent feature request directly to a Developer, who wonders where to record it. Where does Scrum place such work?</p>
         
@@ -654,7 +656,7 @@
           <p>The Product Backlog is the single source of work for the Scrum Team.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/196">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/understanding-and-applying-the-scrum-framework/196" data-key="0">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/understanding-and-applying-the-scrum-framework/">1.0 Understanding and Applying the Scrum Framework</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A new Developer confuses the Product Backlog and the Sprint Backlog. Which statement correctly separates them?</p>
         
@@ -664,7 +666,7 @@
           <p>The Product Backlog covers the product, and the Sprint Backlog covers one Sprint.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/390">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/390" data-key="0">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/developing-people-and-teams/">2.0 Developing People and Teams</a></p>
         <p class="seo-cq-text"><strong>4.</strong> In a technical discussion, the Scrum Master has an opinion and is a skilled engineer. The Developers are split. The Scrum Master wonders whether to join as a participant or as a facilitator. Which approach fits best?</p>
         
@@ -674,7 +676,7 @@
           <p>Openness about the view keeps trust, and the team keeps its decision.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/397">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/397" data-key="3">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/developing-people-and-teams/">2.0 Developing People and Teams</a></p>
         <p class="seo-cq-text"><strong>5.</strong> To improve as a coach, a Scrum Master wonders how the team sees their work. The Scrum Master is unsure whether to ask for feedback. What is the best approach?</p>
         
@@ -684,7 +686,7 @@
           <p>Seeking feedback models openness and supports learning.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/335">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/developing-people-and-teams/335" data-key="1">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/developing-people-and-teams/">2.0 Developing People and Teams</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Senior managers doubt that Scrum will work and refuse to attend training. The Scrum Teams feel unsupported when they ask those managers for decisions. The Scrum Master wants to lead the organization&#39;s adoption. What approach fits the accountability best?</p>
         
@@ -694,7 +696,7 @@
           <p>Seeing real Increments builds understanding, and the Scrum Master leads by helping.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/managing-products-with-agility/473">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/managing-products-with-agility/473" data-key="3">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/managing-products-with-agility/">3.0 Managing Products with Agility</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Marketing celebrates a million downloads of the app, but analytics show that most users open it once and never return. The Product Owner is pressed to report the downloads as proof of success. What should the Scrum Master help the Product Owner do?</p>
         
@@ -704,7 +706,7 @@
           <p>A fuller view stops one flattering number from hiding the real result.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="scrum-master-psm/managing-products-with-agility/492">
+      <div class="seo-cq" data-qb-q="scrum-master-psm/managing-products-with-agility/492" data-key="3">
         <p class="seo-cq-dom"><a href="/scrum-master-psm/managing-products-with-agility/">3.0 Managing Products with Agility</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Stakeholders push for features and want the team to skip some quality checks to save time. The Product Owner is tempted to agree. How does quality connect to value?</p>
         
@@ -781,7 +783,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">PSM I</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

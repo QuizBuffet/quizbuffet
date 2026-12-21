@@ -27,5 +27,16 @@ export const certFull = {
       "label": "Shop CEH v13 Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=certified+ethical+hacker+v13&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": 125,
+    "minutes": 240,
+    "passing": "Variable cut score (~60-85%, set per exam form)",
+    "cost": "~$1,199-$1,999 (voucher/package dependent)",
+    "delivery": "Pearson VUE, computer-based",
+    "validity": "3 years (EC-Council Continuing Education credits)",
+    "prerequisites": "None required if trained via EC-Council; otherwise 2 years security experience + eligibility application",
+    "retake": "Set by EC-Council; a first retake voucher is typically included, later attempts require repurchase",
+    "source": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/"
+  }
 };

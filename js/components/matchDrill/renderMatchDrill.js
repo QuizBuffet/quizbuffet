@@ -71,7 +71,9 @@ function playWrong(profile) {
   playTone(cfg.freqs, cfg.dur, cfg.type);
 }
 
-export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', soundProfile = 'acronym' }) {
+// head (optional): builds the section header from the hint's HTML, so the live "N left" hint
+// can sit in the header (the cert page's cpHeadHtml); without it the drill draws its own <h3>.
+export function renderMatchDrill({ mountId, heading, head, items, hintNoun = 'term', soundProfile = 'acronym' }) {
   const el = document.getElementById(mountId);
   if (!el || !items || items.length < ROUND + EXTRA) return;
 
@@ -101,7 +103,10 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
 
   function render() {
     const done = matched.size === ROUND;
-    el.innerHTML = `<h3 class="acronym-toggle">${heading}</h3>${renderBody(done)}`;
+    const hint = done ? '' : (selected !== null ? pickedHint() : leftHint());
+    el.innerHTML = head
+      ? `${head(`<p class="acr-hint" aria-live="polite">${hint}</p>`)}${renderBody(done)}`
+      : `<h3 class="acronym-toggle">${heading}</h3>${renderBody(done)}`;
     bind(done);
   }
 
@@ -116,6 +121,7 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
     }
 
     const hint = selected !== null ? pickedHint() : leftHint();
+    const hintP = head ? '' : `<p class="acr-hint">${hint}</p>`;
 
     const termBtns = targets.map((t, i) => {
       const cls = matched.has(i) ? ' matched' : selected === i ? ' selected' : '';
@@ -129,7 +135,7 @@ export function renderMatchDrill({ mountId, heading, items, hintNoun = 'term', s
 
     return `
       <div class="acr-wrap">
-        <p class="acr-hint">${hint}</p>
+        ${hintP}
         <div class="acr-terms">${termBtns}</div>
         <div class="acr-defs">${defBtns}</div>
       </div>`;

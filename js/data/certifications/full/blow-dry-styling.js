@@ -18,5 +18,11 @@ export const certFull = {
       "label": "Shop Cosmetology Exam Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+cosmetology+exam+review&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 (50 weighted)",
+    "minutes": 90,
+    "delivery": "Theory examination in a proctored testing environment, plus a separate NIC practical examination where your state requires it",
+    "source": "https://www.nictesting.org/"
+  }
 };

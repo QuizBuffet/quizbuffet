@@ -30,5 +30,14 @@ export const certFull = {
       "label": "Shop Texas Driver Handbook Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=texas+permit+test+study+guide&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "passing": "70% or better",
+    "cost": "$16 for a learner license under 18 ($15 plus a $1 administrative fee)",
+    "delivery": "Taken during the classroom portion of driver education (commercial school, public school, or parent-taught course) or at a DPS driver license office by appointment, plus a vision exam",
+    "validity": "Learner license expires on your 18th birthday; you must hold it at least 6 months before a provisional license",
+    "prerequisites": "Age 15 to 17; first 6 hours (concurrent method) or all 24 hours (block method) of driver education classroom instruction; a VOE form, diploma, or GED; proof of identity, Texas residency, citizenship or lawful presence, and a social security number; a parent or guardian with you, or a notarized application signed by one",
+    "retake": "After a failed exam your application is held for 90 days; after 90 days or three failed exams you need a new application and fee",
+    "source": "https://www.dps.texas.gov/section/driver-license/texas-learners-license-teen"
+  }
 };

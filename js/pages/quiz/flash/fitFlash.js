@@ -28,6 +28,6 @@ function fitBox(el, max) {
 export function fitFlash(gs) {
   const root = gs?.box.querySelector('.flc');
   if (!root) return;
-  const max = innerWidth >= 768 && innerHeight >= 700 ? 2 : 1.55;
+  const max = innerWidth >= 768 && innerHeight >= 700 ? 1.7 : 1.55;
   root.querySelectorAll('[data-fit]').forEach(el => fitBox(el, max));
 }

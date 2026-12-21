@@ -22,5 +22,16 @@ export const certFull = {
       "label": "Shop Wiley CPAexcel and Becker BAR Discipline Review Books on Amazon",
       "url": "https://www.amazon.com/s?k=wiley+cpa+excel+business+analysis+reporting&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "50 MCQs + 7 TBSs",
+    "minutes": 240,
+    "passing": "75 of 99",
+    "cost": "~$250-350 (varies by state)",
+    "delivery": "Prometric; Discipline sections are offered only in specific quarterly testing windows",
+    "validity": "Rolling 30-month window to pass all 4 sections",
+    "prerequisites": "Set by state board; typically 150 credit hours",
+    "retake": "No fixed wait; re-register through your state board/NASBA for a new NTS after receiving your score",
+    "source": "https://www.aicpa-cima.com/resources/landing/uniform-cpa-examination"
+  }
 };

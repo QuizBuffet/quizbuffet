@@ -18,5 +18,16 @@ export const certFull = {
       "label": "ASQ Official Training",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": "110 (100 scored, 10 unscored)",
+    "minutes": 258,
+    "passing": "550 of 750",
+    "cost": "$483 ($100 less for ASQ members); retakes $283",
+    "delivery": "Prometric test center, computer-based, open book (bring your own references)",
+    "validity": "Lifetime, no recertification required",
+    "prerequisites": "3 years of full-time, paid work experience in one or more areas of the CSSGB Body of Knowledge; no education waivers",
+    "retake": "Unlimited retakes at the retake rate within 2 years of your last attempt, but not in the same testing window as your previous attempt",
+    "source": "https://www.asq.org/cert/six-sigma-green-belt"
+  }
 };

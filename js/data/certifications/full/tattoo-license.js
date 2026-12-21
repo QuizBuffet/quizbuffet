@@ -18,5 +18,14 @@ export const certFull = {
       "label": "Shop Milady Standard Esthetics and Tattooing Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+esthetics+tattooing&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "minutes": "~80 timed + an untimed simulated-procedure section",
+    "passing": "Set by state board (rubric-scored practical, not a percentage test)",
+    "delivery": "Hands-on performance evaluation on a live model at a state-designated testing site",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "State-required training hours and bloodborne pathogen certification",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

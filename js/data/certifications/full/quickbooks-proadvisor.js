@@ -18,5 +18,15 @@ export const certFull = {
       "label": "Intuit Tax Pro Center: Education Resources",
       "url": "https://accountants.intuit.com/training-certification/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "~50 per module (multiple modules)",
+    "passing": "80% per module",
+    "cost": "Free",
+    "delivery": "Online via QuickBooks Online Accountant",
+    "validity": "Annual recertification",
+    "prerequisites": "Free QuickBooks Online Accountant account",
+    "retake": "3 attempts per module",
+    "source": "https://quickbooks.intuit.com/accountants/proadvisor/"
+  }
 };

@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/total-cloud-computing-comptia-cloud-cert-cv0-002/"
+  "udemyCourseUrl": "https://www.udemy.com/course/total-cloud-computing-comptia-cloud-cert-cv0-002/",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "750 of 900",
+    "cost": "~$400",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; Network+, Security+, and 2-3 years systems/network administration experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/"
+  }
 };

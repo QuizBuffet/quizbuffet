@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/comptia-it-fundamentals-simplified/"
+  "udemyCourseUrl": "https://www.udemy.com/course/comptia-it-fundamentals-simplified/",
+  "exam": {
+    "questions": 75,
+    "minutes": 60,
+    "passing": "650 of 900",
+    "cost": "~$130-150",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "Does not expire",
+    "prerequisites": "None",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/"
+  }
 };

@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -595,6 +596,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CPA Information Systems and Controls (ISC)</nav>
       <h1>CPA ISC Information Systems and Controls Practice Test and Practice Exam Questions</h1>
@@ -619,7 +621,7 @@
       
       <h2 id="sample-questions">ISC Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/41">
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/41" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
         <p class="seo-cq-text"><strong>1.</strong> In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?</p>
         
@@ -629,7 +631,7 @@
           <p>Recovery Point Objective (RPO) defines the maximum tolerable data loss: &#39;How old can the most recent backup/restore point be and still allow the business to resume operations?&#39; For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data, so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/12">
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/12" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Under an IaaS agreement with a public cloud provider, which of the following responsibilities is RETAINED by the customer organization rather than delegated to the cloud service provider?</p>
         
@@ -639,7 +641,7 @@
           <p>Under IaaS, the cloud shared responsibility model assigns the following to the customer: (1) Guest OS configuration and security patching, the customer installs and manages the operating system running on the virtual machine; (2) Application security, installing, configuring, and maintaining applications and their access controls; (3) Data encryption, deciding whether to encrypt data at rest within the VM (using OS-level or application-level encryption); (4) Identity and access management, managing who can access the virtual machines and applications; (5) Network security group configuration, configuring firewall rules for network access to the VMs. The provider handles everything below: physical hardware, hypervisor, network infrastructure, and data center facilities.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/9">
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/9" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Which cloud deployment model provisions computing resources for the exclusive use of a single organization, providing the highest degree of control and isolation from other cloud tenants?</p>
         
@@ -649,7 +651,7 @@
           <p>A private cloud provisions all computing resources exclusively for one organization, no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without &#39;noisy neighbor&#39; effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant).</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/22">
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/22" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
         <p class="seo-cq-text"><strong>4.</strong> COBIT 2019 defines a governance system for enterprise IT based on six principles. An organization uses COBIT 2019 to design its IT governance structure. Which COBIT 2019 principle recognizes that the governance system should be tailored to the organization&#39;s specific context, including its size, industry, risk profile, and strategic objectives?</p>
         
@@ -659,7 +661,7 @@
           <p>COBIT 2019 Principle 5 (Tailored to Enterprise Needs) addresses organizational customization: COBIT 2019 introduced design factors, specific contextual variables that influence how an organization should design its governance system, including: enterprise strategy, enterprise goals, risk profile, IT-related issues, threat landscape, compliance requirements, IT role, sourcing model, IT implementation methods, enterprise size. The principle explicitly rejects a one-size-fits-all approach, a startup requires different governance than a global financial institution, and COBIT 2019 provides tools to design an appropriate governance system for each specific context.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/33">
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/33" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
         <p class="seo-cq-text"><strong>5.</strong> During a cyber-attack, an attacker conducts passive reconnaissance on a target company. Which activity is MOST consistent with passive reconnaissance?</p>
         
@@ -669,7 +671,7 @@
           <p>Passive reconnaissance gathers information about the target without direct interaction with target systems, the attacker uses publicly available sources: (1) LinkedIn: employee names, titles, skills, technology stacks, organizational hierarchy; (2) Job postings: reveal technology requirements (&#39;must know Oracle ERP&#39;, &#39;experience with Cisco ASA firewalls&#39;) exposing the company&#39;s technology stack; (3) Press releases and filings: business relationships, acquisitions, key systems; (4) DNS records (public lookups): mail servers, web servers, IP ranges, subdomains; (5) WHOIS: domain registration information; (6) Google hacking (Google dorks): finding exposed files, login pages, error messages indexed by search engines; (7) Shodan.io: internet-connected device discovery without touching target systems. Passive reconnaissance is undetectable by the target because it uses public sources, not direct system interaction.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/21">
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/21" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
         <p class="seo-cq-text"><strong>6.</strong> The CIS Controls (Center for Internet Security Controls) are widely recognized security best practices. CIS Control 1 focuses on which security practice?</p>
         
@@ -679,7 +681,7 @@
           <p>CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that &#39;you cannot secure what you cannot see&#39;, organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls, access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/67">
+      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/67" data-key="0">
         <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Midway through a SOC 1 Type 2 engagement, the service organization cannot provide evidence supporting the operation of controls for a three-month gap in the examination period, and no alternative procedures are available. The scope limitation is significant and pervasive. What is the most appropriate report outcome?</p>
         
@@ -689,7 +691,7 @@
           <p>Correct. A pervasive scope limitation that prevents sufficient appropriate evidence, with no alternative procedures, results in a disclaimer of opinion.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/58">
+      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/58" data-key="1">
         <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
         <p class="seo-cq-text"><strong>8.</strong> During a SOC 2 examination, the service organization&#39;s system description identifies several complementary user entity controls related to user access provisioning. The service auditor is determining the appropriate way to address these CUECs in the report. Which action is appropriate?</p>
         
@@ -780,7 +782,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ISC</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

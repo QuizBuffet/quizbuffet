@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/comptia-a-core-1/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/comptia-a-core-1/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "675 of 900",
+    "cost": "$274 (must also pass Core 2)",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; 12 months hands-on IT support experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/a/"
+  }
 };

@@ -18,5 +18,16 @@ export const certFull = {
       "label": "ASQ Official Training",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": "165 (150 scored, 15 unscored)",
+    "minutes": 258,
+    "passing": "550 of 750",
+    "cost": "$585 ($100 less for ASQ members); retakes $385",
+    "delivery": "Prometric, computer-based, open book (bring your own bound references)",
+    "validity": "3 years; recertify with 18 recertification units or by retaking the exam",
+    "prerequisites": "Two completed Six Sigma projects with signed affidavits, or one completed project with a signed affidavit plus 3 years of full-time, paid work experience in the CSSBB Body of Knowledge",
+    "retake": "Unlimited retakes at the retake rate within 2 years of your last attempt, but not in the same testing window as your previous attempt",
+    "source": "https://www.asq.org/cert/six-sigma-black-belt"
+  }
 };

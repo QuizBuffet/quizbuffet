@@ -19,5 +19,15 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/capm-certification-training/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/capm-certification-training/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": "150 (135 scored, 15 pretest)",
+    "minutes": 180,
+    "cost": "$225 for PMI members, $300 for nonmembers",
+    "delivery": "Computer-based at a test center or online proctored; one optional 10-minute break after question 75",
+    "validity": "3 years; renew with 15 professional development units (PDUs)",
+    "prerequisites": "Secondary diploma (high school, GED, or global equivalent), at least 18 years old, and 23 hours of project management education completed before the exam",
+    "retake": "Up to 3 attempts within your 1-year eligibility period; after 3 attempts, wait 1 year before reapplying",
+    "source": "https://www.pmi.org/certifications/certified-associate-capm"
+  }
 };

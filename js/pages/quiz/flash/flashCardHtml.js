@@ -1,39 +1,40 @@
-// One card, drawn like a playing card (corner indexes: the difficulty as one to four diamonds
-// both faces, decorative and hidden from screen readers).
-// The question on the front (domain chip on a cert-wide deck, difficulty chip with a
-// four-step meter, the stem, code, a "Tap to flip" cue), the correct answer on the back (the answer,
-// then the explanation through cardExplanation.js; no choice letter, since a card shows no choices). Both faces fill the same card; each
-// face's .flc-in is its own scroll box (data-fit: fitFlash.js sizes its text). Every face
-// carries the copy-credit marker.
+// One card, drawn as a cream playing card (corner indexes: the difficulty as one to four diamonds).
+// Front: the domain and "<difficulty> · <points> pts" (the card's base points), the stem and code,
+// a "Tap to flip" cue. Back: an ANSWER chip, the correct answer in the display serif (no choice
+// letter, a card shows no choices), then the explanation through cardExplanation.js. Both faces
+// fill the same card; each face's .flc-in is its own scroll box (data-fit: fitFlash.js sizes its
+// text). Every face carries the copy-credit marker.
 import { formatQuizText } from '../../../utils/formatQuizText.js';
 import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.js';
+import { fmtNum } from '../../../i18n/fmtNum.js';
 import { t } from '../../../i18n/t.js';
 import { cardExplanation } from './cardExplanation.js';
+import { cardPoints } from './cardPoints.js';
+import { cornerIdx } from './cornerIdx.js';
+import { FLIP } from './flashIcons.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LEVELS = ['easy', 'medium', 'medium-hard', 'hard'];
-const FLIP = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 8a6 6 0 0 1 11-2.5M16 12a6 6 0 0 1-11 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15.5 2.5v3.5H12M4.5 17.5V14H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-export function flashCardHtml(q, flipped, showDomain) {
+export function flashCardHtml(q, flipped, domainName) {
   const ref = questionRefAttr(q);
-  const lvl = LEVELS.indexOf(q.difficulty);
-  const meter = lvl < 0 ? '' : `<span class="flc-meter" aria-hidden="true">${LEVELS.map((_, i) => `<i${i <= lvl ? ' class="on"' : ''}></i>`).join('')}</span>`;
-  const chips = `${showDomain && q._domainName ? `<span class="flc-chip flc-chip-dom">${esc(q._domainName)}</span>` : ''}${lvl < 0 ? '' : `<span class="flc-chip">${meter}${t(`difficulty.${q.difficulty}`)}</span>`}`;
+  const pts = fmtNum(cardPoints(q));
+  const lvl = t('flash.cardPts', { level: t(`difficulty.${LEVELS.includes(q.difficulty) ? q.difficulty : 'easy'}`), n: pts });
+  const dom = q._domainName || domainName || '';
   const right = q.answers.find(a => a.id === q.correct) || { id: q.correct, text: '' };
-  const pips = '<i></i>'.repeat(Math.max(1, lvl + 1));
-  const idx = inner => `<span class="flc-idx flc-idx-a" aria-hidden="true">${inner}</span><span class="flc-idx flc-idx-b" aria-hidden="true">${inner}</span>`;
+  const idx = cornerIdx(q.difficulty);
   const code = (c, cls = '') => (c ? `<pre class="q-code ${cls}"${ref}>${esc(c)}</pre>` : '');
   return `<div class="flc-card${flipped ? ' flc-flipped' : ''}" tabindex="-1">
-    <div class="flc-face flc-front"${flipped ? ' inert' : ''}>${idx(pips)}
-      ${chips ? `<div class="flc-chips">${chips}</div>` : ''}
+    <div class="flc-face flc-front"${flipped ? ' inert' : ''}>${idx}
+      <div class="flc-fhead"><span class="flc-dom">${esc(dom)}</span><span class="flc-lvl">${lvl}</span></div>
       <div class="flc-in" data-fit><div class="flc-mid">
         <p class="flc-q${q.text.length > 160 ? ' flc-long' : ''}"${ref}>${formatQuizText(q.text)}</p>${code(q.code)}
       </div></div>
-      <p class="flc-tap" aria-hidden="true">${FLIP}${t('flash.tap')}</p>
+      <p class="flc-tap" aria-hidden="true">${t('flash.tap')} ${FLIP}</p>
     </div>
-    <div class="flc-face flc-back"${flipped ? '' : ' inert'}>${idx(pips)}
-      <div class="flc-head"><span class="flc-kicker">${t('flash.answer')}</span></div>
+    <div class="flc-face flc-back"${flipped ? '' : ' inert'}>${idx}
       <div class="flc-in" data-fit><div class="flc-mid">
+        <span class="flc-kicker">${t('flash.answer')}</span>
         <p class="flc-a"${ref}>${formatQuizText(right.text)}</p>${code(right.code, 'q-code-answer')}
         <p class="flc-exp"${ref}>${formatQuizText(cardExplanation(q))}</p>
       </div></div>

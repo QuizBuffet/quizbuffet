@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -600,6 +601,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft 365 Copilot and Agent Administration Fundamentals</nav>
       <h1>AB-900 Copilot and Agent Administration Practice Test and Practice Exam Questions</h1>
@@ -622,7 +624,7 @@
       
       <h2 id="sample-questions">AB-900 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/159">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/159" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
         <p class="seo-cq-text"><strong>1.</strong> An admin needs a group only to assign licenses and app access. Nobody wants a mailbox, calendar, or site for it. Which group type fits?</p>
         
@@ -632,7 +634,7 @@
           <p>Security groups hold permissions without adding collaboration resources.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/74">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/74" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Which feature opens email attachments in a sandbox to check for malware before the message reaches the inbox?</p>
         
@@ -642,7 +644,7 @@
           <p>Safe Attachments detonates files in a sandbox before delivery.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/136">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/microsoft-365-core-features/136" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/microsoft-365-core-features/">1.0 Identify the core features and objects of Microsoft 365 services</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Identity Secure Score recommends requiring MFA for administrative roles. What happens to the score when the admin completes this action?</p>
         
@@ -652,7 +654,7 @@
           <p>Each completed action adds its points to the score.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/218">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/218" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Security wants to see how many Copilot interactions referenced sensitive information this month. Which Purview solution shows this view?</p>
         
@@ -662,7 +664,7 @@
           <p>DSPM for AI reports on AI interactions that contain sensitive information.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/217">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/217" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Finance needs certain approved invoices locked so nobody can edit or delete them during the retention period. Which feature fits?</p>
         
@@ -672,7 +674,7 @@
           <p>Record labels restrict editing and deletion while retention applies.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/275">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/data-protection-and-governance/275" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/data-protection-and-governance/">2.0 Understand data protection and governance tasks for Microsoft 365 and Copilot</a></p>
         <p class="seo-cq-text"><strong>6.</strong> An analyst can see counts of sensitive files in Data Explorer but cannot open the actual file contents. What is missing?</p>
         
@@ -682,7 +684,7 @@
           <p>Viewing item contents in Data Explorer needs a separate content viewer role.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/482">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/482" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/copilot-and-agent-administration/">3.0 Perform basic administrative tasks for Copilot and agents</a></p>
         <p class="seo-cq-text"><strong>7.</strong> An admin reviews an agent request and finds it connects to an unapproved external service. What should happen?</p>
         
@@ -692,7 +694,7 @@
           <p>Rejecting with reasons protects data and helps the maker fix it.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/386">
+      <div class="seo-cq" data-qb-q="microsoft-ab-900/copilot-and-agent-administration/386" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-ab-900/copilot-and-agent-administration/">3.0 Perform basic administrative tasks for Copilot and agents</a></p>
         <p class="seo-cq-text"><strong>8.</strong> What is Microsoft 365 Copilot Chat?</p>
         
@@ -757,7 +759,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">AB-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/comptia-network-009/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/comptia-network-009/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "720 of 900",
+    "cost": "$399",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; A+ and 9-12 months networking experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/network/"
+  }
 };

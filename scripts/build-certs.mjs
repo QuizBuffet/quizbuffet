@@ -45,8 +45,9 @@ function bankDate(slug) {
 // Read by exactly one cert's own page (renderCertHeader.js, affiliateLinksHTML.js), the quiz
 // results/domain-complete "Study next" box (mountStudyNext.js), or the
 // home-grid hover preview (certPreview.js) once narrowed to that one cert.
-const FULL_FIELDS = ['about', 'details', 'officialSources', 'affiliates', 'udemyCourseUrl', 'extraUdemyCourses', 'studyNextLab'];
-// exam, faq, guide, seoName/seoTitle/seoH1/seoDescription are read only by
+// exam: also read by the cert page's Exam format box (renderCertAbout.js / examBoxHtml.js).
+const FULL_FIELDS = ['about', 'details', 'officialSources', 'affiliates', 'udemyCourseUrl', 'extraUdemyCourses', 'studyNextLab', 'exam'];
+// faq, guide, seoName/seoTitle/seoH1/seoDescription are read only by
 // scripts/build-seo.mjs at build time, which imports the per-cert source files directly,
 // so they are never duplicated into a browser-facing bundle at all.
 

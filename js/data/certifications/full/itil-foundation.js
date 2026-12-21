@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/itil-4-foundation-practice-certification-exams-6-exams-q/?couponCode=KEEPLEARNING"
+  "udemyCourseUrl": "https://www.udemy.com/course/itil-4-foundation-practice-certification-exams-6-exams-q/?couponCode=KEEPLEARNING",
+  "exam": {
+    "questions": 40,
+    "minutes": 60,
+    "passing": "26 of 40 (65%)",
+    "cost": "US$690 for the PeopleCert exam bundle (exam voucher, official eBook and Learning Resource Kit); PeopleCert does not list the exam alone, and prices can differ by country",
+    "delivery": "PeopleCert, online proctored or accredited training organization",
+    "validity": "3 years (since the 2023 scheme update)",
+    "prerequisites": "None",
+    "retake": "Set by PeopleCert/training provider; no universal fixed wait published",
+    "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+  }
 };

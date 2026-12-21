@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -583,6 +584,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Esthetics Combined Practice License</nav>
       <h1>Esthetics Combined Practice License Practice Test and Practice Exam Questions</h1>
@@ -606,7 +608,7 @@
       
       <h2 id="sample-questions">Esthetics Combined Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/327">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/327" data-key="0">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> After assisting with a procedure, where does a used needle go?</p>
         
@@ -616,7 +618,7 @@
           <p>Needles go straight into sharps containers; recapping causes sticks.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/285">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/285" data-key="1">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Which unit measures resistance?</p>
         
@@ -626,7 +628,7 @@
           <p>Ohms measure resistance.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/198">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/198" data-key="1">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A client constantly picks at small pimples, leaving open sores and scars. What is this called?</p>
         
@@ -636,7 +638,7 @@
           <p>Acne excoriée results from compulsive picking.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/73">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/scientific-concepts/73" data-key="2">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A client is allergic to latex. Which gloves should the esthetician use?</p>
         
@@ -646,7 +648,7 @@
           <p>Nitrile and vinyl contain no latex.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/364">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/364" data-key="2">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/skin-care-and-services/">2.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A client on a series of strong peels mentions she is newly pregnant. What should happen?</p>
         
@@ -656,7 +658,7 @@
           <p>Pregnancy changes which actives and services are appropriate; physician guidance helps.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/442">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/442" data-key="3">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/skin-care-and-services/">2.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Why does facial MLD usually begin at the neck?</p>
         
@@ -666,7 +668,7 @@
           <p>Clearing the terminus and neck nodes first lets facial lymph drain.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/579">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/579" data-key="1">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/skin-care-and-services/">2.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Which condition rules out dermaplaning on that area?</p>
         
@@ -676,7 +678,7 @@
           <p>Blading over active acne can spread bacteria and injure lesions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/550">
+      <div class="seo-cq" data-qb-q="esthetics-combined-practice/skin-care-and-services/550" data-key="1">
         <p class="seo-cq-dom"><a href="/esthetics-combined-practice/skin-care-and-services/">2.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Why are red and blue LED often combined for acne?</p>
         
@@ -742,7 +744,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Esthetics Combined</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -18,5 +18,16 @@ export const certFull = {
       "label": "CFPB Mortgage Rules and Guidance",
       "url": "https://www.consumerfinance.gov/compliance/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "120 (115 scored + 5 unscored)",
+    "minutes": 190,
+    "passing": "75%",
+    "cost": "$110 (rises to $120 on March 1, 2027)",
+    "delivery": "Prometric",
+    "validity": "License renews annually with 8 hours continuing education",
+    "prerequisites": "20-hour NMLS-approved pre-license education",
+    "retake": "30-day wait after each of the first 3 attempts; 180 days after the 4th+",
+    "source": "https://mortgage.nationwidelicensingsystem.org/Pages/default.aspx"
+  }
 };

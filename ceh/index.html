@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -707,6 +708,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Certified Ethical Hacker (CEH)</nav>
       <h1>Certified Ethical Hacker (CEH) Practice Test and Practice Exam Questions</h1>
@@ -731,7 +733,7 @@
       <p class="cert-book"><a href="/ceh/how-to-book/">How to book the CEH exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">CEH Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="ceh/information-security-overview/21">
+      <div class="seo-cq" data-qb-q="ceh/information-security-overview/21" data-key="1">
         <p class="seo-cq-dom"><a href="/ceh/information-security-overview/">1.0 Information Security and Ethical Hacking Overview</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Which U.S. federal statute specifically criminalizes unauthorized access to computer systems and serves as the primary legal basis under which unauthorized hacking is prosecuted in the United States?</p>
         
@@ -741,7 +743,7 @@
           <p>The Computer Fraud and Abuse Act (CFAA), codified at 18 U.S.C. § 1030, is the primary U.S. federal statute criminalizing unauthorized access to computer systems, unauthorized access to obtain information, computer fraud, and causing damage to protected computers. Ethical hackers obtain written authorization specifically to avoid CFAA criminal and civil liability.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/reconnaissance-techniques/57">
+      <div class="seo-cq" data-qb-q="ceh/reconnaissance-techniques/57" data-key="3">
         <p class="seo-cq-dom"><a href="/ceh/reconnaissance-techniques/">2.0 Reconnaissance Techniques</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Which Nmap flag enables version detection, probing open ports to identify the specific service software and version number running behind each port?</p>
         
@@ -751,7 +753,7 @@
           <p>The -sV flag (service version detection) sends additional probes to each open port and compares responses against Nmap&#39;s service probe database (nmap-service-probes) to identify the software name and version. Example output: &#39;22/tcp open ssh OpenSSH 8.9p1 Ubuntu 3ubuntu0.6 (Ubuntu Linux; protocol 2.0)&#39;. Version detection enables researchers to identify exactly which software is running for targeted CVE research.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/system-hacking/37">
+      <div class="seo-cq" data-qb-q="ceh/system-hacking/37" data-key="1">
         <p class="seo-cq-dom"><a href="/ceh/system-hacking/">3.0 System Hacking Phases and Attack Techniques</a></p>
         <p class="seo-cq-text"><strong>3.</strong> In Metasploit post-exploitation, which Meterpreter command uploads a file from the attacker&#39;s local machine to the compromised target system?</p>
         
@@ -761,7 +763,7 @@
           <p>&#39;meterpreter&gt; upload /local/path/tool.exe C:\remote\path\tool.exe&#39; transfers a file from the attacker&#39;s local filesystem to the target system. This is used to deliver post-exploitation tools (privilege escalation exploits, credential dumpers, persistence installers) to the compromised host without requiring separate file transfer channels.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/network-and-perimeter-hacking/101">
+      <div class="seo-cq" data-qb-q="ceh/network-and-perimeter-hacking/101" data-key="0">
         <p class="seo-cq-dom"><a href="/ceh/network-and-perimeter-hacking/">4.0 Network and Perimeter Hacking</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Hydra is a network login brute-force tool. Which Hydra command attempts SSH authentication against 192.168.1.100 using a list of usernames and passwords?</p>
         
@@ -771,7 +773,7 @@
           <p>Hydra&#39;s standard syntax for multi-user/multi-password attacks: &#39;-L users.txt&#39; specifies a username list file (capital L for list, lowercase -l for single username). &#39;-P passwords.txt&#39; specifies a password list file (capital P for list, lowercase -p for single password). &#39;192.168.1.100&#39; is the target IP. &#39;ssh&#39; specifies the protocol/service. Additional common flags: &#39;-t 4&#39; (4 parallel tasks for speed), &#39;-V&#39; (verbose mode showing each attempt), &#39;-s 22&#39; (custom port if non-standard). Organizations defend against Hydra by implementing account lockout, rate limiting, fail2ban (blocking IPs after failed attempts), and requiring key-based authentication for SSH instead of passwords.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/web-application-hacking/25">
+      <div class="seo-cq" data-qb-q="ceh/web-application-hacking/25" data-key="1">
         <p class="seo-cq-dom"><a href="/ceh/web-application-hacking/">5.0 Web Application Hacking</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Which tool performs comprehensive web server and application fingerprinting by analyzing HTTP response headers, HTML structure, JavaScript files, cookies, and meta tags to identify the technology stack (CMS, framework, server, analytics)?</p>
         
@@ -781,7 +783,7 @@
           <p>WhatWeb is designed specifically for web application fingerprinting. It uses over 1,800 plugins to identify technologies from: HTTP headers (Server, X-Powered-By, Set-Cookie), HTML meta tags, JavaScript libraries (jQuery version from file references), CMS-specific HTML patterns (WordPress wp-content paths, Joomla templates), favicon hashes, and error page patterns. WhatWeb supports stealth levels from passive (mimicking browser) to aggressive (multiple requests). The output identifies the complete technology stack for attack planning.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/wireless-network-hacking/27">
+      <div class="seo-cq" data-qb-q="ceh/wireless-network-hacking/27" data-key="0">
         <p class="seo-cq-dom"><a href="/ceh/wireless-network-hacking/">6.0 Wireless Network Hacking</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Which wireless security system automatically detects unauthorized wireless devices and actively terminates their connections by sending containment frames, in addition to generating alerts?</p>
         
@@ -791,7 +793,7 @@
           <p>A Wireless Intrusion Prevention System (WIPS) actively responds to detected threats by sending containment measures, typically forged deauthentication frames targeting rogue APs or unauthorized clients to prevent them from maintaining connections. Beyond detection, WIPS takes automated preventive action. Enterprise solutions like Cisco CleanAir, Aruba RFProtect, and Extreme AirDefense provide WIPS capabilities integrated with centralized wireless controllers.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/mobile-iot-and-ot-hacking/14">
+      <div class="seo-cq" data-qb-q="ceh/mobile-iot-and-ot-hacking/14" data-key="2">
         <p class="seo-cq-dom"><a href="/ceh/mobile-iot-and-ot-hacking/">7.0 Mobile Platform, IoT, and OT Hacking</a></p>
         <p class="seo-cq-text"><strong>7.</strong> An employee reports their MDM-enrolled corporate smartphone stolen. IT needs to protect sensitive corporate email and documents on the device immediately. Which MDM capability provides the MOST appropriate response for a BYOD device?</p>
         
@@ -801,7 +803,7 @@
           <p>Selective remote wipe (also called corporate wipe or selective wipe) is the appropriate response for BYOD devices. It erases only the MDM-managed container, deleting corporate email, apps, documents, certificates, and VPN configurations, while leaving all personal content (photos, personal apps, personal accounts) intact. This balances data security with the employee&#39;s privacy rights and avoids destroying personal data on a device the employee owns.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/cloud-computing/23">
+      <div class="seo-cq" data-qb-q="ceh/cloud-computing/23" data-key="3">
         <p class="seo-cq-dom"><a href="/ceh/cloud-computing/">8.0 Cloud Computing</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A security team wants to implement a solution that continuously evaluates their cloud infrastructure configurations against security benchmarks (CIS, PCI DSS, HIPAA) and alerts on deviations such as publicly accessible storage buckets or unrestricted security groups. Which tool category addresses this requirement?</p>
         
@@ -811,7 +813,7 @@
           <p>Cloud Security Posture Management (CSPM) tools (such as Prisma Cloud, Wiz, AWS Security Hub, or Microsoft Defender for Cloud) are specifically designed to continuously assess cloud infrastructure configurations against security standards, identify misconfigurations, and track compliance posture over time. They directly address the scenario&#39;s requirement for benchmark-based configuration monitoring and misconfiguration alerting.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="ceh/cryptography/13">
+      <div class="seo-cq" data-qb-q="ceh/cryptography/13" data-key="1">
         <p class="seo-cq-dom"><a href="/ceh/cryptography/">9.0 Cryptography</a></p>
         <p class="seo-cq-text"><strong>9.</strong> In a Public Key Infrastructure (PKI), which entity is specifically responsible for digitally signing and issuing certificates that cryptographically bind a public key to an identity?</p>
         
@@ -940,7 +942,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CEH</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

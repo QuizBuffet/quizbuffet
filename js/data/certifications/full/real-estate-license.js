@@ -18,5 +18,15 @@ export const certFull = {
       "label": "PSI: Real Estate Examination Program",
       "url": "https://www.psiexams.com/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": 152,
+    "passing": "75%",
+    "cost": "$121 (PSI testing fee)",
+    "delivery": "PSI test centers",
+    "validity": "License renews per GREC schedule",
+    "prerequisites": "75-hour GREC-approved prelicense course",
+    "retake": "Re-register with PSI/GREC and pay the testing fee again; no long mandatory wait",
+    "source": "https://grec.state.ga.us/"
+  }
 };

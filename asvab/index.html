@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -759,6 +760,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ASVAB (Armed Services Vocational Aptitude Battery)</nav>
       <h1>ASVAB (Armed Services Vocational Aptitude Battery) Practice Test and Practice Exam Questions</h1>
@@ -780,7 +782,7 @@
       <p class="cert-book"><a href="/asvab/how-to-book/">How to book the ASVAB exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">ASVAB Sample Questions</h2>
       <p>Try 10 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="asvab/general-science/23">
+      <div class="seo-cq" data-qb-q="asvab/general-science/23" data-key="3">
         <p class="seo-cq-dom"><a href="/asvab/general-science/">1.0 General Science</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A wooden block measures 10 cm by 5 cm by 4 cm and has a mass of 120 grams. Water has a density of 1 g/cm^3. Which statement about the block placed in water is correct?</p>
         
@@ -790,7 +792,7 @@
           <p>Correct. Volume = 10 x 5 x 4 = 200 cm^3. Density = 120 g / 200 cm^3 = 0.6 g/cm^3, which is less than water&#39;s 1 g/cm^3, so it floats.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/arithmetic-reasoning/128">
+      <div class="seo-cq" data-qb-q="asvab/arithmetic-reasoning/128" data-key="2">
         <p class="seo-cq-dom"><a href="/asvab/arithmetic-reasoning/">2.0 Arithmetic Reasoning</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A square garden is 9 feet on each side. How many feet of fencing are needed to go all the way around it?</p>
         
@@ -800,7 +802,7 @@
           <p>The perimeter of a square is 4 x side = 4 x 9 = 36 feet.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/word-knowledge/168">
+      <div class="seo-cq" data-qb-q="asvab/word-knowledge/168" data-key="2">
         <p class="seo-cq-dom"><a href="/asvab/word-knowledge/">3.0 Word Knowledge</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A biannual meeting takes place</p>
         
@@ -810,7 +812,7 @@
           <p>Biannual means twice a year.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/paragraph-comprehension/247">
+      <div class="seo-cq" data-qb-q="asvab/paragraph-comprehension/247" data-key="0">
         <p class="seo-cq-dom"><a href="/asvab/paragraph-comprehension/">4.0 Paragraph Comprehension</a></p>
         <p class="seo-cq-text"><strong>4.</strong> The scouts had been told the bridge was safe, and from the riverbank it certainly looked sturdy. Its painted rails gleamed, and its deck was freshly swept. Only when the first wagon rolled onto it did the rotten beams beneath reveal the lie. The lie refers to</p>
         
@@ -820,7 +822,7 @@
           <p>The scouts were told the bridge was safe and it looked sturdy, but the rotten beams proved that idea false.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/mathematics-knowledge/341">
+      <div class="seo-cq" data-qb-q="asvab/mathematics-knowledge/341" data-key="2">
         <p class="seo-cq-dom"><a href="/asvab/mathematics-knowledge/">5.0 Mathematics Knowledge</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Which list orders 5/8, 0.6, and 62% from least to greatest?</p>
         
@@ -830,7 +832,7 @@
           <p>As decimals: 0.6 = 0.600, 62% = 0.620, and 5/8 = 0.625. So the order is 0.6, 62%, 5/8.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/electronics-information/429">
+      <div class="seo-cq" data-qb-q="asvab/electronics-information/429" data-key="0">
         <p class="seo-cq-dom"><a href="/asvab/electronics-information/">6.0 Electronics Information</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Two identical 60-watt lamps are wired in parallel across a 120-volt supply. If one lamp burns out, what happens to the other lamp?</p>
         
@@ -840,7 +842,7 @@
           <p>Correct. Each parallel branch has its own path to the source, so the other lamp still gets the full 120 volts.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/auto-information/454">
+      <div class="seo-cq" data-qb-q="asvab/auto-information/454" data-key="2">
         <p class="seo-cq-dom"><a href="/asvab/auto-information/">7.0 Auto Information</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A car fails an emissions test for high carbon monoxide, hydrocarbons, and oxides of nitrogen together. Which part&#39;s main job is to reduce all three?</p>
         
@@ -850,7 +852,7 @@
           <p>Correct. A three-way converter oxidizes CO and hydrocarbons and reduces oxides of nitrogen, using catalysts such as platinum and rhodium.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/shop-information/536">
+      <div class="seo-cq" data-qb-q="asvab/shop-information/536" data-key="2">
         <p class="seo-cq-dom"><a href="/asvab/shop-information/">8.0 Shop Information</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A welder must hold two small steel plates firmly to a metal table with a screw-tightened clamp that will not slip. Which clamp is the usual choice?</p>
         
@@ -860,7 +862,7 @@
           <p>A C-clamp&#39;s C-shaped steel frame and threaded screw give strong, steady pressure on parts at a table edge.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/mechanical-comprehension/607">
+      <div class="seo-cq" data-qb-q="asvab/mechanical-comprehension/607" data-key="1">
         <p class="seo-cq-dom"><a href="/asvab/mechanical-comprehension/">9.0 Mechanical Comprehension</a></p>
         <p class="seo-cq-text"><strong>9.</strong> Water flows at 3 feet per second through a pipe with a cross-section of 4 square inches. The pipe then narrows to a section of 1 square inch. How fast does the water move in the narrow section?</p>
         
@@ -870,7 +872,7 @@
           <p>The volume flowing per second stays the same, so speed times area is constant: 3 x 4 = 1 x v, giving v = 12 feet per second.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="asvab/assembling-objects/682">
+      <div class="seo-cq" data-qb-q="asvab/assembling-objects/682" data-key="0">
         <p class="seo-cq-dom"><a href="/asvab/assembling-objects/">10.0 Assembling Objects</a></p>
         <p class="seo-cq-text"><strong>10.</strong> A triangle piece points upward. After a half turn, where does its point face?</p>
         
@@ -1131,7 +1133,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ASVAB</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -23,5 +23,16 @@ export const certFull = {
       "label": "PSI Exams: FAA Knowledge Testing",
       "url": "https://faa.psiexams.com/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 General, 100 Airframe, 100 Powerplant",
+    "minutes": 120,
+    "passing": "70% on each knowledge test (up to 2 hours each)",
+    "cost": "Knowledge test fee set by PSI; oral and practical fee set by the examiner; free knowledge tests for eligible military under JSAMTCC",
+    "delivery": "Knowledge tests at a PSI testing center; oral and practical with a Designated Mechanic Examiner",
+    "validity": "Valid until surrendered, suspended, or revoked; all tests must be passed within a 24-month period",
+    "prerequisites": "Age 18+, read, write, speak, and understand English, plus 18 months of practical experience per rating (30 months for both together) or graduation from an FAA-approved AMT school (or the JSAMTCC military course)",
+    "retake": "Wait 30 days, or retest sooner with a signed statement from a holder of the certificate and rating sought, certifying additional instruction in each failed subject",
+    "source": "https://www.faa.gov/mechanics/become"
+  }
 };

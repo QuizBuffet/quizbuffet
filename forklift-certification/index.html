@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -648,6 +649,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Forklift Operator Certification</nav>
       <h1>Forklift Operator Certification Practice Test and Practice Exam (OSHA 29 CFR 1910.178)</h1>
@@ -671,7 +673,7 @@
       
       <h2 id="sample-questions">OSHA 1910.178 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="forklift-certification/forklift-fundamentals/35">
+      <div class="seo-cq" data-qb-q="forklift-certification/forklift-fundamentals/35" data-key="2">
         <p class="seo-cq-dom"><a href="/forklift-certification/forklift-fundamentals/">1.0 Forklift Fundamentals and Markings</a></p>
         <p class="seo-cq-text"><strong>1.</strong> On site, a forklift is fitted with a clamp attachment. What should the operator verify before use?</p>
         
@@ -681,7 +683,7 @@
           <p>Operators must understand how attachments affect capacity and safe operation before handling loads. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/components-and-protective-features/49">
+      <div class="seo-cq" data-qb-q="forklift-certification/components-and-protective-features/49" data-key="1">
         <p class="seo-cq-dom"><a href="/forklift-certification/components-and-protective-features/">2.0 Components and Protective Features</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Where might a protective barrier be needed on a forklift?</p>
         
@@ -691,7 +693,7 @@
           <p>The workbook gives this as an example of guarding needed for hazardous shear-point exposure. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/stability-and-load-center/87">
+      <div class="seo-cq" data-qb-q="forklift-certification/stability-and-load-center/87" data-key="1">
         <p class="seo-cq-dom"><a href="/forklift-certification/stability-and-load-center/">3.0 Stability and Load Center</a></p>
         <p class="seo-cq-text"><strong>3.</strong> On site, what happens to a forklift&#39;s center of gravity when the mast tilts or the load is raised?</p>
         
@@ -701,7 +703,7 @@
           <p>Because a forklift has moving parts, the center of gravity changes as the mast tilts and the upright raises or lowers. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/stability-and-load-center/108">
+      <div class="seo-cq" data-qb-q="forklift-certification/stability-and-load-center/108" data-key="2">
         <p class="seo-cq-dom"><a href="/forklift-certification/stability-and-load-center/">3.0 Stability and Load Center</a></p>
         <p class="seo-cq-text"><strong>4.</strong> During forklift stability training, which surface condition can contribute to instability?</p>
         
@@ -711,7 +713,7 @@
           <p>Surface conditions such as potholes, debris, slick areas, and uneven floors affect forklift stability. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/seat-belt-and-operating-conditions/138">
+      <div class="seo-cq" data-qb-q="forklift-certification/seat-belt-and-operating-conditions/138" data-key="0">
         <p class="seo-cq-dom"><a href="/forklift-certification/seat-belt-and-operating-conditions/">4.0 Seat Belt Safety and Operating Conditions</a></p>
         <p class="seo-cq-text"><strong>5.</strong> During forklift operating-condition training, what is a safe practice near ramps or platform edges?</p>
         
@@ -721,7 +723,7 @@
           <p>Forklift operators should keep a safe distance from edges to avoid tip-over or fall hazards. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/safe-operation/180">
+      <div class="seo-cq" data-qb-q="forklift-certification/safe-operation/180" data-key="0">
         <p class="seo-cq-dom"><a href="/forklift-certification/safe-operation/">5.0 Safe Operation: Loads, Travel, and Shutdown</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Which load requires additional caution during placing and stacking?</p>
         
@@ -731,7 +733,7 @@
           <p>The workbook specifically instructs operators to use additional caution with unusually shaped or off-center loads. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/pedestrian-safety-and-work-platforms/235">
+      <div class="seo-cq" data-qb-q="forklift-certification/pedestrian-safety-and-work-platforms/235" data-key="3">
         <p class="seo-cq-dom"><a href="/forklift-certification/pedestrian-safety-and-work-platforms/">6.0 Pedestrian Safety and Work Platforms</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Which communication practice best supports pedestrian safety?</p>
         
@@ -741,7 +743,7 @@
           <p>Clear communication and stopping when uncertain reduce struck-by and crush hazards. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="forklift-certification/training-evaluation-and-certification/298">
+      <div class="seo-cq" data-qb-q="forklift-certification/training-evaluation-and-certification/298" data-key="3">
         <p class="seo-cq-dom"><a href="/forklift-certification/training-evaluation-and-certification/">7.0 Training, Evaluation, and Certification</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Which decision best supports safe operator authorization?</p>
         
@@ -878,7 +880,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">OSHA 1910.178</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

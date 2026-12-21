@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-advanced-networking-specialty-ans/"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-advanced-networking-specialty-ans/",
+  "exam": {
+    "questions": "65 (50 scored + 15 unscored)",
+    "minutes": 170,
+    "passing": "750 of 1000",
+    "cost": "$300",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; 5 years networking + hands-on complex AWS network design experience recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/"
+  }
 };

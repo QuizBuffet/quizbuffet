@@ -8,5 +8,13 @@ export const certFull = {
       "label": "Shop MBE Prep Books on Amazon",
       "url": "https://www.amazon.com/s?k=mbe+bar+exam+prep+book&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "200 (175 scored, 25 unscored)",
+    "minutes": 360,
+    "passing": "No separate MBE pass mark; each jurisdiction sets a passing total score (260 to 280 in UBE jurisdictions)",
+    "cost": "Set by each jurisdiction as part of its bar exam application fee",
+    "delivery": "Given by each jurisdiction as part of its bar exam",
+    "source": "https://www.ncbex.org/exams/mbe"
+  }
 };

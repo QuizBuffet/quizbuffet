@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -623,6 +624,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Cosmetology License</nav>
       <h1>Cosmetology License Practice Test and Practice Exam Questions</h1>
@@ -646,7 +648,7 @@
       
       <h2 id="sample-questions">Cosmetology Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cosmetology-license/scientific-concepts/80">
+      <div class="seo-cq" data-qb-q="cosmetology-license/scientific-concepts/80" data-key="3">
         <p class="seo-cq-dom"><a href="/cosmetology-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Ammonium hydroxide is included in permanent hair color formulas primarily because it:</p>
         
@@ -656,7 +658,7 @@
           <p>Ammonium hydroxide raises the formula&#39;s pH to approximately 9.5-10.5, lifting and swelling the cuticle so dye intermediates penetrate the cortex; it also activates hydrogen peroxide to release oxygen, initiating the oxidation reaction that couples dye intermediates into large permanent color molecules within the cortex.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/scientific-concepts/47">
+      <div class="seo-cq" data-qb-q="cosmetology-license/scientific-concepts/47" data-key="0">
         <p class="seo-cq-dom"><a href="/cosmetology-license/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A cosmetology student must distinguish among types of alopecia for the state board exam. Which form of alopecia is defined as complete loss of all hair on the scalp only, as distinguished from loss of all body hair?</p>
         
@@ -666,7 +668,7 @@
           <p>Alopecia totalis is the complete loss of all terminal hair specifically on the scalp; it represents a severe progression of alopecia areata involving the entire scalp but not necessarily including body hair, eyebrows, or eyelashes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/hair-care-and-services/122">
+      <div class="seo-cq" data-qb-q="cosmetology-license/hair-care-and-services/122" data-key="2">
         <p class="seo-cq-dom"><a href="/cosmetology-license/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A salon uses cloth towels for shampoo services. To meet infection control standards, cloth towels used on one client must be:</p>
         
@@ -676,7 +678,7 @@
           <p>Cloth towels used during salon services are considered soiled after each client contact and must be placed immediately into a designated, labeled soiled linen container; they must be laundered (washed with detergent and appropriate water temperature) before they are considered clean and safe for reuse on any client.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/hair-care-and-services/133">
+      <div class="seo-cq" data-qb-q="cosmetology-license/hair-care-and-services/133" data-key="2">
         <p class="seo-cq-dom"><a href="/cosmetology-license/hair-care-and-services/">2.0 Hair Care and Services</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Before beginning a shampoo service, the cosmetologist adjusts the water temperature. The appropriate water temperature for a shampoo service is:</p>
         
@@ -686,7 +688,7 @@
           <p>Comfortably warm water is the professional standard for the shampoo service: warm water is effective at dissolving oils, product buildup, and allowing the shampoo&#39;s surfactants to work efficiently, while remaining comfortable and safe for the client&#39;s scalp; the cosmetologist should always test the water temperature on the inside of their wrist before applying it to the client&#39;s scalp.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/skin-care-and-services/241">
+      <div class="seo-cq" data-qb-q="cosmetology-license/skin-care-and-services/241" data-key="0">
         <p class="seo-cq-dom"><a href="/cosmetology-license/skin-care-and-services/">3.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A cosmetologist selects a kaolin clay mask for a client with oily, acne-prone skin. What is the primary function of a clay-based mask in a professional facial service?</p>
         
@@ -696,7 +698,7 @@
           <p>Kaolin and bentonite clay masks absorb excess sebum, surface oils, and impurities from the skin through their porous, negatively charged mineral structure; as the clay dries on the skin, it draws sebum and debris from the follicular openings toward the surface through capillary action; the drying process also temporarily constricts the skin surface, producing the characteristic tightening and mattifying effect that makes clay masks appropriate for oily and combination skin types.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/skin-care-and-services/233">
+      <div class="seo-cq" data-qb-q="cosmetology-license/skin-care-and-services/233" data-key="3">
         <p class="seo-cq-dom"><a href="/cosmetology-license/skin-care-and-services/">3.0 Skin Care and Services</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A cosmetologist is considering using a Wood&#39;s lamp (UV lamp) as part of a skin analysis service. Which infection control practice must be followed when using the Wood&#39;s lamp on multiple clients?</p>
         
@@ -706,7 +708,7 @@
           <p>The Wood&#39;s lamp filter (a UV-transmitting glass or optical filter) does not become contaminated with each use in a way that requires replacement after every client; it is part of the lamp structure and is addressed by the same external surface disinfection procedure that applies to the rest of the lamp housing.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/nail-care-and-services/294">
+      <div class="seo-cq" data-qb-q="cosmetology-license/nail-care-and-services/294" data-key="3">
         <p class="seo-cq-dom"><a href="/cosmetology-license/nail-care-and-services/">4.0 Nail Care and Services</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A cosmetologist notices that a client&#39;s toenail is cut very short on the sides with the corners dug deep into the nail groove, and the client reports frequent ingrown toenails. What nail shaping correction should the cosmetologist recommend?</p>
         
@@ -716,7 +718,7 @@
           <p>Polish removal improves visibility during the pedicure service but does not address the root cause of ingrown nail formation, which is incorrect cutting technique applied during home care or professional trimming; the recommendation must address nail shaping practice, not polish wear.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cosmetology-license/nail-care-and-services/290">
+      <div class="seo-cq" data-qb-q="cosmetology-license/nail-care-and-services/290" data-key="2">
         <p class="seo-cq-dom"><a href="/cosmetology-license/nail-care-and-services/">4.0 Nail Care and Services</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A cosmetologist performs a hand massage as part of a basic manicure service. Which massage movement is used to loosen stiff joints and warm the tissues at the beginning of the hand massage sequence?</p>
         
@@ -786,7 +788,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Cosmetology</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

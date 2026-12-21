@@ -4,7 +4,9 @@ import { certifications } from '../../data/certifications/index.js';
 import { renderCertHeader } from './renderCertHeader.js';
 import { renderCertDomainList } from './renderCertDomainList.js';
 import { renderCertProgressSummary } from './renderCertProgressSummary.js';
-import { renderCertWhatYouLearn } from './renderCertWhatYouLearn.js';
+import { renderCertAbout } from './renderCertAbout.js';
+import { renderCertPreviews } from './renderCertPreviews.js';
+import { sampleFromCq } from './sampleFromCq.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
@@ -19,7 +21,6 @@ import { affiliateLinksHTML } from '../../components/affiliates/affiliateLinksHT
 import { renderSalaryPanel } from '../../components/salary/renderSalaryPanel.js';
 import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { loadComingSoon } from '../../data/comingSoon/loadComingSoon.js';
-import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
 
 export async function init() {
@@ -71,16 +72,19 @@ export async function init() {
 
     // Render immediately with placeholder, then update once all domains are fetched
     renderCertHeader(cert, null);
-    // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples.
-    renderCertSamples(cert);
+    // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples
+    // (synchronously on a direct landing), and the Flashcards preview shows the first of them.
+    const samplesReady = renderCertSamples(cert);
+    let sample = sampleFromCq(document.querySelector('#cert-samples .seo-cq'));
+    renderCertPreviews(cert, null, sample);
+    renderCertAbout(cert);
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
     document.documentElement.classList.add('js');
-    renderSalaryPanel('salary-panel', cert.slug);
+    renderSalaryPanel('salary-panel', cert.slug, cert.code);
     renderCertProgressSummary(cert);
     renderStarredEntry(cert);
     renderCertDomainList(cert);
-    renderCertWhatYouLearn(cert);
     import(`../../data/acronyms/${cert.slug}.js`)
       .then(m => { renderAcronymDrill(m.acronyms); renderTermsList('acronym-list', m.acronyms, 'cert.acronymListShow', true); })
       .catch(() => {});
@@ -89,21 +93,24 @@ export async function init() {
       .catch(() => {});
     renderCertFAQ(cert, null);
     renderRelatedCerts(cert);
-    renderWhatsappShare(document.getElementById('cert-share'), 'cert', cert.slug);
 
     // Domain counts from the chunk index (js/loader/domainCount.js), not the whole question
     // banks: the quiz downloads only the questions it shows.
-    const [full, counts] = await Promise.all([
+    const [full, counts, qs] = await Promise.all([
       fullPromise,
       Promise.all(cert.domains.map(d => domainCount(cert, d.slug))),
+      samplesReady,
     ]);
     const certFull = { ...cert, ...full };
     const totalQ = counts.reduce((s, n) => s + n, 0);
+    sample = sample || sampleFromCq(qs[0]);
 
     const affiliatesEl = document.getElementById('affiliates');
     if (affiliatesEl) affiliatesEl.innerHTML = affiliateLinksHTML(certFull);
 
-    renderCertHeader(certFull, totalQ);
+    renderCertHeader(certFull, totalQ, counts);
+    renderCertPreviews(certFull, totalQ, sample);
+    renderCertAbout(certFull);
     renderCertFAQ(certFull, totalQ);
     import('../../components/embed/renderEmbedControl.js')
       .then(m => m.renderEmbedControl(cert, totalQ))

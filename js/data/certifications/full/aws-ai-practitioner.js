@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-ai-practitioner-certified/"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-ai-practitioner-certified/",
+  "exam": {
+    "questions": 65,
+    "minutes": 90,
+    "passing": "700 of 1000",
+    "cost": "$100",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-ai-practitioner/"
+  }
 };

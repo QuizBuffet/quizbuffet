@@ -16,5 +16,14 @@ export const certFull = {
       "url": "https://www.uscis.gov/n-400"
     }
   ],
-  "affiliates": []
+  "affiliates": [],
+  "exam": {
+    "questions": "Up to 20, asked from the official list of 128",
+    "passing": "12 correct (the officer stops at 12 correct or 9 incorrect)",
+    "cost": "Form N-400 filing fee: $710 online or $760 by paper",
+    "delivery": "Oral, asked by a USCIS officer at your naturalization interview",
+    "prerequisites": "Form N-400 filed on or after October 20, 2025 (earlier filings take the 2008 test)",
+    "retake": "Two chances per application; one retest on the part you failed, 60 to 90 days after the first interview",
+    "source": "https://www.uscis.gov/citizenship/learn-about-citizenship/the-naturalization-interview-and-test"
+  }
 };

@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -715,6 +716,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; California DMV Permit Test</nav>
       <h1>California DMV Permit Test: Free 2026 Practice Test and Written Test Prep</h1>
@@ -738,7 +740,7 @@
       <p class="cert-book"><a href="/california-dmv-permit-test/how-to-book/">How to book the California DMV Permit exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">CA DMV Sample Questions</h2>
       <p>Try 9 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/permits-licenses-and-testing/38">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/permits-licenses-and-testing/38" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/permits-licenses-and-testing/">1.0 Permits, Licenses, and Testing</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A friend wants to check the handbook on a cell phone during your knowledge test. What is the rule?</p>
         
@@ -748,7 +750,7 @@
           <p>You are not allowed to use any testing aids on a knowledge test, such as a California Driver&#39;s Handbook or a cell phone.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/vehicle-control-signals-and-lights/128">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/vehicle-control-signals-and-lights/128" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/vehicle-control-signals-and-lights/">2.0 Vehicle Control, Signals, and Lights</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Which of these is a situation in which you should use your horn?</p>
         
@@ -758,7 +760,7 @@
           <p>The handbook says to use your horn to alert oncoming traffic on narrow mountain roads where you cannot see at least 200 feet ahead.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/lanes-turns-and-passing/197">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/lanes-turns-and-passing/197" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/lanes-turns-and-passing/">3.0 Lanes, Turns, and Passing</a></p>
         <p class="seo-cq-text"><strong>3.</strong> What makes a vehicle eligible to use a carpool lane?</p>
         
@@ -768,7 +770,7 @@
           <p>Signs at the on-ramp or along the road tell you the minimum number of people, and you must have at least that many.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/parking-and-law-enforcement-stops/275">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/parking-and-law-enforcement-stops/275" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/parking-and-law-enforcement-stops/">4.0 Parking and Law Enforcement Stops</a></p>
         <p class="seo-cq-text"><strong>4.</strong> When you finish parallel parking, how close should your vehicle be to the curb?</p>
         
@@ -778,7 +780,7 @@
           <p>Your vehicle should be parallel and within 18 inches of the curb when you finish parallel parking.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/traffic-signals-signs-and-right-of-way/321">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/traffic-signals-signs-and-right-of-way/321" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/traffic-signals-signs-and-right-of-way/">5.0 Traffic Signals, Signs, and Right-of-Way</a></p>
         <p class="seo-cq-text"><strong>5.</strong> At a red light, a wide white line crosses your lane before the crosswalk. What is that line, and what is it used for?</p>
         
@@ -788,7 +790,7 @@
           <p>A limit line is a wide white line that shows drivers where to stop before an intersection or crosswalk.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/sharing-the-road/379">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/sharing-the-road/379" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/sharing-the-road/">6.0 Sharing the Road</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A streetcar has stopped at a safety zone marked by raised buttons, and passengers wait inside the zone. How may you pass?</p>
         
@@ -798,7 +800,7 @@
           <p>You may pass a bus, streetcar, or trolley stopped at a safety zone at no more than 10 mph, but do not drive through a safety zone under any condition.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/speed-limits-special-zones-and-violations/501">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/speed-limits-special-zones-and-violations/501" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/speed-limits-special-zones-and-violations/">7.0 Speed Limits, Special Zones, and Violations</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A judge offers you traffic violator school for a one-point ticket. What happens to the citation if you complete the school?</p>
         
@@ -808,7 +810,7 @@
           <p>Correct. For a one-point violation the judge may let you attend traffic violator school so the citation is not reported to your insurance company, but it remains on your driver record.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/safe-driving-road-conditions-and-emergencies/543">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/safe-driving-road-conditions-and-emergencies/543" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/safe-driving-road-conditions-and-emergencies/">8.0 Safe Driving, Road Conditions, and Emergencies</a></p>
         <p class="seo-cq-text"><strong>8.</strong> You leave your 6-year-old in the parked car with her 11-year-old brother while you run into a store. Is this legal?</p>
         
@@ -818,7 +820,7 @@
           <p>Correct. A child six or younger may be left only under the supervision of someone at least 12 years old, and the brother is 11.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test/alcohol-drugs-insurance-and-collisions/689">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test/alcohol-drugs-insurance-and-collisions/689" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test/alcohol-drugs-insurance-and-collisions/">9.0 Alcohol, Drugs, Insurance, and Collisions</a></p>
         <p class="seo-cq-text"><strong>9.</strong> Which choice correctly spells out DUI and what it covers?</p>
         
@@ -1053,7 +1055,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">CA DMV</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

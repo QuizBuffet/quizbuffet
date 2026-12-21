@@ -23,5 +23,13 @@ export const certFull = {
       "label": "Official ASVAB Sample Questions",
       "url": "https://www.officialasvab.com/applicants/sample-questions/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "135 scored questions on the CAT-ASVAB across 10 subtests (15 each, except 10 each for Paragraph Comprehension, Auto Information, and Shop Information); unscored tryout questions may be added",
+    "passing": "No single pass mark; your AFQT percentile (1 to 99), from the AR, MK, PC, and WK subtests, is used to decide enlistment eligibility",
+    "delivery": "Computer adaptive CAT-ASVAB at a Military Entrance Processing Station (about 2 hours on average), or paper and pencil at some Military Entrance Test sites (3 to 4 hours including instructions); no calculator",
+    "validity": "Scores may be used for enlistment for up to 2 years from the date of testing",
+    "retake": "Wait one calendar month after the initial test, another month before a second retest, then six months between any later retests; the same policy applies to student and enlistment tests",
+    "source": "https://www.officialasvab.com/applicants/faqs/"
+  }
 };

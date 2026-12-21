@@ -69,6 +69,38 @@ a:active, button:active { opacity: 0.75; }
   --footer-text:     #e0e0e0;
   --footer-text-sub: #c0c0c0;
   --footer-text-dim: #888888;
+  /* Accent palette (cert page, white theme; owner 2026-12-21, from the illustration the owner
+     shared: navy night sky, periwinkle petals, teal and mint leaves, butter moon, tangerine hair,
+     blush cheeks). Indigo is the brand (with tangerine as its complement). Per hue:
+       --c-<hue>       text tone, for coloured words and numbers on the page or on a tint
+       --c-<hue>-fill  stripes, bars, rings and small solid badges
+       --c-<hue>-on    text on the fill
+       --c-<hue>-soft  the card tint (light: the hue's wash mixed into white)
+     [data-theme="dark"] (and neon, dark in both modes) swaps in lifted tones mixed into --bg. */
+  --c-card:          var(--bg);
+  --c-indigo:        #1e3566;
+  --c-indigo-fill:   #1e3566;
+  --c-indigo-on:     #ffffff;
+  --c-indigo-soft:   color-mix(in srgb, #7f9be0 12%, #ffffff);
+  --c-peri:          #3a55a3;
+  --c-peri-fill:     #7f9be0;
+  --c-peri-on:       #1a1f33;
+  --c-peri-soft:     color-mix(in srgb, #7f9be0 14%, #ffffff);
+  --c-teal:          #1d6b5f;
+  --c-teal-fill:     #3f9a8c;
+  --c-teal-on:       #1a1f33;
+  --c-teal-soft:     color-mix(in srgb, #bfe4d3 42%, #ffffff);
+  --c-butter:        #7a5a00;
+  --c-butter-fill:   #f1dc72;
+  --c-butter-on:     #1a1f33;
+  --c-butter-soft:   color-mix(in srgb, #f1dc72 24%, #ffffff);
+  --c-tang:          #a3431a;
+  --c-tang-fill:     #f07a3c;
+  --c-tang-on:       #1a1f33;
+  --c-tang-soft:     color-mix(in srgb, #f07a3c 11%, #ffffff);
+  --c-blush:         #a6463e;
+  --c-blush-fill:    #f2aaa2;
+  --c-blush-soft:    color-mix(in srgb, #f2aaa2 24%, #ffffff);
 }
 
 [data-theme="dark"] {
@@ -103,9 +135,105 @@ a:active, button:active { opacity: 0.75; }
   --accent-glow:     rgba(76, 193, 104, 0.55);
   --footer-bg:       #141414;
   --footer-border:   #2a2a2a;
+  --c-indigo:        #b4c6f4;
+  --c-indigo-fill:   #8fa8e8;
+  --c-indigo-on:     #14213f;
+  --c-indigo-soft:   color-mix(in srgb, #5b7fc9 20%, var(--bg));
+  --c-peri:          #b9c8f5;
+  --c-peri-fill:     #9fb4ec;
+  --c-peri-on:       #14213f;
+  --c-peri-soft:     color-mix(in srgb, #7f9be0 18%, var(--bg));
+  --c-teal:          #8ad6c8;
+  --c-teal-fill:     #5bb6a7;
+  --c-teal-on:       #14213f;
+  --c-teal-soft:     color-mix(in srgb, #3f9a8c 20%, var(--bg));
+  --c-butter:        #f1dc72;
+  --c-butter-fill:   #f1dc72;
+  --c-butter-on:     #14213f;
+  --c-butter-soft:   color-mix(in srgb, #f1dc72 12%, var(--bg));
+  --c-tang:          #ffb08a;
+  --c-tang-fill:     #f58a52;
+  --c-tang-on:       #14213f;
+  --c-tang-soft:     color-mix(in srgb, #f07a3c 16%, var(--bg));
+  --c-blush:         #f6bcb5;
+  --c-blush-fill:    #f2aaa2;
+  --c-blush-soft:    color-mix(in srgb, #f2aaa2 14%, var(--bg));
 }
 
 /* ── Color themes ──────────────────────────────────────────────────────────── */
+
+/* White (default since 2026-12-21): a very faint cream page (cards are pure white, --c-card),
+   deep indigo brand from the owner's illustration (navy night sky), near-black blue-tinted type.
+   The footer keeps the :root footer tokens on purpose (owner: "don't touch the footer"). */
+[data-color="white"] {
+  --bg:              #fefdfa;
+  --surface:         #ffffff;
+  --subtle:          #f4f2ec;
+  --c-card:          #ffffff;
+  --text:            #1a1f33;
+  --text-mid:        #464b5e;
+  --text-muted:      #5d6275;
+  --text-dim:        #8a8e9c;
+  --border:          #e5e0d4;
+  --border-mid:      #d0cabd;
+  --border-sub:      #ece8de;
+  --link:            #2c4a8f;
+  --link-hover-bg:   #eef1f9;
+  --nav-bg:          #1e3566;
+  --nav-sub:         #1e3566;
+  --nav-text:        #f5f3ec;
+  --nav-track:       rgba(255, 255, 255, 0.2);
+  --track:           #e8e3d8;
+  --btn-bg:          #1e3566;
+  --btn-hover:       #2c4a8f;
+  --btn-text:        #ffffff;
+  --featured-bg:     #ffffff;
+  --featured-border: #d0cabd;
+  --correct-bg:      #e9f5f1;
+  --wrong-bg:        #fdeee9;
+  --accent:          #1e3566;
+  --accent-strong:   #2c4a8f;
+  --accent-text:     #2c4a8f;
+  --accent-soft:     rgba(30, 53, 102, 0.10);
+  --accent-soft-2:   rgba(30, 53, 102, 0.06);
+  --accent-glow:     rgba(30, 53, 102, 0.40);
+  --gold:            #b8860b;
+}
+/* White, dark: the illustration's navy night, with the hues lifted to read on it. */
+[data-color="white"][data-theme="dark"] {
+  --bg:              #14213f;
+  --surface:         #1b2a4d;
+  --subtle:          #22325a;
+  --c-card:          #1b2a4d;
+  --text:            #eef0f7;
+  --text-mid:        #c3c8da;
+  --text-muted:      #a2a9c0;
+  --text-dim:        #6e7794;
+  --border:          #2a3a62;
+  --border-mid:      #3d5084;
+  --border-sub:      #1d2b4f;
+  --link:            #a9bdf2;
+  --link-hover-bg:   #1d2b4f;
+  --nav-bg:          #0d1730;
+  --nav-sub:         #0d1730;
+  --nav-text:        #eef0f7;
+  --nav-track:       #2a3a62;
+  --track:           #2a3a62;
+  --btn-bg:          #a9bdf2;
+  --btn-hover:       #c2d1f7;
+  --btn-text:        var(--bg);
+  --featured-bg:     #1b2a4d;
+  --featured-border: #3d5084;
+  --correct-bg:      #12302c;
+  --wrong-bg:        #3a1d1f;
+  --accent:          #8fa8e8;
+  --accent-strong:   #a9bdf2;
+  --accent-text:     #b4c6f4;
+  --accent-soft:     rgba(143, 168, 232, 0.14);
+  --accent-soft-2:   rgba(143, 168, 232, 0.08);
+  --accent-glow:     rgba(143, 168, 232, 0.45);
+  --gold:            #f1dc72;
+}
 
 /* Midnight Navy — light */
 /* Royal Navy — light. Cream-and-gold restaurant-menu treatment with deep royal
@@ -1121,7 +1249,7 @@ a:active, button:active { opacity: 0.75; }
 [data-color="buffet"] .section-title,
 [data-color="buffet"] .featured-title,
 [data-color="buffet"] .domain-link {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
 }
 
 /* Featured → Chef's Special plaque */
@@ -1210,10 +1338,27 @@ a:active, button:active { opacity: 0.75; }
 
 /* Nav logo — menu header feel */
 [data-color="buffet"] .nav-logo {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-size: clamp(18px, 5vw, 22px);
   letter-spacing: 0.5px;
 }
+
+/* White theme personality: near-black nav with an indigo nav, the Home pill in the button colour and a butter SOON badge (the
+   Runway blueprint), Playfair Display headings. The stats strip under the nav stays page-coloured. */
+[data-color="white"] .nav { background: var(--nav-bg); }
+[data-color="white"] .nav-logo { font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-weight: 600; }
+[data-color="white"] .nav-menu a { background: transparent; border-color: transparent; font-weight: 600; }
+[data-color="white"] .nav-menu a.active { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
+[data-color="white"] .nav-settings-btn { border-color: rgba(255, 255, 255, 0.28); border-radius: 999px; }
+[data-color="white"] .nav-soon { background: var(--c-butter-fill); color: var(--c-butter-on); border-color: var(--c-butter-fill); }
+[data-color="white"] .settings-dropdown { border-radius: 0 0 12px 12px; }
+[data-color="white"] .nav-stats { background: var(--nav-bg); border-bottom: 1px solid color-mix(in srgb, var(--nav-text) 14%, var(--nav-bg)); }
+[data-color="white"] .nav-stat-text { color: color-mix(in srgb, var(--nav-text) 85%, var(--nav-bg)); }
+[data-color="white"] .nav-stat-correct-fill { background: var(--c-butter-fill); }
+[data-color="white"] .section-title,
+[data-color="white"] h1,
+[data-color="white"] .cert-section-title { font-family: 'Playfair Display', 'QB Lining', Georgia, serif; }
+[data-color="white"] .section-title { text-transform: none; letter-spacing: 0; color: var(--text); font-size: clamp(19px, 4.6vw, 24px); font-weight: 600; }
 
 /* Pink theme specific */
 /* ── Pink-specific personality overrides ───────────────────────────────────── */
@@ -1374,6 +1519,23 @@ a:active, button:active { opacity: 0.75; }
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 html, body { background-color: var(--bg); }
+/* Playfair Display defaults to old-style figures (0 looks like o, "FC0" read "FCo"); lining figures everywhere, inherited. */
+html { font-variant-numeric: lining-nums; }
+/* Digits for the serif stack while Playfair has not loaded (display=optional: often the first visit).
+   Georgia's figures are old-style and it has no lnum, so 0 to 9 come from a local serif with lining
+   figures; once Playfair is there it draws them itself. */
+@font-face { font-family: 'QB Lining'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Noto Serif'), local('Liberation Serif'), local('DejaVu Serif'); unicode-range: U+0030-0039; font-display: swap; }
+/* White theme: a faint dot grid on the page itself (owner 2026-12-21), CSS gradient only, painted
+   by body so it scrolls with the page (no fixed or composited layer, see "Phone rendering glitches").
+   Cards are --c-card (white), so they lift slightly. Darkest pixel: indigo at 9% over --bg. */
+[data-color="white"] body {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-indigo) 9%, var(--bg)) 0.9px, transparent 1.3px);
+  background-size: 16px 16px;
+}
+[data-color="white"] #main-content { background: transparent; }
+[data-color="white"][data-theme="dark"] body {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 7%, var(--bg)) 0.9px, transparent 1.3px);
+}
 /* The fixed body::before/::after backdrops (bg-dots.css, inlined in every page head, and the theme
    layers above) sit at z-index -1 under body's own opaque background, so they never showed, but
    being fixed and animated they made the browser composite the whole page (15,000px tall on a
@@ -1386,6 +1548,10 @@ body::before, body::after { display: none; }
    alone gives the buffet character without needing decorative stains. */
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: clamp(15px, 4vw, 18px); color: var(--text); line-height: 1.6; }
 #main-content { background: var(--bg); display: flow-root; }
+/* #app is a block formatting context so the margin of an empty first section (the cert SHELL
+   before its parts render) cannot collapse through it and push the whole app down for a frame
+   (that was most of the cert page's 0.89 CLS). */
+#app, .container.cp { display: flow-root; }
 
 a { color: var(--link); text-decoration: none; }
 a:is(:hover, :active) { text-decoration: underline; }
@@ -1526,6 +1692,8 @@ a:is(:hover, :active) { text-decoration: underline; }
 .swatch-amber    { --swatch-color: #f59e0b; }
 .swatch-classic  { --swatch-color: #555; }
 .swatch-pink     { --swatch-color: #ec4899; }
+.swatch-white    { --swatch-color: #fff; }
+.swatch-white::before { box-shadow: inset 0 0 0 1px #8c8c86; }
 .swatch-buffet   { --swatch-gradient: linear-gradient(135deg, #8b1a1a 0%, #c8972a 100%); }
 .swatch-neon     { --swatch-gradient: linear-gradient(135deg, #ff2ec8 0%, #00e5ff 100%); }
 .swatch-neon::before { box-shadow: 0 0 8px rgba(255, 46, 200, 0.6); }
@@ -1579,7 +1747,7 @@ a:is(:hover, :active) { text-decoration: underline; }
   padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
 }
 .cert-hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(26px, 4.6vw, 40px);
   line-height: 1.12;
@@ -1625,7 +1793,7 @@ a:is(:hover, :active) { text-decoration: underline; }
   fill: none; stroke: #c47828; stroke-width: 10; stroke-linecap: round;
   transition: stroke-dashoffset 0.5s ease;
 }
-.cert-ring-pct { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 600; fill: var(--text); }
+.cert-ring-pct { font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-size: 26px; font-weight: 600; fill: var(--text); }
 .cert-ring-caption { font-size: 12px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
 
 .cert-hero-about {
@@ -1713,7 +1881,7 @@ a:is(:hover, :active) { text-decoration: underline; }
 
 /* === Shared section titles on the cert page === */
 .cert-section-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(22px, 3.4vw, 28px);
   letter-spacing: -0.005em;
@@ -1753,7 +1921,7 @@ a:is(:hover, :active) { text-decoration: underline; }
   font-style: italic;
 }
 .cert-guide h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(18px, 2.6vw, 22px);
   letter-spacing: -0.005em;
@@ -3050,7 +3218,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 }
 .hero-inner { max-width: 760px; margin: 0 auto; padding: 0 8px; }
 .hero-headline {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(34px, 6.4vw, 56px);
   line-height: 1.08;
@@ -3142,7 +3310,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   gap: 2px;
 }
 .hero-stat-num {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-size: clamp(24px, 4vw, 32px);
   font-weight: 600;
   color: var(--text, #1a1a1a);
@@ -3159,7 +3327,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 
 /* Section title refresh on home */
 .container-home .section-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   text-transform: none;
   letter-spacing: -0.01em;
   font-size: clamp(22px, 3.6vw, 28px);
@@ -3197,7 +3365,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 
 /* Cert list section divider tightening */
 .container-home .cert-list-heading {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   text-transform: none;
   letter-spacing: -0.005em;
   font-size: clamp(18px, 3vw, 22px);
@@ -3220,7 +3388,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   opacity: 0.75;
 }
 .container-home .featured-headline {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -3276,7 +3444,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   margin: 0;
 }
 .container-home .featured-headline {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(26px, 3.6vw, 40px);
   line-height: 1.08;
@@ -3324,7 +3492,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   gap: 2px;
 }
 .container-home .featured-statbox-num {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-size: clamp(20px, 2.6vw, 26px);
   font-weight: 600;
   color: #fff;
@@ -3373,7 +3541,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   backdrop-filter: blur(2px);
 }
 .container-home .featured-poster-code {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-size: clamp(28px, 4vw, 40px);
   font-weight: 700;
   font-style: italic;
@@ -3469,7 +3637,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.02em;
@@ -5243,7 +5411,7 @@ html, body {
   margin-bottom: 14px;
 }
 .cs-hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(28px, 5vw, 44px);
   line-height: 1.12;
@@ -5274,7 +5442,7 @@ html, body {
   margin-bottom: clamp(24px, 3.5vw, 36px);
 }
 .cs-notify h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(20px, 3vw, 26px);
   margin: 0 0 8px;
@@ -5334,7 +5502,7 @@ html, body {
   margin-bottom: clamp(24px, 3.5vw, 36px);
 }
 .cs-about h2, .cs-resources h2, .cs-related h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-weight: 600;
   font-size: clamp(20px, 3vw, 26px);
   margin: 0 0 12px;
@@ -5541,7 +5709,7 @@ html, body {
   background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
 }
-.footer-stat-num { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--footer-accent); }
+.footer-stat-num { font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--footer-accent); }
 .footer-stat-lbl { margin-top: 4px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--footer-text-dim); }
 
 .footer-cats { columns: 4 230px; column-gap: 16px; }
@@ -5643,7 +5811,7 @@ html, body {
 .fc-slide.is-on { opacity: 1; visibility: visible; }
 .fc-main { min-width: 0; }
 .fc-kicker, .fc-side-title { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); }
-.fc-name { margin: 0 0 6px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.012em; color: var(--text); }
+.fc-name { margin: 0 0 6px; font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.1; letter-spacing: -0.012em; color: var(--text); }
 .fc-meta { margin: 0 0 14px; font-size: 14px; color: var(--text-muted); }
 .fc-desc { margin: 0 0 14px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--text-mid); }
 .fc-facts { margin: 0 0 20px; font-size: 14px; color: var(--text-muted); }
@@ -5814,7 +5982,7 @@ html, body {
 .hb-slide > .hb-art { position: absolute; inset: 0; z-index: 0; max-width: none; pointer-events: none; }
 .hb-slide:focus-visible { outline: 3px solid #fff; outline-offset: -5px; border-radius: 14px; }
 .hb-kicker { font-weight: 700; font-size: 11px; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase; }
-.hb-title { margin-top: 5px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(21px, 6.7vw, 28px); line-height: 1.14; text-wrap: balance; }
+.hb-title { margin-top: 5px; font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-weight: 600; font-size: clamp(21px, 6.7vw, 28px); line-height: 1.14; text-wrap: balance; }
 .hb-sub { max-width: 31em; margin-top: 7px; font-size: 14px; line-height: 1.4; text-wrap: balance; }
 .hb-cta { display: inline-block; box-sizing: border-box; min-height: 40px; margin-top: 12px; padding: 9px 22px; border-radius: 999px; background: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.6); font-weight: 700; font-size: clamp(14px, 4.3vw, 16px); line-height: 22px; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
 .hb-arrow { display: inline-block; transition: transform 0.2s; }
@@ -5947,7 +6115,7 @@ html, body {
   border: 1px solid rgba(212, 177, 90, 0.45);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0 50%, rgba(255, 255, 255, 0.06) 50% 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.25);
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'QB Lining', Georgia, serif;
   font-variant-numeric: tabular-nums lining-nums;
   font-weight: 600;
   font-size: 26px;
@@ -5955,7 +6123,7 @@ html, body {
   color: #fff;
 }
 .ny-lbl { margin-top: 5px; font-weight: 700; font-size: 10px; line-height: 1.2; letter-spacing: 0.12em; text-transform: uppercase; color: #dcb963; }
-.ny-sep { display: none; padding-top: 8px; font-family: 'Playfair Display', Georgia, serif; font-size: 26px; line-height: 1; color: #dcb963; opacity: 0.7; }
+.ny-sep { display: none; padding-top: 8px; font-family: 'Playfair Display', 'QB Lining', Georgia, serif; font-size: 26px; line-height: 1; color: #dcb963; opacity: 0.7; }
 .ny-note { margin-top: 10px; color: #efe2bd; }
 @keyframes ny-shine   { to { background-position: -200% 0; } }
 @keyframes ny-snow      { to { transform: translateY(140px); } }
@@ -6760,3 +6928,441 @@ html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, htm
 #seo-static .sm-list { columns: 3 220px; column-gap: 24px; padding-left: 18px; margin: 6px 0 18px; }
 #seo-static .sm-list li { break-inside: avoid; padding: 6px 0; }
 #seo-static .sm-count { font-weight: 400; color: var(--text-mid); }
+
+/* ── Cert page layout (owner blueprint 2026-12-21, prefix cp-) ─────────────────────────────────
+   The SPA cert page (js/app.js SHELLS.cert, js/pages/certification/*): hero, three preview cards,
+   numbered sections (the number is a CSS counter, visual only), FAQ beside study resources.
+   Theme tokens only. --cp-link is --link pulled 15% toward --text; --cp-soft is --text-mid pulled
+   30% toward --text for small text on --subtle. Measured in all 16 variants, see CLAUDE.md. */
+.container.cp {
+  max-width: 1240px; counter-reset: cp;
+  --cp-link: color-mix(in srgb, var(--link) 85%, var(--text));
+  --cp-soft: color-mix(in srgb, var(--text-mid) 70%, var(--text));
+  --cp-r: 16px;
+  --cp-serif: 'Playfair Display', 'QB Lining', Georgia, serif;
+  font-variant-numeric: lining-nums;
+}
+.cp-num::before { counter-increment: cp; content: counter(cp, decimal-leading-zero); }
+.cp-num { display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--cp-link); margin-right: 14px; vertical-align: 0.35em; }
+.cp-sec { margin: clamp(44px, 6vw, 76px) 0 0; }
+.cp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--text); }
+.cp .cp-title { font-family: var(--cp-serif); font-weight: 600; font-size: clamp(27px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.01em; color: var(--text); margin: 0; padding: 0; border: 0; text-transform: none; }
+.cp-note, .cp-note p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-mid); }
+.cp-link { color: var(--cp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cp-chip { flex: none; font-size: 14px; font-weight: 600; line-height: 1.4; padding: 6px 12px; border-radius: 999px; background: var(--subtle); color: var(--text); white-space: nowrap; }
+.cp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--btn-bg); border-radius: 999px; background: var(--btn-bg); color: var(--btn-text, #fff); font-weight: 700; font-size: 16px; text-decoration: none; }
+.cp-btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); text-decoration: none; }
+.cp-btn.cp-btn-ghost { background: var(--bg); color: var(--cp-link); border-color: var(--cp-link); }
+.cp-btn.cp-btn-ghost:hover { background: var(--subtle); }
+
+/* Hero */
+.cp .cert-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(24px, 4vw, 64px); padding: clamp(28px, 5vw, 60px) 0 0; margin: 0; border-bottom: 0; }
+.cp .cert-hero-vendor { font-size: 12px; letter-spacing: 0.12em; color: var(--text-mid); background: var(--subtle); padding: 6px 14px; margin-bottom: 14px; }
+.cp .cert-hero-title { font-size: clamp(36px, 6vw, 70px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 16px; }
+.cert-hero-it { font-style: italic; font-weight: 400; }
+.cp .cert-hero-meta { margin-bottom: 12px; }
+.cp .cert-hero-meta .exam-badges { margin: 0; }
+.cp .exam-badge { background: var(--subtle); border-color: transparent; font-size: 15px; padding: 4px 12px; border-radius: 8px; }
+.cp .cert-hero-tagline { font-size: clamp(16px, 1.7vw, 20px); color: var(--text-mid); margin: 0 0 22px; line-height: 1.5; }
+.cp .cert-hero-stats { grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px clamp(28px, 4vw, 52px); margin: 0 0 26px; }
+.cp .cert-stat-value { font-family: var(--cp-serif); font-size: clamp(32px, 4vw, 46px); font-weight: 600; line-height: 1.05; }
+.cp .cert-stat-label { font-size: 15px; letter-spacing: 0; color: var(--text-mid); margin-top: 4px; }
+.cp .cert-hero-cta-row { gap: 12px 20px; }
+.cp .cert-hero-cta { min-height: 58px; padding: 9px 10px 9px 28px; gap: 16px; font-size: 18px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text, #fff) !important; }
+.cp .cert-hero-cta:hover { background: var(--btn-hover); }
+.cp .cert-cta-arrow { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--btn-text, #fff); color: var(--btn-bg); font-size: 18px; }
+.cp .cert-hero-price { font-size: 16px; color: var(--text-mid); }
+.cp .cert-header-price-us { color: var(--cp-link); }
+.cp .cert-hero-ring { gap: 12px; }
+.cp .cert-ring { width: clamp(180px, 22vw, 280px); height: auto; }
+.cp .cert-ring-track { stroke: var(--subtle); stroke-width: 9; }
+.cp .cert-ring-fill { stroke: var(--accent); stroke-width: 9; }
+.cp .cert-ring-caption { font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: var(--text-mid); }
+.cp .cert-hero-main #mode-entry { margin: 20px 0 0; }
+.cp .cert-hero-main .mode-row { max-width: 820px; gap: 12px; }
+@media (min-width: 1200px) {
+  .cp .cert-hero-main .mode-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp .mode-row > .mode-pill:last-child:nth-child(odd) { grid-column: auto; }
+}
+.cp .mode-pill { min-height: 72px; padding: 10px 14px 10px 12px; border: 1px solid var(--border-mid); border-radius: var(--cp-r); background: var(--bg); }
+.cp .mode-pill:is(:hover, :focus-visible) { border-color: var(--text); box-shadow: none; }
+.cp .mode-ico { width: 44px; height: 44px; background: var(--subtle); color: var(--cp-link); }
+.cp .mode-sub { color: var(--text-mid); }
+.cp #offline-save .qb-off { margin: 18px 0 0; font-size: 16px; }
+.cp #offline-save .qb-off-lead { flex-basis: auto; color: var(--text); }
+.cp #offline-save .qb-off-btn { min-height: 44px; padding: 6px 20px; border-color: var(--cp-link); color: var(--cp-link); font-weight: 700; }
+
+/* Three preview cards */
+#cert-previews.cp-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: clamp(32px, 4vw, 56px) 0 0; }
+.cp-pv { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--cp-r); background: var(--bg); }
+.cp-pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cp .cp-pv-title { font-family: var(--cp-serif); font-size: clamp(23px, 2.3vw, 29px); font-weight: 600; line-height: 1.2; margin: 0; color: var(--text); }
+.cp-pv-lead { margin: 0; color: var(--text-mid); }
+.cp-pv-go { align-self: flex-start; margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; }
+.cp-flip { display: block; width: 100%; height: 200px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 900px; border-radius: 14px; }
+.cp-flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
+.cp-flip[aria-pressed="true"] .cp-flip-in { transform: rotateY(180deg); }
+.cp-flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+.cp-flip-front { background: var(--subtle); color: var(--text); }
+.cp-flip-back { background: var(--text); color: var(--bg); transform: rotateY(180deg); }
+.cp-flip-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-soft); }
+.cp-flip-back .cp-flip-kick { color: color-mix(in srgb, var(--bg) 80%, var(--text)); }
+.cp-flip-q { font-size: 16px; line-height: 1.45; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.cp-flip-cue { margin-top: auto; font-size: 14px; color: var(--cp-soft); }
+.cp-flip-grades { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; font-size: 14px; font-weight: 700; }
+.cp-flip-grades span { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 16%, var(--text)); color: var(--bg); }
+.cp-flip-grades .cp-flip-good { background: var(--btn-bg); color: var(--btn-text, #fff); }
+.cp-flip:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.cp-pv-box { padding: 18px 20px; border-radius: 14px; background: var(--subtle); }
+.cp-pv-kick { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-soft); }
+.cp-pv-steps { margin: 0; padding-left: 20px; color: var(--text); font-size: 15px; line-height: 1.5; }
+.cp-pv-steps li + li { margin-top: 6px; }
+.cp-pv-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+.cp-sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cp-sc-tile { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 14px; border: 1px solid transparent; border-radius: 12px; background: var(--subtle); color: var(--text); text-decoration: none; }
+a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
+.cp-sc-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.cp-sc-line { font-size: 14px; line-height: 1.4; color: var(--cp-soft); }
+.cp-sc-locked { background: var(--bg); border: 1px dashed var(--border-mid); }
+.cp-sc-locked .cp-sc-line { color: var(--text-mid); }
+@media (prefers-reduced-motion: reduce) { .cp-flip-in { transition: none; } }
+
+/* 01 About + Exam format box */
+.cp-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
+.cp-about.cp-about-solo { grid-template-columns: minmax(0, 1fr); }
+.cp-about .cp-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 16px; }
+.cp .cert-about-lead { font-size: clamp(16px, 1.5vw, 19px); line-height: 1.7; color: var(--text-mid); margin: 0 0 14px; }
+.cp .cert-byline { font-size: 15px; color: var(--text-mid); margin: 0; }
+.cp-exam { padding: 26px 28px; border-radius: var(--cp-r); background: var(--text); color: var(--bg); }
+.cp .cp-exam-kicker { margin: 0 0 16px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--bg) 82%, var(--text)); }
+.cp-exam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+.cp-exam-wide { grid-column: 1 / -1; }
+.cp-exam-grid dt { font-size: 14px; color: color-mix(in srgb, var(--bg) 78%, var(--text)); }
+.cp-exam-grid dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.cp-exam-details { margin: 0; line-height: 1.6; }
+.cp-exam-src { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--bg) 22%, var(--text)); font-size: 15px; line-height: 1.6; }
+.cp-exam a { color: var(--bg); font-weight: 700; text-decoration: underline; }
+[data-color="neon"] .cp-exam a:hover { color: var(--bg) !important; text-shadow: none; }
+
+/* 02 Exam domains */
+.cp #domain-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cp .dcard { min-height: 220px; gap: 14px; padding: 20px; border: 1px solid var(--border); border-radius: var(--cp-r); background: var(--bg); color: var(--text); }
+.cp .dcard:hover { border-color: var(--text); transform: none; box-shadow: none; }
+.cp .dcard-num { width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--bg); display: inline-grid; place-items: center; font-size: 14px; font-weight: 700; }
+.cp .dcard-weight { font-family: var(--cp-serif); font-size: 27px; font-weight: 600; letter-spacing: 0; color: var(--text); }
+.cp .dcard-title { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.cp .dcard-progress { margin-top: auto; }
+.cp .dcard-bar { height: 6px; background: var(--subtle); }
+.cp .dcard-bar-fill, .cp .dcard-done .dcard-bar-fill { background: var(--accent); }
+.cp .dcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cp .dcard-meta { font-size: 14px; color: var(--text-mid); }
+.cp .dcard-cta, .cp .dcard-done .dcard-cta { margin: 0; font-size: 15px; font-weight: 700; color: var(--cp-link); white-space: nowrap; }
+.cp .dcard-done, .cp .dcard-busy { background: var(--bg); }
+.cp .dcard-done { border-color: var(--accent); }
+.cp .dcard-done .dcard-num { background: var(--btn-bg); color: var(--btn-text, #fff); }
+.cp .dcard-placeholder { display: none; }
+
+/* 03 Sample questions: one at a time (stepSamples.js); without JS the static list shows */
+.cp-cq-card { padding: clamp(18px, 3vw, 32px); border: 1px solid var(--border); border-radius: var(--cp-r); }
+#cert-samples .cp-cq-card .seo-cq { border: 0; padding: 0; margin: 0; }
+.cp-cq-on .cp-cq-off { display: none; }
+#cert-samples .cp-cq-on .seo-cq-dom { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+#cert-samples .cp-cq-on .seo-cq-dom a { color: var(--text-mid); }
+.cp-cq-pos { flex: none; color: var(--text-mid); }
+#cert-samples .cp-cq-on .seo-cq-text { font-family: var(--cp-serif); font-size: clamp(20px, 2.4vw, 28px); font-weight: 600; line-height: 1.3; margin: 12px 0 20px; }
+.cp-cq-on .seo-cq-text > strong:first-child { display: none; }
+#cert-samples .cp-cq-on .seo-cq-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+#cert-samples .cp-cq-on .seo-cq-choices li { margin: 0; }
+.cp-cq-opt { display: flex; align-items: flex-start; gap: 12px; width: 100%; height: 100%; min-height: 56px; padding: 14px 16px; border: 1px solid var(--border-mid); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; line-height: 1.45; text-align: left; cursor: pointer; }
+.cp-cq-opt:hover:not(:disabled) { border-color: var(--text); }
+.cp-cq-opt:disabled { cursor: default; opacity: 1; color: var(--text); }
+.cp-cq-letter { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-top: -1px; border: 1.5px solid var(--border-mid); border-radius: 50%; font-size: 12px; font-weight: 700; color: var(--text-mid); }
+.cp-cq-opt.is-right { border: 2px solid var(--accent); background: var(--correct-bg); }
+.cp-cq-opt.is-right .cp-cq-letter { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text, #fff); }
+.cp-cq-opt.is-wrong { border: 2px dashed var(--text-mid); background: var(--wrong-bg); }
+.cp-cq-msg { margin: 16px 0 0; font-size: 15px; color: var(--text-mid); }
+#cert-samples .cp-cq-on .seo-cq-ans > summary { display: none; }
+#cert-samples .cp-cq-on .seo-cq-ans { margin-top: 6px; color: var(--text); }
+.cp-cq-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.cp-cq-nav { display: flex; gap: 10px; }
+.cp-cq-btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--border-mid); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.cp-cq-btn:hover { border-color: var(--text); }
+.cp-cq-btn.cp-cq-next { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text, #fff); }
+#cert-samples .cp-link { color: var(--cp-link); }
+
+/* Salary */
+.cp .salary-panel { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 300px); align-items: center; gap: 22px clamp(24px, 4vw, 48px); margin: clamp(44px, 6vw, 76px) 0 0; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--border); border-radius: var(--cp-r); background: var(--bg); }
+.cp .salary-kicker { margin: 0 0 6px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-mid); }
+.cp .salary-mid { font-family: var(--cp-serif); font-size: clamp(38px, 5vw, 58px); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.cp .salary-mid-label { font-size: 16px; color: var(--text-mid); text-transform: none; letter-spacing: 0; }
+.salary-bar { height: 10px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+.salary-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--gold, var(--accent)); }
+.cp .salary-range-vals { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 15px; font-weight: 400; color: var(--text-mid); }
+.cp .salary-range-label { font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--text-mid); margin: 0; }
+.cp .salary-meta { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; border: 0; font-size: 14px; line-height: 1.5; color: var(--text-mid); }
+.cp .salary-collar { align-self: flex-start; margin-top: 6px; padding: 4px 12px; font-size: 13px; background: var(--subtle); color: var(--text); }
+
+/* 04 / 05 Match games */
+.cp-match .cp-note .acr-hint { margin: 0; min-height: 0; font-size: 15px; color: var(--text-mid); }
+.cp-match .acr-hint strong { color: var(--text); }
+.cp-match .acr-wrap { padding: 0; }
+.cp-match .acr-terms { gap: 10px; margin: 0 0 16px; }
+.cp-match .acr-term { min-height: 48px; padding: 0 22px; border: 1px solid var(--border-mid); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 17px; font-weight: 700; }
+.cp-match .acr-term.selected { background: var(--text); border-color: var(--text); color: var(--bg); }
+.cp-match .acr-term.matched, .cp-match .acr-def.matched { border-color: var(--accent); background: var(--correct-bg); color: var(--text); }
+.cp-match .acr-defs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cp-match .acr-def { min-height: 52px; padding: 12px 18px; border: 1px solid var(--border-mid); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 16px; text-align: left; }
+.cp-match .acr-score-line { color: var(--text-mid); }
+.cp-match .cert-terms { margin: 16px 0 0; }
+.cp-match .cert-terms > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--cp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.cp-match .cert-terms > summary::-webkit-details-marker { display: none; }
+.cp-match .cert-terms > summary::after { content: '\2192'; margin-left: 6px; text-decoration: none; }
+.cp-match .cert-terms[open] > summary::after { content: '\2193'; }
+
+/* 06 FAQ beside Recommended study resources */
+.cp-faq-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 clamp(32px, 5vw, 64px); align-items: start; }
+.cp .cert-faq .cp-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 8px; }
+.cp .cert-faq-list { gap: 0; }
+.cp .cert-faq-item { border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; }
+.cp .cert-faq-item:last-child { border-bottom: 1px solid var(--border); }
+.cp .cert-faq-item > summary { padding: 18px 0; font-size: 18px; font-weight: 700; color: var(--text); }
+.cp .cert-faq-item > summary::after { color: var(--text-mid); font-weight: 400; font-size: 24px; }
+.cp .cert-faq-item p { padding: 0 0 20px; font-size: 16px; color: var(--text-mid); }
+.cp #affiliates { margin-top: clamp(44px, 6vw, 76px); }
+.cp .affiliate-section { margin: 0; padding: 0; border: 0; }
+.cp .affiliate-title { margin: 0 0 18px; font-family: var(--cp-serif); font-size: clamp(23px, 2.6vw, 31px); font-weight: 600; line-height: 1.2; }
+.cp .affiliate-links { flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.cp .affiliate-link { gap: 14px; width: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: 14px; font-weight: 600; }
+.cp .affiliate-link:hover { border-color: var(--text); color: var(--text); }
+.cp .affiliate-badge { flex: none; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); }
+.cp .affiliate-disclosure { margin-top: 14px; color: var(--text-mid); }
+
+/* 07 After this, try these */
+.cp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.cp-links a, #cert-share a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#cert-share .quiz-meta { display: inline; margin: 0; }
+.cp .cert-related-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.cp .cert-related-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid var(--border); border-radius: var(--cp-r); background: var(--bg); color: var(--text); }
+.cp .cert-related-card:hover { border-color: var(--text); transform: none; text-decoration: none; }
+.cp .cert-related-vendor { margin: 0; font-size: 12px; letter-spacing: 0.12em; color: var(--text-mid); }
+.cp .cert-related-name { margin: 0; font-family: var(--cp-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.cp .cert-related-tag { font-size: 15px; color: var(--text-mid); }
+.cert-related-go { margin-top: auto; padding-top: 4px; font-weight: 700; color: var(--cp-link); }
+.cp #cert-embed { margin-top: 28px; scroll-margin-top: 80px; }
+[data-color="neon"] .cp :is(.dcard, .cert-related-card, .cp-sc-tile, .cp-links a, .affiliate-link):hover { color: var(--text) !important; text-shadow: none; }
+[data-color="neon"] .cp :is(.cp-btn, .cert-hero-cta):hover { color: var(--btn-text, #fff) !important; text-shadow: none; }
+
+/* Cert page, narrower screens */
+@media (max-width: 1100px) { .cp #domain-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1000px) {
+  #cert-previews.cp-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cp-pv-sc { grid-column: 1 / -1; }
+  .cp-pv-sc .cp-sc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .cp-about, .cp-faq-row { grid-template-columns: minmax(0, 1fr); }
+  .cp .salary-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 820px) { .cp #domain-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Phones: the side tabs (about 31px, over the page edge) need 18px clearance, so the whole cert
+   page gets it (16px + 18px) instead of the per-block padding #mode-entry and #offline-save use. */
+@media (max-width: 760px) {
+  .container.container-wide.cp { padding-left: 34px; padding-right: 34px; }
+  html .cp #mode-entry, html .cp #offline-save { padding-inline: 0; }
+  .cp .cert-hero { grid-template-columns: minmax(0, 1fr); }
+  .cp .cert-hero-ring { display: none; }
+  .cp-pv, .cp .dcard, .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam { padding: 18px; }
+}
+@media (max-width: 640px) {
+  #cert-previews.cp-previews { grid-template-columns: minmax(0, 1fr); }
+  .cp-pv-sc .cp-sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cert-samples .cp-cq-on .seo-cq-choices, .cp-match .acr-defs { grid-template-columns: minmax(0, 1fr); }
+  .cp .cert-hero-stats { gap: 12px 24px; }
+  .cp .cert-stat-label { font-size: 14px; }
+  .cp-head { margin-bottom: 18px; }
+}
+@media (max-width: 520px) { .cp #domain-list { grid-template-columns: minmax(0, 1fr); } .cp .dcard { min-height: 0; } }
+
+/* Cert page colours (owner 2026-12-21, palette from the owner's illustration): white cards (or a
+   soft tint of their hue) with a coloured accent (top border or left stripe, icon badge, small caps
+   label, numbers), never big solid blocks. Solid fills only for small things (badges, chips, bars,
+   the ring, the main CTA). Indigo is the brand (progress card, links, exam box); Flashcards butter,
+   Make it social teal, Supercharge periwinkle, Daily Challenge tangerine; domain cards cycle indigo,
+   teal, tangerine, periwinkle; related cards tangerine, teal, periwinkle. Text on a tint is --text;
+   coloured text uses the hue's text tone (--c-<hue>). Hero: the big stacked H1 on the left, a
+   progress card and the Daily Challenge card on the right. */
+.cp .cert-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 470px); align-items: start; }
+.cp .cert-hero-title { font-size: clamp(44px, 6.4vw, 96px); line-height: 0.98; letter-spacing: -0.025em; }
+.cp .cert-hero-vendor { background: var(--c-butter-fill); color: var(--c-butter-on); }
+.cp .mode-pill { background: var(--c-card); }
+.cp .mode-flashcards .mode-ico { background: var(--c-butter-soft); border: 1px solid color-mix(in srgb, var(--c-butter-fill) 60%, var(--bg)); color: var(--text); }
+.cp .mode-social .mode-ico { background: var(--c-teal-soft); border: 1px solid color-mix(in srgb, var(--c-teal-fill) 45%, var(--bg)); color: var(--text); }
+.cp .sc-toggle .mode-ico { background: var(--c-peri-soft); border: 1px solid color-mix(in srgb, var(--c-peri-fill) 50%, var(--bg)); color: var(--text); }
+.cp #offline-save .qb-off-btn { background: var(--c-butter-fill); border-color: var(--c-butter-fill); color: var(--c-butter-on); }
+.cp #offline-save .qb-off-btn:is(:hover, :focus-visible) { border-color: var(--text); }
+.cp-aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cp-prog { padding: 24px; border: 1px solid var(--border); border-top: 4px solid var(--c-indigo-fill); border-radius: var(--cp-r); background: var(--c-card); }
+.cp-prog-top { display: flex; align-items: center; gap: 22px; }
+.cp-prog .cert-ring { flex: none; width: 112px; height: 112px; }
+.cp-prog .cert-ring-track { stroke: var(--c-blush-soft); }
+.cp-prog .cert-ring-fill { stroke: var(--c-indigo-fill); }
+/* Playfair Display from Google Fonts has old-style figures only (lnum is not in the served subset),
+   so the big numbers use the body font: "0%" in Playfair reads as "o%". */
+.cp .cert-ring-pct, .cp .cert-stat-value { font-family: inherit; font-weight: 800; letter-spacing: -0.02em; }
+.cp-prog-kick { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-indigo); }
+.cp-prog-title { margin: 2px 0; font-family: var(--cp-serif); font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--text); }
+.cp-prog-sub { margin: 0; font-size: 14px; color: var(--text-mid); }
+.cp-next-list { list-style: none; margin: 20px 0 0; padding: 0; }
+.cp-next-list li { border-top: 1px solid var(--border); }
+.cp-next { min-height: 48px; color: var(--text); text-decoration: none; }
+.cp-next:hover { text-decoration: none; }
+.cp-next-name { font-weight: 700; }
+.cp-next-sub { color: var(--text-mid); }
+.cp-next-go { font-weight: 700; color: var(--c-indigo); white-space: nowrap; }
+.cp-next:hover .cp-next-go { text-decoration: underline; }
+.cp-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 0; padding-top: 16px; border-top: 1px solid var(--border); }
+.cp-facts dt { font-size: 13px; color: var(--text-mid); }
+.cp-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 700; color: var(--text); }
+.cp-daily { display: flex; align-items: center; gap: 18px; padding: 20px 22px; border: 1px solid color-mix(in srgb, var(--c-tang-fill) 40%, var(--bg)); border-left: 5px solid var(--c-tang-fill); border-radius: var(--cp-r); background: var(--c-tang-soft); color: var(--text); text-decoration: none; }
+.cp-daily:hover { text-decoration: none; border-color: var(--c-tang-fill); }
+.cp-daily-ico { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--c-tang-fill); color: var(--c-tang-on); }
+.cp-daily-txt { display: flex; flex-direction: column; min-width: 0; }
+.cp-daily-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-tang); }
+.cp-daily-title { font-family: var(--cp-serif); font-size: 23px; font-weight: 600; line-height: 1.2; }
+.cp-daily-line { font-size: 15px; color: var(--text-mid); }
+.cp-daily-go { flex: none; margin-left: auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c-tang-fill); color: var(--c-tang-on); font-size: 20px; font-weight: 700; }
+[data-color="neon"] .cp a.cp-daily:hover, [data-color="neon"] .cp .cp-next:hover { color: var(--text) !important; text-shadow: none; }
+
+/* Preview cards: a soft tint of their hue, a coloured top border, white insets. The flashcard
+   grows to fill its card, so "Open the deck" sits right under it with no empty band. */
+.cp-pv { --pv: var(--c-butter); --pv-fill: var(--c-butter-fill); --pv-on: var(--c-butter-on); --pv-soft: var(--c-butter-soft); border: 1px solid color-mix(in srgb, var(--pv-fill) 45%, var(--bg)); border-top: 5px solid var(--pv-fill); background: var(--pv-soft); color: var(--text); }
+.cp-pv-social { --pv: var(--c-teal); --pv-fill: var(--c-teal-fill); --pv-on: var(--c-teal-on); --pv-soft: var(--c-teal-soft); }
+.cp-pv-sc { --pv: var(--c-peri); --pv-fill: var(--c-peri-fill); --pv-on: var(--c-peri-on); --pv-soft: var(--c-peri-soft); }
+.cp-pv-flash .cp-flip { flex: 1 1 auto; height: auto; min-height: 200px; }
+.cp-pv-social .cp-pv-box { flex: 1 1 auto; }
+.cp .cp-pv .cp-pv-title { color: var(--text); display: flex; align-items: center; gap: 8px; }
+.cp-pv-bolt { color: var(--c-peri); flex: none; }
+.cp-pv .cp-chip { background: var(--pv-fill); color: var(--pv-on); }
+.cp-flip-face { border: 1px solid var(--border); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent); }
+.cp-flip-front { background: var(--c-card); color: var(--text); }
+.cp-flip-front .cp-flip-kick { color: var(--pv); }
+.cp-flip-front .cp-flip-cue { color: var(--text-mid); }
+.cp-flip-back { background: var(--c-card); color: var(--text); border-top: 3px solid var(--c-teal-fill); }
+.cp-flip-back .cp-flip-kick { color: var(--c-teal); }
+.cp-flip-grades span { background: var(--subtle); color: var(--text); }
+.cp-flip-grades .cp-flip-good { background: var(--c-teal-fill); color: var(--c-teal-on); }
+.cp-flip:focus-visible { outline-color: var(--text); }
+.cp-btn.cp-btn-ink, .cp-btn.cp-btn-line { background: var(--c-card); border-color: var(--pv-fill); color: var(--text); }
+.cp-btn.cp-btn-ink { width: 100%; }
+.cp-btn.cp-btn-ink:hover, .cp-btn.cp-btn-line:hover { border-color: var(--text); }
+.cp-btn.cp-btn-paper { background: var(--pv-fill); border-color: var(--pv-fill); color: var(--pv-on); }
+.cp-btn.cp-btn-paper:hover { border-color: var(--text); }
+.cp-pv-box { background: var(--c-card); border: 1px solid var(--border); }
+.cp-pv .cp-pv-kick { color: var(--pv); }
+.cp-pv-steps { color: var(--text); }
+.cp-pv-sc .cp-sc-tile { background: var(--c-card); border-color: var(--border); color: var(--text); }
+.cp-pv-sc .cp-sc-line { color: var(--text-mid); }
+.cp-pv-sc a.cp-sc-tile:hover { border-color: var(--c-peri-fill); }
+.cp-pv-sc .cp-sc-locked { background: transparent; border: 1px dashed color-mix(in srgb, var(--c-peri-fill) 80%, var(--bg)); color: var(--text); }
+.cp-pv-sc .cp-sc-locked .cp-sc-line { color: var(--text-mid); }
+[data-color="neon"] .cp .cp-pv a:hover { text-shadow: none; color: var(--text) !important; }
+[data-color="neon"] .cp .cp-pv a.cp-btn-paper:hover { color: var(--pv-on) !important; }
+
+/* Exam format box: indigo tint, indigo labels */
+.cp-exam { background: var(--c-indigo-soft); color: var(--text); border: 1px solid color-mix(in srgb, var(--c-peri-fill) 45%, var(--bg)); border-top: 5px solid var(--c-indigo-fill); }
+.cp .cp-exam-kicker { color: var(--c-indigo); }
+.cp-exam-grid dt { color: var(--text-mid); }
+.cp-exam-src { border-top-color: color-mix(in srgb, var(--c-peri-fill) 45%, var(--bg)); }
+.cp-exam a { color: var(--c-indigo); }
+[data-color="neon"] .cp-exam a:hover { color: var(--c-indigo) !important; }
+
+/* Coloured section numbers (visual only) */
+#about .cp-num, #related .cp-num { color: var(--c-indigo); }
+#domains-label .cp-num { color: var(--c-teal); }
+#sample-questions .cp-num { color: var(--c-tang); }
+#acronym-match .cp-num { color: var(--c-peri); }
+#service-match .cp-num, #faq .cp-num { color: var(--c-butter); }
+
+/* Domain cards cycle indigo, teal, tangerine, periwinkle */
+.cp .dcard { --dc: var(--c-indigo); --dc-fill: var(--c-indigo-fill); --dc-on: var(--c-indigo-on); background: var(--c-card); }
+.cp .dcard:nth-child(4n+2) { --dc: var(--c-teal); --dc-fill: var(--c-teal-fill); --dc-on: var(--c-teal-on); }
+.cp .dcard:nth-child(4n+3) { --dc: var(--c-tang); --dc-fill: var(--c-tang-fill); --dc-on: var(--c-tang-on); }
+.cp .dcard:nth-child(4n+4) { --dc: var(--c-peri); --dc-fill: var(--c-peri-fill); --dc-on: var(--c-peri-on); }
+.cp .dcard .dcard-num { background: var(--dc-fill); color: var(--dc-on); }
+.cp .dcard .dcard-weight { color: var(--dc); }
+.cp .dcard .dcard-bar-fill { background: var(--dc-fill); }
+.cp .dcard-done { border-color: var(--dc-fill); }
+.cp .dcard-cta { color: var(--c-indigo); }
+
+/* Related cards: coloured top borders; affiliate badges; white cards on the cream page */
+.cp .cert-related-card { border-top: 5px solid var(--c-tang-fill); background: var(--c-card); }
+.cp .cert-related-card:nth-child(3n+2) { border-top-color: var(--c-teal-fill); }
+.cp .cert-related-card:nth-child(3n+3) { border-top-color: var(--c-peri-fill); }
+.cp .affiliate-badge-udemy { background: var(--c-tang-fill); color: var(--c-tang-on); }
+.cp .affiliate-badge-amazon { background: var(--c-butter-fill); color: var(--c-butter-on); }
+.cp .salary-panel, .cp .cp-cq-card { background: var(--c-card); }
+.cp .salary-bar-fill { background: var(--c-tang-fill); }
+.cp-cq-opt { background: var(--c-card); }
+.cp-cq-opt.is-right { border-color: var(--c-teal-fill); }
+.cp-cq-opt.is-right .cp-cq-letter { background: var(--c-teal-fill); border-color: var(--c-teal-fill); color: var(--c-teal-on); }
+.cp-cq-opt.is-wrong { border-color: var(--c-tang); }
+
+@media (max-width: 1000px) { .cp .cert-hero { grid-template-columns: minmax(0, 1fr); } .cp-aside { max-width: none; } }
+@media (max-width: 760px) { .cp-prog, .cp-daily { padding: 18px; } .cp-prog .cert-ring { width: 88px; height: 88px; } .cp-daily-ico { width: 48px; height: 48px; } .cp-daily-title { font-size: 21px; } }
+.cp #domains-label { color: var(--text); }
+@media (max-width: 520px) { .cp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cp-btn { gap: 8px; }
+@media (max-width: 520px) { .cp-daily-ico { display: none; } .cp-daily { gap: 14px; } }
+/* Neon is dark in both modes: the dark tones of the palette, and its forced white h3 glow kept off
+   the preview card titles. */
+[data-color="neon"] { --c-indigo: #b4c6f4; --c-indigo-fill: #8fa8e8; --c-indigo-on: #14213f; --c-indigo-soft: color-mix(in srgb, #5b7fc9 20%, var(--bg)); --c-peri: #b9c8f5; --c-peri-fill: #9fb4ec; --c-peri-on: #14213f; --c-peri-soft: color-mix(in srgb, #7f9be0 18%, var(--bg)); --c-teal: #8ad6c8; --c-teal-fill: #5bb6a7; --c-teal-on: #14213f; --c-teal-soft: color-mix(in srgb, #3f9a8c 20%, var(--bg)); --c-butter: #f1dc72; --c-butter-fill: #f1dc72; --c-butter-on: #14213f; --c-butter-soft: color-mix(in srgb, #f1dc72 12%, var(--bg)); --c-tang: #ffb08a; --c-tang-fill: #f58a52; --c-tang-on: #14213f; --c-tang-soft: color-mix(in srgb, #f07a3c 16%, var(--bg)); --c-blush-soft: color-mix(in srgb, #f2aaa2 14%, var(--bg)); }
+[data-color="neon"] .cp .cp-pv .cp-pv-title { color: var(--text) !important; text-shadow: none; animation: none; }
+.cp .cert-header-price-other { color: color-mix(in srgb, var(--text-mid) 70%, var(--text)); }
+
+/* Runway spacing pass (owner 2026-12-21: use the space, line things up). */
+/* Next-step rows: name over its detail line, the action on the right, so nothing is cut off. */
+.cp-next { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; padding: 11px 0; }
+.cp-next-name { grid-column: 1; white-space: normal; line-height: 1.3; }
+.cp-next-sub { grid-column: 1; white-space: normal; overflow: visible; font-size: 14px; line-height: 1.35; }
+.cp-next-sub::before { content: none; }
+.cp-next-go { grid-column: 2; grid-row: 1 / span 2; margin-left: 0; }
+/* Save this course: text on the left, the button on the right, one tidy row. */
+.cp #offline-save .qb-off { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; row-gap: 2px; align-items: center; }
+.cp #offline-save .qb-off > * { grid-column: 1; margin: 0; }
+.cp #offline-save .qb-off > .qb-off-btn { grid-column: 2; grid-row: 1 / span 2; }
+.cp #offline-save .qb-off-note { font-size: 14px; color: var(--text-mid); }
+.cp .cert-hero-main #offline-save { max-width: 820px; }
+/* Mode pills: compact, so three fit one row beside the aside. */
+.cp .mode-pill { min-height: 64px; gap: 10px; padding: 8px 12px 8px 10px; }
+.cp .mode-pill .mode-ico { width: 38px; height: 38px; }
+.cp .mode-pill .mode-sub { font-size: 13px; line-height: 1.3; }
+.cp .mode-pill .mode-label { font-size: 16px; line-height: 1.25; }
+@media (min-width: 1001px) and (max-width: 1199px) {
+  .cp .cert-hero-main .mode-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp .mode-row > .mode-pill:last-child:nth-child(odd) { grid-column: auto; }
+  .cp .mode-pill .mode-sub { display: none; }
+}
+@media (max-width: 520px) { .cp #offline-save .qb-off { grid-template-columns: minmax(0, 1fr); } .cp #offline-save .qb-off > .qb-off-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; } }
+
+/* Compact cards (owner 2026-12-21: "these cards are way too big"). Domain cards: no fixed height,
+   number and weight on one row, the name right under them, then the bar and the footer row pushed
+   to the bottom (cards in a row stretch to equal height). About 150 to 170px tall on a laptop. */
+.cp .dcard { min-height: 0; gap: 10px; padding: 16px 18px; }
+.cp .dcard-num { width: 30px; height: 30px; font-size: 13px; }
+.cp .dcard-weight { font-size: 24px; line-height: 1; }
+.cp .dcard-title { font-size: 16px; line-height: 1.3; }
+.cp .dcard-progress { margin-top: auto; padding-top: 2px; }
+.cp .dcard-bar { height: 5px; }
+.cp .dcard-meta { font-size: 13px; }
+.cp .dcard-cta { font-size: 14px; }
+.cp #domain-list { gap: 14px; }
+@media (max-width: 520px) { .cp .dcard { padding: 14px 16px; gap: 8px; } }
+/* The other cards: a little less padding than the first pass. */
+.cp-pv { padding: 20px; gap: 14px; }
+.cp-pv-flash .cp-flip { min-height: 180px; }
+.cp-cq-card { padding: clamp(16px, 2.2vw, 24px); }
+.cp .cert-related-card { padding: 16px 18px; gap: 6px; }
+.cp-exam { padding: 20px 22px; }
+.cp-prog { padding: 20px; }
+.cp .salary-panel { padding: clamp(18px, 2.4vw, 26px); }
+@media (max-width: 760px) { .cp-pv, .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam, .cp-prog { padding: 16px; } }

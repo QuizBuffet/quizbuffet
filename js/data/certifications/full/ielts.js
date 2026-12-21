@@ -23,5 +23,14 @@ export const certFull = {
       "label": "Verifying IELTS Results (ielts.org)",
       "url": "https://ielts.org/organisations/ielts-for-organisations/verifying-ielts-results"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Listening: 40 questions in 4 parts. Reading: 40 questions in 3 sections. Writing: 2 tasks (at least 150 and 250 words). Speaking: a 3-part interview with an examiner",
+    "minutes": 165,
+    "passing": "No pass or fail; each skill and the overall result get a band score from 0 to 9 in whole and half bands, and the overall band is the average of the four skills rounded to the nearest half band (an average ending in .25 rounds up to the next half band, and one ending in .75 rounds up to the next whole band). Each organisation sets the score it requires",
+    "delivery": "On paper or on computer at a test centre. Listening about 30 minutes (plus 10 minutes to transfer answers on paper, or 2 minutes to check answers on computer), Reading 60 minutes, Writing 60 minutes, Speaking 11 to 14 minutes face to face with an examiner, recorded; Speaking may be on the same day or a different day, depending on the test centre",
+    "validity": "The IELTS partners recommend that a result shows your English ability for a maximum of two years; each organisation decides what it accepts, so check with yours",
+    "retake": "IELTS One Skill Retake lets you resit any one skill once, within 60 days of a full IELTS on computer test, at participating centres only; acceptance varies by organisation",
+    "source": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail"
+  }
 };

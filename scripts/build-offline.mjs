@@ -111,7 +111,7 @@ export async function writeOfflinePage(root) {
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}document.documentElement.dataset.color=localStorage.getItem('qb_color')||'buffet';}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}document.documentElement.dataset.color=localStorage.getItem('qb_color')||'white';}catch(e){}</script>
   <link rel="stylesheet" href="/css/style.min.css">
   <style>.off-wrap{max-width:36rem;margin:3rem auto;padding:0 1rem;color:var(--text)}.off-wrap ul{padding-left:1.2rem}.off-wrap li{margin:.5rem 0}.off-wrap a{color:var(--text);font-weight:600}.off-note{color:var(--text-mid)}</style>
 </head>

@@ -8,5 +8,10 @@ export const certFull = {
       "label": "Shop IC3 Digital Literacy Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=ic3+digital+literacy+gs6&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "cost": "$37 per exam voucher, $44 with a retake (Certiport US store; testing centers may add a proctoring fee)",
+    "delivery": "Certiport Authorized Testing Center, in person or remotely proctored",
+    "source": "https://store.certiport.com/ic3-exam-voucher/p/1100011"
+  }
 };

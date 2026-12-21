@@ -9,5 +9,5 @@ export function sendFlashEnd(s) {
   s.sent = true;
   saveFlashSession(s);
   const { cert, domain } = splitStorageKey(s.scope);
-  trackEvent('flashcard_session_end', { cert, domain: domain === '__mix__' ? 'mix' : domain, reviewed: s.reviewed, knew: s.knew });
+  trackEvent('flashcard_session_end', { cert, domain: domain === '__mix__' ? 'mix' : domain, reviewed: s.reviewed, knew: s.knew, score: s.score || 0 });
 }

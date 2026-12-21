@@ -26,5 +26,15 @@ export const certFull = {
       "label": "Guías de estudio del examen del DMV de California en español en Amazon",
       "url": "https://www.amazon.com/s?k=examen+dmv+california+en+espanol&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "Opción múltiple; todas las preguntas provienen del Manual del automovilista de California",
+    "passing": "80% de respuestas correctas",
+    "cost": "$46 de tarifa de solicitud para una licencia Clase C original (no reembolsable; la solicitud y la tarifa son válidas por 12 meses)",
+    "delivery": "Examen teórico de opción múltiple en una oficina del DMV, más un examen de la vista; no se permite usar el manual ni un teléfono celular",
+    "validity": "La solicitud y la tarifa son válidas por 12 meses; un menor debe tener el permiso por lo menos 6 meses antes del examen de manejo",
+    "prerequisites": "De 15 ½ a menos de 18 años (con educación vial y la firma de uno de los padres o tutor legal) o 18 años y mayores; comprobante de identidad, dos comprobantes de domicilio y número de Seguro Social",
+    "retake": "Tres intentos por solicitud; los menores esperan 7 días después de reprobar; después de tres intentos debe volver a solicitar",
+    "source": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/instruction-permits/"
+  }
 };

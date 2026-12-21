@@ -23,5 +23,16 @@ export const certFull = {
       "label": "PSI Exams: FAA Knowledge Testing",
       "url": "https://faa.psiexams.com/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": 60,
+    "minutes": 120,
+    "passing": "70% (42 of 60)",
+    "cost": "$175",
+    "delivery": "PSI, FAA-approved testing center",
+    "validity": "24 months (free ALC-677 online recurrent training, no retest)",
+    "prerequisites": "None required; must be 16+ to hold the certificate",
+    "retake": "14-day wait after a failed attempt; $175 fee applies again",
+    "source": "https://www.faa.gov/uas/commercial_operators/become_a_drone_pilot"
+  }
 };

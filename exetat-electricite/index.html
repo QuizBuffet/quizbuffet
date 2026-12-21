@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -648,6 +649,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Électricité</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Électricité : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
@@ -659,7 +661,7 @@
       
       <h2 id="sample-questions">Exemples de questions de l’examen EXETAT-EL</h2>
       <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
-      <div class="seo-cq" data-qb-q="exetat-electricite/electrotechnique-courant-continu/34">
+      <div class="seo-cq" data-qb-q="exetat-electricite/electrotechnique-courant-continu/34" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-electricite/electrotechnique-courant-continu/">Électrotechnique : courant continu et électromagnétisme</a></p>
         <p class="seo-cq-text"><strong>1.</strong> À quoi sert le pont de Wheatstone ?</p>
         
@@ -669,7 +671,7 @@
           <p>Le pont compare la résistance inconnue à des résistances connues ; à l&#39;équilibre, le galvanomètre ne dévie plus.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/electrotechnique-courant-continu/32">
+      <div class="seo-cq" data-qb-q="exetat-electricite/electrotechnique-courant-continu/32" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-electricite/electrotechnique-courant-continu/">Électrotechnique : courant continu et électromagnétisme</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Comment branche-t-on un ampèremètre pour mesurer le courant dans une lampe ?</p>
         
@@ -679,7 +681,7 @@
           <p>Le courant à mesurer doit traverser l&#39;ampèremètre : on le branche en série.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/courant-alternatif/176">
+      <div class="seo-cq" data-qb-q="exetat-electricite/courant-alternatif/176" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-electricite/courant-alternatif/">Courant alternatif monophasé et triphasé</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Comment appelle-t-on la tension mesurée entre une phase et le neutre ?</p>
         
@@ -689,7 +691,7 @@
           <p>La tension simple V est prise entre une phase et le neutre ; la tension composée U entre deux phases.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/machines-electriques/193">
+      <div class="seo-cq" data-qb-q="exetat-electricite/machines-electriques/193" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-electricite/machines-electriques/">Machines électriques</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Quelle fém donne une dynamo série qui tourne à vide, circuit extérieur ouvert ?</p>
         
@@ -699,7 +701,7 @@
           <p>Sans courant de charge, l&#39;inducteur série n&#39;est parcouru par rien : seul le magnétisme rémanent induit une petite fém.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/machines-electriques/205">
+      <div class="seo-cq" data-qb-q="exetat-electricite/machines-electriques/205" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-electricite/machines-electriques/">Machines électriques</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Sur un moteur (220 V, Ra = 0,5 Ω), on veut limiter le courant de démarrage à 40 A. Quelle résistance de démarrage faut-il ajouter ?</p>
         
@@ -709,7 +711,7 @@
           <p>R totale = 220/40 = 5,5 Ω ; Rd = 5,5 − 0,5 = 5 Ω.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/installations-electriques-et-securite/345">
+      <div class="seo-cq" data-qb-q="exetat-electricite/installations-electriques-et-securite/345" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-electricite/installations-electriques-et-securite/">Installations électriques, appareillage et sécurité</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Comment un dispositif différentiel décide-t-il de déclencher ?</p>
         
@@ -719,7 +721,7 @@
           <p>Un tore entoure phase et neutre : si leurs courants ne sont plus égaux, la différence crée un flux qui fait déclencher.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/mesures-electriques/410">
+      <div class="seo-cq" data-qb-q="exetat-electricite/mesures-electriques/410" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-electricite/mesures-electriques/">Mesures électriques</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Un transformateur de courant de rapport 100/5 A alimente un ampèremètre qui indique 3,5 A. Quel est le courant primaire ?</p>
         
@@ -729,7 +731,7 @@
           <p>Le rapport est 100/5 = 20 : I1 = 20 × 3,5 = 70 A.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-electricite/applications-et-electronique/451">
+      <div class="seo-cq" data-qb-q="exetat-electricite/applications-et-electronique/451" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-electricite/applications-et-electronique/">Applications électriques et électronique de base</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Comment le carburant s&#39;enflamme-t-il dans un moteur diesel ?</p>
         
@@ -789,7 +791,6 @@
       <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">EXETAT-EL</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Dernière mise à jour : 15 décembre 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

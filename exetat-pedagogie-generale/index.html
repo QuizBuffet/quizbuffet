@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -648,6 +649,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Pédagogie générale</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Pédagogie générale : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
@@ -659,7 +661,7 @@
       
       <h2 id="sample-questions">Exemples de questions de l’examen EXETAT-PG</h2>
       <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-generale/92">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-generale/92" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/psychologie-generale/">Psychologie générale</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Après un accident de moto à Goma, un jeune ne se souvient plus des jours qui ont précédé le choc, mais il retient bien tout ce qui se passe depuis. Quel trouble présente-t-il ?</p>
         
@@ -669,7 +671,7 @@
           <p>L&#39;amnésie rétrograde efface des souvenirs antérieurs au choc. L&#39;antérograde empêche de fixer des souvenirs nouveaux.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-generale/65">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-generale/65" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/psychologie-generale/">Psychologie générale</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Pour préparer l&#39;Examen d&#39;État, Ngalula hésite entre réviser 6 heures la veille ou 1 heure par jour pendant 6 jours. Que conseille la psychologie de l&#39;apprentissage ?</p>
         
@@ -679,7 +681,7 @@
           <p>À durée égale, l&#39;apprentissage réparti sur plusieurs séances donne une meilleure rétention que l&#39;apprentissage massé.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-de-l-enfant-et-de-l-adolescent/157">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/psychologie-de-l-enfant-et-de-l-adolescent/157" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/psychologie-de-l-enfant-et-de-l-adolescent/">Psychologie de l&#39;enfant et de l&#39;adolescent</a></p>
         <p class="seo-cq-text"><strong>3.</strong> On verse la même quantité d&#39;eau d&#39;un verre large dans un verre étroit et haut. Un enfant de 5 ans dit qu&#39;il y a plus d&#39;eau dans le verre haut. Selon Piaget, qu&#39;est-ce qui lui manque ?</p>
         
@@ -689,7 +691,7 @@
           <p>Avant 7 ans environ, l&#39;enfant juge sur l&#39;apparence (la hauteur). La conservation apparaît avec les opérations concrètes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/pedagogie-generale/213">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/pedagogie-generale/213" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/pedagogie-generale/">Pédagogie générale</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Quel auteur voulait que l&#39;on choisisse pour l&#39;enfant un précepteur ayant « la tête bien faite plutôt que bien pleine » ?</p>
         
@@ -699,7 +701,7 @@
           <p>Montaigne, dans ses « Essais » (chapitre « De l&#39;institution des enfants »), veut un précepteur qui forme le jugement de l&#39;enfant au lieu de charger sa mémoire.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/pedagogie-generale/229">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/pedagogie-generale/229" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/pedagogie-generale/">Pédagogie générale</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Quel pédagogue américain, élève de Dewey, a développé la méthode des projets ?</p>
         
@@ -709,7 +711,7 @@
           <p>Kilpatrick publie « The Project Method » en 1918. Les élèves apprennent en réalisant un projet qui a du sens pour eux.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/didactique-generale/323">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/didactique-generale/323" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/didactique-generale/">Didactique générale</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Quelle qualité doit avoir une bonne question posée en classe ?</p>
         
@@ -719,7 +721,7 @@
           <p>Une bonne question est claire (comprise de tous), précise (une seule réponse attendue) et adaptée au niveau des élèves.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/didactique-des-disciplines/406">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/didactique-des-disciplines/406" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/didactique-des-disciplines/">Didactique des disciplines</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Quel objectif poursuit la leçon de récitation ?</p>
         
@@ -729,7 +731,7 @@
           <p>La récitation exerce la mémoire, la diction (articulation, intonation) et le goût des beaux textes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/organisation-et-legislation-scolaires/499">
+      <div class="seo-cq" data-qb-q="exetat-pedagogie-generale/organisation-et-legislation-scolaires/499" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-pedagogie-generale/organisation-et-legislation-scolaires/">Organisation et législation scolaires</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Le directeur d&#39;une école publique de Bunia refuse d&#39;inscrire un enfant déplacé parce qu&#39;il est d&#39;une autre ethnie. Que dit la loi-cadre de 2014 ?</p>
         
@@ -788,7 +790,6 @@
       <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">EXETAT-PG</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Dernière mise à jour : 15 décembre 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

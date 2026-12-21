@@ -37,5 +37,16 @@ export const certFull = {
       "label": "CISSP Practice Exam 1 (full-length)",
       "url": "https://www.udemy.com/course/cissp-certification-practice-exam-1/"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "100-150 (CAT)",
+    "minutes": 180,
+    "passing": "700 of 1000",
+    "cost": "$749",
+    "delivery": "Pearson VUE, test center only",
+    "validity": "3 years (CPE credits + annual maintenance fee)",
+    "prerequisites": "5 years full-time experience in 2+ of 8 domains (4 years with a qualifying degree/credential)",
+    "retake": "30-day wait after 1st failure; 60 days after 2nd; 90 days after 3rd+; max 4 attempts per 12 months",
+    "source": "https://www.isc2.org/certifications/cissp"
+  }
 };

@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -716,6 +717,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navegación principal"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Ruta de navegación"><a href="/">Inicio</a> &rsaquo; Examen del permiso del DMV de California (en español)</nav>
       <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="Estados Unidos" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">Examen teórico del DMV de California en español: práctica gratis 2026 para el permiso de instrucción</h1>
@@ -739,7 +741,7 @@
       
       <h2 id="sample-questions">Preguntas de muestra del examen CA DMV</h2>
       <p>Pruebe 9 preguntas tomadas de las distintas secciones del examen. Elija su respuesta y luego abra Ver respuesta para comprobarla.</p>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/permisos-licencias-y-examenes/51">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/permisos-licencias-y-examenes/51" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/permisos-licencias-y-examenes/">1.0 Permisos, licencias y exámenes</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Usted es adulto y solicita su primera licencia de California; un amigo le dice que puede elegir el curso eLearning en vez del examen teórico. ¿Es cierto?</p>
         
@@ -749,7 +751,7 @@
           <p>Correcto. Cuando solicita una licencia por primera vez, debe aprobar un examen teórico de opción múltiple; el eLearning es una alternativa al renovar.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/control-del-vehiculo-senales-y-luces/121">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/control-del-vehiculo-senales-y-luces/121" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/control-del-vehiculo-senales-y-luces/">2.0 Control del vehículo, señales y luces</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Usted va por una autopista y quiere pasar al carril de la izquierda. ¿Cuándo debe encender la direccional?</p>
         
@@ -759,7 +761,7 @@
           <p>En una autopista debe señalizar por lo menos cinco segundos antes de cambiar de carril.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/carriles-vueltas-y-rebasar/197">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/carriles-vueltas-y-rebasar/197" data-key="3">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/carriles-vueltas-y-rebasar/">3.0 Carriles, vueltas y rebasar</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Usted va detrás de un auto que señaliza vuelta a la izquierda en una calle con un carril por sentido y un acotamiento de tierra. ¿Cómo debe proceder?</p>
         
@@ -769,7 +771,7 @@
           <p>Puede rebasar por la derecha a quien va a dar vuelta a la izquierda si es seguro, sin salirse de la parte pavimentada de la vía.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/estacionamiento-y-paradas-policiales/280">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/estacionamiento-y-paradas-policiales/280" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/estacionamiento-y-paradas-policiales/">4.0 Estacionamiento y paradas policiales</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Usted llega a un borde de acera pintado de blanco frente a una oficina. ¿Para qué puede parar ahí?</p>
         
@@ -779,7 +781,7 @@
           <p>Correcto. En el borde blanco solo puede parar el tiempo necesario para recoger o dejar pasajeros.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/semaforos-senales-y-preferencia-de-paso/396">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/semaforos-senales-y-preferencia-de-paso/396" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/semaforos-senales-y-preferencia-de-paso/">5.0 Semáforos, señales y preferencia de paso</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Usted espera para dar vuelta a la izquierda y el semáforo de su carril muestra una flecha amarilla intermitente, mientras vienen autos de frente. ¿Qué es correcto?</p>
         
@@ -789,7 +791,7 @@
           <p>Correcto. Con flecha amarilla intermitente puede dar vuelta, pero la vuelta no está amparada: ceda el paso al tráfico que viene en sentido contrario.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/compartir-la-via/455">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/compartir-la-via/455" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/compartir-la-via/">6.0 Compartir la vía</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Según el manual, ¿aproximadamente en qué distancia puede parar un vehículo de pasajeros promedio que circula a 55 mph?</p>
         
@@ -799,7 +801,7 @@
           <p>Correcto. Un vehículo de pasajeros promedio que circula a 55 mph puede parar en unos 300 pies de distancia.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/limites-de-velocidad-zonas-especiales-e-infracciones/577">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/limites-de-velocidad-zonas-especiales-e-infracciones/577" data-key="1">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/limites-de-velocidad-zonas-especiales-e-infracciones/">7.0 Límites de velocidad, zonas especiales e infracciones</a></p>
         <p class="seo-cq-text"><strong>7.</strong> La policía le entrega un aviso de reexaminación prioritaria con la casilla superior marcada. ¿Qué debe hacer y qué pasa si no lo hace?</p>
         
@@ -809,7 +811,7 @@
           <p>Correcto. Con un aviso de reexaminación prioritaria tiene cinco días hábiles para comunicarse con el DMV e iniciar el proceso, o su privilegio de manejar se suspenderá automáticamente.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/manejo-seguro-condiciones-viales-y-emergencias/706">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/manejo-seguro-condiciones-viales-y-emergencias/706" data-key="2">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/manejo-seguro-condiciones-viales-y-emergencias/">8.0 Manejo seguro, condiciones viales y emergencias</a></p>
         <p class="seo-cq-text"><strong>8.</strong> De noche, un vehículo que viene en sentido contrario trae las luces muy intensas y le molestan. ¿Hacia dónde debe dirigir la vista?</p>
         
@@ -819,7 +821,7 @@
           <p>Correcto. Si las luces de otro vehículo son demasiado intensas, mire hacia la orilla derecha de su carril y vea de reojo al otro vehículo.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/alcohol-drogas-seguro-y-choques/774">
+      <div class="seo-cq" data-qb-q="california-dmv-permit-test-es/alcohol-drogas-seguro-y-choques/774" data-key="0">
         <p class="seo-cq-dom"><a href="/california-dmv-permit-test-es/alcohol-drogas-seguro-y-choques/">9.0 Alcohol, drogas, seguro y choques</a></p>
         <p class="seo-cq-text"><strong>9.</strong> Usted lleva una botella de vino abierta en un auto tipo hatchback sin cajuela separada. ¿Dónde puede ir?</p>
         
@@ -1076,7 +1078,6 @@
       <p class="cert-trust">Las preguntas se redactan según los objetivos publicados del examen <span translate="no">CA DMV</span> y se revisan por exactitud y equilibrio antes de publicarse. <a href="/about/">Cómo QuizBuffet redacta y revisa sus preguntas</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-18">Última actualización: 18 de diciembre de 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

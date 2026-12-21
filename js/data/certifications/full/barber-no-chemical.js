@@ -18,5 +18,15 @@ export const certFull = {
       "label": "Shop Milady Standard Barbering Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+barbering&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "60 (50 weighted)",
+    "minutes": 90,
+    "passing": "Typically 70-75% (set by state board)",
+    "delivery": "PSI or state-designated testing vendor, plus a separate hands-on practical",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "State-required training hours (fewer than full Barber License)",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

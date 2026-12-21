@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -619,6 +620,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist HTML5 Application Development</nav>
       <h1>Certiport ITS HTML5 Application Development Practice Test and Practice Exam Questions (<span translate="no">ITS HTML5 App Dev</span>)</h1>
@@ -637,7 +639,7 @@
       
       <h2 id="sample-questions">ITS HTML5 App Dev Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/application-lifecycle-management/3">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/application-lifecycle-management/3" data-key="1">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/application-lifecycle-management/">1.0 Application Lifecycle Management</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A developer produces wireframes, a data model, and a page navigation map before writing any code. Which stage is this?</p>
         
@@ -647,7 +649,7 @@
           <p>Design turns requirements into wireframes, architecture, and data models.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/150">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/150" data-key="2">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/graphics-and-animation/">2.0 Graphics and Animation</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Adding `filter: grayscale(1)` to a container breaks a `position: fixed` child, which now scrolls with the container. Why?</p>
         
@@ -657,7 +659,7 @@
           <p>Filtered ancestors become the reference box for fixed positioning.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/148">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/graphics-and-animation/148" data-key="3">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/graphics-and-animation/">2.0 Graphics and Animation</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Is `filter: grayscale(0.5);` the same as `filter: grayscale(50%);`?</p>
         
@@ -667,7 +669,7 @@
           <p>0.5 and 50 percent are equivalent.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/forms/178">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/forms/178" data-key="0">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/forms/">3.0 Forms</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A field has `pattern=&quot;\d{4}&quot;`. The user types 12345. Is it valid?</p>
         
@@ -677,7 +679,7 @@
           <p>The browser anchors the pattern to the whole value.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/293">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/293" data-key="2">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/layouts/">4.0 Layouts</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Which declaration makes a grid of rows: a 60px header row, a flexible middle row, and a 40px footer row?</p>
         
@@ -687,7 +689,7 @@
           <p>Rows are defined top to bottom.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/268">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/layouts/268" data-key="1">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/layouts/">4.0 Layouts</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Why do flex columns of different content lengths end up the same height by default?</p>
         
@@ -697,7 +699,7 @@
           <p>stretch fills the cross axis.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/340">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/340" data-key="2">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/javascript-coding/">5.0 JavaScript Coding</a></p>
         <p class="seo-cq-text"><strong>7.</strong> What happens when a class has no constructor?</p>
         
@@ -707,7 +709,7 @@
           <p>An empty or forwarding constructor is supplied.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/329">
+      <div class="seo-cq" data-qb-q="its-html5-app-development/javascript-coding/329" data-key="0">
         <p class="seo-cq-dom"><a href="/its-html5-app-development/javascript-coding/">5.0 JavaScript Coding</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Which line is a valid class expression?</p>
         
@@ -775,7 +777,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS HTML5 App Dev</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

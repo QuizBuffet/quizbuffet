@@ -18,5 +18,15 @@ export const certFull = {
       "label": "29 CFR 1910.178 (OSHA Powered Industrial Trucks)",
       "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "~25-40 (varies by employer/provider)",
+    "passing": "Set by employer/training provider",
+    "cost": "Varies by training provider",
+    "delivery": "Employer or third-party trainer; written portion can be online, hands-on evaluation must be in person",
+    "validity": "3 years (1910.178 re-evaluation)",
+    "prerequisites": "None",
+    "retake": "Set by employer/training provider",
+    "source": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.178"
+  }
 };

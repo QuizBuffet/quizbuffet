@@ -18,5 +18,15 @@ export const certFull = {
       "label": "Shop Milady Standard Cosmetology Textbooks on Amazon",
       "url": "https://www.amazon.com/s?k=milady+standard+cosmetology&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "~90-110",
+    "minutes": "90-120",
+    "passing": "Typically 70-75% (set by state board)",
+    "delivery": "PSI or state-designated testing vendor, plus a separate hands-on practical",
+    "validity": "Set by state board (renewal periods vary)",
+    "prerequisites": "State-required training hours, typically 1,000-1,600",
+    "retake": "Set by state board",
+    "source": "https://www.nictesting.org/"
+  }
 };

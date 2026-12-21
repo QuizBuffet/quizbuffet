@@ -9,5 +9,14 @@ export const certFull = {
       "url": "https://www.amazon.com/s?k=sc-900+microsoft+security+compliance+identity&tag=0003aa-20"
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/sc900-azure/"
+  "udemyCourseUrl": "https://www.udemy.com/course/sc900-azure/",
+  "exam": {
+    "minutes": 45,
+    "passing": "700 of 1000",
+    "cost": "$99 (US; varies by country)",
+    "delivery": "Pearson VUE (students can also schedule through Certiport)",
+    "prerequisites": "None required; general familiarity with networking and cloud computing helps",
+    "retake": "24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months",
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+  }
 };

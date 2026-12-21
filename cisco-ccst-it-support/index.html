@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -636,6 +637,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Cisco Certified Support Technician IT Support</nav>
       <h1>Cisco CCST IT Support Practice Test and Practice Exam Questions (<span translate="no">100-140</span>)</h1>
@@ -658,7 +660,7 @@
       
       <h2 id="sample-questions">100-140 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/it-support-job-tasks/37">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/it-support-job-tasks/37" data-key="0">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/it-support-job-tasks/">1.0 IT Support Job Tasks and Responsibilities</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A technician changes the DNS server, updates the network driver, and replaces the cable all at once, and the issue goes away. What is the problem with this approach?</p>
         
@@ -668,7 +670,7 @@
           <p>Changing one thing at a time shows the real cause.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/hardware-issues/117">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/hardware-issues/117" data-key="0">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/hardware-issues/">2.0 Hardware Issues</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A technician wants to add memory to a desktop that uses DDR4. Which module should they buy?</p>
         
@@ -678,7 +680,7 @@
           <p>Memory must match the motherboard&#39;s type and form factor.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/hardware-issues/83">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/hardware-issues/83" data-key="1">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/hardware-issues/">2.0 Hardware Issues</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A vendor asks which Windows version and build a user is running. What is a quick way to see it?</p>
         
@@ -688,7 +690,7 @@
           <p>winver opens a dialog showing the Windows version and build.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/connectivity-and-resource-access/237">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/connectivity-and-resource-access/237" data-key="3">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/connectivity-and-resource-access/">3.0 Connectivity and Resource Access Issues</a></p>
         <p class="seo-cq-text"><strong>4.</strong> An office network does not appear in the Wi-Fi list, but coworkers are connected to it. What is a likely reason?</p>
         
@@ -698,7 +700,7 @@
           <p>Hidden networks do not broadcast their name and must be entered manually.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/connectivity-and-resource-access/168">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/connectivity-and-resource-access/168" data-key="0">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/connectivity-and-resource-access/">3.0 Connectivity and Resource Access Issues</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Which of these is considered the strongest second factor for a help desk to recommend?</p>
         
@@ -708,7 +710,7 @@
           <p>Hardware keys tied to the site resist phishing better than codes sent by SMS.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/os-and-application-issues/368">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/os-and-application-issues/368" data-key="1">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/os-and-application-issues/">4.0 Operating System and Application Issues</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A company keeps its HR system on-premises and runs its website in AWS, linked together. Which model is this?</p>
         
@@ -718,7 +720,7 @@
           <p>Hybrid cloud combines on-premises or private resources with public cloud.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/threats-and-preventions/418">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/threats-and-preventions/418" data-key="3">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/threats-and-preventions/">5.0 Common Threats and Preventions</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Someone calls pretending to be from the IT vendor and asks a user to install a remote access tool. What is this?</p>
         
@@ -728,7 +730,7 @@
           <p>The attacker pretends to be a trusted party.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/job-tools/469">
+      <div class="seo-cq" data-qb-q="cisco-ccst-it-support/job-tools/469" data-key="2">
         <p class="seo-cq-dom"><a href="/cisco-ccst-it-support/job-tools/">6.0 Job Tools</a></p>
         <p class="seo-cq-text"><strong>8.</strong> When a remote support session is finished, what should the technician do?</p>
         
@@ -809,7 +811,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">100-140</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

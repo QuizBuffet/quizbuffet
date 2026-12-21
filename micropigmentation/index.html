@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -603,6 +604,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Advanced Practice Micropigmentation</nav>
       <h1>Advanced Practice Micropigmentation Practice Test and Practice Exam Questions</h1>
@@ -614,7 +616,7 @@
       
       <h2 id="sample-questions">Micropigmentation Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/73">
+      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/73" data-key="3">
         <p class="seo-cq-dom"><a href="/micropigmentation/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A client with active psoriasis plaques in the eyebrow area should be</p>
         
@@ -624,7 +626,7 @@
           <p>The Koebner (isomorphic) phenomenon occurs when trauma to psoriasis-susceptible skin triggers new psoriatic lesion formation at the trauma site; approximately 25% of psoriasis patients demonstrate Koebner reactivity; needle trauma from micropigmentation constitutes a recognized trigger, making active psoriatic plaques at the procedure site a contraindication requiring deferral until the skin has cleared.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/44">
+      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/44" data-key="1">
         <p class="seo-cq-dom"><a href="/micropigmentation/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> The vermillion border of the lip is defined as</p>
         
@@ -634,7 +636,7 @@
           <p>The vermillion border (also called the lip line or mucocutaneous junction) is the distinct demarcation between the facial skin surrounding the lips and the reddish vermillion zone of the lips themselves; it is the primary reference point for lip liner micropigmentation, and defining or enhancing this border with precision is one of the most common lip micropigmentation goals.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/62">
+      <div class="seo-cq" data-qb-q="micropigmentation/scientific-concepts/62" data-key="2">
         <p class="seo-cq-dom"><a href="/micropigmentation/scientific-concepts/">1.0 Scientific Concepts</a></p>
         <p class="seo-cq-text"><strong>3.</strong> The supratrochlear and supraorbital arteries are relevant to eyebrow micropigmentation because</p>
         
@@ -644,7 +646,7 @@
           <p>The supratrochlear artery (medial brow) and supraorbital artery (central brow) exit the orbital rim and course through the eyebrow region supplying the overlying skin; aggressive or deep needle work in the medial and central brow can traumatize these vessels, producing hematoma (blood pooling under the skin) that appears as bruising, swelling, and color distortion; awareness of their location helps the technician use appropriate needle depth and pressure to minimize vascular trauma.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/181">
+      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/181" data-key="0">
         <p class="seo-cq-dom"><a href="/micropigmentation/micropigmentation-procedures/">2.0 Micropigmentation Procedures</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A single needle (1RL) configuration is most appropriate for</p>
         
@@ -654,7 +656,7 @@
           <p>A single needle (1RL, one round liner) provides the smallest possible contact area with the skin, a single point; this configuration is used for the finest, most delicate work requiring maximum precision: very fine individual hair strokes in brow work, delicate eyeliner lines, or precise detail work; the single point allows the technician to place pigment in an extremely narrow path.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/178">
+      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/178" data-key="2">
         <p class="seo-cq-dom"><a href="/micropigmentation/micropigmentation-procedures/">2.0 Micropigmentation Procedures</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A client with cool-toned (pink or rosy) skin undertone is most likely to achieve a natural brow result with a pigment that has</p>
         
@@ -664,7 +666,7 @@
           <p>Color harmony in micropigmentation, as in all cosmetic color matching, is achieved when the pigment&#39;s undertone aligns with the skin&#39;s undertone; a client with cool (pink, rosy) skin undertones achieves the most natural brow appearance with pigments formulated in cool or neutral ranges (ash brown, taupe, cool brunette) that share the skin&#39;s cool bias; warm pigments applied to cool skin tend to appear brassy or orange against the surrounding cool skin tones.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/197">
+      <div class="seo-cq" data-qb-q="micropigmentation/micropigmentation-procedures/197" data-key="2">
         <p class="seo-cq-dom"><a href="/micropigmentation/micropigmentation-procedures/">2.0 Micropigmentation Procedures</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Scars that usually respond well to repigmentation are</p>
         
@@ -674,7 +676,7 @@
           <p>Pale, flat (normotrophic or hypotrophic) scars that are fully mature, typically 12-18 months post-injury, are the best candidates for repigmentation; their flat surface allows even needle penetration and pigment distribution, the pale color provides a neutral canvas for color matching, and the absence of raised tissue or active vascularity means the needle can reach the target dermal depth consistently for predictable pigment retention.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/side-effects-and-complications/207">
+      <div class="seo-cq" data-qb-q="micropigmentation/side-effects-and-complications/207" data-key="2">
         <p class="seo-cq-dom"><a href="/micropigmentation/side-effects-and-complications/">3.0 Side Effects and Possible Complications</a></p>
         <p class="seo-cq-text"><strong>7.</strong> The clinical feature that most reliably distinguishes a keloid scar from a hypertrophic scar at a micropigmentation site is</p>
         
@@ -684,7 +686,7 @@
           <p>The defining distinguishing characteristic of a keloid scar is invasion beyond the original wound margin into surrounding normal, uninjured tissue, along with continued growth that does not self-limit; keloids do not spontaneously regress. A hypertrophic scar, by contrast, is confined entirely within the original wound borders, represents excessive but contained collagen deposition, and typically reaches its peak thickness within three to six months and then gradually flattens and softens over the following six to twelve months without extending laterally. This border behavior is the most reliable clinical distinction between the two scar types.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="micropigmentation/side-effects-and-complications/210">
+      <div class="seo-cq" data-qb-q="micropigmentation/side-effects-and-complications/210" data-key="3">
         <p class="seo-cq-dom"><a href="/micropigmentation/side-effects-and-complications/">3.0 Side Effects and Possible Complications</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A client develops a localized, pruritic, eczematous rash confined to the brow procedure site 48 hours after the procedure, with no systemic symptoms. The immune mechanism responsible is</p>
         
@@ -757,7 +759,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">Micropigmentation</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -18,5 +18,15 @@ export const certFull = {
       "label": "American Red Cross First Aid / CPR / AED",
       "url": "https://www.redcross.org/take-a-class/cpr"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "~25-35 (varies by provider)",
+    "passing": "Typically 80%+",
+    "cost": "Varies by training provider (course + card)",
+    "delivery": "AHA/Red Cross authorized training center or blended online + in-person skills check",
+    "validity": "2 years",
+    "prerequisites": "None",
+    "retake": "Set by your training provider; usually an immediate retake after instructor review",
+    "source": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines"
+  }
 };

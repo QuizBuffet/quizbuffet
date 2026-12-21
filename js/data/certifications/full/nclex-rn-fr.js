@@ -12,5 +12,16 @@ export const certFull = {
       "url": "https://www.nclex.com/faqs.page"
     }
   ],
-  "affiliates": []
+  "affiliates": [],
+  "exam": {
+    "questions": "85 à 150 questions (examen informatisé adaptatif)",
+    "minutes": 300,
+    "passing": "Pas de pourcentage fixe : l'examen s'arrête quand il est certain à 95 % que vous êtes au-dessus ou au-dessous du seuil de réussite, ou au nombre maximum de questions, ou à la fin du temps imparti",
+    "cost": "200 $ US (permis américain ou australien) ou 360 $ CA hors taxes (permis canadien) pour une inscription avant le 1er février 2027. Dès cette date : 350 $ US et 570 $ CA. Frais additionnels de 150 $ dans un centre d'examen international",
+    "delivery": "Centre d'examen Pearson VUE, après inscription et autorisation de passer l'examen. Langue : anglais, ou français au choix pour un permis canadien. Deux pauses facultatives, comprises dans les cinq heures",
+    "validity": "L'autorisation de passer l'examen est valide en moyenne 90 jours et ne peut pas être prolongée. La durée du permis d'exercice est fixée par l'organisme de réglementation, pas par le NCSBN",
+    "prerequisites": "Être déclaré admissible par l'organisme de réglementation des soins infirmiers choisi, qui fixe ses propres exigences",
+    "retake": "Jusqu'à 8 fois par an, avec au moins 45 jours sans examen entre deux tentatives, sauf règle plus stricte de l'organisme de réglementation",
+    "source": "https://www.nclex.com/"
+  }
 };

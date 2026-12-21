@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -612,6 +613,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Security, Compliance, and Identity Fundamentals</nav>
       <h1>SC-900 Security, Compliance, and Identity Practice Test and Practice Exam Questions</h1>
@@ -634,7 +636,7 @@
       
       <h2 id="sample-questions">SC-900 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/33">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/33" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/security-compliance-identity-concepts/">1.0 Describe the concepts of security, compliance, and identity</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Staff now work from home, cafes, and personal devices using cloud apps. Why is identity called the primary security perimeter?</p>
         
@@ -644,7 +646,7 @@
           <p>With users everywhere, identity is the main control point.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/12">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/security-compliance-identity-concepts/12" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/security-compliance-identity-concepts/">1.0 Describe the concepts of security, compliance, and identity</a></p>
         <p class="seo-cq-text"><strong>2.</strong> How does Zero Trust differ from a traditional perimeter model?</p>
         
@@ -654,7 +656,7 @@
           <p>Zero Trust checks every request, wherever it comes from.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/81">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/81" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-entra/">2.0 Describe the capabilities of Microsoft Entra</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A company wants cloud sign-ins checked against on-premises AD directly, without storing password hashes in the cloud. Which method fits?</p>
         
@@ -664,7 +666,7 @@
           <p>PTA validates passwords against on-premises AD using agents.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/128">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-entra/128" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-entra/">2.0 Describe the capabilities of Microsoft Entra</a></p>
         <p class="seo-cq-text"><strong>4.</strong> What decisions can a Conditional Access policy make?</p>
         
@@ -674,7 +676,7 @@
           <p>CA blocks or grants access with conditions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/313">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/313" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-security-solutions/">3.0 Describe the capabilities of Microsoft security solutions</a></p>
         <p class="seo-cq-text"><strong>5.</strong> An analyst wants to use Python and machine learning libraries to explore Sentinel data in depth. What feature supports this?</p>
         
@@ -684,7 +686,7 @@
           <p>Notebooks let analysts run code against Sentinel data.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/270">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-security-solutions/270" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-security-solutions/">3.0 Describe the capabilities of Microsoft security solutions</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Alerts are needed when a Key Vault is accessed from an unusual location or by an unfamiliar app. Which plan provides this?</p>
         
@@ -694,7 +696,7 @@
           <p>It detects unusual and potentially harmful access to vaults.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/463">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/463" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-compliance-solutions/">4.0 Describe the capabilities of Microsoft compliance solutions</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A company lets users lower a label from Confidential to General but wants a reason recorded each time. Which label policy setting fits this requirement?</p>
         
@@ -704,7 +706,7 @@
           <p>A label policy can require users to give a reason before lowering a label or removing it.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/484">
+      <div class="seo-cq" data-qb-q="microsoft-sc-900/microsoft-compliance-solutions/484" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-sc-900/microsoft-compliance-solutions/">4.0 Describe the capabilities of Microsoft compliance solutions</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A regulated company needs audit records kept longer than the Audit (Standard) default to support investigations. What does Audit (Premium) add for this need?</p>
         
@@ -773,7 +775,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">SC-900</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

@@ -18,5 +18,16 @@ export const certFull = {
       "label": "ASQ Official Training",
       "url": ""
     }
-  ]
+  ],
+  "exam": {
+    "questions": "90 (80 scored, 10 unscored)",
+    "minutes": 138,
+    "passing": "550 of 750",
+    "cost": "$434 ($100 less for ASQ members); retakes $234",
+    "delivery": "Prometric, computer-based, open book (bring your own bound references)",
+    "validity": "Lifetime, no recertification required",
+    "prerequisites": "None; no education or work experience required",
+    "retake": "Unlimited retakes at the retake rate within 2 years of your last attempt, but not in the same testing window as your previous attempt",
+    "source": "https://www.asq.org/cert/six-sigma-yellow-belt"
+  }
 };

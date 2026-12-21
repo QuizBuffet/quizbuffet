@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-developer-associate-practice-tests-dva-c01/"
+  "udemyCourseUrl": "https://www.udemy.com/course/aws-certified-developer-associate-practice-tests-dva-c01/",
+  "exam": {
+    "questions": "65 (50 scored + 15 unscored)",
+    "minutes": 130,
+    "passing": "720 of 1000",
+    "cost": "$150",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; ~1 year hands-on AWS development experience recommended",
+    "retake": "14-day wait after each failed attempt; no attempt limit",
+    "source": "https://aws.amazon.com/certification/certified-developer-associate/"
+  }
 };

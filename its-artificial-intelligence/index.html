@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -631,6 +632,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; IT Specialist Artificial Intelligence</nav>
       <h1>Certiport ITS Artificial Intelligence Practice Test and Practice Exam Questions (<span translate="no">ITS AI</span>)</h1>
@@ -649,7 +651,7 @@
       
       <h2 id="sample-questions">ITS AI Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-problem-definition/71">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-problem-definition/71" data-key="1">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/ai-problem-definition/">1.0 AI Problem Definition</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Early tests show the available features have almost no relationship to the target. What does feasibility analysis suggest?</p>
         
@@ -659,7 +661,7 @@
           <p>No signal means no useful model.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-problem-definition/38">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-problem-definition/38" data-key="2">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/ai-problem-definition/">1.0 AI Problem Definition</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Why is business expertise needed on an AI project?</p>
         
@@ -669,7 +671,7 @@
           <p>Business experts link the project to outcomes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/data-collection-transformation/157">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/data-collection-transformation/157" data-key="2">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/data-collection-transformation/">2.0 Data Collection and Transformation</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A readmission dataset includes a column showing whether a follow-up visit was booked after discharge. What is the risk?</p>
         
@@ -679,7 +681,7 @@
           <p>Post-outcome data leaks the answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/feature-engineering/184">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/feature-engineering/184" data-key="2">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/feature-engineering/">3.0 Feature Engineering</a></p>
         <p class="seo-cq-text"><strong>4.</strong> After a first model, several features show near-zero importance. What is a reasonable step?</p>
         
@@ -689,7 +691,7 @@
           <p>Checking confirms the change helps.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-algorithms-models/265">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-algorithms-models/265" data-key="0">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/ai-algorithms-models/">4.0 AI Algorithms and Models</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Two runs with identical settings give accuracies of 84 and 88 percent. What should the team do before comparing models?</p>
         
@@ -699,7 +701,7 @@
           <p>Averaging separates real gains from noise.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-algorithms-models/275">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/ai-algorithms-models/275" data-key="1">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/ai-algorithms-models/">4.0 AI Algorithms and Models</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A screening test has TP = 90, FN = 10, FP = 30, and TN = 870. What is its recall?</p>
         
@@ -709,7 +711,7 @@
           <p>90 / (90 + 10) = 90 / 100 = 0.90.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/application-integrity-deployment/413">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/application-integrity-deployment/413" data-key="0">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/application-integrity-deployment/">5.0 Application Integrity and Deployment</a></p>
         <p class="seo-cq-text"><strong>7.</strong> What should customer-facing documentation for an AI product include?</p>
         
@@ -719,7 +721,7 @@
           <p>Users need practical guidance.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-artificial-intelligence/maintaining-monitoring-ai/434">
+      <div class="seo-cq" data-qb-q="its-artificial-intelligence/maintaining-monitoring-ai/434" data-key="1">
         <p class="seo-cq-dom"><a href="/its-artificial-intelligence/maintaining-monitoring-ai/">6.0 Maintaining and Monitoring AI in Production</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A new product category appears that the model was never trained on. How should oversight detect failures?</p>
         
@@ -790,7 +792,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS AI</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

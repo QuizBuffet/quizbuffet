@@ -18,5 +18,16 @@ export const certFull = {
       "label": "Shop NCLEX-RN Study Guides on Amazon",
       "url": "https://www.amazon.com/s?k=nclex+rn+prep+book&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "questions": "85 to 150 (adaptive; the exam ends when the pass or fail decision is clear, at the maximum length, or when time runs out)",
+    "minutes": 300,
+    "passing": "No fixed percent-correct score. Pass or fail is decided by a 95% confidence interval rule, a maximum-length rule, or a run-out-of-time rule",
+    "cost": "$200 USD for US or Australian licensure ($360 CAD for Canadian licensure). For registrations made on or after February 1, 2027 the fee rises to $350 USD ($570 CAD). Your state or provincial board may charge its own licensing fees separately",
+    "delivery": "Pearson VUE test center, scheduled after your nursing regulatory body makes you eligible and you receive an Authorization to Test",
+    "validity": "Authorization to Test averages 90 days and cannot be extended; a registration stays open for 365 days. Your license term is set by your state board, not by NCSBN",
+    "prerequisites": "Eligibility is decided by the nursing regulatory body you apply to, usually after completing an approved nursing program",
+    "retake": "Up to 8 attempts per year with at least 45 test-free days between attempts, unless your nursing regulatory body allows fewer; each retake needs a new registration and fee",
+    "source": "https://www.nclex.com/"
+  }
 };

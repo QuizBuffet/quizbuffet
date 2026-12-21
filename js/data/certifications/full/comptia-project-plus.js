@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/courses/search/?q=CompTIA%20Project%2B%20PK0-005"
+  "udemyCourseUrl": "https://www.udemy.com/courses/search/?q=CompTIA%20Project%2B%20PK0-005",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "710 of 900",
+    "cost": "~$400",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "Does not expire",
+    "prerequisites": "None required; 6-12 months hands-on project coordination experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/"
+  }
 };

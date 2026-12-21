@@ -8,5 +8,14 @@ export const certFull = {
       "label": "Shop Power Platform Books on Amazon",
       "url": "https://www.amazon.com/s?k=microsoft+power+platform+fundamentals+pl-900&tag=0003aa-20"
     }
-  ]
+  ],
+  "exam": {
+    "minutes": 45,
+    "passing": "700 of 1000",
+    "cost": "$99 (US; varies by country)",
+    "delivery": "Pearson VUE (students can also schedule through Certiport)",
+    "prerequisites": "None required",
+    "retake": "24-hour wait after the first attempt, then 14 days between attempts, up to 5 attempts in 12 months",
+    "source": "https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/"
+  }
 };

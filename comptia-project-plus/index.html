@@ -46,7 +46,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -103,16 +103,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -644,6 +645,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CompTIA Project+</nav>
       <h1>CompTIA Project+ Practice Test and Practice Exam Questions (<span translate="no">PK0-005</span>)</h1>
@@ -668,7 +670,7 @@
       
       <h2 id="sample-questions">PK0-005 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/58">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/58" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/project-management-concepts/">Project Management Concepts</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A project team identifies a risk that a key developer could leave during the project&#39;s critical phase. They respond by training a backup developer to handle the key developer&#39;s responsibilities. Which negative risk response strategy is the team using?</p>
         
@@ -678,7 +680,7 @@
           <p>MITIGATE is the correct response. Mitigation reduces the PROBABILITY of the risk occurring or reduces the IMPACT if it does occur. Training a backup developer: Does NOT eliminate the risk (the key developer can still leave); REDUCES THE IMPACT, if the key developer leaves, the backup can step in, reducing project disruption. This is a classic mitigation response, creating redundancy, increasing resilience, reducing dependency on a single point of failure.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/4">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-management-concepts/4" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/project-management-concepts/">Project Management Concepts</a></p>
         <p class="seo-cq-text"><strong>2.</strong> During a Scrum project, the development team completes a sprint but the product owner says many of the delivered features do not meet acceptance criteria. This situation is BEST addressed in which Scrum event?</p>
         
@@ -688,7 +690,7 @@
           <p>The SPRINT REVIEW is held at the end of each sprint to inspect the increment (completed work) and adapt the product backlog if needed. Key activities: the development team demonstrates what was built; the PRODUCT OWNER reviews the work against acceptance criteria and formally accepts or rejects items; stakeholders provide feedback; the team and product owner collaborate on what to do next. This is the correct forum for identifying and addressing unmet acceptance criteria.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/425">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/425" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/project-life-cycle-phases/">Project Life Cycle Phases</a></p>
         <p class="seo-cq-text"><strong>3.</strong> In an Agile project, the product backlog is created during the planning phase. What is the product backlog?</p>
         
@@ -698,7 +700,7 @@
           <p>PRODUCT BACKLOG: the comprehensive, ordered list of all known work needed to deliver the product. BACKLOG CONTENTS: EPICS: large bodies of work (e.g., &#39;Complete checkout experience&#39;); USER STORIES: specific user-facing capabilities (&#39;As a customer, I can pay with PayPal&#39;); BUGS: known defects to be fixed; TECHNICAL TASKS: non-user-facing work (refactoring, infrastructure improvements, security hardening); SPIKES: research or investigative work to reduce uncertainty. BACKLOG PROPERTIES: ORDERED: items are arranged by priority (highest value/priority at the top); LIVING DOCUMENT: the backlog is continuously updated throughout the project (new items added, priorities changed, stories refined); SINGLE SOURCE OF TRUTH: the product owner&#39;s authoritative list of all known work; PRODUCT OWNER OWNED: the product owner is responsible for backlog creation, prioritization, and management; BACKLOG IN PLANNING: initial backlog is created in planning from: the project charter&#39;s scope; stakeholder requirements gathered during planning; known technical requirements; the planning-phase backlog may be rough (epics and high-level stories); subsequent refinement (backlog grooming) adds detail as sprints approach.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/395">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/project-life-cycle-phases/395" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/project-life-cycle-phases/">Project Life Cycle Phases</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Which item should NOT typically be included as a main agenda item in a project kickoff meeting?</p>
         
@@ -708,7 +710,7 @@
           <p>A detailed line-by-line budget review is NOT appropriate for a kickoff meeting because: kickoff meetings include 15-30+ stakeholders with varying financial interests and confidentiality levels; not all attendees need cost detail (developers don&#39;t need to know vendor rates); budget detail is addressed in the planning phase with the appropriate stakeholders; excessive financial detail in a kickoff loses the meeting&#39;s momentum and purpose; kickoff should communicate BUDGET AUTHORIZATION (total approved budget) at the highest level, not line-item financial analysis.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/592">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/592" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/tools-and-documentation/">Tools and Documentation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> What should effective meeting MINUTES capture to be useful as a project record?</p>
         
@@ -718,7 +720,7 @@
           <p>EFFECTIVE MEETING MINUTES: ATTENDEES: who was present; who was invited but absent (important, absences mean those individuals may not have visibility into decisions); DECISIONS: the most critical meeting record; &#39;The team decided to defer the mobile application to Phase 2&#39;; &#39;The sponsor approved an extension to November 30&#39;; decisions without documentation create disputes (&#39;I don&#39;t recall deciding that&#39;); ACTION ITEMS: the most actionable meeting output; FORMAT: WHO (specific owner, not &#39;the team&#39;) | WHAT (specific task) | WHEN (specific due date); example: &#39;Sarah. Submit the updated requirements doc to the vendor by Friday, June 14&#39;; vague action items are never completed; KEY DISCUSSION: summary of major topics discussed (not a transcript); issues, concerns, and context that inform the decisions; ISSUES RAISED: any new risks or issues identified; add to RAID log; NEXT MEETING: when and where the next meeting occurs; DISTRIBUTION: within 24-48 hours, memories fade quickly; distribute to attendees AND absent invitees; store in project repository; REVIEW PERIOD: allow 24-48 hours for attendees to flag corrections; then finalize.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/618">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/tools-and-documentation/618" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/tools-and-documentation/">Tools and Documentation</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A quality team uses a Pareto chart to analyze 500 customer defects. What does a Pareto chart show and what is the 80/20 rule in this context?</p>
         
@@ -728,7 +730,7 @@
           <p>PARETO CHART: STRUCTURE: BAR CHART: each bar represents one defect category; bars arranged LEFT to RIGHT in DESCENDING frequency order (most frequent on the left); bar height = frequency count; CUMULATIVE LINE: the right Y-axis shows cumulative percentage; the line starts at the top of the first bar and rises to 100%; 80/20 RULE APPLICATION: draw a horizontal line from the 80% point on the cumulative percentage axis; where it intersects the cumulative line, draw a vertical line down to the X-axis; all defect categories to the LEFT of this vertical line = the 20% of causes producing 80% of the defects. EXAMPLE: Total defects: 500; Login Error: 200 (40%); Response Timeout: 150 (30%); Corrupt Data: 75 (15%); Missing Field: 50 (10%); Other: 25 (5%); Cumulative: Login Error + Response Timeout = 350 defects = 70%; Add Corrupt Data: 425 = 85%; PARETO INSIGHT: Login Error and Response Timeout (2 of 5 causes = 40% of cause categories) produce 70% of defects, fixing just these two reduces defects by 70%; IMPROVEMENT PRIORITIZATION: focus resources on Login Error and Response Timeout first; solving the &#39;Other&#39; category last.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/675">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/675" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/basics-of-it-and-governance/">Basics of IT and Governance</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A project is building a document management system storing documents at different sensitivity levels. What are the four standard data classification levels and key handling requirements for each?</p>
         
@@ -738,7 +740,7 @@
           <p>DATA CLASSIFICATION LEVELS: PUBLIC: freely distributable; examples: press releases, public website content; no access controls required; INTERNAL: employees only; examples: employee handbook, meeting minutes, internal policies; reasonable access controls; no encryption typically required; CONFIDENTIAL: limited sharing on need-to-know basis; examples: financial projections, contracts, client lists, personnel records; encryption in transit; secure disposal (shredding); password protection; limited distribution lists; RESTRICTED/SECRET: most sensitive; unauthorized disclosure = severe harm; examples: M&amp;A plans, source code for proprietary algorithms, medical records; strong encryption at rest AND in transit; strict access control with audit log; no removable media; limited authorized personnel list; PROJECT IMPLICATION: the document management system must enforce classification labels; access controls must match classification level.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/677">
+      <div class="seo-cq" data-qb-q="comptia-project-plus/basics-of-it-and-governance/677" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-project-plus/basics-of-it-and-governance/">Basics of IT and Governance</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A project manager must ensure sensitive data is properly encrypted. What are the two primary encryption contexts and the common standards for each?</p>
         
@@ -861,7 +863,6 @@
       <p class="cert-trust">Questions are written against the published <span translate="no">PK0-005</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

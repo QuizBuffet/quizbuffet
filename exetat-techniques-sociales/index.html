@@ -47,7 +47,7 @@
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'buffet']||'#181818'}var c=localStorage.getItem('qb_color')||'buffet';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -104,16 +104,17 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=9f68b18f" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9f68b18f"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7d23803e" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7d23803e"></noscript>
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
@@ -636,6 +637,7 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
+    <div id="app"></div>
     <section id="seo-static">
       <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; EXETAT : Techniques sociales (option Sociale)</nav>
       <h1><img src="/icons/flags/cd.svg" width="20" height="15" alt="RD Congo" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">EXETAT Techniques sociales : items d&#39;entraînement avec corrigés, quiz gratuit</h1>
@@ -647,7 +649,7 @@
       
       <h2 id="sample-questions">Exemples de questions de l’examen EXETAT-SS</h2>
       <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/sociologie/16">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/sociologie/16" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/sociologie/">1.0 Sociologie générale et africaine</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Dans plusieurs sociétés traditionnelles, la famille s&#39;occupe des enfants d&#39;un parent décédé et de leur éducation. Quel rôle social cette pratique remplit-elle d&#39;abord ?</p>
         
@@ -657,7 +659,7 @@
           <p>La solidarité du lignage évite qu&#39;un enfant orphelin soit laissé sans soutien et maintient la transmission.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/sociologie/42">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/sociologie/42" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/sociologie/">1.0 Sociologie générale et africaine</a></p>
         <p class="seo-cq-text"><strong>2.</strong> Selon Émile Durkheim, une société où les membres se ressemblent, partagent les mêmes croyances et travaillent de façon semblable repose sur une solidarité :</p>
         
@@ -667,7 +669,7 @@
           <p>La solidarité mécanique unit des individus semblables ; la solidarité organique naît de la complémentarité des fonctions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/psychologie/120">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/psychologie/120" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/psychologie/">2.0 Psychologie générale, sociale et appliquée</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Une personne a une opinion favorable ou défavorable, durable, envers un sujet ou un groupe, qui oriente ses actions. Comment appelle-t-on cet état ?</p>
         
@@ -677,7 +679,7 @@
           <p>L&#39;attitude est une disposition à réagir de façon favorable ou non à un objet.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/psychologie/118">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/psychologie/118" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/psychologie/">2.0 Psychologie générale, sociale et appliquée</a></p>
         <p class="seo-cq-text"><strong>4.</strong> Un rat appuie sur un levier et reçoit une graine ; il appuie ensuite de plus en plus souvent. Quel chercheur a étudié cet apprentissage ?</p>
         
@@ -687,7 +689,7 @@
           <p>Skinner a décrit le conditionnement opérant : le comportement dépend de ses conséquences.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/droit-social/149">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/droit-social/149" data-key="2">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/droit-social/">3.0 Droit et législation sociale</a></p>
         <p class="seo-cq-text"><strong>5.</strong> Devant un tribunal, un accusé peut choisir un avocat et présenter ses arguments. Quel droit exerce-t-il ?</p>
         
@@ -697,7 +699,7 @@
           <p>Tout accusé a le droit de se défendre et de se faire assister d&#39;un défenseur.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/droit-social/144">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/droit-social/144" data-key="1">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/droit-social/">3.0 Droit et législation sociale</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Quel agent public enregistre les naissances, les mariages et les décès d&#39;une commune ?</p>
         
@@ -707,7 +709,7 @@
           <p>Il tient les registres de l&#39;état civil et délivre les actes.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/economie-familiale-et-hygiene/217">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/economie-familiale-et-hygiene/217" data-key="0">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/economie-familiale-et-hygiene/">4.0 Économie familiale, hygiène et santé</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Quel groupe d&#39;aliments fournit surtout de l&#39;énergie à l&#39;organisme ?</p>
         
@@ -717,7 +719,7 @@
           <p>Les féculents et les huiles donnent l&#39;énergie nécessaire au travail du corps.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/travail-social/295">
+      <div class="seo-cq" data-qb-q="exetat-techniques-sociales/travail-social/295" data-key="3">
         <p class="seo-cq-dom"><a href="/exetat-techniques-sociales/travail-social/">5.0 Travail social et développement communautaire</a></p>
         <p class="seo-cq-text"><strong>8.</strong> Un agent social refuse d&#39;aider une famille parce qu&#39;elle appartient à une autre ethnie. Quel principe du travail social est violé ?</p>
         
@@ -776,7 +778,6 @@
       <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">EXETAT-SS</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
       <p class="cert-byline"><time datetime="2026-12-15">Dernière mise à jour : 15 décembre 2026</time></p>
     </section>
-    <div id="app"></div>
     <article class="cert-guide-content">
       
     <section class="cert-guide">

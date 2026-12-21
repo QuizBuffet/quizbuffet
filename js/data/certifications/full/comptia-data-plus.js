@@ -19,5 +19,16 @@ export const certFull = {
       "url": ""
     }
   ],
-  "udemyCourseUrl": "https://www.udemy.com/course/comptia-data-da0-001-comptia-data-certification-course/"
+  "udemyCourseUrl": "https://www.udemy.com/course/comptia-data-da0-001-comptia-data-certification-course/",
+  "exam": {
+    "questions": 90,
+    "minutes": 90,
+    "passing": "720 of 900",
+    "cost": "~$400",
+    "delivery": "Pearson VUE, online or test center",
+    "validity": "3 years",
+    "prerequisites": "None required; 1.5-2 years of database/analytics experience recommended",
+    "retake": "No wait for first retake; 14-day wait after each subsequent attempt",
+    "source": "https://www.comptia.org/en-us/certifications/"
+  }
 };

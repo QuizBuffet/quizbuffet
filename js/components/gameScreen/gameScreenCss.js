@@ -25,12 +25,9 @@ html.gs-lock #seo-static > :not(.game-screen):not(:has(.game-screen)), html.gs-l
 .gs-pin .gs-fit > *, .gs-pin .gs-col > * { flex: none; }
 .gs-pin .gs-col, .gs-pin .gs-shrink { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .gs-pin .gs-shrink { display: block; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--border-mid); }
-.game-screen .answer-btn, .game-screen .next-btn, .game-screen .sd-tool, .game-screen .party-cell, .game-screen .party-x, .game-screen .party-opt, .game-screen .party-link-btn, .game-screen .sd-timer-opt, .game-screen .party-input { min-height: calc(44px / var(--gs-k, 1)); }
+.game-screen .answer-btn, .game-screen .next-btn, .game-screen .party-cell, .game-screen .party-x, .game-screen .party-opt, .game-screen .party-link-btn, .game-screen .party-input { min-height: calc(44px / var(--gs-k, 1)); }
 
 .gs-bar #quiz-meta { margin: 0; flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 14px; line-height: 1.35; }
-.gs-bar .sd-name { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 600; }
-.gs-bar .sd-stats { gap: 2px 12px; }
-.gs-bar .sd-note { width: auto; }
 .gs-bar #question-timer { flex: none; margin: 0; min-height: 0; font-size: 15px; color: var(--text); }
 .gs-bar #question-timer:empty { display: none; }
 .game-screen .question-header { margin-bottom: 4px; align-items: center; gap: 8px; }
@@ -42,8 +39,6 @@ html.gs-lock #seo-static > :not(.game-screen):not(:has(.game-screen)), html.gs-l
 .game-screen .answer-btn { padding: 9px 12px; margin-bottom: 8px; line-height: 1.4; }
 .game-screen .explanation { margin: 10px 0; padding: 12px; }
 .game-screen .next-btn { margin-top: 10px; }
-.game-screen .sd-tools { margin-top: 6px; }
-.game-screen .sd-ended { margin-top: 18px; }
 .game-screen .party { padding-bottom: 8px; }
 .game-screen .party-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

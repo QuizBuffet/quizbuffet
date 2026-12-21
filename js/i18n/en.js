@@ -74,6 +74,7 @@ export default {
   'offline.install': 'Add to home screen',
   'offline.installIos': 'To open it like an app, tap Share, then Add to Home Screen.',
   'install.button': 'Install app',
+  'install.chip': 'Get app',
   'install.hide': 'Hide Install app for 30 days',
   'install.title': 'Install QuizBuffet',
   'install.lead': 'Get QuizBuffet on your home screen: one tap opens it, and saved courses work with no connection.',

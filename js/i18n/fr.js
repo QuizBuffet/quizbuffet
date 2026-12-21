@@ -72,6 +72,7 @@ export default {
   'offline.install': 'Ajouter à l’écran d’accueil',
   'offline.installIos': 'Pour l’ouvrir comme une application, touchez Partager, puis Sur l’écran d’accueil.',
   'install.button': 'Installer l’app',
+  'install.chip': 'Installer',
   'install.hide': 'Masquer Installer l’app pendant 30 jours',
   'install.title': 'Installer QuizBuffet',
   'install.lead': 'Placez QuizBuffet sur votre écran d’accueil, il s’ouvre d’un seul geste et les cours enregistrés fonctionnent sans connexion.',

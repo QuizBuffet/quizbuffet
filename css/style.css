@@ -6113,44 +6113,34 @@ html, body {
 .qs-hit-code { flex: none; font-size: 13px; color: var(--text-muted); }
 .qs-empty { margin: 0; padding: 12px; color: var(--text-muted); font-size: 15px; }
 body.qs-on { padding-bottom: calc(72px - env(safe-area-inset-bottom) * -1); }
-/* Install app pill (js/components/installApp/): beside the search pill, same look. Icon only under
-   600px, label and close button from 600px. Always shown until installed or turned off; the
-   bar's height never changes (48px row). */
-.qs-inst {
-  flex: none; display: flex; align-items: stretch; height: 48px; pointer-events: auto;
-  border-radius: 999px; overflow: hidden; color: var(--text);
-  background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .qs-inst {
-    background: color-mix(in srgb, var(--bg) 72%, transparent);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    backdrop-filter: saturate(180%) blur(18px);
-  }
-}
+/* Install app chip (js/components/installApp/): at the right end inside the search pill, so the
+   bar reads as one piece (owner choice 2026-12-20). Filled --text with --bg text, like the sheet's
+   Got it; 40px tall inside the 48px pill with a 44px hit area. Always shown until installed or
+   turned off; the bar's height never changes. */
+.qs-inst { flex: none; display: flex; align-items: center; }
+.qs-has-inst .qs-form { padding-right: 5px; }
 .qs-inst[hidden], .qs-off .qs-inst, .qs-off .qs-inst-sheet { display: none; }
-.qs-inst button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; border: 0; margin: 0; background: transparent; color: var(--text);
-  font: 700 15px/1 Nunito, system-ui, sans-serif; cursor: pointer;
+.qs-inst-go {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: 38px; padding: 0 14px 0 11px; border: 0; margin: 0; border-radius: 999px; cursor: pointer;
+  background: var(--text); color: var(--bg);
+  font: 800 14px/1 Nunito, system-ui, sans-serif; white-space: nowrap;
 }
-.qs-inst-go { width: 46px; padding: 0; }
-.qs-inst .qs-inst-label, .qs-inst .qs-inst-x { display: none; }
-.qs-inst button:is(:hover, :focus-visible) { background: var(--subtle); color: var(--text); }
-.qs-inst button:focus-visible { outline: 2px solid var(--accent, #2e9b4a); outline-offset: -3px; }
-[data-color="neon"] #qs-install button:is(:hover, :focus-visible), [data-color="neon"] #qs-inst-sheet .qs-inst-not:is(:hover, :focus-visible) { color: var(--text) !important; text-shadow: none; }
-@media (min-width: 600px) {
-  .qs-inst-go { width: auto; padding: 0 12px 0 16px; }
-  .qs-inst .qs-inst-label { display: inline; white-space: nowrap; }
-  .qs-inst .qs-inst-x { display: inline-flex; width: 44px; border-left: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-}
+.qs-inst-go::after { content: ''; position: absolute; inset: -3px -2px; }
+.qs-inst-go:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--text) 85%, var(--bg)); color: var(--bg); }
+.qs-inst-go:focus-visible { outline: 2px solid var(--accent, #2e9b4a); outline-offset: 2px; }
+[data-color="neon"] #qs-install .qs-inst-go:is(:hover, :focus-visible), [data-color="neon"] #qs-inst-sheet .qs-inst-not:is(:hover, :focus-visible) { color: var(--bg) !important; text-shadow: none; }
+[data-color="neon"] #qs-inst-sheet .qs-inst-not:is(:hover, :focus-visible) { color: var(--text) !important; }
 @media (max-width: 419px) {
   .qs-has-inst { gap: 6px; padding-left: 8px; padding-right: 8px; }
-  .qs-has-inst .qs-form { padding: 0 12px; gap: 6px; }
+  .qs-has-inst .qs-form { padding-left: 12px; gap: 6px; }
+  .qs-inst-go { padding: 0 11px 0 9px; font-size: 13px; }
 }
-@media (max-width: 359px) { .qs-has-inst .qs-icon { display: none; } }
+@media (max-width: 359px) {
+  .qs-has-inst .qs-icon { display: none; }
+  .qs-inst-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .qs-inst-go { padding: 0 11px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .qs-inst { animation: qs-inst-in 0.3s ease-out; }
 }

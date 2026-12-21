@@ -1,5 +1,4 @@
-// "Install app" pill in the bottom quick-search bar, between the search pill and the back-to-top
-// slot: installing the site like subscribing to a channel. Chrome, Edge and Android: a tap opens
+// "Install app" chip at the right end inside the bottom search pill (owner choice 2026-12-20): installing the site like subscribing to a channel. Chrome, Edge and Android: a tap opens
 // the browser's install prompt (installPrompt.js, listening from page load); a dismissed prompt
 // hides the pill for 30 days. iPhone and iPad: a tap opens a small sheet with the Share, then Add
 // to Home Screen step, Not now (30 days) and Got it. Never shown when the site runs installed or
@@ -35,7 +34,7 @@ export function renderInstallApp() {
   box.className = 'qs-inst';
   box.hidden = true;
   box.innerHTML = installAppHtml();
-  dock.insertBefore(box, dock.querySelector('.qs-slot-r'));
+  dock.querySelector('.qs-form').appendChild(box);
   sheet = document.createElement('div');
   sheet.id = 'qs-inst-sheet';
   sheet.className = 'qs-inst-sheet';
@@ -53,7 +52,6 @@ export function renderInstallApp() {
   const turnOff = () => { setInstallOff(OFF_DAYS); setSheet(false); sync(); };
 
   box.addEventListener('click', async e => {
-    if (e.target.closest('.qs-inst-x')) return turnOff();
     if (!e.target.closest('.qs-inst-go')) return;
     const mode = box.dataset.mode;
     if (mode === 'ios' || mode === 'help') {

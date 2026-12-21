@@ -70,8 +70,17 @@ export async function init() {
     const fullPromise = import(`../../data/certifications/full/${cert.slug}.js`)
       .then(m => m.certFull).catch(() => ({}));
 
-    // Render immediately with placeholder, then update once all domains are fetched
-    renderCertHeader(cert, null);
+    // Domain counts from the chunk index (js/loader/domainCount.js), not the whole question
+    // banks: the quiz downloads only the questions it shows. Started now, used below.
+    const countsPromise = Promise.all(cert.domains.map(d => domainCount(cert, d.slug)));
+
+    // The hero's right panel (progress card, exam-day facts, Daily card) is drawn in the first
+    // paint so nothing below it jumps when it arrives: wait for the small full file (modulepreloaded
+    // by the page head) for the exam facts and for pricing (the price line under Start); the counts
+    // are drawn as placeholders until they load. The static page stays on screen meanwhile.
+    const [firstFull] = await Promise.all([fullPromise, loadPricing()]);
+    const first = { ...cert, ...firstFull };
+    renderCertHeader(first, null, []);
     // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples
     // (synchronously on a direct landing), and the Flashcards card in Ways to study shows the first of them.
     const samplesReady = renderCertSamples(cert);
@@ -92,21 +101,18 @@ export async function init() {
       .then(m => { renderServiceDrill(m.services); renderTermsList('service-list', m.services, 'cert.termListShow', false); })
       .catch(() => {});
     renderCertFAQ(cert, null);
+    const affiliatesEl = document.getElementById('affiliates');
+    if (affiliatesEl) affiliatesEl.innerHTML = affiliateLinksHTML(first);
     renderRelatedCerts(cert);
 
-    // Domain counts from the chunk index (js/loader/domainCount.js), not the whole question
-    // banks: the quiz downloads only the questions it shows.
     const [full, counts, qs] = await Promise.all([
       fullPromise,
-      Promise.all(cert.domains.map(d => domainCount(cert, d.slug))),
+      countsPromise,
       samplesReady,
     ]);
     const certFull = { ...cert, ...full };
     const totalQ = counts.reduce((s, n) => s + n, 0);
     sample = sample || sampleFromCq(qs[0]);
-
-    const affiliatesEl = document.getElementById('affiliates');
-    if (affiliatesEl) affiliatesEl.innerHTML = affiliateLinksHTML(certFull);
 
     renderCertHeader(certFull, totalQ, counts);
     renderCertWays(certFull, totalQ, sample);

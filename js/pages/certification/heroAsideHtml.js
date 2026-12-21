@@ -1,6 +1,7 @@
 // Right column of the cert hero (Runway blueprint): a progress card (ring, state, answered of
 // total, the next-step rows, then exam day items, time and passing from `exam` when known) and
-// the Daily Challenge card. Needs the full cert (exam) and the domain counts.
+// the Daily Challenge card. Needs the full cert (exam); before the domain counts load it is drawn
+// with counts [] and totalQ null, numbers shown as '…', so it takes its room in the first paint.
 import { nextStepsHtml } from './nextStepsHtml.js';
 import { dailyCardHtml } from './dailyCardHtml.js';
 import { t } from '../../i18n/t.js';
@@ -21,7 +22,7 @@ export function heroAsideHtml(cert, counts, totalQ, prog, ringSvg) {
           <div>
             <p class="cp-prog-kick">${started ? t('cert.ringProgress') : t('cert.ringStart')}</p>
             <p class="cp-prog-title">${started ? t('cert.progAnswered', { count: prog.totalAttempted, n: fmtNum(prog.totalAttempted) }) : t('cert.progNone')}</p>
-            <p class="cp-prog-sub">${t('cert.progOf', { a: fmtNum(prog.totalAttempted), total: fmtNum(totalQ), d: fmtNum(prog.domainsDone), domains: fmtNum(cert.domains.length) })}</p>
+            <p class="cp-prog-sub">${t('cert.progOf', { a: fmtNum(prog.totalAttempted), total: totalQ ? fmtNum(totalQ) : '…', d: fmtNum(prog.domainsDone), domains: fmtNum(cert.domains.length) })}</p>
           </div>
         </div>
         ${nextStepsHtml(cert, counts, totalQ)}

@@ -20,6 +20,11 @@ export async function loadPricing() {
   return _pending;
 }
 
+// The loaded pricing, or null while it is still loading (lets a render fill the price at once).
+export function pricingNow() {
+  return _cache;
+}
+
 export function getPricingEntry(pricing, slug) {
   if (!pricing) return null;
   const e = pricing[slug];

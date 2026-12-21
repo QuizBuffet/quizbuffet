@@ -1,7 +1,8 @@
 // The three "what next" rows in the hero's progress card: the mixed quiz (its real session size
 // from qb_session_size, minutes from the cert's pace when it has one, per 20 questions when the
 // session is the whole bank), the heaviest domain first,
-// and Flashcards as a warm up. counts: questions per domain, in cert.domains order.
+// and Flashcards as a warm up. counts: questions per domain, in cert.domains order ([] and totalQ
+// null before they load: numbers drawn as '…').
 import { modeLaunchUrl } from '../../utils/modeLaunchUrl.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
@@ -24,7 +25,9 @@ export function nextStepsHtml(cert, counts, totalQ) {
   let top = 0;
   cert.domains.forEach((d, i) => { if ((d.weight || 0) > (cert.domains[top].weight || 0)) top = i; });
   const d = cert.domains[top];
-  const heavy = cert.bankWeights ? '' : row(`/${cert.slug}/${d.slug}/`, d.name, t('cert.nextHeavy'), t('cert.nextQ', { count: counts[top] || 0, n: fmtNum(counts[top] || 0) }));
-  const flash = row(modeLaunchUrl('flashcards', cert.slug), t('mode.flashcards'), t('cert.nextWarmUp'), fmtNum(totalQ), ' data-mode="flashcards"');
+  const c = counts[top];
+  const heavy = cert.bankWeights ? '' : row(`/${cert.slug}/${d.slug}/`, d.name, t('cert.nextHeavy'),
+    c === undefined ? t('cert.nextQ', { count: 2, n: '…' }) : t('cert.nextQ', { count: c || 0, n: fmtNum(c || 0) }));
+  const flash = row(modeLaunchUrl('flashcards', cert.slug), t('mode.flashcards'), t('cert.nextWarmUp'), totalQ ? fmtNum(totalQ) : '…', ' data-mode="flashcards"');
   return `<ul class="cp-next-list">${mix}${heavy}${flash}</ul>`;
 }

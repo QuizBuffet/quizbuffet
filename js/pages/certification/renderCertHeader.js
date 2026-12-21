@@ -1,8 +1,9 @@
 // Cert page hero (blueprint 2026-12-21): category chip, H1, version badge, tagline, three stats,
 // the green Start, the price line, the mode pills (#mode-entry) and Save this course; on the right
-// (heroAsideHtml, once the counts are known) the progress card and the Daily Challenge card.
+// (heroAsideHtml; counts [] and totalQ null draw it with placeholder numbers until the domain
+// counts load) the progress card and the Daily Challenge card.
 // Reads progress from localStorage so the ring shows real % complete.
-import { loadPricing, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
+import { loadPricing, pricingNow, getPricingEntry, formatPrice } from '../../data/pricing/loadPricing.js';
 import { renderModeEntry } from '../../components/supercharge/renderModeEntry.js';
 import { renderOfflineSave } from '../../offline/renderOfflineSave.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
@@ -78,7 +79,7 @@ export function renderCertHeader(cert, totalQ, counts = null) {
         </div>
         <div id="mode-entry"></div>
       </div>
-      ${counts ? heroAsideHtml(cert, counts, totalQ, prog, progressRingSvg(totalQ ? Math.min(100, Math.round((prog.totalAttempted / totalQ) * 100)) : 0)) : '<div class="cp-aside cp-aside-wait"></div>'}
+      ${counts ? heroAsideHtml(cert, counts, totalQ, prog, progressRingSvg(totalQ ? Math.min(100, Math.round((prog.totalAttempted / totalQ) * 100)) : 0)) : ''}
     </section>`;
 
   // The CTA above is this page's Start (plain practice, the mixed quiz); Supercharge sits under it.
@@ -91,11 +92,14 @@ export function renderCertHeader(cert, totalQ, counts = null) {
   renderModeEntry(cert.slug);
   renderOfflineSave(cert.slug);
 
-  loadPricing().then(pricing => {
+  // The price line is filled in the same paint when pricing is already loaded (initCertification
+  // waits for it before the first render), so the pills under it never jump.
+  const fillPrice = pricing => {
     const slot = el.querySelector('[data-price]');
     if (!slot) return;
     const entry = getPricingEntry(pricing, slot.dataset.price);
     if (!entry) { slot.remove(); return; }
     slot.innerHTML = `<span class="cert-header-price-other">${t('cert.priceOther', { price: formatPrice(entry.practice_usd) })}</span> · <strong class="cert-header-price-us">${t('cert.priceFreeHere')}</strong>`;
-  });
+  };
+  if (pricingNow()) fillPrice(pricingNow()); else loadPricing().then(fillPrice);
 }

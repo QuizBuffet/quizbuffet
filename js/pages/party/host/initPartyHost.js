@@ -9,6 +9,8 @@ import { newPartyState } from '../engine/newPartyState.js';
 import { createPartyHost } from './createPartyHost.js';
 import { partyChooseHtml } from '../view/partyChooseHtml.js';
 import { addPartyMute } from '../view/addPartyMute.js';
+import { partyTable } from '../view/partyTable.js';
+import { setPartyBar } from '../view/setPartyBar.js';
 import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
 import { t } from '../../../i18n/t.js';
 
@@ -28,7 +30,6 @@ export async function initPartyHost(certMeta, domainSlug, modeId) {
   let host = null;
   const saveKey = `qbs_party_${scope}`;
   const gs = openGameScreen(main, {
-    title: t('party.title', { name }),
     backLink,
     confirmText: () => {
       const s = host?.state;
@@ -37,14 +38,16 @@ export async function initPartyHost(certMeta, domainSlug, modeId) {
       return s.players.length > 1 || s.phase !== 'lobby' ? t('game.hostConfirm') : '';
     },
     onExit: () => { try { sessionStorage.removeItem(saveKey); } catch (_) {} },
-    onClose: () => host?.stop(),
+    onClose: () => { host?.stop(); main.classList.remove('pt-table'); },
     stepOf: () => root.dataset.step || '',
   });
+  partyTable(main, gs);
+  setPartyBar(root, name);
   addPartyMute(gs);
   const pool = isMix ? await loadAllDomains(certMeta)
     : (await loadDomain(certMeta.slug, domainSlug, certMeta)).map(q => ({ ...q, _storageKey: scope, _domainName: domainMeta?.name }));
   if (!pool.length) {
-    root.innerHTML = `<p class="party-line">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
+    root.innerHTML = `<p class="pt-under">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
     return;
   }
 

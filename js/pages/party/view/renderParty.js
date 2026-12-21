@@ -1,6 +1,8 @@
 // Draws a party view into root, the same way on the host phone and on every player's phone.
-// When only the players, answered list or clock changed, just the .party-live part is redrawn,
-// so a screen does not flicker or lose focus each time someone answers.
+// When only the players, answered list or clock changed, just the .party-live parts are redrawn
+// (each in its place: a screen may have several, the foot line and the leaderboard), so a screen
+// does not flicker or lose focus each time someone answers. A full redraw puts focus back on the
+// control that had it (a lobby setting), and the top bar is redrawn from the same view.
 // ui: { host, net, hint, act(action), local(name, el) }.
 import { partyLobbyHtml } from './partyLobbyHtml.js';
 import { partyPassSetupHtml } from './partyPassSetupHtml.js';
@@ -18,6 +20,8 @@ import { snapPartyRows } from './snapPartyRows.js';
 import { animatePartyRows } from './animatePartyRows.js';
 import { markNewTiles } from './markNewTiles.js';
 import { partyMoments } from './partyMoments.js';
+import { partyInvite } from './partyInvite.js';
+import { setPartyBar } from './setPartyBar.js';
 import { reducedMotion } from '../../../utils/reducedMotion.js';
 import { t } from '../../../i18n/t.js';
 
@@ -40,18 +44,21 @@ export function renderParty(root, view, ui) {
   if (root.dataset.key === key) {
     const live = document.createElement('div');
     live.innerHTML = (screens[view.phase] || (() => ''))();
-    const fresh = live.querySelector('.party-live');
-    const old = root.querySelector('.party-live');
-    if (fresh && old) old.innerHTML = fresh.innerHTML;
+    const fresh = live.querySelectorAll('.party-live');
+    root.querySelectorAll('.party-live').forEach((old, i) => { if (fresh[i]) old.innerHTML = fresh[i].innerHTML; });
   } else {
     root.dataset.key = key;
+    const prev = root._qbView;
+    const had = prev?.phase === view.phase && prev?.serial === view.serial && root.contains(document.activeElement) ? document.activeElement.id : '';
     root.innerHTML = title + (screens[view.phase] || (() => ''))();
+    if (had) document.getElementById(had)?.focus({ preventScroll: true });
     if (view.phase === 'lobby' && view.code && ui.host) partyQr(root.querySelector('.party-qr'), view.link);
     const step = `${view.phase}|${view.serial}`;
     if (root.dataset.step !== step) { root.dataset.step = step; window.scrollTo(0, 0); }
     const focus = root.querySelector('h1');
-    if (focus && view.phase !== 'lobby') { focus.tabIndex = -1; focus.focus({ preventScroll: true }); }
+    if (focus && view.phase !== 'lobby' && !had) { focus.tabIndex = -1; focus.focus({ preventScroll: true }); }
   }
+  setPartyBar(root, view.name, view);
   animatePartyRows(root, snap);
   markNewTiles(root, view);
   partyMoments(root._qbView, view);
@@ -61,7 +68,7 @@ export function renderParty(root, view, ui) {
     const a = e.target.closest('[data-act]');
     if (a && !a.disabled) {
       const data = { col: Number(a.dataset.col), row: Number(a.dataset.row), c: a.dataset.c, n: view.serial };
-      if (a.dataset.act === 'answer') root.querySelectorAll('.answer-btn').forEach(b => { b.disabled = true; });
+      if (a.dataset.act === 'answer') root.querySelectorAll('[data-act="answer"]').forEach(b => { b.disabled = true; });
       // A picked board tile flips before the question opens (the host redraws right away).
       if (a.dataset.act === 'pick' && !reducedMotion()) {
         root.querySelectorAll('.party-cell').forEach(b => { b.disabled = true; });
@@ -73,6 +80,7 @@ export function renderParty(root, view, ui) {
       return;
     }
     const l = e.target.closest('[data-local]');
+    if (l && ['copy', 'share'].includes(l.dataset.local)) { partyInvite(l, view); return; }
     if (l) ui.local(l.dataset.local, l);
   };
   root.onchange = e => {

@@ -12,10 +12,10 @@
 // scrolls long content inside the card (a fade at its bottom edge while more is below); --flc-t
 // is the text scale fitFlash.js sets per face. Flip, fan, slide-in, swipe snap and the score pop
 // are off with prefers-reduced-motion.
+import { CARD_TABLE_BASE } from '../../../components/cardTable/cardTableBase.js';
+
 const CSS = `
-.game-screen.flc-table { --ft-ink: #1c2947; --ft-mut: #565b68; --ft-cream: #fbf6ea; --ft-rule: #ddd1b6; --ft-text: #fff; --ft-soft: #c9d3e8; --ft-pill: #121f3e; --ft-or: #f3a265; --ft-peri: #6d86d6; --ft-dot: #ecd56e; --ft-yel: #f2d55c; --ft-ind: #3d55a6; --ft-green: #2b7347;
-  color-scheme: dark; color: var(--ft-text); background-color: #182a55;
-  background-image: radial-gradient(38vmax 30vmax at 8% 12%, rgba(98, 132, 205, 0.42), transparent 70%), radial-gradient(30vmax 26vmax at 96% 10%, rgba(84, 160, 190, 0.32), transparent 70%), radial-gradient(30vmax 24vmax at 90% 95%, rgba(86, 160, 140, 0.3), transparent 70%), radial-gradient(28vmax 22vmax at 6% 98%, rgba(190, 168, 90, 0.26), transparent 70%), linear-gradient(170deg, #23396b, #14224a 75%); }
+.game-screen.flc-table { ${CARD_TABLE_BASE} }
 .flc-table .gs-bar { max-width: none; border: 0; padding: 12px 20px; gap: 12px; }
 .flc-table .gs-info { color: var(--ft-soft); gap: 10px; flex-wrap: nowrap; }
 .flc-table .gs-exit { order: 2; border: 1.5px solid rgba(255, 255, 255, 0.45); background: transparent; color: var(--ft-text); }

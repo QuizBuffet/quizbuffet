@@ -12,6 +12,8 @@ import { partyJoinFormHtml } from './partyJoinFormHtml.js';
 import { loadLang } from '../../../i18n/loadLang.js';
 import { setLang } from '../../../i18n/setLang.js';
 import { addPartyMute } from '../view/addPartyMute.js';
+import { partyTable } from '../view/partyTable.js';
+import { setPartyBar } from '../view/setPartyBar.js';
 import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
 import { t } from '../../../i18n/t.js';
 
@@ -35,21 +37,21 @@ export function init() {
   // The join form and every screen after it play in the full-screen frame with Exit (back to
   // the page that linked here, or the home page). Leaving after joining asks first.
   const gs = openGameScreen(main, {
-    title: t('party.joinTitle'),
     backLink: '/',
     confirmText: () => (net && last ? t('game.playerConfirm') : ''),
-    onClose: () => { net?.destroy(); net = null; },
+    onClose: () => { net?.destroy(); net = null; main.classList.remove('pt-table'); },
     stepOf: () => (root.dataset.step || '') + (root.querySelector('form') ? 'form' : ''),
   });
+  partyTable(main, gs);
   addPartyMute(gs);
-  const barTitle = text => { const el = gs.info.querySelector('.gs-title'); if (el) el.textContent = text; };
+  const barTitle = text => setPartyBar(root, text);
 
   const form = (msg = '', busy = false) => {
     root.dataset.key = '';
     root.onclick = null;
     root.onchange = null;
     root.innerHTML = partyJoinFormHtml(code, name, msg, busy);
-    barTitle(t('party.joinTitle'));
+    barTitle(t('party.joinShort'));
     root.querySelector('form').addEventListener('submit', e => { e.preventDefault(); join(); });
     if (!busy) root.querySelector(code ? '#party-me' : '#party-code')?.focus();
   };
@@ -58,8 +60,7 @@ export function init() {
     last = v;
     const lang = v.cert?.lang || 'en';
     if (lang !== document.documentElement.lang.slice(0, 2) && await loadLang(lang)) setLang(lang, v.cert.country);
-    barTitle(t('party.title', { name: v.name }));
-    renderParty(root, v, { host: false, act: a => net?.send({ t: 'act', a }), local: () => {} });
+        renderParty(root, v, { host: false, act: a => net?.send({ t: 'act', a }), local: () => {} });
   };
   function join() {
     code = clean(root.querySelector('#party-code')?.value);
@@ -75,6 +76,7 @@ export function init() {
     const netView = res => {
       root.dataset.key = '';
       root.innerHTML = `<h1 class="party-title">${t('party.joinTitle')}</h1>${partyNetHtml(res, false)}`;
+      barTitle(t('party.joinShort'));
       root.onclick = e => {
         const b = e.target.closest('[data-local]');
         if (b?.dataset.local === 'recheck') preflight();

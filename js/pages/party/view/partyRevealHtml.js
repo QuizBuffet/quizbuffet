@@ -1,12 +1,16 @@
-// After a question: who scored and how (points line, lead change), every choice with the right
-// one lit and pickers' avatars on theirs, the right answer's explanation, and the scores. The host moves on with Next.
+// After a question: who scored and how (result line, points chips, lead change) on a ticket, the
+// stem, the four tiles revealed (partyTilesHtml: right one lit with a check and words, the others
+// dark, pickers' avatars on theirs), the right answer's explanation, and the live leaderboard.
+// The host moves on with Next (pinned at the bottom on phones); players wait for the host.
 import { partyHeadHtml } from './partyHeadHtml.js';
-import { partyPlayersHtml } from './partyPlayersHtml.js';
+import { partyDoubleHtml } from './partyDoubleHtml.js';
+import { partyTilesHtml } from './partyTilesHtml.js';
+import { partySideHtml } from './partySideHtml.js';
+import { partyProgressHtml } from './partyProgressHtml.js';
 import { partyNames } from './partyNames.js';
 import { formatQuizText } from '../../../utils/formatQuizText.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
 import { t } from '../../../i18n/t.js';
-import { partyAvatarHtml } from './partyAvatarHtml.js';
 import { partyGainHtml } from './partyGainHtml.js';
 import { partyWaitHtml } from './partyWaitHtml.js';
 import { partyHostNextHtml } from './partyHostNextHtml.js';
@@ -14,16 +18,6 @@ import { partyHostNextHtml } from './partyHostNextHtml.js';
 export function partyRevealHtml(view, host) {
   const { q, reveal: r } = view;
   const ref = q.ref ? ` data-qb-q="${q.ref}"` : '';
-  const pickers = id => Object.keys(r.chosen).filter(p => r.chosen[p] === id);
-  // Dramatic reveal: every choice stays readable, the right one lit, the others dimmed (border and
-  // weight, never opacity, so the text keeps its contrast), and each picker's avatar on their choice.
-  const items = q.answers.map(a => {
-    const who = pickers(a.id);
-    const ok = a.id === r.correct;
-    const dots = who.map(id => partyAvatarHtml(view.players.find(p => p.id === id)?.name || '?')).join('');
-    return `<li class="party-choice-row${ok ? ' is-right' : ' is-dim'}"${ref}><span class="party-choice-mark" aria-hidden="true">${ok ? '✓' : ''}</span>
-      <span class="party-choice-text">${a.id.toUpperCase()}. ${formatQuizText(a.text)}</span>${who.length ? `<span class="party-dots" aria-label="${t('party.pickedBy', { names: partyNames(view, who) })}">${dots}</span>` : ''}</li>`;
-  }).join('');
   const pts = { count: r.gained, n: fmtNum(r.gained) };
   let line;
   if (r.stand) {
@@ -37,12 +31,20 @@ export function partyRevealHtml(view, host) {
   }
   const lead = r.leadChange ? `<p class="party-lead" role="status">${t('party.leadChange', { name: partyNames(view, [r.leadChange]) })}</p>` : '';
   const next = host ? partyHostNextHtml(view, t('party.next')) : partyWaitHtml(view);
-  return `${partyHeadHtml(view)}
-    <p class="party-result" role="status">${line}</p>
-    <p class="question-text"${ref}>${formatQuizText(q.text)}</p>
-    ${partyGainHtml(r)}${lead}
-    <ol class="party-choices">${items}</ol>
-    <p class="party-why"${ref}>${formatQuizText(r.explanation)}</p>
-    ${next}
-    <div class="party-live">${partyPlayersHtml(view)}</div>`;
+  return `<div class="pt-scr pt-play pt-revscr">
+    <div class="pt-main">
+      <div class="pt-prog-top">${partyProgressHtml(view)}</div>
+      ${partyDoubleHtml(view)}
+      <section class="pt-ticket pt-result${r.winner || (r.stand && !r.out.length) ? ' is-win' : ''}">
+        ${partyHeadHtml(view)}
+        <p class="pt-result-h" role="status">${line}</p>
+        ${partyGainHtml(r)}${lead}
+      </section>
+      <p class="question-text pt-rq"${ref}>${formatQuizText(q.text)}</p>
+      ${partyTilesHtml(view, true, r)}
+      <section class="pt-why"><h2 class="pt-kick">${t('party.why')}</h2><p class="party-why"${ref}>${formatQuizText(r.explanation)}</p></section>
+    </div>
+    <div class="pt-foot">${next}</div>
+    ${partySideHtml(view)}
+  </div>`;
 }

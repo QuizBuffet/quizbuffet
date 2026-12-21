@@ -1,7 +1,7 @@
 // Word Scramble (?mode=word-scramble on a quiz URL, see "Word Scramble" in CLAUDE.md): a key term
 // of the test with its letters scrambled as tiles and its definition as the clue; tap or type
-// the letters in order. Rounds of SCRAMBLE.ROUND terms, points for speed, hints cost points,
-// skip ends the streak. Terms come from the test's concept and acronym lists; a domain round
+// the letters in order. Rounds of SCRAMBLE.ROUND terms; a term's worth drops with its clock,
+// hints cost points, three solves in a row pay double, skip ends the streak. Terms come from the test's concept and acronym lists; a domain round
 // uses the terms its questions mention, or the whole test's when there are too few. Plays in
 // the full-screen game frame; Exit, Escape and Back leave to the page it was started from with
 // no confirm (the round ends; a reload resumes the same term). Never writes practice progress,
@@ -50,13 +50,17 @@ export async function initScramble(certMeta, domainSlug) {
   };
   const timer = setInterval(() => tickScrClock(ctx), 1000);
   const gs = openGameScreen(main, {
-    title: t('mode.wordScramble'),
     backLink,
     onExit: () => { if (ctx.s && ctx.s.status !== 'intro') saveScrRun(newScrRun(scope)); },
-    onClose: () => { document.removeEventListener('keydown', onKey); clearInterval(timer); },
+    onClose: () => { main.classList.remove('scr-room', 'scr-at-play'); document.removeEventListener('keydown', onKey); clearInterval(timer); },
     stepOf: () => (ctx.s ? `${ctx.s.status}${ctx.s.i}${ctx.s.cur?.state || ''}` : ''),
-    shrink: '.scr-clue',
+    shrink: '',
   });
+  // The letterpress workshop look (fixed colours, see scrambleCss.js): the frame fills the
+  // screen with no zoom (.scr-box), and the bar carries the brand, dots, score, streak and clock.
+  main.classList.add('scr-room');
+  ctx.gsMain = main;
+  gs.box.classList.add('scr-box');
   ctx.root = gs.box.querySelector('#scramble');
   ctx.infoEl = document.createElement('span');
   ctx.infoEl.className = 'scr-info';
@@ -71,7 +75,7 @@ export async function initScramble(certMeta, domainSlug) {
     ({ terms, wide: ctx.wide } = domainTerms(terms, qs, SCRAMBLE.MIN_TERMS));
   }
   if (terms.length < SCRAMBLE.MIN_TERMS) {
-    ctx.root.innerHTML = `<div class="scr"><p class="scr-p">${t('scr.tooFew')}</p><p class="scr-p"><a href="${backLink}">${t('scr.back')}</a></p></div>`;
+    ctx.root.innerHTML = `<div class="scr scr-start"><div class="scr-smid"><p class="scr-rules">${t('scr.tooFew')}</p><p class="scr-rules"><a class="scr-qlink" href="${backLink}">${t('scr.back')}</a></p></div></div>`;
     return;
   }
   ctx.terms = terms;

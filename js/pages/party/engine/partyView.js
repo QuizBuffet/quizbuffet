@@ -4,9 +4,10 @@
 import { sdKey } from '../../quiz/sudden/sdKey.js';
 import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.js';
 import { partyTurnId } from './partyTurnId.js';
+import { PARTY } from '../../../data/party.js';
 
 const pub = q => q && {
-  text: q.text, code: q.code || '', diff: q.difficulty || '',
+  text: q.text, code: q.code || '', diff: q.difficulty || '', dom: q._domainName || '',
   answers: q.answers.map(a => ({ id: a.id, text: a.text, code: a.code || '' })),
   ref: questionRefAttr(q).replace(/^ data-qb-q="|"$/g, ''),
 };
@@ -35,11 +36,19 @@ export function partyView(state, pool, pid, info, now) {
       rows: state.board.cats[0]?.cells.map(x => x.v) || [],
       used: state.board.cats.map(c => c.cells.map(x => x.used)),
     } : null,
+    // Pass the phone hand-off: the points the next question is worth (rounds; a board cell's
+    // value is only known once it is picked).
+    upNext: state.phase === 'handoff' && !state.stand && state.format === 'rounds' ? nextValue(state, find) : null,
     picker: state.picker,
     turn: state.conn === 'pass' ? partyTurnId(state) : null,
     stand: state.stand ? { n: state.stand.n } : null,
     winners: state.winners, standWinners: state.standWinners,
   };
+}
+
+function nextValue(state, find) {
+  const q = find(state.plan[state.idx]);
+  return q ? PARTY.VALUES[q.difficulty] ?? PARTY.VALUES.medium : null;
 }
 
 function catLabel(state, i) {

@@ -179,7 +179,7 @@ export async function init() {
         showPendingExplanation(wrongQ, pending.chosen, () => {
           clearWrongAnswer(storageKey);
           loadNextQuestion(queue, start, storageKey, mixName, backLink, 0);
-        }, pending.order);
+        }, pending.order, { why: true });
         mountStarButton(wrongQ, storageKey);
         return;
       }
@@ -282,7 +282,7 @@ export async function init() {
       showPendingExplanation(wrongQ, pending.chosen, () => {
         clearWrongAnswer(storageKey);
         loadNextQuestion(queue, start, storageKey, domainName, backLink, questions.length);
-      }, pending.order);
+      }, pending.order, { why: true });
       mountStarButton(wrongQ, storageKey);
       return;
     }

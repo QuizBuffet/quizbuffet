@@ -4,11 +4,14 @@ import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
 import { reportQuestionHtml } from '../reportQuestion/reportQuestionHtml.js';
 import { askFriendHtml } from '../askFriend/askFriendHtml.js';
+import { whyLinkHtml } from '../whyLink/whyLinkHtml.js';
 import { orderedAnswers } from '../question/orderedAnswers.js';
 
 // order: the display order the choices were shown in (omitted = written order), so each
-// explanation carries the same letter as its button.
-export function renderExplanation(question, onNext, order) {
+// explanation carries the same letter as its button. opts.why: practice only, adds the "Why?"
+// link to the question's own domain page and the Ask a friend row (Sudden Death, Daily,
+// class links leave both off).
+export function renderExplanation(question, onNext, order, opts = {}) {
   const items = orderedAnswers(question, order).map(a => {
     const isCorrect = a.id === question.correct;
     const cls = isCorrect ? 'explanation-correct' : 'explanation-wrong';
@@ -26,7 +29,8 @@ export function renderExplanation(question, onNext, order) {
   el.innerHTML =
     `<button class="next-btn" id="next-btn">${t('quiz.next')}</button>
      <div class="explanation"${questionRefAttr(question)}>${items}</div>
-     ${askFriendHtml(question, 'after_answer')}
+     ${opts.why ? whyLinkHtml(question) : ''}
+     ${opts.why ? askFriendHtml(question, 'after_answer') : ''}
      ${report}`;
 
   document.getElementById('next-btn').addEventListener('click', onNext);

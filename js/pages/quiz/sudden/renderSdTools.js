@@ -1,8 +1,7 @@
-// Lifeline buttons under a Sudden Death question (each once per run): 50/50 hides two wrong
-// answers, Skip passes with no penalty, Hint shows the first sentence of the correct
-// explanation. What was used on the current question is stored, so a reload keeps it.
-import { formatQuizText } from '../../../utils/formatQuizText.js';
-import { firstSentence } from '../../../utils/firstSentence.js';
+// The lifelines row under the tiles (each once per run): 50/50 hides two wrong answers, Skip
+// passes with no penalty, Hint shows the first sentence of the correct explanation on the card.
+// What was used on the current question is stored on the run, so a reload keeps it; a used
+// lifeline stays visible, struck through, with "used" in its label. Computers also get the keys.
 import { SD } from '../../../data/suddenDeath.js';
 import { saveRun } from './saveRun.js';
 import { stopSdTimer } from './sdTimer.js';
@@ -10,21 +9,15 @@ import { t } from '../../../i18n/t.js';
 
 export function renderSdTools(ctx, q) {
   const { run } = ctx;
-  const el = document.getElementById('explanation');
+  const el = document.getElementById('sdb-life');
   const btns = SD.LIFELINES.map(id => {
     const left = run.life[id] || 0;
-    return `<button type="button" class="sd-tool" data-life="${id}"${left ? '' : ' disabled'} aria-label="${t(`sd.${id}Aria`, { count: left })}">${t(`sd.${id}`)}</button>`;
+    return `<button type="button" class="sdb-pillbtn sdb-lifebtn sdb-life-${id}" data-life="${id}"${left ? '' : ' disabled'} aria-label="${t(`sd.${id}Aria`, { count: left })}">${t(`sd.${id}`)}</button>`;
   }).join('');
-  const hint = run.cur.hint ? `<p class="sd-hint">${t('sd.hintLabel')} ${formatQuizText(firstSentence(q.explanations[q.correct]))}</p>` : '';
-  el.innerHTML = `<div class="sd-tools" role="group" aria-label="${t('sd.lifelines')}">${btns}</div>${hint}`;
+  el.innerHTML = `<span class="sdb-lab sdb-life-lab">${t('sd.lifelines')}</span><div class="sdb-lifes" role="group" aria-label="${t('sd.lifelines')}">${btns}</div><span class="sdb-keys">${t('sd.keys')}</span>`;
 
-  run.cur.removed.forEach(id => {
-    const b = document.querySelector(`.answer-btn[data-id="${id}"]`);
-    if (b) { b.disabled = true; b.classList.add('sd-out'); }
-  });
-
-  el.querySelectorAll('.sd-tool:not(:disabled)').forEach(btn => btn.addEventListener('click', () => {
-    if (!run.cur || document.querySelector('.answer-btn.correct')) return;
+  el.querySelectorAll('.sdb-lifebtn:not(:disabled)').forEach(btn => btn.addEventListener('click', () => {
+    if (!run.cur || document.querySelector('.sdb-tile.sdb-right')) return;
     const id = btn.dataset.life;
     run.life[id] -= 1;
     run.used += 1;
@@ -35,7 +28,7 @@ export function renderSdTools(ctx, q) {
     }
     if (id === 'hint') run.cur.hint = true;
     saveRun(run);
-    renderSdTools(ctx, q);
-    el.querySelector('.sd-tool:not(:disabled)')?.focus();
+    ctx.next();
+    document.querySelector('.sdb-lifebtn:not(:disabled)')?.focus();
   }));
 }

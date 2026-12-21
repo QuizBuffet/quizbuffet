@@ -92,6 +92,6 @@ export function handleAnswer(question, chosen, domainSlug, totalCount, onNext, q
     if (streak % 5 === 0) showStreakToast(streak, 'wrong');
   }
 
-  renderExplanation(question, onNext, order);
+  renderExplanation(question, onNext, order, { why: true });
 
 }

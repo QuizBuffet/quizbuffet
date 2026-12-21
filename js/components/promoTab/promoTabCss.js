@@ -38,7 +38,8 @@ export function promoTabCss() {
 .promo-panel{box-sizing:border-box;width:var(--pw);max-height:100%;overflow:auto;padding:12px 12px 14px;
   background:var(--bg,#fff);color:var(--text,#333);border-radius:16px 0 0 16px;
   border:1px solid color-mix(in srgb,var(--text,#333) 16%,transparent);border-right:0;
-  box-shadow:-10px 10px 30px -12px rgba(0,0,0,.35)}
+  box-shadow:none;transition:box-shadow .3s ease}
+.promo-open .promo-panel{box-shadow:-10px 10px 30px -12px rgba(0,0,0,.35)}
 .promo-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .promo-title{margin:0;font-size:16px;font-weight:800;line-height:1.2}
 .promo-close{flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;
@@ -61,7 +62,7 @@ export function promoTabCss() {
 .promo-host{margin-top:6px;font-size:13px;font-weight:700;color:var(--link,#06c);color:color-mix(in srgb,var(--link,#06c) 80%,var(--text,#333))}
 .promo-out{vertical-align:-1px}
 .promo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.promo-slide,.promo-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.promo-slide,.promo-chev,.promo-panel{transition:none}}
 @media print{#promo-tab{display:none}}
 `;
 }

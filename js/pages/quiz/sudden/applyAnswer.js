@@ -6,7 +6,9 @@ import { SD } from '../../../data/suddenDeath.js';
 export function applyAnswer(run, q, chosen) {
   const k = run.cur.k;
   run.cur = null;
+  const log = run.log || '';
   if (chosen === q.correct) {
+    run.log = `${log}r`;
     run.streak += 1;
     run.chain += 1;
     if (run.chain < SD.HEART_EVERY) return 'right';
@@ -17,11 +19,13 @@ export function applyAnswer(run, q, chosen) {
   }
   run.chain = 0;
   if (run.hearts > 0) {
+    run.log = `${log}m`;
     run.hearts -= 1;
     run.saved += 1;
     run.pending = { k, chosen };
     return 'saved';
   }
+  run.log = `${log}x`;
   run.status = 'over';
   run.end = { k, chosen };
   return 'over';

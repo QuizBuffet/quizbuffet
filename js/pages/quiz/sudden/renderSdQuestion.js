@@ -1,21 +1,29 @@
-// One Sudden Death question: picks it (or resumes the stored one), draws it with the lifeline
-// buttons, runs the optional timer, and scores the answer. A right answer moves on by itself;
-// a miss goes to the review pile, then to the heart-saved explanation or the game-over screen.
-import { renderQuestion } from '../../../components/question/renderQuestion.js';
+// One Sudden Death question: picks it (or resumes the stored one), draws the scoreboard (status
+// row on phones, the question card and tiles, lifelines, the side column on wide screens), runs
+// the optional timer ring, and scores the answer. A right answer is marked and moves on by
+// itself; a miss goes to the review pile and the per-domain miss count, then to the heart-saved
+// screen or the run-over screen.
 import { addToReview } from '../../../storage/addToReview.js';
+import { toggleFlag } from '../../../storage/toggleFlag.js';
+import { countSuddenStat } from '../../../storage/countSuddenStat.js';
 import { playCorrect, playWrong } from '../../../utils/playSound.js';
 import { SD } from '../../../data/suddenDeath.js';
 import { pickQuestion } from './pickQuestion.js';
 import { applyAnswer } from './applyAnswer.js';
 import { saveRun } from './saveRun.js';
 import { sdKey } from './sdKey.js';
-import { sdStatusHtml } from './sdStatusHtml.js';
+import { setSdbBar } from './setSdbBar.js';
+import { sdbHeartsHtml } from './sdbHeartsHtml.js';
+import { sdbSquaresHtml } from './sdbSquaresHtml.js';
+import { sdbSideHtml } from './sdbSideHtml.js';
+import { sdbQuestionHtml } from './sdbQuestionHtml.js';
+import { sdbMarkTiles } from './sdbMarkTiles.js';
 import { renderSdTools } from './renderSdTools.js';
 import { startSdTimer, stopSdTimer } from './sdTimer.js';
 import { splitStorageKey } from '../../../analytics/splitStorageKey.js';
 import { t } from '../../../i18n/t.js';
 
-export function renderSdQuestion(ctx, note = '') {
+export function renderSdQuestion(ctx, moment = '') {
   const { run } = ctx;
   if (!run.cur || !ctx.byKey[run.cur.k]) {
     const pick = pickQuestion(ctx.pool, run);
@@ -24,39 +32,47 @@ export function renderSdQuestion(ctx, note = '') {
     saveRun(run);
   }
   const q = ctx.byKey[run.cur.k];
-  const page = document.getElementById('question');
   let done = false;
 
-  document.getElementById('quiz-meta').innerHTML = sdStatusHtml(ctx, note);
-  document.getElementById('question-timer').textContent = '';
-  renderQuestion(q, answer, q._storageKey);
+  setSdbBar(ctx, moment);
+  ctx.root.innerHTML = `<div class="sdb-play">
+    <div class="sdb-prow"><span class="sdb-lab">${t('sd.heartsLab')}</span>${sdbHeartsHtml(run.hearts, moment)}${sdbSquaresHtml(run.log, 15)}</div>
+    <div class="sdb-main">${sdbQuestionHtml(ctx, q)}<div class="sdb-life" id="sdb-life"></div></div>
+    ${sdbSideHtml(run)}
+  </div>`;
+  const page = ctx.root.firstElementChild;
   renderSdTools(ctx, q);
+  ctx.root.querySelectorAll('.sdb-tile:not(:disabled)').forEach(b => b.addEventListener('click', () => answer(b.dataset.id)));
+  document.getElementById('sdb-flag').addEventListener('click', e => {
+    const on = toggleFlag(q._storageKey, q.id);
+    const b = e.currentTarget;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+    b.setAttribute('aria-label', t(on ? 'quiz.unflagAria' : 'quiz.flagAria'));
+  });
 
   function answer(chosen) {
     if (done || !page.isConnected) return;
     done = true;
     stopSdTimer();
-    document.querySelectorAll('.answer-btn').forEach(btn => {
-      btn.disabled = true;
-      if (btn.dataset.id === q.correct) btn.classList.add('correct');
-      else if (btn.dataset.id === chosen) btn.classList.add('wrong');
-    });
+    sdbMarkTiles(q, chosen);
     const out = applyAnswer(run, q, chosen);
     if (out === 'saved' || out === 'over') {
       const { cert, domain } = splitStorageKey(q._storageKey);
       addToReview(`${cert}--${domain}`, q.id);
+      countSuddenStat(run.scope, domain);
     }
     saveRun(run);
     if (out === 'right' || out === 'heart') {
       playCorrect();
-      document.getElementById('explanation').innerHTML = '';
-      const msg = out === 'heart' ? t('sd.heartEarned') : t('sd.right');
-      document.getElementById('quiz-meta').innerHTML = sdStatusHtml(ctx, msg);
-      setTimeout(() => { if (page.isConnected) ctx.next(out === 'heart' ? t('sd.heartEarned') : ''); }, SD.ADVANCE_MS);
+      const gain = out === 'heart';
+      ctx.say(t(gain ? 'sd.heartEarned' : 'sd.right'));
+      setSdbBar(ctx, gain ? 'gain' : 'right');
+      setTimeout(() => { if (page.isConnected) ctx.next(gain ? 'gain' : ''); }, SD.ADVANCE_MS);
       return;
     }
     playWrong();
-    ctx.next();
+    ctx.next('broke');
   }
 
   if (run.cur.deadline) startSdTimer(run.cur.deadline, () => answer(''));

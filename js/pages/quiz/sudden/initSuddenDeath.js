@@ -9,9 +9,12 @@ import { getRun } from './getRun.js';
 import { newRun } from './newRun.js';
 import { sdKey } from './sdKey.js';
 import { showRun } from './showRun.js';
-import { sdFxCss } from './sdFxCss.js';
+import { sdbCss } from './sdbCss.js';
+import { sdbKeys } from './sdbKeys.js';
 import { openGameScreen } from '../../../components/gameScreen/openGameScreen.js';
 import { t } from '../../../i18n/t.js';
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export async function initSuddenDeath(certMeta, domainSlug) {
   const isMix = domainSlug === '__mix__';
@@ -31,22 +34,42 @@ export async function initSuddenDeath(certMeta, domainSlug) {
     ],
   });
 
-  // Every Sudden Death screen plays in the full-screen frame. Exit while a run is on asks first;
-  // the run is not ended or recorded, it stays paused in this tab (same question, same clock).
-  const ctx = { name, backLink };
-  const gs = openGameScreen(document.querySelector('#app main'), {
+  // Every Sudden Death screen plays in the full-screen frame, dressed as the scoreboard (fixed
+  // colours, see sdbCss.js; no zoom: long text scrolls inside its own card). Exit while a run is
+  // on asks first; the run is not ended or recorded, it stays paused in this tab (same question,
+  // same clock).
+  sdbCss();
+  const main = document.querySelector('#app main');
+  main.innerHTML = '<div id="sdb" class="sdb-root"></div>';
+  const ctx = { name, backLink, cert: certMeta, domainName: domainMeta?.name || '' };
+  const onKey = e => sdbKeys(e);
+  const gs = openGameScreen(main, {
     backLink,
     confirmText: () => (ctx.run?.status === 'play' ? t('game.sdConfirm') : ''),
-    stepOf: () => document.getElementById('question')?.firstElementChild || null,
-    shrink: '#question .question-text',
+    onClose: () => { main.classList.remove('sdb-table'); document.removeEventListener('keydown', onKey); },
+    stepOf: () => ctx.root?.firstElementChild || null,
+    shrink: '',
   });
-  sdFxCss();
-  gs.info.append(document.getElementById('quiz-meta'), document.getElementById('question-timer'));
+  main.classList.add('sdb-table');
+  gs.box.classList.add('sdb-box');
+  ctx.root = gs.box.querySelector('#sdb');
+  const mode = t('mode.suddenDeath');
+  const cut = mode.indexOf(' ');
+  const title = cut > 0 ? `<i>${esc(mode.slice(0, cut))}</i>${esc(mode.slice(cut))}` : esc(mode);
+  gs.info.innerHTML = `<span class="sdb-brand"><span class="sdb-logo">QuizBuffet</span><span class="sdb-slash" aria-hidden="true">/</span><span class="sdb-bname">${esc(t('sd.bar', { name }))}</span></span>
+    <span class="sdb-ptitle"><span class="sdb-pname">${title}</span><span class="sdb-psub">${esc(name)}</span></span>
+    <span class="sdb-stats"></span><span class="sdb-sr" role="status" aria-live="polite"></span>`;
+  const exitLabel = gs.bar.querySelector('.gs-exit span');
+  if (exitLabel) exitLabel.textContent = t('sd.quit');
+  ctx.stats = gs.info.querySelector('.sdb-stats');
+  const live = gs.info.querySelector('[role="status"]');
+  ctx.say = text => { live.textContent = text; };
+  document.addEventListener('keydown', onKey);
 
   const pool = isMix ? await loadAllDomains(certMeta)
     : (await loadDomain(certMeta.slug, domainSlug, certMeta)).map(q => ({ ...q, _storageKey: scope }));
   if (!pool.length) {
-    document.getElementById('question').innerHTML = `<p style="padding:12px 0">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
+    ctx.root.innerHTML = `<p class="sdb-empty">${t('quiz.noQuestions')} <a href="${backLink}">${t('common.back')}</a></p>`;
     return;
   }
 

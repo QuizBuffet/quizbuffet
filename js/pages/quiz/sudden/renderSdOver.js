@@ -1,14 +1,16 @@
-// Game over: the streak, the honest tally (misses saved by hearts, lifelines used), the
-// records kept apart (clean and with help), Beat your record, the share line, and the question
-// that ended the run with its explanation and where to review it.
+// Run over: the chip, the streak (big), the honest tally (misses saved by hearts, lifelines used)
+// beside the records kept apart (best clean, best with help), a new-record line, the headline
+// for the streak's band, the question that ended the run with every choice marked and its
+// explanations, then Run it back, Back to the course and Share on WhatsApp.
 import { finishRun } from './finishRun.js';
 import { newRun } from './newRun.js';
 import { saveRun } from './saveRun.js';
+import { setSdbBar } from './setSdbBar.js';
+import { sdbBandKey } from './sdbBandKey.js';
+import { sdbEndCardHtml } from './sdbEndCardHtml.js';
+import { ARROW_R, ARROW_L } from './sdbIcons.js';
 import { getSuddenBest } from '../../../storage/getSuddenBest.js';
 import { renderWhatsappShare } from '../../../components/share/renderWhatsappShare.js';
-import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.js';
-import { reportQuestionHtml } from '../../../components/reportQuestion/reportQuestionHtml.js';
-import { formatQuizText } from '../../../utils/formatQuizText.js';
 import { modeLaunchUrl } from '../../../utils/modeLaunchUrl.js';
 import { splitStorageKey } from '../../../analytics/splitStorageKey.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
@@ -19,52 +21,35 @@ export function renderSdOver(ctx) {
   const { clean, newRecord } = finishRun(run);
   const best = getSuddenBest(run.scope);
   const vars = { count: run.streak, n: fmtNum(run.streak), name: ctx.name };
-  const tally = clean ? `<p class="sd-line">${t('sd.clean')}</p>`
-    : `<p class="sd-line">${t('sd.saved', { count: run.saved })} ${t('sd.used', { count: run.used })}</p>`;
-  const record = newRecord ? `<p class="sd-record">${t(clean ? 'sd.newClean' : 'sd.newHelp')}</p>` : '';
-  const again = best.clean || best.help ? t('sd.beat') : t('sd.again');
-
-  document.getElementById('quiz-meta').textContent = t('sd.overTitle', { name: ctx.name });
-  document.getElementById('question-timer').textContent = '';
-  document.getElementById('answers').innerHTML = '';
-  document.getElementById('question').innerHTML = `<div class="sd-over">
-    <p class="sd-score">${t('sd.score', vars)}</p>
-    ${tally}${record}
-    <p class="sd-line">${t('sd.bests', { clean: fmtNum(best.clean), help: fmtNum(best.help) })}</p>
-    <button type="button" class="next-btn" id="sd-again">${again}</button>
-    <a href="${ctx.backLink}" class="next-btn sd-back">${t('common.back')}</a>
-    <div id="share-whatsapp"></div>
-  </div>`;
-
+  const stat = (k, v) => `<div class="sdb-stat"><h2 class="sdb-lab">${k}</h2><p class="sdb-stat-n">${fmtNum(v)}</p></div>`;
   const q = ctx.byKey[run.end?.k];
-  const exp = document.getElementById('explanation');
-  exp.innerHTML = '';
-  if (q) {
-    const ref = questionRefAttr(q);
-    const { cert, domain } = splitStorageKey(q._storageKey);
-    const chosen = q.answers.find(a => a.id === run.end.chosen);
-    const items = q.answers.map(a => `<div class="explanation-item">
-        <span class="${a.id === q.correct ? 'explanation-correct' : 'explanation-wrong'}">${a.id === q.correct ? '✓' : '✗'} ${a.id.toUpperCase()}. ${formatQuizText(a.text)}</span>
-        <small>${formatQuizText(q.explanations[a.id])}</small>
-      </div>`).join('');
-    const domainLink = `<a href="/${cert}/${domain}/">${q._domainName || domain}</a>`;
-    exp.innerHTML = `<h2 class="sd-ended">${t('sd.endedBy')}</h2>
-      <p class="question-text"${ref}>${formatQuizText(q.text)}</p>
-      <p class="sd-line">${chosen ? t('sd.yourAnswer', { letter: chosen.id.toUpperCase() }) : t('sd.noAnswer')}</p>
-      <div class="explanation"${ref}>${items}</div>
-      ${reportQuestionHtml(q)}
-      <p class="sd-line">${t('sd.reviewNote', { domain: domainLink })}</p>`;
-  }
+  setSdbBar(ctx);
+  ctx.say(t('sd.score', vars));
+  ctx.root.innerHTML = `<div class="sdb-page sdb-end sdb-over">
+    <div class="sdb-l">
+      <p class="sdb-chip">${t('sd.overChip')}</p>
+      <div class="sdb-big"><p class="sdb-big-n">${fmtNum(run.streak)}</p><p class="sdb-big-l">${t('sd.inRow')}</p></div>
+      <div class="sdb-stats4">${stat(t('sd.statSaved'), run.saved)}${stat(t('sd.statUsed'), run.used)}${stat(t('sd.statClean'), best.clean)}${stat(t('sd.statHelp'), best.help)}</div>
+      ${newRecord ? `<p class="sdb-newrec">${t(clean ? 'sd.newClean' : 'sd.newHelp')}</p>` : ''}
+    </div>
+    <div class="sdb-r">
+      <h1 class="sdb-band">${t(sdbBandKey(run.streak))}</h1>
+      ${q ? sdbEndCardHtml(q, run.end.chosen, t('sd.endedBy'), ctx.domainName) : ''}
+      <div class="sdb-acts">
+        <button type="button" class="sdb-cta" id="sd-again">${t('sd.runBack')}${ARROW_R}</button>
+        <a class="sdb-pillbtn sdb-back" href="${ctx.backLink}">${ARROW_L}<span>${t('sd.backCourse')}</span></a>
+        <div class="sdb-share" id="sdb-share"></div>
+      </div>
+    </div>
+  </div>`;
 
   const { cert, domain } = splitStorageKey(run.scope);
   const link = `https://quizbuffet.com${modeLaunchUrl('sudden-death', cert, domain === '__mix__' ? null : domain)}&utm_source=whatsapp&utm_medium=social&utm_campaign=sudden_death`;
-  renderWhatsappShare(document.getElementById('share-whatsapp'), 'sudden_death', cert, domain, null,
-    t('sd.shareText', { ...vars, url: link }));
+  renderWhatsappShare(document.getElementById('sdb-share'), 'sudden_death', cert, domain, null, t('sd.shareText', { ...vars, url: link }));
 
   document.getElementById('sd-again').addEventListener('click', () => {
     ctx.run = newRun(run.scope, run.timer, 'play');
     saveRun(ctx.run);
     ctx.next();
-    window.scrollTo(0, 0);
   });
 }

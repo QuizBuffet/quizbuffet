@@ -33,7 +33,8 @@ export function roadmapTabCss() {
 .rmt-panel{box-sizing:border-box;width:var(--pw);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);overflow:auto;overscroll-behavior:contain;padding:12px 12px 14px;
   background:var(--bg,#fff);color:var(--text,#333);border-radius:0 16px 16px 0;
   border:1px solid color-mix(in srgb,var(--text,#333) 16%,transparent);border-left:0;
-  box-shadow:10px 10px 30px -12px rgba(0,0,0,.35)}
+  box-shadow:none;transition:box-shadow .3s ease}
+.rmt-open .rmt-panel{box-shadow:10px 10px 30px -12px rgba(0,0,0,.35)}
 .rmt-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rmt-title{margin:0;font-size:16px;font-weight:800;line-height:1.2}
 .rmt-close{flex:none;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;
@@ -52,7 +53,7 @@ export function roadmapTabCss() {
 @media (prefers-reduced-motion:no-preference){
   .rmt-item{opacity:0;transform:translateX(-10px);transition:opacity .25s ease,transform .25s ease}
   .rmt-open .rmt-item{opacity:1;transform:none;transition-delay:calc(.12s + var(--i,0) * .03s)}}
-@media (prefers-reduced-motion:reduce){.rmt-slide,.rmt-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.rmt-slide,.rmt-chev,.rmt-panel{transition:none}}
 @media print{#roadmap-tab{display:none}}
 `;
 }

@@ -21,6 +21,7 @@ import { jumbotronHtml } from './components/jumbotron/jumbotronHtml.js';
 import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
 import { routeMode } from './router/routeMode.js';
+import { syncLandingGuide } from './router/syncLandingGuide.js';
 
 checkInactivityReset();
 initCopyCredit();
@@ -208,6 +209,7 @@ async function route() {
   }
 
   window.scrollTo(0, 0);
+  syncLandingGuide();
   renderNav(NAV_ACTIVE[page]);
 
   // page_view goes out after the page's init has set its own title (see sendPageView.js).

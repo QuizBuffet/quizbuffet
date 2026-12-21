@@ -74,7 +74,7 @@ export async function initStarredAll() {
       showPendingExplanation(wrongQ, pending.chosen, () => {
         clearWrongAnswer(key);
         loadNextQuestion(queue, start, key, name, backLink, 0);
-      }, pending.order);
+      }, pending.order, { why: true });
       mountStarButton(wrongQ, key);
       return;
     }

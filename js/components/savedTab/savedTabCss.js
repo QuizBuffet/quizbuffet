@@ -46,7 +46,8 @@ html.svt-on #roadmap-tab .rmt-panel{max-height:max(120px,calc(100dvh - 140px + 2
   max-height:max(120px,calc(100vh - 140px - 2 * var(--svt-dy,0px)));max-height:max(120px,calc(100dvh - 140px - 2 * var(--svt-dy,0px)));
   background:var(--bg,#fff);color:var(--text,#333);border-radius:0 16px 16px 0;
   border:1px solid color-mix(in srgb,var(--text,#333) 16%,transparent);border-left:0;
-  box-shadow:10px 10px 30px -12px rgba(0,0,0,.35)}
+  box-shadow:none;transition:box-shadow .3s ease}
+.svt-open .svt-panel{box-shadow:10px 10px 30px -12px rgba(0,0,0,.35)}
 .svt-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .svt-title{margin:0;font-size:16px;font-weight:800;line-height:1.2}
 .svt-close{flex:none;width:44px;height:44px;margin:-6px -6px -6px 0;display:grid;place-items:center;padding:0;border:0;
@@ -74,7 +75,7 @@ html.svt-on #roadmap-tab .rmt-panel{max-height:max(120px,calc(100dvh - 140px + 2
 #saved-tab a.svt-star-btn:hover{background:var(--subtle,#f5f5f5)}
 #saved-tab a.svt-star-name:hover{text-decoration:underline}
 .svt-star-name:focus-visible,.svt-star-btn:focus-visible{outline:2px solid var(--accent,#2e9b4a);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.svt-slide,.svt-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.svt-slide,.svt-chev,.svt-panel{transition:none}}
 @media print{#saved-tab{display:none}}
 `;
 }

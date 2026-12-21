@@ -835,7 +835,6 @@ a:active, button:active { opacity: 0.75; }
 
 /* H3 — Cyan tube (secondary) */
 [data-color="neon"] h3,
-[data-color="neon"] .cert-learn-name,
 [data-color="neon"] .featured-vendor {
   color: #ffffff !important;
   text-shadow:
@@ -863,7 +862,6 @@ a:active, button:active { opacity: 0.75; }
 
 /* Red tube — Coming Soon / weak-spot / wrong markers */
 [data-color="neon"] .cs-hero-tag,
-[data-color="neon"] .cert-weak-label,
 [data-color="neon"] .badge-hard,
 [data-color="neon"] .nav-stat-wrong {
   color: #ffd0d0 !important;
@@ -1815,29 +1813,6 @@ a:is(:hover, :active) { text-decoration: underline; }
   .cert-hero-stats { grid-template-columns: repeat(3, 1fr); gap: 12px; }
 }
 
-/* === Weak spots strip === */
-.cert-weak { margin: 0 0 clamp(20px, 3vw, 28px); }
-.cert-weak-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-.cert-weak-label {
-  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #9c1d1d;
-}
-.cert-weak-hint { font-size: 13px; color: var(--text-muted); }
-.cert-weak-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
-.cert-weak-card {
-  display: block; padding: 12px 14px;
-  border: 1px solid var(--border-sub); border-left: 4px solid #9c1d1d;
-  border-radius: 8px; background: var(--surface, rgba(156,29,29,0.03));
-  text-decoration: none !important; color: var(--text);
-  transition: background 0.15s, border-color 0.15s;
-}
-.cert-weak-card:hover { background: rgba(156,29,29,0.06); border-left-color: #7a1f1f; }
-.cert-weak-low  { border-left-color: #9c1d1d; }
-.cert-weak-mid  { border-left-color: #c47828; }
-.cert-weak-ok   { border-left-color: #5a8a4a; }
-.cert-weak-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-.cert-weak-meta { font-size: 13px; color: var(--text-muted); }
-.cert-weak-meta strong { color: var(--text); }
-
 /* === Dashboard domain cards === */
 .dcard {
   display: flex; flex-direction: column; gap: 10px;
@@ -1946,19 +1921,6 @@ a:is(:hover, :active) { text-decoration: underline; }
   border-top: 1px dashed var(--border-sub);
   text-align: center;
 }
-
-/* === What you'll learn === */
-.cert-learn { margin: clamp(28px, 4vw, 40px) 0; }
-.cert-learn-lead { font-size: clamp(15px, 2.2vw, 16px); line-height: 1.6; color: var(--text-mid, #555); margin: 0 0 18px; max-width: 70ch; }
-.cert-learn-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.cert-learn-item { padding: 14px 16px; border: 1px solid var(--border-sub); border-radius: 8px; background: var(--surface, #fafafa); }
-.cert-learn-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
-.cert-learn-num { font-weight: 700; font-size: 13px; color: #c47828; background: rgba(196,120,40,0.12); padding: 2px 8px; border-radius: 4px; }
-.cert-learn-name { font-size: 17px; font-weight: 600; margin: 0; flex: 1; }
-.cert-learn-weight { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
-.cert-learn-desc { font-size: 14px; line-height: 1.55; color: var(--text-mid, #555); margin: 0; }
-.cert-learn-desc a { font-weight: 600; color: #c47828; text-decoration: none !important; }
-.cert-learn-desc a:hover { color: #a85e1b; }
 
 /* === FAQ === */
 .cert-faq { margin: clamp(28px, 4vw, 40px) 0; }

@@ -8,6 +8,6 @@ export function showRun(ctx, note = '') {
   const { run } = ctx;
   if (run.status === 'intro') renderSdIntro(ctx);
   else if (run.status === 'over') renderSdOver(ctx);
-  else if (run.pending) renderSdMiss(ctx);
+  else if (run.pending) renderSdMiss(ctx, note);
   else renderSdQuestion(ctx, note);
 }

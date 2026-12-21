@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=74e3d534" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=74e3d534"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7cd7962a" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7cd7962a"></noscript>
   <style>
     #app{min-height:100vh}#app:empty{min-height:0}
     #nav{min-height:97px}
@@ -639,7 +639,7 @@
       
       <h2 id="sample-questions">ITS Java Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/50" data-key="2">
+      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/50" data-key="2" data-kw="sequential loops">
         <p class="seo-cq-dom"><a href="/its-java/java-fundamentals/">1.0 Java Fundamentals</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Two loops in one method each start with `for (int i = 0; ...)`. Does it compile?</p>
         
@@ -649,7 +649,7 @@
           <p>Each loop has its own i.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/14" data-key="2">
+      <div class="seo-cq" data-qb-q="its-java/java-fundamentals/14" data-key="2" data-kw="args loop">
         <p class="seo-cq-dom"><a href="/its-java/java-fundamentals/">1.0 Java Fundamentals</a></p>
         <p class="seo-cq-text"><strong>2.</strong> `java T hi there` runs `for (String s : args) System.out.print(s.length());`. What is printed?</p>
         
@@ -659,7 +659,7 @@
           <p>hi has 2 characters and there has 5, printed with no separator.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/135" data-key="0">
+      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/135" data-key="0" data-kw="char sum then string">
         <p class="seo-cq-dom"><a href="/its-java/data-types-variables-expressions/">2.0 Data Types, Variables, and Expressions</a></p>
         <p class="seo-cq-text"><strong>3.</strong> What does `System.out.println(&#39;a&#39; + &#39;b&#39; + &quot;&quot; + &#39;a&#39; + &#39;b&#39;);` print?</p>
         
@@ -669,7 +669,7 @@
           <p>The first two chars add as ints (97 + 98); then the String forces joining.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/156" data-key="2">
+      <div class="seo-cq" data-qb-q="its-java/data-types-variables-expressions/156" data-key="2" data-kw="add at index">
         <p class="seo-cq-dom"><a href="/its-java/data-types-variables-expressions/">2.0 Data Types, Variables, and Expressions</a></p>
         <p class="seo-cq-text"><strong>4.</strong> What does `l.add(&quot;a&quot;); l.add(&quot;c&quot;); l.add(1, &quot;b&quot;); System.out.println(l);` print for an empty ArrayList l?</p>
         
@@ -679,7 +679,7 @@
           <p>add(1, b) inserts at index 1 and shifts c right.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/flow-control/260" data-key="1">
+      <div class="seo-cq" data-qb-q="its-java/flow-control/260" data-key="1" data-kw="counter branches">
         <p class="seo-cq-dom"><a href="/its-java/flow-control/">3.0 Flow Control Implementation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> What does `int x = 0; if (x == 0) x++; if (x == 1) x += 10; System.out.println(x);` print?</p>
         
@@ -689,7 +689,7 @@
           <p>The two ifs are separate, so both run in turn.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/425" data-key="2">
+      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/425" data-key="2" data-kw="null chain">
         <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Given `class Address { String city; }` and `class Person { Address home; }`, what happens with `new Person().home.city = &quot;Rome&quot;;`?</p>
         
@@ -699,7 +699,7 @@
           <p>home is null, so .city has no object.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/394" data-key="0">
+      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/394" data-key="0" data-kw="Integer to Object">
         <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Given `static void m(int x) { System.out.print(&quot;int&quot;); }` and `static void m(Object x) { System.out.print(&quot;Object&quot;); }`, what does `m(Integer.valueOf(5));` print?</p>
         
@@ -709,7 +709,7 @@
           <p>Integer is an Object, a match found before unboxing is tried.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/compilation-and-debugging/461" data-key="3">
+      <div class="seo-cq" data-qb-q="its-java/compilation-and-debugging/461" data-key="3" data-kw="public class file">
         <p class="seo-cq-dom"><a href="/its-java/compilation-and-debugging/">5.0 Code Compilation and Debugging</a></p>
         <p class="seo-cq-text"><strong>8.</strong> javac reports `class Invoice is public, should be declared in a file named Invoice.java`. What is the fix?</p>
         

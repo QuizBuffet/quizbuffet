@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=74e3d534" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=74e3d534"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7cd7962a" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7cd7962a"></noscript>
   <style>
     #app{min-height:100vh}#app:empty{min-height:0}
     #nav{min-height:97px}
@@ -662,7 +662,7 @@
       <p class="cert-book"><a href="/aws-developer-associate/how-to-book/">How to book the AWS Developer Associate exam: where to register, cost, ID and retakes</a></p>
       <h2 id="sample-questions">DVA-C02 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/126" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/126" data-key="1" data-kw="Query and scan operations">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/development-with-aws-services/">1.0 Development with AWS Services</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A DynamoDB table has a partition key of customerId. The application needs all orders for one customer. Which operation should it use?</p>
         
@@ -672,7 +672,7 @@
           <p>Query uses the partition key to retrieve matching items efficiently without reading the entire table. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/53" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/development-with-aws-services/53" data-key="0" data-kw="AWS service APIs and SDKs">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/development-with-aws-services/">1.0 Development with AWS Services</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A Go application must handle AWS API errors differently for validation errors and throttling errors. What should the code inspect?</p>
         
@@ -682,7 +682,7 @@
           <p>SDK error metadata exposes service error codes so the application can branch between retryable throttles and nonretryable validation errors. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/security/284" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/security/284" data-key="3" data-kw="Application-level data masking">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/security/">2.0 Security</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A multi-step workflow enriches data with PII and then sends it to a downstream event bus. What should be applied before publish if consumers do not need PII?</p>
         
@@ -692,7 +692,7 @@
           <p>Event consumers receive the published payload, so unnecessary PII should be removed or masked before fanout. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/security/218" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/security/218" data-key="1" data-kw="Encryption at rest and in transit">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/security/">2.0 Security</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A compliance requirement says data must be protected both while stored and while sent to users. What should the developer combine?</p>
         
@@ -702,7 +702,7 @@
           <p>Stored data and network traffic are different exposure points, so both at-rest encryption and TLS are needed. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/319" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/319" data-key="0" data-kw="Testing deployed code">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/deployment/">3.0 Deployment</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A deployment succeeds but the application cannot call DynamoDB. Which test is useful?</p>
         
@@ -712,7 +712,7 @@
           <p>A deployed integration test validates IAM permissions, table name configuration, and SDK behavior together. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/350" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/deployment/350" data-key="3" data-kw="Approved versions for integration testing">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/deployment/">3.0 Deployment</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A container integration environment should use the same image tested by CI. What should it reference?</p>
         
@@ -722,7 +722,7 @@
           <p>A digest or immutable tag ties the environment to the exact image produced by the build. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/425" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/425" data-key="2" data-kw="Custom metrics and EMF">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A developer wants a metric whenever a downstream payment call fails. Where should the metric be emitted?</p>
         
@@ -732,7 +732,7 @@
           <p>Emitting the metric at the point of detected failure ties the count to the actual application outcome. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/437" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-developer-associate/troubleshooting-and-optimization/437" data-key="2" data-kw="Service integration debugging">
         <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A Lambda function times out while calling an RDS database in a private subnet. What should be investigated?</p>
         

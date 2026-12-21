@@ -6871,12 +6871,12 @@ html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, htm
 #seo-static .sm-count { font-weight: 400; color: var(--text-mid); }
 
 /* ── Cert page layout (owner blueprint 2026-12-21, prefix cp-) ─────────────────────────────────
-   The SPA cert page (js/app.js SHELLS.cert, js/pages/certification/*): hero, three preview cards,
+   The SPA cert page (js/app.js SHELLS.cert, js/pages/certification/*): hero, 00 Ways to study,
    numbered sections (the number is a CSS counter, visual only), FAQ beside study resources.
    Theme tokens only. --cp-link is --link pulled 15% toward --text; --cp-soft is --text-mid pulled
    30% toward --text for small text on --subtle. Measured in all 16 variants, see CLAUDE.md. */
 .container.cp {
-  max-width: 1240px; counter-reset: cp;
+  max-width: 1240px; counter-reset: cp -1;
   --cp-link: color-mix(in srgb, var(--link) 85%, var(--text));
   --cp-soft: color-mix(in srgb, var(--text-mid) 70%, var(--text));
   --cp-r: 16px;
@@ -6890,11 +6890,6 @@ html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, htm
 .cp .cp-title { font-family: var(--cp-serif); font-weight: 600; font-size: clamp(27px, 3.6vw, 42px); line-height: 1.15; letter-spacing: -0.01em; color: var(--text); margin: 0; padding: 0; border: 0; text-transform: none; }
 .cp-note, .cp-note p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text-mid); }
 .cp-link { color: var(--cp-link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.cp-chip { flex: none; font-size: 14px; font-weight: 600; line-height: 1.4; padding: 6px 12px; border-radius: 999px; background: var(--subtle); color: var(--text); white-space: nowrap; }
-.cp-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--btn-bg); border-radius: 999px; background: var(--btn-bg); color: var(--btn-text, #fff); font-weight: 700; font-size: 16px; text-decoration: none; }
-.cp-btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); text-decoration: none; }
-.cp-btn.cp-btn-ghost { background: var(--bg); color: var(--cp-link); border-color: var(--cp-link); }
-.cp-btn.cp-btn-ghost:hover { background: var(--subtle); }
 
 /* Hero */
 .cp .cert-hero { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(24px, 4vw, 64px); padding: clamp(28px, 5vw, 60px) 0 0; margin: 0; border-bottom: 0; }
@@ -6932,41 +6927,6 @@ html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, htm
 .cp #offline-save .qb-off { margin: 18px 0 0; font-size: 16px; }
 .cp #offline-save .qb-off-lead { flex-basis: auto; color: var(--text); }
 .cp #offline-save .qb-off-btn { min-height: 44px; padding: 6px 20px; border-color: var(--cp-link); color: var(--cp-link); font-weight: 700; }
-
-/* Three preview cards */
-#cert-previews.cp-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: clamp(32px, 4vw, 56px) 0 0; }
-.cp-pv { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--cp-r); background: var(--bg); }
-.cp-pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cp .cp-pv-title { font-family: var(--cp-serif); font-size: clamp(23px, 2.3vw, 29px); font-weight: 600; line-height: 1.2; margin: 0; color: var(--text); }
-.cp-pv-lead { margin: 0; color: var(--text-mid); }
-.cp-pv-go { align-self: flex-start; margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; }
-.cp-flip { display: block; width: 100%; height: 200px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; perspective: 900px; border-radius: 14px; }
-.cp-flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.5s ease; }
-.cp-flip[aria-pressed="true"] .cp-flip-in { transform: rotateY(180deg); }
-.cp-flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
-.cp-flip-front { background: var(--subtle); color: var(--text); }
-.cp-flip-back { background: var(--text); color: var(--bg); transform: rotateY(180deg); }
-.cp-flip-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-soft); }
-.cp-flip-back .cp-flip-kick { color: color-mix(in srgb, var(--bg) 80%, var(--text)); }
-.cp-flip-q { font-size: 16px; line-height: 1.45; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-.cp-flip-cue { margin-top: auto; font-size: 14px; color: var(--cp-soft); }
-.cp-flip-grades { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; font-size: 14px; font-weight: 700; }
-.cp-flip-grades span { padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 16%, var(--text)); color: var(--bg); }
-.cp-flip-grades .cp-flip-good { background: var(--btn-bg); color: var(--btn-text, #fff); }
-.cp-flip:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.cp-pv-box { padding: 18px 20px; border-radius: 14px; background: var(--subtle); }
-.cp-pv-kick { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cp-soft); }
-.cp-pv-steps { margin: 0; padding-left: 20px; color: var(--text); font-size: 15px; line-height: 1.5; }
-.cp-pv-steps li + li { margin-top: 6px; }
-.cp-pv-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-.cp-sc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.cp-sc-tile { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 14px; border: 1px solid transparent; border-radius: 12px; background: var(--subtle); color: var(--text); text-decoration: none; }
-a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
-.cp-sc-name { font-weight: 700; font-size: 15px; line-height: 1.3; }
-.cp-sc-line { font-size: 14px; line-height: 1.4; color: var(--cp-soft); }
-.cp-sc-locked { background: var(--bg); border: 1px dashed var(--border-mid); }
-.cp-sc-locked .cp-sc-line { color: var(--text-mid); }
-@media (prefers-reduced-motion: reduce) { .cp-flip-in { transition: none; } }
 
 /* 01 About + Exam format box */
 .cp-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 28px clamp(28px, 5vw, 64px); align-items: start; }
@@ -7090,16 +7050,11 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
 .cp .cert-related-tag { font-size: 15px; color: var(--text-mid); }
 .cert-related-go { margin-top: auto; padding-top: 4px; font-weight: 700; color: var(--cp-link); }
 .cp #cert-embed { margin-top: 28px; scroll-margin-top: 80px; }
-[data-color="neon"] .cp :is(.dcard, .cert-related-card, .cp-sc-tile, .cp-links a, .affiliate-link):hover { color: var(--text) !important; text-shadow: none; }
-[data-color="neon"] .cp :is(.cp-btn, .cert-hero-cta):hover { color: var(--btn-text, #fff) !important; text-shadow: none; }
+[data-color="neon"] .cp :is(.dcard, .cert-related-card, .cp-links a, .affiliate-link):hover { color: var(--text) !important; text-shadow: none; }
+[data-color="neon"] .cp .cert-hero-cta:hover { color: var(--btn-text, #fff) !important; text-shadow: none; }
 
 /* Cert page, narrower screens */
 @media (max-width: 1100px) { .cp #domain-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 1000px) {
-  #cert-previews.cp-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cp-pv-sc { grid-column: 1 / -1; }
-  .cp-pv-sc .cp-sc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 900px) {
   .cp-about, .cp-faq-row { grid-template-columns: minmax(0, 1fr); }
   .cp .salary-panel { grid-template-columns: minmax(0, 1fr); }
@@ -7112,11 +7067,9 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
   html .cp #mode-entry, html .cp #offline-save { padding-inline: 0; }
   .cp .cert-hero { grid-template-columns: minmax(0, 1fr); }
   .cp .cert-hero-ring { display: none; }
-  .cp-pv, .cp .dcard, .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam { padding: 18px; }
+  .cp .dcard, .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam { padding: 18px; }
 }
 @media (max-width: 640px) {
-  #cert-previews.cp-previews { grid-template-columns: minmax(0, 1fr); }
-  .cp-pv-sc .cp-sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #cert-samples .cp-cq-on .seo-cq-choices, .cp-match .acr-defs { grid-template-columns: minmax(0, 1fr); }
   .cp .cert-hero-stats { gap: 12px 24px; }
   .cp .cert-stat-label { font-size: 14px; }
@@ -7127,8 +7080,8 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
 /* Cert page colours (owner 2026-12-21, palette from the owner's illustration): white cards (or a
    soft tint of their hue) with a coloured accent (top border or left stripe, icon badge, small caps
    label, numbers), never big solid blocks. Solid fills only for small things (badges, chips, bars,
-   the ring, the main CTA). Indigo is the brand (progress card, links, exam box); Flashcards butter,
-   Make it social teal, Supercharge periwinkle, Daily Challenge tangerine; domain cards cycle indigo,
+   the ring, the main CTA). Indigo is the brand (progress card, links, exam box); Flashcards butter
+   and Make it social teal (hero mode pills), Daily Challenge tangerine; domain cards cycle indigo,
    teal, tangerine, periwinkle; related cards tangerine, teal, periwinkle. Text on a tint is --text;
    coloured text uses the hue's text tone (--c-<hue>). Hero: the big stacked H1 on the left, a
    progress card and the Daily Challenge card on the right. */
@@ -7174,41 +7127,6 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
 .cp-daily-go { flex: none; margin-left: auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c-tang-fill); color: var(--c-tang-on); font-size: 20px; font-weight: 700; }
 [data-color="neon"] .cp a.cp-daily:hover, [data-color="neon"] .cp .cp-next:hover { color: var(--text) !important; text-shadow: none; }
 
-/* Preview cards: a soft tint of their hue, a coloured top border, white insets. The flashcard
-   grows to fill its card, so "Open the deck" sits right under it with no empty band. */
-.cp-pv { --pv: var(--c-butter); --pv-fill: var(--c-butter-fill); --pv-on: var(--c-butter-on); --pv-soft: var(--c-butter-soft); border: 1px solid color-mix(in srgb, var(--pv-fill) 45%, var(--bg)); border-top: 5px solid var(--pv-fill); background: var(--pv-soft); color: var(--text); }
-.cp-pv-social { --pv: var(--c-teal); --pv-fill: var(--c-teal-fill); --pv-on: var(--c-teal-on); --pv-soft: var(--c-teal-soft); }
-.cp-pv-sc { --pv: var(--c-peri); --pv-fill: var(--c-peri-fill); --pv-on: var(--c-peri-on); --pv-soft: var(--c-peri-soft); }
-.cp-pv-flash .cp-flip { flex: 1 1 auto; height: auto; min-height: 200px; }
-.cp-pv-social .cp-pv-box { flex: 1 1 auto; }
-.cp .cp-pv .cp-pv-title { color: var(--text); display: flex; align-items: center; gap: 8px; }
-.cp-pv-bolt { color: var(--c-peri); flex: none; }
-.cp-pv .cp-chip { background: var(--pv-fill); color: var(--pv-on); }
-.cp-flip-face { border: 1px solid var(--border); box-shadow: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent); }
-.cp-flip-front { background: var(--c-card); color: var(--text); }
-.cp-flip-front .cp-flip-kick { color: var(--pv); }
-.cp-flip-front .cp-flip-cue { color: var(--text-mid); }
-.cp-flip-back { background: var(--c-card); color: var(--text); border-top: 3px solid var(--c-teal-fill); }
-.cp-flip-back .cp-flip-kick { color: var(--c-teal); }
-.cp-flip-grades span { background: var(--subtle); color: var(--text); }
-.cp-flip-grades .cp-flip-good { background: var(--c-teal-fill); color: var(--c-teal-on); }
-.cp-flip:focus-visible { outline-color: var(--text); }
-.cp-btn.cp-btn-ink, .cp-btn.cp-btn-line { background: var(--c-card); border-color: var(--pv-fill); color: var(--text); }
-.cp-btn.cp-btn-ink { width: 100%; }
-.cp-btn.cp-btn-ink:hover, .cp-btn.cp-btn-line:hover { border-color: var(--text); }
-.cp-btn.cp-btn-paper { background: var(--pv-fill); border-color: var(--pv-fill); color: var(--pv-on); }
-.cp-btn.cp-btn-paper:hover { border-color: var(--text); }
-.cp-pv-box { background: var(--c-card); border: 1px solid var(--border); }
-.cp-pv .cp-pv-kick { color: var(--pv); }
-.cp-pv-steps { color: var(--text); }
-.cp-pv-sc .cp-sc-tile { background: var(--c-card); border-color: var(--border); color: var(--text); }
-.cp-pv-sc .cp-sc-line { color: var(--text-mid); }
-.cp-pv-sc a.cp-sc-tile:hover { border-color: var(--c-peri-fill); }
-.cp-pv-sc .cp-sc-locked { background: transparent; border: 1px dashed color-mix(in srgb, var(--c-peri-fill) 80%, var(--bg)); color: var(--text); }
-.cp-pv-sc .cp-sc-locked .cp-sc-line { color: var(--text-mid); }
-[data-color="neon"] .cp .cp-pv a:hover { text-shadow: none; color: var(--text) !important; }
-[data-color="neon"] .cp .cp-pv a.cp-btn-paper:hover { color: var(--pv-on) !important; }
-
 /* Exam format box: indigo tint, indigo labels */
 .cp-exam { background: var(--c-indigo-soft); color: var(--text); border: 1px solid color-mix(in srgb, var(--c-peri-fill) 45%, var(--bg)); border-top: 5px solid var(--c-indigo-fill); }
 .cp .cp-exam-kicker { color: var(--c-indigo); }
@@ -7252,12 +7170,10 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
 @media (max-width: 760px) { .cp-prog, .cp-daily { padding: 18px; } .cp-prog .cert-ring { width: 88px; height: 88px; } .cp-daily-ico { width: 48px; height: 48px; } .cp-daily-title { font-size: 21px; } }
 .cp #domains-label { color: var(--text); }
 @media (max-width: 520px) { .cp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.cp-btn { gap: 8px; }
 @media (max-width: 520px) { .cp-daily-ico { display: none; } .cp-daily { gap: 14px; } }
 /* Neon is dark in both modes: the dark tones of the palette, and its forced white h3 glow kept off
    the preview card titles. */
 [data-color="neon"] { --c-indigo: #b4c6f4; --c-indigo-fill: #8fa8e8; --c-indigo-on: #14213f; --c-indigo-soft: color-mix(in srgb, #5b7fc9 20%, var(--bg)); --c-peri: #b9c8f5; --c-peri-fill: #9fb4ec; --c-peri-on: #14213f; --c-peri-soft: color-mix(in srgb, #7f9be0 18%, var(--bg)); --c-teal: #8ad6c8; --c-teal-fill: #5bb6a7; --c-teal-on: #14213f; --c-teal-soft: color-mix(in srgb, #3f9a8c 20%, var(--bg)); --c-butter: #f1dc72; --c-butter-fill: #f1dc72; --c-butter-on: #14213f; --c-butter-soft: color-mix(in srgb, #f1dc72 12%, var(--bg)); --c-tang: #ffb08a; --c-tang-fill: #f58a52; --c-tang-on: #14213f; --c-tang-soft: color-mix(in srgb, #f07a3c 16%, var(--bg)); --c-blush-soft: color-mix(in srgb, #f2aaa2 14%, var(--bg)); }
-[data-color="neon"] .cp .cp-pv .cp-pv-title { color: var(--text) !important; text-shadow: none; animation: none; }
 .cp .cert-header-price-other { color: color-mix(in srgb, var(--text-mid) 70%, var(--text)); }
 
 /* Runway spacing pass (owner 2026-12-21: use the space, line things up). */
@@ -7299,11 +7215,173 @@ a.cp-sc-tile:hover { border-color: var(--border-mid); text-decoration: none; }
 .cp #domain-list { gap: 14px; }
 @media (max-width: 520px) { .cp .dcard { padding: 14px 16px; gap: 8px; } }
 /* The other cards: a little less padding than the first pass. */
-.cp-pv { padding: 20px; gap: 14px; }
-.cp-pv-flash .cp-flip { min-height: 180px; }
 .cp-cq-card { padding: clamp(16px, 2.2vw, 24px); }
 .cp .cert-related-card { padding: 16px 18px; gap: 6px; }
 .cp-exam { padding: 20px 22px; }
 .cp-prog { padding: 20px; }
 .cp .salary-panel { padding: clamp(18px, 2.4vw, 26px); }
-@media (max-width: 760px) { .cp-pv, .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam, .cp-prog { padding: 16px; } }
+@media (max-width: 760px) { .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam, .cp-prog { padding: 16px; } }
+
+/* ── 00 Ways to study (owner design 2026-12-21, prefix ws-; js/pages/certification/renderCertWays.js
+   and ways/*). The head and the Supercharge head use theme tokens. The cards are FIXED COLOURS, a
+   documented exception like the games they open (same look in every theme, light and dark):
+   Flashcards and Make it social on the navy card table (cream cards, periwinkle backs, yellow pill,
+   tangerine and green calls to action with navy ink), Word Scramble in letterpress oatmeal,
+   Sudden Death royal blue with a checkered strip and gold number, Daily Challenge dark tomato,
+   Listen mint with a green play button, Teacher quiz cream, Embed white with a dark code box.
+   Every height is fixed, so the redraw when the count or the sample arrives moves nothing. Motion
+   (fan spread, tile lift, card flip) only with prefers-reduced-motion: no-preference. Child text
+   carries its own colour (--wt, --wt2) because neon forces white on a:hover. */
+#cert-ways.cp-sec { margin-top: clamp(32px, 4vw, 56px); }
+#ways .cp-num { color: var(--c-tang); }
+.ws-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.ws-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 330px; box-sizing: border-box; padding: 24px 26px; border-radius: 20px; color: #fff; color-scheme: dark; overflow: hidden; background: radial-gradient(60% 70% at 8% 0%, rgba(98, 132, 205, 0.4), transparent 70%), radial-gradient(55% 60% at 100% 100%, rgba(190, 168, 90, 0.24), transparent 70%), linear-gradient(170deg, #23396b, #14224a 80%); box-shadow: 0 14px 30px rgba(20, 34, 74, 0.16); }
+.ws-social { background: radial-gradient(60% 70% at 8% 0%, rgba(98, 132, 205, 0.34), transparent 70%), radial-gradient(55% 60% at 100% 100%, rgba(84, 160, 190, 0.24), transparent 70%), linear-gradient(170deg, #23396b, #14224a 80%); }
+.ws-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px; }
+.cp .ws-h { margin: 0; padding: 0; border: 0; font-family: var(--cp-serif); font-size: clamp(25px, 2.6vw, 32px); font-weight: 600; line-height: 1.15; color: #fff; }
+.ws-pill { flex: none; padding: 5px 13px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+.ws-pill-yel { background: #f2d55c; color: #1c2947; }
+.ws-pill-dark { background: #121f3e; color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+.ws-card-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; margin-top: auto; }
+.ws-line { flex: 1 1 190px; margin: 0; max-width: 320px; font-size: 15px; line-height: 1.45; color: #dfe6f5; }
+#cert-ways .ws-join { color: #f2d55c; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+#cert-ways .ws-cta { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 800; line-height: 1.2; color: #1c2947; text-decoration: none; box-shadow: 0 4px 0 rgba(8, 16, 40, 0.55); }
+#cert-ways .ws-cta-or { background: #f3a265; }
+#cert-ways .ws-cta-or:hover { background: #f6b17c; }
+#cert-ways .ws-cta-green { background: #a8d65a; }
+#cert-ways .ws-cta-green:hover { background: #b8df76; }
+#cert-ways :is(.ws-cta, .ws-tile, .ws-join, .ws-flip):focus-visible { outline: 3px solid #f2d55c; outline-offset: 3px; }
+#cert-ways .ws-tile:focus-visible { outline-color: var(--text); }
+/* the fan: two periwinkle backs and the sample card in front */
+.ws-fan { position: relative; flex: 1 1 auto; min-height: 172px; }
+.ws-fc { position: absolute; left: 50%; top: 50%; width: 112px; height: 154px; box-sizing: border-box; margin: -77px 0 0 -56px; border: 5px solid #fbf6ea; border-radius: 12px; background: radial-gradient(circle, #ecd56e 18%, transparent 24%) 0 0 / 10px 10px, #6d86d6; box-shadow: 0 6px 14px rgba(4, 10, 30, 0.35); }
+.ws-fc-1 { transform: translate(66px, 6px) rotate(12deg); }
+.ws-fc-2 { transform: translate(30px, -2px) rotate(5deg); }
+.ws-fc-3 { transform: translate(-16px, 0) rotate(-6deg); }
+.ws-fc.ws-flip { padding: 0; border: 0; background: none; color: #1c2947; font: inherit; cursor: pointer; perspective: 700px; }
+.ws-flip-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.ws-flip[aria-pressed="true"] .ws-flip-in { transform: rotateY(180deg); }
+.ws-face { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; padding: 31px 8px 9px; border-radius: 12px; text-align: center; overflow: hidden; background: linear-gradient(rgba(28, 41, 71, 0.05) 1px, transparent 1px) 0 0 / 6px 6px, linear-gradient(90deg, rgba(28, 41, 71, 0.05) 1px, transparent 1px) 0 0 / 6px 6px, #fbf6ea; box-shadow: inset 0 0 0 4px #fbf6ea, inset 0 0 0 5px #ddd1b6; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ws-face-b { transform: rotateY(180deg); justify-content: flex-start; gap: 6px; padding-top: 14px; }
+.ws-fc-dom { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #2b7347; }
+.ws-fc-term { max-width: 100%; font-family: var(--cp-serif); font-size: 22px; font-weight: 600; line-height: 1.1; color: #1c2947; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-fc-tap { font-size: 10px; font-weight: 700; line-height: 1.2; color: #565b68; }
+.ws-fc-ans { font-size: 12px; line-height: 1.35; font-weight: 600; color: #1c2947; display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-idx { position: absolute; top: 8px; left: 10px; display: flex; flex-direction: column; align-items: center; font-family: var(--cp-serif); font-size: 12px; font-weight: 700; line-height: 1; color: #1c2947; }
+.ws-idx i { width: 5px; height: 5px; margin-top: 4px; background: #d8642a; transform: rotate(45deg); }
+/* Make it social: the room ticket and the answer tiles */
+.ws-room { flex: 1 1 auto; min-height: 160px; display: grid; grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr)); gap: 10px; padding: 4px 0; }
+.ws-ticket { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 0; padding: 12px; border-radius: 12px; background: #fbf6ea; box-shadow: inset 0 0 0 4px #fbf6ea, inset 0 0 0 5px #ddd1b6, 0 6px 14px rgba(4, 10, 30, 0.3); }
+.ws-ticket-k { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; overflow-wrap: anywhere; line-height: 1.3; text-transform: uppercase; color: #3d55a6; }
+.ws-slots { display: flex; gap: 4px; }
+.ws-slots i { flex: 1 1 0; max-width: 22px; height: 28px; border: 1.5px dashed #6b7183; border-radius: 4px; }
+.ws-st { position: relative; min-width: 0; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.55); box-shadow: 0 6px 14px rgba(4, 10, 30, 0.25); }
+.ws-st i { position: absolute; top: 8px; left: 8px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1c2947; color: #fff; font-family: var(--cp-serif); font-size: 14px; font-style: normal; font-weight: 700; }
+.ws-st-0 { background: #93c3ea; }
+.ws-st-1 { background: #a8d65a; }
+.ws-st-2 { background: #f0dc4e; }
+.ws-st-3 { background: #f2891f; }
+/* Supercharge head and tiles */
+.ws-sc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 40px 0 18px; }
+.ws-bolt { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f2b233; color: #2a2724; }
+.cp .ws-sc-title { margin: 0; padding: 0; border: 0; font-family: var(--cp-serif); font-size: clamp(24px, 2.6vw, 30px); font-weight: 600; line-height: 1.2; color: var(--text); }
+.ws-sc-note { margin: 0; font-size: 15px; color: var(--text-mid); }
+.ws-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ws-tile { --wt: #2a2724; --wt2: #5e554c; position: relative; display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 216px; box-sizing: border-box; padding: 18px 20px; border: 1px solid transparent; border-radius: 18px; overflow: hidden; color: var(--wt); text-decoration: none; color-scheme: light; }
+a.ws-tile:hover { text-decoration: none; }
+.ws-art { position: relative; display: flex; flex: 1 1 auto; min-height: 96px; margin-bottom: 8px; }
+.ws-name { font-size: 17px; font-weight: 800; line-height: 1.3; color: var(--wt); }
+.ws-tline { font-size: 14px; line-height: 1.4; color: var(--wt2); }
+.ws-lock { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: #121f3e; color: #fff; font-size: 12px; font-weight: 800; line-height: 1.3; }
+.ws-locked .ws-art { opacity: 0.4; }
+.ws-locked .ws-sd-num { display: none; }
+/* Word Scramble: letterpress blocks and the denim rack */
+.ws-t-word-scramble { background: linear-gradient(160deg, #f4eee2, #e8d8b6); border-color: #e2d6bd; }
+.ws-art-scr { flex-direction: column; gap: 12px; }
+.ws-blks { display: flex; gap: 8px; }
+.ws-blk { display: grid; place-items: center; width: 38px; height: 40px; border-radius: 7px; font-family: var(--cp-serif); font-size: 21px; font-style: normal; font-weight: 700; color: #2a2724; background: #fffbf1; box-shadow: inset 0 -4px 0 rgba(42, 39, 36, 0.14), 0 3px 0 #b8a98b; }
+.ws-blk-0 { transform: rotate(-3deg); }
+.ws-blk-1 { background: #f2b233; box-shadow: inset 0 -4px 0 rgba(42, 39, 36, 0.14), 0 3px 0 #c98a10; transform: rotate(2deg); }
+.ws-blk-2 { transform: rotate(-1deg); }
+.ws-blk-3 { background: #3f5a8a; color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 3px 0 #22355a; transform: rotate(3deg); }
+.ws-blk:nth-child(5) { background: #c84e22; color: #fff; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 3px 0 #9e3812; transform: rotate(-2deg); }
+.ws-rack { display: flex; justify-content: center; gap: 6px; padding: 9px 12px; border-radius: 9px; background: linear-gradient(#3f5a8a, #2e4470); box-shadow: inset 0 -4px 0 #22355a; }
+.ws-rack i { width: 18px; height: 20px; border-radius: 4px; background: #22355a; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.4); }
+/* Sudden Death: royal-blue scoreboard */
+.ws-t-sudden-death { --wt: #f7efdd; --wt2: #dbe2f1; color-scheme: dark; background: linear-gradient(180deg, #2c4a9c, #1d2f69); }
+.ws-t-sudden-death::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: repeating-conic-gradient(#0f1a3d 0 25%, #f7efdd 0 50%) 0 0 / 8px 8px; }
+.ws-art-sd { justify-content: space-between; align-items: flex-start; padding-top: 6px; }
+.ws-hearts { display: flex; gap: 3px; }
+.ws-hearts i svg { display: block; fill: none; stroke: #ff8a6b; stroke-width: 2; }
+.ws-hearts i.on svg { fill: #e5484d; stroke: #e5484d; }
+.ws-sd-num { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.ws-sd-num b { font-family: var(--cp-serif); font-size: 60px; font-weight: 700; line-height: 0.95; color: #fad06a; }
+.ws-sd-num small { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #dbe2f1; }
+/* Daily Challenge: dark tomato with today's dots */
+.ws-t-daily { --wt: #fff; --wt2: #fff; color-scheme: dark; background: linear-gradient(160deg, #c84e22, #ad3e17); }
+.ws-art-daily { justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ws-dots { flex: none; display: grid; grid-template-columns: repeat(5, 18px); gap: 6px; }
+.ws-dots i { width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; background: rgba(255, 255, 255, 0.3); }
+.ws-dots i.r { background: #fff; }
+.ws-dots i.m { background: transparent; border: 2.5px solid #fff; }
+.ws-daily-big { display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
+.ws-daily-big b { font-family: var(--cp-serif); font-size: 36px; font-weight: 700; line-height: 1; color: #fff; }
+.ws-daily-big small { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
+/* Listen: mint, a green play button and a waveform */
+.ws-t-listen { --wt: #1d2a22; --wt2: #44524a; background: #eef6ee; border-color: #cfe3d2; }
+.ws-art-listen { align-items: center; gap: 14px; padding-bottom: 8px; }
+.ws-play { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #1f7a45; color: #fff; }
+.ws-wave { display: flex; align-items: center; gap: 4px; min-width: 0; overflow: hidden; }
+.ws-wave i { flex: none; width: 4px; border-radius: 3px; background: #1f7a45; }
+.ws-wave i.d { background: #8cc79c; }
+/* Teacher quiz: cream, plain seats, a neutral title */
+.ws-t-teacher { background: #faf1d9; border-color: #efe0b5; }
+.ws-art-teach { justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ws-seats { flex: none; display: grid; grid-template-columns: repeat(4, 30px); gap: 7px; }
+.ws-seats i { width: 30px; height: 30px; box-sizing: border-box; border-radius: 7px; background: #fff; border: 1.5px solid #d9cba5; }
+.ws-seats i.y { background: #f2b233; border-color: #c98a10; }
+.ws-seats i.k { background: #2a2724; border-color: #2a2724; }
+.ws-teach-big { display: flex; flex-direction: column; align-items: flex-end; text-align: right; min-width: 0; }
+.ws-teach-big b { font-family: var(--cp-serif); font-size: 28px; font-weight: 700; line-height: 1.05; color: #2a2724; }
+.ws-teach-big small { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #6b4f0e; }
+/* Embed: white with a dark code box */
+.ws-t-embed { background: #fff; border-color: #e4e2d8; }
+.ws-art-embed { align-items: flex-start; }
+.ws-code { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; box-sizing: border-box; padding: 10px 14px 12px; border-radius: 10px; background: #23221f; }
+.ws-code-dots { display: flex; gap: 5px; margin-bottom: 6px; }
+.ws-code-dots i { width: 9px; height: 9px; border-radius: 50%; background: #e5484d; }
+.ws-code-dots i:nth-child(2) { background: #f2b233; }
+.ws-code-dots i:nth-child(3) { background: #2fae5a; }
+.ws-code code { display: block; overflow: hidden; text-overflow: ellipsis; white-space: pre; padding: 0; background: none; font: 500 12px/1.45 ui-monospace, Menlo, Consolas, monospace; color: #f2d55c; }
+/* motion */
+@media (prefers-reduced-motion: no-preference) {
+  .ws-fc { transition: transform 0.3s ease; }
+  .ws-flip-in { transition: transform 0.5s ease; }
+  .ws-flash:hover .ws-fc-1 { transform: translate(76px, 8px) rotate(16deg); }
+  .ws-flash:hover .ws-fc-2 { transform: translate(36px, -2px) rotate(7deg); }
+  a.ws-tile { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  a.ws-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(20, 34, 74, 0.16); }
+}
+/* neon: no white glow on these links, no glow on the titles */
+[data-color="neon"] #cert-ways a:hover { text-shadow: none; }
+[data-color="neon"] #cert-ways a.ws-tile:hover { color: var(--wt) !important; }
+[data-color="neon"] #cert-ways a.ws-cta:hover { color: #1c2947 !important; }
+[data-color="neon"] #cert-ways a.ws-join:hover { color: #f2d55c !important; }
+[data-color="neon"] .cp .ws-h { color: #fff !important; text-shadow: none; animation: none; }
+[data-color="neon"] .cp .ws-sc-title { color: var(--text) !important; text-shadow: none; animation: none; }
+@media (max-width: 1000px) { .ws-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .ws-big { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .ws-card { min-height: 0; padding: 20px; }
+  .ws-fan { min-height: 168px; }
+  .ws-room { min-height: 150px; }
+  .ws-room { grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .ws-st i { top: 6px; left: 50%; margin-left: -12px; width: 24px; height: 24px; font-size: 13px; }
+  #cert-ways .ws-cta { padding: 0 18px; }
+  .ws-sc-head { margin-top: 32px; }
+}
+@media (max-width: 640px) { .ws-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ws-tile { min-height: 196px; } .ws-daily-big b { font-size: 30px; } .ws-teach-big b { font-size: 24px; } .ws-sd-num b { font-size: 52px; } }
+@media (max-width: 400px) { .ws-line { font-size: 14px; } #cert-ways .ws-cta { font-size: 15px; padding: 0 14px; } }
+/* "Save this course" fills in after a fetch; on wide screens (one row) its room is kept while it
+   is empty, so the 00 Ways to study head under the hero does not jump at the fold. */
+@media (min-width: 1001px) { .cp .cert-hero-main #offline-save:empty { min-height: 60px; } }

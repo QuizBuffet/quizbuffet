@@ -1,5 +1,6 @@
-// One static sample question (.seo-cq, see certStatic.mjs) as plain text for the Flashcards
-// preview: its domain name, stem (without the "2." number) and right answer (without "B. ").
+// One static sample question (.seo-cq, see certStatic.mjs) as plain text for the Flashcards card
+// in Ways to study: its domain name, keyword (data-kw), stem (without the "2." number) and right
+// answer (without "B. ").
 // Read before stepSamples rewrites the choices, or after: both shapes are handled.
 export function sampleFromCq(q) {
   if (!q) return null;
@@ -10,5 +11,5 @@ export function sampleFromCq(q) {
   const opt = li?.querySelector('.cp-cq-txt')?.textContent ?? li?.textContent.replace(/^[A-D]\.\s*/, '');
   const dom = q.querySelector('.seo-cq-dom a')?.textContent.replace(/^[\d.]+\s+/, '') || '';
   const text = (stem?.textContent || '').trim();
-  return text && opt ? { dom, text, answer: opt.trim() } : null;
+  return text && opt ? { dom, kw: q.dataset.kw || '', text, answer: opt.trim() } : null;
 }

@@ -5,7 +5,7 @@ import { renderCertHeader } from './renderCertHeader.js';
 import { renderCertDomainList } from './renderCertDomainList.js';
 import { renderCertProgressSummary } from './renderCertProgressSummary.js';
 import { renderCertAbout } from './renderCertAbout.js';
-import { renderCertPreviews } from './renderCertPreviews.js';
+import { renderCertWays } from './renderCertWays.js';
 import { sampleFromCq } from './sampleFromCq.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
@@ -73,10 +73,10 @@ export async function init() {
     // Render immediately with placeholder, then update once all domains are fetched
     renderCertHeader(cert, null);
     // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples
-    // (synchronously on a direct landing), and the Flashcards preview shows the first of them.
+    // (synchronously on a direct landing), and the Flashcards card in Ways to study shows the first of them.
     const samplesReady = renderCertSamples(cert);
     let sample = sampleFromCq(document.querySelector('#cert-samples .seo-cq'));
-    renderCertPreviews(cert, null, sample);
+    renderCertWays(cert, null, sample);
     renderCertAbout(cert);
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
@@ -109,7 +109,7 @@ export async function init() {
     if (affiliatesEl) affiliatesEl.innerHTML = affiliateLinksHTML(certFull);
 
     renderCertHeader(certFull, totalQ, counts);
-    renderCertPreviews(certFull, totalQ, sample);
+    renderCertWays(certFull, totalQ, sample);
     renderCertAbout(certFull);
     renderCertFAQ(certFull, totalQ);
     import('../../components/embed/renderEmbedControl.js')

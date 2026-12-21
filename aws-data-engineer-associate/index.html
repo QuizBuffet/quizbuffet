@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=74e3d534" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=74e3d534"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7cd7962a" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7cd7962a"></noscript>
   <style>
     #app{min-height:100vh}#app:empty{min-height:0}
     #nav{min-height:97px}
@@ -646,7 +646,7 @@
       
       <h2 id="sample-questions">DEA-C01 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/134" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/134" data-key="1" data-kw="Lambda concurrency and performance">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-ingestion-and-transformation/">1.0 Data Ingestion and Transformation</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A Kinesis-triggered Lambda function needs higher throughput per shard. Which setting can help?</p>
         
@@ -656,7 +656,7 @@
           <p>Parallelization factor increases concurrent processing per shard while preserving ordering at the partition-key level where applicable. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/20" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-ingestion-and-transformation/20" data-key="3" data-kw="Data API consumption">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-ingestion-and-transformation/">1.0 Data Ingestion and Transformation</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A pipeline must consume an API without overwhelming the source service. Which design should be used?</p>
         
@@ -666,7 +666,7 @@
           <p>Client-side throttling controls request volume so the pipeline honors source API limits and avoids repeated failures. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/181" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/181" data-key="2" data-kw="Storage service use cases">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A PostgreSQL application stores embeddings and needs approximate nearest neighbor search with HNSW. Which AWS database option fits?</p>
         
@@ -676,7 +676,7 @@
           <p>Aurora PostgreSQL can support vector search patterns with appropriate extensions and HNSW-style indexing for embedding similarity use cases. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/223" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/223" data-key="0" data-kw="Schema discovery with AWS Glue crawlers">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A data engineer needs to discover partitions and schema for daily S3 folders. Which tool is appropriate?</p>
         
@@ -686,7 +686,7 @@
           <p>A Glue crawler can scan the S3 folder structure, infer partitions, and update the Data Catalog. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/360" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/360" data-key="3" data-kw="Aggregation rolling average grouping and pivoting">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A query must summarize counts by customer segment and day. Which SQL clause is central?</p>
         
@@ -696,7 +696,7 @@
           <p>GROUP BY produces summaries at the selected segment and day grain. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/403" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/403" data-key="2" data-kw="Data sampling techniques">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A data engineer needs a quick estimate of error rate in a massive dataset without scanning every row. Which technique applies?</p>
         
@@ -706,7 +706,7 @@
           <p>Random sampling selects a subset of records to estimate quality characteristics without processing the entire dataset. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/439" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/439" data-key="0" data-kw="Application and database credential storage">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-security-and-governance/">4.0 Data Security and Governance</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A non-secret pipeline configuration value such as environment name must be stored centrally. What is appropriate?</p>
         
@@ -716,7 +716,7 @@
           <p>A standard Parameter Store String parameter is suitable for centralized non-secret configuration values. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/424" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-security-and-governance/424" data-key="1" data-kw="IAM roles for access">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-security-and-governance/">4.0 Data Security and Governance</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A CloudFormation stack deploys a data pipeline and needs permission to create Glue jobs and roles. What should be used?</p>
         

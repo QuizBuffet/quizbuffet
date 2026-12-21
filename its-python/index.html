@@ -103,8 +103,8 @@
        Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=74e3d534" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=74e3d534"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=7cd7962a" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=7cd7962a"></noscript>
   <style>
     #app{min-height:100vh}#app:empty{min-height:0}
     #nav{min-height:97px}
@@ -651,7 +651,7 @@
       
       <h2 id="sample-questions">ITS Python Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/23" data-key="3">
+      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/23" data-key="3" data-kw="slice">
         <p class="seo-cq-dom"><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></p>
         <p class="seo-cq-text"><strong>1.</strong> The slice [1:4] is taken from a string. What is printed?</p>
         <pre class="seo-cq-code">s = &quot;python&quot;
@@ -662,7 +662,7 @@ print(s[1:4])</pre>
           <p>[1:4] takes indexes 1, 2, and 3.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/33" data-key="0">
+      <div class="seo-cq" data-qb-q="its-python/data-types-and-operators/33" data-key="0" data-kw="sort vs sorted">
         <p class="seo-cq-dom"><a href="/its-python/data-types-and-operators/">1.0 Operations using Data Types and Operators</a></p>
         <p class="seo-cq-text"><strong>2.</strong> sorted() is applied to a list, and both lists are printed. What is the output?</p>
         <pre class="seo-cq-code">nums = [3, 1, 2]
@@ -674,7 +674,7 @@ print(nums, new)</pre>
           <p>sorted() returns a new list and leaves the original alone.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/flow-control/172" data-key="0">
+      <div class="seo-cq" data-qb-q="its-python/flow-control/172" data-key="0" data-kw="loop variable after">
         <p class="seo-cq-dom"><a href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a></p>
         <p class="seo-cq-text"><strong>3.</strong> What is printed after a loop over range(1, 10, 4)?</p>
         <pre class="seo-cq-code">for n in range(1, 10, 4):
@@ -686,7 +686,7 @@ print(&quot;last&quot;, n)</pre>
           <p>The values are 1, 5, and 9, so n ends at 9.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/flow-control/127" data-key="0">
+      <div class="seo-cq" data-qb-q="its-python/flow-control/127" data-key="0" data-kw="compound precedence">
         <p class="seo-cq-dom"><a href="/its-python/flow-control/">2.0 Flow Control with Decisions and Loops</a></p>
         <p class="seo-cq-text"><strong>4.</strong> The condition mixes and and or without parentheses. What is printed?</p>
         <pre class="seo-cq-code">vip = False
@@ -702,7 +702,7 @@ else:
           <p>and binds first: (vip and age &gt;= 21) is False, but staff is True.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/input-and-output/318" data-key="1">
+      <div class="seo-cq" data-qb-q="its-python/input-and-output/318" data-key="1" data-kw="empty print">
         <p class="seo-cq-dom"><a href="/its-python/input-and-output/">3.0 Input and Output Operations</a></p>
         <p class="seo-cq-text"><strong>5.</strong> How many lines does this program output?</p>
         <pre class="seo-cq-code">print(&quot;A&quot;)
@@ -714,7 +714,7 @@ print(&quot;B&quot;)</pre>
           <p>print() with no arguments outputs a newline, so there are three lines: A, a blank line, and B.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/documentation-and-structure/405" data-key="1">
+      <div class="seo-cq" data-qb-q="its-python/documentation-and-structure/405" data-key="1" data-kw="recursive sum">
         <p class="seo-cq-dom"><a href="/its-python/documentation-and-structure/">4.0 Code Documentation and Structure</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A recursive function adds up the numbers in a list. What is printed?</p>
         <pre class="seo-cq-code">def total(nums):
@@ -728,7 +728,7 @@ print(&quot;list total&quot;, total([7, 5]))</pre>
           <p>Each call adds the first item to the total of the rest: 7 + 5 + 0.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/troubleshooting-and-errors/422" data-key="2">
+      <div class="seo-cq" data-qb-q="its-python/troubleshooting-and-errors/422" data-key="2" data-kw="exception message">
         <p class="seo-cq-dom"><a href="/its-python/troubleshooting-and-errors/">5.0 Troubleshooting and Error Handling</a></p>
         <p class="seo-cq-text"><strong>7.</strong> The program prints the exception object. What is printed?</p>
         <pre class="seo-cq-code">try:
@@ -741,7 +741,7 @@ except ValueError as e:
           <p>str(e) gives the exception&#39;s message, which names the bad text.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-python/modules-and-tools/476" data-key="1">
+      <div class="seo-cq" data-qb-q="its-python/modules-and-tools/476" data-key="1" data-kw="factorial float">
         <p class="seo-cq-dom"><a href="/its-python/modules-and-tools/">6.0 Operations using Modules and Tools</a></p>
         <p class="seo-cq-text"><strong>8.</strong> What happens with math.factorial(4.0) in Python 3.12?</p>
         <pre class="seo-cq-code">import math

@@ -1,10 +1,15 @@
-// Full-screen play for the Daily Challenge: while a question or its explanation is on screen, the
-// play area sits in the shared game frame (components/gameScreen/openGameScreen.js) with the name
-// and #quiz-meta in its top bar; the rules and result screens are not framed. Exit, Escape and
-// Back leave the same way: on /<cert>/mix/?mode=daily to the page it was started from (else the
-// test page); on /daily/ the frame closes and the paused screen shows Continue (the run is saved
-// either way). dailyFrame(ctx, false) closes it from code (no confirm) and puts the play area back.
+// Full-screen play for the Daily Challenge in the shared game frame
+// (components/gameScreen/openGameScreen.js), dressed as the Daily Buffet: a green table with the
+// sheet on it, and a top bar with "QuizBuffet / Daily Challenge · <test>", #quiz-meta ("Question
+// n of 10") and Exit (phones: a round Exit, the daily's name and the question count). On
+// /<cert>/mix/?mode=daily it stays open on every page; on /daily/ only during the questions.
+// Exit, Escape and Back leave the same way: on the quiz URL to the page it was started from
+// (else the test page); on /daily/ the frame closes and the front page shows Continue (the run
+// is saved either way). dailyFrame(ctx, false) closes it from code (no confirm) and puts the
+// play area back.
 import { openGameScreen } from '../../components/gameScreen/openGameScreen.js';
+import { dbfEsc } from './dbfEsc.js';
+import { t } from '../../i18n/t.js';
 
 let gs = null;
 
@@ -21,12 +26,11 @@ export function dailyFrame(ctx, on) {
   const metaNext = meta.nextSibling;
   let paused = false;
   const handle = openGameScreen(el, {
-    title: ctx.name,
     backLink: ctx.page === 'quiz' ? `/${ctx.scope}/` : null,
     onExit: () => { paused = ctx.page !== 'quiz'; },
     onClose: () => {
       if (gs === cur) gs = null;
-      el.classList.remove('dl-game');
+      el.classList.remove('dbf-table');
       el.append(...handle.box.childNodes);
       handle.bar.remove();
       handle.body.remove();
@@ -37,11 +41,15 @@ export function dailyFrame(ctx, on) {
       ctx.paused = true;
       ctx.show(ctx);
     },
-    stepOf: () => document.getElementById('question')?.firstElementChild || null,
-    shrink: '#question .question-text',
+    stepOf: () => document.getElementById('dbf')?.firstElementChild || null,
+    shrink: '',
   });
   const cur = { el, dismiss: handle.dismiss };
   gs = cur;
-  el.classList.add('dl-game');
+  el.classList.add('dbf-table');
+  handle.box.classList.add('dbf-box');
+  const test = dbfEsc(ctx.cert ? ctx.cert.name : t('daily.mixName'));
+  handle.info.innerHTML = `<span class="dbf-brand"><span class="dbf-logo" translate="no">QuizBuffet</span><span class="dbf-slash" aria-hidden="true">/</span><span class="dbf-bname">${t('daily.h1')} · ${test}</span></span>
+    <span class="dbf-mt">${dbfEsc(ctx.name)}</span>`;
   handle.info.append(meta);
 }

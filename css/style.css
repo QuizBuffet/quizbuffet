@@ -6518,27 +6518,13 @@ button.party-cell:is(:hover, :active):not(:disabled) { background: var(--subtle)
 button.party-cell:disabled { cursor: default; }
 .party-cell.is-used { border-style: dashed; background: none; cursor: default; }
 
-/* Daily Challenge (js/pages/daily, /daily/): theme tokens only. --dl-link is the theme link pulled 20% toward --text (as --sc-link). Play screens use the shared game frame (dailyFrame.js); .dl-game marks the framed play area */
+/* Daily Challenge (js/pages/daily, /daily/): the chips and the test picker on /daily/, plus .dl-line, .dl-grid and .dl-review* that the teacher class pages share. Theme tokens only. --dl-link is the theme link pulled 20% toward --text (as --sc-link). The Daily Buffet sheet itself is fixed-colour CSS injected by js/pages/daily/dbfCss.js */
 body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 80%, var(--text)); }
-.dl-game .badge-objective, .dl-game .question-id { display: none; }
-.dl-game .badge-domain { overflow: hidden; margin-bottom: 0; text-overflow: ellipsis; }
-.dl-game .badge-difficulty { flex-shrink: 0; }
-.dl-game .question-timer:empty { display: none; }
-.dl-status { margin-right: 8px; color: var(--text-mid); }
-.dl-grid-mini { color: var(--text); letter-spacing: 2px; white-space: nowrap; }
-.dl-note { display: block; color: var(--text); font-weight: 600; }
-.dl-tag { padding: 0 6px; border: 1px dashed var(--border-mid); color: var(--text); }
 .dl-line { margin: 8px 0; color: var(--text-mid); font-size: clamp(15px, 3.8vw, 17px); line-height: 1.6; }
 .dl-line a, .dl-all-list a { color: var(--dl-link); }
-.dl-strong { color: var(--text); font-weight: 600; }
-.dl-rules { margin: 6px 0 12px; padding-left: 20px; color: var(--text); font-size: clamp(15px, 4.0vw, 18px); line-height: 1.6; }
-.dl-rules li { margin-bottom: 6px; }
-.dl-score { margin: 6px 0; color: var(--text); font-size: clamp(22px, 6vw, 28px); font-weight: 600; line-height: 1.3; }
 .dl-grid { margin: 6px 0 10px; color: var(--text); font-size: clamp(24px, 7vw, 30px); letter-spacing: 4px; line-height: 1.2; }
-.dl-share { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .dl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--dl-link); background: none; color: var(--dl-link); font-family: inherit; font-size: clamp(15px, 3.8vw, 17px); text-decoration: none; cursor: pointer; }
 .dl-btn:is(:hover, :active) { background: var(--subtle); }
-.dl-share-text { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px; border: 1px solid var(--border-mid); background: var(--surface); color: var(--text); font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; }
 .dl-link-btn { min-height: 44px; padding: 6px 0; border: none; background: none; color: var(--dl-link); font-family: inherit; font-size: clamp(15px, 3.8vw, 17px); text-align: left; text-decoration: underline; cursor: pointer; }
 .dl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
 .dl-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--border-mid); background: none; color: var(--text); font-family: inherit; font-size: 15px; text-decoration: none; cursor: pointer; }
@@ -6554,7 +6540,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 .dl-review-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
 .dl-mark { margin: 0; color: var(--text); font-weight: 600; }
 .dl-review .question-text { margin: 4px 0; font-size: 16px; font-weight: 400; line-height: 1.5; }
-#daily-app .question-timer, body[data-mode="daily"] .question-timer { color: var(--text-mid); text-align: left; font-family: inherit; }
 /* #seo-static (top of this file) sets link colour, ul and p margins with ID weight: restate ours with it. */
 #seo-static.container-daily a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
 #seo-static.container-daily a.dl-chip { color: var(--text); }

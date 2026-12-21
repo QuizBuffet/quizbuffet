@@ -2,7 +2,9 @@
 // (questionScript.js), speaking each part, counting down the thinking pause, then moving on
 // after a short gap. Pause cancels speech and remembers the part, so Play starts that part
 // again (speechSynthesis.pause() is unreliable on Android). Next and previous jump a whole
-// question. Play keeps the screen on when the setting asks for it; pause and exit let it go.
+// question; seek(i) reads from part i of the current question (a tapped transcript row). Play
+// keeps the screen on when the setting asks for it; pause and exit let it go. The first part
+// read of a question this session counts it as heard (ctx.onHeard).
 import { questionScript } from './questionScript.js';
 import { LISTEN } from './listenOptions.js';
 import { t } from '../../i18n/t.js';
@@ -35,7 +37,7 @@ export function createListenPlayer(ctx, view) {
       return;
     }
     if (seg.kind === 'beat') { timer = setTimeout(() => { if (!playing) return; si++; run(); }, seg.ms); return; }
-    if (si === 0) ctx.heard.add(ctx.list[qi]);
+    if (!ctx.heard.has(ctx.list[qi])) { ctx.heard.add(ctx.list[qi]); ctx.onHeard?.(); }
     view.mark(si);
     if (seg.kind === 'gap') {
       let left = ctx.prefs.pause;
@@ -62,6 +64,15 @@ export function createListenPlayer(ctx, view) {
   function play() {
     if (!ctx.canSpeak) return;
     if (finished) { restart(); return; }
+    start();
+  }
+  function seek(i) {
+    if (!ctx.canSpeak || finished || !segs[i]) return;
+    halt();
+    si = i;
+    start();
+  }
+  function start() {
     playing = true;
     if (ctx.prefs.wake) ctx.wake.on();
     view.playing(true);
@@ -96,6 +107,7 @@ export function createListenPlayer(ctx, view) {
     load,
     play,
     pause,
+    seek,
     toggle: () => (playing ? pause() : play()),
     next: () => { if (!finished) jump(qi + 1); },
     prev: () => jump(finished ? qi : qi - 1),

@@ -263,7 +263,12 @@ const EEA_UK_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'F
 // index.html, privacy/index.html, and cpa/index.html carry their own hand-maintained copy of
 // this same block (build:seo does not touch those files), keep them in sync by hand. See
 // CLAUDE.md "Analytics consent" before changing this.
-function buildConsentGtagBlock() {
+// Google AdSense (publisher ca-pub-5405093928791492, added 2026-12-22 at the owner's request).
+// Loaded after the Consent Mode defaults above, so AdSense reads the same region split.
+// Left off embed pages (iframes on other people's sites). Keep the hand pages in step.
+const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>';
+
+function buildConsentGtagBlock({ ads = true } = {}) {
   return `<!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -305,7 +310,7 @@ function buildConsentGtagBlock() {
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
-  </script>`;
+  </script>${ads ? `\n  ${ADSENSE_TAG}` : ''}`;
 }
 
 function loadDomainQuestions(certSlug, domainSlug) {
@@ -2607,7 +2612,7 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ ${ACRONYM_URLS.length} acronym pages (under ${ACRO_PAGE.MIN} acronyms, no page: ${acro.skipped.length})`);
   VERSUS_URLS = buildVersusPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
   console.log(`  ✓ vs/ (hub + ${VERSUS_URLS.length - 1} versus pages)`);
-  const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock(), signs: SIGNS });
+  const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock({ ads: false }), signs: SIGNS });
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),

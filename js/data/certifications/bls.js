@@ -6,7 +6,7 @@ export const cert = {
   seoDescription: 'Free BLS practice test online: 300 AHA-style Basic Life Support questions with instant feedback and explanations. Mock test format, no signup.',
   vendor: 'American Heart Association',
   tagline: 'Required CPR-level credential for healthcare professionals',
-  about: 'BLS (Basic Life Support) certifies healthcare professionals to deliver high-quality CPR, use an AED, provide ventilation with barrier devices and bag-mask, relieve choking, and work as part of a high-performance resuscitation team for adults, children, and infants. Required for nurses, physicians, EMTs, paramedics, dental and respiratory professionals, and most clinical roles. Built around the AHA Chain of Survival, 2020 BLS Guidelines (with 2023 focused updates), and the AHA BLS Provider course; renewal is typically every two years.',
+  about: 'BLS (Basic Life Support) certifies healthcare professionals to deliver high-quality CPR, use an AED, provide ventilation with barrier devices and bag-mask, relieve choking, and work as part of a high-performance resuscitation team for adults, children, and infants. Required for nurses, physicians, EMTs, paramedics, dental and respiratory professionals, and most clinical roles. Built around the AHA Chain of Survival, the 2025 AHA Guidelines for CPR and ECC, and the AHA BLS Provider course; renewal is typically every two years.',
   details: '25-question multiple-choice exam · Pass score 84% (21 of 25) · 2-year certification · Hands-on skills test required for in-person card',
   exam: { questions: 25, passing: '84% (21 of 25)', cost: 'Varies by training provider (course + card)', delivery: 'AHA authorized training center or HeartCode blended online + in-person skills check', validity: '2 years', prerequisites: 'None', retake: 'Set by your training provider; usually an immediate retake after instructor review', source: 'https://cpr.heart.org/en/courses/basic-life-support-course-options' },
   faq: [
@@ -17,7 +17,7 @@ export const cert = {
     { q: 'What is the passing score for BLS?',
       a: 'You need 84%, or 21 of 25 questions correct, on the written exam, plus a successful hands-on skills check.' },
     { q: 'Is the BLS test online?',
-      a: 'The knowledge portion can be completed online through AHA HeartCode BLS, but you still need an in-person skills session with an instructor to get the provider card. QuizBuffet’s free practice test and mock test questions cover that online knowledge portion.' },
+      a: 'The knowledge portion can be completed online through AHA HeartCode BLS, but you still need a hands-on skills session to get the course completion eCard: either instructor-led (HeartCode Instructor-led Skills) or self-directed at a simulation station (HeartCode Self-Directed Skills). QuizBuffet’s free practice test and mock test questions cover that online knowledge portion.' },
     { q: 'How long is BLS valid?',
       a: 'BLS certification from the American Heart Association is valid for two years, after which you renew with a shorter refresher course.' },
     { q: 'Is BLS the same as CPR?',

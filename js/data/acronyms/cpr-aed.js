@@ -19,7 +19,7 @@ export const acronyms = [
   { a: 'CAB',         d: 'Compressions, Airway, Breathing: current CPR sequence' },
   { a: 'ABC',         d: 'Airway, Breathing, Circulation: legacy sequence (now CAB)' },
   { a: 'ICD',         d: 'Implantable Cardioverter-Defibrillator' },
-  { a: 'BVM',         d: 'Bag-Valve-Mask (rescue breathing device)' },
+  { a: 'BVM',         d: 'Bag-Valve-Mask (ventilation device used by trained rescuers)' },
   { a: 'DNR',         d: 'Do Not Resuscitate order' },
   { a: 'POLST',       d: 'Physician Orders for Life-Sustaining Treatment' },
   { a: 'PPE',         d: 'Personal Protective Equipment (gloves, barrier mask)' },

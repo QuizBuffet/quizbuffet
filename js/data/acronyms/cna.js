@@ -17,7 +17,7 @@ export const acronyms = [
   { a: "SpO2", d: "Oxygen saturation measured by a pulse oximeter on a finger, toe, or earlobe" },
   { a: "HOB", d: "Head of bed, as in keeping the head of bed raised for a resident with a feeding tube" },
   { a: "DNR", d: "Do not resuscitate, an order that CPR is not to be started if the heart or breathing stops" },
-  { a: "CPR", d: "Cardiopulmonary resuscitation, chest compressions and rescue breaths given when the heart stops" },
+  { a: "CPR", d: "Cardiopulmonary resuscitation, chest compressions and breaths given when the heart stops" },
   { a: "AED", d: "Automated external defibrillator, a device that checks the heart rhythm and can deliver a shock" },
   { a: "UTI", d: "Urinary tract infection; burning, cloudy or bloody urine, odor, or new confusion should be reported" },
   { a: "MRSA", d: "Methicillin-resistant Staphylococcus aureus, a germ resistant to many antibiotics, often handled with contact precautions" },

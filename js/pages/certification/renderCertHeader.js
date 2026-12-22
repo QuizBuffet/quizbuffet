@@ -16,6 +16,8 @@ import { examBadgeHtml } from '../../components/examBadge/examBadgeHtml.js';
 import { heroTitleHtml } from './heroTitleHtml.js';
 import { heroAsideHtml } from './heroAsideHtml.js';
 import { selectMode } from '../../utils/selectMode.js';
+import { versionPickerHtml } from '../../components/testGroup/versionPickerHtml.js';
+import { certifications } from '../../data/certifications/index.js';
 
 function computeOverallProgress(cert) {
   let domainsDone = 0;
@@ -67,6 +69,7 @@ export function renderCertHeader(cert, totalQ, counts = null) {
         <div class="cert-hero-vendor">${cert.vendor}</div>
         <h1 class="cert-hero-title">${flagHTML(cert.country)}${heroTitleHtml(cert.name)}</h1>
         <div class="cert-hero-meta">${examBadgeHtml(cert)}</div>
+        ${versionPickerHtml(cert, certifications)}
         ${cert.tagline ? `<p class="cert-hero-tagline">${cert.tagline}</p>` : ''}
         <div class="cert-hero-stats">
           ${stat(totalQuestionsLabel, t('cert.statQuestions'))}

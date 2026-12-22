@@ -39,6 +39,8 @@ import { ogLocale } from '../js/i18n/ogLocale.js';
 import { certLocale } from '../js/i18n/certLocale.js';
 import { flagHTML } from '../js/components/flag/flagHTML.js';
 import { examBadgeHtml } from '../js/components/examBadge/examBadgeHtml.js';
+import { versionPickerHtml } from '../js/components/testGroup/versionPickerHtml.js';
+import { hiddenOnHome } from '../js/utils/testGroup/hiddenOnHome.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SITE = 'https://quizbuffet.com';
@@ -683,6 +685,8 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   // date as the sitemap lastmod of its pages, never the build day) and any announced version change.
   const examBadge = examBadgeHtml({ ...cert, bankDate: lastCommitDate(`data/certifications/${cert.slug}`) },
     { lang: certLang(cert), locale: isEnCert(cert) ? 'en' : certLocale(cert), today: BUILD_DATE });
+  // Test groups: "Pick your version" links to the other live members ('' for a test with no group).
+  const groupPick = versionPickerHtml(cert, certifications, { lang: certLang(cert) });
 
   // Registered certs with zero questions are scaffolds, not real pages, noindex so
   // Google doesn't flag them as "Crawled - currently not indexed". noindex clears
@@ -949,7 +953,8 @@ ${JSON.stringify(jsonLd, null, 2)}
     <section id="seo-static">
       <nav aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> &rsaquo; ${htmlEscape(cert.name)}</nav>
       <h1>${flagHTML(cert.country, certLang(cert))}${cert.seoH1 ? htmlEscape(cert.seoH1) : T(codeTag ? 'seo.cert.h1' : 'seo.cert.h1NoCode', { name: htmlEscape(seoName), code: noTr(htmlEscape(cert.code)) })}</h1>
-      ${total > 0 ? `<p class="exam-badges">${examBadge}</p>` : ''}
+      ${total > 0 ? `<p class="exam-badges">${examBadge}</p>` : ''}${groupPick ? `
+      ${groupPick}` : ''}
       <p>${cert.seoIntro ? htmlEscape(cert.seoIntro) : T('seo.cert.intro', { name: htmlEscape(seoName), total: N(total), domains: N(cert.domains.length), code: noTr(htmlEscape(cert.code)) })}</p>
       ${cert.about ? `<p>${htmlEscape(cert.about)}</p>` : ''}
       ${cert.details ? `<p><em>${htmlEscape(cert.details)}</em></p>` : ''}
@@ -2384,7 +2389,8 @@ function updateHomeIndex(certs) {
     // Full ItemList
     if (node['@type'] === 'ItemList') {
       // Live certs plus the exams with their own section (extraExams.js), one alphabetical list.
-      node.itemListElement = [...sorted, ...EXTRA_EXAMS].sort((a, b) => a.name.localeCompare(b.name)).map((c, i) => ({
+      // Test groups: a non-lead member is left out (the lead's card stands for the group).
+      node.itemListElement = [...sorted.filter(c => !hiddenOnHome(c, certs)), ...EXTRA_EXAMS].sort((a, b) => a.name.localeCompare(b.name)).map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: c.href || (c.seoName || c.name).includes(`(${c.code})`) ? `${c.seoName || c.name} Practice Test` : `${c.seoName || c.name} Practice Test (${c.code})`,
@@ -2418,7 +2424,7 @@ function updateHomeIndex(certs) {
   // richer card grid on hydrate; the static markup is what Googlebot and no-JS readers get.
   const gridRegex = /(<!-- BEGIN home-cert-grid -->)[\s\S]*?(<!-- END home-cert-grid -->)/;
   if (gridRegex.test(html)) {
-    html = html.replace(gridRegex, `$1\n${buildHomeCertGrid(sorted)}\n        $2`);
+    html = html.replace(gridRegex, `$1\n${buildHomeCertGrid(sorted.filter(c => !hiddenOnHome(c, certs)))}\n        $2`);
   } else {
     console.warn('  ! index.html has no home-cert-grid markers: static grid not injected');
   }

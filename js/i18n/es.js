@@ -263,6 +263,8 @@ export default {
   'cert.examFormat': 'Formato del examen:',
   'cert.officialSources': 'Fuentes oficiales:',
   'cert.lastUpdated': 'Última actualización: {date}',
+  'group.pick': 'Elija su versión:',
+  'group.aria': 'Versiones de este examen',
   'badge.updated': 'Actualizado en {date}',
   'badge.next': 'Nueva versión el {date}',
   'badge.nextCode': 'Nueva versión {code} el {date}',

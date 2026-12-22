@@ -1,12 +1,12 @@
 // CPR / AED Certification: in-scope concepts and definitions across the seven domains.
-// Anchored on the AHA Guidelines for CPR & ECC (2020 with focused updates) and the
+// Anchored on the AHA Guidelines for CPR & ECC (2025) and the
 // American Red Cross First Aid / CPR / AED curriculum.
 export const services = [
   // Domain 1: Introduction and Chain of Survival
   { a: 'Sudden cardiac arrest (SCA)', d: 'Sudden, unexpected loss of heart function: most often caused by an electrical disturbance such as ventricular fibrillation' },
   { a: 'Heart attack vs cardiac arrest', d: 'A heart attack is a circulation problem (blocked artery); cardiac arrest is an electrical problem causing the heart to stop pumping, only cardiac arrest needs CPR' },
-  { a: 'Chain of Survival (out-of-hospital)', d: 'Recognition and activation of EMS → immediate high-quality CPR → rapid defibrillation → advanced resuscitation → post-cardiac-arrest care → recovery' },
-  { a: 'Hands-Only CPR',          d: 'Compression-only CPR for untrained or unwilling-to-do-rescue-breaths bystanders responding to a teen or adult collapse' },
+  { a: 'Chain of Survival', d: 'One 6-link chain for every age and setting (2025): recognition and emergency activation → high-quality CPR → defibrillation → advanced resuscitation → post-cardiac arrest care → recovery and survivorship' },
+  { a: 'Hands-Only CPR',          d: 'Compression-only CPR for lay rescuers untrained or unwilling to give breaths, responding to a teen or adult collapse' },
   { a: 'Scene safety',            d: 'Before approaching, check for hazards (traffic, fire, electricity, violence, water, fumes); do not become a second victim' },
   { a: 'Activate EMS (911)',      d: 'Send someone to call 911 and get an AED; if alone with an unresponsive adult, call 911 first; for a child or infant, give 2 minutes of CPR before calling if alone' },
   { a: 'Dispatcher-assisted CPR', d: '911 telecommunicators can recognize cardiac arrest and coach bystanders through compressions in real time' },
@@ -38,7 +38,7 @@ export const services = [
   { a: 'Minimize interruptions',  d: 'Limit interruptions in compressions to less than 10 seconds; chest compression fraction (CCF) goal ≥60%' },
   { a: 'Compression-to-ventilation ratio (single rescuer)', d: '30:2 for adults, children, and infants when one rescuer is present' },
   { a: 'Two-rescuer adult CPR',   d: '30:2 ratio is retained for adults; switch compressors every 2 minutes (about 5 cycles) to limit fatigue' },
-  { a: 'Rescue breath duration',  d: 'About 1 second per breath; just enough volume to make the chest visibly rise, avoid over-ventilation' },
+  { a: 'Breath duration',  d: 'About 1 second per breath; give each breath until the chest visibly rises, avoid over-ventilation; a pocket mask is preferred over a face shield when available' },
   { a: 'Mouth-to-mask',           d: 'Use a pocket mask with one-way valve when available; create a seal over mouth and nose' },
   { a: 'Head-tilt chin-lift',     d: 'Standard airway opening maneuver for victims with no suspected spinal injury' },
   { a: 'Jaw-thrust',              d: 'Airway maneuver used when spinal injury is suspected; avoids tilting the head' },
@@ -50,12 +50,12 @@ export const services = [
   { a: 'Child compression depth', d: 'About 2 inches (5 cm): roughly one-third the depth of the chest' },
   { a: 'Infant compression depth', d: 'About 1.5 inches (4 cm): roughly one-third the depth of the chest' },
   { a: 'Child compression technique', d: 'One or two hands on the lower half of the sternum, depending on the rescuer\'s size and the child\'s body' },
-  { a: 'Infant compression technique (single rescuer)', d: 'Two fingers just below the nipple line on the lower half of the sternum' },
-  { a: 'Two-thumb encircling-hands technique', d: 'Preferred for two-rescuer infant CPR: both thumbs on the lower sternum, hands encircling the chest' },
+  { a: 'Infant compression technique', d: '2 thumb-encircling hands or the heel of 1 hand on the lower half of the sternum; heel of 1 hand if you cannot encircle the chest; the 2-finger technique was eliminated in 2025' },
+  { a: 'Two-thumb encircling-hands technique', d: 'Recommended infant technique (with the 1-hand technique): both thumbs on the lower sternum, hands encircling the chest' },
   { a: 'Compression-ventilation ratio (two-rescuer pediatric)', d: '15:2 for children and infants when two rescuers are present' },
   { a: 'Lone-rescuer pediatric CPR sequence', d: 'For an unwitnessed child or infant collapse, give 2 minutes of CPR before leaving to call EMS / get an AED' },
   { a: 'Airway anatomy (pediatric)', d: 'Larger tongue and smaller airway; head tilt only to a neutral or slightly extended position, avoid hyperextension in infants' },
-  { a: 'Pediatric breathing emphasis', d: 'Because most pediatric arrests are respiratory in origin, ventilations are critical, do not skip rescue breaths if trained' },
+  { a: 'Pediatric breathing emphasis', d: 'Because most pediatric arrests are respiratory in origin, breaths are critical: CPR with breaths gives children the best outcomes, and compression-only CPR is still better than no CPR' },
   { a: 'Newly born considerations', d: 'Newborns immediately after birth are not the focus of standard CPR/AED courses (covered by NRP); for infants beyond the immediate post-birth period, infant CPR rules apply' },
 
   // Domain 5: AED Operation
@@ -79,20 +79,20 @@ export const services = [
   // Domain 6: Choking and Airway Obstruction
   { a: 'Universal choking sign',  d: 'Hands clutched to the throat: ask "Are you choking?" and act if the victim cannot speak, cough, or breathe' },
   { a: 'Mild airway obstruction', d: 'Victim can cough forcefully and speak; encourage continued coughing: do not interfere' },
-  { a: 'Severe airway obstruction', d: 'Victim cannot cough effectively, speak, or breathe; intervene immediately with abdominal thrusts or back blows' },
-  { a: 'Abdominal thrusts (Heimlich)', d: 'Stand behind a conscious adult or child, fist just above the navel, grasp with the other hand and give quick inward and upward thrusts until the object is expelled or the victim becomes unresponsive' },
+  { a: 'Severe airway obstruction', d: 'Victim cannot cough effectively, speak, or breathe; intervene immediately with 5 back blows, then 5 abdominal thrusts, repeated' },
+  { a: 'Abdominal thrusts (Heimlich)', d: 'After 5 back blows, stand behind a conscious adult or child, fist just above the navel, grasp with the other hand and give 5 quick inward and upward thrusts; alternate with back blows until the object is expelled or the victim becomes unresponsive' },
   { a: 'Chest thrusts',           d: 'Used for pregnant or visibly obese choking victims when abdominal thrusts cannot be performed effectively' },
-  { a: 'Infant choking response', d: 'Alternate 5 back blows (between shoulder blades) with 5 chest thrusts (two fingers on lower sternum) until the object is expelled or the infant becomes unresponsive' },
-  { a: 'Choking victim becomes unresponsive', d: 'Lower carefully to the ground, call EMS / send for AED, begin CPR; before each rescue breath, look in the mouth and remove any visible object' },
+  { a: 'Infant choking response', d: 'Alternate 5 back blows (between shoulder blades) with 5 chest thrusts (heel of 1 hand on lower sternum) until the object is expelled or the infant becomes unresponsive' },
+  { a: 'Choking victim becomes unresponsive', d: 'Lower carefully to the ground, call EMS / send for AED, begin CPR; before giving breaths, look in the mouth and remove any visible object' },
   { a: 'Blind finger sweep',      d: 'Not recommended: only remove an object you can clearly see; blind sweeps may push the obstruction deeper' },
   { a: 'Anatomic vs aspirational obstruction', d: 'Anatomic: tongue/swelling blocking the airway (manage with airway maneuvers); aspirational: foreign body (manage with thrusts and CPR)' },
 
   // Domain 7: Special Situations and Recovery
-  { a: 'Opioid-associated emergency', d: 'Suspect opioid OD if breathing is slow or absent in someone with pinpoint pupils and a known or suspected exposure; give CPR/rescue breaths and naloxone if available' },
+  { a: 'Opioid-associated emergency', d: 'Suspect opioid OD if breathing is slow or absent in someone with pinpoint pupils and a known or suspected exposure; give CPR with breaths if unresponsive and not breathing normally, and naloxone if available' },
   { a: 'Naloxone (Narcan)',       d: 'Opioid-reversal medication available as nasal spray or auto-injector; can be given by lay rescuers in most jurisdictions and re-dosed every 2-3 minutes' },
-  { a: 'Drowning',                d: 'Cardiac arrest from drowning is hypoxic in origin, start with 5 initial rescue breaths (if trained) before compressions, and emphasize ventilations throughout' },
+  { a: 'Drowning',                d: 'Cardiac arrest from drowning is hypoxic in origin, start with 5 initial breaths (if trained) before compressions, and emphasize ventilations throughout' },
   { a: 'Hypothermia',             d: 'Pulse and breathing checks may take longer (up to 30-45 seconds for healthcare providers); handle gently, begin CPR, and continue rewarming during resuscitation' },
-  { a: 'Pregnancy CPR',           d: 'Perform compressions slightly higher on the sternum if needed; provide manual left uterine displacement (or 30° lateral tilt) to relieve aortocaval compression' },
+  { a: 'Pregnancy CPR',           d: 'Provide manual left lateral uterine displacement during compressions when the fundal height is at or above the umbilicus, to relieve aortocaval compression; delivery complete by 5 minutes if no ROSC' },
   { a: 'Allergic reaction / anaphylaxis', d: 'Severe systemic allergic reaction; treat with epinephrine auto-injector (EpiPen) into the lateral thigh and call EMS' },
   { a: 'Stroke recognition (FAST)', d: 'Face droop, Arm weakness, Speech difficulty, Time to call 911, note time of symptom onset for hospital staff' },
   { a: 'Recovery position',       d: 'Lateral side-lying position used for an unresponsive victim who is breathing normally and has no suspected spinal injury, keeps the airway clear' },

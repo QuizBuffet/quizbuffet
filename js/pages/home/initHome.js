@@ -10,6 +10,7 @@ import { searchHome } from './searchHome.js';
 import { renderAd } from '../../components/ad/renderAd.js';
 import { renderTotalBadge } from '../../components/totalBadge/renderTotalBadge.js';
 import { certifications } from '../../data/certifications/index.js';
+import { hiddenOnHome } from '../../utils/testGroup/hiddenOnHome.js';
 import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
 import { setMeta } from '../../components/meta/setMeta.js';
 import { setJsonLd } from '../../components/meta/setJsonLd.js';
@@ -47,7 +48,7 @@ export async function init() {
   renderHero(comingSoon, filter => searchHome(filter, list));
   initJumbotron();
   renderHomeContinue();
-  renderFeatured(null, certifications);
+  renderFeatured(null, certifications.filter(c => !hiddenOnHome(c, certifications)));
   renderAd('ad-top');
   renderTotalBadge('total-badge');
   const q = new URLSearchParams(location.search).get('q') || '';

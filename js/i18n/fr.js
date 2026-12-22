@@ -264,6 +264,8 @@ export default {
   'cert.examFormat': 'Format de l’examen\u202f:',
   'cert.officialSources': 'Sources officielles\u202f:',
   'cert.lastUpdated': 'Dernière mise à jour\u202f: {date}',
+  'group.pick': 'Choisissez votre version :',
+  'group.aria': 'Versions de cet examen',
   'badge.updated': 'Mis à jour en {date}',
   'badge.next': 'Nouvelle version le {date}',
   'badge.nextCode': 'Nouvelle version {code} le {date}',

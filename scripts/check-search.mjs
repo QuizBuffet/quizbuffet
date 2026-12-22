@@ -27,6 +27,14 @@ const CASES = [
   ['florida permit test', ['florida-dmv-permit-test'], 1], ['georgia permit', ['georgia-dds-permit-test'], 1], ['ga dds', ['georgia-dds-permit-test'], 1],
   ['cna', ['cna'], 1], ['nurse aide', ['cna'], 1], ['ny permit test', ['new-york-dmv-permit-test'], 1], ['new york permit', ['new-york-dmv-permit-test'], 1],
 ];
+// Test groups: the home list shows only a group's lead, so search must still find every member.
+// "cdl" lists the lead; "new york cdl" lists the New York versions once they are live; and every
+// live non-lead member comes first for its own name.
+const live = s => all.some(c => c.slug === s);
+const NY_CDL = ['new-york-cdl', 'new-york-cdl-es'].filter(live);
+CASES.push(['cdl', ['cdl-class-a'], 3], ['cdl class a', ['cdl-class-a'], 1]);
+if (NY_CDL.length) CASES.push(['new york cdl', NY_CDL, NY_CDL.length + 1]);
+for (const c of all) if (c.group && !c.groupLead) CASES.push([c.name, [c.slug], 1]);
 const MUST_NOT = [['a plus', 'comptia-data-plus'], ['sec plus', 'microsoft-sc-900'], ['ccna', 'cisco-ccst-networking']];
 
 let fail = 0;

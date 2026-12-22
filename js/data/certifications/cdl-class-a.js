@@ -4,6 +4,8 @@ export const cert = {
   seoName: 'CDL Class A',
   seoDescription: 'Free CDL Class A pretest and permit test practice online: 300+ questions on general knowledge, air brakes, and combination vehicles. Instant feedback, no signup.',
   code: 'CDL-A',
+  group: 'cdl',
+  groupLead: true,
   aliases: ['Commercial Driver License', 'CDL test'],
   vendor: 'FMCSA / State DMV',
   tagline: 'Federal license required to drive tractor-trailers and large combination vehicles',

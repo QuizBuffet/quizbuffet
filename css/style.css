@@ -7403,3 +7403,26 @@ details > .q-sign { margin-top: 10px; }
   .q-sign-xs { height: 44px; padding: 4px; }
 }
 @media (max-height: 700px) { .q-sign-game { height: 88px; padding: 6px; } }
+
+/* Test groups: "Pick your version" row (js/components/testGroup/versionPickerHtml.js), in the SPA cert
+   hero under the exam badge and in the static #seo-static cert page under the H1. Theme tokens only:
+   --text on --bg/--subtle, label --text-mid mixed 25% toward --text; the current version is bold with
+   a 2px --text border (never colour alone); 44px targets. */
+.tg-pick, #seo-static .tg-pick { margin: 0 0 16px; }
+.tg-label, #seo-static .tg-label {
+  margin: 0 0 6px; font-size: 14px; font-weight: 600;
+  color: var(--text-mid); color: color-mix(in srgb, var(--text-mid) 75%, var(--text));
+}
+.tg-list, #seo-static .tg-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tg-list li, #seo-static .tg-list li { margin: 0; padding: 0; }
+.tg-opt, #seo-static .tg-opt {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; box-sizing: border-box;
+  padding: 6px 14px; border: 1px solid var(--border-mid); border-radius: 999px;
+  background: var(--c-card, var(--bg)); color: var(--text); font-size: 15px; line-height: 1.3;
+  text-decoration: none;
+}
+.tg-opt:hover, #seo-static .tg-opt:hover { background: var(--subtle); color: var(--text); text-decoration: underline; }
+.tg-cur, #seo-static .tg-cur { font-weight: 700; border: 2px solid var(--text); padding: 5px 13px; }
+.tg-lang { font-weight: 400; }
+[data-color="neon"] .tg-opt:hover, [data-color="neon"] .tg-opt:focus-visible { color: var(--text) !important; text-shadow: none; }
+.cp .cert-hero-meta + .tg-pick { margin-top: -4px; }

@@ -266,6 +266,8 @@ export default {
   'cert.examFormat': 'Exam format:',
   'cert.officialSources': 'Official sources:',
   'cert.lastUpdated': 'Last updated: {date}',
+  'group.pick': 'Pick your version:',
+  'group.aria': 'Versions of this test',
   'badge.updated': 'Updated {date}',
   'badge.next': 'New version coming {date}',
   'badge.nextCode': 'New version {code} coming {date}',

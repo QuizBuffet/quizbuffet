@@ -13,6 +13,7 @@ import { syncArrangeBar } from '../../components/homeCats/syncArrangeBar.js';
 import { bindHomeCats } from '../../components/homeCats/bindHomeCats.js';
 import { arrangeBtnHtml } from '../../components/homeCats/arrangeBtnHtml.js';
 import { foldAllBtnsHtml } from '../../components/homeCats/foldAllBtnsHtml.js';
+import { hiddenOnHome } from '../../utils/testGroup/hiddenOnHome.js';
 
 function categoryOf(cert, isLive) {
   if (isLive) return LIVE_CATEGORY[cert.slug] || cert.category || 'Other';
@@ -214,7 +215,8 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   const matches = c => hit.has(c);
 
   const liveSorted = [...live].sort((a, b) => a.name.localeCompare(b.name));
-  const liveFiltered = f ? liveSorted.filter(matches) : liveSorted;
+  // Test groups: without a search only a group's lead gets a card; a search lists every member it matches.
+  const liveFiltered = f ? liveSorted.filter(matches) : liveSorted.filter(c => !hiddenOnHome(c, live));
   const csFiltered = f ? comingSoon.filter(matches) : comingSoon;
 
   if (!liveFiltered.length && !csFiltered.length) {
@@ -228,7 +230,7 @@ export function renderCertList(live, comingSoon = [], filter = '') {
   // Render the live section first: it's above the fold. The coming-soon
   // section + post-processing get pushed to subsequent frames so the initial
   // paint doesn't run as one long main-thread task.
-  el.innerHTML = renderCategorizedSection('Available now', 'dot-live', liveFiltered.length, liveGroups, renderLiveCard, 'live', !f);
+  el.innerHTML = renderCategorizedSection('Available now', 'dot-live', f ? liveFiltered.length : liveSorted.length, liveGroups, renderLiveCard, 'live', !f);
 
   const idle = window.requestIdleCallback || (cb => setTimeout(cb, 50));
   idle(() => {

@@ -19,7 +19,7 @@ export const services = [
   { a: "Hand hygiene", d: "Washing with soap and water for at least 20 seconds of lathering, or using alcohol rub when hands are not visibly soiled" },
   { a: "Gait belt", d: "A transfer belt worn around the resident's waist that gives the aide a safe hold during walking and transfers" },
   { a: "Body mechanics", d: "Safe movement for the aide: wide base of support, bent knees, load held close, and no twisting" },
-  { a: "Abdominal thrusts", d: "Quick upward thrusts above the navel for a conscious adult who is choking and cannot speak or cough" },
+  { a: "Abdominal thrusts", d: "Quick upward thrusts above the navel for a conscious adult who is choking and cannot speak or cough, given after 5 back blows and alternated with them" },
   { a: "Vital signs", d: "Temperature, pulse, respirations, and blood pressure; normal adult pulse is 60 to 100 and respirations 12 to 20" },
   { a: "Radial pulse", d: "The pulse at the thumb side of the wrist, counted with two or three fingertips for one full minute" },
   { a: "Systolic pressure", d: "The top blood pressure number, the pressure while the heart contracts" },

@@ -1507,6 +1507,8 @@ export const certifications = [
       "Commercial Driver License",
       "CDL test"
     ],
+    "group": "cdl",
+    "groupLead": true,
     "bankDate": "2026-05-07"
   },
   {
@@ -2665,7 +2667,7 @@ export const certifications = [
         "weight": 10
       }
     ],
-    "bankDate": "2026-12-19"
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "quickbooks-proadvisor",
@@ -2787,7 +2789,7 @@ export const certifications = [
         "weight": 8
       }
     ],
-    "bankDate": "2026-05-11"
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "cna",
@@ -2924,7 +2926,7 @@ export const certifications = [
       "RN exam"
     ],
     "pace": 120,
-    "bankDate": "2026-12-18"
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "nclex-rn-fr",

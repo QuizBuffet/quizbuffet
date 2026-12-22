@@ -29,7 +29,9 @@ const { order } = await import(pathToFileURL(path.join(DIR, '_manifest.js')).hre
 // aliases: extra search names ("Sec+", "AWS CP") read by the home search and the quick-search pill.
 // versionNext: the exam version badge's "new version coming" pill (js/components/examBadge/), a
 // dated value resolved here like every other one.
-const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights', 'aliases', 'versionNext'];
+// group/groupLead: test groups (js/utils/testGroup/): the home list shows only the lead of a group,
+// and every member's cert page shows the "Pick your version" row.
+const LIGHT_FIELDS = ['slug', 'name', 'code', 'vendor', 'category', 'tagline', 'domains', 'lang', 'country', 'bankWeights', 'aliases', 'versionNext', 'group', 'groupLead'];
 
 // bankDate: the latest commit touching the cert's question bank (data/certifications/<slug>/),
 // the same git date build-seo.mjs uses for the sitemap lastmod, shown as "Updated <month year>" on

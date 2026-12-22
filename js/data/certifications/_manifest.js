@@ -34,6 +34,8 @@ export const order = [
   'osha-30-construction',
   'forklift-certification',
   'cdl-class-a',
+  'new-york-cdl',
+  'new-york-cdl-es',
   'california-dmv-permit-test',
   'california-dmv-permit-test-es',
   'california-dmv-motorcycle-test',

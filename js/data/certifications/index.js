@@ -1512,6 +1512,195 @@ export const certifications = [
     "bankDate": "2026-05-07"
   },
   {
+    "slug": "new-york-cdl",
+    "name": "New York CDL",
+    "code": "NY CDL",
+    "vendor": "New York State Department of Motor Vehicles",
+    "category": "Transportation",
+    "tagline": "Practice for the New York CDL permit knowledge tests, based on the state's free Commercial Driver's Manual",
+    "domains": [
+      {
+        "slug": "licensing-tests-and-disqualifications",
+        "name": "New York CDL Licensing, Tests, and Disqualifications",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "inspection-control-seeing-and-space",
+        "name": "Inspection, Vehicle Control, Seeing, and Space",
+        "number": "2.0",
+        "weight": 14
+      },
+      {
+        "slug": "hazards-conditions-and-emergencies",
+        "name": "Distractions, Conditions, Crossings, and Emergencies",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "transporting-cargo-safely",
+        "name": "Transporting Cargo Safely",
+        "number": "4.0",
+        "weight": 7
+      },
+      {
+        "slug": "transporting-passengers",
+        "name": "Transporting Passengers",
+        "number": "5.0",
+        "weight": 7
+      },
+      {
+        "slug": "air-brakes",
+        "name": "Air Brakes",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "combination-vehicles",
+        "name": "Combination Vehicles",
+        "number": "7.0",
+        "weight": 7
+      },
+      {
+        "slug": "doubles-and-triples",
+        "name": "Doubles and Triples",
+        "number": "8.0",
+        "weight": 5
+      },
+      {
+        "slug": "tank-vehicles",
+        "name": "Tank Vehicles",
+        "number": "9.0",
+        "weight": 5
+      },
+      {
+        "slug": "hazardous-materials",
+        "name": "Hazardous Materials",
+        "number": "10.0",
+        "weight": 10
+      },
+      {
+        "slug": "school-buses",
+        "name": "School Buses",
+        "number": "11.0",
+        "weight": 7
+      },
+      {
+        "slug": "pre-trip-inspection-and-skills-tests",
+        "name": "Pre-Trip Inspection, Basic Control, and Road Test",
+        "number": "12.0",
+        "weight": 5
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "NY CDL",
+      "New York CDL test",
+      "NY CDL permit test",
+      "New York CDL permit test",
+      "CDL-10",
+      "NYS CDL",
+      "New York commercial driver license"
+    ],
+    "group": "cdl",
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "new-york-cdl-es",
+    "name": "Licencia CDL de Nueva York (en español)",
+    "code": "NY CDL",
+    "vendor": "New York DMV",
+    "category": "Transportation",
+    "tagline": "Practique en español para las pruebas escritas de la CDL de Nueva York, con base en el manual oficial CDL-10S del DMV",
+    "domains": [
+      {
+        "slug": "licencias-comerciales-en-nueva-york",
+        "name": "Licencias comerciales en Nueva York",
+        "number": "1.0",
+        "weight": 8
+      },
+      {
+        "slug": "inspeccion-y-control-basico-del-vehiculo",
+        "name": "Inspección y control básico del vehículo",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "peligros-emergencias-y-aptitud-para-conducir",
+        "name": "Peligros, emergencias y aptitud para conducir",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "transporte-seguro-de-la-carga",
+        "name": "Transporte seguro de la carga",
+        "number": "4.0",
+        "weight": 8
+      },
+      {
+        "slug": "transporte-de-pasajeros",
+        "name": "Transporte de pasajeros",
+        "number": "5.0",
+        "weight": 7
+      },
+      {
+        "slug": "frenos-de-aire",
+        "name": "Frenos de aire",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "vehiculos-combinados",
+        "name": "Vehículos combinados",
+        "number": "7.0",
+        "weight": 9
+      },
+      {
+        "slug": "remolques-dobles-y-triples",
+        "name": "Remolques dobles y triples",
+        "number": "8.0",
+        "weight": 6
+      },
+      {
+        "slug": "vehiculos-cisterna",
+        "name": "Vehículos cisterna",
+        "number": "9.0",
+        "weight": 5
+      },
+      {
+        "slug": "materiales-peligrosos",
+        "name": "Materiales peligrosos",
+        "number": "10.0",
+        "weight": 10
+      },
+      {
+        "slug": "autobuses-escolares",
+        "name": "Autobuses escolares",
+        "number": "11.0",
+        "weight": 6
+      },
+      {
+        "slug": "inspeccion-previa-y-examen-de-habilidades",
+        "name": "Inspección previa al viaje y examen de habilidades",
+        "number": "12.0",
+        "weight": 5
+      }
+    ],
+    "lang": "es",
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "CDL Nueva York",
+      "CDL en español",
+      "NY CDL Spanish",
+      "Licencia comercial Nueva York",
+      "Examen CDL en español"
+    ],
+    "group": "cdl",
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "california-dmv-permit-test",
     "name": "California DMV Permit Test",
     "code": "CA DMV",

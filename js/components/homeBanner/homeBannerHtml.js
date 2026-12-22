@@ -8,12 +8,16 @@ import { HOME_SLIDES } from '../../data/homeSlides.js';
 import { t } from '../../i18n/t.js';
 import { starsSlideHtml } from './starsSlideHtml.js';
 import { toeflSlideHtml } from './toeflSlideHtml.js';
+import { roadSignsSlideHtml } from './roadSignsSlideHtml.js';
+import { secplusSlideHtml } from './secplusSlideHtml.js';
 import { countdownSlideHtml } from './countdownSlideHtml.js';
 import { revealDatedSlides } from './revealDatedSlides.js';
 
 const LOOKS = {
   'stars-and-stripes': { cls: 'hb-usj', html: starsSlideHtml },
   toefl: { cls: 'hb-tf', html: toeflSlideHtml },
+  'road-signs': { cls: 'hb-rs', html: roadSignsSlideHtml },
+  secplus: { cls: 'hb-sp', html: secplusSlideHtml },
   countdown: { cls: 'ny', html: countdownSlideHtml },
 };
 
@@ -23,7 +27,7 @@ export function homeBannerHtml({ inlineScript = false } = {}) {
   const dated = slides.some(s => s.from || s.until);
   const attr = (name, value) => (value ? ` data-${name}="${value}"` : '');
   const items = slides.map(s => `
-          <a class="hb-slide ${LOOKS[s.look].cls}" href="${s.href}"${attr('from', s.from)}${attr('to', s.to)}${attr('until', s.until)}${s.from || s.until ? ' hidden' : ''}>${LOOKS[s.look].html()}
+          <a class="hb-slide ${LOOKS[s.look].cls}" href="${s.href}"${attr('from', s.from)}${attr('to', s.to)}${attr('until', s.until)}${s.from || s.until ? ' hidden' : ''}>${LOOKS[s.look].html(s)}
           </a>`).join('');
   const script = inlineScript && dated
     ? `\n        <script>(${revealDatedSlides})(document.getElementById('home-banner'));</script>`

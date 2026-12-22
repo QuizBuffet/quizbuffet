@@ -299,6 +299,24 @@ for (const cert of certifications) {
   console.log(`Title year (build ${date}): ${marked} cert and domain pages carry it.`);
 }
 
+// Home banner slides that quote a bank's numbers (js/data/homeSlides.js: questions, signs) must
+// match the bank: questions = the test's count in data/counts.json, signs = distinct `sign` ids.
+{
+  const { HOME_SLIDES } = await import(pathToFileURL(path.join(ROOT, 'js', 'data', 'homeSlides.js')).href);
+  let perCert = {};
+  try { perCert = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'counts.json'), 'utf8')).perCert || {}; } catch {}
+  for (const s of HOME_SLIDES) {
+    if (s.questions == null && s.signs == null) continue;
+    const slug = String(s.href || '').split('/').filter(Boolean)[0];
+    const dir = path.join(ROOT, 'data', 'certifications', slug);
+    const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
+    const signs = new Set();
+    for (const f of files) for (const q of loadDomainQuestions(slug, f.slice(0, -5)) || []) if (q.sign) signs.add(q.sign);
+    if (s.questions != null && s.questions !== perCert[slug]) failures.push(`js/data/homeSlides.js: ${s.look} says ${s.questions} questions, data/counts.json has ${perCert[slug]} for ${slug}`);
+    if (s.signs != null && s.signs !== signs.size) failures.push(`js/data/homeSlides.js: ${s.look} says ${s.signs} signs, the ${slug} bank uses ${signs.size}`);
+  }
+}
+
 console.log(`Audited ${certifications.length} live certs, ${shellsAudited} noindex SPA route shells and ${embedsAudited} embed pages.\n`);
 
 if (warnings.length) {

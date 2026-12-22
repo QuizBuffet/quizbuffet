@@ -1,7 +1,10 @@
 // The slides of the one banner slot at the top of the home page, in the order they show.
 // Reorder: move a line. Remove a slide: delete its line. Hide the whole slot: leave the list empty.
 // look picks the template in js/components/homeBanner/ (and its strings in js/i18n/en.js):
-//   'stars-and-stripes' (U.S. Citizenship Test), 'toefl', 'countdown' (New Year).
+//   'stars-and-stripes' (U.S. Citizenship Test), 'toefl', 'road-signs' (US Road Signs Practice
+//   Test; questions = its count in data/counts.json, signs = distinct `sign` ids in its bank:
+//   update both when the bank changes), 'secplus' (Security+ SY0-801; questions = its count in
+//   data/counts.json), 'countdown' (New Year).
 // href is where a click on the slide goes.
 // Optional dates, checked in the visitor's browser, so a slide drops out with no new build:
 //   from / to: 'MM-DD', a season that returns every year (it may run over New Year);
@@ -10,5 +13,7 @@
 export const HOME_SLIDES = [
   { look: 'stars-and-stripes', href: '/us-citizenship-test/' },
   { look: 'toefl', href: '/toefl/' },
+  { look: 'road-signs', href: '/us-road-signs-practice-test/', questions: 288, signs: 236 },
+  { look: 'secplus', href: '/comptia-security-plus-sy0-801/', questions: 1900 },
   { look: 'countdown', href: '#cert-list', from: '12-01', to: '01-07' },
 ];

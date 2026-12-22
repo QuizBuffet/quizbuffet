@@ -5928,8 +5928,10 @@ html, body {
    auto-advance. index.html inlines the box and the one-slide-wide track for first paint.
    Every slide is one link built from the same parts, in the same places: .hb-art (decoration,
    behind), .hb-kicker, .hb-title, .hb-sub, .hb-cta, .hb-note. Each keeps its own colours:
-   .hb-usj (stars and stripes), .hb-tf (TOEFL), .ny (New Year countdown with lights and snow).
-   Plain CSS and inline SVG, no image request. Everything that moves animates transform or
+   .hb-usj (stars and stripes), .hb-tf (TOEFL), .hb-rs (US Road Signs, guide-sign green), .hb-sp (Security+
+   SY0-801, indigo with shields), .ny (New
+   Year countdown with lights and snow). Plain CSS and inline SVG; the only image requests are the
+   road signs slide's two lazy sign drawings. Everything that moves animates transform or
    opacity only, and only on the slide that shows while the slot is on screen (see the pause
    rule at the end of this block). */
 .hb { position: relative; max-width: 980px; height: 256px; margin: 20px auto 0; overflow: hidden; isolation: isolate; border-radius: 14px; background: #101f52; box-shadow: 0 1px 2px rgba(10, 18, 50, 0.2), 0 16px 30px -16px rgba(10, 18, 50, 0.6); }
@@ -6026,6 +6028,42 @@ html, body {
 .tf-note { color: #dcecf6; }
 .tf-cta { padding-left: 18px; padding-right: 18px; color: #0f3048; }
 @media (hover: hover) { .hb-tf:hover .tf-cta { background: #d3e9f6; } }
+
+/* Slide: US Road Signs Practice Test, in highway guide-sign green with a white inset border, and two
+   of our own sign drawings (icons/signs/, decoration) in the corners: STOP top left, a curve warning
+   bottom right, kept clear of the text. They sway a little only with no-preference motion. */
+.hb-rs { background: #0d5a3a radial-gradient(120% 95% at 50% 0%, #166b48 0%, #0f5c3f 45%, #0a4630 100%); }
+.hb-slide > .rs-art::before { content: ''; position: absolute; inset: 7px; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 10px; }
+.rs-art img { position: absolute; bottom: -12px; width: 50px; height: 50px; }
+.rs-stop { left: 38px; transform: rotate(-10deg); }
+.rs-warn { right: 38px; transform: rotate(9deg); }
+.rs-kicker { color: #fae38a; }
+.rs-note { color: #e4f1ea; }
+.rs-cta { color: #0a4630; }
+@media (hover: hover) { .hb-rs:hover .rs-cta { background: #f6d955; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rs-stop { transform-origin: 50% 0; animation: rs-sway 5s ease-in-out infinite; }
+  .rs-warn { transform-origin: 50% 100%; animation: rs-sway-b 6s ease-in-out infinite; }
+}
+@keyframes rs-sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg); } }
+@keyframes rs-sway-b { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(3deg); } }
+
+/* Slide: Security+ SY0-801, deep indigo with two shield outlines (CSS only, decoration): 701 faded
+   on the left, 801 bright on the right, kept clear of the text. The 801 shield lifts a little only
+   with no-preference motion. */
+.hb-sp { background: #1d1540 radial-gradient(120% 95% at 50% 0%, #3a2a78 0%, #271c58 45%, #160f33 100%); }
+.sp-art b { position: absolute; bottom: -12px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 42px; height: 50px; padding-bottom: 4px; border: 2px solid; border-radius: 6px 6px 50% 50% / 6px 6px 60% 60%; font: 800 14px/1 Nunito, system-ui, sans-serif; letter-spacing: 0.02em; }
+.sp-old { left: 38px; color: rgba(255, 255, 255, 0.4); transform: rotate(-8deg); }
+.sp-new { right: 38px; color: #f9c96b; background: rgba(249, 201, 107, 0.12); transform: rotate(8deg); }
+.sp-code { white-space: nowrap; font-family: Nunito, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.01em; }
+.sp-kicker { color: #f9c96b; }
+.sp-note { color: #ece6fa; }
+.sp-cta { color: #271c58; }
+@media (hover: hover) { .hb-sp:hover .sp-cta { background: #f9c96b; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sp-new { animation: sp-lift 5s ease-in-out infinite; }
+}
+@keyframes sp-lift { 0%, 100% { transform: rotate(8deg); } 50% { transform: translateY(-4px) rotate(4deg); } }
 
 /* Slide: New Year countdown (js/components/newYear/), in season Dec 1 to Jan 7 (js/data/homeSlides.js).
    Snow falls inside the slide (::before, ::after); a string of lights hangs along the top edge. */
@@ -6160,6 +6198,18 @@ html, body {
   .tf-title { max-width: 15em; }
   .tf-note { max-width: none; }
   .tf-cta { padding-left: 30px; padding-right: 30px; }
+  .rs-art img { bottom: -14px; width: 66px; height: 66px; }
+  .rs-stop { left: 18px; }
+  .rs-warn { right: 18px; }
+  .rs-title { max-width: 15em; }
+  .rs-note { max-width: 30em; }
+  .rs-cta { padding-left: 30px; padding-right: 30px; }
+  .sp-art b { bottom: -12px; width: 62px; height: 72px; font-size: 18px; }
+  .sp-old { left: 18px; }
+  .sp-new { right: 18px; }
+  .sp-title { max-width: 16em; }
+  .sp-note { max-width: 30em; }
+  .sp-cta { padding-left: 30px; padding-right: 30px; }
   .ny { padding-top: 40px; }
   .hb-slide > .ny-clock { gap: 10px; margin-top: 14px; }
   .ny-unit { width: 72px; }
@@ -6168,6 +6218,16 @@ html, body {
   .ny-sep { display: block; padding-top: 10px; }
   .ny-note { margin-top: 12px; }
   .xmas-lights i { width: 46px; }
+}
+@media (min-width: 980px) {
+  .rs-art img { bottom: auto; top: 50%; width: 104px; height: 104px; margin-top: -52px; }
+  .rs-stop { left: 5%; }
+  .rs-warn { right: 5%; }
+}
+@media (min-width: 1040px) {
+  .sp-art b { bottom: auto; top: 50%; width: 88px; height: 102px; margin-top: -51px; font-size: 25px; border-width: 3px; }
+  .sp-old { left: 4%; }
+  .sp-new { right: 4%; }
 }
 /* Nothing animates on a slide that is not the one showing, or while the slot is off screen. */
 .hb.is-away .hb-slide *,
@@ -6652,10 +6712,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 .jbp-bar { height: 4px; border-radius: 2px; background: #1f2735; overflow: hidden; }
 .jbp-bar i { display: block; width: 70%; height: 100%; background: var(--jb-amber); }
 .jb-demo-flashcards { perspective: 700px; }
-.jbr-card { display: flex; align-items: center; gap: 12px; width: min(270px, 86%); }
-.jbr-plate { flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 10px; background: #ecebe5; }
-.jbr-plate img { display: block; width: 56px; height: 56px; }
-.jbr-as { flex: 1; display: grid; gap: 5px; }
 .jbf-deck, .jbf-card { position: absolute; width: 74px; height: 100px; border-radius: 10px; }
 .jbf-deck { transform: translate(8px, 6px) rotate(7deg); border: 1px solid #3a4458; background: repeating-linear-gradient(45deg, #172035 0 4px, #111827 4px 8px); }
 .jbf-card { transform-style: preserve-3d; }
@@ -6708,12 +6764,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 .jbt-link::before, .jbt-link::after { content: ''; position: absolute; width: 13px; height: 7px; border: 2px solid var(--jb-amber); border-radius: 4px; top: 11px; transform: rotate(-45deg); }
 .jbt-link::before { left: 4px; top: 14px; }
 .jbt-link::after { left: 12px; top: 7px; }
-.jbv-shield { position: relative; flex: none; width: 60px; height: 70px; background: var(--jb-amber); clip-path: polygon(50% 0, 100% 15%, 100% 55%, 50% 100%, 0 55%, 0 15%); }
-.jbv-shield::before { content: ''; position: absolute; inset: 3px; background: #13233d; clip-path: inherit; }
-.jbv-shield::after { content: ''; position: absolute; left: 23px; top: 20px; width: 11px; height: 22px; border: solid var(--jb-green); border-width: 0 4px 4px 0; transform: rotate(45deg); }
-.jbv-codes { position: relative; flex: none; width: 84px; height: 46px; overflow: hidden; border: 1px solid var(--jb-line); border-radius: 8px; background: #000; }
-.jbv-code { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--jb-amber); font: 700 28px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-shadow: 0 0 12px rgba(255, 197, 77, 0.55); }
-.jbv-old { color: var(--jb-mid); text-shadow: none; opacity: 0; transform: translateY(-100%); }
 
 /* Phones: the panel runs edge to edge (no side margin, corners or frame), and the tabs are one row
    that scrolls sideways (hidden scrollbar; jb-more-l/jb-more-r from bindJumboTabs.js fade an edge
@@ -6752,15 +6802,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jbd-grid { grid-template-columns: repeat(5, 22px); gap: 6px; }
   .jbd-grid i { width: 22px; height: 22px; }
   .jbo-phone { transform: scale(1.3); }
-  .jbr-card { transform: scale(1.2); }
-  .jbv-shield, .jbv-codes { transform: scale(1.3); }
-}
-
-/* 720 to 1039px: nine tabs fit one row from 777px (English) only with narrower tab padding (rail and clock
-   follow it), so the tab row never wraps to a second line where it used to fit. */
-@media (min-width: 720px) and (max-width: 1039px) {
-  #home-jumbo .jb-tab { padding: 0 6px; }
-  .jb-timer, #home-jumbo .jb-tab[aria-selected="true"]::after { left: 4px; right: 4px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -6778,9 +6819,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jbp-a.ok b { animation: jb-pick-b 4s ease-in-out infinite; }
   .jbp-bar i { animation: jb-grow 4s ease-in-out infinite; }
   .jbf-card { animation: jb-flip 4s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-  .jbr-plate img { animation: jb-sign 4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
-  .jbv-old { animation: jb-ver-old 4s ease-in-out infinite; }
-  .jbv-new { animation: jb-ver-new 4s ease-in-out infinite; }
   .jbm-av { animation: jb-orbit 10s linear infinite; }
   .jbm-num { animation: jb-count 4s ease-out infinite; }
   .jbm-x { animation: jb-pop 4s ease-out infinite; }
@@ -6807,9 +6845,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 @keyframes jb-blink { 50% { opacity: 0.25; } }
 @keyframes jb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes jb-in { from { opacity: 0; transform: translateY(10px); } }
-@keyframes jb-sign { 0% { opacity: 0; transform: translateY(-18px) scale(0.7); } 14% { opacity: 1; transform: translateY(2px) scale(1.04); } 20%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.9); } }
-@keyframes jb-ver-old { 0%, 35% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-100%); } }
-@keyframes jb-ver-new { 0%, 35% { opacity: 0; transform: translateY(100%); } 50%, 100% { opacity: 1; transform: none; } }
 @keyframes jb-in-demo { from { opacity: 0; transform: scale(0.96); } }
 @keyframes jb-tick { to { transform: translateX(-50%); } }
 @keyframes jb-pick { 0%, 30% { border-color: #333d50; background: transparent; } 40%, 90% { border-color: var(--jb-green); background: rgba(94, 234, 143, 0.14); } 100% { border-color: #333d50; background: transparent; } }

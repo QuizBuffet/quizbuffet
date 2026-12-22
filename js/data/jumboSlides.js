@@ -5,10 +5,6 @@
 // Run `npm run build:seo` after a change so the static index.html follows.
 export const JUMBO_TEST = 'comptia-security-plus';
 export const JUMBO_TEST_NAME = 'Security+';
-// The road signs slide starts practice on its own test (the first test whose questions show a sign).
-export const JUMBO_SIGNS_TEST = 'us-road-signs-practice-test';
-// The new Security+ version (SY0-801) slide starts its own mixed quiz.
-export const JUMBO_NEW_SEC_TEST = 'comptia-security-plus-sy0-801';
 
 const mix = mode => `/${JUMBO_TEST}/mix/${mode ? `?mode=${mode}` : ''}`;
 
@@ -16,8 +12,6 @@ export const JUMBO_SLIDES = [
   { id: 'practice', pick: true, links: [{ mode: 'practice', href: mix(), label: 'jumbo.practice.cta' }] },
   { id: 'flashcards', pick: true, links: [{ mode: 'flashcards', href: mix('flashcards'), label: 'jumbo.flashcards.cta' }] },
   { id: 'social', pick: true, links: [{ mode: 'social', href: mix('social'), label: 'jumbo.social.cta' }] },
-  { id: 'signs', pick: true, links: [{ mode: 'road-signs', href: `/${JUMBO_SIGNS_TEST}/mix/`, label: 'jumbo.signs.cta' }] },
-  { id: 'secplus', pick: true, links: [{ mode: 'sy0-801', href: `/${JUMBO_NEW_SEC_TEST}/mix/`, label: 'jumbo.secplus.cta' }] },
   { id: 'supercharge', pick: true, links: [
     { mode: 'sudden-death', href: mix('sudden-death'), label: 'jumbo.supercharge.cta' },
     { mode: 'listen', href: mix('listen'), label: 'jumbo.supercharge.listen' },

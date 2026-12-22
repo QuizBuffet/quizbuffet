@@ -2100,13 +2100,13 @@ export const certifications = [
         "slug": "licenses-learner-license-and-gdl",
         "name": "Licenses, Learner License, and the GDL Rules",
         "number": "1.0",
-        "weight": 12
+        "weight": 13
       },
       {
         "slug": "traffic-signals-signs-and-pavement-markings",
         "name": "Signals, Signs, and Road Markings",
         "number": "2.0",
-        "weight": 15
+        "weight": 10
       },
       {
         "slug": "right-of-way",
@@ -2118,7 +2118,7 @@ export const certifications = [
         "slug": "speed-limits-and-following-distance",
         "name": "Speed Limits and Following Distance",
         "number": "4.0",
-        "weight": 9
+        "weight": 10
       },
       {
         "slug": "signaling-turning-passing-and-parking",
@@ -2136,19 +2136,19 @@ export const certifications = [
         "slug": "safe-driving-emergencies-and-road-conditions",
         "name": "Safe Driving, Emergencies, and Road Conditions",
         "number": "7.0",
-        "weight": 14
+        "weight": 15
       },
       {
         "slug": "alcohol-drugs-and-penalties",
         "name": "Alcohol, Drugs, Points, and Penalties",
         "number": "8.0",
-        "weight": 10
+        "weight": 11
       },
       {
         "slug": "insurance-registration-and-crashes",
         "name": "Insurance, Vehicle Registration, Equipment, and Crashes",
         "number": "9.0",
-        "weight": 9
+        "weight": 10
       }
     ],
     "bankWeights": true,
@@ -2172,19 +2172,19 @@ export const certifications = [
         "slug": "licenses-permits-and-testing",
         "name": "Licenses, Permits, and Testing",
         "number": "1.0",
-        "weight": 9
+        "weight": 10
       },
       {
         "slug": "teen-drivers-tadra-and-joshuas-law",
         "name": "Teen Drivers, TADRA, and Joshua's Law",
         "number": "2.0",
-        "weight": 10
+        "weight": 11
       },
       {
         "slug": "traffic-signs-signals-and-markings",
         "name": "Traffic Signs, Signals, and Pavement Markings",
         "number": "3.0",
-        "weight": 14
+        "weight": 11
       },
       {
         "slug": "right-of-way-and-intersections",
@@ -2220,7 +2220,7 @@ export const certifications = [
         "slug": "alcohol-drugs-points-and-penalties",
         "name": "Alcohol, Drugs, Points, and Penalties",
         "number": "9.0",
-        "weight": 10
+        "weight": 11
       },
       {
         "slug": "crashes-safety-belts-and-insurance",
@@ -2264,7 +2264,7 @@ export const certifications = [
         "slug": "traffic-signs-signals-and-pavement-markings",
         "name": "Signs, Signals, and Road Markings",
         "number": "3.0",
-        "weight": 13
+        "weight": 10
       },
       {
         "slug": "intersections-right-of-way-and-turns",
@@ -2276,19 +2276,19 @@ export const certifications = [
         "slug": "passing-and-school-buses",
         "name": "Passing and School Buses",
         "number": "5.0",
-        "weight": 7
+        "weight": 8
       },
       {
         "slug": "parallel-parking-and-parking-rules",
         "name": "Parallel Parking and Parking Rules",
         "number": "6.0",
-        "weight": 7
+        "weight": 8
       },
       {
         "slug": "defensive-driving-speed-and-seat-belts",
         "name": "Defensive Driving, Speed, and Seat Belts",
         "number": "7.0",
-        "weight": 11
+        "weight": 12
       },
       {
         "slug": "alcohol-and-other-drugs",
@@ -2331,43 +2331,55 @@ export const certifications = [
         "slug": "regulatory-signs",
         "name": "Regulatory Signs",
         "number": "1.0",
-        "weight": 20
+        "weight": 17
       },
       {
         "slug": "warning-signs",
         "name": "Warning Signs",
         "number": "2.0",
-        "weight": 21
+        "weight": 19
       },
       {
         "slug": "school-and-pedestrian-signs",
         "name": "School and Pedestrian Signs",
         "number": "3.0",
-        "weight": 10
+        "weight": 9
       },
       {
         "slug": "work-zone-signs",
         "name": "Work Zone Signs",
         "number": "4.0",
-        "weight": 10
+        "weight": 14
       },
       {
         "slug": "guide-and-service-signs",
         "name": "Guide and Service Signs",
         "number": "5.0",
-        "weight": 17
+        "weight": 10
       },
       {
         "slug": "railroad-crossings",
         "name": "Railroad Crossings",
         "number": "6.0",
-        "weight": 8
+        "weight": 3
       },
       {
         "slug": "signals-and-pavement-markings",
         "name": "Signals and Pavement Markings",
         "number": "7.0",
-        "weight": 14
+        "weight": 3
+      },
+      {
+        "slug": "route-markers",
+        "name": "Route Markers and Highway Plaques",
+        "number": "8.0",
+        "weight": 8
+      },
+      {
+        "slug": "parking-signs",
+        "name": "Parking Signs",
+        "number": "9.0",
+        "weight": 17
       }
     ],
     "bankWeights": true,
@@ -2554,6 +2566,97 @@ export const certifications = [
       "enhanced ACT",
       "ACT practice test"
     ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "ged",
+    "name": "GED (General Educational Development)",
+    "code": "GED",
+    "vendor": "GED Testing Service",
+    "category": "Education",
+    "tagline": "Practice all four GED subjects: Math, Reasoning Through Language Arts, Science, and Social Studies",
+    "domains": [
+      {
+        "slug": "mathematical-reasoning",
+        "name": "Mathematical Reasoning",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "reasoning-through-language-arts",
+        "name": "Reasoning Through Language Arts",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "science",
+        "name": "Science",
+        "number": "3.0",
+        "weight": 25
+      },
+      {
+        "slug": "social-studies",
+        "name": "Social Studies",
+        "number": "4.0",
+        "weight": 25
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "GED test",
+      "GED practice test",
+      "high school equivalency",
+      "GED exam",
+      "HSE test"
+    ],
+    "group": "ged",
+    "groupLead": true,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "ged-es",
+    "name": "Examen GED en español",
+    "code": "GED",
+    "vendor": "GED Testing Service",
+    "category": "Education",
+    "tagline": "Practique en español las cuatro materias del examen GED, con explicaciones para cada respuesta",
+    "domains": [
+      {
+        "slug": "razonamiento-matematico",
+        "name": "Razonamiento matemático",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "razonamiento-a-traves-de-las-artes-del-lenguaje",
+        "name": "Razonamiento a través de las artes del lenguaje",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "ciencia",
+        "name": "Ciencia",
+        "number": "3.0",
+        "weight": 25
+      },
+      {
+        "slug": "estudios-sociales",
+        "name": "Estudios sociales",
+        "number": "4.0",
+        "weight": 25
+      }
+    ],
+    "lang": "es",
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "GED en español",
+      "examen GED",
+      "GED Spanish",
+      "GED español",
+      "examen de equivalencia de la secundaria"
+    ],
+    "group": "ged",
     "bankDate": "2026-12-22"
   },
   {

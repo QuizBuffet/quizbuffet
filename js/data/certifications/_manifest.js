@@ -49,6 +49,8 @@ export const order = [
   'asvab',
   'sat',
   'act',
+  'ged',
+  'ged-es',
   'gre',
   'praxis-core',
   'waec-wassce',

@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en" data-title-year="2026">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GED Practice Test (Coming Soon)</title>
-  <meta name="description" content="GED practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <title>GED (General Educational Development) Practice Test 2026</title>
+  <meta name="description" content="Free GED (General Educational Development) practice test online: 1000 exam-style questions across 4 domains with instant feedback and explanations. No">
   <link rel="canonical" href="https://quizbuffet.com/ged/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="GED Practice Test (Coming Soon)">
-  <meta property="og:description" content="GED practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta property="og:title"       content="GED (General Educational Development) Practice Test 2026">
+  <meta property="og:description" content="Free GED (General Educational Development) practice test online: 1000 exam-style questions across 4 domains with instant feedback and explanations. No">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/ged.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/ged/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="GED Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="GED practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No signup">
+  <meta name="twitter:title"       content="GED (General Educational Development) Practice Test 2026">
+  <meta name="twitter:description" content="Free GED (General Educational Development) practice test online: 1000 exam-style questions across 4 domains with instant feedback and explanations. No">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/ged.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
   <link rel="preload" as="style" href="/css/style.min.css?v=9794c2e1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=9794c2e1"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/ged.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,21 @@
     },
     {
       "@type": "Course",
-      "name": "GED Practice Test (Coming Soon)",
+      "name": "GED (General Educational Development) Free Practice Test",
       "courseCode": "GED",
-      "description": "The GED covers four subjects: Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies. Passing it gives adults a high school equivalency credential, which many also need to enlist in the military.",
+      "description": "The GED test is the high school equivalency test from GED Testing Service. It has four separate subject tests, Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies, which you can take together or one at a time, at a test center or online from home where your state allows it. You need a score of at least 145 on each subject to pass and earn your high school equivalency credential. This practice bank has 1,000 original questions, 250 per subject, written to the assessment targets and content topics in the official GED Assessment Guides for Educators, with an explanation for every answer. The questions use short passages, tables described in words, and real-world math, the same kinds of skills the test measures. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to GED Testing Service, and these are original practice questions, not real GED test questions. Confirm prices, age rules, and testing options for your state at ged.com.",
       "url": "https://quizbuffet.com/ged/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-22",
+      "educationalCredentialAwarded": "GED (General Educational Development)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Mathematical Reasoning",
+        "Reasoning Through Language Arts",
+        "Science",
+        "Social Studies"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +177,445 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "GED (General Educational Development)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT17H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Mathematical Reasoning"
+        },
+        {
+          "@type": "Thing",
+          "name": "Reasoning Through Language Arts"
+        },
+        {
+          "@type": "Thing",
+          "name": "Science"
+        },
+        {
+          "@type": "Thing",
+          "name": "Social Studies"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free GED Mathematical Reasoning Questions",
+          "url": "https://quizbuffet.com/ged/mathematical-reasoning/",
+          "numberOfItems": 250,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free GED Reasoning Through Language Arts Questions",
+          "url": "https://quizbuffet.com/ged/reasoning-through-language-arts/",
+          "numberOfItems": 250,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free GED Science Questions",
+          "url": "https://quizbuffet.com/ged/science/",
+          "numberOfItems": 250,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free GED Social Studies Questions",
+          "url": "https://quizbuffet.com/ged/social-studies/",
+          "numberOfItems": 250,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/ged/#sample-questions",
+      "name": "GED Sample Questions",
+      "url": "https://quizbuffet.com/ged/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "GED (General Educational Development)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A stage is an 18-foot by 22-foot rectangle with a half circle attached along one 22-foot side. Using 3.14 for pi, what is the total area?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "396 square feet"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "775.94 square feet"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "1,155.88 square feet"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "585.97 square feet",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. Rectangle: 18 x 22 = 396. Half circle with radius 11: (1/2)(3.14)(11^2) = 189.97. Total: 585.97 square feet."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Monique wrote four sets of ordered pairs using inputs from 0 to 7. Which set represents a function?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "{(7, -2), (6, -4), (7, 1), (0, 8)}"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "{(7, -2), (6, -4), (5, -9), (5, 8)}"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "{(7, -2), (6, -4), (6, -9), (0, 8)}"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "{(7, -2), (6, -4), (5, -9), (0, 8)}",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. Each input appears only once, so each input has exactly one output."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A building manager's notice contains these two sentences: \"The office will close early on Friday. The heating system is being repaired.\" Which revision combines them most logically?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The office will close early on Friday unless the heating system is being repaired."
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The office will close early on Friday, but the heating system is being repaired."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The office will close early on Friday although the heating system is being repaired."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "The office will close early on Friday because the heating system is being repaired.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. The repair is the reason for the early closing, so 'because' shows the correct relationship."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In this sentence from an online review of a food truck, which replacement for the words in brackets is correct? \"The tacos at this truck [is the best] I have had in years.\"",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "is the best"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "was being the best"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "be the best"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "are the best",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. The subject is 'tacos,' which is plural, so the verb must be 'are.' The phrase 'at this truck' does not change the subject."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What mainly causes the rise and fall of ocean tides on Earth?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Winds blowing across the ocean"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Earthquakes on the seafloor"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Heat from the Sun"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "The Moon's gravity",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. The Moon's gravitational pull creates bulges of water on Earth; the Sun adds a smaller effect."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "After a meal, glucose from digested food is found in the blood flowing away from the small intestine. Which statement best explains how this glucose reaches cells in the brain?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Nerves carry glucose molecules from the stomach and intestine directly up to the brain"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The lungs absorb glucose from the air and pass it to the brain through the trachea"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The liver releases all glucose straight into the brain through a special duct"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Nutrients absorbed in the intestine enter blood vessels and are carried to every tissue",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. The digestive system breaks food into small molecules that are absorbed into the blood, and the circulatory system distributes them throughout the body."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The Fourth Amendment says \"no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.\" What does \"particularly describing\" require of a search warrant?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "It must be approved in writing by the person whose home is going to be searched"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It must explain the political views of the person searched"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It must be signed by at least two different judges"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "It must name the specific place and items the police may search for",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. A warrant must be specific, which prevents general searches of anything the police want."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which question would best help a reader judge the credibility of this claim? A flyer from a group funded by soda makers says: \"Studies show that taxes on sugary drinks do nothing to improve health and only hurt working families.\"",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Was the flyer mailed to homes, or was it handed out to people walking on the street?"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "How many colors are used in the design of the flyer?"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Does the flyer use short sentences that are easy to read?"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Who conducted the studies, and does the group have a financial stake in the outcome?",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. Checking the source of the evidence and the group's interests helps reveal possible bias; a group funded by soda makers benefits if the tax is defeated."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many subjects are on the GED test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The GED has four subject tests: Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies. You do not have to take them all at once. You can schedule each subject separately and space them out at your own pace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the GED test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each subject has its own time limit: Mathematical Reasoning is 115 minutes, Reasoning Through Language Arts is 150 minutes (including 45 minutes for the essay and a 10-minute break), Science is 90 minutes, and Social Studies is 70 minutes. Taken together, that is a little over 7 hours of testing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What score do you need to pass the GED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need at least 145 on each of the four subjects to pass and earn your high school equivalency. A score of 165 to 174 on a subject is GED College Ready, and 175 to 200 is GED College Ready + Credit, which could qualify you for up to 10 college credit hours depending on the school."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take the GED test online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in most states. The online GED test is taken at home on a computer with a webcam, watched by a live online proctor. To schedule it, you must score \"green\" (likely to pass) on the GED Ready practice test for that subject within the last 60 days. Some states, for example Connecticut, do not offer online testing, so check your state rules on ged.com."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the GED test cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The price is set by each state, so it differs from place to place, and testing online can cost a different amount than testing at a center. Pick your state on the official GED price and rules page to see the current cost for each subject."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the GED test offered in Spanish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The GED test is available in English and Spanish, including the online version. QuizBuffet also has a separate free practice test in Spanish, Examen GED en español, with its own questions for all four subjects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use a calculator on the GED?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on some parts. An on-screen calculator is available on part 2 of the Mathematical Reasoning test and on the Science and Social Studies tests, and at a test center you may bring your own TI-30XS calculator. The Math test also gives you a formula sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you fail a GED subject?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You only retake the subject you did not pass. At a test center you get two more attempts that you can schedule at any time; after three attempts you wait 60 days before each new try. Online, you can retake once, then wait 60 days. Your state may have extra rules."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The GED Study Guide",
+      "description": "Free GED (General Educational Development) practice test online: 1000 exam-style questions across 4 domains with instant feedback and explanations. No",
+      "url": "https://quizbuffet.com/ged/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/ged.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/ged/"
+      }
     }
   ]
 }
@@ -175,126 +630,344 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> GED (General Educational Development)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #1</div>
-      <h1 class="cs-hero-title">GED (General Educational Development)</h1>
-      <p class="cs-hero-meta"><strong translate="no">GED</strong> · GED Testing Service · Education</p>
-      <p class="cs-hero-tagline">High school equivalency test in four subjects</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">GED</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="ged">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: GED (General Educational Development) (GED)">
-        <input type="hidden" name="cert_slug" value="ged">
-        <input type="hidden" name="cert_name" value="GED (General Educational Development)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20GED%20(General%20Educational%20Development)%20(GED)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The GED covers four subjects: Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies. Passing it gives adults a high school equivalency credential, which many also need to enlist in the military.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=GED%20Testing%20Service%20GED%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official GED Testing Service exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DGED%2520GED%2520(General%2520Educational%2520Development)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">GED courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=GED%20GED%20(General%20Educational%20Development)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">GED study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=GED%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">GED</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/sat/" data-cs-out="related">
-            <div class="cs-related-name">SAT</div>
-            <div class="cs-related-meta">SAT · College Board</div>
-          </a>
-        
-          <a class="cs-related-card" href="/act/" data-cs-out="related">
-            <div class="cs-related-name">ACT</div>
-            <div class="cs-related-meta">ACT · ACT</div>
-          </a>
-        
-          <a class="cs-related-card" href="/gre/" data-cs-out="related">
-            <div class="cs-related-name">GRE General Test (Graduate Record Examinations)</div>
-            <div class="cs-related-meta">GRE · ETS</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "ged";
-        var code = "GED";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "GED (General Educational Development)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; GED (General Educational Development)</nav>
+      <h1>GED (General Educational Development) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">GED</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <nav class="tg-pick" aria-label="Versions of this test"><p class="tg-label">Pick your version:</p><ul class="tg-list"><li><a class="tg-opt tg-cur" href="/ged/" aria-current="page">GED (General Educational Development)</a></li><li><a class="tg-opt" href="/ged-es/" lang="es" hreflang="es">Examen GED en español <span class="tg-lang">(Español)</span></a></li></ul></nav>
+      <p>Free GED (General Educational Development) practice test with <strong>1000+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">GED</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The GED test is the high school equivalency test from GED Testing Service. It has four separate subject tests, Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies, which you can take together or one at a time, at a test center or online from home where your state allows it. You need a score of at least 145 on each subject to pass and earn your high school equivalency credential. This practice bank has 1,000 original questions, 250 per subject, written to the assessment targets and content topics in the official GED Assessment Guides for Educators, with an explanation for every answer. The questions use short passages, tables described in words, and real-world math, the same kinds of skills the test measures. QuizBuffet is an independent study site. It is not affiliated with, endorsed by, or connected to GED Testing Service, and these are original practice questions, not real GED test questions. Confirm prices, age rules, and testing options for your state at ged.com.</p>
+      <p><em>Four subject tests: Math 115 minutes, Reasoning Through Language Arts 150 minutes, Science 90 minutes, Social Studies 70 minutes · Passing score 145 on each subject · Test center or online · Price varies by state</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Passing score</th><td>145 on each of the four subjects; 165 to 174 is GED College Ready and 175 to 200 is GED College Ready + Credit</td></tr>
+          <tr><th scope="row">Cost</th><td>Varies by state; see the price for your area on ged.com</td></tr>
+          <tr><th scope="row">Delivery</th><td>Computer-based, at a Pearson VUE test center or online from home with a live proctor where your state offers it (online testing requires a &quot;green&quot; GED Ready score within the last 60 days); 4 separate subject tests: Math 115 minutes, Reasoning Through Language Arts 150 minutes (including a 45-minute essay), Science 90 minutes, Social Studies 70 minutes</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Age and other testing requirements vary by state</td></tr>
+          <tr><th scope="row">Retake policy</th><td>At a test center, two retakes per subject at any time, then a 60-day wait after the third attempt and between later attempts; online, one retake before a 60-day wait (state rules may add limits)</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ged.com/about-test/test-subjects.html" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">GED Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="ged/mathematical-reasoning/157" data-key="2">
+        <p class="seo-cq-dom"><a href="/ged/mathematical-reasoning/">1.0 Mathematical Reasoning</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A stage is an 18-foot by 22-foot rectangle with a half circle attached along one 22-foot side. Using 3.14 for pi, what is the total area?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 396 square feet</li><li>B. 775.94 square feet</li><li>C. 585.97 square feet</li><li>D. 1,155.88 square feet</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. 585.97 square feet</strong></p>
+          <p>Correct. Rectangle: 18 x 22 = 396. Half circle with radius 11: (1/2)(3.14)(11^2) = 189.97. Total: 585.97 square feet.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/mathematical-reasoning/133" data-key="0">
+        <p class="seo-cq-dom"><a href="/ged/mathematical-reasoning/">1.0 Mathematical Reasoning</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Monique wrote four sets of ordered pairs using inputs from 0 to 7. Which set represents a function?</p>
+        
+        <ul class="seo-cq-choices"><li>A. {(7, -2), (6, -4), (5, -9), (0, 8)}</li><li>B. {(7, -2), (6, -4), (7, 1), (0, 8)}</li><li>C. {(7, -2), (6, -4), (5, -9), (5, 8)}</li><li>D. {(7, -2), (6, -4), (6, -9), (0, 8)}</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. {(7, -2), (6, -4), (5, -9), (0, 8)}</strong></p>
+          <p>Correct. Each input appears only once, so each input has exactly one output.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/reasoning-through-language-arts/83" data-key="2">
+        <p class="seo-cq-dom"><a href="/ged/reasoning-through-language-arts/">2.0 Reasoning Through Language Arts</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A building manager&#39;s notice contains these two sentences: &quot;The office will close early on Friday. The heating system is being repaired.&quot; Which revision combines them most logically?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The office will close early on Friday unless the heating system is being repaired.</li><li>B. The office will close early on Friday, but the heating system is being repaired.</li><li>C. The office will close early on Friday because the heating system is being repaired.</li><li>D. The office will close early on Friday although the heating system is being repaired.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. The office will close early on Friday because the heating system is being repaired.</strong></p>
+          <p>Correct. The repair is the reason for the early closing, so &#39;because&#39; shows the correct relationship.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/reasoning-through-language-arts/146" data-key="1">
+        <p class="seo-cq-dom"><a href="/ged/reasoning-through-language-arts/">2.0 Reasoning Through Language Arts</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> In this sentence from an online review of a food truck, which replacement for the words in brackets is correct? &quot;The tacos at this truck [is the best] I have had in years.&quot;</p>
+        
+        <ul class="seo-cq-choices"><li>A. is the best</li><li>B. are the best</li><li>C. was being the best</li><li>D. be the best</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. are the best</strong></p>
+          <p>Correct. The subject is &#39;tacos,&#39; which is plural, so the verb must be &#39;are.&#39; The phrase &#39;at this truck&#39; does not change the subject.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/science/161" data-key="0">
+        <p class="seo-cq-dom"><a href="/ged/science/">3.0 Science</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What mainly causes the rise and fall of ocean tides on Earth?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The Moon&#39;s gravity</li><li>B. Winds blowing across the ocean</li><li>C. Earthquakes on the seafloor</li><li>D. Heat from the Sun</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. The Moon&#39;s gravity</strong></p>
+          <p>Correct. The Moon&#39;s gravitational pull creates bulges of water on Earth; the Sun adds a smaller effect.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/science/152" data-key="2">
+        <p class="seo-cq-dom"><a href="/ged/science/">3.0 Science</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> After a meal, glucose from digested food is found in the blood flowing away from the small intestine. Which statement best explains how this glucose reaches cells in the brain?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Nerves carry glucose molecules from the stomach and intestine directly up to the brain</li><li>B. The lungs absorb glucose from the air and pass it to the brain through the trachea</li><li>C. Nutrients absorbed in the intestine enter blood vessels and are carried to every tissue</li><li>D. The liver releases all glucose straight into the brain through a special duct</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Nutrients absorbed in the intestine enter blood vessels and are carried to every tissue</strong></p>
+          <p>Correct. The digestive system breaks food into small molecules that are absorbed into the blood, and the circulatory system distributes them throughout the body.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/social-studies/99" data-key="3">
+        <p class="seo-cq-dom"><a href="/ged/social-studies/">4.0 Social Studies</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> The Fourth Amendment says &quot;no Warrants shall issue, but upon probable cause, supported by Oath or affirmation, and particularly describing the place to be searched, and the persons or things to be seized.&quot; What does &quot;particularly describing&quot; require of a search warrant?</p>
+        
+        <ul class="seo-cq-choices"><li>A. It must be approved in writing by the person whose home is going to be searched</li><li>B. It must explain the political views of the person searched</li><li>C. It must be signed by at least two different judges</li><li>D. It must name the specific place and items the police may search for</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. It must name the specific place and items the police may search for</strong></p>
+          <p>Correct. A warrant must be specific, which prevents general searches of anything the police want.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ged/social-studies/205" data-key="0">
+        <p class="seo-cq-dom"><a href="/ged/social-studies/">4.0 Social Studies</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Which question would best help a reader judge the credibility of this claim? A flyer from a group funded by soda makers says: &quot;Studies show that taxes on sugary drinks do nothing to improve health and only hurt working families.&quot;</p>
+        
+        <ul class="seo-cq-choices"><li>A. Who conducted the studies, and does the group have a financial stake in the outcome?</li><li>B. Was the flyer mailed to homes, or was it handed out to people walking on the street?</li><li>C. How many colors are used in the design of the flyer?</li><li>D. Does the flyer use short sentences that are easy to read?</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Who conducted the studies, and does the group have a financial stake in the outcome?</strong></p>
+          <p>Correct. Checking the source of the evidence and the group&#39;s interests helps reveal possible bias; a group funded by soda makers benefits if the tax is defeated.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/ged/mathematical-reasoning/"><strong>1.0 Mathematical Reasoning</strong>, 250 questions</a></li>
+          <li><a href="/ged/reasoning-through-language-arts/"><strong>2.0 Reasoning Through Language Arts</strong>, 250 questions</a></li>
+          <li><a href="/ged/science/"><strong>3.0 Science</strong>, 250 questions</a></li>
+          <li><a href="/ged/social-studies/"><strong>4.0 Social Studies</strong>, 250 questions</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">GED</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">GED</dt><dd>General Educational Development, the high school equivalency test made up of four subject tests</dd></div>
+        <div><dt translate="no">HSE</dt><dd>High school equivalency, the credential you earn by passing all four GED subjects</dd></div>
+        <div><dt translate="no">RLA</dt><dd>Reasoning Through Language Arts, the GED subject on reading, arguments, grammar, and the essay</dd></div>
+        <div><dt translate="no">ER</dt><dd>Extended response, the 45-minute essay on the RLA test in which you analyze two source texts</dd></div>
+        <div><dt translate="no">GED Ready</dt><dd>The official GED practice test; a green score means you are likely to pass and is required for online testing</dd></div>
+        <div><dt translate="no">TI-30XS</dt><dd>The scientific calculator allowed on parts of the GED; an on-screen version is built into the test</dd></div>
+        <div><dt translate="no">OP</dt><dd>Online proctored testing: taking the GED at home on a webcam-equipped computer watched by a live proctor</dd></div>
+        <div><dt translate="no">GCF</dt><dd>Greatest common factor, the largest number that divides two or more numbers evenly</dd></div>
+        <div><dt translate="no">LCM</dt><dd>Least common multiple, the smallest number that is a multiple of two or more numbers</dd></div>
+        <div><dt translate="no">PEMDAS</dt><dd>Order of operations: parentheses, exponents, multiplication and division, addition and subtraction</dd></div>
+        <div><dt translate="no">IQR</dt><dd>Interquartile range, the third quartile minus the first quartile, the width of the box in a box plot</dd></div>
+        <div><dt translate="no">DNA</dt><dd>Deoxyribonucleic acid, the molecule that carries hereditary information in chromosomes</dd></div>
+        <div><dt translate="no">RNA</dt><dd>Ribonucleic acid, the molecule that carries DNA instructions to build proteins</dd></div>
+        <div><dt translate="no">ATP</dt><dd>Adenosine triphosphate, the molecule cells use to store and deliver energy</dd></div>
+        <div><dt translate="no">CO2</dt><dd>Carbon dioxide, the gas plants take in for photosynthesis and organisms release in respiration</dd></div>
+        <div><dt translate="no">UV</dt><dd>Ultraviolet radiation from the Sun, much of which the ozone layer absorbs</dd></div>
+        <div><dt translate="no">pH</dt><dd>A 0 to 14 scale showing whether a solution is acidic, neutral, or basic</dd></div>
+        <div><dt translate="no">kWh</dt><dd>Kilowatt-hour, a unit of electrical energy used on utility bills</dd></div>
+        <div><dt translate="no">GDP</dt><dd>Gross domestic product, the value of all final goods and services a country produces in a period</dd></div>
+        <div><dt translate="no">CPI</dt><dd>Consumer Price Index, a measure of price changes used to track inflation</dd></div>
+        <div><dt translate="no">Fed</dt><dd>The Federal Reserve System, the central bank of the United States, which sets monetary policy</dd></div>
+        <div><dt translate="no">FEMA</dt><dd>Federal Emergency Management Agency, part of the Department of Homeland Security, which leads disaster response</dd></div>
+        <div><dt translate="no">NATO</dt><dd>North Atlantic Treaty Organization, the Western military alliance formed in 1949</dd></div>
+        <div><dt translate="no">UN</dt><dd>United Nations, the international organization founded in 1945 after World War II</dd></div>
+        <div><dt translate="no">USSR</dt><dd>Union of Soviet Socialist Republics, the Cold War rival of the United States, dissolved in 1991</dd></div>
+        <div><dt translate="no">SCOTUS</dt><dd>Supreme Court of the United States, the highest court in the federal judicial branch</dd></div>
+        <div><dt translate="no">mph</dt><dd>Miles per hour, a unit of speed</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/ged/acronyms/">All 27 GED acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">GED</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Order of operations</dt><dd>Mathematical Reasoning: evaluating expressions with parentheses, exponents, multiplication and division, then addition and subtraction</dd></div>
+        <div><dt>Ratios and proportions</dt><dd>Mathematical Reasoning: comparing quantities and solving for a missing value, including unit conversions</dd></div>
+        <div><dt>Unit rate</dt><dd>Mathematical Reasoning: a rate per one unit, such as price per ounce or miles per hour</dd></div>
+        <div><dt>Percent change</dt><dd>Mathematical Reasoning: the change divided by the original amount, written as a percent increase or decrease</dd></div>
+        <div><dt>Simple interest</dt><dd>Mathematical Reasoning: interest found with I = Prt, principal times rate times time</dd></div>
+        <div><dt>Scientific notation</dt><dd>Mathematical Reasoning: writing very large or small numbers as a number from 1 to 10 times a power of 10</dd></div>
+        <div><dt>Absolute value</dt><dd>Mathematical Reasoning: a number&#39;s distance from zero, used to find the distance between two numbers</dd></div>
+        <div><dt>Pythagorean theorem</dt><dd>Mathematical Reasoning: in a right triangle, a^2 + b^2 = c^2, where c is the hypotenuse</dd></div>
+        <div><dt>Area and perimeter</dt><dd>Mathematical Reasoning: the space inside a flat figure and the distance around it, including circles and composite figures</dd></div>
+        <div><dt>Volume and surface area</dt><dd>Mathematical Reasoning: the space inside a solid and the total area of its faces, using the formula sheet</dd></div>
+        <div><dt>Mean, median, and mode</dt><dd>Mathematical Reasoning: measures of center, including weighted averages and finding a missing data value</dd></div>
+        <div><dt>Probability</dt><dd>Mathematical Reasoning: favorable outcomes over possible outcomes, for simple and compound events</dd></div>
+        <div><dt>Permutations and combinations</dt><dd>Mathematical Reasoning: counting arrangements where order matters and groups where it does not</dd></div>
+        <div><dt>Linear equations</dt><dd>Mathematical Reasoning: solving equations such as 3(x - 2) = 2x + 5 and writing them from word problems</dd></div>
+        <div><dt>Linear inequalities</dt><dd>Mathematical Reasoning: solving inequalities, flipping the sign when dividing by a negative, and graphing them on a number line</dd></div>
+        <div><dt>Systems of equations</dt><dd>Mathematical Reasoning: two equations solved together by substitution, elimination, or graphing</dd></div>
+        <div><dt>Factoring</dt><dd>Mathematical Reasoning: rewriting a polynomial as a product, such as x^2 + 5x + 6 = (x + 2)(x + 3)</dd></div>
+        <div><dt>Quadratic equations</dt><dd>Mathematical Reasoning: equations with an x^2 term, solved by factoring or the quadratic formula</dd></div>
+        <div><dt>Slope</dt><dd>Mathematical Reasoning: rise over run, the rate of change of a line from a graph, table, or equation</dd></div>
+        <div><dt>Slope-intercept form</dt><dd>Mathematical Reasoning: y = mx + b, where m is the slope and b is the y-intercept</dd></div>
+        <div><dt>Function</dt><dd>Mathematical Reasoning: a relation that gives exactly one output for each input, written with notation like f(x)</dd></div>
+        <div><dt>Main idea</dt><dd>Reasoning Through Language Arts: the central point of a passage, stated or implied</dd></div>
+        <div><dt>Supporting details</dt><dd>Reasoning Through Language Arts: the facts, examples, and reasons that back up a main idea</dd></div>
+        <div><dt>Inference</dt><dd>Reasoning Through Language Arts: a conclusion drawn from clues in the text rather than stated outright</dd></div>
+        <div><dt>Theme</dt><dd>Reasoning Through Language Arts: the message or insight about life that a story suggests</dd></div>
+        <div><dt>Author&#39;s purpose</dt><dd>Reasoning Through Language Arts: why a text was written, such as to inform, persuade, or entertain</dd></div>
+        <div><dt>Point of view</dt><dd>Reasoning Through Language Arts: the author&#39;s position on a topic and how it differs from others</dd></div>
+        <div><dt>Tone</dt><dd>Reasoning Through Language Arts: the author&#39;s attitude, shown through word choice</dd></div>
+        <div><dt>Connotation</dt><dd>Reasoning Through Language Arts: the feeling a word carries beyond its dictionary meaning</dd></div>
+        <div><dt>Text structure</dt><dd>Reasoning Through Language Arts: how a text is organized, such as cause and effect, compare and contrast, or problem and solution</dd></div>
+        <div><dt>Transition words</dt><dd>Reasoning Through Language Arts: signal words like however, therefore, and for example that show how ideas connect</dd></div>
+        <div><dt>Claim and evidence</dt><dd>Reasoning Through Language Arts: an argument&#39;s position and the facts or data offered to support it</dd></div>
+        <div><dt>Logical fallacy</dt><dd>Reasoning Through Language Arts: faulty reasoning such as a hasty generalization, false cause, or either-or thinking</dd></div>
+        <div><dt>Rhetorical techniques</dt><dd>Reasoning Through Language Arts: tools such as repetition, analogy, and concession used to persuade</dd></div>
+        <div><dt>Subject-verb agreement</dt><dd>Reasoning Through Language Arts: a singular subject takes a singular verb, and a plural subject a plural verb</dd></div>
+        <div><dt>Pronoun agreement</dt><dd>Reasoning Through Language Arts: a pronoun matches its antecedent in number and has a clear reference</dd></div>
+        <div><dt>Misplaced modifier</dt><dd>Reasoning Through Language Arts: a describing word or phrase placed where it describes the wrong thing</dd></div>
+        <div><dt>Parallel structure</dt><dd>Reasoning Through Language Arts: items in a series or pair written in the same grammatical form</dd></div>
+        <div><dt>Run-on sentence</dt><dd>Reasoning Through Language Arts: two independent clauses joined without proper punctuation or a conjunction</dd></div>
+        <div><dt>Sentence fragment</dt><dd>Reasoning Through Language Arts: a group of words punctuated as a sentence that lacks a subject, a verb, or a complete thought</dd></div>
+        <div><dt>Extended response</dt><dd>Reasoning Through Language Arts: the essay in which you decide which of two arguments is better supported and explain why</dd></div>
+        <div><dt>Scientific method</dt><dd>Science: asking a question, forming a hypothesis, testing it with a controlled experiment, and drawing conclusions</dd></div>
+        <div><dt>Independent and dependent variables</dt><dd>Science: the factor a scientist changes and the factor measured in response</dd></div>
+        <div><dt>Control group</dt><dd>Science: the group in an experiment that does not receive the treatment, used for comparison</dd></div>
+        <div><dt>Homeostasis</dt><dd>Science: how the body keeps internal conditions stable, such as sweating to cool down</dd></div>
+        <div><dt>Photosynthesis and respiration</dt><dd>Science: plants turning light, water, and carbon dioxide into sugar, and cells releasing that energy</dd></div>
+        <div><dt>Energy pyramid</dt><dd>Science: only about 10 percent of energy passes from one level of a food chain to the next</dd></div>
+        <div><dt>Carrying capacity</dt><dd>Science: the largest population an environment can support with its resources</dd></div>
+        <div><dt>Mitosis and meiosis</dt><dd>Science: cell division that makes identical body cells and division that makes sex cells with half the chromosomes</dd></div>
+        <div><dt>Punnett square</dt><dd>Science: a grid that predicts the chances of offspring genotypes from the parents&#39; alleles</dd></div>
+        <div><dt>Natural selection</dt><dd>Science: organisms with helpful inherited traits survive and reproduce more, changing a population over time</dd></div>
+        <div><dt>Newton&#39;s laws of motion</dt><dd>Science: inertia, F = ma, and equal and opposite reactions</dd></div>
+        <div><dt>Density</dt><dd>Science: mass divided by volume; it decides whether an object sinks or floats</dd></div>
+        <div><dt>Kinetic and potential energy</dt><dd>Science: energy of motion and stored energy, and how one changes into the other</dd></div>
+        <div><dt>Endothermic and exothermic reactions</dt><dd>Science: reactions that absorb heat and reactions that release it</dd></div>
+        <div><dt>Conservation of mass</dt><dd>Science: matter is neither created nor destroyed in a chemical reaction, so equations must balance</dd></div>
+        <div><dt>Electromagnetic spectrum</dt><dd>Science: radio waves to gamma rays, ordered by wavelength and frequency</dd></div>
+        <div><dt>Plate tectonics</dt><dd>Science: movement of Earth&#39;s crustal plates, which causes earthquakes, volcanoes, and mountains</dd></div>
+        <div><dt>Greenhouse effect</dt><dd>Science: gases such as carbon dioxide trap heat in the atmosphere and warm Earth&#39;s surface</dd></div>
+        <div><dt>Renewable resources</dt><dd>Science: resources like sunlight and wind that are replaced naturally, unlike fossil fuels</dd></div>
+        <div><dt>Radiometric dating</dt><dd>Science: using the steady decay of radioactive elements to find the age of rocks</dd></div>
+        <div><dt>Separation of powers</dt><dd>Social Studies: dividing government into legislative, executive, and judicial branches</dd></div>
+        <div><dt>Checks and balances</dt><dd>Social Studies: each branch can limit the others, such as the veto, veto override, and judicial review</dd></div>
+        <div><dt>Federalism</dt><dd>Social Studies: power shared between the national government and the states</dd></div>
+        <div><dt>Popular sovereignty</dt><dd>Social Studies: the idea that government&#39;s authority comes from the people</dd></div>
+        <div><dt>Natural rights</dt><dd>Social Studies: rights people hold by birth, such as life, liberty, and the pursuit of happiness</dd></div>
+        <div><dt>Bill of Rights</dt><dd>Social Studies: the first ten amendments to the Constitution, protecting individual liberties</dd></div>
+        <div><dt>Amendment process</dt><dd>Social Studies: proposal by two-thirds of Congress (or a convention) and ratification by three-fourths of the states</dd></div>
+        <div><dt>Electoral College</dt><dd>Social Studies: the system of 538 electors that chooses the president; 270 votes are needed to win</dd></div>
+        <div><dt>Civil War amendments</dt><dd>Social Studies: the 13th, 14th, and 15th Amendments, which ended slavery and protected citizenship and voting rights</dd></div>
+        <div><dt>Civil rights movement</dt><dd>Social Studies: the struggle to end segregation and discrimination, from Brown v. Board of Education to the Voting Rights Act</dd></div>
+        <div><dt>Cold War</dt><dd>Social Studies: the rivalry between the United States and the Soviet Union from the late 1940s to 1991</dd></div>
+        <div><dt>Supply and demand</dt><dd>Social Studies: how buyers and sellers together set prices in a market</dd></div>
+        <div><dt>Opportunity cost</dt><dd>Social Studies: the value of the next best choice you give up when you make a decision</dd></div>
+        <div><dt>Fiscal and monetary policy</dt><dd>Social Studies: government taxing and spending, and the Federal Reserve&#39;s control of money and interest rates</dd></div>
+        <div><dt>Inflation</dt><dd>Social Studies: a general rise in prices that lowers what money can buy</dd></div>
+        <div><dt>Comparative advantage</dt><dd>Social Studies: producing what you can make at a lower opportunity cost and trading for the rest</dd></div>
+        <div><dt>Primary and secondary sources</dt><dd>Social Studies: firsthand records from the time, and later accounts that interpret them</dd></div>
+        <div><dt>Fact, opinion, and bias</dt><dd>Social Studies: telling provable statements from beliefs and spotting one-sided or propagandistic writing</dd></div>
+        <div><dt>Latitude and longitude</dt><dd>Social Studies: the grid lines used to locate any place on Earth</dd></div>
+        <div><dt>Migration and diaspora</dt><dd>Social Studies: movement of people between places and communities living far from their homeland</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DGED%2520GED%2520(General%2520Educational%2520Development)" rel="nofollow sponsored">GED courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's GED (General Educational Development) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">GED</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-22">Last updated: December 22, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The GED Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for GED (General Educational Development)</p>
+      </header>
+
+      <h3 id="ged-why-it-matters">Why GED matters in 2026</h3>
+      <p>GED (General Educational Development) is one of the most recognized credentials issued by GED Testing Service, and 2026 hiring data continues to show GED on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 4 distinct exam domains, with the largest weight on Mathematical Reasoning. For candidates competing in the GED Testing Service ecosystem, GED is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="ged-who-should-take">Who should take GED</h3>
+      <p>GED is most useful for professionals working in or moving toward the GED Testing Service ecosystem. In short: Practice all four GED subjects: Math, Reasoning Through Language Arts, Science, and Social Studies. If you are early in your career, GED is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="ged-exam-structure">Exam structure and difficulty</h3>
+      <p>The GED (General Educational Development) exam is organized into 4 domains, each weighted by the official GED Testing Service exam guide. The heaviest weighting is Mathematical Reasoning at <strong>25% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Social Studies at 25%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Four subject tests: Math 115 minutes, Reasoning Through Language Arts 150 minutes, Science 90 minutes, Social Studies 70 minutes · Passing score 145 on each subject · Test center or online · Price varies by state. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="ged-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for GED:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official GED Testing Service exam guide for GED and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="ged-career">Career outcomes and salary</h3>
+      <p>GED opens doors to roles in the GED Testing Service ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="ged-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill GED candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Mathematical Reasoning. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">GED</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many subjects are on the GED test?</h3>
+          <p>The GED has four subject tests: Mathematical Reasoning, Reasoning Through Language Arts, Science, and Social Studies. You do not have to take them all at once. You can schedule each subject separately and space them out at your own pace.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is the GED test?</h3>
+          <p>Each subject has its own time limit: Mathematical Reasoning is 115 minutes, Reasoning Through Language Arts is 150 minutes (including 45 minutes for the essay and a 10-minute break), Science is 90 minutes, and Social Studies is 70 minutes. Taken together, that is a little over 7 hours of testing.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What score do you need to pass the GED?</h3>
+          <p>You need at least 145 on each of the four subjects to pass and earn your high school equivalency. A score of 165 to 174 on a subject is GED College Ready, and 175 to 200 is GED College Ready + Credit, which could qualify you for up to 10 college credit hours depending on the school.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you take the GED test online?</h3>
+          <p>Yes, in most states. The online GED test is taken at home on a computer with a webcam, watched by a live online proctor. To schedule it, you must score &quot;green&quot; (likely to pass) on the GED Ready practice test for that subject within the last 60 days. Some states, for example Connecticut, do not offer online testing, so check your state rules on ged.com.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the GED test cost?</h3>
+          <p>The price is set by each state, so it differs from place to place, and testing online can cost a different amount than testing at a center. Pick your state on the official GED price and rules page to see the current cost for each subject.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the GED test offered in Spanish?</h3>
+          <p>Yes. The GED test is available in English and Spanish, including the online version. QuizBuffet also has a separate free practice test in Spanish, Examen GED en español, with its own questions for all four subjects.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you use a calculator on the GED?</h3>
+          <p>Yes, on some parts. An on-screen calculator is available on part 2 of the Mathematical Reasoning test and on the Science and Social Studies tests, and at a test center you may bring your own TI-30XS calculator. The Math test also gives you a formula sheet.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if you fail a GED subject?</h3>
+          <p>You only retake the subject you did not pass. At a test center you get two more attempts that you can schedule at any time; after three attempts you wait 60 days before each new try. Online, you can retake once, then wait 60 days. Your state may have extra rules.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/sat/">
+            <div class="cert-related-vendor">College Board</div>
+            <div class="cert-related-name">SAT</div>
+            <div class="cert-related-code" translate="no">SAT</div>
+            <div class="cert-related-tag">College admission test: Reading and Writing and Math, practiced skill by skill</div>
+          </a>
+          <a class="cert-related-card" href="/act/">
+            <div class="cert-related-vendor">ACT</div>
+            <div class="cert-related-name">ACT</div>
+            <div class="cert-related-code" translate="no">ACT</div>
+            <div class="cert-related-tag">Practice for every ACT section: English, math, reading, and the optional science test</div>
+          </a>
+          <a class="cert-related-card" href="/ged-es/">
+            <div class="cert-related-vendor">GED Testing Service</div>
+            <div class="cert-related-name">Examen GED en español</div>
+            <div class="cert-related-code" translate="no">GED</div>
+            <div class="cert-related-tag">Practique en español las cuatro materias del examen GED, con explicaciones para cada respuesta</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/language-and-admissions/">Language and Admissions Tests</a>, <a href="/roadmap/military-citizenship-and-public-service/">Military, Citizenship and Public Service</a>, <a href="/roadmap/moving-to-the-us/">Moving to the US</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/ged/acronyms/">All 27 GED acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-18">Published: December 18, 2026</time> · <time datetime="2026-12-22">Updated: December 22, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

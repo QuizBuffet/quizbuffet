@@ -2576,6 +2576,181 @@ export const certifications = [
     "bankDate": "2026-12-18"
   },
   {
+    "slug": "military-radio-basics",
+    "name": "Military Radio Basics",
+    "code": "ACP 125",
+    "vendor": "NATO and US military publications",
+    "category": "Codes and Radio",
+    "tagline": "Spell like Alfa Bravo Charlie, say numbers the radio way, use ROGER, WILCO and OVER right, and read Zulu time",
+    "domains": [
+      {
+        "slug": "phonetic-alphabet",
+        "name": "Phonetic Alphabet",
+        "number": "1.0",
+        "weight": 24
+      },
+      {
+        "slug": "numbers-and-figures",
+        "name": "Numbers and Figures",
+        "number": "2.0",
+        "weight": 16
+      },
+      {
+        "slug": "procedure-words",
+        "name": "Procedure Words (Prowords)",
+        "number": "3.0",
+        "weight": 24
+      },
+      {
+        "slug": "radio-procedure-and-discipline",
+        "name": "Radio Procedure and Discipline",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "military-time-and-time-zones",
+        "name": "Military Time and Time Zones",
+        "number": "5.0",
+        "weight": 16
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "military alphabet",
+      "NATO phonetic alphabet",
+      "military time",
+      "radio prowords",
+      "Alpha Bravo Charlie"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "military-brevity-codes",
+    "name": "Military Brevity Codes",
+    "code": "ATP 1-02.1",
+    "vendor": "US multi-service publication",
+    "category": "Codes and Radio",
+    "tagline": "WINCHESTER, BINGO, TALLY, BOGEY, ANGELS: learn what the real multi-service brevity words mean",
+    "domains": [
+      {
+        "slug": "air-to-air-and-fighter-terms",
+        "name": "Air-to-Air and Fighter Terms",
+        "number": "1.0",
+        "weight": 13
+      },
+      {
+        "slug": "air-to-surface-and-close-air-support",
+        "name": "Air-to-Surface and Close Air Support",
+        "number": "2.0",
+        "weight": 13
+      },
+      {
+        "slug": "fuel-weapons-and-aircraft-status",
+        "name": "Fuel, Weapons, and Aircraft Status",
+        "number": "3.0",
+        "weight": 13
+      },
+      {
+        "slug": "communications-and-radio-terms",
+        "name": "Communications and Radio Terms",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "maritime-terms",
+        "name": "Maritime and Naval Gunfire Terms",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "identification-and-the-air-picture",
+        "name": "Identification and the Air Picture",
+        "number": "6.0",
+        "weight": 13
+      },
+      {
+        "slug": "air-defense-and-electronic-warfare",
+        "name": "Air Defense and Electronic Warfare",
+        "number": "7.0",
+        "weight": 13
+      },
+      {
+        "slug": "general-and-mission-terms",
+        "name": "General and Mission Terms",
+        "number": "8.0",
+        "weight": 11
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "brevity words",
+      "pilot radio terms",
+      "fighter pilot lingo",
+      "Winchester Bingo Tally",
+      "brevity codes",
+      "military radio words"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "police-radio-codes",
+    "name": "Police Radio Codes",
+    "code": "Ten-Codes",
+    "vendor": "Published agency code lists",
+    "category": "Codes and Radio",
+    "tagline": "Decode real ten-codes from named police lists, see where agencies disagree, and learn why many switched to plain language",
+    "domains": [
+      {
+        "slug": "waynesville-police-ten-codes",
+        "name": "Waynesville (NC) Police Ten-Codes",
+        "number": "1.0",
+        "weight": 30
+      },
+      {
+        "slug": "davidson-county-ten-codes",
+        "name": "Davidson County (NC) Ten-Codes",
+        "number": "2.0",
+        "weight": 26
+      },
+      {
+        "slug": "davidson-county-disposition-and-status-codes",
+        "name": "Davidson County (NC) Disposition and Status Codes",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "same-code-different-meaning",
+        "name": "Same Code, Different Meaning",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "sheriff-phonetic-alphabet",
+        "name": "San Bernardino County Sheriff Phonetic Alphabet",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "plain-language-and-nims",
+        "name": "Plain Language and NIMS",
+        "number": "6.0",
+        "weight": 10
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "police codes",
+      "10-codes",
+      "ten codes",
+      "police scanner codes",
+      "10-4"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "sat",
     "name": "SAT",
     "code": "SAT",

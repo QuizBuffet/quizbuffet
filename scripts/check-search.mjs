@@ -8,6 +8,10 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['military alphabet',['military-radio-basics'],1],
+  ['brevity codes',['military-brevity-codes'],1],
+  ['police codes',['police-radio-codes'],1],
+  ['10-4',['police-radio-codes'],3],
   ['florida 2-15',['florida-insurance-license'],1],
   ['servsafe manager',['servsafe-manager'],1],
   ['florida notary',['florida-notary-exam'],1],

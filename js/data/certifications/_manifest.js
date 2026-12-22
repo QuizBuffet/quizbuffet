@@ -33,6 +33,7 @@ export const order = [
   'osha-10-construction',
   'osha-30-construction',
   'forklift-certification',
+  'epa-608',
   'cdl-class-a',
   'new-york-cdl',
   'new-york-cdl-es',

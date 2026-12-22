@@ -1454,6 +1454,48 @@ export const certifications = [
     "bankDate": "2026-12-19"
   },
   {
+    "slug": "epa-608",
+    "name": "EPA 608 Refrigerant Handling Certification",
+    "code": "EPA 608",
+    "vendor": "EPA",
+    "category": "HVAC",
+    "tagline": "Federal certification required to service and dispose of refrigerant-containing equipment",
+    "domains": [
+      {
+        "slug": "core",
+        "name": "Core",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "type-i",
+        "name": "Type I (Small Appliances)",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "type-ii",
+        "name": "Type II (High-Pressure Appliances)",
+        "number": "3.0",
+        "weight": 25
+      },
+      {
+        "slug": "type-iii",
+        "name": "Type III (Low-Pressure Appliances)",
+        "number": "4.0",
+        "weight": 25
+      }
+    ],
+    "aliases": [
+      "EPA 608 certification",
+      "608 certification",
+      "Universal 608",
+      "Section 608",
+      "EPA Universal"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "cdl-class-a",
     "name": "CDL Class A",
     "code": "CDL-A",

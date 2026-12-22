@@ -61,5 +61,5 @@ export const CATEGORY_ORDER = [
   'Healthcare', 'Safety', 'Trades', 'HVAC', 'Automotive',
   'Transportation', 'Aviation',
   'Real Estate', 'Insurance', 'Mortgage',
-  'Food Service', 'Beauty', 'Fitness', 'Language',
+  'Food Service', 'Beauty', 'Fitness', 'Language', 'Citizenship',
 ];

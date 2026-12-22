@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: 'ACT',   d: 'Territorio de la Capital Australiana (Australian Capital Territory), ubicado entre Sídney y Melbourne; allí está Canberra, la capital del país' },
+  { a: 'NSW',   d: 'Nueva Gales del Sur (New South Wales), la primera colonia que establecieron los británicos; su capital es Sídney' },
+  { a: 'NT',    d: 'Territorio del Norte (Northern Territory), con clima tropical en el norte y desierto rojo en el sur; su capital es Darwin' },
+  { a: 'Qld',   d: 'Queensland, el segundo estado de mayor extensión; su capital es Brisbane' },
+  { a: 'SA',    d: 'Australia Meridional (South Australia), conocida por su costa accidentada y sus regiones vitivinícolas; su capital es Adelaida' },
+  { a: 'Tas.',  d: 'Tasmania, el estado más pequeño, separado del continente por el estrecho de Bass; su capital es Hobart' },
+  { a: 'Vic.',  d: 'Victoria, el estado más pequeño de Australia continental; su capital es Melbourne' },
+  { a: 'WA',    d: 'Australia Occidental (Western Australia), el estado de mayor tamaño; su capital es Perth' },
+  { a: 'AEC',   d: 'Comisión Electoral Australiana (Australian Electoral Commission), organismo independiente que efectúa las elecciones federales y los referéndums y mantiene el padrón electoral federal' },
+  { a: 'AFP',   d: 'Policía Federal Australiana (Australian Federal Police), que investiga delitos contra las leyes federales y cumple funciones policiales generales en el Territorio de la Capital Australiana' },
+  { a: 'ATO',   d: 'Departamento Australiano de Impuestos (Australian Taxation Office), que recauda los impuestos y gestiona los sistemas de impuestos y jubilaciones' },
+  { a: 'MP',    d: 'Miembro del Parlamento (Member of Parliament), representante elegido por votación en un parlamento estatal o en el Parlamento de Australia' },
+  { a: 'Anzac', d: 'Cuerpo de las Fuerzas Armadas de Australia y de Nueva Zelanda, cuyas tropas desembarcaron en Galípoli, Turquía, el 25 de abril de 1915; da nombre al Día de Anzac' },
+];

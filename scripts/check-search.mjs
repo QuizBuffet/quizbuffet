@@ -8,6 +8,12 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['ciudadania australiana',['australian-citizenship-test-es'],1],
+  ['canadian citizenship',['canadian-citizenship-test'],1],
+  ['discover canada',['canadian-citizenship-test'],1],
+  ['test de citoyennete australienne',['australian-citizenship-test-fr'],1],
+  ['australian citizenship',['australian-citizenship-test'],1],
+  ['examen civique',['examen-civique-france'],1],
   ['military alphabet',['military-radio-basics'],1],
   ['brevity codes',['military-brevity-codes'],1],
   ['police codes',['police-radio-codes'],1],

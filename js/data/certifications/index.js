@@ -7987,7 +7987,7 @@ export const certifications = [
     "name": "U.S. Citizenship Test",
     "code": "Civics 2025",
     "vendor": "USCIS",
-    "category": "National Exams",
+    "category": "Citizenship",
     "tagline": "Practice for the 2025 naturalization civics test, built on the 128 official civics questions",
     "domains": [
       {
@@ -8030,9 +8030,263 @@ export const certifications = [
     "bankWeights": true,
     "aliases": [
       "civics test",
-      "naturalization test"
+      "naturalization test",
+      "citizenship test"
     ],
     "bankDate": "2026-12-15"
+  },
+  {
+    "slug": "australian-citizenship-test",
+    "name": "Australian Citizenship Test (Our Common Bond)",
+    "code": "Our Common Bond",
+    "vendor": "Australian Department of Home Affairs",
+    "category": "Citizenship",
+    "tagline": "Practice for the Australian citizenship test, built on the testable section of Our Common Bond",
+    "domains": [
+      {
+        "slug": "australia-and-its-people",
+        "name": "Australia and Its People",
+        "weight": 25
+      },
+      {
+        "slug": "democratic-beliefs-rights-and-liberties",
+        "name": "Australia's Democratic Beliefs, Rights and Liberties",
+        "weight": 23
+      },
+      {
+        "slug": "government-and-the-law",
+        "name": "Government and the Law in Australia",
+        "weight": 29
+      },
+      {
+        "slug": "australian-values",
+        "name": "Australian Values",
+        "weight": 23
+      }
+    ],
+    "lang": "en",
+    "country": "AU",
+    "bankWeights": true,
+    "aliases": [
+      "Australia citizenship test",
+      "Our Common Bond test",
+      "Australian citizenship quiz"
+    ],
+    "group": "australian-citizenship",
+    "groupLead": true,
+    "pace": 135,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "australian-citizenship-test-fr",
+    "name": "Test de citoyenneté australienne (en français)",
+    "code": "Our Common Bond FR",
+    "vendor": "Department of Home Affairs",
+    "category": "Citizenship",
+    "tagline": "Révisez en français le contenu du test de citoyenneté australienne, puis passez à l’anglais : le vrai test se fait uniquement en anglais",
+    "domains": [
+      {
+        "slug": "australie-et-sa-population",
+        "number": "1.0",
+        "name": "L’Australie et sa population",
+        "weight": 24
+      },
+      {
+        "slug": "convictions-democratiques-droits-et-libertes",
+        "number": "2.0",
+        "name": "Les convictions démocratiques, les droits et les libertés en Australie",
+        "weight": 23
+      },
+      {
+        "slug": "gouvernement-et-loi",
+        "number": "3.0",
+        "name": "Le gouvernement et la loi en Australie",
+        "weight": 29
+      },
+      {
+        "slug": "valeurs-australiennes",
+        "number": "4.0",
+        "name": "Les valeurs australiennes",
+        "weight": 24
+      }
+    ],
+    "lang": "fr",
+    "country": "AU",
+    "bankWeights": true,
+    "aliases": [
+      "test citoyenneté australienne",
+      "Our Common Bond français",
+      "citoyenneté australienne"
+    ],
+    "group": "australian-citizenship",
+    "pace": 135,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "australian-citizenship-test-es",
+    "name": "Examen de ciudadanía australiana (en español)",
+    "code": "Our Common Bond ES",
+    "vendor": "Department of Home Affairs",
+    "category": "Citizenship",
+    "tagline": "Estudie en español el contenido del examen de ciudadanía australiana; el examen real es en inglés",
+    "domains": [
+      {
+        "slug": "australia-y-el-pueblo-australiano",
+        "name": "Australia y el pueblo australiano",
+        "number": "1.0",
+        "weight": 26
+      },
+      {
+        "slug": "convicciones-democraticas-derechos-y-libertades",
+        "name": "Convicciones democráticas, derechos y libertades de Australia",
+        "number": "2.0",
+        "weight": 22
+      },
+      {
+        "slug": "el-gobierno-y-las-leyes",
+        "name": "El gobierno y las leyes de Australia",
+        "number": "3.0",
+        "weight": 28
+      },
+      {
+        "slug": "valores-australianos",
+        "name": "Valores australianos",
+        "number": "4.0",
+        "weight": 24
+      }
+    ],
+    "lang": "es",
+    "country": "AU",
+    "bankWeights": true,
+    "aliases": [
+      "examen de ciudadanía australiana",
+      "Our Common Bond español",
+      "ciudadanía australiana"
+    ],
+    "group": "australian-citizenship",
+    "pace": 135,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "canadian-citizenship-test",
+    "name": "Canadian Citizenship Test (Discover Canada)",
+    "code": "Discover Canada",
+    "vendor": "Immigration, Refugees and Citizenship Canada",
+    "category": "Citizenship",
+    "tagline": "Practice for the Canadian citizenship test, built on the official Discover Canada study guide",
+    "domains": [
+      {
+        "slug": "rights-and-responsibilities",
+        "name": "Rights and Responsibilities",
+        "weight": 9
+      },
+      {
+        "slug": "who-we-are",
+        "name": "Who We Are",
+        "weight": 9
+      },
+      {
+        "slug": "canadas-history",
+        "name": "Canada's History",
+        "weight": 20
+      },
+      {
+        "slug": "modern-canada",
+        "name": "Modern Canada",
+        "weight": 8
+      },
+      {
+        "slug": "how-canadians-govern-themselves",
+        "name": "How Canadians Govern Themselves",
+        "weight": 10
+      },
+      {
+        "slug": "federal-elections",
+        "name": "Federal Elections",
+        "weight": 8
+      },
+      {
+        "slug": "the-justice-system",
+        "name": "The Justice System",
+        "weight": 5
+      },
+      {
+        "slug": "canadian-symbols",
+        "name": "Canadian Symbols",
+        "weight": 11
+      },
+      {
+        "slug": "canadas-economy",
+        "name": "Canada's Economy",
+        "weight": 5
+      },
+      {
+        "slug": "canadas-regions",
+        "name": "Canada's Regions",
+        "weight": 15
+      }
+    ],
+    "lang": "en",
+    "country": "CA",
+    "bankWeights": true,
+    "aliases": [
+      "Canada citizenship test",
+      "Discover Canada test",
+      "Canadian citizenship quiz"
+    ],
+    "pace": 135,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "examen-civique-france",
+    "name": "Examen civique (France)",
+    "code": "Examen civique",
+    "vendor": "Ministère de l'Intérieur",
+    "category": "Citizenship",
+    "tagline": "Questions d'entraînement avec corrigés pour l'examen civique français (carte de séjour pluriannuelle, carte de résident, naturalisation), selon les cinq thèmes du livret du citoyen",
+    "domains": [
+      {
+        "slug": "principes-et-valeurs-de-la-republique",
+        "number": "1.0",
+        "name": "Principes et valeurs de la République",
+        "weight": 22
+      },
+      {
+        "slug": "systeme-institutionnel-et-politique",
+        "number": "2.0",
+        "name": "Système institutionnel et politique",
+        "weight": 20
+      },
+      {
+        "slug": "droits-et-devoirs",
+        "number": "3.0",
+        "name": "Droits et devoirs",
+        "weight": 20
+      },
+      {
+        "slug": "histoire-geographie-et-culture",
+        "number": "4.0",
+        "name": "Histoire, géographie et culture",
+        "weight": 21
+      },
+      {
+        "slug": "vivre-dans-la-societe-francaise",
+        "number": "5.0",
+        "name": "Vivre dans la société française",
+        "weight": 17
+      }
+    ],
+    "lang": "fr",
+    "country": "FR",
+    "bankWeights": true,
+    "aliases": [
+      "examen civique",
+      "test civique naturalisation",
+      "livret du citoyen",
+      "QCM naturalisation",
+      "civic exam France"
+    ],
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "ear-piercing-license",

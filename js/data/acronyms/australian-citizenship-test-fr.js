@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: "OCB", d: "Australian Citizenship: Our Common Bond, le livret officiel dont la section du test contient toutes les notions évaluées" },
+  { a: "ACT", d: "Australian Capital Territory, le Territoire de la capitale australienne, qui abrite Canberra, la capitale du pays" },
+  { a: "NSW", d: "New South Wales, la Nouvelle-Galles du Sud, première colonie établie par les Britanniques ; capitale : Sydney" },
+  { a: "NT", d: "Northern Territory, le Territoire du Nord, tropical au nord et désertique au sud ; capitale : Darwin" },
+  { a: "Qld", d: "Queensland, le deuxième État en superficie, bordé par la Grande Barrière de corail ; capitale : Brisbane" },
+  { a: "SA", d: "South Australia, l’Australie-Méridionale, connue pour ses régions viticoles ; capitale : Adélaïde" },
+  { a: "Tas.", d: "Tasmania, la Tasmanie, le plus petit État, séparé du continent par le détroit de Bass ; capitale : Hobart" },
+  { a: "Vic.", d: "Victoria, le plus petit des États du continent ; capitale : Melbourne" },
+  { a: "WA", d: "Western Australia, l’Australie-Occidentale, le plus grand État ; capitale : Perth" },
+  { a: "AEC", d: "Australian Electoral Commission, la commission électorale indépendante qui organise les élections fédérales et les référendums et tient les listes électorales" },
+  { a: "AFP", d: "Australian Federal Police, la police fédérale, qui enquête sur les crimes contre les lois fédérales et assure la police dans le Territoire de la capitale australienne" },
+  { a: "ATO", d: "Australian Taxation Office, l’administration qui collecte les impôts et gère le système fiscal et les retraites" },
+  { a: "MP", d: "Member of Parliament, député : représentant élu du peuple au Parlement australien ou au parlement d’un État" },
+  { a: "ANZAC", d: "Australian and New Zealand Army Corps, les corps armés australiens et néo-zélandais débarqués à Gallipoli le 25 avril 1915 ; d’où le nom d’Anzac Day" },
+];

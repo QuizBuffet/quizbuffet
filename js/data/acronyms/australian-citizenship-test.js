@@ -1,0 +1,18 @@
+export const acronyms = [
+  { a: 'OCB',   d: 'Australian Citizenship: Our Common Bond, the official booklet whose testable section all test questions are based on' },
+  { a: 'ACT',   d: 'Australian Capital Territory, the mainland territory that is home to the national capital, Canberra' },
+  { a: 'NSW',   d: 'New South Wales, the first colony established by the British; its capital is Sydney' },
+  { a: 'NT',    d: 'Northern Territory, a mainland territory whose capital is Darwin' },
+  { a: 'Qld',   d: 'Queensland, the second largest state; its capital is Brisbane' },
+  { a: 'SA',    d: 'South Australia, a state whose capital is Adelaide' },
+  { a: 'Tas.',  d: 'Tasmania, the smallest state, separated from the mainland by Bass Strait; its capital is Hobart' },
+  { a: 'Vic.',  d: 'Victoria, the smallest mainland state; its capital is Melbourne' },
+  { a: 'WA',    d: 'Western Australia, the largest state; its capital is Perth' },
+  { a: 'AEC',   d: 'Australian Electoral Commission, the independent agency that runs federal elections and referendums and keeps the Commonwealth electoral roll' },
+  { a: 'AFP',   d: 'Australian Federal Police, the national police force that investigates crimes against federal laws and polices the ACT' },
+  { a: 'ATO',   d: 'Australian Taxation Office, the agency that collects tax and manages the tax and superannuation systems' },
+  { a: 'ADF',   d: 'Australian Defence Force: the Army, Navy and Air Force' },
+  { a: 'MP',    d: 'Member of Parliament, an elected representative of the people in the Australian Parliament or a state parliament' },
+  { a: 'ANZAC', d: 'Australian and New Zealand Army Corps, which landed at Gallipoli on 25 April 1915; Anzac Day is named after it' },
+  { a: 'AMEP',  d: 'Adult Migrant English Program; 400 hours of its English tuition can make an applicant eligible for an Assisted Test' },
+];

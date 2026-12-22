@@ -8,6 +8,8 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['jamb',['jamb-utme'],1],
+  ['utme',['jamb-utme'],1],
   ['praxis core',['praxis-core'],1],
   ['praxis 5752',['praxis-core'],1],
   ['wassce',['waec-wassce'],1],

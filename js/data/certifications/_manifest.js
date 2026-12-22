@@ -53,6 +53,7 @@ export const order = [
   'praxis-core',
   'waec-wassce',
   'bece',
+  'jamb-utme',
   'ielts',
   'real-estate-license',
   'nmls-mlo',

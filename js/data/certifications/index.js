@@ -2807,6 +2807,106 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "jamb-utme",
+    "name": "JAMB UTME (Nigerian university entrance exam)",
+    "code": "UTME",
+    "vendor": "JAMB",
+    "category": "Education",
+    "tagline": "Free JAMB CBT practice in 16 UTME subjects, from Use of English to Computer Studies, with every answer explained",
+    "domains": [
+      {
+        "slug": "use-of-english",
+        "name": "Use of English",
+        "weight": 9
+      },
+      {
+        "slug": "mathematics",
+        "name": "Mathematics",
+        "weight": 6
+      },
+      {
+        "slug": "physics",
+        "name": "Physics",
+        "weight": 6
+      },
+      {
+        "slug": "chemistry",
+        "name": "Chemistry",
+        "weight": 6
+      },
+      {
+        "slug": "biology",
+        "name": "Biology",
+        "weight": 6
+      },
+      {
+        "slug": "economics",
+        "name": "Economics",
+        "weight": 6
+      },
+      {
+        "slug": "government",
+        "name": "Government",
+        "weight": 6
+      },
+      {
+        "slug": "literature-in-english",
+        "name": "Literature in English",
+        "weight": 6
+      },
+      {
+        "slug": "commerce",
+        "name": "Commerce",
+        "weight": 6
+      },
+      {
+        "slug": "principles-of-accounts",
+        "name": "Principles of Accounts",
+        "weight": 6
+      },
+      {
+        "slug": "geography",
+        "name": "Geography",
+        "weight": 6
+      },
+      {
+        "slug": "agricultural-science",
+        "name": "Agricultural Science",
+        "weight": 6
+      },
+      {
+        "slug": "christian-religious-studies",
+        "name": "Christian Religious Studies",
+        "weight": 6
+      },
+      {
+        "slug": "islamic-studies",
+        "name": "Islamic Studies",
+        "weight": 6
+      },
+      {
+        "slug": "history",
+        "name": "History",
+        "weight": 6
+      },
+      {
+        "slug": "computer-studies",
+        "name": "Computer Studies",
+        "weight": 6
+      }
+    ],
+    "lang": "en",
+    "country": "NG",
+    "bankWeights": true,
+    "aliases": [
+      "JAMB",
+      "UTME",
+      "JAMB CBT",
+      "JAMB practice test"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "ielts",
     "name": "IELTS (International English Language Testing System)",
     "code": "IELTS",

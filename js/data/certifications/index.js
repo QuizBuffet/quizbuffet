@@ -1856,6 +1856,158 @@ export const certifications = [
     "bankDate": "2026-12-18"
   },
   {
+    "slug": "florida-dmv-permit-test",
+    "name": "Florida DMV Permit Test",
+    "code": "FL DHSMV",
+    "vendor": "Florida Department of Highway Safety and Motor Vehicles",
+    "category": "Driver's License",
+    "tagline": "Practice for the Florida learner's permit knowledge test, based on the state's free driver handbook",
+    "domains": [
+      {
+        "slug": "licenses-learner-license-and-gdl",
+        "name": "Licenses, Learner License, and the GDL Rules",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "traffic-signals-signs-and-pavement-markings",
+        "name": "Signals, Signs, and Road Markings",
+        "number": "2.0",
+        "weight": 15
+      },
+      {
+        "slug": "right-of-way",
+        "name": "Right-of-Way",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "speed-limits-and-following-distance",
+        "name": "Speed Limits and Following Distance",
+        "number": "4.0",
+        "weight": 9
+      },
+      {
+        "slug": "signaling-turning-passing-and-parking",
+        "name": "Signaling, Turning, Passing, and Parking",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "sharing-the-road",
+        "name": "Sharing the Road",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "safe-driving-emergencies-and-road-conditions",
+        "name": "Safe Driving, Emergencies, and Road Conditions",
+        "number": "7.0",
+        "weight": 14
+      },
+      {
+        "slug": "alcohol-drugs-and-penalties",
+        "name": "Alcohol, Drugs, Points, and Penalties",
+        "number": "8.0",
+        "weight": 10
+      },
+      {
+        "slug": "insurance-registration-and-crashes",
+        "name": "Insurance, Vehicle Registration, Equipment, and Crashes",
+        "number": "9.0",
+        "weight": 9
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "Florida permit test",
+      "FL permit test",
+      "Class E knowledge exam",
+      "Florida learners permit"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "georgia-dds-permit-test",
+    "name": "Georgia DDS Permit Test",
+    "code": "GA DDS",
+    "vendor": "Georgia Department of Driver Services",
+    "category": "Driver's License",
+    "tagline": "Practice for the Georgia learner's permit knowledge test, based on the state's free driver handbook",
+    "domains": [
+      {
+        "slug": "licenses-permits-and-testing",
+        "name": "Licenses, Permits, and Testing",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "teen-drivers-tadra-and-joshuas-law",
+        "name": "Teen Drivers, TADRA, and Joshua's Law",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "traffic-signs-signals-and-markings",
+        "name": "Traffic Signs, Signals, and Pavement Markings",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "right-of-way-and-intersections",
+        "name": "Right-of-Way and Intersections",
+        "number": "4.0",
+        "weight": 9
+      },
+      {
+        "slug": "speed-following-distance-and-expressways",
+        "name": "Speed, Following Distance, and Expressways",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "turning-passing-and-parking",
+        "name": "Turning, Passing, and Parking",
+        "number": "6.0",
+        "weight": 11
+      },
+      {
+        "slug": "sharing-the-road",
+        "name": "Sharing the Road",
+        "number": "7.0",
+        "weight": 10
+      },
+      {
+        "slug": "safe-driving-and-emergencies",
+        "name": "Safe Driving, Distractions, and Emergencies",
+        "number": "8.0",
+        "weight": 11
+      },
+      {
+        "slug": "alcohol-drugs-points-and-penalties",
+        "name": "Alcohol, Drugs, Points, and Penalties",
+        "number": "9.0",
+        "weight": 10
+      },
+      {
+        "slug": "crashes-safety-belts-and-insurance",
+        "name": "Crashes, Safety Belts, and Insurance",
+        "number": "10.0",
+        "weight": 7
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "Georgia permit test",
+      "GA permit test",
+      "Georgia learners permit",
+      "Class CP knowledge test",
+      "Georgia DMV permit test",
+      "GA DDS test"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "us-road-signs-practice-test",
     "name": "US Road Signs Practice Test",
     "code": "Road Signs",
@@ -2557,6 +2709,79 @@ export const certifications = [
       }
     ],
     "bankDate": "2026-05-11"
+  },
+  {
+    "slug": "cna",
+    "name": "Certified Nursing Assistant (CNA)",
+    "code": "CNA",
+    "vendor": "State Boards",
+    "category": "Healthcare",
+    "tagline": "Free practice for the nurse aide state competency exam, built on the 2024 NNAAP written outline",
+    "domains": [
+      {
+        "slug": "activities-of-daily-living",
+        "name": "Activities of Daily Living",
+        "number": "1.0",
+        "weight": 22
+      },
+      {
+        "slug": "basic-nursing-skills",
+        "name": "Basic Nursing Skills",
+        "number": "2.0",
+        "weight": 35
+      },
+      {
+        "slug": "self-care-and-independence",
+        "name": "Self Care and Independence",
+        "number": "3.0",
+        "weight": 7
+      },
+      {
+        "slug": "emotional-and-mental-health-needs",
+        "name": "Emotional and Mental Health Needs",
+        "number": "4.0",
+        "weight": 8
+      },
+      {
+        "slug": "spiritual-and-cultural-needs",
+        "name": "Spiritual and Cultural Needs",
+        "number": "5.0",
+        "weight": 2
+      },
+      {
+        "slug": "communication",
+        "name": "Communication",
+        "number": "6.0",
+        "weight": 7
+      },
+      {
+        "slug": "client-rights",
+        "name": "Client Rights",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "legal-and-ethical-behavior",
+        "name": "Legal and Ethical Behavior",
+        "number": "8.0",
+        "weight": 5
+      },
+      {
+        "slug": "member-of-the-health-care-team",
+        "name": "Member of the Health Care Team",
+        "number": "9.0",
+        "weight": 6
+      }
+    ],
+    "aliases": [
+      "CNA practice test",
+      "nurse aide test",
+      "NNAAP",
+      "CNA state exam",
+      "nursing assistant test",
+      "CNA exam"
+    ],
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "nclex-rn",

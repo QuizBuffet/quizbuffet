@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: "ACT", d: "The college admission test made by ACT, with English, math, and reading sections plus optional science and writing" },
+  { a: "EMR", d: "English, math, and reading, the three core sections of the enhanced ACT that make up the Composite score" },
+  { a: "STEM", d: "Science, technology, engineering, and mathematics; the ACT STEM score is the average of the math and science scores" },
+  { a: "ELA", d: "English language arts; the ACT ELA score is the average of the English, reading, and writing scores when all three are taken" },
+  { a: "PHM", d: "Preparing for Higher Mathematics, the math reporting category for more recently learned topics, split into five subcategories" },
+  { a: "CSE", d: "Conventions of Standard English, the English reporting category for grammar, usage, and punctuation" },
+  { a: "CCRS", d: "ACT College and Career Readiness Standards, descriptions of the skills students typically have at each score range" },
+  { a: "DOK", d: "Depth of Knowledge, the scale ACT uses to classify how cognitively complex each test question is" },
+  { a: "CAS", d: "Computer algebra system, a calculator feature that is not allowed on the ACT math section" },
+  { a: "BYOD", d: "Bring your own device, an option for students who take the online ACT at a test center" },
+  { a: "TIR", d: "Test Information Release, the service now called ACT My Answer Key, which shows your answers and the correct ones" },
+  { a: "NCRC", d: "ACT WorkKeys National Career Readiness Certificate; the ACT score report includes progress toward it" },
+  { a: "MyACT", d: "ACT's online account where you register for the test, upload your photo, and view your scores" },
+];

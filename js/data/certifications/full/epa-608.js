@@ -4,19 +4,19 @@ export const certFull = {
   "details": "25 questions per section (Core, Type I, Type II, Type III) · Universal = all four, 100 questions · 70% to pass each closed-book section · EPA-approved certifying organizations · Does not expire",
   "officialSources": [
     {
-      "name": "EPA: Section 608 Technician Certification Requirements",
+      "label": "EPA: Section 608 Technician Certification Requirements",
       "url": "https://www.epa.gov/section608/section-608-technician-certification-requirements"
     },
     {
-      "name": "EPA: Section 608 Test Topics",
+      "label": "EPA: Section 608 Test Topics",
       "url": "https://www.epa.gov/section608/test-topics"
     },
     {
-      "name": "EPA: Certification Programs for Section 608 Technicians",
+      "label": "EPA: Certification Programs for Section 608 Technicians",
       "url": "https://www.epa.gov/section608/certification-programs-section-608-technicians"
     },
     {
-      "name": "eCFR: 40 CFR Part 82, Subpart F (Recycling and Emissions Reduction)",
+      "label": "eCFR: 40 CFR Part 82, Subpart F (Recycling and Emissions Reduction)",
       "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F"
     }
   ],

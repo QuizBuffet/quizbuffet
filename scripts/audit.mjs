@@ -66,6 +66,9 @@ const certifications = await Promise.all(
 );
 
 for (const cert of certifications) {
+  (cert.officialSources || []).forEach((s, i) => {
+    if (!s || !s.label || !s.url) failures.push(`${cert.slug}: officialSources[${i}] needs label and url (the exam box shows label)`);
+  });
   const certDir = path.join(ROOT, cert.slug);
   const certHtmlPath = path.join(certDir, 'index.html');
   if (!fs.existsSync(certHtmlPath)) { failures.push(`${cert.slug}: no generated index.html`); continue; }

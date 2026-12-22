@@ -4,19 +4,19 @@ export const certFull = {
   "details": "75 scored multiple-choice questions plus 5 unscored · 1 hour 45 minutes · Passing score 70 · $100 · Prometric test center or online · Results valid 4 years · Minimum age 18",
   "officialSources": [
     {
-      "name": "FINRA: Securities Industry Essentials (SIE) Exam",
+      "label": "FINRA: Securities Industry Essentials (SIE) Exam",
       "url": "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam"
     },
     {
-      "name": "SIE Content Outline (FINRA, 2025)",
+      "label": "SIE Content Outline (FINRA, 2025)",
       "url": "https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf"
     },
     {
-      "name": "FINRA Rules",
+      "label": "FINRA Rules",
       "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules"
     },
     {
-      "name": "SIPC: What SIPC Protects",
+      "label": "SIPC: What SIPC Protects",
       "url": "https://www.sipc.org/for-investors/what-sipc-protects"
     }
   ],

@@ -4,23 +4,23 @@ export const certFull = {
   "details": "125 scored multiple-choice questions plus 5 unscored · 3 hours 45 minutes · Passing score 72 · $395 · SIE corequisite · Sponsorship by a FINRA member firm required",
   "officialSources": [
     {
-      "name": "FINRA: Series 7, General Securities Representative Exam",
+      "label": "FINRA: Series 7, General Securities Representative Exam",
       "url": "https://www.finra.org/registration-exams-ce/qualification-exams/series7"
     },
     {
-      "name": "Series 7 Content Outline (FINRA, 2025)",
+      "label": "Series 7 Content Outline (FINRA, 2025)",
       "url": "https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf"
     },
     {
-      "name": "FINRA Rules",
+      "label": "FINRA Rules",
       "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules"
     },
     {
-      "name": "FINRA Rule 4210 (Margin Requirements)",
+      "label": "FINRA Rule 4210 (Margin Requirements)",
       "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210"
     },
     {
-      "name": "MSRB Rules",
+      "label": "MSRB Rules",
       "url": "https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules"
     }
   ],

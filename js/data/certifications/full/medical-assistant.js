@@ -4,19 +4,19 @@ export const certFull = {
   "details": "200 multiple-choice questions (180 scored, 20 pretest) · 160 minutes in four 40-minute segments · Passing scaled score 405 · PSI test center or live remote proctoring · Recertify every 60 months",
   "officialSources": [
     {
-      "name": "AAMA: CMA (AAMA) Certification",
+      "label": "AAMA: CMA (AAMA) Certification",
       "url": "https://www.aama-ntl.org/certification"
     },
     {
-      "name": "AAMA: Eligibility and fees",
+      "label": "AAMA: Eligibility and fees",
       "url": "https://www.aama-ntl.org/certification/eligibility"
     },
     {
-      "name": "AAMA: Testing options (PSI)",
+      "label": "AAMA: Testing options (PSI)",
       "url": "https://www.aama-ntl.org/certification/testing-options"
     },
     {
-      "name": "AAMA: Recertification",
+      "label": "AAMA: Recertification",
       "url": "https://www.aama-ntl.org/certification/recertification"
     }
   ],

@@ -19,9 +19,9 @@ export const cert = {
     source: 'https://www.ptcb.org/credentials/certified-pharmacy-technician',
   },
   officialSources: [
-    { name: 'PTCB: Certified Pharmacy Technician (CPhT)', url: 'https://www.ptcb.org/credentials/certified-pharmacy-technician' },
-    { name: 'PTCE Content Outline (effective January 2026)', url: 'https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf' },
-    { name: 'PTCB: Renewal Requirements', url: 'https://ptcb.org/renewal-requirements/' },
+    { label: 'PTCB: Certified Pharmacy Technician (CPhT)', url: 'https://www.ptcb.org/credentials/certified-pharmacy-technician' },
+    { label: 'PTCE Content Outline (effective January 2026)', url: 'https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf' },
+    { label: 'PTCB: Renewal Requirements', url: 'https://ptcb.org/renewal-requirements/' },
   ],
   faq: [
     { q: 'How many questions are on the PTCE?',

@@ -2451,6 +2451,112 @@ export const certifications = [
     "bankDate": "2026-12-18"
   },
   {
+    "slug": "sat",
+    "name": "SAT",
+    "code": "SAT",
+    "vendor": "College Board",
+    "category": "Education",
+    "tagline": "College admission test: Reading and Writing and Math, practiced skill by skill",
+    "domains": [
+      {
+        "slug": "information-and-ideas",
+        "name": "Information and Ideas",
+        "number": "1.0",
+        "weight": 14.4
+      },
+      {
+        "slug": "craft-and-structure",
+        "name": "Craft and Structure",
+        "number": "2.0",
+        "weight": 15.2
+      },
+      {
+        "slug": "expression-of-ideas",
+        "name": "Expression of Ideas",
+        "number": "3.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "standard-english-conventions",
+        "name": "Standard English Conventions",
+        "number": "4.0",
+        "weight": 14.4
+      },
+      {
+        "slug": "algebra",
+        "name": "Algebra",
+        "number": "5.0",
+        "weight": 15.6
+      },
+      {
+        "slug": "advanced-math",
+        "name": "Advanced Math",
+        "number": "6.0",
+        "weight": 15.6
+      },
+      {
+        "slug": "problem-solving-and-data-analysis",
+        "name": "Problem-Solving and Data Analysis",
+        "number": "7.0",
+        "weight": 6.8
+      },
+      {
+        "slug": "geometry-and-trigonometry",
+        "name": "Geometry and Trigonometry",
+        "number": "8.0",
+        "weight": 6.8
+      }
+    ],
+    "aliases": [
+      "Digital SAT",
+      "SAT practice test",
+      "SAT exam",
+      "Bluebook SAT"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "act",
+    "name": "ACT",
+    "code": "ACT",
+    "vendor": "ACT",
+    "category": "Education",
+    "tagline": "Practice for every ACT section: English, math, reading, and the optional science test",
+    "domains": [
+      {
+        "slug": "english",
+        "name": "English",
+        "number": "1.0",
+        "weight": 29.2
+      },
+      {
+        "slug": "mathematics",
+        "name": "Mathematics",
+        "number": "2.0",
+        "weight": 26.4
+      },
+      {
+        "slug": "reading",
+        "name": "Reading",
+        "number": "3.0",
+        "weight": 21.2
+      },
+      {
+        "slug": "science",
+        "name": "Science",
+        "number": "4.0",
+        "weight": 23.2
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "ACT test",
+      "enhanced ACT",
+      "ACT practice test"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "ielts",
     "name": "IELTS (International English Language Testing System)",
     "code": "IELTS",

@@ -33,10 +33,10 @@ export const cert = {
     source: 'https://www.aama-ntl.org/certification',
   },
   officialSources: [
-    { name: 'AAMA: CMA (AAMA) Certification', url: 'https://www.aama-ntl.org/certification' },
-    { name: 'AAMA: Eligibility and fees', url: 'https://www.aama-ntl.org/certification/eligibility' },
-    { name: 'AAMA: Testing options (PSI)', url: 'https://www.aama-ntl.org/certification/testing-options' },
-    { name: 'AAMA: Recertification', url: 'https://www.aama-ntl.org/certification/recertification' },
+    { label: 'AAMA: CMA (AAMA) Certification', url: 'https://www.aama-ntl.org/certification' },
+    { label: 'AAMA: Eligibility and fees', url: 'https://www.aama-ntl.org/certification/eligibility' },
+    { label: 'AAMA: Testing options (PSI)', url: 'https://www.aama-ntl.org/certification/testing-options' },
+    { label: 'AAMA: Recertification', url: 'https://www.aama-ntl.org/certification/recertification' },
   ],
   faq: [
     { q: 'How many questions are on the CMA (AAMA) exam?',

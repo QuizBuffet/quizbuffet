@@ -22,11 +22,11 @@ export const cert = {
     source: 'https://www.finra.org/registration-exams-ce/qualification-exams/series7',
   },
   officialSources: [
-    { name: 'FINRA: Series 7, General Securities Representative Exam', url: 'https://www.finra.org/registration-exams-ce/qualification-exams/series7' },
-    { name: 'Series 7 Content Outline (FINRA, 2025)', url: 'https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf' },
-    { name: 'FINRA Rules', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules' },
-    { name: 'FINRA Rule 4210 (Margin Requirements)', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210' },
-    { name: 'MSRB Rules', url: 'https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules' },
+    { label: 'FINRA: Series 7, General Securities Representative Exam', url: 'https://www.finra.org/registration-exams-ce/qualification-exams/series7' },
+    { label: 'Series 7 Content Outline (FINRA, 2025)', url: 'https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf' },
+    { label: 'FINRA Rules', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules' },
+    { label: 'FINRA Rule 4210 (Margin Requirements)', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210' },
+    { label: 'MSRB Rules', url: 'https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules' },
   ],
   faq: [
     { q: 'How many questions are on the Series 7 exam?',

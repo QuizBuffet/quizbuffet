@@ -47,6 +47,8 @@ export const order = [
   'new-york-dmv-permit-test',
   'us-road-signs-practice-test',
   'asvab',
+  'sat',
+  'act',
   'ielts',
   'real-estate-license',
   'nmls-mlo',

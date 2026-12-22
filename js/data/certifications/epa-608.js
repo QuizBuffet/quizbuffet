@@ -26,10 +26,10 @@ export const cert = {
     source: 'https://www.epa.gov/section608/section-608-technician-certification-requirements',
   },
   officialSources: [
-    { name: 'EPA: Section 608 Technician Certification Requirements', url: 'https://www.epa.gov/section608/section-608-technician-certification-requirements' },
-    { name: 'EPA: Section 608 Test Topics', url: 'https://www.epa.gov/section608/test-topics' },
-    { name: 'EPA: Certification Programs for Section 608 Technicians', url: 'https://www.epa.gov/section608/certification-programs-section-608-technicians' },
-    { name: 'eCFR: 40 CFR Part 82, Subpart F (Recycling and Emissions Reduction)', url: 'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F' },
+    { label: 'EPA: Section 608 Technician Certification Requirements', url: 'https://www.epa.gov/section608/section-608-technician-certification-requirements' },
+    { label: 'EPA: Section 608 Test Topics', url: 'https://www.epa.gov/section608/test-topics' },
+    { label: 'EPA: Certification Programs for Section 608 Technicians', url: 'https://www.epa.gov/section608/certification-programs-section-608-technicians' },
+    { label: 'eCFR: 40 CFR Part 82, Subpart F (Recycling and Emissions Reduction)', url: 'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F' },
   ],
   faq: [
     { q: 'How many questions are on the EPA 608 exam?',

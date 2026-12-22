@@ -8,6 +8,10 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['sat',['sat'],1],
+  ['digital sat',['sat'],1],
+  ['act',['act'],1],
+  ['act test',['act'],1],
   ['epa 608',['epa-608'],1],
   ['608 certification',['epa-608'],1],
   ['sie',['sie'],1],

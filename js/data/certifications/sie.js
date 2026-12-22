@@ -21,10 +21,10 @@ export const cert = {
     source: 'https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam',
   },
   officialSources: [
-    { name: 'FINRA: Securities Industry Essentials (SIE) Exam', url: 'https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam' },
-    { name: 'SIE Content Outline (FINRA, 2025)', url: 'https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf' },
-    { name: 'FINRA Rules', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules' },
-    { name: 'SIPC: What SIPC Protects', url: 'https://www.sipc.org/for-investors/what-sipc-protects' },
+    { label: 'FINRA: Securities Industry Essentials (SIE) Exam', url: 'https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam' },
+    { label: 'SIE Content Outline (FINRA, 2025)', url: 'https://www.finra.org/sites/default/files/2025-10/SIE_Content_Outline.pdf' },
+    { label: 'FINRA Rules', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules' },
+    { label: 'SIPC: What SIPC Protects', url: 'https://www.sipc.org/for-investors/what-sipc-protects' },
   ],
   faq: [
     { q: 'How many questions are on the SIE exam?',

@@ -4,15 +4,15 @@ export const certFull = {
   "details": "90 multiple-choice questions (80 scored, 10 unscored) · 1 hour 50 minutes · Passing scaled score 1,400 (range 1,000 to 1,600) · $129 · Pearson VUE test centers · Renew every 2 years",
   "officialSources": [
     {
-      "name": "PTCB: Certified Pharmacy Technician (CPhT)",
+      "label": "PTCB: Certified Pharmacy Technician (CPhT)",
       "url": "https://www.ptcb.org/credentials/certified-pharmacy-technician"
     },
     {
-      "name": "PTCE Content Outline (effective January 2026)",
+      "label": "PTCE Content Outline (effective January 2026)",
       "url": "https://ptcb.org/wp-content/uploads/2025/07/PTCE-Content-Outline.pdf"
     },
     {
-      "name": "PTCB: Renewal Requirements",
+      "label": "PTCB: Renewal Requirements",
       "url": "https://ptcb.org/renewal-requirements/"
     }
   ],

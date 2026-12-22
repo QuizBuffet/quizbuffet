@@ -3,6 +3,8 @@ export const cert = {
   name: 'Georgia Real Estate Salesperson License',
   seoName: 'Georgia Real Estate',
   code: 'Real Estate License',
+  group: 'real-estate',
+  groupLead: true,
   seoDescription: 'Free Georgia real estate practice test online: 300 salesperson exam questions on national and Georgia law with explanations. No signup.',
   vendor: 'Georgia Real Estate Commission / PSI',
   tagline: 'Georgia license to represent real estate buyers and sellers',

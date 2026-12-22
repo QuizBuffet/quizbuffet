@@ -1496,6 +1496,57 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "servsafe-food-handler",
+    "name": "ServSafe Food Handler",
+    "code": "ServSafe FH",
+    "vendor": "National Restaurant Association",
+    "category": "Food Service",
+    "tagline": "Entry-level food safety certificate for restaurant and food service workers",
+    "domains": [
+      {
+        "slug": "basic-food-safety",
+        "name": "Basic Food Safety",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "personal-hygiene",
+        "name": "Personal Hygiene",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "cross-contamination-and-allergens",
+        "name": "Cross-Contamination and Allergens",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "time-and-temperature-control",
+        "name": "Time and Temperature Control",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "cleaning-and-sanitation",
+        "name": "Cleaning and Sanitation",
+        "number": "5.0",
+        "weight": 20
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "food handler card",
+      "food handlers test",
+      "ServSafe food handler test",
+      "food handler test",
+      "ServSafe food handlers"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "cdl-class-a",
     "name": "CDL Class A",
     "code": "CDL-A",
@@ -3143,7 +3194,262 @@ export const certifications = [
         "weight": 9
       }
     ],
+    "group": "real-estate",
+    "groupLead": true,
     "bankDate": "2026-05-08"
+  },
+  {
+    "slug": "texas-real-estate-license",
+    "name": "Texas Real Estate Sales Agent License",
+    "code": "TREC",
+    "vendor": "TREC / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Texas state law practice for the TREC sales agent exam",
+    "domains": [
+      {
+        "slug": "real-property-characteristics",
+        "name": "Real Property Characteristics, Legal Descriptions, and Property Use",
+        "number": "1.0",
+        "weight": 9.16
+      },
+      {
+        "slug": "ownership-transfer-and-title",
+        "name": "Forms of Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 7.57
+      },
+      {
+        "slug": "property-value-and-appraisal",
+        "name": "Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 9.16
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 13.15
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Real Estate Practice",
+        "number": "5.0",
+        "weight": 8.37
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 7.57
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Financing and Settlement",
+        "number": "7.0",
+        "weight": 5.98
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 5.98
+      },
+      {
+        "slug": "tx-commission-and-licensing",
+        "name": "Texas Commission Duties, Powers, and Licensing",
+        "number": "9.0",
+        "weight": 4.78
+      },
+      {
+        "slug": "tx-standards-of-conduct",
+        "name": "Texas Standards of Conduct",
+        "number": "10.0",
+        "weight": 7.57
+      },
+      {
+        "slug": "tx-agency-and-brokerage",
+        "name": "Texas Agency and Brokerage",
+        "number": "11.0",
+        "weight": 9.16
+      },
+      {
+        "slug": "tx-contracts",
+        "name": "Texas Contracts",
+        "number": "12.0",
+        "weight": 7.57
+      },
+      {
+        "slug": "tx-special-topics",
+        "name": "Texas Special Topics",
+        "number": "13.0",
+        "weight": 3.98
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Texas real estate exam",
+      "TREC exam",
+      "Texas real estate license exam",
+      "Texas sales agent exam"
+    ],
+    "group": "real-estate",
+    "pace": 115,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "florida-real-estate-license",
+    "name": "Florida Real Estate Sales Associate License",
+    "code": "FREC",
+    "vendor": "Florida DBPR / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "Practice for the Florida real estate sales associate exam: license law, brokerage, contracts, finance and math",
+    "domains": [
+      {
+        "slug": "license-law-and-qualifications",
+        "name": "The Real Estate Business, License Law and Commission Rules",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "authorized-relationships-duties-and-disclosures",
+        "name": "Authorized Relationships, Duties and Disclosures",
+        "number": "2.0",
+        "weight": 7
+      },
+      {
+        "slug": "brokerage-activities-and-procedures",
+        "name": "Real Estate Brokerage Activities and Procedures",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "violations-penalties-and-real-estate-laws",
+        "name": "Violations, Penalties and Federal and State Laws",
+        "number": "4.0",
+        "weight": 6
+      },
+      {
+        "slug": "property-rights-estates-and-tenancies",
+        "name": "Property Rights: Estates, Tenancies, Condominiums and Time-Sharing",
+        "number": "5.0",
+        "weight": 8
+      },
+      {
+        "slug": "titles-deeds-and-ownership-restrictions",
+        "name": "Titles, Deeds, and Ownership Restrictions",
+        "number": "6.0",
+        "weight": 7
+      },
+      {
+        "slug": "legal-descriptions",
+        "name": "Legal Descriptions",
+        "number": "7.0",
+        "weight": 5
+      },
+      {
+        "slug": "real-estate-contracts",
+        "name": "Real Estate Contracts",
+        "number": "8.0",
+        "weight": 12
+      },
+      {
+        "slug": "mortgages-and-sources-of-financing",
+        "name": "Residential Mortgages and Sources of Financing",
+        "number": "9.0",
+        "weight": 13
+      },
+      {
+        "slug": "computations-and-closing",
+        "name": "Real Estate Computations and Closing of Transactions",
+        "number": "10.0",
+        "weight": 6
+      },
+      {
+        "slug": "markets-and-appraisal",
+        "name": "Real Estate Markets, Analysis and Appraisal",
+        "number": "11.0",
+        "weight": 9
+      },
+      {
+        "slug": "investments-taxes-and-planning",
+        "name": "Investments, Taxes and Planning and Zoning",
+        "number": "12.0",
+        "weight": 6
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Florida real estate exam",
+      "Florida sales associate exam",
+      "FREC exam",
+      "Florida real estate license exam"
+    ],
+    "group": "real-estate",
+    "pace": 126,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "california-real-estate-license",
+    "name": "California Real Estate Salesperson License",
+    "code": "DRE",
+    "vendor": "California DRE",
+    "category": "Real Estate",
+    "tagline": "Practice for the California DRE real estate salesperson exam",
+    "domains": [
+      {
+        "slug": "property-ownership-and-land-use-controls",
+        "name": "Property Ownership and Land Use Controls and Regulations",
+        "number": "1.0",
+        "weight": 15
+      },
+      {
+        "slug": "laws-of-agency-and-fiduciary-duties",
+        "name": "Laws of Agency and Fiduciary Duties",
+        "number": "2.0",
+        "weight": 17
+      },
+      {
+        "slug": "property-valuation-and-financial-analysis",
+        "name": "Property Valuation and Financial Analysis",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "financing",
+        "name": "Financing",
+        "number": "4.0",
+        "weight": 9
+      },
+      {
+        "slug": "transfer-of-property",
+        "name": "Transfer of Property",
+        "number": "5.0",
+        "weight": 8
+      },
+      {
+        "slug": "practice-of-real-estate-and-disclosures",
+        "name": "Practice of Real Estate and Disclosures",
+        "number": "6.0",
+        "weight": 25
+      },
+      {
+        "slug": "contracts",
+        "name": "Contracts",
+        "number": "7.0",
+        "weight": 12
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "California real estate exam",
+      "DRE salesperson exam",
+      "California real estate license exam",
+      "CA real estate exam"
+    ],
+    "group": "real-estate",
+    "pace": 72,
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "nmls-mlo",
@@ -5960,6 +6266,71 @@ export const certifications = [
       }
     ],
     "bankDate": "2026-12-09"
+  },
+  {
+    "slug": "california-notary-exam",
+    "name": "California Notary Public Exam",
+    "code": "CA Notary",
+    "vendor": "California Secretary of State",
+    "category": "Law",
+    "tagline": "Practice for the California notary public exam with questions built from the Secretary of State's 2026 Notary Public Handbook",
+    "domains": [
+      {
+        "slug": "qualifications-and-commission",
+        "name": "Qualifications, Application, and Commission",
+        "number": "1.0",
+        "weight": 14.4
+      },
+      {
+        "slug": "seal-and-journal",
+        "name": "The Notary Seal and the Sequential Journal",
+        "number": "2.0",
+        "weight": 15
+      },
+      {
+        "slug": "satisfactory-evidence-of-identity",
+        "name": "Satisfactory Evidence of Identity",
+        "number": "3.0",
+        "weight": 13.1
+      },
+      {
+        "slug": "acknowledgments-and-jurats",
+        "name": "Acknowledgments, Jurats, and Notarial Certificates",
+        "number": "4.0",
+        "weight": 15.6
+      },
+      {
+        "slug": "special-notarial-acts",
+        "name": "Special Notarial Acts and Electronic Records",
+        "number": "5.0",
+        "weight": 15
+      },
+      {
+        "slug": "fees-advertising-immigration",
+        "name": "Fees, Advertising, and Immigration Rules",
+        "number": "6.0",
+        "weight": 11.9
+      },
+      {
+        "slug": "conflicts-misconduct-penalties",
+        "name": "Conflicts, Misconduct, and Penalties",
+        "number": "7.0",
+        "weight": 15
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "California notary test",
+      "CA notary exam",
+      "notary public exam California",
+      "California notary public test",
+      "CA notary test"
+    ],
+    "group": "notary",
+    "groupLead": true,
+    "pace": 80,
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "mpre",

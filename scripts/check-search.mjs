@@ -25,7 +25,7 @@ const CASES = [
   ['osha 10', ['osha-10-construction'], 1], ['drone license', ['faa-part-107'], 1], ['toefl', ['toefl'], 1], ['asvab', ['asvab'], 1],
   ['dmv permit', ['california-dmv-permit-test'], 4], ['citizenship', ['us-citizenship-test'], 1], ['exetat', ['exetat'], 1],
   ['florida permit test', ['florida-dmv-permit-test'], 1], ['georgia permit', ['georgia-dds-permit-test'], 1], ['ga dds', ['georgia-dds-permit-test'], 1],
-  ['cna', ['cna'], 1], ['nurse aide', ['cna'], 1],
+  ['cna', ['cna'], 1], ['nurse aide', ['cna'], 1], ['ny permit test', ['new-york-dmv-permit-test'], 1], ['new york permit', ['new-york-dmv-permit-test'], 1],
 ];
 const MUST_NOT = [['a plus', 'comptia-data-plus'], ['sec plus', 'microsoft-sc-900'], ['ccna', 'cisco-ccst-networking']];
 

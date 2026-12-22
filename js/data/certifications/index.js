@@ -2008,6 +2008,85 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "new-york-dmv-permit-test",
+    "name": "New York DMV Permit Test",
+    "code": "NY DMV",
+    "vendor": "New York State Department of Motor Vehicles",
+    "category": "Driver's License",
+    "tagline": "Practice for the New York learner permit written test, based on the state's free Driver's Manual",
+    "domains": [
+      {
+        "slug": "licenses-learner-permits-and-junior-drivers",
+        "name": "Licenses, Learner Permits, and Junior Drivers",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "points-suspensions-insurance-and-crashes",
+        "name": "Points, Suspensions, Insurance, and Crashes",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "traffic-signs-signals-and-pavement-markings",
+        "name": "Signs, Signals, and Road Markings",
+        "number": "3.0",
+        "weight": 13
+      },
+      {
+        "slug": "intersections-right-of-way-and-turns",
+        "name": "Intersections, Right-of-Way, and Turns",
+        "number": "4.0",
+        "weight": 11
+      },
+      {
+        "slug": "passing-and-school-buses",
+        "name": "Passing and School Buses",
+        "number": "5.0",
+        "weight": 7
+      },
+      {
+        "slug": "parallel-parking-and-parking-rules",
+        "name": "Parallel Parking and Parking Rules",
+        "number": "6.0",
+        "weight": 7
+      },
+      {
+        "slug": "defensive-driving-speed-and-seat-belts",
+        "name": "Defensive Driving, Speed, and Seat Belts",
+        "number": "7.0",
+        "weight": 11
+      },
+      {
+        "slug": "alcohol-and-other-drugs",
+        "name": "Alcohol and Other Drugs",
+        "number": "8.0",
+        "weight": 10
+      },
+      {
+        "slug": "special-driving-conditions-and-emergencies",
+        "name": "Special Driving Conditions and Emergencies",
+        "number": "9.0",
+        "weight": 11
+      },
+      {
+        "slug": "sharing-the-road",
+        "name": "Sharing the Road",
+        "number": "10.0",
+        "weight": 11
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "NY permit test",
+      "New York permit test",
+      "NY DMV written test",
+      "New York learner permit test",
+      "NYS permit test"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "us-road-signs-practice-test",
     "name": "US Road Signs Practice Test",
     "code": "Road Signs",

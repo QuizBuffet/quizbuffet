@@ -41,6 +41,7 @@ export const order = [
   'texas-dps-permit-test',
   'florida-dmv-permit-test',
   'georgia-dds-permit-test',
+  'new-york-dmv-permit-test',
   'us-road-signs-practice-test',
   'asvab',
   'ielts',

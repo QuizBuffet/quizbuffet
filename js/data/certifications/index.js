@@ -3470,6 +3470,48 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "ptce",
+    "name": "PTCE (Pharmacy Technician Certification Exam)",
+    "code": "PTCE",
+    "vendor": "PTCB",
+    "category": "Healthcare",
+    "tagline": "The national exam for the PTCB Certified Pharmacy Technician (CPhT) credential",
+    "domains": [
+      {
+        "slug": "medications",
+        "name": "Medications",
+        "number": "1.0",
+        "weight": 35
+      },
+      {
+        "slug": "federal-requirements",
+        "name": "Federal Requirements",
+        "number": "2.0",
+        "weight": 18.75
+      },
+      {
+        "slug": "patient-safety-and-quality-assurance",
+        "name": "Patient Safety and Quality Assurance",
+        "number": "3.0",
+        "weight": 23.75
+      },
+      {
+        "slug": "order-entry-and-processing",
+        "name": "Order Entry and Processing",
+        "number": "4.0",
+        "weight": 22.5
+      }
+    ],
+    "aliases": [
+      "Pharmacy Tech exam",
+      "PTCB exam",
+      "CPhT",
+      "Pharmacy Technician exam"
+    ],
+    "pace": 73,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "cosmetology-license",
     "name": "Cosmetology License",
     "code": "Cosmetology",

@@ -13,7 +13,7 @@
 export const HOME_SLIDES = [
   { look: 'stars-and-stripes', href: '/us-citizenship-test/' },
   { look: 'toefl', href: '/toefl/' },
-  { look: 'road-signs', href: '/us-road-signs-practice-test/', questions: 294, signs: 242 },
+  { look: 'road-signs', href: '/us-road-signs-practice-test/', questions: 299, signs: 247 },
   { look: 'secplus', href: '/comptia-security-plus-sy0-801/', questions: 1900 },
   { look: 'countdown', href: '#cert-list', from: '12-01', to: '01-07' },
 ];

@@ -64,6 +64,7 @@ export const order = [
   'acls',
   'medical-assistant',
   'phlebotomy-technician',
+  'ptce',
   'cosmetology-license',
   'micropigmentation',
   'barber-license',

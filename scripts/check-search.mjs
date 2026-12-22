@@ -8,6 +8,7 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['ptce', ['ptce'], 1], ['pharmacy technician', ['ptce'], 1],
   ['nclex pn', ['nclex-pn'], 1], ['lpn exam', ['nclex-pn'], 1], ['nremt', ['emt'], 1], ['emt exam', ['emt'], 1], ['acls', ['acls'], 1],
   ['medical assistant', ['medical-assistant'], 1], ['cpc', ['cpc-medical-coding'], 1], ['phlebotomy', ['phlebotomy-technician'], 1],
   ['a plus', A], ['a+', A], ['aplus', A], ['A+', A], ['comptia a plus', A], ['comptia a+', A],

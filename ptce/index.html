@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PTCE Practice Test (Coming Soon)</title>
-  <meta name="description" content="PTCE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>PTCE (Pharmacy Technician Certification Exam) Practice Test</title>
+  <meta name="description" content="Free PTCE (Pharmacy Technician Certification Exam) practice test online: 800 exam-style questions across 4 domains with instant feedback and explanations">
   <link rel="canonical" href="https://quizbuffet.com/ptce/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="PTCE Practice Test (Coming Soon)">
-  <meta property="og:description" content="PTCE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="PTCE (Pharmacy Technician Certification Exam) Practice Test">
+  <meta property="og:description" content="Free PTCE (Pharmacy Technician Certification Exam) practice test online: 800 exam-style questions across 4 domains with instant feedback and explanations">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/ptce.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/ptce/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="PTCE Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="PTCE practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="PTCE (Pharmacy Technician Certification Exam) Practice Test">
+  <meta name="twitter:description" content="Free PTCE (Pharmacy Technician Certification Exam) practice test online: 800 exam-style questions across 4 domains with instant feedback and explanations">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/ptce.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
   <link rel="preload" as="style" href="/css/style.min.css?v=9794c2e1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=9794c2e1"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/ptce.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,21 @@
     },
     {
       "@type": "Course",
-      "name": "PTCE Practice Test (Coming Soon)",
+      "name": "PTCE (Pharmacy Technician Certification Exam) Practice Test",
       "courseCode": "PTCE",
-      "description": "The PTCE is the national exam for pharmacy technician certification, run by the Pharmacy Technician Certification Board. Practice covers medications, pharmacy law and safety, order entry and processing, and pharmacy math.",
+      "description": "The PTCE (Pharmacy Technician Certification Exam) is the exam you pass to earn the Certified Pharmacy Technician (CPhT) credential from the Pharmacy Technician Certification Board (PTCB). It tests what a technician needs on the job in retail, hospital, and mail-order pharmacies: brand and generic drug names and classes, drug interactions, dosage forms, storage and stability, federal law for controlled substances and hazardous waste, recalls and the DSCSA, error prevention and look-alike/sound-alike drugs, and order entry with pharmacy calculations, Sig codes, NDC numbers, and days supply. QuizBuffet questions follow the PTCE Content Outline effective January 2026.",
       "url": "https://quizbuffet.com/ptce/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-22",
+      "educationalCredentialAwarded": "PTCE (Pharmacy Technician Certification Exam)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Medications",
+        "Federal Requirements",
+        "Patient Safety and Quality Assurance",
+        "Order Entry and Processing"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +177,445 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "PTCE (Pharmacy Technician Certification Exam)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT13H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Medications"
+        },
+        {
+          "@type": "Thing",
+          "name": "Federal Requirements"
+        },
+        {
+          "@type": "Thing",
+          "name": "Patient Safety and Quality Assurance"
+        },
+        {
+          "@type": "Thing",
+          "name": "Order Entry and Processing"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free PTCE Medications Questions",
+          "url": "https://quizbuffet.com/ptce/medications/",
+          "numberOfItems": 280,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PTCE Federal Requirements Questions",
+          "url": "https://quizbuffet.com/ptce/federal-requirements/",
+          "numberOfItems": 150,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PTCE Patient Safety and Quality Assurance Questions",
+          "url": "https://quizbuffet.com/ptce/patient-safety-and-quality-assurance/",
+          "numberOfItems": 190,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free PTCE Order Entry and Processing Questions",
+          "url": "https://quizbuffet.com/ptce/order-entry-and-processing/",
+          "numberOfItems": 180,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/ptce/#sample-questions",
+      "name": "PTCE Sample Questions",
+      "url": "https://quizbuffet.com/ptce/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "PTCE (Pharmacy Technician Certification Exam)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A hospital formulary carries atorvastatin but not rosuvastatin, and an order arrives for rosuvastatin. How can the pharmacy dispense atorvastatin instead?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "By letting the technician choose any statin on hand"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "By treating the two statins as AB-rated generics"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "By halving the atorvastatin dose to match potency"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Through an approved therapeutic interchange protocol or prescriber authorization",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Swapping one drug for a different drug in the same class is therapeutic interchange; it needs a P&T-approved protocol or prescriber approval."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Lasix 40 mg every morning is used to treat a patient's edema. What is Lasix, and what class is it?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Triamterene, a potassium-sparing diuretic"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Torsemide, a loop diuretic sold as Demadex"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Hydrochlorothiazide, a thiazide diuretic"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Furosemide, a loop diuretic",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Lasix is furosemide, a loop diuretic acting on the loop of Henle."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A store is discarding expired over-the-counter nicotine gum, lozenges and patches. How does EPA's 2019 rule treat these FDA-approved nicotine replacement products?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "They stay P-listed and count toward generator status"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "They must be returned to the DEA for destruction"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "They are U-listed because nicotine is a stimulant"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "They are no longer regulated as P-listed hazardous waste",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The 2019 rule exempted FDA-approved over-the-counter nicotine replacement therapies from the P075 nicotine listing."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Expired Schedule IV tablets are being sent to a reverse distributor. How is this transfer documented?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "With a Form 222 signed by the pharmacy as sender"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "No record is needed for expired stock"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "With a Form 106 marked as returned"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "With an invoice listing the drug, quantity and date",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Schedule III to V transfers are recorded on an invoice or similar record, not Form 222."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A prescription for 30 tablets is labeled for 30 but the vial contains 20 tablets. What type of error is this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Wrong patient name on the vial"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Wrong directions for the tablets"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Wrong strength of the tablets"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Wrong quantity: fewer tablets than labeled",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Dispensing a different amount than ordered and labeled is a wrong quantity error."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Sodium chloride injection more concentrated than 0.9%, such as 3% saline, is a high-alert medication in hospitals. Why?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "It is a controlled substance that requires a witness to waste"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "It expires within one hour of being made by the manufacturer"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It is identical to normal saline, so the label is often missing"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Raising sodium too fast, which can cause nerve damage",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Hypertonic saline can raise sodium too fast, causing osmotic demyelination and other serious harm."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "D5W means 5% dextrose w/v, or 5 g per 100 mL. How many grams of dextrose are in a 500 mL bag?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "5 g"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "250 g"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "2.5 g"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "25 g",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "5 g per 100 mL x 500 mL = 25 g."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Under the 2023 revision of USP <795>, a non-preserved aqueous oral suspension compounded without a stability study has what default beyond-use date?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "180 days, stored at room temperature"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "6 months, or the earliest ingredient expiration"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "90 days, stored in a freezer"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "14 days, stored in a refrigerator",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "USP <795> (2023) gives non-preserved aqueous preparations a 14-day BUD when refrigerated."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the PTCE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PTCE has 90 multiple-choice questions: 80 count toward your score and 10 are unscored test questions you cannot tell apart from the rest. You get 1 hour and 50 minutes to answer them, inside a 2-hour appointment that includes a tutorial and a survey."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the passing score for the PTCE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need a scaled score of 1,400. PTCE scores run from 1,000 to 1,600, so the result is a scaled score, not a simple percentage of questions right."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How hard is the PTCE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most people find the medications domain (brand and generic names, interactions, storage) and the calculations the hardest parts. Medications is the biggest domain at about a third of the exam, so steady practice with drug names and days supply math pays off most."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the PTCE cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PTCB charges $129 to apply for CPhT certification and take the PTCE."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is on the PTCE in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PTCE Content Outline effective January 2026 has four domains: Medications, Federal Requirements, Patient Safety and Quality Assurance, and Order Entry and Processing. QuizBuffet groups its questions by those four domains and their sub-areas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take the PTCE online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PTCB says the PTCE is given in person at more than 1,400 Pearson VUE test centers, under a live proctor. Check your PTCB account when you schedule for the options open to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who can take the PTCE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You qualify by finishing a PTCB-Recognized Education/Training Program (or finishing one within 60 days of applying), or by having at least 500 hours of equivalent work experience. You also disclose any criminal or State Board of Pharmacy actions and follow PTCB policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often do I renew the CPhT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CPhT certification is renewed every 2 years. PTCB lists a $55 recertification application fee, with continuing education requirements on its renewal pages."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The PTCE Study Guide",
+      "description": "Free PTCE (Pharmacy Technician Certification Exam) practice test online: 800 exam-style questions across 4 domains with instant feedback and explanations",
+      "url": "https://quizbuffet.com/ptce/",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/ptce.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/ptce/"
+      }
     }
   ]
 }
@@ -175,126 +630,317 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> PTCE (Pharmacy Technician Certification Exam)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #13</div>
-      <h1 class="cs-hero-title">PTCE (Pharmacy Technician Certification Exam)</h1>
-      <p class="cs-hero-meta"><strong translate="no">PTCE</strong> · PTCB · Healthcare</p>
-      <p class="cs-hero-tagline">National exam for certified pharmacy technicians</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">PTCE</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="ptce">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: PTCE (Pharmacy Technician Certification Exam) (PTCE)">
-        <input type="hidden" name="cert_slug" value="ptce">
-        <input type="hidden" name="cert_name" value="PTCE (Pharmacy Technician Certification Exam)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20PTCE%20(Pharmacy%20Technician%20Certification%20Exam)%20(PTCE)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The PTCE is the national exam for pharmacy technician certification, run by the Pharmacy Technician Certification Board. Practice covers medications, pharmacy law and safety, order entry and processing, and pharmacy math.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=PTCB%20PTCE%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official PTCB exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DPTCE%2520PTCE%2520(Pharmacy%2520Technician%2520Certification%2520Exam)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">PTCE courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=PTCE%20PTCE%20(Pharmacy%20Technician%20Certification%20Exam)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">PTCE study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=PTCE%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">PTCE</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cpr-aed/" data-cs-out="related">
-            <div class="cs-related-name">CPR / AED Certification</div>
-            <div class="cs-related-meta">CPR/AED · American Red Cross / AHA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/bls/" data-cs-out="related">
-            <div class="cs-related-name">Basic Life Support (BLS)</div>
-            <div class="cs-related-meta">BLS · American Heart Association</div>
-          </a>
-        
-          <a class="cs-related-card" href="/cna/" data-cs-out="related">
-            <div class="cs-related-name">Certified Nursing Assistant (CNA)</div>
-            <div class="cs-related-meta">CNA · State Boards</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "ptce";
-        var code = "PTCE";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "PTCE (Pharmacy Technician Certification Exam)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; PTCE (Pharmacy Technician Certification Exam)</nav>
+      <h1>PTCE (Pharmacy Technician Certification Exam) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">PTCE</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free PTCE (Pharmacy Technician Certification Exam) practice test with <strong>800+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">PTCE</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The PTCE (Pharmacy Technician Certification Exam) is the exam you pass to earn the Certified Pharmacy Technician (CPhT) credential from the Pharmacy Technician Certification Board (PTCB). It tests what a technician needs on the job in retail, hospital, and mail-order pharmacies: brand and generic drug names and classes, drug interactions, dosage forms, storage and stability, federal law for controlled substances and hazardous waste, recalls and the DSCSA, error prevention and look-alike/sound-alike drugs, and order entry with pharmacy calculations, Sig codes, NDC numbers, and days supply. QuizBuffet questions follow the PTCE Content Outline effective January 2026.</p>
+      <p><em>90 multiple-choice questions (80 scored, 10 unscored) · 1 hour 50 minutes · Passing scaled score 1,400 (range 1,000 to 1,600) · $129 · Pearson VUE test centers · Renew every 2 years</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>90 (80 scored, 10 unscored)</td></tr>
+          <tr><th scope="row">Time limit</th><td>110 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>Scaled score of 1,400 (range 1,000 to 1,600)</td></tr>
+          <tr><th scope="row">Cost</th><td>$129 (application and exam)</td></tr>
+          <tr><th scope="row">Delivery</th><td>Pearson VUE test centers, with a live proctor</td></tr>
+          <tr><th scope="row">Validity</th><td>2 years, then recertification ($55 application fee)</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>A PTCB-Recognized Education/Training Program (or finishing one within 60 days of applying), or at least 500 hours of equivalent work experience; full disclosure of criminal and State Board of Pharmacy actions</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.ptcb.org/credentials/certified-pharmacy-technician" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">PTCE Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="ptce/medications/103" data-key="0">
+        <p class="seo-cq-dom"><a href="/ptce/medications/">1.0 Medications</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A hospital formulary carries atorvastatin but not rosuvastatin, and an order arrives for rosuvastatin. How can the pharmacy dispense atorvastatin instead?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Through an approved therapeutic interchange protocol or prescriber authorization</li><li>B. By letting the technician choose any statin on hand</li><li>C. By treating the two statins as AB-rated generics</li><li>D. By halving the atorvastatin dose to match potency</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Through an approved therapeutic interchange protocol or prescriber authorization</strong></p>
+          <p>Swapping one drug for a different drug in the same class is therapeutic interchange; it needs a P&amp;T-approved protocol or prescriber approval.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/medications/60" data-key="0">
+        <p class="seo-cq-dom"><a href="/ptce/medications/">1.0 Medications</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Lasix 40 mg every morning is used to treat a patient&#39;s edema. What is Lasix, and what class is it?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Furosemide, a loop diuretic</li><li>B. Triamterene, a potassium-sparing diuretic</li><li>C. Torsemide, a loop diuretic sold as Demadex</li><li>D. Hydrochlorothiazide, a thiazide diuretic</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Furosemide, a loop diuretic</strong></p>
+          <p>Lasix is furosemide, a loop diuretic acting on the loop of Henle.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/federal-requirements/300" data-key="3">
+        <p class="seo-cq-dom"><a href="/ptce/federal-requirements/">2.0 Federal Requirements</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A store is discarding expired over-the-counter nicotine gum, lozenges and patches. How does EPA&#39;s 2019 rule treat these FDA-approved nicotine replacement products?</p>
+        
+        <ul class="seo-cq-choices"><li>A. They stay P-listed and count toward generator status</li><li>B. They must be returned to the DEA for destruction</li><li>C. They are U-listed because nicotine is a stimulant</li><li>D. They are no longer regulated as P-listed hazardous waste</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. They are no longer regulated as P-listed hazardous waste</strong></p>
+          <p>The 2019 rule exempted FDA-approved over-the-counter nicotine replacement therapies from the P075 nicotine listing.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/federal-requirements/356" data-key="0">
+        <p class="seo-cq-dom"><a href="/ptce/federal-requirements/">2.0 Federal Requirements</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Expired Schedule IV tablets are being sent to a reverse distributor. How is this transfer documented?</p>
+        
+        <ul class="seo-cq-choices"><li>A. With an invoice listing the drug, quantity and date</li><li>B. With a Form 222 signed by the pharmacy as sender</li><li>C. No record is needed for expired stock</li><li>D. With a Form 106 marked as returned</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. With an invoice listing the drug, quantity and date</strong></p>
+          <p>Schedule III to V transfers are recorded on an invoice or similar record, not Form 222.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/patient-safety-and-quality-assurance/579" data-key="3">
+        <p class="seo-cq-dom"><a href="/ptce/patient-safety-and-quality-assurance/">3.0 Patient Safety and Quality Assurance</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A prescription for 30 tablets is labeled for 30 but the vial contains 20 tablets. What type of error is this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Wrong patient name on the vial</li><li>B. Wrong directions for the tablets</li><li>C. Wrong strength of the tablets</li><li>D. Wrong quantity: fewer tablets than labeled</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Wrong quantity: fewer tablets than labeled</strong></p>
+          <p>Dispensing a different amount than ordered and labeled is a wrong quantity error.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/patient-safety-and-quality-assurance/462" data-key="3">
+        <p class="seo-cq-dom"><a href="/ptce/patient-safety-and-quality-assurance/">3.0 Patient Safety and Quality Assurance</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Sodium chloride injection more concentrated than 0.9%, such as 3% saline, is a high-alert medication in hospitals. Why?</p>
+        
+        <ul class="seo-cq-choices"><li>A. It is a controlled substance that requires a witness to waste</li><li>B. It expires within one hour of being made by the manufacturer</li><li>C. It is identical to normal saline, so the label is often missing</li><li>D. Raising sodium too fast, which can cause nerve damage</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Raising sodium too fast, which can cause nerve damage</strong></p>
+          <p>Hypertonic saline can raise sodium too fast, causing osmotic demyelination and other serious harm.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/order-entry-and-processing/672" data-key="1">
+        <p class="seo-cq-dom"><a href="/ptce/order-entry-and-processing/">4.0 Order Entry and Processing</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> D5W means 5% dextrose w/v, or 5 g per 100 mL. How many grams of dextrose are in a 500 mL bag?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 5 g</li><li>B. 25 g</li><li>C. 250 g</li><li>D. 2.5 g</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 25 g</strong></p>
+          <p>5 g per 100 mL x 500 mL = 25 g.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="ptce/order-entry-and-processing/667" data-key="1">
+        <p class="seo-cq-dom"><a href="/ptce/order-entry-and-processing/">4.0 Order Entry and Processing</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Under the 2023 revision of USP &lt;795&gt;, a non-preserved aqueous oral suspension compounded without a stability study has what default beyond-use date?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 180 days, stored at room temperature</li><li>B. 14 days, stored in a refrigerator</li><li>C. 6 months, or the earliest ingredient expiration</li><li>D. 90 days, stored in a freezer</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 14 days, stored in a refrigerator</strong></p>
+          <p>USP &lt;795&gt; (2023) gives non-preserved aqueous preparations a 14-day BUD when refrigerated.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/ptce/medications/"><strong>1.0 Medications</strong>, 280 questions (35% of exam)</a></li>
+          <li><a href="/ptce/federal-requirements/"><strong>2.0 Federal Requirements</strong>, 150 questions (18.75% of exam)</a></li>
+          <li><a href="/ptce/patient-safety-and-quality-assurance/"><strong>3.0 Patient Safety and Quality Assurance</strong>, 190 questions (23.75% of exam)</a></li>
+          <li><a href="/ptce/order-entry-and-processing/"><strong>4.0 Order Entry and Processing</strong>, 180 questions (22.5% of exam)</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">PTCE</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">PTCE</dt><dd>Pharmacy Technician Certification Exam: the exam for the PTCB CPhT credential.</dd></div>
+        <div><dt translate="no">PTCB</dt><dd>Pharmacy Technician Certification Board: the body that awards the CPhT credential.</dd></div>
+        <div><dt translate="no">CPhT</dt><dd>Certified Pharmacy Technician: the credential earned by passing the PTCE.</dd></div>
+        <div><dt translate="no">DEA</dt><dd>Drug Enforcement Administration: federal agency that registers pharmacies and enforces controlled substance law.</dd></div>
+        <div><dt translate="no">FDA</dt><dd>Food and Drug Administration: federal agency that approves drugs, classifies recalls, and runs MedWatch.</dd></div>
+        <div><dt translate="no">CSA</dt><dd>Controlled Substances Act: the 1970 federal law that sets the five drug schedules.</dd></div>
+        <div><dt translate="no">CSOS</dt><dd>Controlled Substance Ordering System: the electronic version of DEA Form 222 for ordering Schedule I and II drugs.</dd></div>
+        <div><dt translate="no">EPCS</dt><dd>Electronic Prescribing of Controlled Substances: e-prescribing that meets DEA rules, including two-factor authentication.</dd></div>
+        <div><dt translate="no">CMEA</dt><dd>Combat Methamphetamine Epidemic Act of 2005: sets retail limits and logbook rules for pseudoephedrine and ephedrine.</dd></div>
+        <div><dt translate="no">REMS</dt><dd>Risk Evaluation and Mitigation Strategy: an FDA-required safety program for drugs with serious risks.</dd></div>
+        <div><dt translate="no">DSCSA</dt><dd>Drug Supply Chain Security Act: federal law for serialized, traceable prescription drug packages.</dd></div>
+        <div><dt translate="no">NDC</dt><dd>National Drug Code: the 10-digit labeler, product, and package code on every drug package.</dd></div>
+        <div><dt translate="no">EPA</dt><dd>Environmental Protection Agency: regulates hazardous pharmaceutical waste under RCRA, including P-listed and U-listed drugs.</dd></div>
+        <div><dt translate="no">RCRA</dt><dd>Resource Conservation and Recovery Act: the federal hazardous waste law behind the P-list and U-list.</dd></div>
+        <div><dt translate="no">NIOSH</dt><dd>National Institute for Occupational Safety and Health: publishes the list of hazardous drugs in health care settings.</dd></div>
+        <div><dt translate="no">OSHA</dt><dd>Occupational Safety and Health Administration: sets workplace safety rules such as Safety Data Sheets and sharps safety.</dd></div>
+        <div><dt translate="no">SDS</dt><dd>Safety Data Sheet: the document describing a chemical&#39;s hazards, handling, and spill cleanup.</dd></div>
+        <div><dt translate="no">USP</dt><dd>United States Pharmacopeia: sets standards such as chapters &lt;795&gt;, &lt;797&gt;, and &lt;800&gt;.</dd></div>
+        <div><dt translate="no">BUD</dt><dd>Beyond-Use Date: the date after which a compounded or repackaged preparation should not be used.</dd></div>
+        <div><dt translate="no">PPE</dt><dd>Personal Protective Equipment: gloves, gowns, masks, and other gear that protect staff and products.</dd></div>
+        <div><dt translate="no">PEC</dt><dd>Primary Engineering Control: a hood or isolator that provides an ISO Class 5 area for sterile compounding.</dd></div>
+        <div><dt translate="no">ISMP</dt><dd>Institute for Safe Medication Practices: publishes the high-alert medication list and error-prone abbreviations.</dd></div>
+        <div><dt translate="no">LASA</dt><dd>Look-Alike/Sound-Alike: drug names that are easy to confuse, such as hydroxyzine and hydralazine.</dd></div>
+        <div><dt translate="no">MERP</dt><dd>Medication Errors Reporting Program: ISMP&#39;s voluntary program for reporting medication errors.</dd></div>
+        <div><dt translate="no">VAERS</dt><dd>Vaccine Adverse Event Reporting System: the FDA and CDC system for reporting problems after vaccination.</dd></div>
+        <div><dt translate="no">RCA</dt><dd>Root Cause Analysis: a review that finds the system causes behind an error after it happens.</dd></div>
+        <div><dt translate="no">CQI</dt><dd>Continuous Quality Improvement: an ongoing process of measuring and improving pharmacy processes.</dd></div>
+        <div><dt translate="no">FMEA</dt><dd>Failure Mode and Effects Analysis: a review that looks for ways a process could fail before an error happens.</dd></div>
+        <div><dt translate="no">DUR</dt><dd>Drug Utilization Review: a check of a prescription for interactions, duplications, allergies, and dosing problems.</dd></div>
+        <div><dt translate="no">NTI</dt><dd>Narrow Therapeutic Index: a drug with a small gap between an effective and a toxic dose, such as warfarin or lithium.</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/ptce/acronyms/">All 63 PTCE acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">PTCE</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Schedule I</dt><dd>High abuse potential and no currently accepted medical use in the US, such as heroin.</dd></div>
+        <div><dt>Schedule II</dt><dd>High abuse potential with accepted medical use, such as oxycodone, fentanyl, and hydrocodone combinations. No refills.</dd></div>
+        <div><dt>Schedule III</dt><dd>Moderate abuse potential, such as buprenorphine, testosterone, and acetaminophen with codeine. Up to 5 refills within 6 months.</dd></div>
+        <div><dt>Schedule IV</dt><dd>Lower abuse potential, such as benzodiazepines, tramadol, zolpidem, and carisoprodol. Up to 5 refills within 6 months.</dd></div>
+        <div><dt>Schedule V</dt><dd>Lowest abuse potential, such as low-dose codeine cough preparations and pregabalin. Refills as the prescriber authorizes.</dd></div>
+        <div><dt>DEA Form 222</dt><dd>The single-sheet order form (or CSOS) used to order Schedule I and II controlled substances.</dd></div>
+        <div><dt>DEA Form 106</dt><dd>The form used to report theft or significant loss of controlled substances.</dd></div>
+        <div><dt>DEA Form 41</dt><dd>The form used to record destruction of controlled substances.</dd></div>
+        <div><dt>DEA Form 224</dt><dd>The application to register a retail pharmacy with the DEA.</dd></div>
+        <div><dt>Biennial inventory</dt><dd>A controlled substance inventory taken every 2 years: exact counts for Schedule II, estimates allowed for most III to V.</dd></div>
+        <div><dt>DEA number check</dt><dd>Add digits 1, 3, 5, add digits 2, 4, 6 and double that sum, add both; the last digit of the total must match the 7th digit.</dd></div>
+        <div><dt>Partial fill of Schedule II</dt><dd>Allowed at patient or prescriber request, with the rest filled within 30 days of the date written.</dd></div>
+        <div><dt>Pseudoephedrine limits</dt><dd>Federal retail limits of 3.6 g per day and 9 g per 30 days, sold from behind the counter with ID and a logbook.</dd></div>
+        <div><dt>Federal transfer caution</dt><dd>The label warning that federal law prohibits transferring the drug to anyone other than the patient it was prescribed for.</dd></div>
+        <div><dt>P-listed waste</dt><dd>Acutely hazardous commercial chemical waste under RCRA, such as warfarin over 0.3 percent and nicotine.</dd></div>
+        <div><dt>U-listed waste</dt><dd>Toxic commercial chemical waste under RCRA, a separate list from the acute P-list.</dd></div>
+        <div><dt>Hazardous drug</dt><dd>A drug on the NIOSH list (for example many chemotherapy agents) handled under USP &lt;800&gt; precautions.</dd></div>
+        <div><dt>Take-back program</dt><dd>A DEA-authorized way for patients to return unused controlled and noncontrolled drugs for safe destruction.</dd></div>
+        <div><dt>Reverse distributor</dt><dd>A DEA-registered company that takes back expired or unwanted drugs for credit or destruction.</dd></div>
+        <div><dt>Class I recall</dt><dd>The most serious FDA recall: a reasonable probability the product will cause serious harm or death.</dd></div>
+        <div><dt>Class II recall</dt><dd>An FDA recall where use may cause temporary or medically reversible harm.</dd></div>
+        <div><dt>Class III recall</dt><dd>An FDA recall where use is unlikely to cause harm.</dd></div>
+        <div><dt>Product identifier</dt><dd>Under the DSCSA: NDC, serial number, lot number, and expiration date, in a 2D barcode on each package.</dd></div>
+        <div><dt>Suspect product</dt><dd>Under the DSCSA: product that may be counterfeit, diverted, stolen, or otherwise unfit, which is quarantined and investigated.</dd></div>
+        <div><dt>Therapeutic duplication</dt><dd>Two drugs from the same class or with the same effect on one profile, flagged for pharmacist review.</dd></div>
+        <div><dt>Drug interaction</dt><dd>A change in a drug&#39;s effect caused by another drug, food, or condition, such as warfarin with NSAIDs.</dd></div>
+        <div><dt>High-alert medication</dt><dd>A drug that can cause serious harm if used in error, such as insulin, heparin, opioids, and oral methotrexate.</dd></div>
+        <div><dt>Tall man lettering</dt><dd>Capital letters that highlight the difference between look-alike names, such as hydrOXYzine and hydrALAZINE.</dd></div>
+        <div><dt>Do Not Use list</dt><dd>Abbreviations that cause errors, such as U, IU, QD, QOD, MS, and trailing zeros.</dd></div>
+        <div><dt>Leading zero</dt><dd>Write 0.5 mg, not .5 mg, so a missed decimal point does not become a tenfold overdose.</dd></div>
+        <div><dt translate="no">MedWatch</dt><dd>The FDA program for reporting serious adverse events and product problems with drugs and devices.</dd></div>
+        <div><dt>Near miss</dt><dd>An error caught before it reaches the patient; reporting it helps fix the system.</dd></div>
+        <div><dt>Days supply</dt><dd>Quantity dispensed divided by the amount used per day.</dd></div>
+        <div><dt>Weight-based dose</dt><dd>Dose per kilogram times the patient&#39;s weight in kilograms (2.2 lb = 1 kg).</dd></div>
+        <div><dt>Percent strength (w/v)</dt><dd>Grams of drug per 100 mL; a 1 percent solution has 1 g in 100 mL.</dd></div>
+        <div><dt>Ratio strength</dt><dd>Strength written as 1 part in a number of parts, such as 1:1000 (1 g in 1000 mL).</dd></div>
+        <div><dt>Dilution (C1V1 = C2V2)</dt><dd>First concentration times first volume equals final concentration times final volume.</dd></div>
+        <div><dt>Alligation</dt><dd>A method to find how many parts of a stronger and a weaker preparation make a strength in between.</dd></div>
+        <div><dt>IV flow rate</dt><dd>Volume divided by time (mL/hr), or drops per minute using the set&#39;s drop factor (gtt/mL).</dd></div>
+        <div><dt>Sig</dt><dd>The directions on a prescription, translated into plain words on the label.</dd></div>
+        <div><dt>NDC format</dt><dd>Ten digits in three segments: labeler, product, package (4-4-2, 5-3-2, or 5-4-1), billed as 11 digits (5-4-2).</dd></div>
+        <div><dt>Lot number</dt><dd>The manufacturer&#39;s batch code, used to trace a product in a recall.</dd></div>
+        <div><dt>Expiration date</dt><dd>The manufacturer&#39;s date of guaranteed strength; a month and year means the last day of that month.</dd></div>
+        <div><dt>Controlled room temperature</dt><dd>20 to 25 C (68 to 77 F).</dd></div>
+        <div><dt>Refrigerated storage</dt><dd>2 to 8 C (36 to 46 F), for products such as unopened insulin and most vaccines.</dd></div>
+        <div><dt>Freezer storage</dt><dd>-25 to -10 C (-13 to 14 F), for products labeled to be kept frozen.</dd></div>
+        <div><dt>Reconstitution</dt><dd>Adding a diluent to a powder to make a solution or suspension, often with a short beyond-use date.</dd></div>
+        <div><dt>Unit dose</dt><dd>A single dose packaged and labeled on its own, common in hospitals.</dd></div>
+        <div><dt>Needle gauge</dt><dd>Needle diameter: a higher gauge number means a thinner needle.</dd></div>
+        <div><dt>Spacer</dt><dd>A chamber attached to a metered-dose inhaler that helps more drug reach the lungs.</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DPTCE%2520PTCE%2520(Pharmacy%2520Technician%2520Certification%2520Exam)" rel="nofollow sponsored">PTCE courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's PTCE (Pharmacy Technician Certification Exam) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">PTCE</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-22">Last updated: December 22, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The PTCE Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for PTCE (Pharmacy Technician Certification Exam)</p>
+      </header>
+
+      <h3 id="ptce-why-it-matters">Why PTCE matters in 2026</h3>
+      <p>PTCE (Pharmacy Technician Certification Exam) is one of the most recognized credentials issued by PTCB, and 2026 hiring data continues to show PTCE on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 4 distinct exam domains, with the largest weight on Medications. For candidates competing in the PTCB ecosystem, PTCE is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="ptce-who-should-take">Who should take PTCE</h3>
+      <p>PTCE is most useful for professionals working in or moving toward the PTCB ecosystem. In short: The national exam for the PTCB Certified Pharmacy Technician (CPhT) credential. If you are early in your career, PTCE is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="ptce-exam-structure">Exam structure and difficulty</h3>
+      <p>The PTCE (Pharmacy Technician Certification Exam) exam is organized into 4 domains, each weighted by the official PTCB exam guide. The heaviest weighting is Medications at <strong>35% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Federal Requirements at 18.75%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: 90 multiple-choice questions (80 scored, 10 unscored) · 1 hour 50 minutes · Passing scaled score 1,400 (range 1,000 to 1,600) · $129 · Pearson VUE test centers · Renew every 2 years. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="ptce-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for PTCE:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official PTCB exam guide for PTCE and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="ptce-career">Career outcomes and salary</h3>
+      <p>PTCE opens doors to roles in the PTCB ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="ptce-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill PTCE candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Medications. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">PTCE</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the PTCE?</h3>
+          <p>The PTCE has 90 multiple-choice questions: 80 count toward your score and 10 are unscored test questions you cannot tell apart from the rest. You get 1 hour and 50 minutes to answer them, inside a 2-hour appointment that includes a tutorial and a survey.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the passing score for the PTCE?</h3>
+          <p>You need a scaled score of 1,400. PTCE scores run from 1,000 to 1,600, so the result is a scaled score, not a simple percentage of questions right.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How hard is the PTCE?</h3>
+          <p>Most people find the medications domain (brand and generic names, interactions, storage) and the calculations the hardest parts. Medications is the biggest domain at about a third of the exam, so steady practice with drug names and days supply math pays off most.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the PTCE cost?</h3>
+          <p>PTCB charges $129 to apply for CPhT certification and take the PTCE.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is on the PTCE in 2026?</h3>
+          <p>The PTCE Content Outline effective January 2026 has four domains: Medications, Federal Requirements, Patient Safety and Quality Assurance, and Order Entry and Processing. QuizBuffet groups its questions by those four domains and their sub-areas.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can I take the PTCE online?</h3>
+          <p>PTCB says the PTCE is given in person at more than 1,400 Pearson VUE test centers, under a live proctor. Check your PTCB account when you schedule for the options open to you.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Who can take the PTCE?</h3>
+          <p>You qualify by finishing a PTCB-Recognized Education/Training Program (or finishing one within 60 days of applying), or by having at least 500 hours of equivalent work experience. You also disclose any criminal or State Board of Pharmacy actions and follow PTCB policies.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How often do I renew the CPhT?</h3>
+          <p>CPhT certification is renewed every 2 years. PTCB lists a $55 recertification application fee, with continuing education requirements on its renewal pages.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cpr-aed/">
+            <div class="cert-related-vendor">American Red Cross / AHA</div>
+            <div class="cert-related-name">CPR / AED Certification</div>
+            <div class="cert-related-code" translate="no">CPR/AED</div>
+            <div class="cert-related-tag">Lifesaving cardiac and breathing emergency skills</div>
+          </a>
+          <a class="cert-related-card" href="/bls/">
+            <div class="cert-related-vendor">American Heart Association</div>
+            <div class="cert-related-name">Basic Life Support (BLS)</div>
+            <div class="cert-related-code" translate="no">BLS</div>
+            <div class="cert-related-tag">Required CPR-level credential for healthcare professionals</div>
+          </a>
+          <a class="cert-related-card" href="/cna/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Certified Nursing Assistant (CNA)</div>
+            <div class="cert-related-code" translate="no">CNA</div>
+            <div class="cert-related-tag">Free practice for the nurse aide state competency exam, built on the 2024 NNAAP written outline</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/healthcare/">Healthcare and Fitness</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/ptce/acronyms/">All 63 PTCE acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-22">Published: December 22, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

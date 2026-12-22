@@ -164,11 +164,7 @@ export const certifications = [
       "CySA",
       "Cybersecurity Analyst"
     ],
-    "versionNext": {
-      "kind": "retire",
-      "code": "CS0-004",
-      "date": "2026-12-22"
-    },
+    "versionNext": null,
     "bankDate": "2026-12-19"
   },
   {

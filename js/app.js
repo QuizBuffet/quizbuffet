@@ -43,7 +43,6 @@ const SHELLS = () => ({
   cert: `
     <main class="container container-wide cp">
       <div id="cert-header"></div>
-      <section class="cp-sec ws" id="cert-ways"></section>
       <div id="progress-summary"></div>
       <div id="cert-about"></div>
       <section class="cp-sec" id="cert-domains"><div id="domains-head"></div><div id="domain-list"></div></section>

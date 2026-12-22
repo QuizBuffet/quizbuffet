@@ -5,8 +5,6 @@ import { renderCertHeader } from './renderCertHeader.js';
 import { renderCertDomainList } from './renderCertDomainList.js';
 import { renderCertProgressSummary } from './renderCertProgressSummary.js';
 import { renderCertAbout } from './renderCertAbout.js';
-import { renderCertWays } from './renderCertWays.js';
-import { sampleFromCq } from './sampleFromCq.js';
 import { renderCertFAQ } from './renderCertFAQ.js';
 import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
@@ -82,10 +80,8 @@ export async function init() {
     const first = { ...cert, ...firstFull };
     renderCertHeader(first, null, []);
     // Before the 'js' class hides #seo-static: its sample questions move into #cert-samples
-    // (synchronously on a direct landing), and the Flashcards card in Ways to study shows the first of them.
+    // (synchronously on a direct landing).
     const samplesReady = renderCertSamples(cert);
-    let sample = sampleFromCq(document.querySelector('#cert-samples .seo-cq'));
-    renderCertWays(cert, null, sample);
     renderCertAbout(cert);
     // J11: #app now has real content; safe to hide the static #seo-static fallback (see the
     // comment on this page's <head> script in build-seo.mjs for why this isn't done eagerly).
@@ -105,17 +101,15 @@ export async function init() {
     if (affiliatesEl) affiliatesEl.innerHTML = affiliateLinksHTML(first);
     renderRelatedCerts(cert);
 
-    const [full, counts, qs] = await Promise.all([
+    const [full, counts] = await Promise.all([
       fullPromise,
       countsPromise,
       samplesReady,
     ]);
     const certFull = { ...cert, ...full };
     const totalQ = counts.reduce((s, n) => s + n, 0);
-    sample = sample || sampleFromCq(qs[0]);
 
     renderCertHeader(certFull, totalQ, counts);
-    renderCertWays(certFull, totalQ, sample);
     renderCertAbout(certFull);
     renderCertFAQ(certFull, totalQ);
     import('../../components/embed/renderEmbedControl.js')

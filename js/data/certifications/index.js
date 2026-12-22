@@ -1813,6 +1813,66 @@ export const certifications = [
     "bankDate": "2026-12-18"
   },
   {
+    "slug": "us-road-signs-practice-test",
+    "name": "US Road Signs Practice Test",
+    "code": "Road Signs",
+    "vendor": "Federal Highway Administration (MUTCD)",
+    "category": "Driver's License",
+    "tagline": "One shared road sign quiz for every state: regulatory, warning, guide, and work zone signs, signals, and markings",
+    "domains": [
+      {
+        "slug": "regulatory-signs",
+        "name": "Regulatory Signs",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "warning-signs",
+        "name": "Warning Signs",
+        "number": "2.0",
+        "weight": 21
+      },
+      {
+        "slug": "school-and-pedestrian-signs",
+        "name": "School and Pedestrian Signs",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "work-zone-signs",
+        "name": "Work Zone Signs",
+        "number": "4.0",
+        "weight": 10
+      },
+      {
+        "slug": "guide-and-service-signs",
+        "name": "Guide and Service Signs",
+        "number": "5.0",
+        "weight": 17
+      },
+      {
+        "slug": "railroad-crossings",
+        "name": "Railroad Crossings",
+        "number": "6.0",
+        "weight": 8
+      },
+      {
+        "slug": "signals-and-pavement-markings",
+        "name": "Signals and Pavement Markings",
+        "number": "7.0",
+        "weight": 14
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "road sign test",
+      "traffic signs quiz",
+      "DMV road signs",
+      "MUTCD signs"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "asvab",
     "name": "ASVAB (Armed Services Vocational Aptitude Battery)",
     "code": "ASVAB",

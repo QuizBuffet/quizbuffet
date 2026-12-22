@@ -7,6 +7,7 @@ import { formatQuizText } from '../../utils/formatQuizText.js';
 import { questionRefAttr } from '../../components/copyCredit/questionRefAttr.js';
 import { LISTEN_ICONS } from './listenIcons.js';
 import { t } from '../../i18n/t.js';
+import { signImgHtml } from '../../components/signImg/signImgHtml.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -24,6 +25,7 @@ export function transcriptHtml(q, segs, pause) {
   const why = at('why') >= 0 ? row(at('why'), 'lsn-why lsn-later', t('listen.whyLabel'), later(formatQuizText(q.explanations[q.correct])), ' disabled') : '';
   return `<div class="lsn-rows">
     ${row(0, 'lsn-q', t('listen.partQuestion'), formatQuizText(q.text))}
+    ${signImgHtml(q, { cls: 'q-sign-sm' })}
     ${q.code ? `<pre class="lsn-code"${ref}>${esc(q.code)}</pre>` : ''}
     ${opts}
     ${row(at('gap'), 'lsn-gap', t('listen.partPause'), `<span class="lsn-gap-txt">${t('listen.thinkRow', { count: pause })}</span>`)}

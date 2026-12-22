@@ -20,7 +20,7 @@ const MAX_E = 600; // characters of the right answer's explanation
 
 const rank = s => crypto.createHash('sha1').update(s).digest('hex');
 
-function pickPool(cert, loadQs, clean) {
+function pickPool(cert, loadQs, clean, signs = {}) {
   const short = (q, relax) => {
     const len = q.text.length + q.answers.reduce((n, a) => n + a.text.length, 0);
     const e = (q.explanations?.[q.correct] || '').length;
@@ -48,6 +48,8 @@ function pickPool(cert, loadQs, clean) {
         r: q.correct,
         e: clean(q.explanations?.[q.correct] || ''),
         f: q.difficulty || '',
+        // The sign the question shows: [id, width, height, alt] (js/data/signImages.js).
+        ...(q.sign && signs[q.sign] ? { s: [q.sign, ...signs[q.sign]] } : {}),
       }));
     }
   }
@@ -80,6 +82,8 @@ function embedHtml({ cert, SITE, esc, consentBlock, lang }) {
     .eb-step{white-space:nowrap}
     .eb-main{flex:1;overflow:auto;padding:.7rem .75rem}
     .eb-q{margin:0 0 .65rem;font-weight:600;font-size:1rem}
+    .eb-sign{display:flex;align-items:center;justify-content:center;height:104px;margin:0 0 .6rem;padding:8px;border-radius:8px;background:#e9e7e0}
+    .eb-sign img{max-width:100%;max-height:100%;object-fit:contain}
     .eb-q code,.eb-a code,.eb-exp code{font:.9em ui-monospace,Menlo,Consolas,monospace;background:var(--e-soft);padding:0 .2em;border-radius:3px}
     .eb-ans{display:grid;gap:.4rem}
     .eb-a{display:flex;gap:.5rem;align-items:flex-start;width:100%;min-height:44px;padding:.5rem .65rem;text-align:left;font:inherit;color:var(--e-text);background:var(--e-bg);border:1px solid var(--e-line);border-radius:8px;cursor:pointer}
@@ -129,7 +133,7 @@ async function writeStrings(ROOT) {
   return langs;
 }
 
-export async function buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock }) {
+export async function buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock, signs }) {
   if (certifications.some(c => c.slug === 'embed')) throw new Error('embed: this slug collides with the embed widget route');
   const langs = await writeStrings(ROOT);
   const dataDir = path.join(ROOT, 'data', 'embed');
@@ -137,7 +141,7 @@ export async function buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeCle
   const keep = new Set();
   let pages = 0, total = 0;
   for (const cert of certifications) {
-    const q = pickPool(cert, loadDomainQuestions, noDash);
+    const q = pickPool(cert, loadDomainQuestions, noDash, signs);
     if (!q.length) continue;
     const lang = String(cert.lang || 'en').toLowerCase();
     const json = JSON.stringify({ slug: cert.slug, name: noDash(cert.name), lang, q });

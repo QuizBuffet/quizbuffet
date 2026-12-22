@@ -7,6 +7,7 @@ import { questionRefAttr } from '../../../components/copyCredit/questionRefAttr.
 import { reportQuestionHtml } from '../../../components/reportQuestion/reportQuestionHtml.js';
 import { splitStorageKey } from '../../../analytics/splitStorageKey.js';
 import { t } from '../../../i18n/t.js';
+import { signImgHtml } from '../../../components/signImg/signImgHtml.js';
 import { CHECK, CROSS } from './sdbIcons.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -27,7 +28,7 @@ export function sdbEndCardHtml(q, chosen, title, domainName) {
   const link = `<a href="/${cert}/${domain}/">${esc(q._domainName || domainName || domain)}</a>`;
   return `<section class="sdb-qend"${ref}>
     <h2 class="sdb-lab sdb-qend-t">${title}</h2>
-    <p class="sdb-qend-q">${formatQuizText(q.text)}</p>${q.code ? `<pre class="sdb-code">${esc(q.code)}</pre>` : ''}
+    ${signImgHtml(q, { cls: 'q-sign-sm' })}<p class="sdb-qend-q">${formatQuizText(q.text)}</p>${q.code ? `<pre class="sdb-code">${esc(q.code)}</pre>` : ''}
     <ul class="sdb-marks">${marks}</ul>
     <p class="sdb-exp"><b>${t('sd.whyRight', { letter: letterOf(q.correct) })}</b> ${formatQuizText(q.explanations[q.correct])}</p>
     ${pickWhy}

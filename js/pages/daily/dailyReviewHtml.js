@@ -6,6 +6,7 @@ import { reportQuestionHtml } from '../../components/reportQuestion/reportQuesti
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { CHECK, CROSS } from './dbfIcons.js';
 import { t } from '../../i18n/t.js';
+import { signImgHtml } from '../../components/signImg/signImgHtml.js';
 
 export function dailyReviewHtml(ctx) {
   const items = ctx.qs.map((q, i) => {
@@ -16,7 +17,7 @@ export function dailyReviewHtml(ctx) {
     const mine = ok || pick < 0 ? '' : ` <span>${t('daily.yourAnswer', { letter: String.fromCharCode(65 + pick) })}</span>`;
     return `<li class="dbf-col-item"${questionRefAttr(q)}>
         <span class="dbf-mark ${ok ? 'is-r' : 'is-m'}">${ok ? CHECK : CROSS}<span class="dbf-sr">${t(ok ? 'daily.markRight' : 'daily.markMissed')}</span></span>
-        <div><p class="dbf-col-q">${formatQuizText(q.text)}</p>
+        <div>${signImgHtml(q, { cls: 'q-sign-sm' })}<p class="dbf-col-q">${formatQuizText(q.text)}</p>
         <p class="dbf-col-a">${t('daily.rightAnswer', { answer: `${String.fromCharCode(65 + at(q.correct))}. ${formatQuizText(right ? right.text : '')}` })}${mine}</p>
         ${reportQuestionHtml(q)}</div>
       </li>`;

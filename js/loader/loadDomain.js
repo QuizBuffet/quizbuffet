@@ -1,4 +1,5 @@
 import { domainCache } from './domainCache.js';
+import { attachSigns } from './attachSigns.js';
 
 export function loadDomain(certSlug, domainSlug, cert) {
   const key = `${certSlug}--${domainSlug}`;
@@ -8,7 +9,7 @@ export function loadDomain(certSlug, domainSlug, cert) {
 
   domainCache[key] = fetch(`/data/certifications/${certSlug}/${domainSlug}.json`)
     .then(res => { if (!res.ok) throw new Error('not found'); return res.json(); })
-    .then(data => (data.questions || []).map(q => ({ ...q, _domainName: domainName })))
+    .then(data => attachSigns((data.questions || []).map(q => ({ ...q, _domainName: domainName }))))
     .catch(() => { delete domainCache[key]; return []; });
   return domainCache[key];
 }

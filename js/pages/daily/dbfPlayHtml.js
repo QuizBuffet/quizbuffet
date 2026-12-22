@@ -14,6 +14,7 @@ import { dbfOptsHtml } from './dbfOptsHtml.js';
 import { dbfAfterHtml } from './dbfAfterHtml.js';
 import { dbfSaveHtml } from './dbfSaveHtml.js';
 import { dbfEsc } from './dbfEsc.js';
+import { signImgHtml } from '../../components/signImg/signImgHtml.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { t } from '../../i18n/t.js';
 
@@ -35,6 +36,7 @@ export function dbfPlayHtml(ctx, i, act) {
       <div class="dbf-flow">
         <div class="dbf-main">
           <p class="dbf-colhead"><span class="dbf-colmeta">${meta}</span><span translate="no">#${q.id}</span></p>
+          ${signImgHtml(q, { cls: 'q-sign-game dbf-sign' })}
           <h2 class="dbf-stem${len > 300 ? ' is-xlong' : len > 150 ? ' is-long' : ''}" tabindex="-1"${questionRefAttr(q)}>${formatQuizText(q.text)}</h2>
           ${q.code ? `<pre class="dbf-code"${questionRefAttr(q)}>${dbfEsc(q.code)}</pre>` : ''}
           <div class="dbf-opts" role="group" aria-label="${t('shell.answerChoices')}">${dbfOptsHtml(q, chosen, answered)}</div>

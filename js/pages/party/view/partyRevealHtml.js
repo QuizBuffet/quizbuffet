@@ -14,6 +14,7 @@ import { t } from '../../../i18n/t.js';
 import { partyGainHtml } from './partyGainHtml.js';
 import { partyWaitHtml } from './partyWaitHtml.js';
 import { partyHostNextHtml } from './partyHostNextHtml.js';
+import { signImgHtml } from '../../../components/signImg/signImgHtml.js';
 
 export function partyRevealHtml(view, host) {
   const { q, reveal: r } = view;
@@ -40,7 +41,7 @@ export function partyRevealHtml(view, host) {
         <p class="pt-result-h" role="status">${line}</p>
         ${partyGainHtml(r)}${lead}
       </section>
-      <p class="question-text pt-rq"${ref}>${formatQuizText(q.text)}</p>
+      ${signImgHtml(q, { cls: 'q-sign-sm' })}<p class="question-text pt-rq"${ref}>${formatQuizText(q.text)}</p>
       ${partyTilesHtml(view, true, r)}
       <section class="pt-why"><h2 class="pt-kick">${t('party.why')}</h2><p class="party-why"${ref}>${formatQuizText(r.explanation)}</p></section>
     </div>

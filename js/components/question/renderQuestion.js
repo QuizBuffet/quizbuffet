@@ -4,6 +4,7 @@ import { formatQuizText } from '../../utils/formatQuizText.js';
 import { t } from '../../i18n/t.js';
 import { questionRefAttr } from '../copyCredit/questionRefAttr.js';
 import { orderedAnswers } from './orderedAnswers.js';
+import { signImgHtml } from '../signImg/signImgHtml.js';
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,6 +35,7 @@ export function renderQuestion(question, onAnswer, storageKey, order) {
         <button class="flag-btn${flagged ? ' flagged' : ''}" id="flag-btn" title="${t('quiz.flagTitle')}" aria-label="${flagged ? t('quiz.unflagAria') : t('quiz.flagAria')}" aria-pressed="${flagged}">&#9873;</button>
       </div>
     </div>
+    ${signImgHtml(question)}
     <p class="question-text"${ref}>${formatQuizText(question.text)}</p>
     ${codeBlock(question.code, ref)}`;
 

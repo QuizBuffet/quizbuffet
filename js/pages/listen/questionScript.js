@@ -7,7 +7,9 @@ import { LISTEN } from './listenOptions.js';
 
 export function questionScript(q, n) {
   const code = q.code ? ` ${t('listen.codeShown')}` : '';
-  const segs = [{ kind: 'q', say: `${t('listen.sayQuestion', { n })} ${cleanSpeech(q.text)}${code}` }];
+  // A question with a sign reads the sign's alt text (its look, never its meaning) after the stem.
+  const sign = q.sign ? ` ${t('listen.signShown', { alt: cleanSpeech(q._sign?.[2] || t('sign.alt')) })}` : '';
+  const segs = [{ kind: 'q', say: `${t('listen.sayQuestion', { n })} ${cleanSpeech(q.text)}${code}${sign}` }];
   segs.push({ kind: 'beat', ms: LISTEN.BEAT_Q_MS });
   q.answers.forEach((a, i) => {
     if (i) segs.push({ kind: 'beat', ms: LISTEN.BEAT_OPT_MS });

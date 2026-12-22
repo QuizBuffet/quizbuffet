@@ -9,6 +9,7 @@ import { firstSentence } from '../../../utils/firstSentence.js';
 import { fmtNum } from '../../../i18n/fmtNum.js';
 import { t } from '../../../i18n/t.js';
 import { FLAG } from './sdbIcons.js';
+import { signImgHtml } from '../../../components/signImg/signImgHtml.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const code = (c, cls = '') => (c ? `<pre class="sdb-code${cls}">${esc(c)}</pre>` : '');
@@ -31,7 +32,7 @@ export function sdbQuestionHtml(ctx, q) {
   return `<section class="sdb-qcard${ring ? ' has-ring' : ''}">${ring}<div class="sdb-qbody">
       <div class="sdb-qhead"><span class="sdb-qchip">${esc(t('sd.qChip', { n: fmtNum((run.log || '').length + 1), domain: q._domainName || ctx.domainName }))}</span>${diff ? `<span class="sdb-diff">${t(`difficulty.${diff}`)}</span>` : ''}
         <span class="sdb-qid">#${q.id}<button type="button" class="sdb-flag${flagged ? ' is-on' : ''}" id="sdb-flag" aria-pressed="${flagged}" aria-label="${t(flagged ? 'quiz.unflagAria' : 'quiz.flagAria')}" title="${t('quiz.flagTitle')}">${FLAG}</button></span></div>
-      <div class="sdb-qtext"><p class="sdb-stem${len > 360 ? ' sdb-xlong' : len > 180 ? ' sdb-long' : ''}"${ref}>${formatQuizText(q.text)}</p>${code(q.code)}${hint}</div>
+      <div class="sdb-qtext">${signImgHtml(q, { cls: 'q-sign-game' })}<p class="sdb-stem${len > 360 ? ' sdb-xlong' : len > 180 ? ' sdb-long' : ''}"${ref}>${formatQuizText(q.text)}</p>${code(q.code)}${hint}</div>
     </div></section>
     <div class="sdb-tiles" role="group" aria-label="${t('shell.answerChoices')}">${tiles}</div>`;
 }

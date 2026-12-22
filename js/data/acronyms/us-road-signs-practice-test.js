@@ -1,0 +1,15 @@
+export const acronyms = [
+  { a: "MUTCD", d: "Manual on Uniform Traffic Control Devices, the national standard for traffic signs, signals, and pavement markings on public roads" },
+  { a: "FHWA", d: "Federal Highway Administration, the federal agency that publishes the MUTCD" },
+  { a: "TTC", d: "Temporary traffic control, the signs, devices, and flaggers used to guide traffic through work zones and incidents" },
+  { a: "HOV", d: "High-occupancy vehicle, a vehicle carrying at least the number of people posted for a preferential lane, such as 2 or more" },
+  { a: "RXR", d: "The pavement marking painted before a railroad crossing: a large X with a letter R on each side" },
+  { a: "RR", d: "Railroad, shown by the two letters on the round yellow railroad crossing advance warning sign" },
+  { a: "JCT", d: "Junction, the plaque above a route sign that warns you are approaching an intersection with that route" },
+  { a: "MPH", d: "Miles per hour, the unit used for speed limits and advisory speeds on US signs" },
+  { a: "EMS", d: "Emergency medical services, shown on a blue service sign by a six-armed star with a staff" },
+  { a: "HM", d: "Hazardous material, the letters on the signs that mark routes where hazmat carriers are required or prohibited" },
+  { a: "ENS", d: "Emergency Notification System sign, posted at railroad crossings with a phone number and crossing number to report a problem or a stalled vehicle" },
+  { a: "ALT", d: "Alternate, the word on the ALTERNATE plaque marking a second official routing of a numbered route" },
+  { a: "Rx", d: "Pharmacy, shown on a blue motorist service sign" },
+];

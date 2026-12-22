@@ -10,6 +10,14 @@ const MAX_EXPLAIN = 500;      // explanation of the right answer, characters
 const MAX_CODE = 400;
 const TERMS_FOLD = 150;       // longer term lists are wrapped in an open <details>
 
+// The sign a question shows (its `sign` field), for the static pages: same markup and plate as the
+// SPA's js/components/signImg/signImgHtml.js. signs = js/data/signImages.js's table.
+export function staticSignHtml(q, signs, esc) {
+  const s = q && q.sign && signs ? signs[q.sign] : null;
+  if (!s) return '';
+  return `<div class="q-sign"><img src="/icons/signs/${q.sign}.svg" alt="${esc(s[2])}" width="${s[0]}" height="${s[1]}" loading="lazy" decoding="async"></div>`;
+}
+
 const hashKey = s => crypto.createHash('sha1').update(s).digest('hex');
 
 const qLen = q => q.text.length + q.answers.reduce((n, a) => n + String(a.text || '').length, 0) + (q.explanations[q.correct] || '').length;
@@ -70,7 +78,7 @@ export function pickCertSamples(cert, banks, exclude) {
   return picked.sort((a, b) => a.order - b.order);
 }
 
-export function certSamplesHtml({ cert, samples, T, N, esc }) {
+export function certSamplesHtml({ cert, samples, T, N, esc, signs }) {
   if (!samples.length) return '';
   const items = samples.map(({ q, domain }, n) => {
     const right = q.answers.find(a => a.id === q.correct);
@@ -79,7 +87,7 @@ export function certSamplesHtml({ cert, samples, T, N, esc }) {
     const label = esc(domain.number ? `${domain.number} ${domain.name}` : domain.name);
     return `<div class="seo-cq" data-qb-q="${cert.slug}/${domain.slug}/${q.id}" data-key="${q.answers.findIndex(a => a.id === q.correct)}">
         <p class="seo-cq-dom"><a href="/${cert.slug}/${domain.slug}/">${label}</a></p>
-        <p class="seo-cq-text"><strong>${N(n + 1)}.</strong> ${esc(q.text)}</p>
+        ${staticSignHtml(q, signs, esc)}<p class="seo-cq-text"><strong>${N(n + 1)}.</strong> ${esc(q.text)}</p>
         ${q.code ? `<pre class="seo-cq-code">${esc(q.code)}</pre>` : ''}
         <ul class="seo-cq-choices">${choices}</ul>
         <details class="seo-cq-ans"><summary>${T('seo.cert.showAnswer')}</summary>
@@ -113,6 +121,7 @@ export function certSamplesLd({ cert, samples, T, url, inLanguage }) {
         'eduQuestionType': 'Multiple choice',
         'learningResourceType': 'Practice problem',
         'text': q.code ? `${q.text}\n${q.code}` : q.text,
+        ...(q.sign ? { 'image': `${new URL(url).origin}/icons/signs/${q.sign}.svg` } : {}),
         'suggestedAnswer': answers.filter((_, i) => i !== ri),
         'acceptedAnswer': { ...answers[ri], 'answerExplanation': { '@type': 'Comment', 'text': q.explanations[q.correct] } },
       };

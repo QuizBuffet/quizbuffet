@@ -6650,6 +6650,10 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 .jbp-bar { height: 4px; border-radius: 2px; background: #1f2735; overflow: hidden; }
 .jbp-bar i { display: block; width: 70%; height: 100%; background: var(--jb-amber); }
 .jb-demo-flashcards { perspective: 700px; }
+.jbr-card { display: flex; align-items: center; gap: 12px; width: min(270px, 86%); }
+.jbr-plate { flex: none; display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 10px; background: #ecebe5; }
+.jbr-plate img { display: block; width: 56px; height: 56px; }
+.jbr-as { flex: 1; display: grid; gap: 5px; }
 .jbf-deck, .jbf-card { position: absolute; width: 74px; height: 100px; border-radius: 10px; }
 .jbf-deck { transform: translate(8px, 6px) rotate(7deg); border: 1px solid #3a4458; background: repeating-linear-gradient(45deg, #172035 0 4px, #111827 4px 8px); }
 .jbf-card { transform-style: preserve-3d; }
@@ -6740,6 +6744,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jbd-grid { grid-template-columns: repeat(5, 22px); gap: 6px; }
   .jbd-grid i { width: 22px; height: 22px; }
   .jbo-phone { transform: scale(1.3); }
+  .jbr-card { transform: scale(1.2); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -6757,6 +6762,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jbp-a.ok b { animation: jb-pick-b 4s ease-in-out infinite; }
   .jbp-bar i { animation: jb-grow 4s ease-in-out infinite; }
   .jbf-card { animation: jb-flip 4s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
+  .jbr-plate img { animation: jb-sign 4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
   .jbm-av { animation: jb-orbit 10s linear infinite; }
   .jbm-num { animation: jb-count 4s ease-out infinite; }
   .jbm-x { animation: jb-pop 4s ease-out infinite; }
@@ -6783,6 +6789,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 @keyframes jb-blink { 50% { opacity: 0.25; } }
 @keyframes jb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes jb-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes jb-sign { 0% { opacity: 0; transform: translateY(-18px) scale(0.7); } 14% { opacity: 1; transform: translateY(2px) scale(1.04); } 20%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(0.9); } }
 @keyframes jb-in-demo { from { opacity: 0; transform: scale(0.96); } }
 @keyframes jb-tick { to { transform: translateX(-50%); } }
 @keyframes jb-pick { 0%, 30% { border-color: #333d50; background: transparent; } 40%, 90% { border-color: var(--jb-green); background: rgba(94, 234, 143, 0.14); } 100% { border-color: #333d50; background: transparent; } }
@@ -7323,3 +7330,21 @@ html:not(.js) #seo-static .acro-tools, html:not(.js) #seo-static .acro-game { di
 /* The shared breadcrumb is --text-muted (3.77:1 in terminal light); on acronym pages the current
    step is mixed toward --text like the other small text here. */
 #seo-static.container-acro .cs-breadcrumb { color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+
+/* Question images (signs): js/components/signImg/signImgHtml.js and certStatic.mjs staticSignHtml.
+   A fixed light plate in every theme (sign colours are fixed, so they need a light ground to read
+   in dark themes too) with a fixed height per place, so a sign never moves the page; the image
+   keeps its shape inside (object-fit). No text on the plate. */
+.q-sign { display: flex; align-items: center; justify-content: center; box-sizing: border-box; height: 168px; margin: 0 0 14px; padding: 12px; border-radius: 10px; background: #ecebe5; border: 1px solid rgba(0, 0, 0, .14); }
+.q-sign img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.q-sign-game { height: 128px; margin-bottom: 10px; }
+.q-sign-sm { height: 96px; max-width: 220px; padding: 8px; margin-bottom: 8px; }
+.q-sign-xs { flex: none; width: 52px; height: 44px; padding: 4px; margin: 0; border-radius: 6px; }
+details > .q-sign { margin-top: 10px; }
+@media (max-width: 560px) {
+  .q-sign { height: 136px; padding: 10px; }
+  .q-sign-game { height: 104px; }
+  .q-sign-sm { height: 84px; padding: 8px; }
+  .q-sign-xs { height: 44px; padding: 4px; }
+}
+@media (max-height: 700px) { .q-sign-game { height: 88px; padding: 6px; } }

@@ -18,7 +18,8 @@ import { buildVersusPages, loadVersus, loadVersusRaw, versusLinksHtml, VS_DIR } 
 import { buildDate, resolveDated, listDated, latestSwitch } from './lib/resolveDated.mjs';
 import { titleYear, fillSeoTitle, pickSeoTitle, yearMark } from './lib/titleYear.mjs';
 import { buildEmbedPages } from './build-embed.mjs';
-import { pickCertSamples, certSamplesHtml, certSamplesLd, certTermsHtml } from './lib/certStatic.mjs';
+import { buildSignImages } from './build-signs.mjs';
+import { pickCertSamples, certSamplesHtml, certSamplesLd, certTermsHtml, staticSignHtml } from './lib/certStatic.mjs';
 import { buildTeachersPages } from './build-teachers.mjs';
 import { buildSubnettingPage, subnetLinkHtml } from './build-subnetting.mjs';
 import { sisterLinks, SISTER_UTM } from '../js/data/sisterLinks.js';
@@ -55,6 +56,9 @@ const RAW_CERTS = await Promise.all(
 // resolved against the build date here, once, so nothing below ever sees the raw form.
 const BUILD_DATE = buildDate();
 const certifications = RAW_CERTS.map(c => resolveDated(c, BUILD_DATE));
+// Question images: writes js/data/signImages.js and keeps its table ({ id: [w, h, alt] }) for
+// the static samples and the embed pool (scripts/build-signs.mjs).
+const SIGNS = buildSignImages(ROOT);
 // slug -> latest dated change already applied ('' if none): the page content changed that day.
 const DATED_SWITCH = new Map(RAW_CERTS.map(c => [c.slug, latestSwitch(c, BUILD_DATE)]));
 // Year in titles (scripts/lib/titleYear.mjs): '2026' while the cert's bank is current, else ''.
@@ -969,7 +973,7 @@ ${JSON.stringify(jsonLd, null, 2)}
       ${cert.exam.source ? `<p class="cert-exam-source">${T('seo.cert.examSource', { url: htmlEscape(cert.exam.source) })}</p>` : ''}` : ''}
       ${bookingLinkHtml(cert, htmlEscape)}
       ${subnetLinkHtml(cert)}
-      ${certSamplesHtml({ cert, samples, T, N, esc: htmlEscape })}
+      ${certSamplesHtml({ cert, samples, T, N, esc: htmlEscape, signs: SIGNS })}
       <h2>${T('seo.cert.domainsTitle')}</h2>
       <ul>
           ${domainListHtml}
@@ -1215,6 +1219,7 @@ async function buildDomainHtml(cert, domain, questions) {
     const explanation = q.explanations?.[q.correct] || '';
     return `<details class="seo-sample-q" data-qb-q="${cert.slug}/${domain.slug}/${q.id}">
         <summary>${htmlEscape(q.text)}</summary>
+        ${staticSignHtml(q, SIGNS, htmlEscape)}
         <ul class="seo-sample-answers">
             ${answersHtml}
         </ul>
@@ -2596,7 +2601,7 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ ${ACRONYM_URLS.length} acronym pages (under ${ACRO_PAGE.MIN} acronyms, no page: ${acro.skipped.length})`);
   VERSUS_URLS = buildVersusPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
   console.log(`  ✓ vs/ (hub + ${VERSUS_URLS.length - 1} versus pages)`);
-  const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock() });
+  const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock(), signs: SIGNS });
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),

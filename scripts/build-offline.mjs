@@ -176,7 +176,14 @@ export function buildOffline(root, certs, today) {
     // holds the same questions twice.
     // page-titles: the SPA's in-app titles for this test (js/components/meta/loadPageTitles.js).
     const urls = [`/${s}/`, `/${s}/mix/`, `/data/chunks/${s}/index.json`, `/data/page-titles/${s}.json`];
-    for (const d of cert.domains) urls.push(`/${s}/${d.slug}/`, `/${s}/${d.slug}/quiz/`, `/data/certifications/${s}/${d.slug}.json`);
+    const signs = new Set();
+    for (const d of cert.domains) {
+      urls.push(`/${s}/${d.slug}/`, `/${s}/${d.slug}/quiz/`, `/data/certifications/${s}/${d.slug}.json`);
+      // Question images: every sign this test's questions show (their `sign` field, icons/signs/).
+      const file = path.join(root, 'data', 'certifications', s, `${d.slug}.json`);
+      if (fs.existsSync(file)) for (const m of fs.readFileSync(file, 'utf8').matchAll(/"sign":"([a-z0-9-]+)"/g)) signs.add(m[1]);
+    }
+    for (const id of [...signs].sort()) urls.push(`/icons/signs/${id}.svg`);
     for (const tpl of perCert) urls.push('/' + tpl.replace('{slug}', s));
     const meta = describe(root, urls);
     // The shared shell's size, rounded to 0.1 MB so a small JS change does not rewrite all

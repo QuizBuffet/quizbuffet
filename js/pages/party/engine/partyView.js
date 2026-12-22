@@ -7,7 +7,9 @@ import { partyTurnId } from './partyTurnId.js';
 import { PARTY } from '../../../data/party.js';
 
 const pub = q => q && {
-  text: q.text, code: q.code || '', diff: q.difficulty || '', dom: q._domainName || '',
+  text: q.text, code: q.code || '',
+  // The sign the question shows (id and [width, height, alt]), drawn on every phone by signImgHtml.
+  sign: q.sign || '', _sign: q._sign || null, diff: q.difficulty || '', dom: q._domainName || '',
   answers: q.answers.map(a => ({ id: a.id, text: a.text, code: a.code || '' })),
   ref: questionRefAttr(q).replace(/^ data-qb-q="|"$/g, ''),
 };

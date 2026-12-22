@@ -6,6 +6,7 @@ import { mountStudyNext } from '../../components/affiliates/mountStudyNext.js';
 import { formatQuizText } from '../../utils/formatQuizText.js';
 import { renderWhatsappShare } from '../../components/share/renderWhatsappShare.js';
 import { t } from '../../i18n/t.js';
+import { signImgHtml } from '../../components/signImg/signImgHtml.js';
 import { questionRefAttr } from '../../components/copyCredit/questionRefAttr.js';
 
 export function renderDomainComplete(questions, failedIds, domainSlug, backLink = 'index.html', certMeta = null) {
@@ -18,7 +19,7 @@ export function renderDomainComplete(questions, failedIds, domainSlug, backLink 
     return `
       <div class="result-item"${questionRefAttr(q)}>
         <span class="${ok ? 'badge-pass' : 'badge-fail'}">${ok ? t('results.pass') : t('results.fail')}</span>
-        <span class="result-question">${formatQuizText(q.text)}</span>
+        ${signImgHtml(q, { cls: 'q-sign-xs' })}<span class="result-question">${formatQuizText(q.text)}</span>
       </div>`;
   }).join('');
 

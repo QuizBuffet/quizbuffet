@@ -38,6 +38,7 @@ export const order = [
   'california-dmv-motorcycle-test',
   'california-dmv-motorcycle-test-es',
   'texas-dps-permit-test',
+  'us-road-signs-practice-test',
   'asvab',
   'ielts',
   'real-estate-license',

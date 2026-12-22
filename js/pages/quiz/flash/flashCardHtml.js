@@ -12,6 +12,7 @@ import { cardExplanation } from './cardExplanation.js';
 import { cardPoints } from './cardPoints.js';
 import { cornerIdx } from './cornerIdx.js';
 import { FLIP } from './flashIcons.js';
+import { signImgHtml } from '../../../components/signImg/signImgHtml.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LEVELS = ['easy', 'medium', 'medium-hard', 'hard'];
@@ -28,7 +29,7 @@ export function flashCardHtml(q, flipped, domainName) {
     <div class="flc-face flc-front"${flipped ? ' inert' : ''}>${idx}
       <div class="flc-fhead"><span class="flc-dom">${esc(dom)}</span><span class="flc-lvl">${lvl}</span></div>
       <div class="flc-in" data-fit><div class="flc-mid">
-        <p class="flc-q${q.text.length > 160 ? ' flc-long' : ''}"${ref}>${formatQuizText(q.text)}</p>${code(q.code)}
+        ${signImgHtml(q, { cls: 'q-sign-game' })}<p class="flc-q${q.text.length > 160 ? ' flc-long' : ''}"${ref}>${formatQuizText(q.text)}</p>${code(q.code)}
       </div></div>
       <p class="flc-tap" aria-hidden="true">${t('flash.tap')} ${FLIP}</p>
     </div>

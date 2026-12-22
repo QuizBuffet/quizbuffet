@@ -4019,6 +4019,89 @@ export const certifications = [
     "bankDate": "2026-12-19"
   },
   {
+    "slug": "sie",
+    "name": "SIE (Securities Industry Essentials)",
+    "code": "SIE",
+    "vendor": "FINRA",
+    "category": "Finance",
+    "tagline": "The FINRA entry exam on markets, products, trading, accounts and the rules of the securities industry",
+    "domains": [
+      {
+        "slug": "knowledge-of-capital-markets",
+        "name": "Knowledge of Capital Markets",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "understanding-products-and-their-risks",
+        "name": "Understanding Products and Their Risks",
+        "number": "2.0",
+        "weight": 44
+      },
+      {
+        "slug": "understanding-trading-customer-accounts-and-prohibited-activities",
+        "name": "Understanding Trading, Customer Accounts and Prohibited Activities",
+        "number": "3.0",
+        "weight": 31
+      },
+      {
+        "slug": "overview-of-the-regulatory-framework",
+        "name": "Overview of the Regulatory Framework",
+        "number": "4.0",
+        "weight": 9
+      }
+    ],
+    "aliases": [
+      "Securities Industry Essentials",
+      "SIE exam",
+      "FINRA SIE"
+    ],
+    "pace": 79,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "series-7",
+    "name": "Series 7 (General Securities Representative)",
+    "code": "Series 7",
+    "vendor": "FINRA",
+    "category": "Finance",
+    "tagline": "The FINRA qualification exam for General Securities Representatives who sell stocks, bonds, options and packaged products",
+    "domains": [
+      {
+        "slug": "seeks-business-for-the-broker-dealer",
+        "name": "Seeks Business for the Broker-Dealer",
+        "number": "1.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "opens-accounts",
+        "name": "Opens Accounts and Evaluates Customer Profiles",
+        "number": "2.0",
+        "weight": 8.8
+      },
+      {
+        "slug": "provides-information-and-makes-recommendations",
+        "name": "Provides Information, Makes Recommendations and Maintains Records",
+        "number": "3.0",
+        "weight": 72.8
+      },
+      {
+        "slug": "processes-transactions-and-margin",
+        "name": "Processes Transactions and Addresses Margin",
+        "number": "4.0",
+        "weight": 11.2
+      }
+    ],
+    "aliases": [
+      "Series 7 exam",
+      "General Securities Representative",
+      "FINRA Series 7",
+      "Series7"
+    ],
+    "pace": 104,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "ceh",
     "name": "Certified Ethical Hacker (CEH)",
     "code": "CEH",

@@ -1,0 +1,53 @@
+export const cert = {
+  slug: 'series-7',
+  name: 'Series 7 (General Securities Representative)',
+  code: 'Series 7',
+  vendor: 'FINRA',
+  category: 'Finance',
+  aliases: ['Series 7 exam', 'General Securities Representative', 'FINRA Series 7', 'Series7'],
+  tagline: 'The FINRA qualification exam for General Securities Representatives who sell stocks, bonds, options and packaged products',
+  about: 'The Series 7 (General Securities Representative Qualification Examination) is the FINRA exam that qualifies an entry-level registered representative to solicit, buy and sell almost every kind of security for customers: stocks, corporate and municipal bonds, Treasury and agency securities, options, mutual funds and ETFs, variable annuities, REITs, direct participation programs and hedge funds. It tests the work of the job in four functions: seeking business (communications with the public and new issues), opening accounts (account types, retirement plans, customer identification, suitability and Regulation Best Interest), giving information and making recommendations (product features, options strategies, bond math, municipal analysis, taxes, disclosures and records), and handling orders, settlement, complaints and margin. You also need to pass the Securities Industry Essentials (SIE) exam, its corequisite, and a FINRA member firm must sponsor you. QuizBuffet questions follow the four functions and task codes of the FINRA Series 7 Content Outline.',
+  details: '125 scored multiple-choice questions plus 5 unscored · 3 hours 45 minutes · Passing score 72 · $395 · SIE corequisite · Sponsorship by a FINRA member firm required',
+  exam: {
+    // Facts from the FINRA Series 7 exam page and the Series 7 Content Outline (both fetched 2026-12-22).
+    // https://www.finra.org/registration-exams-ce/qualification-exams/series7
+    // https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf
+    questions: '130 (125 scored, 5 unscored pretest items)',
+    minutes: 225,
+    passing: '72 (scores are equated to a common scale)',
+    cost: '$395',
+    delivery: 'Given by computer',
+    prerequisites: 'Pass the SIE exam (corequisite); be associated with and sponsored by a FINRA member firm or other applicable SRO member firm',
+    retake: { on: '2027-01-19', now: '30 days after the first and second unsuccessful attempts, 180 days after the third (FINRA cuts these to 15 and 60 days on January 19, 2027)', then: '15 days after the first and second unsuccessful attempts, 60 days after the third' },
+    source: 'https://www.finra.org/registration-exams-ce/qualification-exams/series7',
+  },
+  officialSources: [
+    { name: 'FINRA: Series 7, General Securities Representative Exam', url: 'https://www.finra.org/registration-exams-ce/qualification-exams/series7' },
+    { name: 'Series 7 Content Outline (FINRA, 2025)', url: 'https://www.finra.org/sites/default/files/2025-10/Series_7_Content_Outline.pdf' },
+    { name: 'FINRA Rules', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules' },
+    { name: 'FINRA Rule 4210 (Margin Requirements)', url: 'https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210' },
+    { name: 'MSRB Rules', url: 'https://www.msrb.org/Rules-and-Interpretations/MSRB-Rules' },
+  ],
+  faq: [
+    { q: 'How many questions are on the Series 7 exam?',
+      a: 'The Series 7 has 125 scored multiple-choice questions with four choices each, plus 5 unscored pretest items mixed in at random, so you see 130 in all. There is no penalty for guessing, so answer every question.' },
+    { q: 'How long is the Series 7 exam?',
+      a: 'You get 3 hours and 45 minutes. FINRA gives a short tutorial before the exam starts, and you may not bring reference materials into the session.' },
+    { q: 'What is the passing score for the Series 7?',
+      a: 'FINRA lists a passing score of 72. Scores are placed on a common scale through equating, so every candidate is held to the same standard no matter which set of questions they get.' },
+    { q: 'How much does the Series 7 cost?',
+      a: 'FINRA lists the Series 7 fee as $395. Rescheduling fees may apply if you cancel or move an appointment.' },
+    { q: 'Do I need to pass the SIE before the Series 7?',
+      a: 'The SIE is a corequisite: you must pass both the SIE and the Series 7 to register as a General Securities Representative. You also need to be associated with and sponsored by a FINRA member firm (or other applicable SRO member firm) to sit for the Series 7.' },
+    { q: 'What is on the Series 7 exam?',
+      a: 'The FINRA content outline has four job functions: seeking business for the broker-dealer (9 items), opening accounts (11 items), giving customers information, making suitable recommendations and keeping records (91 items), and handling orders, settlement, complaints and margin (14 items). Function 3 covers equities, bonds, municipal securities, packaged products and options, so it deserves most of your study time.' },
+    { q: 'How long do I have to wait to retake the Series 7?',
+      a: { on: '2027-01-19', now: 'FINRA requires 30 days after a first or second failed attempt and 180 days after a third. For requests from January 19, 2027, those waits drop to 15 days and 60 days.', then: 'FINRA requires 15 days after a first or second failed attempt and 60 days after a third.' } },
+  ],
+  domains: [
+    { slug: 'seeks-business-for-the-broker-dealer',           name: 'Seeks Business for the Broker-Dealer',                                number: '1.0', weight: 7.2  },
+    { slug: 'opens-accounts',                                 name: 'Opens Accounts and Evaluates Customer Profiles',                      number: '2.0', weight: 8.8  },
+    { slug: 'provides-information-and-makes-recommendations', name: 'Provides Information, Makes Recommendations and Maintains Records', number: '3.0', weight: 72.8 },
+    { slug: 'processes-transactions-and-margin',              name: 'Processes Transactions and Addresses Margin',                         number: '4.0', weight: 11.2 },
+  ],
+};

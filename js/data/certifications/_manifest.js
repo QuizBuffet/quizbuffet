@@ -81,6 +81,8 @@ export const order = [
   'cpa-bar',
   'cpa-isc',
   'cpa-tcp',
+  'sie',
+  'series-7',
   'ceh',
   'comptia-project-plus',
   'pmp',

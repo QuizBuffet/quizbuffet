@@ -8,6 +8,10 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['florida 2-15',['florida-insurance-license'],1],
+  ['servsafe manager',['servsafe-manager'],1],
+  ['florida notary',['florida-notary-exam'],1],
+  ['texas insurance exam',['texas-insurance-license'],1],
   ['california real estate exam',['california-real-estate-license'],1],
   ['california notary exam',['california-notary-exam'],1],
   ['texas real estate exam',['texas-real-estate-license'],1],

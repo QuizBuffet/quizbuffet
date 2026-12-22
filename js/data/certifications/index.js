@@ -1547,6 +1547,68 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "servsafe-manager",
+    "name": "ServSafe Food Protection Manager",
+    "code": "ServSafe Manager",
+    "vendor": "National Restaurant Association",
+    "category": "Food Service",
+    "tagline": "ANSI-accredited manager-level food safety certification",
+    "domains": [
+      {
+        "slug": "management-of-food-safety-practices",
+        "name": "Management of Food Safety Practices",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "hygiene-and-health",
+        "name": "Hygiene and Health",
+        "number": "2.0",
+        "weight": 15
+      },
+      {
+        "slug": "safe-receipt-storage-transportation-disposal",
+        "name": "Safe Receipt, Storage, Transportation and Disposal of Food",
+        "number": "3.0",
+        "weight": 16.25
+      },
+      {
+        "slug": "safe-preparation-and-cooking",
+        "name": "Safe Preparation and Cooking of Food",
+        "number": "4.0",
+        "weight": 18.75
+      },
+      {
+        "slug": "safe-service-and-display",
+        "name": "Safe Service and Display of Food",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "cleanliness-and-sanitation",
+        "name": "Cleanliness and Sanitation",
+        "number": "6.0",
+        "weight": 15
+      },
+      {
+        "slug": "facilities-and-equipment",
+        "name": "Facilities and Equipment",
+        "number": "7.0",
+        "weight": 15
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "ServSafe manager exam",
+      "food manager certification",
+      "CFPM",
+      "Certified Food Protection Manager",
+      "ServSafe Manager certification"
+    ],
+    "pace": 80,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "cdl-class-a",
     "name": "CDL Class A",
     "code": "CDL-A",
@@ -3449,6 +3511,183 @@ export const certifications = [
     ],
     "group": "real-estate",
     "pace": 72,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "texas-insurance-license",
+    "name": "Texas Life and Health Insurance Agent Exam",
+    "code": "TX Life & Health",
+    "vendor": "TDI / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Texas General Lines Life, Accident, Health and HMO agent exam, general and Texas law sections",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Types of Life Policies",
+        "number": "1.0",
+        "weight": 11.6
+      },
+      {
+        "slug": "life-riders-provisions-options",
+        "name": "Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 11.6
+      },
+      {
+        "slug": "life-application-underwriting-delivery",
+        "name": "Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 9.2
+      },
+      {
+        "slug": "retirement-and-other-insurance-concepts",
+        "name": "Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Types of Health Policies",
+        "number": "5.0",
+        "weight": 12.4
+      },
+      {
+        "slug": "health-provisions-clauses-riders",
+        "name": "Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 11.6
+      },
+      {
+        "slug": "social-insurance-and-health-concepts",
+        "name": "Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 8.4
+      },
+      {
+        "slug": "field-underwriting-procedures",
+        "name": "Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 6
+      },
+      {
+        "slug": "texas-rules-life-and-health",
+        "name": "Texas Statutes and Rules Common to Life and Health",
+        "number": "9.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "texas-rules-life-only",
+        "name": "Texas Statutes and Rules for Life Insurance",
+        "number": "10.0",
+        "weight": 4.8
+      },
+      {
+        "slug": "texas-rules-accident-health-hmo",
+        "name": "Texas Statutes and Rules for Accident, Health and HMOs",
+        "number": "11.0",
+        "weight": 7.6
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Texas insurance exam",
+      "Texas life and health insurance license",
+      "TDI exam",
+      "Texas life and health exam",
+      "Texas insurance license test",
+      "Texas general lines life accident health",
+      "InsTX-LAH05"
+    ],
+    "group": "insurance-license",
+    "groupLead": true,
+    "pace": 62,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "florida-insurance-license",
+    "name": "Florida 2-15 Life and Health Insurance Agent Exam",
+    "code": "2-15",
+    "vendor": "Florida DFS / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Florida Health and Life (including Annuities and Variable Contracts) agent licensing exam",
+    "domains": [
+      {
+        "slug": "types-of-life-policies",
+        "name": "Types of Life Policies and Features",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-policy-riders-provisions",
+        "name": "Florida Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "retirement-and-other-life-concepts",
+        "name": "Retirement and Other Life Insurance Concepts",
+        "number": "4.0",
+        "weight": 5
+      },
+      {
+        "slug": "types-of-health-policies",
+        "name": "Types of Health Policies",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "health-policy-provisions",
+        "name": "Florida Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-and-health-concepts",
+        "name": "Social Insurance and Other Health Insurance Concepts",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "field-underwriting-procedures",
+        "name": "Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5
+      },
+      {
+        "slug": "florida-laws-all-lines",
+        "name": "Florida Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 13
+      },
+      {
+        "slug": "florida-laws-life-and-annuities",
+        "name": "Florida Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 10
+      },
+      {
+        "slug": "florida-laws-health",
+        "name": "Florida Laws for Health Insurance",
+        "number": "11.0",
+        "weight": 10
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Florida insurance exam",
+      "Florida 2-15 exam",
+      "Florida life and health license",
+      "Florida life and health insurance exam",
+      "2-15 license"
+    ],
+    "group": "insurance-license",
+    "pace": 60,
     "bankDate": "2026-12-22"
   },
   {
@@ -6330,6 +6569,73 @@ export const certifications = [
     "group": "notary",
     "groupLead": true,
     "pace": 80,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "florida-notary-exam",
+    "name": "Florida Notary Public",
+    "code": "FL Notary",
+    "vendor": "Florida Department of State",
+    "category": "Law",
+    "tagline": "Practice for the required Florida notary education course and the duties in Chapter 117",
+    "domains": [
+      {
+        "slug": "qualifications-and-commission",
+        "name": "Florida Notary Qualifications, Application, and Commission",
+        "number": "1.0",
+        "weight": 13
+      },
+      {
+        "slug": "identifying-signers",
+        "name": "Identifying Signers and Personal Appearance",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "oaths-and-jurats",
+        "name": "Oaths, Affirmations, and Jurats",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "acknowledgments-and-certificates",
+        "name": "Acknowledgments and Notarial Certificates",
+        "number": "4.0",
+        "weight": 13
+      },
+      {
+        "slug": "fees-and-records",
+        "name": "Fees, Journals, and Record Keeping",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "prohibited-acts-and-penalties",
+        "name": "Prohibited Acts, Misconduct, and Penalties",
+        "number": "6.0",
+        "weight": 15
+      },
+      {
+        "slug": "marriages-copies-and-special-acts",
+        "name": "Marriages, Attested Copies, Safe-Deposit Boxes, and VINs",
+        "number": "7.0",
+        "weight": 11
+      },
+      {
+        "slug": "electronic-and-online-notarization",
+        "name": "Electronic and Remote Online Notarization",
+        "number": "8.0",
+        "weight": 13
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "Florida notary test",
+      "Florida notary course",
+      "FL notary"
+    ],
+    "group": "notary",
     "bankDate": "2026-12-22"
   },
   {

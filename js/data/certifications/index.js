@@ -2557,6 +2557,256 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "gre",
+    "name": "GRE General Test (Graduate Record Examinations)",
+    "code": "GRE",
+    "vendor": "ETS",
+    "category": "Education",
+    "tagline": "Graduate, business and law school admission test: Verbal, Quantitative and the Issue essay",
+    "domains": [
+      {
+        "slug": "analytical-writing",
+        "name": "Analytical Writing",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "verbal-reasoning",
+        "name": "Verbal Reasoning",
+        "number": "2.0",
+        "weight": 42
+      },
+      {
+        "slug": "quantitative-reasoning",
+        "name": "Quantitative Reasoning",
+        "number": "3.0",
+        "weight": 42
+      }
+    ],
+    "aliases": [
+      "GRE General Test",
+      "GRE practice test",
+      "GRE exam",
+      "Graduate Record Examinations"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "praxis-core",
+    "name": "Praxis Core Academic Skills for Educators (5752)",
+    "code": "Praxis Core",
+    "vendor": "ETS",
+    "category": "Education",
+    "tagline": "Practice for the Praxis Core Reading, Writing, and Mathematics tests for new teachers",
+    "domains": [
+      {
+        "slug": "reading",
+        "name": "Reading (5713)",
+        "number": "1.0",
+        "weight": 37
+      },
+      {
+        "slug": "writing",
+        "name": "Writing (5723)",
+        "number": "2.0",
+        "weight": 26
+      },
+      {
+        "slug": "mathematics",
+        "name": "Mathematics (5733)",
+        "number": "3.0",
+        "weight": 37
+      }
+    ],
+    "aliases": [
+      "Praxis Core",
+      "Praxis 5752",
+      "Praxis 5713",
+      "Praxis 5723",
+      "Praxis 5733",
+      "Praxis Core math",
+      "Praxis Core reading",
+      "Praxis Core writing"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "waec-wassce",
+    "name": "WAEC WASSCE (West African Senior School Certificate)",
+    "code": "WASSCE",
+    "vendor": "WAEC",
+    "category": "Education",
+    "tagline": "Senior school exam practice for Ghana, built on WAEC Ghana subjects and the 2025 Chief Examiners' Report",
+    "domains": [
+      {
+        "slug": "english-language",
+        "name": "English Language",
+        "number": "1.0",
+        "weight": 8.8
+      },
+      {
+        "slug": "core-mathematics",
+        "name": "Core Mathematics",
+        "number": "2.0",
+        "weight": 8.8
+      },
+      {
+        "slug": "integrated-science",
+        "name": "Integrated Science",
+        "number": "3.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "social-studies",
+        "name": "Social Studies",
+        "number": "4.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "biology",
+        "name": "Biology",
+        "number": "5.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "chemistry",
+        "name": "Chemistry",
+        "number": "6.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "physics",
+        "name": "Physics",
+        "number": "7.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "elective-mathematics",
+        "name": "Elective Mathematics",
+        "number": "8.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "economics",
+        "name": "Economics",
+        "number": "9.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "government",
+        "name": "Government",
+        "number": "10.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "geography",
+        "name": "Geography",
+        "number": "11.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "literature-in-english",
+        "name": "Literature in English",
+        "number": "12.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "financial-accounting",
+        "name": "Financial Accounting",
+        "number": "13.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "christian-religious-studies",
+        "name": "Christian Religious Studies",
+        "number": "14.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "agricultural-science",
+        "name": "Agricultural Science",
+        "number": "15.0",
+        "weight": 5.9
+      },
+      {
+        "slug": "ict",
+        "name": "Information and Communications Technology",
+        "number": "16.0",
+        "weight": 5.9
+      }
+    ],
+    "country": "GH",
+    "bankWeights": true,
+    "aliases": [
+      "WAEC",
+      "WASSCE",
+      "WAEC past questions style",
+      "SSCE",
+      "West African Senior School Certificate Examination"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "bece",
+    "name": "BECE (Basic Education Certificate Examination)",
+    "code": "BECE",
+    "vendor": "WAEC",
+    "category": "Education",
+    "tagline": "Free BECE practice for JHS 3 students in Ghana: English, Mathematics, Science, Social Studies, RME, Computing, Career Technology and Creative Arts and Design",
+    "domains": [
+      {
+        "slug": "english-language",
+        "name": "English Language",
+        "weight": 17
+      },
+      {
+        "slug": "mathematics",
+        "name": "Mathematics",
+        "weight": 17
+      },
+      {
+        "slug": "science",
+        "name": "Science",
+        "weight": 11
+      },
+      {
+        "slug": "social-studies",
+        "name": "Social Studies",
+        "weight": 11
+      },
+      {
+        "slug": "religious-and-moral-education",
+        "name": "Religious and Moral Education",
+        "weight": 11
+      },
+      {
+        "slug": "computing",
+        "name": "Computing",
+        "weight": 11
+      },
+      {
+        "slug": "career-technology",
+        "name": "Career Technology",
+        "weight": 11
+      },
+      {
+        "slug": "creative-arts-and-design",
+        "name": "Creative Arts and Design",
+        "weight": 11
+      }
+    ],
+    "lang": "en",
+    "country": "GH",
+    "bankWeights": true,
+    "aliases": [
+      "Basic Education Certificate Examination",
+      "BECE Ghana",
+      "WAEC BECE",
+      "JHS 3 exam"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "ielts",
     "name": "IELTS (International English Language Testing System)",
     "code": "IELTS",

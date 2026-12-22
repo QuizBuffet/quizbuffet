@@ -12,6 +12,8 @@ const DEMOS = {
   // One of our own sign drawings (icons/signs/) dropping onto a question card; lazy, so the hidden
   // slide costs nothing until it shows.
   signs: () => `<span class="jbr-card"><span class="jbr-plate"><img src="/icons/signs/w1-2.svg" alt="" width="56" height="56" loading="lazy" decoding="async"></span><span class="jbr-as">${rep(4, i => `<span class="jbp-a${i === 1 ? ' ok' : ''}"><b>${'ABCD'[i]}</b><i></i></span>`)}</span></span>`,
+  // The exam code turning over from SY0-701 to SY0-801 on a shield, like a scoreboard number.
+  secplus: () => '<span class="jbv-shield"></span><span class="jbv-codes"><span class="jbv-code jbv-old">701</span><span class="jbv-code jbv-new">801</span></span>',
   supercharge: () => `${BOLT}<span class="jbs-mini"><span class="jbs-hearts">${rep(3, i => `<i style="--i:${i}"></i>`)}</span><span class="jbs-wave">${rep(7, i => `<i style="--i:${i}"></i>`)}</span><span class="jbs-tiles">${rep(4, i => `<i style="--i:${i}">${'QUIZ'[i]}</i>`)}</span></span>`,
   daily: () => `<span class="jbd-grid">${rep(10, i => `<i style="--i:${i}"${i === 6 ? ' class="miss"' : ''}></i>`)}</span><span class="jbd-score">9/10</span>`,
   offline: () => '<span class="jbo-phone"><span class="jbo-sig"><i></i><i></i><i></i></span><span class="jbo-bar"><i></i></span><span class="jbo-ok"></span></span>',

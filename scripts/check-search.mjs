@@ -14,6 +14,8 @@ const CASES = [
   ['security plus', ['comptia-security-plus'], 1], ['security+', ['comptia-security-plus'], 1], ['comptia security plus exam', ['comptia-security-plus'], 1],
   ['sy0-701', ['comptia-security-plus'], 1], ['sy0701', ['comptia-security-plus'], 1], ['syo-701', ['comptia-security-plus'], 1],
   ['secuirty plus', ['comptia-security-plus'], 1], ['securty+', ['comptia-security-plus'], 1],
+  ['sy0-801', ['comptia-security-plus-sy0-801'], 1], ['sy0801', ['comptia-security-plus-sy0-801'], 1], ['security+ 801', ['comptia-security-plus-sy0-801'], 1], ['security plus sy0-801', ['comptia-security-plus-sy0-801'], 1],
+  ['security+', ['comptia-security-plus', 'comptia-security-plus-sy0-801'], 2],
   ['net plus', ['comptia-network-plus'], 1], ['netplus', ['comptia-network-plus'], 1], ['network+', ['comptia-network-plus'], 1], ['n10-009', ['comptia-network-plus'], 1],
   ['ccna', ['cisco-ccna'], 1], ['CCNA', ['cisco-ccna'], 1], ['cisp', ['isc2-cissp'], 1], ['cissp', ['isc2-cissp'], 1],
   ['aws cp', ['aws-cloud-practitioner'], 1], ['clf-c02', ['aws-cloud-practitioner'], 1], ['clfc02', ['aws-cloud-practitioner'], 1],

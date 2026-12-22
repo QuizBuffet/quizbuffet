@@ -372,10 +372,53 @@ export const certifications = [
     "versionNext": {
       "kind": "retire",
       "code": "SY0-801",
-      "date": "2027-06-11"
+      "date": "2027-06-11",
+      "slug": "comptia-security-plus-sy0-801"
     },
     "pace": 60,
     "bankDate": "2026-12-19"
+  },
+  {
+    "slug": "comptia-security-plus-sy0-801",
+    "name": "CompTIA Security+ (SY0-801)",
+    "code": "SY0-801",
+    "vendor": "CompTIA",
+    "tagline": "The current Security+ exam: security concepts, threats, architecture, operations and oversight",
+    "domains": [
+      {
+        "slug": "general-security-concepts",
+        "name": "General Security Concepts",
+        "number": "1.0",
+        "weight": 16
+      },
+      {
+        "slug": "threats-vulnerabilities-and-attacks",
+        "name": "Threats, Vulnerabilities, and Attacks",
+        "number": "2.0",
+        "weight": 24
+      },
+      {
+        "slug": "security-architecture",
+        "name": "Security Architecture",
+        "number": "3.0",
+        "weight": 19
+      },
+      {
+        "slug": "security-operations",
+        "name": "Security Operations",
+        "number": "4.0",
+        "weight": 27
+      },
+      {
+        "slug": "security-program-management-and-oversight",
+        "name": "Security Program Management and Oversight",
+        "number": "5.0",
+        "weight": 14,
+        "seoTitle": "SY0-801 Security Program Management and Oversight Quiz {year}"
+      }
+    ],
+    "pace": 60,
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "comptia-data-plus",

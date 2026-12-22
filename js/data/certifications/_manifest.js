@@ -11,6 +11,7 @@ export const order = [
   'comptia-a-plus-core-2',
   'comptia-network-plus',
   'comptia-security-plus',
+  'comptia-security-plus-sy0-801',
   'comptia-data-plus',
   'cisco-ccna',
   'aws-cloud-practitioner',

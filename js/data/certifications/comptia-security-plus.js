@@ -5,7 +5,7 @@ export const cert = {
   // Exam version badge (js/components/examBadge/examBadgeHtml.js). Dated value: CompTIA, checked 2026-12-19
   // (data/versus.json note): SY0-801 launched November 17, 2026; SY0-701 retires in English June 11, 2027.
   // old: the badge's marker, so the audit and the scheduled rebuild catch a page still showing it.
-  versionNext: { on: '2027-06-11', old: ['data-next="2027-06-11"'], now: { kind: 'retire', code: 'SY0-801', date: '2027-06-11' }, then: null },
+  versionNext: { on: '2027-06-11', old: ['data-next="2027-06-11"'], now: { kind: 'retire', code: 'SY0-801', date: '2027-06-11', slug: 'comptia-security-plus-sy0-801' }, then: null },
   aliases: ['Sec+', 'Security Plus'],
   seoDescription: 'Free CompTIA Security+ practice test online: 1,900 SY0-701 questions across all five domains with explanations. No account, no paywall.',
   vendor: 'CompTIA',
@@ -32,6 +32,9 @@ export const cert = {
       a: 'Most candidates need about six to eight weeks of consistent study. Working the domains in weight order and reviewing every missed question is the fastest path to a passing score.' },
     { q: 'Is this Security+ practice test free?',
       a: 'Yes. Every Security+ practice question on QuizBuffet is free, with instant feedback and an explanation for each answer, no account or email required.' },
+    // Dated value: SY0-701 retires in English June 11, 2027 (CompTIA, checked 2026-12-19, data/versus.json note).
+    { q: 'Is SY0-701 still the current Security+ exam?',
+      a: { on: '2027-06-11', now: 'No. CompTIA launched Security+ SY0-801 on November 17, 2026, and the English SY0-701 exam retires on June 11, 2027. These questions cover SY0-701; if you test after that date, use our Security+ SY0-801 practice test.', then: 'No. CompTIA launched Security+ SY0-801 on November 17, 2026, and the English SY0-701 exam retired on June 11, 2027. These questions cover SY0-701; for the current exam, use our Security+ SY0-801 practice test.' } },
     { q: 'Are these real SY0-701 exam questions?',
       a: 'No, and be wary of any site that claims otherwise. These are original, exam-style questions written to match the SY0-701 objectives and difficulty, not leaked or memorized real exam content ("exam dumps"), which violates CompTIA\'s candidate agreement and can get your certification revoked.' },
     { q: 'How much does the Security+ exam cost?',

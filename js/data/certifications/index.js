@@ -3179,6 +3179,297 @@ export const certifications = [
     "bankDate": "2026-12-18"
   },
   {
+    "slug": "nclex-pn",
+    "name": "NCLEX-PN",
+    "code": "NCLEX-PN",
+    "vendor": "NCSBN",
+    "category": "Healthcare",
+    "tagline": "Free NCLEX-PN practice questions with rationales for practical and vocational nurses, built on the 2026 PN test plan",
+    "domains": [
+      {
+        "slug": "coordinated-care",
+        "name": "Coordinated Care",
+        "number": "1.0",
+        "weight": 21
+      },
+      {
+        "slug": "safety-and-infection-prevention-and-control",
+        "name": "Safety and Infection Prevention and Control",
+        "number": "2.0",
+        "weight": 13,
+        "seoTitle": "NCLEX-PN Safety and Infection Control Practice Quiz {year}"
+      },
+      {
+        "slug": "health-promotion-and-maintenance",
+        "name": "Health Promotion and Maintenance",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "psychosocial-integrity",
+        "name": "Psychosocial Integrity",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "basic-care-and-comfort",
+        "name": "Basic Care and Comfort",
+        "number": "5.0",
+        "weight": 10
+      },
+      {
+        "slug": "pharmacological-therapies",
+        "name": "Pharmacological Therapies",
+        "number": "6.0",
+        "weight": 13
+      },
+      {
+        "slug": "reduction-of-risk-potential",
+        "name": "Reduction of Risk Potential",
+        "number": "7.0",
+        "weight": 12
+      },
+      {
+        "slug": "physiological-adaptation",
+        "name": "Physiological Adaptation",
+        "number": "8.0",
+        "weight": 10
+      }
+    ],
+    "aliases": [
+      "LPN exam",
+      "LVN exam",
+      "NCLEX PN",
+      "PN exam"
+    ],
+    "pace": 120,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "emt",
+    "name": "EMT (Emergency Medical Technician)",
+    "code": "NREMT",
+    "vendor": "NREMT",
+    "category": "Healthcare",
+    "tagline": "Free NREMT EMT practice questions with explanations, built on the five domains of the current National Registry EMT exam",
+    "domains": [
+      {
+        "slug": "scene-size-up-and-safety",
+        "name": "Scene Size-up and Safety",
+        "number": "1.0",
+        "weight": 17
+      },
+      {
+        "slug": "primary-assessment",
+        "name": "Primary Assessment",
+        "number": "2.0",
+        "weight": 41
+      },
+      {
+        "slug": "secondary-assessment",
+        "name": "Secondary Assessment",
+        "number": "3.0",
+        "weight": 7
+      },
+      {
+        "slug": "patient-treatment-and-transport",
+        "name": "Patient Treatment and Transport",
+        "number": "4.0",
+        "weight": 22
+      },
+      {
+        "slug": "operations",
+        "name": "Operations",
+        "number": "5.0",
+        "weight": 13
+      }
+    ],
+    "aliases": [
+      "EMT-B",
+      "EMT Basic",
+      "NREMT EMT",
+      "National Registry EMT",
+      "EMT exam"
+    ],
+    "pace": 60,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "acls",
+    "name": "ACLS (Advanced Cardiovascular Life Support)",
+    "code": "ACLS",
+    "vendor": "American Heart Association",
+    "category": "Healthcare",
+    "tagline": "Advanced life support for adult cardiac arrest, arrhythmias, ACS and stroke, renewed every two years",
+    "domains": [
+      {
+        "slug": "systematic-approach-and-high-performance-teams",
+        "name": "Systematic Approach and High-Performance Teams",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "high-quality-bls-and-airway-management",
+        "name": "High-Quality BLS and Airway Management",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "cardiac-arrest-vf-pvt-asystole-pea",
+        "name": "Cardiac Arrest: VF, pVT, Asystole and PEA",
+        "number": "3.0",
+        "weight": 18
+      },
+      {
+        "slug": "bradycardia-and-pacing",
+        "name": "Bradycardia and Pacing",
+        "number": "4.0",
+        "weight": 10
+      },
+      {
+        "slug": "tachycardia-and-cardioversion",
+        "name": "Tachycardia and Cardioversion",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "post-cardiac-arrest-care",
+        "name": "Post-Cardiac Arrest Care",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "acute-coronary-syndromes",
+        "name": "Acute Coronary Syndromes",
+        "number": "7.0",
+        "weight": 12
+      },
+      {
+        "slug": "acute-stroke",
+        "name": "Acute Stroke",
+        "number": "8.0",
+        "weight": 12
+      }
+    ],
+    "aliases": [
+      "Advanced Cardiac Life Support",
+      "ACLS certification",
+      "ACLS exam"
+    ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "medical-assistant",
+    "name": "Certified Medical Assistant (CMA)",
+    "code": "CMA",
+    "vendor": "AAMA",
+    "category": "Healthcare",
+    "tagline": "Free practice for the CMA (AAMA) medical assistant certification exam",
+    "domains": [
+      {
+        "slug": "clinical-workflow-patient-intake-and-discharge",
+        "name": "Clinical Workflow: Patient Intake and Discharge",
+        "number": "1.0",
+        "weight": 15
+      },
+      {
+        "slug": "safety-and-infection-control",
+        "name": "Safety and Infection Control",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "procedures-and-examinations",
+        "name": "Procedures and Examinations",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "pharmacology",
+        "name": "Pharmacology",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "legal-and-ethical-issues",
+        "name": "Legal and Ethical Issues",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "communication",
+        "name": "Communication",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "billing-coding-and-insurance",
+        "name": "Billing, Coding, and Insurance",
+        "number": "7.0",
+        "weight": 11
+      },
+      {
+        "slug": "scheduling-and-health-information-management",
+        "name": "Schedule Appointments and Health Information Management",
+        "number": "8.0",
+        "weight": 9
+      }
+    ],
+    "aliases": [
+      "CMA AAMA",
+      "Medical Assistant exam"
+    ],
+    "pace": 48,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "phlebotomy-technician",
+    "name": "Certified Phlebotomy Technician (CPT)",
+    "code": "CPT",
+    "vendor": "NHA",
+    "category": "Healthcare",
+    "tagline": "Free practice for the NHA phlebotomy exam, built on the 2025 CPT test plan",
+    "domains": [
+      {
+        "slug": "safety-and-compliance",
+        "name": "Safety and Compliance",
+        "number": "1.0",
+        "weight": 26
+      },
+      {
+        "slug": "patient-preparation",
+        "name": "Patient Preparation",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "routine-blood-collections",
+        "name": "Routine Blood Collections",
+        "number": "3.0",
+        "weight": 28
+      },
+      {
+        "slug": "special-collections",
+        "name": "Special Collections",
+        "number": "4.0",
+        "weight": 12
+      },
+      {
+        "slug": "processing",
+        "name": "Processing",
+        "number": "5.0",
+        "weight": 14
+      }
+    ],
+    "aliases": [
+      "Phlebotomy exam",
+      "NHA CPT",
+      "Phlebotomy certification"
+    ],
+    "pace": 60,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "cosmetology-license",
     "name": "Cosmetology License",
     "code": "Cosmetology",
@@ -5069,6 +5360,77 @@ export const certifications = [
     ],
     "pace": 135,
     "bankDate": "2026-12-08"
+  },
+  {
+    "slug": "cpc-medical-coding",
+    "name": "CPC (Certified Professional Coder)",
+    "code": "CPC",
+    "vendor": "AAPC",
+    "category": "Healthcare",
+    "tagline": "Medical coding certification for physician offices and outpatient care",
+    "domains": [
+      {
+        "slug": "medical-terminology-and-anatomy",
+        "name": "Medical Terminology and Anatomy",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "coding-guidelines-modifiers-and-hcpcs",
+        "name": "Coding Guidelines, Modifiers and HCPCS Level II",
+        "number": "2.0",
+        "weight": 11
+      },
+      {
+        "slug": "icd-10-cm-medical-necessity-and-compliance",
+        "name": "ICD-10-CM, Medical Necessity and Compliance",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "evaluation-and-management",
+        "name": "Evaluation and Management",
+        "number": "4.0",
+        "weight": 8
+      },
+      {
+        "slug": "anesthesia-and-radiology",
+        "name": "Anesthesia and Radiology",
+        "number": "5.0",
+        "weight": 11
+      },
+      {
+        "slug": "integumentary-and-musculoskeletal-surgery",
+        "name": "Integumentary and Musculoskeletal Surgery",
+        "number": "6.0",
+        "weight": 13
+      },
+      {
+        "slug": "respiratory-cardiovascular-and-digestive-surgery",
+        "name": "Respiratory, Cardiovascular and Digestive Surgery",
+        "number": "7.0",
+        "weight": 13
+      },
+      {
+        "slug": "urinary-reproductive-endocrine-nervous-eye-and-ear-surgery",
+        "name": "Urinary, Reproductive, Endocrine, Nervous, Eye and Ear Surgery",
+        "number": "8.0",
+        "weight": 13
+      },
+      {
+        "slug": "pathology-laboratory-and-medicine",
+        "name": "Pathology, Laboratory and Medicine",
+        "number": "9.0",
+        "weight": 13
+      }
+    ],
+    "aliases": [
+      "AAPC CPC",
+      "Certified Professional Coder",
+      "medical coding exam"
+    ],
+    "pace": 144,
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "agriscience-foundations",

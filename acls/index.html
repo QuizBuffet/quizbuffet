@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACLS Practice Test (Coming Soon)</title>
-  <meta name="description" content="ACLS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>ACLS (Advanced Cardiovascular Life Support) Practice Test</title>
+  <meta name="description" content="Free ACLS (Advanced Cardiovascular Life Support) practice test online: 800 exam-style questions across 8 domains with instant feedback and explanations">
   <link rel="canonical" href="https://quizbuffet.com/acls/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="ACLS Practice Test (Coming Soon)">
-  <meta property="og:description" content="ACLS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="ACLS (Advanced Cardiovascular Life Support) Practice Test">
+  <meta property="og:description" content="Free ACLS (Advanced Cardiovascular Life Support) practice test online: 800 exam-style questions across 8 domains with instant feedback and explanations">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/acls.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/acls/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="ACLS Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="ACLS practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="ACLS (Advanced Cardiovascular Life Support) Practice Test">
+  <meta name="twitter:description" content="Free ACLS (Advanced Cardiovascular Life Support) practice test online: 800 exam-style questions across 8 domains with instant feedback and explanations">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/acls.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
   <link rel="preload" as="style" href="/css/style.min.css?v=9794c2e1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css?v=9794c2e1"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/acls.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,25 @@
     },
     {
       "@type": "Course",
-      "name": "ACLS Practice Test (Coming Soon)",
+      "name": "ACLS (Advanced Cardiovascular Life Support) Practice Test",
       "courseCode": "ACLS",
-      "description": "ACLS builds on basic life support for nurses, doctors, and paramedics. It covers cardiac arrest, arrhythmias, the post-arrest care, and team resuscitation. Providers renew every two years, and the content follows the current resuscitation guidelines.",
+      "description": "ACLS (Advanced Cardiovascular Life Support) is the American Heart Association course for healthcare professionals who direct or take part in the care of adults in cardiac arrest, stroke and other cardiopulmonary emergencies. It builds on high-quality BLS with the systematic approach, airway management, rhythm recognition, defibrillation, synchronized cardioversion, transcutaneous pacing, resuscitation drugs, post-cardiac arrest care, acute coronary syndromes and stroke, all delivered by a high-performance team. This practice test follows the 2025 American Heart Association Guidelines for CPR and Emergency Cardiovascular Care (Part 9 Adult Advanced Life Support, Part 11 Post-Cardiac Arrest Care and Part 7 Adult Basic Life Support), the 2025 ACC/AHA acute coronary syndromes guideline and the current AHA/ASA acute ischemic stroke guideline. The questions are our own, written from that science, and are not AHA exam items.",
       "url": "https://quizbuffet.com/acls/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-22",
+      "educationalCredentialAwarded": "ACLS (Advanced Cardiovascular Life Support)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Systematic Approach and High-Performance Teams",
+        "High-Quality BLS and Airway Management",
+        "Cardiac Arrest: VF, pVT, Asystole and PEA",
+        "Bradycardia and Pacing",
+        "Tachycardia and Cardioversion",
+        "Post-Cardiac Arrest Care",
+        "Acute Coronary Syndromes",
+        "Acute Stroke"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +181,494 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "ACLS (Advanced Cardiovascular Life Support)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT13H"
+      },
+      "about": [
+        {
+          "@type": "Organization",
+          "name": "American Heart Association",
+          "sameAs": "https://en.wikipedia.org/wiki/American_Heart_Association"
+        },
+        {
+          "@type": "Thing",
+          "name": "Systematic Approach and High-Performance Teams"
+        },
+        {
+          "@type": "Thing",
+          "name": "High-Quality BLS and Airway Management"
+        },
+        {
+          "@type": "Thing",
+          "name": "Cardiac Arrest: VF, pVT, Asystole and PEA"
+        },
+        {
+          "@type": "Thing",
+          "name": "Bradycardia and Pacing"
+        },
+        {
+          "@type": "Thing",
+          "name": "Tachycardia and Cardioversion"
+        },
+        {
+          "@type": "Thing",
+          "name": "Post-Cardiac Arrest Care"
+        },
+        {
+          "@type": "Thing",
+          "name": "Acute Coronary Syndromes"
+        },
+        {
+          "@type": "Thing",
+          "name": "Acute Stroke"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Systematic Approach and High-Performance Teams Questions",
+          "url": "https://quizbuffet.com/acls/systematic-approach-and-high-performance-teams/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS High-Quality BLS and Airway Management Questions",
+          "url": "https://quizbuffet.com/acls/high-quality-bls-and-airway-management/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Cardiac Arrest: VF, pVT, Asystole and PEA Questions",
+          "url": "https://quizbuffet.com/acls/cardiac-arrest-vf-pvt-asystole-pea/",
+          "numberOfItems": 144,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Bradycardia and Pacing Questions",
+          "url": "https://quizbuffet.com/acls/bradycardia-and-pacing/",
+          "numberOfItems": 80,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Tachycardia and Cardioversion Questions",
+          "url": "https://quizbuffet.com/acls/tachycardia-and-cardioversion/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Post-Cardiac Arrest Care Questions",
+          "url": "https://quizbuffet.com/acls/post-cardiac-arrest-care/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Acute Coronary Syndromes Questions",
+          "url": "https://quizbuffet.com/acls/acute-coronary-syndromes/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free ACLS Acute Stroke Questions",
+          "url": "https://quizbuffet.com/acls/acute-stroke/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/acls/#sample-questions",
+      "name": "ACLS Sample Questions",
+      "url": "https://quizbuffet.com/acls/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "ACLS (Advanced Cardiovascular Life Support)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "In the hospital, how is a decision to stop resuscitation best made?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "By the most senior nurse on the unit"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "By a single low ETCO2 reading taken at any point during the resuscitation effort"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "By a fixed 10-minute limit for every patient"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "By the leader with team input on time, rhythm, cause and ETCO2",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Several factors, discussed with the team, guide the decision to stop."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Why should providers weigh the benefits of placing an advanced airway during CPR?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Advanced airways cannot be used in arrest"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Advanced airways worsen oxygenation"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Placement prevents the use of a defibrillator for the rest of the resuscitation"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Attempts often cause pauses that lower CCF",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Although placement can occur during compressions, interruptions are common and reduce compression fraction."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A man arrests in VF after 30 minutes of crushing chest pain. Which T is most likely responsible?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Tension pneumothorax"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Cardiac tamponade"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Toxins"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Coronary thrombosis",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Chest pain before VF suggests an acute coronary occlusion, which is a T cause."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An awake patient is being paced transcutaneously. What should be provided if possible?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A bolus of adenosine"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Nothing, since it is painless"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Removal of the pads every few minutes to rest the skin before resuming"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Sedation and pain control",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Transcutaneous pacing is painful, so analgesia and sedation are given when the patient's condition allows."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A conscious patient with an unstable but still perfusing tachycardia needs cardioversion. What is advised about sedation?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Skip sedation because it is contraindicated with any arrhythmia"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Give sedation only after the third failed shock"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Require general anesthesia in an operating room before any shock"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Give procedural sedation if it does not delay the shock",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Shocks are painful, so sedation is advised in awake patients when it will not delay needed treatment."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which adults after ROSC should receive deliberate temperature control?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only those whose arrest happened in the hospital"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Only those who are awake and talking"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Only patients whose first rhythm was VF"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Those who do not follow verbal commands",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Temperature control is recommended for all adults unresponsive to verbal commands after ROSC."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which pattern is considered a STEMI equivalent that may need urgent reperfusion?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Diffuse ST elevation with PR depression"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Sinus arrhythmia that varies with breathing"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A single inverted T wave in lead III on an otherwise normal tracing"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "ST depression in V1 to V3 suggesting posterior MI",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Anterior ST depression can be the mirror image of a posterior wall occlusion."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A likely LVO patient is 15 minutes from a hospital that gives thrombolytics and 50 minutes from a thrombectomy center, and transfers are slow. What should guide the choice?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The patient's preferred hospital, regardless of capability"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Whether the hospital has a helipad, ignoring all treatment times"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Distance alone, choosing the nearest building"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Local system protocols weighing thrombolysis delay against EVT delay",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Destination depends on the local system: direct EVT access versus faster lysis plus transfer."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who should take the ACLS course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ACLS is designed for healthcare professionals who direct or take part in managing cardiac arrest, stroke or other cardiopulmonary emergencies, such as physicians, nurses and paramedics in emergency response, emergency medicine, critical care and surgery. It is also for anyone who needs an ACLS course completion card for a job or another requirement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the prerequisites for ACLS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You should already be able to perform high-quality BLS to current AHA Guidelines, read and interpret ECGs, understand ACLS pharmacology and give bag-mask ventilation. You must also complete the online precourse self-assessment before class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a pretest for ACLS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The mandatory precourse self-assessment covers rhythm recognition, pharmacology and practical application. You need a score of at least 70% before the course, and you bring your score report and completion certificate to class."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the ACLS exam open book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The AHA uses an open-resource policy: during the course exam you may use the provider manual (print or eBook), your own course notes and similar references. You may not discuss the exam with other students or the instructor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is the ACLS course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With breaks, the full course with video prework runs about 13.25 to 14.25 hours, and about 15.5 to 16.5 hours without prework. The update (renewal) course runs about 8.25 to 9.25 hours with prework or 8.5 to 9.5 hours without. The HeartCode ACLS hands-on skills session runs about 6.75 to 7.75 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long is ACLS certification valid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ACLS course completion card is valid for two years. Check with your employer that you are taking the course option they accept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take ACLS online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. HeartCode ACLS is the AHA blended option: you finish the online portion at your own pace, then complete a hands-on skills session with an AHA instructor or a simulation station. Every AHA ACLS option leads to the same course completion card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changed in the 2025 ACLS course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The course was updated to the 2025 AHA Guidelines for CPR and ECC and the 2025 acute coronary syndromes guideline, with new videos and an emphasis on measuring chest compression fraction. Science changes include starting cardioversion of atrial fibrillation and flutter at 200 J or more, and treating polymorphic VT with immediate defibrillation."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The ACLS Study Guide",
+      "description": "Free ACLS (Advanced Cardiovascular Life Support) practice test online: 800 exam-style questions across 8 domains with instant feedback and explanations",
+      "url": "https://quizbuffet.com/acls/",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/acls.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/acls/"
+      }
     }
   ]
 }
@@ -175,126 +683,315 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> ACLS (Advanced Cardiovascular Life Support)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #8</div>
-      <h1 class="cs-hero-title">ACLS (Advanced Cardiovascular Life Support)</h1>
-      <p class="cs-hero-meta"><strong translate="no">ACLS</strong> · Resuscitation training providers · Healthcare</p>
-      <p class="cs-hero-tagline">Advanced life support for cardiac emergencies, renewed every two years</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">ACLS</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="acls">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: ACLS (Advanced Cardiovascular Life Support) (ACLS)">
-        <input type="hidden" name="cert_slug" value="acls">
-        <input type="hidden" name="cert_name" value="ACLS (Advanced Cardiovascular Life Support)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20ACLS%20(Advanced%20Cardiovascular%20Life%20Support)%20(ACLS)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>ACLS builds on basic life support for nurses, doctors, and paramedics. It covers cardiac arrest, arrhythmias, the post-arrest care, and team resuscitation. Providers renew every two years, and the content follows the current resuscitation guidelines.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=Resuscitation%20training%20providers%20ACLS%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official Resuscitation training providers exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DACLS%2520ACLS%2520(Advanced%2520Cardiovascular%2520Life%2520Support)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">ACLS courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=ACLS%20ACLS%20(Advanced%20Cardiovascular%20Life%20Support)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">ACLS study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=ACLS%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">ACLS</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/cpr-aed/" data-cs-out="related">
-            <div class="cs-related-name">CPR / AED Certification</div>
-            <div class="cs-related-meta">CPR/AED · American Red Cross / AHA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/bls/" data-cs-out="related">
-            <div class="cs-related-name">Basic Life Support (BLS)</div>
-            <div class="cs-related-meta">BLS · American Heart Association</div>
-          </a>
-        
-          <a class="cs-related-card" href="/cna/" data-cs-out="related">
-            <div class="cs-related-name">Certified Nursing Assistant (CNA)</div>
-            <div class="cs-related-meta">CNA · State Boards</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "acls";
-        var code = "ACLS";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "ACLS (Advanced Cardiovascular Life Support)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; ACLS (Advanced Cardiovascular Life Support)</nav>
+      <h1>ACLS (Advanced Cardiovascular Life Support) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">ACLS</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free ACLS (Advanced Cardiovascular Life Support) practice test with <strong>800+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">ACLS</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>ACLS (Advanced Cardiovascular Life Support) is the American Heart Association course for healthcare professionals who direct or take part in the care of adults in cardiac arrest, stroke and other cardiopulmonary emergencies. It builds on high-quality BLS with the systematic approach, airway management, rhythm recognition, defibrillation, synchronized cardioversion, transcutaneous pacing, resuscitation drugs, post-cardiac arrest care, acute coronary syndromes and stroke, all delivered by a high-performance team. This practice test follows the 2025 American Heart Association Guidelines for CPR and Emergency Cardiovascular Care (Part 9 Adult Advanced Life Support, Part 11 Post-Cardiac Arrest Care and Part 7 Adult Basic Life Support), the 2025 ACC/AHA acute coronary syndromes guideline and the current AHA/ASA acute ischemic stroke guideline. The questions are our own, written from that science, and are not AHA exam items.</p>
+      <p><em>Instructor-led classroom course or HeartCode blended learning (online part plus a hands-on skills session) · Mandatory precourse self-assessment (score of at least 70%) · Open-resource course exam · Course completion card valid for 2 years</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Delivery</th><td>AHA Training Center: instructor-led classroom course, or HeartCode ACLS online followed by a hands-on skills session</td></tr>
+          <tr><th scope="row">Validity</th><td>2 years</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Proficiency in high-quality BLS, reading and interpreting ECGs, ACLS pharmacology and bag-mask ventilation; the mandatory precourse self-assessment must be passed with a score of at least 70%</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://cpr.heart.org/en/courses/advanced-cardiovascular-life-support-course-options" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">ACLS Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="acls/systematic-approach-and-high-performance-teams/36" data-key="1">
+        <p class="seo-cq-dom"><a href="/acls/systematic-approach-and-high-performance-teams/">1.0 Systematic Approach and High-Performance Teams</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> In the hospital, how is a decision to stop resuscitation best made?</p>
+        
+        <ul class="seo-cq-choices"><li>A. By the most senior nurse on the unit</li><li>B. By the leader with team input on time, rhythm, cause and ETCO2</li><li>C. By a single low ETCO2 reading taken at any point during the resuscitation effort</li><li>D. By a fixed 10-minute limit for every patient</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. By the leader with team input on time, rhythm, cause and ETCO2</strong></p>
+          <p>Several factors, discussed with the team, guide the decision to stop.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/high-quality-bls-and-airway-management/180" data-key="0">
+        <p class="seo-cq-dom"><a href="/acls/high-quality-bls-and-airway-management/">2.0 High-Quality BLS and Airway Management</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Why should providers weigh the benefits of placing an advanced airway during CPR?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Attempts often cause pauses that lower CCF</li><li>B. Advanced airways cannot be used in arrest</li><li>C. Advanced airways worsen oxygenation</li><li>D. Placement prevents the use of a defibrillator for the rest of the resuscitation</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Attempts often cause pauses that lower CCF</strong></p>
+          <p>Although placement can occur during compressions, interruptions are common and reduce compression fraction.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/cardiac-arrest-vf-pvt-asystole-pea/333" data-key="2">
+        <p class="seo-cq-dom"><a href="/acls/cardiac-arrest-vf-pvt-asystole-pea/">3.0 Cardiac Arrest: VF, pVT, Asystole and PEA</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A man arrests in VF after 30 minutes of crushing chest pain. Which T is most likely responsible?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Tension pneumothorax</li><li>B. Cardiac tamponade</li><li>C. Coronary thrombosis</li><li>D. Toxins</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Coronary thrombosis</strong></p>
+          <p>Chest pain before VF suggests an acute coronary occlusion, which is a T cause.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/bradycardia-and-pacing/384" data-key="1">
+        <p class="seo-cq-dom"><a href="/acls/bradycardia-and-pacing/">4.0 Bradycardia and Pacing</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> An awake patient is being paced transcutaneously. What should be provided if possible?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A bolus of adenosine</li><li>B. Sedation and pain control</li><li>C. Nothing, since it is painless</li><li>D. Removal of the pads every few minutes to rest the skin before resuming</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Sedation and pain control</strong></p>
+          <p>Transcutaneous pacing is painful, so analgesia and sedation are given when the patient&#39;s condition allows.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/tachycardia-and-cardioversion/420" data-key="2">
+        <p class="seo-cq-dom"><a href="/acls/tachycardia-and-cardioversion/">5.0 Tachycardia and Cardioversion</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A conscious patient with an unstable but still perfusing tachycardia needs cardioversion. What is advised about sedation?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Skip sedation because it is contraindicated with any arrhythmia</li><li>B. Give sedation only after the third failed shock</li><li>C. Give procedural sedation if it does not delay the shock</li><li>D. Require general anesthesia in an operating room before any shock</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Give procedural sedation if it does not delay the shock</strong></p>
+          <p>Shocks are painful, so sedation is advised in awake patients when it will not delay needed treatment.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/post-cardiac-arrest-care/591" data-key="0">
+        <p class="seo-cq-dom"><a href="/acls/post-cardiac-arrest-care/">6.0 Post-Cardiac Arrest Care</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Which adults after ROSC should receive deliberate temperature control?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Those who do not follow verbal commands</li><li>B. Only those whose arrest happened in the hospital</li><li>C. Only those who are awake and talking</li><li>D. Only patients whose first rhythm was VF</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Those who do not follow verbal commands</strong></p>
+          <p>Temperature control is recommended for all adults unresponsive to verbal commands after ROSC.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/acute-coronary-syndromes/692" data-key="0">
+        <p class="seo-cq-dom"><a href="/acls/acute-coronary-syndromes/">7.0 Acute Coronary Syndromes</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Which pattern is considered a STEMI equivalent that may need urgent reperfusion?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ST depression in V1 to V3 suggesting posterior MI</li><li>B. Diffuse ST elevation with PR depression</li><li>C. Sinus arrhythmia that varies with breathing</li><li>D. A single inverted T wave in lead III on an otherwise normal tracing</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. ST depression in V1 to V3 suggesting posterior MI</strong></p>
+          <p>Anterior ST depression can be the mirror image of a posterior wall occlusion.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="acls/acute-stroke/770" data-key="0">
+        <p class="seo-cq-dom"><a href="/acls/acute-stroke/">8.0 Acute Stroke</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A likely LVO patient is 15 minutes from a hospital that gives thrombolytics and 50 minutes from a thrombectomy center, and transfers are slow. What should guide the choice?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Local system protocols weighing thrombolysis delay against EVT delay</li><li>B. The patient&#39;s preferred hospital, regardless of capability</li><li>C. Whether the hospital has a helipad, ignoring all treatment times</li><li>D. Distance alone, choosing the nearest building</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Local system protocols weighing thrombolysis delay against EVT delay</strong></p>
+          <p>Destination depends on the local system: direct EVT access versus faster lysis plus transfer.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/acls/systematic-approach-and-high-performance-teams/"><strong>1.0 Systematic Approach and High-Performance Teams</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/acls/high-quality-bls-and-airway-management/"><strong>2.0 High-Quality BLS and Airway Management</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/acls/cardiac-arrest-vf-pvt-asystole-pea/"><strong>3.0 Cardiac Arrest: VF, pVT, Asystole and PEA</strong>, 144 questions (18% of exam)</a></li>
+          <li><a href="/acls/bradycardia-and-pacing/"><strong>4.0 Bradycardia and Pacing</strong>, 80 questions (10% of exam)</a></li>
+          <li><a href="/acls/tachycardia-and-cardioversion/"><strong>5.0 Tachycardia and Cardioversion</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/acls/post-cardiac-arrest-care/"><strong>6.0 Post-Cardiac Arrest Care</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/acls/acute-coronary-syndromes/"><strong>7.0 Acute Coronary Syndromes</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/acls/acute-stroke/"><strong>8.0 Acute Stroke</strong>, 96 questions (12% of exam)</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">ACLS</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">ACLS</dt><dd>Advanced Cardiovascular Life Support: adult resuscitation care that adds rhythm treatment, drugs, airways and team leadership to BLS.</dd></div>
+        <div><dt translate="no">BLS</dt><dd>Basic Life Support: chest compressions, ventilation and early defibrillation, the base every ACLS step is built on.</dd></div>
+        <div><dt translate="no">AHA</dt><dd>American Heart Association: publisher of the CPR and ECC Guidelines and the ACLS Provider course.</dd></div>
+        <div><dt translate="no">ECC</dt><dd>Emergency Cardiovascular Care: the full field of urgent heart, stroke and resuscitation care covered by the AHA Guidelines.</dd></div>
+        <div><dt translate="no">CPR</dt><dd>Cardiopulmonary Resuscitation: compressions and breaths that keep blood and oxygen moving while the heart is stopped.</dd></div>
+        <div><dt translate="no">AED</dt><dd>Automated External Defibrillator: device that reads the rhythm and tells the rescuer when to shock.</dd></div>
+        <div><dt translate="no">ROSC</dt><dd>Return of Spontaneous Circulation: the heart is pumping on its own again, with a pulse and blood pressure.</dd></div>
+        <div><dt translate="no">VF</dt><dd>Ventricular Fibrillation: chaotic ventricular electrical activity with no pumping; treated with defibrillation.</dd></div>
+        <div><dt translate="no">pVT</dt><dd>Pulseless Ventricular Tachycardia: a fast ventricular rhythm with no pulse; treated like VF.</dd></div>
+        <div><dt translate="no">VT</dt><dd>Ventricular Tachycardia: a fast rhythm from the ventricles with a wide QRS; may occur with or without a pulse.</dd></div>
+        <div><dt translate="no">PEA</dt><dd>Pulseless Electrical Activity: an organized rhythm on the monitor with no palpable pulse.</dd></div>
+        <div><dt translate="no">SVT</dt><dd>Supraventricular Tachycardia: a fast rhythm from above the ventricles, usually with a narrow QRS.</dd></div>
+        <div><dt translate="no">AF</dt><dd>Atrial Fibrillation: an irregularly irregular rhythm with no organized atrial activity.</dd></div>
+        <div><dt translate="no">AV</dt><dd>Atrioventricular: the node and conduction path between the atria and the ventricles; the site of heart blocks.</dd></div>
+        <div><dt translate="no">WPW</dt><dd>Wolff-Parkinson-White: an extra conduction path that can let atrial fibrillation reach the ventricles dangerously fast.</dd></div>
+        <div><dt translate="no">ECG</dt><dd>Electrocardiogram: a recording of the heart rhythm; the 12-lead version also shows ischemia and infarction.</dd></div>
+        <div><dt translate="no">QRS</dt><dd>The complex on the ECG that shows ventricular depolarization; under 0.12 seconds is narrow, wider is wide.</dd></div>
+        <div><dt translate="no">TCP</dt><dd>Transcutaneous Pacing: pacing through pads on the skin to raise the rate in unstable bradycardia.</dd></div>
+        <div><dt translate="no">IV</dt><dd>Intravenous: drug and fluid route through a vein; the first choice for drugs during cardiac arrest.</dd></div>
+        <div><dt translate="no">IO</dt><dd>Intraosseous: drug and fluid route through a needle in the bone marrow, used when IV access fails or is slow.</dd></div>
+        <div><dt translate="no">ETT</dt><dd>Endotracheal Tube: an advanced airway passed through the vocal cords into the trachea.</dd></div>
+        <div><dt translate="no">ETI</dt><dd>Endotracheal Intubation: placing an endotracheal tube; its value depends on the team success rate.</dd></div>
+        <div><dt translate="no">SGA</dt><dd>Supraglottic Airway: an advanced airway that sits above the vocal cords, such as a laryngeal mask or tube.</dd></div>
+        <div><dt translate="no">BMV</dt><dd>Bag-Mask Ventilation: giving breaths with a self-inflating bag and a face mask, ideally by two people.</dd></div>
+        <div><dt translate="no">OPA</dt><dd>Oropharyngeal Airway: a curved mouth airway for unresponsive patients with no gag reflex.</dd></div>
+        <div><dt translate="no">NPA</dt><dd>Nasopharyngeal Airway: a soft nasal airway that a patient with a gag reflex can usually tolerate.</dd></div>
+        <div><dt translate="no">ETCO2</dt><dd>End-Tidal Carbon Dioxide: exhaled CO2 at the end of each breath, read by waveform capnography.</dd></div>
+        <div><dt translate="no">CCF</dt><dd>Chest Compression Fraction: the share of arrest time spent doing compressions; higher is better.</dd></div>
+        <div><dt translate="no">POCUS</dt><dd>Point-of-Care Ultrasound: bedside ultrasound used to look for reversible causes without stopping CPR.</dd></div>
+        <div><dt translate="no">DSD</dt><dd>Double Sequential Defibrillation: two shocks from two devices close together; its value is not established.</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/acls/acronyms/">All 65 ACLS acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">ACLS</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Systematic Approach</dt><dd>A fixed order of assessment: first impression, BLS assessment, primary ABCDE assessment, then the secondary assessment and differential diagnosis.</dd></div>
+        <div><dt>BLS Assessment</dt><dd>Check responsiveness, call for help and a defibrillator, check breathing and pulse together for no more than 10 seconds, and start CPR if needed.</dd></div>
+        <div><dt>Primary Assessment</dt><dd>The ABCDE review (airway, breathing, circulation, disability, exposure) done while treating what is found.</dd></div>
+        <div><dt>Secondary Assessment</dt><dd>A focused history (such as SAMPLE) and a search for the cause using the H&#39;s and T&#39;s.</dd></div>
+        <div><dt>H&#39;s and T&#39;s</dt><dd>Reversible causes of arrest: hypovolemia, hypoxia, hydrogen ion, hypo or hyperkalemia, hypothermia, tension pneumothorax, tamponade, toxins and thrombosis.</dd></div>
+        <div><dt>High-Performance Team</dt><dd>A resuscitation team with clear roles, a leader, closed-loop communication and constant attention to CPR quality.</dd></div>
+        <div><dt>Team Leader</dt><dd>The person who assigns roles, makes treatment decisions, keeps the big picture and leads the debriefing.</dd></div>
+        <div><dt>CPR Coach</dt><dd>A team role that watches compression and ventilation quality and helps the leader keep pauses short.</dd></div>
+        <div><dt>Closed-Loop Communication</dt><dd>The leader gives a clear order, the member repeats it back, and reports when the task is done.</dd></div>
+        <div><dt>Constructive Intervention</dt><dd>Politely questioning or correcting an action that looks unsafe, no matter who made it.</dd></div>
+        <div><dt>Debriefing</dt><dd>A short review after a resuscitation that uses performance data to improve the next one.</dd></div>
+        <div><dt>Chain of Survival</dt><dd>Linked steps from prevention and early recognition to CPR, defibrillation, advanced care, post-arrest care and recovery.</dd></div>
+        <div><dt>Rapid Response System</dt><dd>Hospital early warning plus a team that treats a deteriorating patient before cardiac arrest.</dd></div>
+        <div><dt>High-Quality CPR</dt><dd>Rate 100 to 120 per minute, depth at least 2 inches but not over 2.4 inches, full recoil, few pauses and no overventilation.</dd></div>
+        <div><dt>Compressor Rotation</dt><dd>Switching the person giving compressions about every 2 minutes to prevent fatigue.</dd></div>
+        <div><dt>Compression to Ventilation Ratio</dt><dd>30 compressions to 2 breaths without an advanced airway; with one, continuous compressions and 1 breath every 6 seconds.</dd></div>
+        <div><dt>Rescue Breathing</dt><dd>One breath every 6 seconds for an adult who has a pulse but is not breathing normally.</dd></div>
+        <div><dt>Waveform Capnography</dt><dd>Continuous ETCO2 display used to confirm tube placement, judge CPR quality and spot ROSC.</dd></div>
+        <div><dt>Advanced Airway</dt><dd>An endotracheal tube or supraglottic airway; the choice depends on the team skill and success rate.</dd></div>
+        <div><dt>Shockable Rhythms</dt><dd>VF and pulseless VT, which are treated with defibrillation followed right away by CPR.</dd></div>
+        <div><dt>Nonshockable Rhythms</dt><dd>Asystole and PEA, which are treated with CPR, early epinephrine and a search for reversible causes.</dd></div>
+        <div><dt>Defibrillation</dt><dd>An unsynchronized shock to stop VF or pulseless VT, at the device manufacturer energy or the maximum if unknown.</dd></div>
+        <div><dt>Synchronized Cardioversion</dt><dd>A shock timed to the QRS to stop an unstable tachycardia with a pulse; 2025 guidance starts AF and flutter at 200 J or more.</dd></div>
+        <div><dt>Epinephrine in Arrest</dt><dd>1 mg IV or IO every 3 to 5 minutes; given as soon as possible in nonshockable rhythms.</dd></div>
+        <div><dt>Amiodarone in Arrest</dt><dd>300 mg IV or IO first, then 150 mg, for VF or pulseless VT that persists after shocks.</dd></div>
+        <div><dt>Lidocaine in Arrest</dt><dd>1 to 1.5 mg/kg first, then 0.5 to 0.75 mg/kg, an alternative to amiodarone for shock-refractory VF or pVT.</dd></div>
+        <div><dt>Vascular Access in Arrest</dt><dd>IV access is first line for drugs; IO access is a reasonable alternative when IV access fails or is slow.</dd></div>
+        <div><dt>Symptomatic Bradycardia</dt><dd>A slow rate causing hypotension, altered mental status, shock, ischemic chest pain or acute heart failure.</dd></div>
+        <div><dt>Atropine</dt><dd>1 mg IV every 3 to 5 minutes up to 3 mg total, the first drug for symptomatic bradycardia.</dd></div>
+        <div><dt>Chronotropic Infusions</dt><dd>Dopamine 5 to 20 mcg/kg per minute or epinephrine 2 to 10 mcg per minute when atropine fails.</dd></div>
+        <div><dt>Transcutaneous Pacing</dt><dd>Pacing through chest pads, with sedation and analgesia, confirmed by both electrical and mechanical capture.</dd></div>
+        <div><dt>Heart Blocks</dt><dd>First-degree, second-degree types I and II, and third-degree AV block; Mobitz II and complete block often need pacing.</dd></div>
+        <div><dt>Stable vs Unstable Tachycardia</dt><dd>Unstable signs from the fast rate call for prompt cardioversion; stable patients get a 12-lead ECG and drug options.</dd></div>
+        <div><dt>Vagal Maneuvers</dt><dd>Valsalva, especially the modified version with leg raising, as a first step for stable regular narrow tachycardia.</dd></div>
+        <div><dt>Adenosine</dt><dd>6 mg rapid IV push with a flush, then 12 mg if needed, for regular narrow-complex tachycardia.</dd></div>
+        <div><dt>Rate Control in AF</dt><dd>An IV beta-blocker or nondihydropyridine calcium channel blocker, avoided in preexcited AF and decompensated heart failure.</dd></div>
+        <div><dt>Wide-Complex Tachycardia</dt><dd>Treated as VT unless proven otherwise; amiodarone, procainamide or sotalol may be used when the patient is stable.</dd></div>
+        <div><dt>Torsades de Pointes</dt><dd>Polymorphic VT with a long QT; magnesium may help prevent recurrences, and pulseless or unstable cases get defibrillation.</dd></div>
+        <div><dt>Post-Cardiac Arrest Care</dt><dd>Care after ROSC: oxygen and ventilation targets, MAP of at least 65 mm Hg, a 12-lead ECG, temperature control and neuro care.</dd></div>
+        <div><dt>Temperature Control</dt><dd>Keeping 32 to 37.5 C for at least 36 hours in adults who do not follow commands after ROSC, and preventing fever.</dd></div>
+        <div><dt>Multimodal Neuroprognostication</dt><dd>Combining exam, EEG, imaging and blood markers, judged at least 72 hours after normothermia, never one test alone.</dd></div>
+        <div><dt>Coronary Angiography After ROSC</dt><dd>Emergent for STEMI, shock, electrical instability or ongoing ischemia; otherwise before discharge if the cause looks cardiac.</dd></div>
+        <div><dt>Initial ACS Therapy</dt><dd>Chewed aspirin, oxygen only for low saturation, nitroglycerin when safe, and a 12-lead ECG within minutes.</dd></div>
+        <div><dt>Reperfusion Strategy</dt><dd>Primary PCI for STEMI when it can be done in time, otherwise fibrinolysis, then transfer.</dd></div>
+        <div><dt>Stroke Scales</dt><dd>Quick prehospital screens of face, arm and speech, plus severity tools that flag a likely large vessel occlusion.</dd></div>
+        <div><dt>Stroke Systems of Care</dt><dd>EMS prenotification and routing to the right level of stroke center, then rapid imaging and treatment.</dd></div>
+        <div><dt>Thrombolysis for Stroke</dt><dd>Alteplase or tenecteplase in eligible ischemic stroke after CT rules out bleeding, with blood pressure kept under set limits.</dd></div>
+        <div><dt>Endovascular Thrombectomy</dt><dd>Catheter clot removal for large vessel occlusion, up to 24 hours from onset in selected patients.</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DACLS%2520ACLS%2520(Advanced%2520Cardiovascular%2520Life%2520Support)" rel="nofollow sponsored">ACLS courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's ACLS (Advanced Cardiovascular Life Support) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ACLS</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-22">Last updated: December 22, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The ACLS Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for ACLS (Advanced Cardiovascular Life Support)</p>
+      </header>
+
+      <h3 id="acls-why-it-matters">Why ACLS matters in 2026</h3>
+      <p>ACLS (Advanced Cardiovascular Life Support) is one of the most recognized credentials issued by American Heart Association, and 2026 hiring data continues to show ACLS on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 8 distinct exam domains, with the largest weight on Cardiac Arrest: VF, pVT, Asystole and PEA. For candidates competing in the American Heart Association ecosystem, ACLS is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="acls-who-should-take">Who should take ACLS</h3>
+      <p>ACLS is most useful for professionals working in or moving toward the American Heart Association ecosystem. In short: Advanced life support for adult cardiac arrest, arrhythmias, ACS and stroke, renewed every two years. If you are early in your career, ACLS is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="acls-exam-structure">Exam structure and difficulty</h3>
+      <p>The ACLS (Advanced Cardiovascular Life Support) exam is organized into 8 domains, each weighted by the official American Heart Association exam guide. The heaviest weighting is Cardiac Arrest: VF, pVT, Asystole and PEA at <strong>18% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Bradycardia and Pacing at 10%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Instructor-led classroom course or HeartCode blended learning (online part plus a hands-on skills session) · Mandatory precourse self-assessment (score of at least 70%) · Open-resource course exam · Course completion card valid for 2 years. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="acls-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for ACLS:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official American Heart Association exam guide for ACLS and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="acls-career">Career outcomes and salary</h3>
+      <p>ACLS opens doors to roles in the American Heart Association ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="acls-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill ACLS candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Cardiac Arrest: VF, pVT, Asystole and PEA. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">ACLS</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>Who should take the ACLS course?</h3>
+          <p>ACLS is designed for healthcare professionals who direct or take part in managing cardiac arrest, stroke or other cardiopulmonary emergencies, such as physicians, nurses and paramedics in emergency response, emergency medicine, critical care and surgery. It is also for anyone who needs an ACLS course completion card for a job or another requirement.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What are the prerequisites for ACLS?</h3>
+          <p>You should already be able to perform high-quality BLS to current AHA Guidelines, read and interpret ECGs, understand ACLS pharmacology and give bag-mask ventilation. You must also complete the online precourse self-assessment before class.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is there a pretest for ACLS?</h3>
+          <p>Yes. The mandatory precourse self-assessment covers rhythm recognition, pharmacology and practical application. You need a score of at least 70% before the course, and you bring your score report and completion certificate to class.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the ACLS exam open book?</h3>
+          <p>The AHA uses an open-resource policy: during the course exam you may use the provider manual (print or eBook), your own course notes and similar references. You may not discuss the exam with other students or the instructor.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is the ACLS course?</h3>
+          <p>With breaks, the full course with video prework runs about 13.25 to 14.25 hours, and about 15.5 to 16.5 hours without prework. The update (renewal) course runs about 8.25 to 9.25 hours with prework or 8.5 to 9.5 hours without. The HeartCode ACLS hands-on skills session runs about 6.75 to 7.75 hours.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long is ACLS certification valid?</h3>
+          <p>The ACLS course completion card is valid for two years. Check with your employer that you are taking the course option they accept.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can I take ACLS online?</h3>
+          <p>Partly. HeartCode ACLS is the AHA blended option: you finish the online portion at your own pace, then complete a hands-on skills session with an AHA instructor or a simulation station. Every AHA ACLS option leads to the same course completion card.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What changed in the 2025 ACLS course?</h3>
+          <p>The course was updated to the 2025 AHA Guidelines for CPR and ECC and the 2025 acute coronary syndromes guideline, with new videos and an emphasis on measuring chest compression fraction. Science changes include starting cardioversion of atrial fibrillation and flutter at 200 J or more, and treating polymorphic VT with immediate defibrillation.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/cpr-aed/">
+            <div class="cert-related-vendor">American Red Cross / AHA</div>
+            <div class="cert-related-name">CPR / AED Certification</div>
+            <div class="cert-related-code" translate="no">CPR/AED</div>
+            <div class="cert-related-tag">Lifesaving cardiac and breathing emergency skills</div>
+          </a>
+          <a class="cert-related-card" href="/bls/">
+            <div class="cert-related-vendor">American Heart Association</div>
+            <div class="cert-related-name">Basic Life Support (BLS)</div>
+            <div class="cert-related-code" translate="no">BLS</div>
+            <div class="cert-related-tag">Required CPR-level credential for healthcare professionals</div>
+          </a>
+          <a class="cert-related-card" href="/cna/">
+            <div class="cert-related-vendor">State Boards</div>
+            <div class="cert-related-name">Certified Nursing Assistant (CNA)</div>
+            <div class="cert-related-code" translate="no">CNA</div>
+            <div class="cert-related-tag">Free practice for the nurse aide state competency exam, built on the 2024 NNAAP written outline</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/healthcare/">Healthcare and Fitness</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/acls/acronyms/">All 65 ACLS acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-22">Published: December 22, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

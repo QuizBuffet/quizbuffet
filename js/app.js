@@ -22,6 +22,8 @@ import { loadLang } from './i18n/loadLang.js';
 import { setLang } from './i18n/setLang.js';
 import { routeMode } from './router/routeMode.js';
 import { syncLandingGuide } from './router/syncLandingGuide.js';
+import { loadPageTitles } from './components/meta/loadPageTitles.js';
+import { keepStaticHead } from './components/meta/keepStaticHead.js';
 
 checkInactivityReset();
 initCopyCredit();
@@ -213,6 +215,14 @@ async function route() {
   window.scrollTo(0, 0);
   syncLandingGuide();
   renderNav(NAV_ACTIVE[page]);
+
+  // After an in-app navigation setMeta() uses the build's own <title> for this URL
+  // (data/page-titles/<slug>.json); a first load keeps the static head and fetches nothing.
+  // Capped at 1.5 s so a slow network never holds the page back (setMeta then keeps its own title).
+  if (['cert', 'domain', 'quiz'].includes(page) && !keepStaticHead()) {
+    const slug = location.pathname.split('/').filter(Boolean)[0];
+    await Promise.race([loadPageTitles(slug), new Promise(r => setTimeout(r, 1500))]);
+  }
 
   // page_view goes out after the page's init has set its own title (see sendPageView.js).
   try {

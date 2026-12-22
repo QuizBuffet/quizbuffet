@@ -213,6 +213,21 @@ function writeClean(file, text) {
   fs.writeFileSync(file, noDash(text));
 }
 
+// data/page-titles/<slug>.json: the exact <title> each live cert, domain, quiz and mix page was built
+// with, keyed by path, so the SPA's setMeta() shows the same title after an in-app navigation
+// (one GA4 "Page title" row per page). Decoded text, as document.title reads it.
+const pageTitles = {};
+function recordTitle(urlPath, html) {
+  const m = /<title>([^<]*)<\/title>/.exec(html);
+  if (!m) return;
+  const ent = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+  pageTitles[urlPath] = noDash(m[1].replace(/&(?:amp|lt|gt|quot|#39);/g, e => ent[e]));
+}
+function writeTitled(file, urlPath, html) {
+  recordTitle(urlPath, html);
+  writeClean(file, html);
+}
+
 // Trim a string to <= maxLen, breaking at the last whitespace before the cut.
 // Drops a trailing ellipsis only if we actually trimmed mid-content.
 // Trailing words a clipped snippet must not end on, per language (English is the default).
@@ -2485,7 +2500,7 @@ let shellGenerated = 0;
 for (const cert of certifications) {
   const dir = path.join(ROOT, cert.slug);
   fs.mkdirSync(dir, { recursive: true });
-  writeClean(path.join(dir, 'index.html'), buildCertHtml(cert, { acronyms: await loadAcronyms(cert.slug), services: await loadServices(cert.slug) }));
+  writeTitled(path.join(dir, 'index.html'), `/${cert.slug}/`, buildCertHtml(cert, { acronyms: await loadAcronyms(cert.slug), services: await loadServices(cert.slug) }));
   await writeOgImage(path.join(ROOT, 'icons', 'og', `${cert.slug}.svg`), buildOgSvg(cert));
   // Tally questions and generate a static page per domain (fixes 404s on domain quiz URLs)
   let n = 0;
@@ -2496,17 +2511,17 @@ for (const cert of certifications) {
     domMap[dom.slug] = qs.length;
     const domDir = path.join(dir, dom.slug);
     fs.mkdirSync(domDir, { recursive: true });
-    writeClean(path.join(domDir, 'index.html'), await buildDomainHtml(cert, dom, qs));
+    writeTitled(path.join(domDir, 'index.html'), `/${cert.slug}/${dom.slug}/`, await buildDomainHtml(cert, dom, qs));
     await writeOgImage(path.join(ROOT, 'icons', 'og', `${cert.slug}-${dom.slug}.svg`), buildDomainOgSvg(cert, dom));
     domainGenerated++;
     fs.mkdirSync(path.join(domDir, 'quiz'), { recursive: true });
-    writeClean(path.join(domDir, 'quiz', 'index.html'), buildDomainQuizShellHtml(cert, dom, qs.length));
+    writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
   if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
-  writeClean(path.join(dir, 'mix', 'index.html'), buildMixQuizShellHtml(cert));
+  writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
   shellGenerated++;
   perCertCounts[cert.slug] = n;
   perDomainCounts[cert.slug] = domMap;
@@ -2515,6 +2530,21 @@ for (const cert of certifications) {
   generated++;
 }
 console.log(`  ✓ ${domainGenerated} domain pages generated`);
+{
+  // One file per live test (data/page-titles/<slug>.json), so a visitor only fetches the test they open.
+  const dir = path.join(ROOT, 'data', 'page-titles');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.rmSync(path.join(ROOT, 'data', 'page-titles.json'), { force: true });
+  const bySlug = {};
+  for (const k of Object.keys(pageTitles).sort()) (bySlug[k.split('/')[1]] ||= {})[k] = pageTitles[k];
+  const keep = new Set();
+  for (const [slug, map] of Object.entries(bySlug)) {
+    fs.writeFileSync(path.join(dir, `${slug}.json`), JSON.stringify(map));
+    keep.add(`${slug}.json`);
+  }
+  for (const f of fs.readdirSync(dir)) if (!keep.has(f)) fs.unlinkSync(path.join(dir, f));
+  console.log(`  ✓ data/page-titles/ (${keep.size} tests, ${Object.keys(pageTitles).length} titles)`);
+}
 fs.mkdirSync(path.join(ROOT, 'progress'), { recursive: true });
 writeClean(path.join(ROOT, 'progress', 'index.html'), buildProgressShellHtml());
 shellGenerated++;

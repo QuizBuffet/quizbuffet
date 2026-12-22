@@ -1,6 +1,7 @@
 // Updates page title, description, social meta tags, robots, and canonical on SPA route changes.
 // Skipped on a first load of a pre-rendered page (see keepStaticHead.js).
 import { keepStaticHead } from './keepStaticHead.js';
+import { pageTitleFor } from './pageTitleFor.js';
 
 // "Basic Life Support (BLS) (BLS)" -> "Basic Life Support (BLS)"
 const dedupeParens = t => String(t).replace(/\(([^)]+)\)\s*\(\1\)/g, '($1)');
@@ -8,7 +9,8 @@ export function setMeta(title, description, { noindex = false } = {}) {
   if (keepStaticHead()) return;
   title = dedupeParens(title);
   description = dedupeParens(description);
-  const full = /QuizBuffet/.test(title) ? title : `${title} | QuizBuffet`;
+  // The title build-seo wrote for this URL (data/page-titles.json) wins, so one page keeps one title.
+  const full = pageTitleFor(location.pathname) || (/QuizBuffet/.test(title) ? title : `${title} | QuizBuffet`);
   document.title = full;
 
   // A ?mode= link is the same page played another way: canonical and og:url stay on the URL without it.

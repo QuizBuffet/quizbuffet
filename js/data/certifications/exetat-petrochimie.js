@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Pétrochimie',
   seoName: 'EXETAT Pétrochimie',
   seoTitle: "Items EXETAT pétrochimie avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT pétrochimie avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Pétrochimie : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Pétrochimie avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-PC',

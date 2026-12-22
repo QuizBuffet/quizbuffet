@@ -3,7 +3,7 @@ export const cert = {
   added: '2026-12-18',
   name: 'California DMV Permit Test',
   seoName: 'California DMV Permit Test',
-  seoTitle: 'California DMV Permit Test 2026: Free Practice Test',
+  seoTitle: 'California DMV Permit Test {year}: Free Practice Test',
   seoH1: 'California DMV Permit Test: Free 2026 Practice Test and Written Test Prep',
   seoDescription: 'Free California DMV permit test practice for 2026, from the 2025 driver handbook, with answer explanations. No account. Not affiliated with the DMV.',
   seoIntro: 'Free practice for the California DMV learner\'s permit written test (Class C, car), built from the current California Driver\'s Handbook. Questions are split into 9 handbook topics, from road signs and right-of-way to parking, speed limits, and DUI laws, with an explanation for every answer. Instant feedback, no account.',

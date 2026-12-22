@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Électricité',
   seoName: 'EXETAT Électricité',
   seoTitle: "Items EXETAT électricité avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT électricité avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Électricité : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Électricité avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-EL',

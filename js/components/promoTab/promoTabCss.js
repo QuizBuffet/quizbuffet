@@ -14,8 +14,8 @@ export function promoTabCss() {
   --pa:var(--accent,#2e9b4a);--pf1:color-mix(in srgb,var(--pa) 66%,black);--pf2:color-mix(in srgb,var(--pa) 84%,black);
   --pf3:var(--pf2);--pf4:color-mix(in srgb,var(--pa) 62%,black)}
 @supports (color:oklch(from red l c h)){#promo-tab{
-  --pf1:oklch(from color-mix(in srgb,var(--pa) 66%,black) min(l,.52) c h);
-  --pf2:oklch(from color-mix(in srgb,var(--pa) 84%,black) min(l,.6) c h);
+  --pf1:oklch(from color-mix(in srgb,var(--pa) 66%,black) min(l,.5) c h);
+  --pf2:oklch(from color-mix(in srgb,var(--pa) 84%,black) min(l,.5) c h);
   --pf3:oklch(from color-mix(in srgb,var(--pa) 84%,black) min(l,.54) c h);
   --pf4:oklch(from color-mix(in srgb,var(--pa) 62%,black) min(l,.48) c h)}}
 #promo-tab[hidden]{display:none}

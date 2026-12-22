@@ -2275,7 +2275,7 @@ export const certifications = [
       }
     ],
     "pace": 60,
-    "bankDate": "2026-12-19"
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "cpr-aed",
@@ -2995,7 +2995,7 @@ export const certifications = [
         "weight": 25
       }
     ],
-    "bankDate": "2026-12-19"
+    "bankDate": "2026-12-22"
   },
   {
     "slug": "cpa-bar",

@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Commerciale et gestion',
   seoName: 'EXETAT Commerciale et gestion',
   seoTitle: "Items EXETAT commerciale avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT commerciale avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Commerciale et gestion : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Commerciale et gestion avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-CG',

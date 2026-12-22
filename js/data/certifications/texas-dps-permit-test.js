@@ -3,7 +3,7 @@ export const cert = {
   added: '2026-12-18',
   name: 'Texas DPS Permit Test',
   seoName: 'Texas DPS Permit Test',
-  seoTitle: 'Texas DPS Permit Test 2026: Free Practice Test',
+  seoTitle: 'Texas DPS Permit Test {year}: Free Practice Test',
   seoH1: 'Texas DPS Permit Test: Free 2026 Practice Test and Learner License Prep',
   seoDescription: 'Free Texas DPS permit test practice for 2026, from the Texas Driver Handbook, with answer explanations. No account. Not affiliated with DPS.',
   seoIntro: 'Free practice for the Texas learner license knowledge test (Class C, car), built from the current Texas Driver Handbook (DL-7, revised January 2026). Questions are split into 9 handbook topics, from licensing and the Graduated Driver License program to right-of-way, signs, parking, speed limits, and alcohol laws, with an explanation for every answer. Instant feedback, no account.',

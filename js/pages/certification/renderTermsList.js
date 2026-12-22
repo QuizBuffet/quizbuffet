@@ -1,10 +1,11 @@
 // The plain acronym or key-term list under its match drill, closed by default: the same items,
-// in the same order, as the static list build-seo writes into #seo-static.
+// in the same order, as the static list build-seo writes into #seo-static. more (optional,
+// { href, text }): a link to the test's acronym page, first inside the box.
 import { t } from '../../i18n/t.js';
 
 const looksAcronym = s => /^[A-Z][A-Za-z0-9&/+.-]{1,11}$/.test(s) && (s.match(/[A-Z]/g) || []).length >= 2;
 
-export function renderTermsList(mountId, items, summaryKey, allAcronyms) {
+export function renderTermsList(mountId, items, summaryKey, allAcronyms, more = null) {
   const el = document.getElementById(mountId);
   const list = (items || []).filter(x => x && x.a && x.d);
   if (!el || !list.length) return;
@@ -24,6 +25,16 @@ export function renderTermsList(mountId, items, summaryKey, allAcronyms) {
     row.append(dt, dd);
     dl.append(row);
   }
-  box.append(sum, dl);
+  box.append(sum);
+  if (more) {
+    const p = document.createElement('p');
+    p.className = 'cert-terms-more';
+    const a = document.createElement('a');
+    a.href = more.href;
+    a.textContent = more.text;
+    p.append(a);
+    box.append(p);
+  }
+  box.append(dl);
   el.replaceChildren(box);
 }

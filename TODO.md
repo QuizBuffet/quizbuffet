@@ -148,10 +148,10 @@ Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hu
 - Two non-cyber notes (CPA core then one discipline) rest on the AICPA structure, not a page fetched that day. Confirm on aicpa-cima.com.
 
 ### M3. Contrast and small bugs found by the roadmap work
-- The "More from us" tab label's lower gradient stop measures about 4:1 for its white text, under AA 4.5:1 (cap it like the Roadmaps tab, oklch lightness .52).
+- Fixed 2026-12-22: the "More from us" tab label's two gradient stops are capped at oklch lightness .5, like the Roadmaps tab.
 - Fixed 2026-12-19: `#seo-static a` now uses `--link` mixed 20% toward `--text` (5.61:1 or better in all 14 variants; was 2.82:1 in terminal dark).
 - The promo drawer's max-height has no effect; only matters if its content grows.
-- Fixed 2026-12-19: `js/data/services/comptia-security-plus.js` added (90 SY0-701 concepts). Still no concepts file (the cert page requests it and gets a 404, harmless): comptia-cloud-plus, comptia-itf-plus, comptia-cysa-plus, comptia-pentest-plus (no acronyms file either), comptia-a-plus-core-1, comptia-a-plus-core-2, comptia-network-plus, comptia-data-plus, cisco-ccna.
+- Fixed: every live test has a concepts file (`js/data/services/<slug>.js`, checked 2026-12-22 for all 133).
 - Fixed 2026-12-19: `.next-btn` (and `.not-found-btn`, `.fc-cta`, `.toefl-btn-main`, `.skip-link`) take `--btn-text` (white, or the theme `--bg` on the gold and neon buttons); amber dark and pink dark hovers go darker instead of lighter. `.answer-key` uses `--text-mid` mixed 25% toward `--text`. Lowest now 4.64:1 (pink dark Next), was 2.05:1.
 - Make it social online play: owner tested it on real phones on 2026-12-19 and it works. Still untested: the Metered TURN relay (off until the owner sends the app name and API key).
 - Long answers (some comptia-security-plus and ceh answers run 700 to 2,000 characters, some with em dashes) scroll in the game screen. Owner decision 2026-12-19: leave them as they are.
@@ -164,7 +164,7 @@ Shipped that session: IELTS (600), Texas DPS permit test (800), the /roadmap/ hu
 - DL-7 defects to watch in a new edition: the garbled Chapter 11 crash-report sentence, and "Table 17" for school bus penalties (it is Table 15).
 
 ### M5. Dash check
-- The CLAUDE.md dash grep only runs in zsh with `*.js` and `*.json` quoted. Fix the command in CLAUDE.md.
+- Fixed 2026-12-22: the CLAUDE.md dash grep quotes its patterns and leaves out the question banks and chunks; it runs in zsh and bash.
 - Many question JSON files under `data/certifications/` and `data/cybersecurity/` contain em or en dashes. The build's `noDash` cleans the output, but the sources break the style rule. Since question data is final, decide whether a mechanical dash-only pass is allowed.
 
 ---
@@ -373,7 +373,7 @@ If the brand query still loses to BuzzFeed after S2, the name itself is the prob
 - Done 2026-12-19: price and date changes are dated values (`{ now, on, then }`, `scripts/lib/resolveDated.mjs`, CLAUDE.md "Dated changes") and switch on their own at the first build on or after the date: NCLEX fee (US/Australia $350, Canada $570 CAD) 2027-02-01 in `nclex-rn` and `nclex-rn-fr`; NMLS test fee $120 2027-03-01; CCNA v2.0 2027-02-03 (about, a FAQ item and a booking step that drop out, versus note); AHIMA CCS fee $309/$409 2027-01-01; versus notes for CySA+ (2026-12-22), CISSP (2027-04-15), Security+ (2027-06-11). `.github/workflows/scheduled-rebuild.yml` rebuilds, commits and deploys on those dates. After each date, still recheck the official page.
 - Done 2026-12-19: ITIL 4 Foundation cost is now PeopleCert's US$690 exam bundle (exam alone not listed); CCST validity (5 years from 2025-07-15, earlier ones for life) added to all three CCST certs.
 - Done 2026-12-19: flashcard backs go through `js/pages/quiz/flash/cardExplanation.js` (27,030 of 73,876 correct-answer explanations change on the card: 23,477 "This is the correct answer.", 3,528 leading "Correct."/"Correcto.", 26 with a choice letter). JSON untouched.
-- Done 2026-12-19: generator scratch notes removed and 64 wrong keys fixed (NASM 106 questions, CPA all sections, CEH, cosmetology, Network+, FAA); still worth an expert look: CPA SALT cap and bonus depreciation questions under the 2025 law (pin the tax year), CEH #51 payload, NASM #564, #575, #611.
+- Done 2026-12-19: generator scratch notes removed and 64 wrong keys fixed (NASM 106 questions, CPA all sections, CEH, cosmetology, Network+, FAA); still worth an expert look: CPA SALT cap and bonus depreciation questions under the 2025 law (pin the tax year), CEH #51 payload, NASM #564, #575, #611. Owner check 2026-12-21: REG individuals #14 correct; #16 fixed (tax year 2024 pinned, B no longer a second right answer); CEH web-app #51 correct; NASM #575 correct; NASM #564 wording tightened (secondary iron overload, often called hemochromatosis); NASM assessment #611 key rewritten to NASM's feet-turn-out table and the stem moved to the overhead squat assessment (objective 7.3), where that table applies.
 - Found by that scan, owner decision: some cpa-bar, cpa-reg and cpa-tcp correct explanations carry generator scratch work ("Let me check", "Hmm", "Setting correct = 'b'", "Actually the correct answer should be"), e.g. cpa-bar/business-analysis #11, #13; cpa-reg/taxation-of-property-transactions #8; cpa-tcp/entity-tax-compliance #22, #24, #31, #48, #50; cpa-tcp/property-transactions #8. Their keys may be wrong too; they need a content fix, which the card cleanup cannot do.
 - Done 2026-12-19: Daily Challenge plays in the shared game screen (`dailyFrame.js` over `openGameScreen`, `.dl-full`/`dl-lock` removed); `/progress/` radar charts are plain SVG (no d3 CDN, work offline, output byte-identical); `/daily/` is in the offline core and reloads offline.
 
@@ -403,10 +403,10 @@ Still to do after the current batch:
 - #9 "Why?" link under the explanation to the topic/domain page.
 - #13 My plan (ordered list of tests, add from any test page, load a career road or the Moving to the US path, share link).
 - #14 topic pages across tests (20+ questions only), #15 subnetting generator (and binary/hex, ports), #18 acronym page per test (/<slug>/acronyms/ with games).
-- #16 DOTDecoded link both ways (utm_source=dotdecoded), #17 interview prep pages, #18 work toolbox per cert group (dated rules, official sources, study-only labels).
-- Section 3 exam facts box near the top with Start under it (exam table exists lower down); section 9 titles with the year (only when content is current); section 11/11b Moving to the US path and What's next job tests; section 13 completion badge PNG ("Practice completed", never "Certified", name stays on device).
+- #16 DOTDecoded link both ways (utm_source=dotdecoded), #18 work toolbox per cert group (dated rules, official sources, study-only labels).
+- Section 3 exam facts box near the top with Start under it (exam table exists lower down); section 9 titles with the year (only when content is current); section 11 Moving to the US path built 2026-12-22 (`/roadmap/moving-to-the-us/`, 25 tests: driving and English, work safety and first jobs, licensed careers, citizenship); 11b What's next job tests still open; section 13 completion badge PNG ("Practice completed", never "Certified", name stays on device).
 - LAST: section 15 French and Spanish /fr/ /es/ versions; section 19 "Exam day" section.
-- Decisions recorded: country pages skipped; kids section skipped (COPPA); no ads until about 1,000 visitors a day for two weeks and after the #1 fix, then one manual unit on the score screen only, Auto ads off.
+- Decisions recorded: interview prep pages (#17) dropped (owner 2026-12-21); country pages skipped; kids section skipped (COPPA); no ads until about 1,000 visitors a day for two weeks and after the #1 fix, then one manual unit on the score screen only, Auto ads off.
 - #16 measured 2026-12-19 (live site, slow 3G 400 kbps/400 ms, 4x CPU, cold cache): Security+ domain quiz first question 15.5 s (621 KB), Security+ mix 44.1 s (2.0 MB: every domain file is fetched before the first question). Largest domain files gzip: Security+ security-operations 519 KB, program-management 491 KB, Network+ troubleshooting 314 KB, Project+ concepts 286 KB. Next: chunk big banks into about 50-question files with a small index, mix fetches one chunk per domain (Security+ mix to about 100-150 KB); quick win first: show the first question as soon as one domain file arrives. Offline save list, daily pool, embed and teacher links read whole domain files and must follow.
 - IndexNow done 2026-12-19 (scripts/indexnow.mjs, deploy step pings changed sitemap URLs). Old scripts/indexnow-submit.mjs deleted 2026-12-20 (owner). All 950 sitemap URLs sent once to IndexNow on 2026-12-20 (accepted, 200).
 

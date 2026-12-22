@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Math-Physique',
   seoName: 'EXETAT Math-Physique',
   seoTitle: "Items EXETAT math-physique avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT math-physique avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Math-Physique : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Math-Physique avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-MP',

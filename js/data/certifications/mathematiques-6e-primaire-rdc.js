@@ -5,6 +5,8 @@ export const cert = {
   name: "Mathématiques 6e primaire (RDC)",
   seoName: 'Mathématiques 6e primaire RDC',
   seoTitle: "Exercices de mathématiques 6e primaire avec corrigés, RDC",
+  seoTitleYear: "Exercices de maths 6e primaire corrigés, RDC {yearPrev}-{year}",
+  titleYear: 'session',
   seoH1: "Mathématiques 6e primaire : exercices et quiz avec corrigés, chapitre par chapitre (RDC)",
   seoDescription: "Questions de mathématiques 6e primaire avec corrigés, par chapitre, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'MATH-6P',

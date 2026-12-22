@@ -5,6 +5,8 @@ export const cert = {
   name: 'Concours de recrutement des enseignants du primaire (RDC)',
   seoName: 'Concours enseignants primaire RDC',
   seoTitle: "Préparation concours enseignants primaire RDC : quiz gratuit",
+  seoTitleYear: "Concours enseignants primaire RDC, session {year} : quiz",
+  titleYear: 'session',
   seoH1: "Concours de recrutement des enseignants du primaire en RDC : préparation, questions avec corrigés",
   seoDescription: "Préparation au concours des enseignants du primaire en RDC : questions avec corrigés sur les matières des IFME. Gratuit, sur téléphone, sans inscription.",
   code: 'CRE-PRIM',

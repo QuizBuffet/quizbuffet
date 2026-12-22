@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Techniques sociales (option Sociale)',
   seoName: 'EXETAT Techniques sociales',
   seoTitle: "Items EXETAT techniques sociales avec corrigés, quiz gratuit",
+  seoTitleYear: "Items EXETAT techniques sociales corrigés : session {year}",
+  titleYear: 'session',
   seoH1: "EXETAT Techniques sociales : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Techniques sociales (RDC) avec corrigés : sociologie, psychologie, droit social. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-SS',

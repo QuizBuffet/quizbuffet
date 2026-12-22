@@ -12,11 +12,16 @@ import { buildRoadmapPages, loadRoadmaps, pathsByCert, pathName } from './build-
 import { buildDailyPage } from './build-daily.mjs';
 import { buildScramble } from './build-scramble.mjs';
 import { buildBookingPages, bookingLinkHtml } from './build-booking.mjs';
+import { buildAcronymPages, acronymLinkHtml } from './build-acronym-pages.mjs';
+import { ACRO_PAGE } from '../js/data/acronymPage.js';
 import { buildVersusPages, loadVersus, loadVersusRaw, versusLinksHtml, VS_DIR } from './build-versus.mjs';
 import { buildDate, resolveDated, listDated, latestSwitch } from './lib/resolveDated.mjs';
+import { titleYear, fillSeoTitle, pickSeoTitle, yearMark } from './lib/titleYear.mjs';
 import { buildEmbedPages } from './build-embed.mjs';
 import { pickCertSamples, certSamplesHtml, certSamplesLd, certTermsHtml } from './lib/certStatic.mjs';
 import { buildTeachersPages } from './build-teachers.mjs';
+import { buildSubnettingPage, subnetLinkHtml } from './build-subnetting.mjs';
+import { sisterLinks, SISTER_UTM } from '../js/data/sisterLinks.js';
 import { buildCollegePage } from './build-college.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
@@ -52,6 +57,9 @@ const BUILD_DATE = buildDate();
 const certifications = RAW_CERTS.map(c => resolveDated(c, BUILD_DATE));
 // slug -> latest dated change already applied ('' if none): the page content changed that day.
 const DATED_SWITCH = new Map(RAW_CERTS.map(c => [c.slug, latestSwitch(c, BUILD_DATE)]));
+// Year in titles (scripts/lib/titleYear.mjs): '2026' while the cert's bank is current, else ''.
+const RAW_BY_SLUG = new Map(RAW_CERTS.map(c => [c.slug, c]));
+const yearFor = cert => titleYear(RAW_BY_SLUG.get(cert.slug), lastCommitDate(`data/certifications/${cert.slug}`), BUILD_DATE);
 const TODAY = new Date().toISOString().slice(0, 10);
 // Light/dark before first paint, in every page's inline <head> script: a stored qb_theme wins, else
 // the system setting (prefers-color-scheme). In dark mode it also paints <html> with that colour
@@ -75,6 +83,8 @@ const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
 let ROADMAP_URLS = [];
 // How to book it pages (scripts/build-booking.mjs): [{ loc, lastmod }] for the sitemap.
 let BOOKING_URLS = [];
+// Acronym pages (scripts/build-acronym-pages.mjs): [{ loc, lastmod }] for the sitemap.
+let ACRONYM_URLS = [];
 // Versus pages (scripts/build-versus.mjs, data/versus.json): pairs for the cert page "Compare with"
 // line; VERSUS_URLS ([{ loc, lastmod }], hub first) for the sitemap.
 const VERSUS = loadVersus(ROOT);
@@ -619,7 +629,17 @@ function roadmapLinksHtml(cert) {
   return `<p class="cert-roadmaps">${t('roadmap.certOnPaths', {}, lang)} ${paths.map(p => `<a href="/roadmap/${p}/">${htmlEscape(pathName(p, lang))}</a>`).join(', ')}</p>`;
 }
 
+// Sister-site line (js/data/sisterLinks.js): one plain link to a matching DOTDecoded page, for example.
+function sisterLinkHtml(cert) {
+  const s = sisterLinks[cert.slug];
+  if (!s) return '';
+  const lang = certLang(cert);
+  return `<p class="cert-sister">${htmlEscape(t(s.line, {}, lang))} <a href="${htmlEscape(`${s.url}?${SISTER_UTM}`)}">${htmlEscape(t(s.link, {}, lang))}</a></p>`;
+}
+
 function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
+  // Acronym page (scripts/build-acronym-pages.mjs): the static list stops after a preview and links it.
+  const acroLink = acronymLinkHtml(cert, acronyms, htmlEscape);
   const T = (key, vars) => t(key, vars, certLang(cert));
   const N = n => numFor(cert, n);
   const P = n => pctFor(cert, n);
@@ -675,6 +695,16 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   // Tiers are measured on the final string of the cert's language.
   const titleLeadName = T('seo.cert.titleBare', { name: seoName }).length <= 60 ? seoName : cert.code;
   const tl = { name: titleLeadName, total: N(total), code: htmlEscape(cert.code) };
+  // With a current bank the year tiers come first; the 60-character cap still wins.
+  const year = total > 0 ? yearFor(cert) : '';
+  const ty = { ...tl, year };
+  const yearTiers = year
+    ? [T(codeTag ? 'seo.cert.titleYearFull' : 'seo.cert.titleYearCount', ty),
+       T('seo.cert.titleYearCount', ty),
+       ...(codeTag ? [T('seo.cert.titleYearCode', ty)] : []),
+       T('seo.cert.titleYearFree', ty),
+       T('seo.cert.titleYearBare', ty)]
+    : [];
   const titleTiers = total > 0
     ? [T(codeTag ? 'seo.cert.titleFull' : 'seo.cert.titleCount', tl),
        T('seo.cert.titleCount', tl),
@@ -682,9 +712,14 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
        T('seo.cert.titleShort', tl),
        T('seo.cert.titleBare', tl)]
     : [T('seo.cert.titleSoon', tl), T('seo.cert.titleBare', tl)];
-  const fullTitle = cert.seoTitle
-    ? clipText(cert.seoTitle, 60)
+  // baseTitle (no year) names the page in JSON-LD; fullTitle is the <title> and og/twitter title.
+  const baseTitle = cert.seoTitle
+    ? clipText(fillSeoTitle(cert.seoTitle, ''), 60)
     : clipText(titleTiers.find(t => t.length <= 60) || titleTiers[titleTiers.length - 1], 60);
+  const fullTitle = cert.seoTitle
+    ? clipText(pickSeoTitle(cert, year), 60)
+    : (yearTiers.find(t => t.length <= 60) || baseTitle);
+  const certTitleYear = year && fullTitle !== baseTitle && fullTitle.includes(year) ? year : '';
   const desc = total > 0
     ? clipText(squash(cert, cert.seoDescription || T('seo.cert.desc', { name: seoName, total: N(total), domains: N(cert.domains.length), code: cert.code })), 155, certLang(cert))
     : clipText(squash(cert, T('seo.cert.descSoon', { name: seoName, domains: N(cert.domains.length) })), 155, certLang(cert));
@@ -702,7 +737,7 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
       },
       {
         '@type': 'Course',
-        'name': fullTitle,
+        'name': baseTitle,
         'courseCode': cert.code,
         'description': cert.about || desc,
         'url': url,
@@ -791,7 +826,7 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
   ).join('\n          ');
 
   return `<!DOCTYPE html>
-<html lang="${htmlLangFor(cert)}">
+<html lang="${htmlLangFor(cert)}"${yearMark(certTitleYear)}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -918,12 +953,13 @@ ${JSON.stringify(jsonLd, null, 2)}
       </table>
       ${cert.exam.source ? `<p class="cert-exam-source">${T('seo.cert.examSource', { url: htmlEscape(cert.exam.source) })}</p>` : ''}` : ''}
       ${bookingLinkHtml(cert, htmlEscape)}
+      ${subnetLinkHtml(cert)}
       ${certSamplesHtml({ cert, samples, T, N, esc: htmlEscape })}
       <h2>${T('seo.cert.domainsTitle')}</h2>
       <ul>
           ${domainListHtml}
       </ul>
-      ${certTermsHtml({ items: acronyms, id: 'acronyms', title: T('seo.cert.acronymsTitle', { code: noTr(htmlEscape(cert.code)) }), keep: () => true, T, N, esc: htmlEscape })}
+      ${certTermsHtml({ items: acronyms, id: 'acronyms', title: T('seo.cert.acronymsTitle', { code: noTr(htmlEscape(cert.code)) }), keep: () => true, T, N, esc: htmlEscape, ...(acroLink ? { limit: ACRO_PAGE.PREVIEW, moreHtml: acroLink } : {}) })}
       ${certTermsHtml({ items: services, id: 'key-terms', title: T('seo.cert.conceptsTitle', { code: noTr(htmlEscape(cert.code)) }), keep: isAcronym, T, N, esc: htmlEscape })}
       ${affiliateHtml ? `<h2>${T('seo.cert.resourcesTitle')}</h2>
       <ul>
@@ -952,6 +988,9 @@ ${JSON.stringify(jsonLd, null, 2)}
       ${roadmapLinksHtml(cert)}
       ${versusLinksHtml(cert, VERSUS, htmlEscape)}
       ${bookingLinkHtml(cert, htmlEscape)}
+      ${subnetLinkHtml(cert)}
+      ${acronymLinkHtml(cert, acronyms, htmlEscape, 'cert-acro-link')}
+      ${sisterLinkHtml(cert)}
       <p class="cert-byline cert-guide-byline">
         <time datetime="${publishedDate}">${T('seo.bylinePublished', { date: displayDate(publishedDate, cert) })}</time>${modified !== publishedDate ? ` · <time datetime="${modified}">${T('seo.bylineUpdatedShort', { date: displayDate(modified, cert) })}</time>` : ''}
         · ${T('seo.bylineBy')}
@@ -1051,12 +1090,26 @@ async function buildDomainHtml(cert, domain, questions) {
   // Tiers: with count, without count, code as lead, domain name alone. Never cut "Practice Quiz".
   const codeNoCount = T('seo.domain.title', { cert: cert.code, domain: domain.name });
   const bareNoCount = T('seo.domain.titleBare', { domain: domain.name });
-  const domainTiers = count > 0
+  // With a current bank each lead (cert name, then exam code, then the domain alone) is tried with
+  // the year first, then without it, so the year never pushes the cert name out of the lead.
+  const year = count > 0 ? yearFor(cert) : '';
+  const withYear = (lead, rest) => rest
+    ? [T('seo.domain.titleYearCount', { cert: lead, domain: rest, count: N(count), year }), T('seo.domain.titleYear', { cert: lead, domain: rest, year })]
+    : [T('seo.domain.titleYearBare', { domain: lead, year })];
+  const plainTiers = count > 0
     ? [titleWithCount, titleNoCount, T('seo.domain.titleCount', { cert: cert.code, domain: domain.name, count: N(count) }), codeNoCount, bareNoCount]
     : [titleNoCount, codeNoCount, bareNoCount];
+  const domainTiers = year
+    ? [...withYear(titleLead, titleRest), plainTiers[0], plainTiers[1], ...withYear(cert.code, domain.name), plainTiers[2], plainTiers[3], ...withYear(domain.name, ''), plainTiers[4]]
+    : plainTiers;
+  // baseTitle (no year) names the page in JSON-LD; fullTitle is the <title> and og/twitter title.
+  const baseTitle = domain.seoTitle
+    ? clipText(fillSeoTitle(domain.seoTitle, ''), 60)
+    : (plainTiers.find(s => s.length <= 60) || T('seo.domain.titleFallback', { domain: clipText(domain.name, 54).replace(/[,;:]+$/, '') }));
   const fullTitle = domain.seoTitle
-    ? clipText(domain.seoTitle, 60)
-    : (domainTiers.find(s => s.length <= 60) || T('seo.domain.titleFallback', { domain: clipText(domain.name, 54).replace(/[,;:]+$/, '') }));
+    ? clipText(fillSeoTitle(domain.seoTitle, year), 60)
+    : (domainTiers.find(s => s.length <= 60) || baseTitle);
+  const domainTitleYear = year && fullTitle !== baseTitle && fullTitle.includes(year) ? year : '';
   const weight = examWeight(cert, domain);
   const desc = count > 0
     ? clipText(squash(cert, T(weight ? 'seo.domain.desc' : 'seo.domain.descNoWeight', { code: cert.code, domain: domain.name, pct: P(weight), count: N(count) })), 155, certLang(cert))
@@ -1079,7 +1132,7 @@ async function buildDomainHtml(cert, domain, questions) {
       {
         '@type': 'Quiz',
         'provider': ORG,
-        'name': fullTitle,
+        'name': baseTitle,
         'description': desc,
         'url': url,
         'image': ogImage,
@@ -1155,7 +1208,7 @@ async function buildDomainHtml(cert, domain, questions) {
   }).join('\n      ');
 
   return `<!DOCTYPE html>
-<html lang="${htmlLangFor(cert)}">
+<html lang="${htmlLangFor(cert)}"${yearMark(domainTitleYear)}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1976,9 +2029,9 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
-function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '' }) {
+function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '', htmlLang = 'en', skipText = 'Skip to main content', navAria = 'Main navigation', headExtra = '' }) {
   return `<!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="${htmlLang}" data-coming-soon="1">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1996,7 +2049,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <meta property="og:image:height" content="630">
   <meta property="og:image:type"   content="image/png">${ogImageAlt ? `
   <meta property="og:image:alt"    content="${htmlEscape(ogImageAlt)}">` : ''}
-  <meta property="og:url"         content="${url}">
+  <meta property="og:url"         content="${url}">${headExtra}
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="${htmlEscape(title)}">
@@ -2029,8 +2082,8 @@ ${JSON.stringify(jsonLd, null, 2)}
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <a href="#main-content" class="skip-link">${skipText}</a>
+  <div id="nav" role="navigation" aria-label="${navAria}"></div>
   <main id="main-content">
     <section id="seo-static" class="container container-cs${containerClass ? ` ${containerClass}` : ''}">
     ${breadcrumbHtml}
@@ -2215,8 +2268,10 @@ function buildSitemap(comingSoon) {
   for (const g of guideList) urls.push({ loc: `${SITE}/guides/${g.slug}/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(`content/guides/${g.slug}.json`) });
   urls.push({ loc: `${SITE}/daily/`, priority: '0.7', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-daily.mjs') });
   urls.push({ loc: `${SITE}/teachers/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-teachers.mjs') });
+  urls.push({ loc: `${SITE}/subnetting/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-subnetting.mjs'), lastCommitDate('js/data/ports.js'), lastCommitDate('js/data/subnetting.js')].sort().pop() });
   urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
+  for (const a of ACRONYM_URLS) urls.push({ loc: a.loc, priority: '0.5', changefreq: 'monthly', lastmod: a.lastmod });
   for (const v of VERSUS_URLS) urls.push({ loc: v.loc, priority: '0.6', changefreq: 'monthly', lastmod: v.lastmod });
   for (const loc of ROADMAP_URLS) urls.push({ loc, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('data/roadmaps.json'), lastCommitDate('scripts/build-roadmaps.mjs')) });
   for (const cert of certifications) {
@@ -2448,7 +2503,7 @@ for (const cert of certifications) {
     writeClean(path.join(domDir, 'quiz', 'index.html'), buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', VS_DIR].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeClean(path.join(dir, 'mix', 'index.html'), buildMixQuizShellHtml(cert));
@@ -2495,6 +2550,8 @@ const perCertCountsLive = perCertCounts;
   const daily = buildDailyPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, perDomain: perDomainCounts });
   console.log(`  ✓ daily/ + js/data/dailyPool.js (${daily.pool} tests in the Daily Mix pool)`);
   buildTeachersPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, buildSpaShellHtml, writeClean });
+  buildSubnettingPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
+  console.log('  ✓ subnetting/ (subnetting, binary and ports drills)');
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');
   buildCollegePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon });
   console.log('  ✓ college/ (College section, coming soon)');
@@ -2504,13 +2561,16 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ js/data/scrambleTests.js (Word Scramble on ${scramble.tests} tests; too few terms: ${scramble.short.join(', ') || 'none'})`);
   BOOKING_URLS = buildBookingPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, lastCommitDate, firstPublishDate, bylineHtml, displayDate, datedSwitch: slug => DATED_SWITCH.get(slug) || '' });
   console.log(`  ✓ ${BOOKING_URLS.length} how-to-book pages`);
+  const acro = await buildAcronymPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, clipText, certifications, lastCommitDate, firstPublishDate, bylineHtml, scrambleShort: scramble.short });
+  ACRONYM_URLS = acro.urls;
+  console.log(`  ✓ ${ACRONYM_URLS.length} acronym pages (under ${ACRO_PAGE.MIN} acronyms, no page: ${acro.skipped.length})`);
   VERSUS_URLS = buildVersusPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon, lastCommitDate, firstPublishDate, bylineHtml, displayDate });
   console.log(`  ✓ vs/ (hub + ${VERSUS_URLS.length - 1} versus pages)`);
   const embed = await buildEmbedPages({ ROOT, SITE, htmlEscape, noDash, writeClean, certifications, loadDomainQuestions, consentBlock: buildConsentGtagBlock() });
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),
-    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', 'college', 'site-map', VS_DIR])};\n`);
+    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', 'subnetting', 'college', 'site-map', VS_DIR])};\n`);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(comingSoon));
 console.log(`  ✓ sitemap.xml`);

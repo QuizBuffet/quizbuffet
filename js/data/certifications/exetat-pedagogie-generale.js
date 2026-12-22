@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Pédagogie générale',
   seoName: 'EXETAT Pédagogie générale',
   seoTitle: "Items EXETAT pédagogie générale corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT pédagogie générale corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Pédagogie générale : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Pédagogie générale avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-PG',

@@ -7210,3 +7210,116 @@ html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, htm
 .cp .salary-panel { padding: clamp(18px, 2.4vw, 26px); }
 @media (max-width: 760px) { .cp .cert-related-card, .cp-cq-card, .cp .salary-panel, .cp-exam, .cp-prog { padding: 16px; } }
 
+
+/* Acronym pages (scripts/build-acronym-pages.mjs, js/pages/acronyms/*): the full list A to Z, a
+   filter box, a "Hide meanings" self-test and the acronym match game. Theme tokens only; #seo-static
+   weight where the static page's own ID rules would win. The filter and game are hidden only when
+   the page runs without JS (html.js is set in the head before paint, so nothing shifts). */
+html:not(.js) #seo-static .acro-tools, html:not(.js) #seo-static .acro-game { display: none; }
+#seo-static .acro-links { margin: 0.5rem 0 1rem 1.25rem; }
+#seo-static .acro-links li { margin: 0.6rem 0; }
+#seo-static .acro-links a { padding: 10px 0; }
+#seo-static .acro-game { margin: 0 0 16px; border: 1px solid var(--border-mid); border-radius: 12px; background: var(--bg); color: var(--text); }
+#seo-static .acro-game > summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; cursor: pointer; font-weight: 700; color: var(--text); }
+#seo-static .acro-game-note { margin: 0 16px 10px; font-size: 15px; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+#seo-static .acro-drill { padding: 0 16px 16px; }
+#seo-static .acro-drill .acr-hint { margin: 0 0 12px; min-height: 0; font-size: 15px; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+#seo-static .acro-drill .acr-hint strong, #seo-static .acro-drill .acr-result { color: var(--text); }
+#seo-static .acro-drill .acr-score-line { color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+#seo-static .acro-drill .acr-def { min-height: 48px; }
+@media (max-width: 559px) { #seo-static .acro-drill .acr-defs { grid-template-columns: 1fr; } }
+#seo-static .acro-tools { margin: 0 0 10px; }
+#seo-static .acro-tools label { display: block; margin: 0 0 4px; font-weight: 700; color: var(--text); }
+#seo-static .acro-tools-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#seo-static .acro-tools input { flex: 1 1 220px; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-mid); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
+#seo-static .acro-tools input::placeholder { color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); opacity: 1; }
+#seo-static .acro-tools button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--border-mid); border-radius: 10px; background: var(--subtle); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+#seo-static .acro-tools button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+#seo-static .acro-tools :disabled { cursor: default; }
+#seo-static .acro-count, #seo-static .acro-hint { margin: 6px 0 0; font-size: 15px; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+#seo-static .acro-jump { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0 4px; }
+#seo-static .acro-jump a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 6px; border: 1px solid var(--border-mid); border-radius: 8px; font-weight: 700; text-decoration: none; }
+#seo-static .acro-jump a:hover { background: var(--subtle); }
+[data-color="neon"] #seo-static .acro-jump a:hover { color: color-mix(in srgb, var(--link) 80%, var(--text)) !important; text-shadow: none; }
+#seo-static .acro-group { scroll-margin-top: 12px; }
+#seo-static .acro-group h2 { margin: 1.25rem 0 0.25rem; padding-bottom: 4px; border-bottom: 1px solid var(--border-mid); color: var(--text); }
+#seo-static .acro-group dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 20px; margin: 0.25rem 0; }
+#seo-static .acro-group dl > div { padding: 6px 0; border-radius: 6px; }
+#seo-static .acro-group dt { font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+#seo-static .acro-group dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+#seo-static .acro-masked dl > div { min-height: 44px; padding: 6px 8px; cursor: pointer; }
+#seo-static .acro-masked dl > div:hover, #seo-static .acro-masked dl > div:focus-visible { background: var(--subtle); }
+#seo-static .acro-masked dl > div:not(.acro-open) dd { color: transparent; text-shadow: 0 0 9px var(--text); user-select: none; }
+#seo-static .acro-none { font-weight: 700; color: var(--text); }
+.cert-acro-more, .cert-acro-link, .cert-terms-more { margin: 10px 0 0; font-weight: 700; }
+.cert-terms-more a { display: inline-block; padding: 10px 0; color: color-mix(in srgb, var(--link) 80%, var(--text)); }
+
+/* === Subnetting practice (/subnetting/, scripts/build-subnetting.mjs, js/pages/subnetting/*; prefix snt-) ===
+   Theme tokens only. Rules carry #seo-static weight (the page lives inside it). The drill box
+   keeps its height from the first paint (min-height per width) so drawing a question moves
+   nothing; a result opens below it only after a tap or key. */
+#seo-static .snt-app { min-height: 572px; margin: 8px 0 24px; }
+@media (min-width: 560px) { #seo-static .snt-app { min-height: 400px; } }
+@media (min-width: 760px) { #seo-static .snt-app { min-height: 336px; } }
+#seo-static .snt-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; border-bottom: 2px solid var(--text); }
+#seo-static .snt-tabs::-webkit-scrollbar { display: none; }
+#seo-static .snt-tab { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-mid); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--subtle); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+#seo-static .snt-tab[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+@media (max-width: 459px) { #seo-static .snt-tabs { gap: 4px; } #seo-static .snt-tab { padding: 0 8px; font-size: 14px; } }
+#seo-static .snt-panel { padding: 14px 16px 16px; border: 1px solid var(--border-mid); border-top: 0; border-radius: 0 0 12px 12px; background: var(--c-card, var(--bg)); }
+#seo-static .snt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 0 0 10px; }
+#seo-static .snt-score { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font-size: 15px; color: var(--text); }
+#seo-static .snt-modes { display: flex; align-items: center; gap: 6px; }
+#seo-static .snt-modes-label, #seo-static .snt-fmt, #seo-static .snt-keys { font-size: 14px; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
+#seo-static .snt-mode { min-height: 44px; padding: 0 14px; border: 1px solid var(--border-mid); border-radius: 999px; background: var(--bg); color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+#seo-static .snt-mode[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+#seo-static .snt-prompt { margin: 4px 0 12px; font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--text); overflow-wrap: anywhere; }
+#seo-static .snt-type { display: flex; flex-wrap: wrap; gap: 8px; }
+#seo-static .snt-in { flex: 1 1 200px; min-width: 0; min-height: 48px; padding: 0 12px; border: 2px solid var(--border-mid); border-radius: 10px; background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; }
+#seo-static .snt-in:focus { outline: 3px solid var(--text); outline-offset: 1px; }
+#seo-static .snt-check, #seo-static .snt-next { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer; }
+#seo-static .snt-fmt { margin: 8px 0 0; }
+#seo-static .snt-err { min-height: 1.5em; margin: 4px 0 0; font-weight: 700; color: var(--text); }
+#seo-static .snt-choices { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { #seo-static .snt-choices { grid-template-columns: 1fr 1fr; } }
+#seo-static .snt-choice { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 2px solid var(--border-mid); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
+#seo-static .snt-choice:hover { background: var(--subtle); }
+#seo-static .snt-choice[aria-disabled="true"] { cursor: default; }
+#seo-static .snt-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid var(--border-mid); border-radius: 50%; font-size: 13px; font-weight: 700; }
+#seo-static .snt-ctext { flex: 1; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#seo-static .snt-tag { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; }
+#seo-static .snt-is-right { border-width: 3px; border-color: color-mix(in srgb, #2e9b45 65%, var(--text)); }
+#seo-static .snt-is-wrong { border-style: dashed; border-color: color-mix(in srgb, #d0402e 65%, var(--text)); }
+#seo-static .snt-result { margin: 14px 0 0; padding: 12px 14px; border-left: 6px solid; border-radius: 8px; background: var(--subtle); color: var(--text); }
+#seo-static .snt-ok { border-left-color: color-mix(in srgb, #2e9b45 65%, var(--text)); }
+#seo-static .snt-no { border-left-color: color-mix(in srgb, #d0402e 65%, var(--text)); border-left-style: dashed; }
+#seo-static .snt-verdict { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 20px; font-weight: 800; color: var(--text); }
+#seo-static .snt-verdict:focus { outline: none; }
+#seo-static .snt-nw { white-space: nowrap; }
+#seo-static .snt-page > p, #seo-static .snt-page li, #seo-static .snt-page .cert-faq-item p { color: var(--text); }
+[data-color="neon"] #seo-static .snt-how { color: var(--text) !important; text-shadow: none; animation: none; }
+@media (max-width: 759px) { #seo-static .snt-app { margin-left: 18px; margin-right: 18px; } }
+#seo-static .snt-ico { flex: none; }
+#seo-static .snt-answer, #seo-static .snt-given { margin: 4px 0; color: var(--text); overflow-wrap: anywhere; }
+#seo-static .snt-answer strong { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+#seo-static .snt-how { margin: 12px 0 6px; font-size: 16px; color: var(--text); }
+#seo-static .snt-steps, #seo-static .snt-ex-steps { margin: 0 0 12px; padding-left: 1.4em; color: var(--text); }
+#seo-static .snt-steps li, #seo-static .snt-ex-steps li { margin: 4px 0; overflow-wrap: anywhere; }
+#seo-static .snt-keys { display: none; margin: 12px 0 0; }
+@media (hover: hover) and (pointer: fine) { #seo-static .snt-keys { display: block; } }
+#seo-static .snt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#seo-static .snt-table-wrap { overflow-x: auto; }
+#seo-static .snt-table { width: 100%; margin: 8px 0 16px; border-collapse: collapse; font-size: 15px; }
+#seo-static .snt-table caption { margin: 0 0 4px; font-weight: 700; text-align: left; color: var(--text); }
+#seo-static .snt-table th, #seo-static .snt-table td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border-mid); text-align: left; vertical-align: top; color: var(--text); }
+#seo-static .snt-table td { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+#seo-static .snt-table thead th { font-weight: 700; }
+#seo-static .snt-table tbody th { font-weight: 600; }
+.cert-subnet { margin: 12px 0 0; font-size: 15px; }
+.cert-subnet a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
+/* Sister-site line on a cert page (js/data/sisterLinks.js), same look as .cert-subnet */
+.cert-sister { margin: 12px 0 0; font-size: 15px; }
+.cert-sister a { color: var(--link); color: color-mix(in srgb, var(--link) 80%, var(--text)); }
+/* The shared breadcrumb is --text-muted (3.77:1 in terminal light); on acronym pages the current
+   step is mixed toward --text like the other small text here. */
+#seo-static.container-acro .cs-breadcrumb { color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }

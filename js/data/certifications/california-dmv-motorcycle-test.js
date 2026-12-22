@@ -5,7 +5,7 @@ export const cert = {
   country: 'US',
   name: 'California DMV Motorcycle Test',
   seoName: 'California DMV Motorcycle Test',
-  seoTitle: 'California DMV Motorcycle Test 2026: Free M1 Practice Test',
+  seoTitle: 'California DMV Motorcycle Test {year}: Free M1 Practice Test',
   seoH1: 'California DMV Motorcycle Test: Free Class M1 Written Test Practice',
   seoDescription: 'Free California DMV motorcycle written test practice for the Class M1 license, from the California Motorcycle Handbook. No account. Not affiliated with the DMV.',
   seoIntro: 'Free practice for the California DMV motorcycle knowledge test (Class M1 license), written from the current California Motorcycle Handbook. Questions are split into 9 handbook topics, from license classes and protective gear to lane position, the SEE strategy, dangerous surfaces, passengers, and alcohol, with an explanation for every answer. Instant feedback, no account.',

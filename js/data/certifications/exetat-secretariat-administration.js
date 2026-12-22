@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Secrétariat-Administration',
   seoName: 'EXETAT Secrétariat-Administration',
   seoTitle: "Items EXETAT secrétariat avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT secrétariat avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Secrétariat-Administration : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Secrétariat-Administration avec corrigés, selon le curriculum national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-SA',

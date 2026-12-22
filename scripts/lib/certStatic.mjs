@@ -122,9 +122,12 @@ export function certSamplesLd({ cert, samples, T, url, inLanguage }) {
 
 // Acronyms or concepts as a plain <dl>; a very long list sits in an open <details>.
 // keep(term) true: the term is an acronym or code, so Chrome Translate leaves it alone.
-export function certTermsHtml({ items, title, id, keep = () => false, T, N, esc }) {
-  const list = (items || []).filter(x => x && x.a && x.d);
-  if (!list.length) return '';
+// limit/moreHtml: show only the first `limit` entries and then `moreHtml` (a link to the full list,
+// the acronym page), so the cert page does not repeat a list that has a page of its own.
+export function certTermsHtml({ items, title, id, keep = () => false, T, N, esc, limit = 0, moreHtml = '' }) {
+  const all = (items || []).filter(x => x && x.a && x.d);
+  if (!all.length) return '';
+  const list = limit ? all.slice(0, limit) : all;
   const dl = `<dl class="seo-terms">
         ${list.map(x => `<div><dt${keep(x.a) ? ' translate="no"' : ''}>${esc(x.a)}</dt><dd>${esc(x.d)}</dd></div>`).join('\n        ')}
       </dl>`;
@@ -133,5 +136,6 @@ export function certTermsHtml({ items, title, id, keep = () => false, T, N, esc 
     ? `<details class="seo-terms-fold" open><summary>${T('seo.cert.termsAll', { count: N(list.length) })}</summary>
       ${dl}
       </details>`
-    : dl}`;
+    : dl}${moreHtml ? `
+      ${moreHtml}` : ''}`;
 }

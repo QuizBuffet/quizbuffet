@@ -21,7 +21,7 @@ export function renderHero(comingSoon, onSearch) {
     el.innerHTML = `
       <section class="hero">
         <div class="hero-inner">
-          <p class="hero-headline">Free practice tests for <span class="hero-em">professional certifications</span>.</p>
+          <p class="hero-headline">Free tests for <span class="hero-em">professional certifications</span> and more.</p>
           <p class="hero-sub">Domain-by-domain quizzes with instant feedback and detailed explanations. No account, no paywall.</p>
 
           <form class="hero-search" id="hero-search-form" role="search">

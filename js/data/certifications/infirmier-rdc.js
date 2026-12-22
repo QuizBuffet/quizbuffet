@@ -5,6 +5,8 @@ export const cert = {
   name: 'Jury national : Infirmier (diplôme A2)',
   seoName: 'Jury national infirmier A2 RDC',
   seoTitle: "Jury national infirmier A2 RDC : quiz gratuit avec corrigés",
+  seoTitleYear: "Jury national infirmier A2 RDC, session {year} : quiz corrigé",
+  titleYear: 'session',
   seoH1: "Jury national des infirmiers A2 en RDC : préparation, questions avec corrigés",
   seoDescription: "Préparation au jury national des infirmiers A2 (ITM et IEM) en RDC : questions d'entraînement avec corrigés. Gratuit, sur téléphone, sans inscription.",
   code: 'JN-INF',

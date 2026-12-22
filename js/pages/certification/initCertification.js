@@ -10,6 +10,7 @@ import { renderRelatedCerts } from './renderRelatedCerts.js';
 import { renderAcronymDrill, renderServiceDrill } from './renderAcronymDrill.js';
 import { renderCertSamples } from './renderCertSamples.js';
 import { renderTermsList } from './renderTermsList.js';
+import { acronymPageLink } from './acronymPageLink.js';
 import { renderStarredEntry } from '../../components/starred/renderStarredEntry.js';
 import { domainCount } from '../../loader/domainCount.js';
 import { getRouteParams } from '../../router/initRouter.js';
@@ -91,7 +92,7 @@ export async function init() {
     renderStarredEntry(cert);
     renderCertDomainList(cert);
     import(`../../data/acronyms/${cert.slug}.js`)
-      .then(m => { renderAcronymDrill(m.acronyms); renderTermsList('acronym-list', m.acronyms, 'cert.acronymListShow', true); })
+      .then(m => { renderAcronymDrill(m.acronyms); renderTermsList('acronym-list', m.acronyms, 'cert.acronymListShow', true, acronymPageLink(cert, m.acronyms)); })
       .catch(() => {});
     import(`../../data/services/${cert.slug}.js`)
       .then(m => { renderServiceDrill(m.services); renderTermsList('service-list', m.services, 'cert.termListShow', false); })

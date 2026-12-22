@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Latin-Philosophie',
   seoName: 'EXETAT Latin-Philosophie',
   seoTitle: "Items EXETAT latin-philosophie avec corrigés : quiz gratuit",
+  seoTitleYear: "Items EXETAT latin-philosophie avec corrigés : session {year}",
+  titleYear: 'session',
   seoH1: "EXETAT Latin-Philosophie (littéraire) : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Latin-Philosophie (littéraire, RDC) avec corrigés : latin, logique, morale. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-LP',

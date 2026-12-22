@@ -82,6 +82,13 @@ for (const cert of certifications) {
   pages.push({ url: `/${cert.slug}/how-to-book/`, filePath, kind: 'booking', certSlug: cert.slug, certName: cert.name, domainSlug: null, domainName: null });
 }
 
+// Acronym pages (scripts/build-acronym-pages.mjs), for the certs with enough acronyms to have one.
+for (const cert of certifications) {
+  const filePath = join(ROOT, cert.slug, 'acronyms', 'index.html');
+  if (!existsSync(filePath)) continue;
+  pages.push({ url: `/${cert.slug}/acronyms/`, filePath, kind: 'acronyms', certSlug: cert.slug, certName: cert.name, domainSlug: null, domainName: null });
+}
+
 // Versus pages (scripts/build-versus.mjs, data/versus.json): the /vs/ hub and every pair page.
 {
   const versus = JSON.parse(readFileSync(join(ROOT, 'data', 'versus.json'), 'utf8'));

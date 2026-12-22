@@ -5,6 +5,8 @@ export const cert = {
   name: "ENAFEP : Examen national de fin d'études primaires",
   seoName: 'ENAFEP RDC',
   seoTitle: "Questions ENAFEP (TENAFEP) avec réponses : quiz gratuit, RDC",
+  seoTitleYear: "Questions ENAFEP (TENAFEP) avec réponses : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "ENAFEP (ex-TENAFEP) : exercices et questions avec réponses pour la 6e primaire en RDC",
   seoDescription: "Exercices ENAFEP (ex-TENAFEP) avec corrigés pour la 6e primaire, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'ENAFEP',

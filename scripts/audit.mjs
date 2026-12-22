@@ -8,6 +8,7 @@ import { execSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { buildDate, resolveDated, listDated, latestSwitch, allStrings } from './lib/resolveDated.mjs';
 import { loadDatedScopes, bannedStrings, staleOutputs } from './lib/datedScopes.mjs';
+import { loadTitleYears, certPages, markOf, titleOf, yearOf } from './lib/titleYear.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -167,6 +168,36 @@ for (const cert of certifications) {
   }
 }
 
+// Acronym pages (scripts/build-acronym-pages.mjs): every live cert with enough acronyms has its page,
+// indexable, self-canonical, in the sitemap, no dash, with a DefinedTermSet of every acronym; its cert
+// page links it; a cert with too few has no page.
+{
+  const { acronymPageUrl } = await import(pathToFileURL(path.join(ROOT, 'js', 'utils', 'acronymPageUrl.js')).href);
+  const sitemap = LISTINGS.find(([n]) => n === 'sitemap.xml')[1];
+  for (const cert of certifications) {
+    const src = path.join(ROOT, 'js', 'data', 'acronyms', `${cert.slug}.js`);
+    const list = fs.existsSync(src) ? ((await import(pathToFileURL(src).href)).acronyms || []) : [];
+    const rel = `${cert.slug}/acronyms`;
+    const f = path.join(ROOT, rel, 'index.html');
+    const href = acronymPageUrl(cert.slug, list);
+    if (!href) { if (fs.existsSync(f)) failures.push(`${rel}/index.html: generated for a cert under the acronym minimum`); continue; }
+    if (!fs.existsSync(f)) { failures.push(`${rel}/index.html: not generated`); continue; }
+    const html = fs.readFileSync(f, 'utf8');
+    const url = `https://quizbuffet.com${href}`;
+    if (DASH_RE.test(html)) failures.push(`${rel}/index.html: contains an em-dash or en-dash`);
+    if (/name="robots" content="[^"]*noindex/.test(html)) failures.push(`${rel}/index.html: is noindex`);
+    if (metaOf(html, /rel="canonical" href="([^"]+)"/) !== url) failures.push(`${rel}/index.html: canonical is not self`);
+    if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`${rel}/index.html: missing from sitemap.xml`);
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    const set = (ld['@graph'] || []).find(n => n['@type'] === 'DefinedTermSet');
+    const n = list.filter(x => x && x.a && x.d).length;
+    if (!set || set.hasDefinedTerm.length !== n) failures.push(`${rel}/index.html: DefinedTermSet does not list all ${n} acronyms`);
+    if ((html.match(/<dt translate="no">/g) || []).length !== n) failures.push(`${rel}/index.html: the visible list does not show all ${n} acronyms`);
+    const certHtml = fs.readFileSync(path.join(ROOT, cert.slug, 'index.html'), 'utf8');
+    if (!certHtml.includes(`href="${href}"`)) failures.push(`${cert.slug}/index.html: no link to its acronym page`);
+  }
+}
+
 // Versus pages (data/versus.json, scripts/build-versus.mjs): hub and every pair generated, indexable,
 // self-canonical, in the sitemap, no dash; a pair page's FAQPage JSON-LD matches its visible FAQ; every
 // cert in a pair links its comparisons from its own page.
@@ -237,6 +268,35 @@ for (const cert of certifications) {
     const got = Object.fromEntries([...lit.matchAll(/(\w+):'(#[0-9a-f]+)'/gi)].map(([, k, v]) => [k, norm(v)]));
     for (const [k, v] of Object.entries(want)) if (got[k] !== norm(v)) failures.push(`${rel}: dark pre-paint colour for ${k} is ${got[k] || 'missing'}, css/style.css has ${v}`);
   }
+}
+
+// Year in titles (scripts/lib/titleYear.mjs): a title may show only the build year (or the session year), only on a page
+// marked data-title-year, and only while the cert's bank is current. A year that is part of the
+// test's own name or code (Civics 2025) is not a title year.
+{
+  const date = buildDate();
+  let marked = 0;
+  for (const [slug, { cert, year }] of await loadTitleYears(ROOT, date)) {
+    const want = yearOf(cert, date); // calendar year, or the school-year session year (titleYear: 'session')
+    const own = [cert.code, cert.name, cert.seoName, ...(cert.domains || []).map(d => d.name)].join(' ');
+    for (const rel of certPages(ROOT, slug)) {
+      const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+      const mark = markOf(html);
+      const title = titleOf(html);
+      if (mark) {
+        marked++;
+        if (mark !== want) failures.push(`${rel}: title year ${mark}, expected ${want} (run build:seo)`);
+        else if (!year) failures.push(`${rel}: title shows ${mark} but the ${slug} bank is not current (run build:seo)`);
+        if (!title.includes(mark)) failures.push(`${rel}: marked data-title-year="${mark}" but the title has no year`);
+      }
+      for (const y of title.match(/\b20\d\d\b/g) || []) {
+        if (own.includes(y)) continue;
+        if (mark && y === String(Number(mark) - 1) && title.includes(`${y}-${mark}`)) continue; // school year, {yearPrev}-{year}
+        if (y !== mark) failures.push(`${rel}: title shows the year ${y} by hand or from another build ("${title}"); write {year} in seoTitle`);
+      }
+    }
+  }
+  console.log(`Title year (build ${date}): ${marked} cert and domain pages carry it.`);
 }
 
 console.log(`Audited ${certifications.length} live certs, ${shellsAudited} noindex SPA route shells and ${embedsAudited} embed pages.\n`);

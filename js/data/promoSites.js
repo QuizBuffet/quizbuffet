@@ -5,4 +5,5 @@ export const PROMO_UTM = 'utm_source=quizbuffet&utm_medium=referral&utm_campaign
 export const promoSites = [
   { id: 'btwinus', name: 'Btwinus', host: 'btwinus.com', mark: 'B', url: 'https://btwinus.com/', langUrl: { fr: 'https://btwinus.com/fr/' } },
   { id: 'offlinepixels', name: 'OfflinePixels', host: 'offlinepixels.com', mark: 'O', url: 'https://offlinepixels.com/' },
+  { id: 'dotdecoded', name: 'DOTDecoded', host: 'dotdecoded.com', mark: 'D', url: 'https://dotdecoded.com/' },
 ];

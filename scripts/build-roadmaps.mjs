@@ -147,7 +147,8 @@ export function buildRoadmapPages({ ROOT, SITE, ORG, htmlEscape: esc, buildStati
     <section class="rm-intro">
       <p>${esc(t(`roadmap.path.${rp.slug}.intro`))}</p>
       <p class="rm-meta">${t('roadmap.pathCount', { count: rp.nodes.length })} · ${t('roadmap.pathLive', { count: live.length })}</p>${roadByPath.has(rp.slug) ? `
-      <p class="cr-see">${esc(t('career.seeRoad', { link: '\u0000' })).replace('\u0000', `<a href="/roadmap/careers/${roadByPath.get(rp.slug)}/">${esc(t('career.h1', { name: roadName(roadByPath.get(rp.slug)) }))}</a>`)} <span class="cr-beta">${esc(t('career.beta'))}</span></p>` : ''}
+      <p class="cr-see">${esc(t('career.seeRoad', { link: '\u0000' })).replace('\u0000', `<a href="/roadmap/careers/${roadByPath.get(rp.slug)}/">${esc(t('career.h1', { name: roadName(roadByPath.get(rp.slug)) }))}</a>`)} <span class="cr-beta">${esc(t('career.beta'))}</span></p>` : ''}${rp.slug === 'it-support-and-networking' ? `
+      <p class="cert-subnet">${t('snt.certLine')} <a href="/subnetting/">${t('snt.certLink')}</a></p>` : ''}
     </section>${chartHtml(rp, esc)}${stepsHtml(rp, esc)}
     <section class="rm-others">
       <h2>${t('roadmap.otherPaths')}</h2>

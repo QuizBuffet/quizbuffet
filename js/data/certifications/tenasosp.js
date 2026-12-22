@@ -5,6 +5,8 @@ export const cert = {
   name: "TENASOSP : Test national de sélection et d'orientation scolaire et professionnelle",
   seoName: 'TENASOSP RDC',
   seoTitle: "TENASOSP exercices corrigés : quiz gratuit 8e année, RDC",
+  seoTitleYear: "TENASOSP exercices corrigés : session {year}, 8e année, RDC",
+  titleYear: 'session',
   seoH1: "TENASOSP RDC : exercices corrigés et quiz gratuit pour la 8e année (2e secondaire)",
   seoDescription: "Exercices TENASOSP avec corrigés pour la 7e et 8e année (2e secondaire), selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'TENASOSP',

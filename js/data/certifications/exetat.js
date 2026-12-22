@@ -5,6 +5,8 @@ export const cert = {
   name: "EXETAT : Examen d'État",
   seoName: 'EXETAT RDC',
   seoTitle: "Items EXETAT avec corrigés : quiz gratuit, Examen d'État RDC",
+  seoTitleYear: "Items EXETAT avec corrigés : session {year}, Examen d'État RDC",
+  titleYear: 'session',
   seoH1: "EXETAT RDC : items d'entraînement avec corrigés pour l'Examen d'État, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT avec corrigés pour les humanités (secondaire), selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT',

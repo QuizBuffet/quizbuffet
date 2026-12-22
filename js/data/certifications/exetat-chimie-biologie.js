@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Chimie-Biologie',
   seoName: 'EXETAT Chimie-Biologie',
   seoTitle: "Items EXETAT biochimie avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT biochimie avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Chimie-Biologie (biochimie) : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT biochimie (Chimie-Biologie) avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-CB',

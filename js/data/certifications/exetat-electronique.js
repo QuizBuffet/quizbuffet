@@ -5,6 +5,8 @@ export const cert = {
   name: 'EXETAT : Électronique',
   seoName: 'EXETAT Électronique',
   seoTitle: "Items EXETAT électronique avec corrigés : quiz gratuit, RDC",
+  seoTitleYear: "Items EXETAT électronique avec corrigés : session {year}, RDC",
+  titleYear: 'session',
   seoH1: "EXETAT Électronique : items d'entraînement avec corrigés, quiz gratuit",
   seoDescription: "Items d'entraînement EXETAT Électronique avec corrigés, selon le programme national de la RDC. Gratuit, sur téléphone, sans inscription.",
   code: 'EXETAT-ELN',

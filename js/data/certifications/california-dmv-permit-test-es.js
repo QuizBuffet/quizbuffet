@@ -5,7 +5,7 @@ export const cert = {
   country: 'US',
   name: 'Examen del permiso del DMV de California (en español)',
   seoName: 'Examen del DMV de California en español',
-  seoTitle: 'Examen del DMV de California en español 2026: práctica gratis',
+  seoTitle: 'Examen del DMV de California en español {year}: práctica gratis',
   seoH1: 'Examen teórico del DMV de California en español: práctica gratis 2026 para el permiso de instrucción',
   seoDescription: 'Práctica gratis en español para el examen teórico del DMV de California, basada en el manual 2025, con explicaciones. Sin cuenta. No afiliado al DMV.',
   seoIntro: 'Práctica gratis en español para el examen teórico del permiso de instrucción del DMV de California (Clase C, automóvil), escrita a partir del “Manual del automovilista de California” vigente. Las preguntas están divididas en 9 temas del manual, desde las señales de tránsito y la preferencia de paso hasta el estacionamiento, los límites de velocidad y las leyes sobre manejar bajo los efectos (DUI), con una explicación para cada respuesta. Resultados al instante y sin necesidad de crear una cuenta.',

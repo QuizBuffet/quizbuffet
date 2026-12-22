@@ -10,6 +10,7 @@ import { starsSlideHtml } from './starsSlideHtml.js';
 import { toeflSlideHtml } from './toeflSlideHtml.js';
 import { roadSignsSlideHtml } from './roadSignsSlideHtml.js';
 import { secplusSlideHtml } from './secplusSlideHtml.js';
+import { codesSlideHtml } from './codesSlideHtml.js';
 import { countdownSlideHtml } from './countdownSlideHtml.js';
 import { revealDatedSlides } from './revealDatedSlides.js';
 
@@ -18,6 +19,7 @@ const LOOKS = {
   toefl: { cls: 'hb-tf', html: toeflSlideHtml },
   'road-signs': { cls: 'hb-rs', html: roadSignsSlideHtml },
   secplus: { cls: 'hb-sp', html: secplusSlideHtml },
+  codes: { cls: 'hb-rdo', html: codesSlideHtml },
   countdown: { cls: 'ny', html: countdownSlideHtml },
 };
 

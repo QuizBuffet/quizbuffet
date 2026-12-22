@@ -8,6 +8,15 @@ import { rankCerts } from '../js/utils/search/rankCerts.js';
 const all = [...certifications, ...EXTRA_EXAMS];
 const A = ['comptia-a-plus-core-1', 'comptia-a-plus-core-2'];
 const CASES = [
+  ['alabama real estate',['alabama-real-estate-license'],1],
+  ['arkansas real estate',['arkansas-real-estate-license'],1],
+  ['alaska real estate', ['alaska-real-estate-license'], 1],
+  ['arizona real estate', ['arizona-real-estate-license'], 1],
+  ['alaska insurance', ['alaska-insurance-license'], 1],
+  ['georgia insurance', ['georgia-insurance-license'], 1],
+  ['arizona notary', ['arizona-notary-exam'], 1],
+  ['einbuergerungstest', ['einbuergerungstest'], 1],
+  ['australian citizenship swahili', ['australian-citizenship-test-sw'], 3],
   ['ciudadania australiana',['australian-citizenship-test-es'],1],
   ['canadian citizenship',['canadian-citizenship-test'],1],
   ['discover canada',['canadian-citizenship-test'],1],

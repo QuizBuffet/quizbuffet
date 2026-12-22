@@ -5929,7 +5929,7 @@ html, body {
    Every slide is one link built from the same parts, in the same places: .hb-art (decoration,
    behind), .hb-kicker, .hb-title, .hb-sub, .hb-cta, .hb-note. Each keeps its own colours:
    .hb-usj (stars and stripes), .hb-tf (TOEFL), .hb-rs (US Road Signs, guide-sign green), .hb-sp (Security+
-   SY0-801, indigo with shields), .ny (New
+   SY0-801, indigo with shields), .hb-rdo (Codes and Radio, olive field radio), .ny (New
    Year countdown with lights and snow). Plain CSS and inline SVG; the only image requests are the
    road signs slide's two lazy sign drawings. Everything that moves animates transform or
    opacity only, and only on the slide that shows while the slot is on screen (see the pause
@@ -5957,7 +5957,8 @@ html, body {
   .hb-slide:hover .hb-cta { transform: translateY(-1px); }
   .hb-slide:hover .hb-arrow { transform: translateX(3px); }
 }
-/* Dots: one dark capsule at the foot, readable over any slide. Each dot is a 28 x 44 target. */
+/* Dots: one dark capsule at the foot, readable over any slide. Each dot is a 28 x 44 target
+   (24 x 44 under 400px, see the narrow phones rule below). */
 .hb-dots { position: absolute; left: 50%; bottom: 8px; z-index: 3; display: flex; height: 20px; padding: 0 4px; border-radius: 10px; background: rgba(9, 16, 48, 0.9); transform: translateX(-50%); }
 .hb-dot { position: relative; width: 28px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
 .hb-dot::after { content: ''; position: absolute; inset: -16px 0 -8px; }
@@ -6064,6 +6065,36 @@ html, body {
   .sp-new { animation: sp-lift 5s ease-in-out infinite; }
 }
 @keyframes sp-lift { 0%, 100% { transform: rotate(8deg); } 50% { transform: translateY(-4px) rotate(4deg); } }
+
+/* Slide: Codes and Radio (Military Radio Basics, Military Brevity Codes, Police Radio Codes), an olive
+   field-radio panel with a faint speaker grille, a lit frequency readout (left) and a voice waveform
+   (right), CSS only, decoration, kept clear of the text. The waveform moves only with no-preference
+   motion. */
+.hb-rdo { background: #1f2a1b radial-gradient(120% 95% at 50% 0%, #3f4f30 0%, #2c3a24 45%, #182113 100%); }
+.hb-slide > .rdo-art::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(214, 226, 182, 0.28); border-radius: 10px; background: radial-gradient(circle, rgba(0, 0, 0, 0.22) 0 1.4px, transparent 1.6px) 0 0 / 9px 9px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 55%, #000 100%); mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 55%, #000 100%); }
+.rdo-lcd { position: absolute; left: 38px; bottom: 10px; box-sizing: border-box; padding: 3px 5px; border: 2px solid #0e140b; border-radius: 4px; background: #121a0e; box-shadow: inset 0 0 8px rgba(242, 193, 78, 0.18); color: #f2c14e; font: 800 11px/1 Nunito, system-ui, sans-serif; letter-spacing: 0.04em; font-variant-numeric: tabular-nums lining-nums; }
+.rdo-wave { position: absolute; right: 38px; bottom: 10px; display: flex; align-items: center; gap: 3px; height: 26px; }
+.rdo-wave i { display: block; width: 4px; height: 100%; border-radius: 2px; background: #f2c14e; opacity: 0.85; transform: scaleY(0.4); }
+.rdo-wave i:nth-child(2) { transform: scaleY(0.75); }
+.rdo-wave i:nth-child(3) { transform: scaleY(1); }
+.rdo-wave i:nth-child(4) { transform: scaleY(0.55); }
+.rdo-wave i:nth-child(5) { transform: scaleY(0.85); }
+.rdo-wave i:nth-child(6) { transform: scaleY(0.45); }
+.rdo-wave i:nth-child(7) { transform: scaleY(0.25); }
+.rdo-kicker { color: #f2c14e; }
+.rdo-note { color: #eaefdc; }
+.rdo-cta { color: #233019; }
+@media (hover: hover) { .hb-rdo:hover .rdo-cta { background: #f2c14e; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rdo-wave i { animation: rdo-talk 1.1s ease-in-out infinite alternate; }
+  .rdo-wave i:nth-child(2) { animation-delay: -0.3s; animation-duration: 0.9s; }
+  .rdo-wave i:nth-child(3) { animation-delay: -0.7s; }
+  .rdo-wave i:nth-child(4) { animation-delay: -0.2s; animation-duration: 1.3s; }
+  .rdo-wave i:nth-child(5) { animation-delay: -0.5s; animation-duration: 0.8s; }
+  .rdo-wave i:nth-child(6) { animation-delay: -0.9s; }
+  .rdo-wave i:nth-child(7) { animation-delay: -0.4s; animation-duration: 1.2s; }
+}
+@keyframes rdo-talk { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
 
 /* Slide: New Year countdown (js/components/newYear/), in season Dec 1 to Jan 7 (js/data/homeSlides.js).
    Snow falls inside the slide (::before, ::after); a string of lights hangs along the top edge. */
@@ -6210,6 +6241,12 @@ html, body {
   .sp-title { max-width: 16em; }
   .sp-note { max-width: 30em; }
   .sp-cta { padding-left: 30px; padding-right: 30px; }
+  .rdo-lcd { left: 18px; bottom: 12px; padding: 6px 9px; font-size: 16px; letter-spacing: 0.08em; }
+  .rdo-wave { right: 18px; bottom: 12px; gap: 4px; height: 36px; }
+  .rdo-wave i { width: 5px; }
+  .rdo-title { max-width: 15em; }
+  .rdo-note { max-width: 30em; }
+  .rdo-cta { padding-left: 30px; padding-right: 30px; }
   .ny { padding-top: 40px; }
   .hb-slide > .ny-clock { gap: 10px; margin-top: 14px; }
   .ny-unit { width: 72px; }
@@ -6228,6 +6265,24 @@ html, body {
   .sp-art b { bottom: auto; top: 50%; width: 88px; height: 102px; margin-top: -51px; font-size: 25px; border-width: 3px; }
   .sp-old { left: 4%; }
   .sp-new { right: 4%; }
+}
+@media (min-width: 1040px) {
+  .rdo-lcd { left: 4%; bottom: auto; top: 50%; padding: 8px 12px; margin-top: -20px; font-size: 22px; }
+  .rdo-wave { right: 4%; bottom: auto; top: 50%; gap: 5px; height: 60px; margin-top: -30px; }
+  .rdo-wave i { width: 7px; border-radius: 4px; }
+}
+/* Narrow phones: six dots (with the New Year slide in season) make the capsule 176px wide, which
+   reached the corner art of the road signs, Security+ and radio slides under about 390px. Here the
+   dots step 24px (still a 24 x 44 target) and the corner art sits 16px in and at most about 50px
+   wide, so neither touches the capsule from 320px up (the side tabs end before 16px in). */
+@media (max-width: 399px) {
+  .hb-dot { width: 24px; }
+  .rs-art img { width: 40px; height: 40px; }
+  .rs-stop, .sp-old { left: 16px; }
+  .rs-warn, .sp-new { right: 16px; }
+  .rdo-lcd { left: 16px; padding: 2px 4px; font-size: 10px; letter-spacing: 0; }
+  .rdo-wave { right: 16px; gap: 2px; }
+  .rdo-wave i { width: 3px; }
 }
 /* Nothing animates on a slide that is not the one showing, or while the slot is off screen. */
 .hb.is-away .hb-slide *,

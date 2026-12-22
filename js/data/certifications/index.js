@@ -3689,6 +3689,420 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "alaska-real-estate-license",
+    "name": "Alaska Real Estate Salesperson Exam",
+    "code": "AREC",
+    "vendor": "Alaska Real Estate Commission / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Alaska state law practice for the real estate salesperson exam",
+    "domains": [
+      {
+        "slug": "property-characteristics",
+        "name": "Alaska Real Property Characteristics and Land Use",
+        "number": "1.0",
+        "weight": 8.96
+      },
+      {
+        "slug": "ownership-and-title",
+        "name": "Alaska Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 7.46
+      },
+      {
+        "slug": "value-and-appraisal",
+        "name": "Alaska Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 8.96
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Alaska Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 13.42
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Alaska Real Estate Practice",
+        "number": "5.0",
+        "weight": 8.46
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Alaska Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 7.46
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Alaska Financing and Settlement",
+        "number": "7.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Alaska Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "commission-powers",
+        "name": "Alaska Real Estate Commission Powers",
+        "number": "9.0",
+        "weight": 3.48
+      },
+      {
+        "slug": "licensing",
+        "name": "Alaska Real Estate Licensing",
+        "number": "10.0",
+        "weight": 3.48
+      },
+      {
+        "slug": "licensee-duties",
+        "name": "Alaska Licensee Duties and Disclosures",
+        "number": "11.0",
+        "weight": 8.96
+      },
+      {
+        "slug": "licensee-activities",
+        "name": "Alaska Rules for Licensee Activities",
+        "number": "12.0",
+        "weight": 8.46
+      },
+      {
+        "slug": "personal-services-agreements",
+        "name": "Alaska Personal Services Agreements",
+        "number": "13.0",
+        "weight": 3.98
+      },
+      {
+        "slug": "property-management",
+        "name": "Alaska Property Management and Landlord Tenant Law",
+        "number": "14.0",
+        "weight": 4.98
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Alaska real estate exam",
+      "AREC exam",
+      "Alaska real estate license exam"
+    ],
+    "group": "real-estate",
+    "pace": 107,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "alabama-real-estate-license",
+    "name": "Alabama Real Estate Salesperson Exam",
+    "code": "AREC",
+    "vendor": "Alabama Real Estate Commission / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Alabama license law practice for the AREC salesperson exam",
+    "domains": [
+      {
+        "slug": "real-property",
+        "name": "Alabama Real Property Characteristics, Legal Descriptions, and Property Use",
+        "number": "1.0",
+        "weight": 9
+      },
+      {
+        "slug": "ownership",
+        "name": "Alabama Forms of Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 7.5
+      },
+      {
+        "slug": "valuation",
+        "name": "Alabama Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 9
+      },
+      {
+        "slug": "contracts-agency",
+        "name": "Alabama Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 13
+      },
+      {
+        "slug": "practice",
+        "name": "Alabama Real Estate Practice",
+        "number": "5.0",
+        "weight": 8.5
+      },
+      {
+        "slug": "disclosures",
+        "name": "Alabama Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 7.5
+      },
+      {
+        "slug": "financing",
+        "name": "Alabama Financing and Settlement",
+        "number": "7.0",
+        "weight": 6
+      },
+      {
+        "slug": "math",
+        "name": "Alabama Real Estate Math",
+        "number": "8.0",
+        "weight": 6
+      },
+      {
+        "slug": "al-licensing",
+        "name": "Alabama License Law and Licensing Requirements",
+        "number": "9.0",
+        "weight": 8
+      },
+      {
+        "slug": "al-brokers",
+        "name": "Alabama Broker, Company, and Office Licensing",
+        "number": "10.0",
+        "weight": 4.5
+      },
+      {
+        "slug": "al-funds-discipline",
+        "name": "Alabama Recovery Fund, Discipline, Closing Statements, and Trust Funds",
+        "number": "11.0",
+        "weight": 6
+      },
+      {
+        "slug": "al-recad",
+        "name": "Alabama RECAD Agency and Disclosure",
+        "number": "12.0",
+        "weight": 3.5
+      },
+      {
+        "slug": "al-violations",
+        "name": "Alabama Violations and Prohibited Conduct",
+        "number": "13.0",
+        "weight": 11.5
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Alabama real estate exam",
+      "AREC exam",
+      "Alabama salesperson exam"
+    ],
+    "group": "real-estate",
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "arizona-real-estate-license",
+    "name": "Arizona Real Estate Salesperson Exam",
+    "code": "ADRE",
+    "vendor": "ADRE / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Arizona state practice for the ADRE salesperson exam",
+    "domains": [
+      {
+        "slug": "property-characteristics",
+        "name": "Arizona Real Property Characteristics, Legal Descriptions, and Property Use",
+        "number": "1.0",
+        "weight": 8.12
+      },
+      {
+        "slug": "ownership-and-title",
+        "name": "Arizona Forms of Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 6.6
+      },
+      {
+        "slug": "value-and-appraisal",
+        "name": "Arizona Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 8.12
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Arizona Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 11.68
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Arizona Real Estate Practice",
+        "number": "5.0",
+        "weight": 7.11
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Arizona Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 6.6
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Arizona Financing and Settlement",
+        "number": "7.0",
+        "weight": 5.08
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Arizona Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 5.08
+      },
+      {
+        "slug": "az-regulatory-framework",
+        "name": "Arizona Real Estate Regulatory Framework",
+        "number": "9.0",
+        "weight": 3.55
+      },
+      {
+        "slug": "az-consumer-protection",
+        "name": "Arizona Consumer Protection Laws",
+        "number": "10.0",
+        "weight": 3.55
+      },
+      {
+        "slug": "az-advertising",
+        "name": "Arizona Advertising Rules",
+        "number": "11.0",
+        "weight": 3.55
+      },
+      {
+        "slug": "az-agency",
+        "name": "Arizona Agency",
+        "number": "12.0",
+        "weight": 4.06
+      },
+      {
+        "slug": "az-licensee-duties",
+        "name": "Arizona Licensee Duties and Obligations",
+        "number": "13.0",
+        "weight": 4.06
+      },
+      {
+        "slug": "az-competencies",
+        "name": "Arizona Licensee Competencies and Duties",
+        "number": "14.0",
+        "weight": 4.06
+      },
+      {
+        "slug": "az-skill-and-care",
+        "name": "Arizona Reasonable Skill and Care",
+        "number": "15.0",
+        "weight": 4.06
+      },
+      {
+        "slug": "az-contracts",
+        "name": "Arizona Contracts",
+        "number": "16.0",
+        "weight": 5.59
+      },
+      {
+        "slug": "az-business-services",
+        "name": "Arizona Escrow, Title Insurance, and Lending",
+        "number": "17.0",
+        "weight": 3.55
+      },
+      {
+        "slug": "az-ownership-foreclosure",
+        "name": "Arizona Ownership, Encumbrances, and Foreclosure",
+        "number": "18.0",
+        "weight": 5.58
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Arizona real estate exam",
+      "AZ real estate license exam",
+      "ADRE exam"
+    ],
+    "group": "real-estate",
+    "pace": 96,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "arkansas-real-estate-license",
+    "name": "Arkansas Real Estate Salesperson Exam",
+    "code": "AREC",
+    "vendor": "AREC / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Arkansas state law practice for the AREC salesperson exam",
+    "domains": [
+      {
+        "slug": "real-property-and-land-use",
+        "name": "Arkansas Real Property Characteristics, Legal Descriptions, and Property Use",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "ownership-transfer-and-title",
+        "name": "Arkansas Forms of Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "property-value-and-appraisal",
+        "name": "Arkansas Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Arkansas Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 14.5
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Arkansas Real Estate Practice",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Arkansas Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 8
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Arkansas Financing and Settlement",
+        "number": "7.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Arkansas Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "ar-commission-and-licensing",
+        "name": "Arkansas Real Estate Commission, Licensing, and Other Statutory Requirements",
+        "number": "9.0",
+        "weight": 7.5
+      },
+      {
+        "slug": "ar-licensee-activities",
+        "name": "Arkansas Statutory Requirements Governing Licensee Activities",
+        "number": "10.0",
+        "weight": 12.5
+      },
+      {
+        "slug": "ar-agency-relationships",
+        "name": "Arkansas Agency Relationships and Disclosures",
+        "number": "11.0",
+        "weight": 7.5
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Arkansas real estate exam",
+      "AR real estate license exam",
+      "AREC exam"
+    ],
+    "group": "real-estate",
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "texas-insurance-license",
     "name": "Texas Life and Health Insurance Agent Exam",
     "code": "TX Life & Health",
@@ -3863,6 +4277,176 @@ export const certifications = [
     ],
     "group": "insurance-license",
     "pace": 60,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "alaska-insurance-license",
+    "name": "Alaska Life and Health Insurance Producer Exam",
+    "code": "AK Life & Health",
+    "vendor": "Alaska Division of Insurance / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Alaska Life Producer and Health Producer exams, general knowledge and Alaska law parts",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Alaska Life Policy Types",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Alaska Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Alaska Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Alaska Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Alaska Health Policy Types",
+        "number": "5.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Alaska Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Alaska Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Alaska Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "alaska-laws-all-lines",
+        "name": "Alaska Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 20
+      },
+      {
+        "slug": "alaska-laws-life",
+        "name": "Alaska Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 6.8
+      },
+      {
+        "slug": "alaska-laws-health",
+        "name": "Alaska Laws for Health and Disability Insurance",
+        "number": "11.0",
+        "weight": 6.8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Alaska insurance exam",
+      "Alaska life and health insurance license",
+      "Alaska insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 77,
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "georgia-insurance-license",
+    "name": "Georgia Life, Accident and Sickness Insurance Agent Exam",
+    "code": "GA Life & Health",
+    "vendor": "Georgia Insurance Department / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Georgia Life, Accident and Sickness Agent combination exam, general and Georgia law sections",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Georgia Life Insurance Policy Types",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Georgia Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Georgia Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 9.6
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Georgia Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 6.4
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Georgia Accident and Sickness Policy Types",
+        "number": "5.0",
+        "weight": 12.8
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Georgia Accident and Sickness Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 12
+      },
+      {
+        "slug": "social-insurance",
+        "name": "Georgia Social Insurance: Medicare, Medicaid and Social Security",
+        "number": "7.0",
+        "weight": 4.8
+      },
+      {
+        "slug": "health-other-concepts",
+        "name": "Georgia Accident and Sickness Other Insurance Concepts",
+        "number": "8.0",
+        "weight": 4
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Georgia Accident and Sickness Field Underwriting",
+        "number": "9.0",
+        "weight": 6.4
+      },
+      {
+        "slug": "georgia-laws-rules",
+        "name": "Georgia Insurance Laws, Rules and Regulations for Life and Health",
+        "number": "10.0",
+        "weight": 15.2
+      },
+      {
+        "slug": "georgia-life-health-only-rules",
+        "name": "Georgia Rules for Life Only and Accident and Sickness Only",
+        "number": "11.0",
+        "weight": 4.8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Georgia insurance exam",
+      "Georgia life and health insurance license",
+      "12-GA-05"
+    ],
+    "group": "insurance-license",
+    "pace": 67,
     "bankDate": "2026-12-22"
   },
   {
@@ -6814,6 +7398,67 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "arizona-notary-exam",
+    "name": "Arizona Notary Public Practice Test",
+    "code": "AZ Notary",
+    "vendor": "Arizona Secretary of State",
+    "category": "Law",
+    "tagline": "Practice for the Arizona Secretary of State notary exam with questions built from the official reference manual",
+    "domains": [
+      {
+        "slug": "application",
+        "name": "Arizona Notary Qualifications, Application, and Bond",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "commission",
+        "name": "Arizona Notary Commission, Seal, and Changes",
+        "number": "2.0",
+        "weight": 14
+      },
+      {
+        "slug": "misconduct",
+        "name": "Arizona Notary Misconduct, Prohibited Acts, and Penalties",
+        "number": "3.0",
+        "weight": 14
+      },
+      {
+        "slug": "identity",
+        "name": "Arizona Signer Identification and Personal Appearance",
+        "number": "4.0",
+        "weight": 14
+      },
+      {
+        "slug": "journal",
+        "name": "Arizona Notary Journals, Public Records, and Fees",
+        "number": "5.0",
+        "weight": 14
+      },
+      {
+        "slug": "acts",
+        "name": "Arizona Notarial Acts and Certificates",
+        "number": "6.0",
+        "weight": 16
+      },
+      {
+        "slug": "electronic",
+        "name": "Arizona Electronic and Remote Online Notarization",
+        "number": "7.0",
+        "weight": 16
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Arizona notary exam",
+      "AZ notary test",
+      "Arizona notary test"
+    ],
+    "group": "notary",
+    "pace": 80,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "mpre",
     "name": "Multistate Professional Responsibility Examination (MPRE)",
     "code": "MPRE",
@@ -8168,6 +8813,47 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "australian-citizenship-test-sw",
+    "name": "Mtihani wa Uraia wa Australia (kwa Kiswahili)",
+    "code": "Our Common Bond SW",
+    "vendor": "Department of Home Affairs",
+    "category": "Citizenship",
+    "tagline": "Jifunze kwa Kiswahili yaliyomo katika Our Common Bond; mtihani halisi ni kwa Kiingereza, kwa hiyo jizoeze pia kwa Kiingereza",
+    "domains": [
+      {
+        "slug": "australia-na-watu-wake",
+        "name": "Australia na watu wake",
+        "weight": 25
+      },
+      {
+        "slug": "imani-za-demokrasia-haki-na-uhuru",
+        "name": "Imani za demokrasia, haki na uhuru wa Australia",
+        "weight": 24
+      },
+      {
+        "slug": "serikali-na-sheria-nchini-australia",
+        "name": "Serikali na sheria nchini Australia",
+        "weight": 28
+      },
+      {
+        "slug": "maadili-ya-australia",
+        "name": "Maadili ya Australia",
+        "weight": 23
+      }
+    ],
+    "lang": "sw",
+    "country": "AU",
+    "bankWeights": true,
+    "aliases": [
+      "mtihani wa uraia Australia",
+      "Our Common Bond Kiswahili",
+      "Australian citizenship test Swahili"
+    ],
+    "group": "australian-citizenship",
+    "pace": 135,
+    "bankDate": "2026-12-22"
+  },
+  {
     "slug": "canadian-citizenship-test",
     "name": "Canadian Citizenship Test (Discover Canada)",
     "code": "Discover Canada",
@@ -8286,6 +8972,123 @@ export const certifications = [
       "QCM naturalisation",
       "civic exam France"
     ],
+    "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "einbuergerungstest",
+    "name": "Einbürgerungstest und Leben in Deutschland",
+    "code": "LiD",
+    "vendor": "BAMF",
+    "category": "Citizenship",
+    "tagline": "Üben Sie für den Einbürgerungstest und den Test „Leben in Deutschland“: alle Themen des BAMF-Fragenkatalogs und Fragen zu Ihrem Bundesland",
+    "domains": [
+      {
+        "slug": "leben-in-der-demokratie",
+        "name": "Leben in der Demokratie",
+        "weight": 30.3
+      },
+      {
+        "slug": "geschichte-und-verantwortung",
+        "name": "Geschichte und Verantwortung",
+        "weight": 16.2
+      },
+      {
+        "slug": "mensch-und-gesellschaft",
+        "name": "Mensch und Gesellschaft",
+        "weight": 18.5
+      },
+      {
+        "slug": "baden-wuerttemberg",
+        "name": "Baden-Württemberg",
+        "weight": 2.2
+      },
+      {
+        "slug": "bayern",
+        "name": "Bayern",
+        "weight": 2.2
+      },
+      {
+        "slug": "berlin",
+        "name": "Berlin",
+        "weight": 2.2
+      },
+      {
+        "slug": "brandenburg",
+        "name": "Brandenburg",
+        "weight": 2.2
+      },
+      {
+        "slug": "bremen",
+        "name": "Bremen",
+        "weight": 2.2
+      },
+      {
+        "slug": "hamburg",
+        "name": "Hamburg",
+        "weight": 2.2
+      },
+      {
+        "slug": "hessen",
+        "name": "Hessen",
+        "weight": 2.2
+      },
+      {
+        "slug": "mecklenburg-vorpommern",
+        "name": "Mecklenburg-Vorpommern",
+        "weight": 2.2
+      },
+      {
+        "slug": "niedersachsen",
+        "name": "Niedersachsen",
+        "weight": 2.2
+      },
+      {
+        "slug": "nordrhein-westfalen",
+        "name": "Nordrhein-Westfalen",
+        "weight": 2.2
+      },
+      {
+        "slug": "rheinland-pfalz",
+        "name": "Rheinland-Pfalz",
+        "weight": 2.2
+      },
+      {
+        "slug": "saarland",
+        "name": "Saarland",
+        "weight": 2.2
+      },
+      {
+        "slug": "sachsen",
+        "name": "Sachsen",
+        "weight": 2.2
+      },
+      {
+        "slug": "sachsen-anhalt",
+        "name": "Sachsen-Anhalt",
+        "weight": 2.2
+      },
+      {
+        "slug": "schleswig-holstein",
+        "name": "Schleswig-Holstein",
+        "weight": 2.2
+      },
+      {
+        "slug": "thueringen",
+        "name": "Thüringen",
+        "weight": 2.2
+      }
+    ],
+    "lang": "de",
+    "country": "DE",
+    "bankWeights": true,
+    "aliases": [
+      "Einbürgerungstest",
+      "Leben in Deutschland Test",
+      "LiD Test",
+      "German citizenship test",
+      "Orientierungskurs Test"
+    ],
+    "pace": 109,
     "bankDate": "2026-12-22"
   },
   {

@@ -302,13 +302,17 @@ for (const cert of certifications) {
   console.log(`Title year (build ${date}): ${marked} cert and domain pages carry it.`);
 }
 
-// Home banner slides that quote a bank's numbers (js/data/homeSlides.js: questions, signs) must
-// match the bank: questions = the test's count in data/counts.json, signs = distinct `sign` ids.
+// Home banner slides that quote a bank's numbers (js/data/homeSlides.js: questions, signs, tests) must
+// match the bank: questions = the test's count in data/counts.json, signs = distinct `sign` ids,
+// tests = { slug: count } for slides that name several tests (each against data/counts.json).
 {
   const { HOME_SLIDES } = await import(pathToFileURL(path.join(ROOT, 'js', 'data', 'homeSlides.js')).href);
   let perCert = {};
   try { perCert = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'counts.json'), 'utf8')).perCert || {}; } catch {}
   for (const s of HOME_SLIDES) {
+    for (const [slug, n] of Object.entries(s.tests || {})) {
+      if (n !== perCert[slug]) failures.push(`js/data/homeSlides.js: ${s.look} says ${n} questions for ${slug}, data/counts.json has ${perCert[slug]}`);
+    }
     if (s.questions == null && s.signs == null) continue;
     const slug = String(s.href || '').split('/').filter(Boolean)[0];
     const dir = path.join(ROOT, 'data', 'certifications', slug);

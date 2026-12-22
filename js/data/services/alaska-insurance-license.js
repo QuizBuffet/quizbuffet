@@ -1,0 +1,50 @@
+// Alaska Life Producer and Health Producer exams: in-scope concepts from the March 3, 2025 content outlines
+// (Life and Accident and Health general knowledge, plus the Alaska state law sections).
+export const services = [
+  // Life policies and annuities
+  { a: 'Ordinary whole life', d: 'Permanent life insurance with level premiums for life, a guaranteed death benefit, and guaranteed cash value' },
+  { a: 'Limited-pay life', d: 'Whole life whose premiums end after a set number of years or at a set age while coverage lasts for life' },
+  { a: 'Universal life', d: 'Flexible-premium permanent life insurance with an adjustable death benefit and a cash value that earns a credited rate' },
+  { a: 'Variable universal life', d: 'Universal life whose cash value is invested in separate account subaccounts chosen by the owner' },
+  { a: 'Decreasing term', d: 'Term insurance whose death benefit falls over the term, often matched to a loan balance' },
+  { a: 'Convertible term', d: 'Term insurance that can be exchanged for permanent coverage without evidence of insurability' },
+  { a: 'Deferred annuity', d: 'An annuity whose income payments start at a later date, after an accumulation period' },
+  { a: 'Survivorship life', d: 'One policy on two lives that pays at the second death' },
+  // Provisions and riders
+  { a: 'Waiver of premium', d: 'Rider that keeps the policy in force without premium payments while the insured is totally disabled' },
+  { a: 'Guaranteed insurability', d: 'Rider that lets the insured buy more coverage at set dates without proof of insurability' },
+  { a: 'Free look', d: 'A period after delivery during which the owner may return the policy for a refund of premium' },
+  { a: 'Grace period', d: 'Time after a premium due date during which coverage stays in force' },
+  { a: 'Incontestability', d: 'After a set period the insurer may not contest the policy for misstatements in the application' },
+  { a: 'Nonforfeiture options', d: 'Cash surrender, reduced paid-up, or extended term choices that protect a lapsing owner\'s cash value' },
+  { a: 'Settlement options', d: 'Ways a death benefit can be paid, such as lump sum, interest only, fixed period, fixed amount, or life income' },
+  { a: 'Common disaster', d: 'Provision that treats the beneficiary as dying first when insured and beneficiary die together' },
+  { a: 'Irrevocable beneficiary', d: 'A beneficiary who cannot be changed or removed without that beneficiary\'s consent' },
+  // Underwriting and contract law
+  { a: 'Insurable interest', d: 'A real financial or emotional stake in the continued life of the insured, required when a policy is issued' },
+  { a: 'Representation', d: 'A statement believed true to the best of the applicant\'s knowledge; only a material misrepresentation can void coverage' },
+  { a: 'Conditional receipt', d: 'Receipt for the initial premium that starts coverage if the applicant proves insurable as applied for' },
+  { a: 'Aleatory contract', d: 'A contract in which the values exchanged may be unequal and depend on an uncertain event' },
+  { a: 'Contract of adhesion', d: 'A contract written by one party and accepted as is, so ambiguities are read against the insurer' },
+  { a: 'Replacement', d: 'Buying a new policy or annuity while ending or reducing an existing one, with required notices and comparison' },
+  { a: 'Key person insurance', d: 'Life or disability coverage a business buys on an employee whose loss would harm it financially' },
+  { a: 'Buy-sell agreement', d: 'Contract, often funded by life insurance, for owners to buy a deceased or disabled owner\'s business interest' },
+  // Health
+  { a: 'Elimination period', d: 'The waiting time after a disability starts before disability income benefits begin' },
+  { a: 'Coinsurance', d: 'The percentage split of covered costs between insurer and insured after the deductible' },
+  { a: 'Guaranteed renewable', d: 'The insurer must renew the policy but may change premiums for a whole class' },
+  { a: 'Noncancelable', d: 'The insurer must renew the policy and may not raise the premium, usually to a stated age' },
+  { a: 'Residual disability', d: 'Partial benefit paid in proportion to the income lost when a person returns to work at reduced earnings' },
+  { a: 'Medicare supplement', d: 'Standardized private policy that fills gaps in Original Medicare, such as deductibles and coinsurance' },
+  { a: 'Subrogation', d: 'The insurer\'s right, after paying a claim, to recover from the party who caused the loss' },
+  // Alaska law
+  { a: 'Director of Insurance', d: 'Head of the Alaska Division of Insurance, who enforces Title 21 and adopts regulations' },
+  { a: 'Certificate of authority', d: 'The director\'s authorization that an insurer must hold to transact insurance in Alaska' },
+  { a: 'Foreign insurer', d: 'An insurer formed under the laws of another state' },
+  { a: 'Alien insurer', d: 'An insurer formed under the laws of a country other than the United States' },
+  { a: 'Compliance officer', d: 'An individual licensee a firm designates to be responsible for its compliance with Alaska insurance law' },
+  { a: 'Controlled business', d: 'Insurance on the licensee, family, employer, or employees; a license used principally for it may be refused' },
+  { a: 'Rebating', d: 'Giving the buyer anything of value not stated in the policy as an inducement to buy, prohibited by AS 21.36' },
+  { a: 'Twisting', d: 'A misrepresentation or incomplete comparison used to induce someone to drop or replace a policy' },
+  { a: 'Fiduciary money', d: 'Premiums and return premiums a licensee holds in trust for insurers or insureds and must not divert' },
+];

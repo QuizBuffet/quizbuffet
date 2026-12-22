@@ -37,6 +37,10 @@ export default {
   'home.banner.secplus.title': 'Security+ {code} practice test',
   'home.banner.secplus.note': '{questions} questions across all five domains, AI threats included, every answer explained.',
   'home.banner.secplus.cta': 'Practice SY0-801',
+  'home.banner.codes.kicker': 'New category: Codes and Radio',
+  'home.banner.codes.title': 'Learn to talk on the radio',
+  'home.banner.codes.note': 'Military Radio Basics ({radio} questions), Military Brevity Codes ({brevity}) and Police Radio Codes ({police}).',
+  'home.banner.codes.cta': 'Start with radio basics',
   // Stars-and-stripes slide of the home banner (U.S. Citizenship Test)
   'home.featuredTest.title': 'U.S. Citizenship Test',
   'home.featuredTest.sub': 'Practice the 2025 civics test: all 128 official questions, 300 practice questions, free',

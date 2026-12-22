@@ -1,5 +1,5 @@
 // Entry point of the embed widget page (/embed/<slug>/, built by scripts/build-embed.mjs). Standalone:
-// it never loads the SPA. Reads ?n= (5 or 10) and ?lang= (en, es, fr), fetches the test's small
+// it never loads the SPA. Reads ?n= (5 or 10) and ?lang= (en, es, fr, de, sw, any js/i18n language), fetches the test's small
 // question pool (/data/embed/<slug>.json) and plays a short quiz. See "Embed widget" in CLAUDE.md.
 import { EMBED_STRINGS } from '../data/embedStrings.js';
 import { embedParams } from './embedParams.js';

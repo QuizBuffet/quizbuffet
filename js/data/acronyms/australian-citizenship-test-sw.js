@@ -1,0 +1,16 @@
+export const acronyms = [
+  { a: 'OCB', d: 'Australian Citizenship: Our Common Bond (Uraia wa Australia: Mapatano yetu ya Pamoja), kijitabu rasmi ambacho maswali yote ya mtihani yanatokana na sehemu yake inayoweza kujaribiwa' },
+  { a: 'ACT', d: 'Australian Capital Territory (Wilaya ya Mji Mkuu wa Australia), wilaya ya bara iliyo kati ya Sydney na Melbourne; mji mkuu wake ni Canberra' },
+  { a: 'NSW', d: 'New South Wales, koloni la kwanza kuanzishwa na Waingereza; mji mkuu wake ni Sydney' },
+  { a: 'NT', d: 'Northern Territory (Wilaya ya Kaskazini), wilaya ya bara; mji mkuu wake ni Darwin' },
+  { a: 'Qld', d: 'Queensland, jimbo la pili kwa ukubwa; mji mkuu wake ni Brisbane' },
+  { a: 'SA', d: 'South Australia (Australia Kusini); mji mkuu wake ni Adelaide' },
+  { a: 'Tas.', d: 'Tasmania, jimbo dogo kuliko yote, lililotenganishwa na bara kwa Bass Strait; mji mkuu wake ni Hobart' },
+  { a: 'Vic.', d: 'Victoria, jimbo dogo kuliko yote ya bara; mji mkuu wake ni Melbourne' },
+  { a: 'WA', d: 'Western Australia (Australia Magharibi), jimbo kubwa kuliko yote; mji mkuu wake ni Perth' },
+  { a: 'AEC', d: 'Australian Electoral Commission (Tume ya Uchaguzi ya Australia), chombo huru kinachoendesha uchaguzi wa shirikisho na kura ya maoni na kutunza orodha ya uchaguzi' },
+  { a: 'AFP', d: 'Australian Federal Police (Polisi wa Shirikisho wa Australia), polisi wa kitaifa wanaochunguza uhalifu dhidi ya sheria za shirikisho na kufanya kazi ya jumla ya polisi katika ACT' },
+  { a: 'ATO', d: 'Australian Taxation Office (Ofisi ya Ushuru ya Australia), wakala unaokusanya ushuru na kusimamia mfumo wa ushuru' },
+  { a: 'MP', d: 'Member of Parliament (Mbunge), mwakilishi aliyechaguliwa na watu katika bunge la Australia au la jimbo' },
+  { a: 'ANZAC', d: 'Australian and New Zealand Army Corps, askari wa Australia na New Zealand waliotua Gallipoli tarehe 25 Aprili 1915; Siku ya Anzac imepewa jina lao' },
+];

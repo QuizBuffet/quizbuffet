@@ -1,6 +1,6 @@
 // Embed widget, called from build-seo.mjs with its helpers (see "Embed widget" in CLAUDE.md):
 //   embed/<slug>/index.html   noindex page another site puts in an iframe: a short quiz from that
-//                             test (5 or 10 questions, ?n=), UI language ?lang= (en, es, fr).
+//                             test (5 or 10 questions, ?n=), UI language ?lang= (en, es, fr, de, sw, any js/i18n language).
 //                             Canonical to the cert page, never listed in sitemap/feed/llms.
 //                             Loads only js/embed/initEmbed.js (not the SPA) and gtag.
 //   data/embed/<slug>.json    the question pool that page draws from: up to EMBED_POOL short

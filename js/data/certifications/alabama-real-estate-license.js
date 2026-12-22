@@ -1,0 +1,83 @@
+// Sources (read and checked 2026-12-22):
+// Pearson VUE, Alabama Real Estate Candidate Handbook #093300 (August 2024, fee updates effective August 1, 2025, rev02/2026):
+//   Quick Reference and Overview (pre-register with AREC, authorization good 6 months from education completion, unlimited attempts,
+//   passing result good 90 days, reserve at least 24 hours ahead, no walk-ins, fees by credit or debit card only),
+//   p.3 eligibility (U.S. citizen or lawful permanent resident, 19, bona fide residency in any state, high school or GED,
+//   felony or moral turpitude conviction review, no rejection or revocation in the past two years, 60-clock-hour course with a grade of 70,
+//   six months to pass after the course), p.5 change or cancel at least 48 hours ahead,
+//   p.8 Salesperson Exam $73, general 80 items in 2.5 hours plus state 40 items in 1 hour, 3.5 hours total, 10-15 pretest items,
+//   pass with a scaled score of 70, fail one part and you retake the entire exam, after six months retake the prelicense course.
+// Pearson VUE, Alabama Real Estate Content Outlines #093301 (02/2026): national salesperson outline effective April 1, 2025
+//   (80 scored items); Alabama state outline effective February 1, 2026 (40 scored items for salespersons).
+// Alabama Real Estate Commission, License Law (Code of Ala. 1975, Title 34 Chapter 27) and Rules 790-X-1 to 790-X-3,
+//   https://arec.alabama.gov/pages/laws/LawList.aspx (34-27-33: 90 days after passing to secure a qualifying broker, temporary license,
+//   30-hour post-license course; 34-27-35: 15 CE hours each license period, renewal by August 31, licenses expire September 30;
+//   Rule 790-X-1-.11: 3 hours of Risk Management in the 15).
+// https://arec.alabama.gov/pages/consumer/tools/becomerep.aspx (salesperson requirements, post-license within the first 12 months).
+// Domain weights are this bank's share of questions, proportional to the outline item counts (national 80, state 40).
+export const cert = {
+  slug: 'alabama-real-estate-license',
+  name: 'Alabama Real Estate Salesperson Exam',
+  seoName: 'Alabama Real Estate',
+  code: 'AREC',
+  group: 'real-estate',
+  lang: 'en',
+  country: 'US',
+  vendor: 'Alabama Real Estate Commission / Pearson VUE',
+  category: 'Real Estate',
+  aliases: ['Alabama real estate exam', 'AREC exam', 'Alabama salesperson exam'],
+  tagline: 'National and Alabama license law practice for the AREC salesperson exam',
+  about: 'The Alabama real estate salesperson exam is given by Pearson VUE for the Alabama Real Estate Commission (AREC). It has a general portion of 80 scored items on real property, ownership and title, value and appraisal, contracts and agency, real estate practice, disclosures and environmental issues, financing and settlement, and math, and an Alabama portion of 40 scored items on license law, licensing and license status, brokers and companies, the Recovery Fund, discipline, estimated closing statements, trust funds, RECAD (the Real Estate Consumer\'s Agency and Disclosure Act), and the violations that lead to discipline. You get 3.5 hours for both portions. Before you can test you complete a 60-clock-hour prelicense course and pre-register with AREC, which sends your authorization to Pearson VUE. QuizBuffet questions follow the current Pearson VUE content outlines and the Alabama License Law (Code of Alabama Title 34, Chapter 27) and Commission rules. QuizBuffet is independent and is not affiliated with the Alabama Real Estate Commission or Pearson VUE.',
+  details: 'General portion 80 scored items in 2.5 hours · Alabama portion 40 scored items in 1 hour · Scaled passing score of 70 · $73 exam fee · 60-hour prelicense course · Pearson VUE test centers',
+  exam: {
+    questions: '120 scored items (80 general and 40 Alabama) plus 10 to 15 unscored pretest items',
+    minutes: 210,
+    passing: 'A scaled score of 70 or higher; you receive one overall result for both portions',
+    cost: '$73 exam fee, paid to Pearson VUE by credit or debit card when you reserve',
+    delivery: 'Pearson VUE test centers, including select centers on military installations; reserve online or by phone at least 24 hours ahead, no walk-ins',
+    validity: 'A passing result is good for 90 days, the time you have to secure a qualifying broker and apply to AREC',
+    prerequisites: 'Age 19, high school diploma or GED, an approved 60-clock-hour prelicense course passed with a grade of 70, and pre-registration with AREC',
+    retake: 'Unlimited attempts during the six-month authorization; failing either part means retaking the entire exam; after six months you must retake the prelicense course',
+    source: 'https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093300.pdf',
+  },
+  officialSources: [
+    { label: 'Pearson VUE: Alabama Real Estate Candidate Handbook (PDF)', url: 'https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093300.pdf' },
+    { label: 'Pearson VUE: Alabama Real Estate Content Outlines (PDF)', url: 'https://www.pearsonvue.com/content/dam/VUE/vue/en/documents/publications/093301.pdf' },
+    { label: 'Pearson VUE: Alabama Real Estate exams', url: 'https://www.pearsonvue.com/us/en/al/realestate.html' },
+    { label: 'AREC: How to Become a Licensed Real Estate Professional', url: 'https://arec.alabama.gov/pages/consumer/tools/becomerep.aspx' },
+    { label: 'AREC: License Law and Rules', url: 'https://arec.alabama.gov/pages/laws/LawList.aspx' },
+  ],
+  faq: [
+    { q: 'How many questions are on the Alabama real estate salesperson exam?',
+      a: 'The exam has 120 scored items: 80 on the general (national) portion and 40 on the Alabama state portion. It also has 10 to 15 unscored pretest items that look like the others, so answer every question.' },
+    { q: 'What score do you need to pass the Alabama real estate exam?',
+      a: 'You need a scaled score of 70 or higher. The scaled score is not the number or percentage you got right. Candidates who pass see only "pass"; candidates who fail get a numeric score with diagnostic information.' },
+    { q: 'How long is the Alabama real estate exam?',
+      a: 'You get 3.5 hours in total: 2.5 hours for the general portion and 1 hour for the Alabama portion. Plan to arrive at the Pearson VUE test center 30 minutes early.' },
+    { q: 'What happens if you fail the Alabama real estate exam?',
+      a: 'You can retake it as often as you need during your six-month authorization without going back to the Commission. If you fail, you retake the entire exam, not just one portion. If you have not passed within six months, you must retake the prelicense course and be authorized again.' },
+    { q: 'What are the requirements for an Alabama real estate salesperson license?',
+      a: 'You must be at least 19, a U.S. citizen or lawful permanent resident (or legally present), show residency in any U.S. state and a high school diploma or GED, complete an approved 60-clock-hour prelicense course with a grade of 70, and pass the exam. A felony or a crime involving moral turpitude, or a license rejected or revoked in any state in the past two years, can affect eligibility.' },
+    { q: 'What do you do after passing the Alabama real estate exam?',
+      a: 'Within 90 days you secure a qualifying broker and apply to the Commission. You first receive a temporary license, then complete a 30-hour post-license course within six months to stay active and have your original license issued.' },
+    { q: 'How much does the Alabama real estate exam cost?',
+      a: 'The salesperson exam fee is $73, paid to Pearson VUE by credit or debit card when you reserve. Fees are not accepted at the test center and are not refundable unless you change or cancel at least 48 hours ahead.' },
+  ],
+  affiliates: [],
+  added: '2026-12-22',
+  domains: [
+    { slug: 'real-property', name: 'Alabama Real Property Characteristics, Legal Descriptions, and Property Use', number: '1.0', weight: 9 },
+    { slug: 'ownership', name: 'Alabama Forms of Ownership, Transfer, and Recording of Title', number: '2.0', weight: 7.5 },
+    { slug: 'valuation', name: 'Alabama Property Value and Appraisal', number: '3.0', weight: 9 },
+    { slug: 'contracts-agency', name: 'Alabama Real Estate Contracts and Agency', number: '4.0', weight: 13 },
+    { slug: 'practice', name: 'Alabama Real Estate Practice', number: '5.0', weight: 8.5 },
+    { slug: 'disclosures', name: 'Alabama Property Disclosures and Environmental Issues', number: '6.0', weight: 7.5 },
+    { slug: 'financing', name: 'Alabama Financing and Settlement', number: '7.0', weight: 6 },
+    { slug: 'math', name: 'Alabama Real Estate Math', number: '8.0', weight: 6 },
+    { slug: 'al-licensing', name: 'Alabama License Law and Licensing Requirements', number: '9.0', weight: 8 },
+    { slug: 'al-brokers', name: 'Alabama Broker, Company, and Office Licensing', number: '10.0', weight: 4.5 },
+    { slug: 'al-funds-discipline', name: 'Alabama Recovery Fund, Discipline, Closing Statements, and Trust Funds', number: '11.0', weight: 6 },
+    { slug: 'al-recad', name: 'Alabama RECAD Agency and Disclosure', number: '12.0', weight: 3.5 },
+    { slug: 'al-violations', name: 'Alabama Violations and Prohibited Conduct', number: '13.0', weight: 11.5 },
+  ],
+};

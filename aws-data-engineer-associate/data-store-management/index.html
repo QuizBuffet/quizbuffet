@@ -269,10 +269,10 @@
         <summary>A data warehouse must support complex analytical SQL over terabytes of curated relational data with predictable query performance. Which service should be selected?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Amazon Redshift</li>
-            <li class="seo-sample-answer">B. Amazon DynamoDB with on-demand capacity</li>
-            <li class="seo-sample-answer">C. Amazon RDS for MySQL on one instance</li>
-            <li class="seo-sample-answer">D. Amazon ElastiCache for Redis cluster</li>
+            <li class="seo-sample-answer">A. Amazon DynamoDB with on-demand capacity</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Amazon Redshift</li>
+            <li class="seo-sample-answer">C. Amazon ElastiCache for Redis cluster</li>
+            <li class="seo-sample-answer">D. Amazon RDS for MySQL on one instance</li>
         </ul>
         <p class="seo-sample-explain">Amazon Redshift is designed for analytical SQL workloads over large structured datasets and provides warehouse features for performance-oriented reporting. This is the correct answer.</p>
       </details>
@@ -280,10 +280,10 @@
         <summary>A relational application workload needs transactions, SQL, and managed database operations. Which service is suitable?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Amazon RDS</li>
-            <li class="seo-sample-answer">B. Amazon DynamoDB with transactions API</li>
+            <li class="seo-sample-answer">A. Amazon Redshift as the primary OLTP store</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Amazon RDS</li>
             <li class="seo-sample-answer">C. Amazon S3 with Athena queries</li>
-            <li class="seo-sample-answer">D. Amazon Redshift as the primary OLTP store</li>
+            <li class="seo-sample-answer">D. Amazon DynamoDB with transactions API</li>
         </ul>
         <p class="seo-sample-explain">Amazon RDS provides managed relational database engines for transactional SQL workloads with backups, patching, and availability features. This is the correct answer.</p>
       </details>
@@ -291,10 +291,10 @@
         <summary>A low-latency application needs single-digit millisecond key-value lookups at high scale. Which data store is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Redshift provisioned cluster</li>
+            <li class="seo-sample-answer">A. Amazon S3 Standard with S3 Select</li>
             <li class="seo-sample-answer seo-sample-correct">B. Amazon DynamoDB</li>
-            <li class="seo-sample-answer">C. Amazon S3 Standard with S3 Select</li>
-            <li class="seo-sample-answer">D. Amazon Athena over Parquet files</li>
+            <li class="seo-sample-answer">C. Amazon Athena over Parquet files</li>
+            <li class="seo-sample-answer">D. Amazon Redshift provisioned cluster</li>
         </ul>
         <p class="seo-sample-explain">DynamoDB provides managed key-value and document storage with low-latency access patterns and automatic scaling options for high-throughput applications. This is the correct answer.</p>
       </details>
@@ -302,9 +302,9 @@
         <summary>A DynamoDB table is queried by customerId and orderDate. What configuration should align with this access pattern?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A table scan filtered on both attributes</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Keys on customerId and orderDate</li>
-            <li class="seo-sample-answer">C. A random UUID as the only partition key</li>
+            <li class="seo-sample-answer">A. A random UUID as the only partition key</li>
+            <li class="seo-sample-answer">B. A table scan filtered on both attributes</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Keys on customerId and orderDate</li>
             <li class="seo-sample-answer">D. A local secondary index on a random attribute</li>
         </ul>
         <p class="seo-sample-explain">A partition key and sort key designed around customerId and orderDate allow DynamoDB to retrieve the requested items efficiently without table scans. This is the correct answer.</p>
@@ -324,10 +324,10 @@
         <summary>A data lake stores raw and curated files in open formats and needs low-cost durable storage. Which storage service should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon EBS gp3 volumes on EC2</li>
+            <li class="seo-sample-answer">A. Amazon EFS Standard file system</li>
             <li class="seo-sample-answer">B. Amazon RDS for PostgreSQL tables</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Amazon S3</li>
-            <li class="seo-sample-answer">D. Amazon EFS Standard file system</li>
+            <li class="seo-sample-answer">C. Amazon EBS gp3 volumes on EC2</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Amazon S3</li>
         </ul>
         <p class="seo-sample-explain">Amazon S3 provides durable, low-cost object storage that is commonly used as the foundation for raw and curated data lake zones. This is the correct answer.</p>
       </details>
@@ -336,8 +336,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The cluster&#39;s automated snapshot schedule</li>
-            <li class="seo-sample-answer">B. The table&#39;s column comments</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Distribution style, sort keys, and table design</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Distribution style, sort keys, and table design</li>
+            <li class="seo-sample-answer">C. The table&#39;s column comments</li>
             <li class="seo-sample-answer">D. The WLM queue&#39;s user group names</li>
         </ul>
         <p class="seo-sample-explain">Redshift distribution and sort choices affect join movement and scan pruning, so they should match frequent join and filter patterns. This is the correct answer.</p>
@@ -348,8 +348,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Amazon Athena with default settings</li>
             <li class="seo-sample-answer">B. Amazon Redshift Serverless</li>
-            <li class="seo-sample-answer">C. AWS Glue crawlers on the bucket</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Amazon EMR</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Amazon EMR</li>
+            <li class="seo-sample-answer">D. AWS Glue crawlers on the bucket</li>
         </ul>
         <p class="seo-sample-explain">Amazon EMR runs distributed frameworks such as Spark and can process large datasets with configurable cluster resources and storage integration. This is the correct answer.</p>
       </details>

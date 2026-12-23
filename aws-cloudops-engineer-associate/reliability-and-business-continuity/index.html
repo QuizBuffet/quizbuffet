@@ -207,18 +207,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?",
+          "name": "A team wants CloudFront to protect an origin from sudden request bursts while maintaining acceptable content freshness. Which setting is central?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An Auto Scaling group with target tracking."
+            "text": "TTL values in the CloudFront cache policy."
           }
         },
         {
           "@type": "Question",
-          "name": "An Auto Scaling group scales in too aggressively and terminates instances before requests complete. Which adjustment is most appropriate?",
+          "name": "A compute workload uses mixed EC2 instance types to improve availability and price flexibility. Which Auto Scaling feature supports this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tune cooldowns, health checks, and termination policy."
+            "text": "A mixed instances policy."
           }
         },
         {
@@ -231,10 +231,10 @@
         },
         {
           "@type": "Question",
-          "name": "A stateless application must run across multiple Availability Zones and add instances when average request count per target rises. Which policy should be used?",
+          "name": "A CloudOps engineer wants to confirm whether DynamoDB throttling is from table capacity or account-level quotas. What should be reviewed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Target tracking on ALBRequestCountPerTarget."
+            "text": "Throttle metrics and DynamoDB service quotas."
           }
         }
       ]
@@ -266,71 +266,71 @@
       <p><strong>110 exam-style questions</strong> covering <strong>22% of the <span translate="no">SOA-C03</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-cloudops-engineer-associate/">AWS Certified CloudOps Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/111">
-        <summary>A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/132">
+        <summary>A team wants CloudFront to protect an origin from sudden request bursts while maintaining acceptable content freshness. Which setting is central?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling group with target tracking</li>
-            <li class="seo-sample-answer">B. An S3 Lifecycle rule for the old application access logs</li>
-            <li class="seo-sample-answer">C. A Route 53 private hosted zone</li>
-            <li class="seo-sample-answer">D. An AWS Backup plan for the instances</li>
+            <li class="seo-sample-answer">A. RDS Multi-AZ failover priority</li>
+            <li class="seo-sample-answer seo-sample-correct">B. TTL values in the CloudFront cache policy</li>
+            <li class="seo-sample-answer">C. AWS Backup vault access policy</li>
+            <li class="seo-sample-answer">D. EC2 key pair rotation</li>
         </ul>
-        <p class="seo-sample-explain">An Auto Scaling group with target tracking (for example on average CPU or request count) adds instances as demand rises and removes them later.</p>
+        <p class="seo-sample-explain">TTLs in the cache policy decide how long objects stay at the edge: long enough to absorb bursts, short enough to stay fresh.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/114">
-        <summary>An Auto Scaling group scales in too aggressively and terminates instances before requests complete. Which adjustment is most appropriate?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/120">
+        <summary>A compute workload uses mixed EC2 instance types to improve availability and price flexibility. Which Auto Scaling feature supports this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Enable S3 Intelligent-Tiering</li>
-            <li class="seo-sample-answer">B. Create a CloudTrail Lake query</li>
-            <li class="seo-sample-answer">C. Change the ACM validation method</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Tune cooldowns, health checks, and termination policy</li>
+            <li class="seo-sample-answer">A. AWS Config resource recording only</li>
+            <li class="seo-sample-answer">B. CloudTrail Insights</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A mixed instances policy</li>
+            <li class="seo-sample-answer">D. Amazon EFS access points</li>
         </ul>
-        <p class="seo-sample-explain">Cooldowns and warmup slow down scale-in decisions, and connection draining with suitable termination policies let requests finish first.</p>
+        <p class="seo-sample-explain">A mixed instances policy lets the group launch several instance types and combine On-Demand and Spot capacity.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/112">
         <summary>An ECS service must maintain the desired number of tasks during variable load. Which configuration supports this requirement?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. EBS fast snapshot restore for the container volumes</li>
+            <li class="seo-sample-answer">A. S3 Transfer Acceleration</li>
             <li class="seo-sample-answer seo-sample-correct">B. ECS Service Auto Scaling on CloudWatch metrics</li>
-            <li class="seo-sample-answer">C. S3 Transfer Acceleration</li>
-            <li class="seo-sample-answer">D. IAM Access Analyzer</li>
+            <li class="seo-sample-answer">C. IAM Access Analyzer</li>
+            <li class="seo-sample-answer">D. EBS fast snapshot restore for the container volumes</li>
         </ul>
         <p class="seo-sample-explain">ECS Service Auto Scaling adjusts the desired task count from CloudWatch metrics, and the service scheduler keeps that many tasks running.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/115">
-        <summary>A stateless application must run across multiple Availability Zones and add instances when average request count per target rises. Which policy should be used?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/144">
+        <summary>A CloudOps engineer wants to confirm whether DynamoDB throttling is from table capacity or account-level quotas. What should be reviewed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Target tracking on ALBRequestCountPerTarget</li>
-            <li class="seo-sample-answer">B. A manual Systems Manager run command every hour</li>
-            <li class="seo-sample-answer">C. An EFS lifecycle policy</li>
-            <li class="seo-sample-answer">D. A GuardDuty finding export</li>
+            <li class="seo-sample-answer">A. IAM credential report</li>
+            <li class="seo-sample-answer">B. CloudFront cache hit ratio</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Throttle metrics and DynamoDB service quotas</li>
+            <li class="seo-sample-answer">D. The EFS burst credit balance of the application file system</li>
         </ul>
-        <p class="seo-sample-explain">Target tracking on the predefined ALBRequestCountPerTarget metric adds instances when requests per target rise.</p>
+        <p class="seo-sample-explain">Throttling metrics such as ReadThrottleEvents and WriteThrottleEvents, compared with the table and account quotas, show where the limit is.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/118">
-        <summary>An EC2 Auto Scaling group has instances failing health checks but not being replaced. Which setting should be reviewed?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/121">
+        <summary>A service must avoid sending traffic to newly launched instances until initialization completes. Which feature helps?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The S3 replication destination Region for the instance logs</li>
-            <li class="seo-sample-answer">B. The DynamoDB table partition key</li>
-            <li class="seo-sample-answer">C. The CloudFront cache policy TTL</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The health check type and grace period of the group</li>
+            <li class="seo-sample-answer">A. AWS Backup continuous backup for the new instances</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Auto Scaling instance warmup and load balancer health checks</li>
+            <li class="seo-sample-answer">C. S3 multipart upload</li>
+            <li class="seo-sample-answer">D. Route 53 query logging</li>
         </ul>
-        <p class="seo-sample-explain">With EC2 health checks only, the group ignores load balancer health; use the ELB health check type and a suitable grace period.</p>
+        <p class="seo-sample-explain">Instance warmup keeps a new instance out of the metrics until it is ready, and load balancer health checks send it traffic only once it passes.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/113">
-        <summary>A Lambda-based workload is throttled during bursts because concurrent executions exceed the configured limit. What should be evaluated?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/122">
+        <summary>A CloudOps engineer needs to verify whether scaling policies are triggering as expected. Which information should be reviewed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. S3 bucket versioning and Object Lock on the event bucket</li>
-            <li class="seo-sample-answer">B. Route 53 weighted routing only</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Reserved concurrency, account quotas, and retries</li>
-            <li class="seo-sample-answer">D. RDS storage autoscaling only</li>
+            <li class="seo-sample-answer">A. Only the CloudFront invalidation history for the application</li>
+            <li class="seo-sample-answer">B. IAM credential reports only</li>
+            <li class="seo-sample-answer">C. S3 Inventory reports only</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Scaling activity history and CloudWatch metrics</li>
         </ul>
-        <p class="seo-sample-explain">Throttling comes from reserved concurrency on the function or the account concurrency quota, and callers should retry with backoff.</p>
+        <p class="seo-sample-explain">Auto Scaling activity history shows each scaling action and why, and CloudWatch shows the metric and alarm states that triggered it.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/116">
         <summary>An operations team wants predictable extra capacity before a planned marketing event. Which scaling option should be added?</summary>
@@ -343,16 +343,16 @@
         </ul>
         <p class="seo-sample-explain">A scheduled action raises minimum or desired capacity before the event starts and can lower it afterwards.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/117">
-        <summary>A Kubernetes workload on EKS needs pod replicas to increase based on CPU. Which component should be configured?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/111">
+        <summary>A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. S3 Batch Operations</li>
-            <li class="seo-sample-answer">B. An AWS Certificate Manager private CA for the cluster</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The Horizontal Pod Autoscaler with cluster metrics</li>
-            <li class="seo-sample-answer">D. Route 53 failover routing</li>
+            <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling group with target tracking</li>
+            <li class="seo-sample-answer">B. An S3 Lifecycle rule for the old application access logs</li>
+            <li class="seo-sample-answer">C. A Route 53 private hosted zone</li>
+            <li class="seo-sample-answer">D. An AWS Backup plan for the instances</li>
         </ul>
-        <p class="seo-sample-explain">The Kubernetes Horizontal Pod Autoscaler changes the replica count from CPU metrics, which need the Metrics Server in the cluster.</p>
+        <p class="seo-sample-explain">An Auto Scaling group with target tracking (for example on average CPU or request count) adds instances as demand rises and removes them later.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

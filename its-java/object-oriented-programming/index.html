@@ -270,10 +270,10 @@
         <summary>A class declares no constructor at all. What can code still do?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Nothing; every class must declare at least one constructor of its own</li>
-            <li class="seo-sample-answer">B. Only call static methods of the class</li>
+            <li class="seo-sample-answer">A. Create objects only with `Object.create()`</li>
+            <li class="seo-sample-answer">B. Nothing; every class must declare at least one constructor of its own</li>
             <li class="seo-sample-answer seo-sample-correct">C. Call `new` with no arguments, using a default constructor</li>
-            <li class="seo-sample-answer">D. Create objects only with `Object.create()`</li>
+            <li class="seo-sample-answer">D. Only call static methods of the class</li>
         </ul>
         <p class="seo-sample-explain">An empty no-argument constructor is supplied.</p>
       </details>
@@ -281,10 +281,10 @@
         <summary>What happens when one .java file declares two `public` top-level classes?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Compile error: one public class per file</li>
-            <li class="seo-sample-answer">B. The second class becomes private</li>
-            <li class="seo-sample-answer">C. It compiles; the file name is ignored when two classes share it</li>
-            <li class="seo-sample-answer">D. Both compile into one .class file</li>
+            <li class="seo-sample-answer">A. Both compile into one .class file</li>
+            <li class="seo-sample-answer">B. It compiles; the file name is ignored when two classes share it</li>
+            <li class="seo-sample-answer">C. The second class becomes private</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Compile error: one public class per file</li>
         </ul>
         <p class="seo-sample-explain">A file may hold at most one public top-level class.</p>
       </details>
@@ -292,10 +292,10 @@
         <summary>Given `class P { P(int x) { } }`, what happens with `new P()`?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Compile error: no constructor P() exists</li>
-            <li class="seo-sample-answer">B. It creates a P with x set to 0</li>
+            <li class="seo-sample-answer">A. It compiles but throws at run time</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Compile error: no constructor P() exists</li>
             <li class="seo-sample-answer">C. It runs P(int) with a default argument of zero</li>
-            <li class="seo-sample-answer">D. It compiles but throws at run time</li>
+            <li class="seo-sample-answer">D. It creates a P with x set to 0</li>
         </ul>
         <p class="seo-sample-explain">Writing any constructor removes the automatic default one.</p>
       </details>
@@ -303,10 +303,10 @@
         <summary>`public class Car` is saved in a file named Vehicle.java. What happens?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. It compiles; names are not checked</li>
-            <li class="seo-sample-answer">B. It compiles only if Car has a main method to run</li>
-            <li class="seo-sample-answer">C. It compiles into Vehicle.class</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Compile error: Car must be in Car.java</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Compile error: Car must be in Car.java</li>
+            <li class="seo-sample-answer">B. It compiles; names are not checked</li>
+            <li class="seo-sample-answer">C. It compiles only if Car has a main method to run</li>
+            <li class="seo-sample-answer">D. It compiles into Vehicle.class</li>
         </ul>
         <p class="seo-sample-explain">The file name must match the public class.</p>
       </details>
@@ -314,9 +314,9 @@
         <summary>Given `class A { A() { System.out.print(&quot;A&quot;); } }` and `class B extends A { B() { System.out.print(&quot;B&quot;); } }`, what does `new B();` print?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. `AB`</li>
-            <li class="seo-sample-answer">B. `A`</li>
-            <li class="seo-sample-answer">C. `B`</li>
+            <li class="seo-sample-answer">A. `A`</li>
+            <li class="seo-sample-answer">B. `B`</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `AB`</li>
             <li class="seo-sample-answer">D. `BA`</li>
         </ul>
         <p class="seo-sample-explain">B() starts with an implicit super() call, so A() runs first.</p>
@@ -325,10 +325,10 @@
         <summary>Given `class B { B() { this(5); System.out.print(&quot;A&quot;); } B(int n) { System.out.print(n); } }`, what does `new B();` print?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Prints `A5`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Prints `5A`</li>
-            <li class="seo-sample-answer">C. Prints `A`</li>
-            <li class="seo-sample-answer">D. Prints `5`</li>
+            <li class="seo-sample-answer">A. Prints `A`</li>
+            <li class="seo-sample-answer">B. Prints `5`</li>
+            <li class="seo-sample-answer">C. Prints `A5`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Prints `5A`</li>
         </ul>
         <p class="seo-sample-explain">this(5) runs the other constructor first, then the rest of B().</p>
       </details>
@@ -347,9 +347,9 @@
         <summary>Given `class P { int x; void P() { x = 5; } }`, what does `System.out.println(new P().x);` print?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `5`</li>
-            <li class="seo-sample-answer">B. Nothing; a method cannot share the class name</li>
-            <li class="seo-sample-answer">C. Nothing; x has no value until assigned</li>
+            <li class="seo-sample-answer">A. Nothing; a method cannot share the class name</li>
+            <li class="seo-sample-answer">B. Nothing; x has no value until assigned</li>
+            <li class="seo-sample-answer">C. `5`</li>
             <li class="seo-sample-answer seo-sample-correct">D. `0`</li>
         </ul>
         <p class="seo-sample-explain">void P() is an ordinary method, so the default constructor runs and x stays 0.</p>

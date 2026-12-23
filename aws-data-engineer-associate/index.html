@@ -327,23 +327,23 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
+              "position": 1,
+              "text": "Amazon Redshift with a sort key on embeddings"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
               "text": "Amazon DynamoDB with a sort key on vectors"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Amazon RDS for MySQL with a full-text index"
-            },
-            {
-              "@type": "Answer",
               "position": 3,
-              "text": "Amazon Redshift with a sort key on embeddings"
+              "text": "Amazon RDS for MySQL with a full-text index"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
+            "position": 0,
             "text": "Aurora PostgreSQL with a vector index extension",
             "answerExplanation": {
               "@type": "Comment",
@@ -359,23 +359,23 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
+              "position": 0,
+              "text": "Amazon Redshift COPY of each folder"
+            },
+            {
+              "@type": "Answer",
               "position": 1,
               "text": "S3 Inventory reports on the bucket"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Amazon Redshift COPY of each folder"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
               "text": "Amazon Kinesis Data Streams consumer"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
+            "position": 3,
             "text": "AWS Glue crawler over the S3 path",
             "answerExplanation": {
               "@type": "Comment",
@@ -396,18 +396,18 @@
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "WHERE customer segment is not null"
+              "position": 2,
+              "text": "LIMIT on the number of segments"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "LIMIT on the number of segments"
+              "position": 3,
+              "text": "WHERE customer segment is not null"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
+            "position": 1,
             "text": "GROUP BY customer segment and day",
             "answerExplanation": {
               "@type": "Comment",
@@ -423,23 +423,23 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
+              "position": 1,
               "text": "A full scan of every row"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Checking only the first 100 rows"
+              "position": 2,
+              "text": "Checking only the newest partition"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Checking only the newest partition"
+              "text": "Checking only the first 100 rows"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
+            "position": 0,
             "text": "Random sampling",
             "answerExplanation": {
               "@type": "Comment",
@@ -673,43 +673,43 @@
           <p>Client-side throttling controls request volume so the pipeline honors source API limits and avoids repeated failures. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/181" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/181" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A PostgreSQL application stores embeddings and needs approximate nearest neighbor search with HNSW. Which AWS database option fits?</p>
         
-        <ul class="seo-cq-choices"><li>A. Amazon DynamoDB with a sort key on vectors</li><li>B. Amazon RDS for MySQL with a full-text index</li><li>C. Aurora PostgreSQL with a vector index extension</li><li>D. Amazon Redshift with a sort key on embeddings</li></ul>
+        <ul class="seo-cq-choices"><li>A. Aurora PostgreSQL with a vector index extension</li><li>B. Amazon Redshift with a sort key on embeddings</li><li>C. Amazon DynamoDB with a sort key on vectors</li><li>D. Amazon RDS for MySQL with a full-text index</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Aurora PostgreSQL with a vector index extension</strong></p>
+          <p><strong>Answer: A. Aurora PostgreSQL with a vector index extension</strong></p>
           <p>Aurora PostgreSQL can support vector search patterns with appropriate extensions and HNSW-style indexing for embedding similarity use cases. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/223" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-store-management/223" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-store-management/">2.0 Data Store Management</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A data engineer needs to discover partitions and schema for daily S3 folders. Which tool is appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>A. AWS Glue crawler over the S3 path</li><li>B. S3 Inventory reports on the bucket</li><li>C. Amazon Redshift COPY of each folder</li><li>D. Amazon Kinesis Data Streams consumer</li></ul>
+        <ul class="seo-cq-choices"><li>A. Amazon Redshift COPY of each folder</li><li>B. S3 Inventory reports on the bucket</li><li>C. Amazon Kinesis Data Streams consumer</li><li>D. AWS Glue crawler over the S3 path</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. AWS Glue crawler over the S3 path</strong></p>
+          <p><strong>Answer: D. AWS Glue crawler over the S3 path</strong></p>
           <p>A Glue crawler can scan the S3 folder structure, infer partitions, and update the Data Catalog. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/360" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/360" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A query must summarize counts by customer segment and day. Which SQL clause is central?</p>
         
-        <ul class="seo-cq-choices"><li>A. ORDER BY customer segment and day</li><li>B. WHERE customer segment is not null</li><li>C. LIMIT on the number of segments</li><li>D. GROUP BY customer segment and day</li></ul>
+        <ul class="seo-cq-choices"><li>A. ORDER BY customer segment and day</li><li>B. GROUP BY customer segment and day</li><li>C. LIMIT on the number of segments</li><li>D. WHERE customer segment is not null</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. GROUP BY customer segment and day</strong></p>
+          <p><strong>Answer: B. GROUP BY customer segment and day</strong></p>
           <p>GROUP BY produces summaries at the selected segment and day grain. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/403" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-data-engineer-associate/data-operations-and-support/403" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-data-engineer-associate/data-operations-and-support/">3.0 Data Operations and Support</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A data engineer needs a quick estimate of error rate in a massive dataset without scanning every row. Which technique applies?</p>
         
-        <ul class="seo-cq-choices"><li>A. A full scan of every row</li><li>B. Checking only the first 100 rows</li><li>C. Random sampling</li><li>D. Checking only the newest partition</li></ul>
+        <ul class="seo-cq-choices"><li>A. Random sampling</li><li>B. A full scan of every row</li><li>C. Checking only the newest partition</li><li>D. Checking only the first 100 rows</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Random sampling</strong></p>
+          <p><strong>Answer: A. Random sampling</strong></p>
           <p>Random sampling selects a subset of records to estimate quality characteristics without processing the entire dataset. This is the correct answer.</p>
         </details>
       </div>

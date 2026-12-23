@@ -430,23 +430,23 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
+              "position": 1,
               "text": "Compile error: home is not initialized before use"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "A new Address is created automatically"
+              "position": 2,
+              "text": "city is set to Rome"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "city is set to Rome"
+              "text": "A new Address is created automatically"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
+            "position": 0,
             "text": "A NullPointerException is thrown at .city",
             "answerExplanation": {
               "@type": "Comment",
@@ -468,12 +468,12 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Printed: `int`"
+              "text": "Nothing; int and Object tie"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Nothing; int and Object tie"
+              "text": "Printed: `int`"
             }
           ],
           "acceptedAnswer": {
@@ -696,13 +696,13 @@
           <p>The two ifs are separate, so both run in turn.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/425" data-key="2">
+      <div class="seo-cq" data-qb-q="its-java/object-oriented-programming/425" data-key="0">
         <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
         <p class="seo-cq-text"><strong>6.</strong> Given `class Address { String city; }` and `class Person { Address home; }`, what happens with `new Person().home.city = &quot;Rome&quot;;`?</p>
         
-        <ul class="seo-cq-choices"><li>A. Compile error: home is not initialized before use</li><li>B. A new Address is created automatically</li><li>C. A NullPointerException is thrown at .city</li><li>D. city is set to Rome</li></ul>
+        <ul class="seo-cq-choices"><li>A. A NullPointerException is thrown at .city</li><li>B. Compile error: home is not initialized before use</li><li>C. city is set to Rome</li><li>D. A new Address is created automatically</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. A NullPointerException is thrown at .city</strong></p>
+          <p><strong>Answer: A. A NullPointerException is thrown at .city</strong></p>
           <p>home is null, so .city has no object.</p>
         </details>
       </div>
@@ -710,7 +710,7 @@
         <p class="seo-cq-dom"><a href="/its-java/object-oriented-programming/">4.0 Object-Oriented Programming</a></p>
         <p class="seo-cq-text"><strong>7.</strong> Given `static void m(int x) { System.out.print(&quot;int&quot;); }` and `static void m(Object x) { System.out.print(&quot;Object&quot;); }`, what does `m(Integer.valueOf(5));` print?</p>
         
-        <ul class="seo-cq-choices"><li>A. Printed: `Object`</li><li>B. Printed: `5`</li><li>C. Printed: `int`</li><li>D. Nothing; int and Object tie</li></ul>
+        <ul class="seo-cq-choices"><li>A. Printed: `Object`</li><li>B. Printed: `5`</li><li>C. Nothing; int and Object tie</li><li>D. Printed: `int`</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: A. Printed: `Object`</strong></p>
           <p>Integer is an Object, a match found before unboxing is tried.</p>

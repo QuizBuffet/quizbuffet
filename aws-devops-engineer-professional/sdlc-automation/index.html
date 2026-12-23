@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A DevOps team is redesigning a release process for a regulated application. The team wants every change to move from commit, to build, to automated validation, to approval, and then to deployment with clear evidence. Which pipeline design best matches the SDLC objective?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A staged CI/CD pipeline with source, build, test, approval, and deploy actions."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A company is moving from waterfall-style releases to DevOps practices. What pipeline behavior best reflects the desired SDLC change?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,18 +215,26 @@
         },
         {
           "@type": "Question",
-          "name": "A company wants developers to receive feedback as soon as code is pushed, but production releases must occur only after broader validation. Which SDLC model should the pipeline implement?",
+          "name": "A CodeBuild project must compile a Node.js application, run tests, and publish build artifacts. Where should these commands be defined?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Continuous integration with controlled continuous delivery promotion."
+            "text": "In the buildspec.yml phases and artifacts configuration. The buildspec file defines install, pre_build, build, post_build, and artifact behavior for CodeBuild executions. This is the correct answer."
           }
         },
         {
           "@type": "Question",
-          "name": "A company deploys applications into separate development, staging, and production AWS accounts. The security team wants the pipeline to build once and promote the same artifact across accounts. Which pattern should be used?",
+          "name": "A CodeBuild project needs a database password for integration tests. How should the secret be provided?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A central pipeline that assumes cross-account deployment roles and promotes the same artifact."
+            "text": "Retrieve the password from Secrets Manager or Parameter Store through the build role."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A build must create a Docker image and push it to Amazon ECR. What permissions does the CodeBuild role need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ECR authentication and image push permissions for the target repository."
           }
         }
       ]
@@ -267,17 +267,6 @@
       <p><strong>132 exam-style questions</strong> covering <strong>22% of the <span translate="no">DOP-C02</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/aws-devops-engineer-professional/">AWS Certified DevOps Engineer Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/1">
-        <summary>A DevOps team is redesigning a release process for a regulated application. The team wants every change to move from commit, to build, to automated validation, to approval, and then to deployment with clear evidence. Which pipeline design best matches the SDLC objective?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. A staged CI/CD pipeline with source, build, test, approval, and deploy actions</li>
-            <li class="seo-sample-answer">B. A single manual deployment script that operators run from a workstation after an email approval</li>
-            <li class="seo-sample-answer">C. A production deployment that starts before build artifacts are created</li>
-            <li class="seo-sample-answer">D. A repository branch naming policy with no automated stages</li>
-        </ul>
-        <p class="seo-sample-explain">A staged pipeline maps SDLC phases to auditable automation, making each promotion decision traceable before production deployment. This is the correct answer.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/5">
         <summary>A company is moving from waterfall-style releases to DevOps practices. What pipeline behavior best reflects the desired SDLC change?</summary>
         
@@ -289,71 +278,82 @@
         </ul>
         <p class="seo-sample-explain">DevOps-oriented SDLC automation shortens feedback loops and makes version-controlled changes the unit of release. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/2">
-        <summary>A company wants developers to receive feedback as soon as code is pushed, but production releases must occur only after broader validation. Which SDLC model should the pipeline implement?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/21">
+        <summary>A CodeBuild project must compile a Node.js application, run tests, and publish build artifacts. Where should these commands be defined?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Manual integration only at the end of each quarter</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Continuous integration with controlled continuous delivery promotion</li>
-            <li class="seo-sample-answer">C. Continuous deployment directly to production with no validation gates</li>
-            <li class="seo-sample-answer">D. Ad hoc artifact uploads that bypass version control</li>
+            <li class="seo-sample-answer">A. In the Application Load Balancer listener rule that routes traffic to the build</li>
+            <li class="seo-sample-answer seo-sample-correct">B. In the buildspec.yml phases and artifacts configuration</li>
+            <li class="seo-sample-answer">C. In an EC2 security group description</li>
+            <li class="seo-sample-answer">D. In the Route 53 hosted zone comment</li>
         </ul>
-        <p class="seo-sample-explain">Continuous integration gives early build and test feedback, while continuous delivery keeps production promotion controlled by later validation or approval. This is the correct answer.</p>
+        <p class="seo-sample-explain">The buildspec file defines install, pre_build, build, post_build, and artifact behavior for CodeBuild executions. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/26">
+        <summary>A CodeBuild project needs a database password for integration tests. How should the secret be provided?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Commit the password to the repository in an encrypted-looking file name</li>
+            <li class="seo-sample-answer">B. Store the password in the CodeBuild project description</li>
+            <li class="seo-sample-answer">C. Print the password into the build logs for troubleshooting failed integration test runs later</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Retrieve the password from Secrets Manager or Parameter Store through the build role</li>
+        </ul>
+        <p class="seo-sample-explain">A managed secret store with IAM-controlled access avoids hardcoding sensitive values in the buildspec or repository. This is the correct answer.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/22">
+        <summary>A build must create a Docker image and push it to Amazon ECR. What permissions does the CodeBuild role need?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Only permission to update an ALB listener</li>
+            <li class="seo-sample-answer">B. Only permission to change Route 53 records</li>
+            <li class="seo-sample-answer">C. Only permission to read CloudWatch dashboards and the build project&#39;s log group</li>
+            <li class="seo-sample-answer seo-sample-correct">D. ECR authentication and image push permissions for the target repository</li>
+        </ul>
+        <p class="seo-sample-explain">The build role must authenticate to ECR and call the required layer upload and image put operations. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/6">
         <summary>A company deploys applications into separate development, staging, and production AWS accounts. The security team wants the pipeline to build once and promote the same artifact across accounts. Which pattern should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Build a new artifact independently inside every target account</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A central pipeline that assumes cross-account deployment roles and promotes the same artifact</li>
+            <li class="seo-sample-answer seo-sample-correct">A. A central pipeline that assumes cross-account deployment roles and promotes the same artifact</li>
+            <li class="seo-sample-answer">B. Build a new artifact independently inside every target account</li>
             <li class="seo-sample-answer">C. Share long-term access keys from the production account with the build account for each deployment step</li>
             <li class="seo-sample-answer">D. Deploy only from developer laptops into each account</li>
         </ul>
         <p class="seo-sample-explain">A central pipeline with cross-account roles preserves artifact identity while separating duties across target accounts. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/10">
-        <summary>A team wants to deploy to three Regions from one pipeline. What design consideration is most important?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/23">
+        <summary>A build downloads dependencies from the internet and intermittently fails because the private subnets have no egress path. What should be fixed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Assume one Regional artifact bucket is automatically available to all pipeline actions</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use Region-aware actions, artifact stores, and deployment roles for each target Region</li>
-            <li class="seo-sample-answer">C. Use a single Availability Zone as the deployment boundary</li>
-            <li class="seo-sample-answer">D. Rename the production branch once per Region</li>
+            <li class="seo-sample-answer">A. Increase the build timeout without any network changes so slow downloads have longer to finish</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Controlled outbound connectivity or private package endpoints for the build</li>
+            <li class="seo-sample-answer">C. Store the dependency URL in an artifact name</li>
+            <li class="seo-sample-answer">D. Disable all unit tests</li>
         </ul>
-        <p class="seo-sample-explain">Multi-Region pipelines need artifact availability and permissions aligned to the Region where each action runs. This is the correct answer.</p>
+        <p class="seo-sample-explain">CodeBuild in a VPC needs a valid path to dependency sources, such as NAT egress or private repository endpoints. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/3">
-        <summary>A release manager needs to know exactly which commit produced a deployed Lambda version. What SDLC practice supports this?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/15">
+        <summary>A deployment process downloads artifacts from S3. The security team requires version history and encryption. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Overwrite the same artifact name for every build</li>
-            <li class="seo-sample-answer">B. Edit the Lambda function code manually in the console after each pipeline deployment finishes</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Trace each deployment artifact to an immutable source revision and build run</li>
-            <li class="seo-sample-answer">D. Use one shared branch for all hotfixes without tagging releases</li>
+            <li class="seo-sample-answer">A. Disable bucket versioning so the latest artifact replaces older builds and storage stays small over time</li>
+            <li class="seo-sample-answer">B. Grant public read access to simplify deployments</li>
+            <li class="seo-sample-answer seo-sample-correct">C. S3 bucket versioning, server-side encryption, and least-privilege bucket access</li>
+            <li class="seo-sample-answer">D. Store artifact checksums only in branch names</li>
         </ul>
-        <p class="seo-sample-explain">Linking source revision, build execution, artifact, and deployment target provides release traceability across the SDLC. This is the correct answer.</p>
+        <p class="seo-sample-explain">Versioning preserves artifact history, encryption protects stored artifacts, and scoped access controls who can retrieve them. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/7">
-        <summary>A startup uses a single AWS account with separate development and production environments. What pipeline pattern is sufficient while maintaining environment boundaries?</summary>
+      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/16">
+        <summary>A team wants feature branches to run validation but only the main branch should deploy to staging. Which pipeline integration should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use the root user for every environment deployment</li>
-            <li class="seo-sample-answer">B. Use the same unrestricted role for build, test, and production deployment so permissions are simple to manage</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Use one pipeline with separate stages and scoped deployment roles for each environment</li>
-            <li class="seo-sample-answer">D. Deploy directly from feature branches to production without gates</li>
+            <li class="seo-sample-answer">A. Allow every feature branch to deploy directly to staging</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Branch-based triggers that run tests for feature branches and deployment stages for main</li>
+            <li class="seo-sample-answer">C. Use one branch with no pull request workflow</li>
+            <li class="seo-sample-answer">D. Disable source triggers and rely only on manual artifact uploads to staging after each feature branch passes</li>
         </ul>
-        <p class="seo-sample-explain">A single-account pipeline can still separate environments through stages, approvals, and least-privilege deployment roles. This is the correct answer.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="aws-devops-engineer-professional/sdlc-automation/4">
-        <summary>An organization wants feature teams to merge small changes frequently while keeping production stable. Which pipeline structure best supports this?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Long-lived branches that merge only after months of development</li>
-            <li class="seo-sample-answer">B. Production deployment on every commit with no environment separation, relying on fast rollback instead</li>
-            <li class="seo-sample-answer">C. Manual copy of source files between environments</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Automated validation on frequent commits with promotion gates for protected environments</li>
-        </ul>
-        <p class="seo-sample-explain">Frequent integration reduces merge risk, and promotion gates prevent unvalidated changes from reaching protected environments. This is the correct answer.</p>
+        <p class="seo-sample-explain">Branch-specific trigger rules allow validation on feature work while keeping environment promotion tied to protected branches. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">

@@ -329,13 +329,13 @@
             },
             {
               "@type": "Answer",
-              "position": 3,
+              "position": 2,
               "text": "Write the data into CloudWatch metric dimensions"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
+            "position": 3,
             "text": "Store the data in S3 or EFS and have the function read it at runtime",
             "answerExplanation": {
               "@type": "Comment",
@@ -687,13 +687,13 @@
           <p>Tag immutability prevents an existing image tag from being overwritten with different image content. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/sdlc-automation/107" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-devops-engineer-professional/sdlc-automation/107" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-devops-engineer-professional/sdlc-automation/">1.0 SDLC Automation</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A Lambda function deployment should not include large static reference data that changes independently. Which pattern is better?</p>
         
-        <ul class="seo-cq-choices"><li>A. Embed all reference data into the Lambda ZIP for every release</li><li>B. Store the data in Lambda environment variable names</li><li>C. Store the data in S3 or EFS and have the function read it at runtime</li><li>D. Write the data into CloudWatch metric dimensions</li></ul>
+        <ul class="seo-cq-choices"><li>A. Embed all reference data into the Lambda ZIP for every release</li><li>B. Store the data in Lambda environment variable names</li><li>C. Write the data into CloudWatch metric dimensions</li><li>D. Store the data in S3 or EFS and have the function read it at runtime</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Store the data in S3 or EFS and have the function read it at runtime</strong></p>
+          <p><strong>Answer: D. Store the data in S3 or EFS and have the function read it at runtime</strong></p>
           <p>External storage lets the data lifecycle change without rebuilding the function package for every update. This is the correct answer.</p>
         </details>
       </div>

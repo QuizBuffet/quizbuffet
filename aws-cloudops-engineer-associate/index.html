@@ -339,23 +339,23 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "A private hosted zone without health evaluation"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
+              "position": 0,
               "text": "An S3 access point alias"
             },
             {
               "@type": "Answer",
-              "position": 3,
+              "position": 1,
               "text": "A VPC endpoint policy"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A private hosted zone without health evaluation"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
+            "position": 2,
             "text": "An alias record with Evaluate Target Health",
             "answerExplanation": {
               "@type": "Comment",
@@ -371,7 +371,7 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
+              "position": 1,
               "text": "Disable all CloudWatch alarms"
             },
             {
@@ -387,7 +387,7 @@
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
+            "position": 0,
             "text": "Scale the nodes, adjust TTLs, or change eviction",
             "answerExplanation": {
               "@type": "Comment",
@@ -685,23 +685,23 @@
           <p>Compute Optimizer analyzes CloudWatch utilization and recommends better sized instance types; tags help find the owners.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A company wants DNS failover based on the health of an ALB endpoint. Which Route 53 configuration is suitable?</p>
         
-        <ul class="seo-cq-choices"><li>A. An alias record with Evaluate Target Health</li><li>B. A private hosted zone without health evaluation</li><li>C. An S3 access point alias</li><li>D. A VPC endpoint policy</li></ul>
+        <ul class="seo-cq-choices"><li>A. An S3 access point alias</li><li>B. A VPC endpoint policy</li><li>C. An alias record with Evaluate Target Health</li><li>D. A private hosted zone without health evaluation</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. An alias record with Evaluate Target Health</strong></p>
+          <p><strong>Answer: C. An alias record with Evaluate Target Health</strong></p>
           <p>An alias record to the ALB with Evaluate Target Health (or a health check for non-alias designs) lets failover routing react to its health.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>4.</strong> An ElastiCache cluster is experiencing node memory pressure and evictions. What should be considered?</p>
         
-        <ul class="seo-cq-choices"><li>A. Disable all CloudWatch alarms</li><li>B. Scale the nodes, adjust TTLs, or change eviction</li><li>C. Increase Route 53 DNS TTL for the database endpoint</li><li>D. Create an S3 access point</li></ul>
+        <ul class="seo-cq-choices"><li>A. Scale the nodes, adjust TTLs, or change eviction</li><li>B. Disable all CloudWatch alarms</li><li>C. Increase Route 53 DNS TTL for the database endpoint</li><li>D. Create an S3 access point</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Scale the nodes, adjust TTLs, or change eviction</strong></p>
+          <p><strong>Answer: A. Scale the nodes, adjust TTLs, or change eviction</strong></p>
           <p>Evictions mean the data does not fit, so add or enlarge nodes, shorten TTLs or choose a fitting eviction policy.</p>
         </details>
       </div>

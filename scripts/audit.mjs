@@ -304,7 +304,7 @@ for (const cert of certifications) {
 
 // Home banner slides that quote a bank's numbers (js/data/homeSlides.js: questions, signs, tests) must
 // match the bank: questions = the test's count in data/counts.json, signs = distinct `sign` ids,
-// tests = { slug: count } for slides that name several tests (each against data/counts.json).
+// tests = { slug: count } for slides that name several tests (codes, citizenship; each against data/counts.json).
 {
   const { HOME_SLIDES } = await import(pathToFileURL(path.join(ROOT, 'js', 'data', 'homeSlides.js')).href);
   let perCert = {};

@@ -1,26 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="fr" data-title-year="2026">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DELF Practice Test (Coming Soon)</title>
-  <meta name="description" content="DELF practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>DELF B2 2026 : entraînement gratuit avec corrigés</title>
+  <meta name="description" content="500 questions d&#39;entraînement au DELF B2 avec corrigés : compréhension des écrits, de l&#39;oral (transcriptions), grammaire B2 et méthode pour l&#39;écrit">
   <link rel="canonical" href="https://quizbuffet.com/delf/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="DELF Practice Test (Coming Soon)">
-  <meta property="og:description" content="DELF practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="DELF B2 2026 : entraînement gratuit avec corrigés">
+  <meta property="og:description" content="500 questions d&#39;entraînement au DELF B2 avec corrigés : compréhension des écrits, de l&#39;oral (transcriptions), grammaire B2 et méthode pour l&#39;écrit">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/delf.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type"   content="image/png">
   <meta property="og:url"         content="https://quizbuffet.com/delf/">
+  <meta property="og:locale"      content="fr_FR">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="DELF Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="DELF practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="DELF B2 2026 : entraînement gratuit avec corrigés">
+  <meta name="twitter:description" content="500 questions d&#39;entraînement au DELF B2 avec corrigés : compréhension des écrits, de l&#39;oral (transcriptions), grammaire B2 et méthode pour l&#39;écrit">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/delf.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +41,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +93,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=546e7c21" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=546e7c21"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/delf.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -132,23 +139,35 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Home",
+          "name": "Accueil",
           "item": "https://quizbuffet.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "DELF (Diplome d'etudes en langue francaise) Practice Test",
+          "name": "DELF B2 (Diplôme d'études en langue française) : test d’entraînement",
           "item": "https://quizbuffet.com/delf/"
         }
       ]
     },
     {
       "@type": "Course",
-      "name": "DELF Practice Test (Coming Soon)",
-      "courseCode": "DELF",
-      "description": "The DELF certifies French as a foreign language at levels A1 to B2 of the Common European Framework. It is recognized worldwide for study, work, and immigration. The DALF covers the C1 and C2 levels.",
+      "name": "DELF B2 : entraînement gratuit avec corrigés",
+      "courseCode": "DELF B2",
+      "description": "Le DELF B2 est un diplôme officiel de français langue étrangère délivré par le ministère français de l'Éducation nationale et géré par France Éducation international. Il correspond au niveau B2 du Cadre européen commun de référence pour les langues (CECRL) et évalue quatre compétences : compréhension de l'oral, compréhension des écrits, production écrite et production orale, chacune notée sur 25. Selon le manuel du candidat, il permet notamment d'entrer à l'université française, européenne ou francophone et dans certaines grandes écoles, et il est valable à vie. Cette page propose 500 questions d'entraînement originales, rédigées en français, avec un corrigé pour chaque réponse : des textes courts à lire, des extraits d'émissions présentés sous forme de transcriptions (le site n'a pas d'audio), des points de grammaire et de lexique de niveau B2, et la méthode des épreuves de production. Soyons clairs : le vrai examen comprend une écoute de documents audio, un texte argumenté d'au moins 250 mots et un oral face à deux examinateurs, que ce quiz à choix multiples ne peut ni reproduire ni noter. Utilisez-le pour réviser, puis entraînez-vous aussi à écouter, à écrire et à parler. QuizBuffet est un site indépendant, sans lien avec France Éducation international, le ministère de l'Éducation nationale ou les centres d'examen.",
       "url": "https://quizbuffet.com/delf/",
+      "inLanguage": "fr",
+      "dateModified": "2026-12-23",
+      "educationalCredentialAwarded": "DELF B2 (Diplôme d'études en langue française)",
+      "learningResourceType": "Test d’entraînement",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Compréhension des écrits (DELF B2)",
+        "Compréhension de l'oral (DELF B2)",
+        "Grammaire et lexique B2",
+        "Production écrite (DELF B2)",
+        "Production orale (DELF B2)"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,141 +179,771 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "DELF (Diplome d'etudes en langue francaise)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT8H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Compréhension des écrits (DELF B2)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Compréhension de l'oral (DELF B2)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Grammaire et lexique B2"
+        },
+        {
+          "@type": "Thing",
+          "name": "Production écrite (DELF B2)"
+        },
+        {
+          "@type": "Thing",
+          "name": "Production orale (DELF B2)"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Questions gratuites DELF B2 : Compréhension des écrits (DELF B2)",
+          "url": "https://quizbuffet.com/delf/comprehension-des-ecrits/",
+          "numberOfItems": 140,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Questions gratuites DELF B2 : Compréhension de l'oral (DELF B2)",
+          "url": "https://quizbuffet.com/delf/comprehension-de-l-oral/",
+          "numberOfItems": 120,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Questions gratuites DELF B2 : Grammaire et lexique B2",
+          "url": "https://quizbuffet.com/delf/grammaire-et-lexique-b2/",
+          "numberOfItems": 128,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Questions gratuites DELF B2 : Production écrite (DELF B2)",
+          "url": "https://quizbuffet.com/delf/production-ecrite/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Questions gratuites DELF B2 : Production orale (DELF B2)",
+          "url": "https://quizbuffet.com/delf/production-orale/",
+          "numberOfItems": 52,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/delf/#sample-questions",
+      "name": "Exemples de questions de l’examen DELF B2",
+      "url": "https://quizbuffet.com/delf/#sample-questions",
+      "inLanguage": "fr",
+      "about": {
+        "@type": "Thing",
+        "name": "DELF B2 (Diplôme d'études en langue française)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Une libraire de Toulouse confie dans un entretien écrit : « On nous annonce la mort du livre depuis l'arrivée de la télévision. Puis d'internet. Puis des liseuses. Nous sommes toujours là, un peu fatigués d'assister à nos propres funérailles. » Quel ton adopte-t-elle ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Une colère violente contre les médias numériques"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Un enthousiasme pour les liseuses électroniques"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Une profonde tristesse devant la disparition des librairies"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Un humour lassé face aux prophéties répétées",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« Un peu fatigués d'assister à nos propres funérailles » est une image drôle qui exprime la lassitude."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Extrait d'un article de Genève : « La ville a installé des fontaines d'eau potable dans tous les parcs. Ces équipements, très appréciés l'été, réduisent aussi l'achat de bouteilles en plastique. » À quoi renvoie « ces équipements » ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Aux parcs de la ville de Genève"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Aux bancs publics situés près des points d'eau"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Aux bouteilles en plastique vendues"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Aux fontaines installées dans les parcs",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« Ces équipements » reprend « des fontaines d'eau potable » mentionnées dans la phrase précédente."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Transcription d'un bulletin d'informations régional : « Trafic perturbé ce matin sur la ligne de train entre Nantes et Angers. En cause, un arbre tombé sur les voies pendant la nuit. La circulation devrait reprendre normalement en début d'après-midi. » Pourquoi le trafic est-il perturbé ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Une panne électrique a touché la gare d'Angers"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Les conducteurs de train sont en grève ce matin"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Des travaux sont prévus sur la ligne toute la semaine"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Un arbre est tombé sur les voies pendant la nuit",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Le bulletin indique : « En cause, un arbre tombé sur les voies pendant la nuit »."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Un conférencier dit : « On pourrait penser que... En réalité, ... ». Pour une question sur son opinion, quelle stratégie d'écoute est la plus utile ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Ignorer les mots de liaison pour se concentrer uniquement sur les noms et les verbes"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Retenir surtout l'idée qui précède « En réalité »"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Considérer que les deux idées ont la même valeur"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Repérer les connecteurs d'opposition qui introduisent sa vraie position",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« On pourrait penser que » présente une idée qu'il va écarter ; « En réalité » introduit sa véritable opinion."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "« Dans son discours, la ministre a mis l'accent sur la formation. » Que signifie l'expression ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Elle en a minimisé l'importance"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Elle a parlé avec un accent"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Elle l'a sévèrement critiquée"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Elle a souligné son importance",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« Mettre l'accent sur », c'est insister sur un point."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "« Le départ du président est ___ : il quittera ses fonctions demain. » Quel mot convient ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "immanent"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "émanant"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "éminent"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "imminent",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« Imminent » qualifie ce qui va se produire très prochainement."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Quelle phrase concède un point avant de défendre sa position ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Le télétravail isole les salariés, donc il faut l'interdire."
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Le télétravail évite de longs trajets, et il isole aussi."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Comme le télétravail isole, il permet d'éviter les trajets."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Certes, le télétravail isole ; il évite néanmoins de longs trajets.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "« Certes ... néanmoins » reconnaît un inconvénient puis affirme la position : c'est la concession."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Quel élément de la grille est favorisé par l'emploi de connecteurs variés ?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Le tirage du sujet"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "La prononciation des voyelles nasales du français"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "La durée de la préparation"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "L'enchaînement logique des idées",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "La grille valorise des idées qui s'enchaînent logiquement grâce à des connecteurs variés."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment se déroule l'examen du DELF B2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le DELF B2 compte quatre épreuves. Les trois épreuves collectives se suivent et durent 2 h 30 : compréhension de l'oral (30 minutes), compréhension des écrits (1 heure) et production écrite (1 heure). L'épreuve individuelle de production orale dure 20 minutes au plus, après 30 minutes de préparation, devant deux examinateurs : un monologue suivi où vous défendez un point de vue, puis un débat avec l'examinateur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle note faut-il pour réussir le DELF B2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque épreuve est notée sur 25, soit 100 points au total. Il faut au moins 50 sur 100, et au moins 5 sur 25 dans chaque épreuve : une note inférieure à 5 sur 25 est éliminatoire, même si le total dépasse 50."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le DELF B2 est-il valable à vie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Le manuel du candidat indique que le diplôme est valable à vie. Après la réussite, votre centre peut vous remettre une attestation de réussite provisoire en attendant le diplôme officiel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À quoi sert le DELF B2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selon France Éducation international, le DELF B2, comme les DALF C1 et C2, permet d'entrer à l'université française, européenne ou francophone et dans certaines grandes écoles. Il peut aussi valoriser un CV pour un emploi où l'on parle français. Vérifiez toujours le niveau exigé par l'établissement ou l'employeur qui vous intéresse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte le DELF B2 et où s'inscrire ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les tarifs et les dates sont fixés par chaque centre d'examen agréé, en France comme à l'étranger. Le site de France Éducation international publie la liste des centres : contactez le plus proche de chez vous. Après l'inscription, vous recevez une convocation avec le lieu, la date et l'heure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il avoir le DELF B1 pour passer le DELF B2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Chaque diplôme est indépendant : vous pouvez vous inscrire directement au niveau de votre choix, sans justifier d'un diplôme ou d'un test précédent. Pour estimer votre niveau, France Éducation international propose notamment le TCF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on repasser le DELF B2 en cas d'échec ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Vous pouvez vous inscrire au même examen pour une session suivante, autant de fois que vous le souhaitez, à condition d'avoir reçu vos résultats avant de vous réinscrire. Les résultats doivent être communiqués dans un délai de deux mois au plus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce quiz suffit-il pour préparer le DELF B2 ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, c'est un complément. Le vrai examen fait écouter des documents audio, demande un texte argumenté d'au moins 250 mots et un oral face à deux examinateurs. Un quiz à choix multiples ne peut pas noter ces productions. Il vous aide à lire vite et juste, à repérer les opinions dans des transcriptions, à revoir la grammaire B2 et à connaître la méthode et la grille de chaque épreuve."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Le guide d’étude DELF B2",
+      "description": "500 questions d'entraînement au DELF B2 avec corrigés : compréhension des écrits, de l'oral (transcriptions), grammaire B2 et méthode pour l'écrit",
+      "url": "https://quizbuffet.com/delf/",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "fr",
+      "image": "https://quizbuffet.com/icons/og/delf.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/delf/"
+      }
     }
   ]
 }
   </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <noscript>
     <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
-      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+      JavaScript est désactivé. Vous pouvez tout de même lire cette page, mais les quiz interactifs, la navigation et les paramètres de QuizBuffet nécessitent JavaScript.
     </div>
   </noscript>
-  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <div id="nav" role="navigation" aria-label="Navigation principale"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> DELF (Diplome d&#39;etudes en langue francaise)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #17</div>
-      <h1 class="cs-hero-title">DELF (Diplome d&#39;etudes en langue francaise)</h1>
-      <p class="cs-hero-meta"><strong translate="no">DELF</strong> · France Education international · Languages</p>
-      <p class="cs-hero-tagline">Official French language diplomas from A1 to B2</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">DELF</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="delf">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: DELF (Diplome d&#39;etudes en langue francaise) (DELF)">
-        <input type="hidden" name="cert_slug" value="delf">
-        <input type="hidden" name="cert_name" value="DELF (Diplome d&#39;etudes en langue francaise)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20DELF%20(Diplome%20d'etudes%20en%20langue%20francaise)%20(DELF)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The DELF certifies French as a foreign language at levels A1 to B2 of the Common European Framework. It is recognized worldwide for study, work, and immigration. The DALF covers the C1 and C2 levels.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=France%20Education%20international%20DELF%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official France Education international exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DDELF%2520DELF%2520(Diplome%2520d'etudes%2520en%2520langue%2520francaise)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">DELF courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=DELF%20DELF%20(Diplome%20d'etudes%20en%20langue%20francaise)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">DELF study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=DELF%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">DELF</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus-cs0-004/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+ (CS0-004)</div>
-            <div class="cs-related-meta">CS0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "delf";
-        var code = "DELF";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "DELF (Diplome d'etudes en langue francaise)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Fil d’Ariane"><a href="/">Accueil</a> &rsaquo; DELF B2 (Diplôme d&#39;études en langue française)</nav>
+      <h1>DELF B2 : questions d&#39;entraînement gratuites avec corrigés</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">DELF B2</span><span aria-hidden="true"> · </span>Mis à jour en déc. 2026</span></p>
+      <p>Test d’entraînement gratuit DELF B2, avec <strong>plus de 500 questions de type examen</strong> réparties sur 5 domaines et organisées comme le véritable examen <span translate="no">DELF B2</span>. Utilisez-le comme examen blanc, comme épreuve d’essai ou comme quiz rapide. Correction immédiate, sans compte.</p>
+      <p>Le DELF B2 est un diplôme officiel de français langue étrangère délivré par le ministère français de l&#39;Éducation nationale et géré par France Éducation international. Il correspond au niveau B2 du Cadre européen commun de référence pour les langues (CECRL) et évalue quatre compétences : compréhension de l&#39;oral, compréhension des écrits, production écrite et production orale, chacune notée sur 25. Selon le manuel du candidat, il permet notamment d&#39;entrer à l&#39;université française, européenne ou francophone et dans certaines grandes écoles, et il est valable à vie. Cette page propose 500 questions d&#39;entraînement originales, rédigées en français, avec un corrigé pour chaque réponse : des textes courts à lire, des extraits d&#39;émissions présentés sous forme de transcriptions (le site n&#39;a pas d&#39;audio), des points de grammaire et de lexique de niveau B2, et la méthode des épreuves de production. Soyons clairs : le vrai examen comprend une écoute de documents audio, un texte argumenté d&#39;au moins 250 mots et un oral face à deux examinateurs, que ce quiz à choix multiples ne peut ni reproduire ni noter. Utilisez-le pour réviser, puis entraînez-vous aussi à écouter, à écrire et à parler. QuizBuffet est un site indépendant, sans lien avec France Éducation international, le ministère de l&#39;Éducation nationale ou les centres d&#39;examen.</p>
+      <p><em>4 épreuves notées sur 25 · Réussite à 50 sur 100, avec au moins 5 sur 25 par épreuve · 2 h 30 d&#39;épreuves collectives et 20 min d&#39;oral · Diplôme valable à vie</em></p>
+      <h2>L’examen en bref</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>4 épreuves notées sur 25 : compréhension de l&#39;oral, compréhension des écrits, production écrite (un texte argumenté de 250 mots minimum) et production orale (monologue suivi puis débat)</td></tr>
+          <tr><th scope="row">Durée</th><td>170 minutes</td></tr>
+          <tr><th scope="row">Note de réussite</th><td>50 points sur 100 au total, avec au moins 5 sur 25 dans chaque épreuve (une note inférieure à 5 sur 25 est éliminatoire)</td></tr>
+          <tr><th scope="row">Coût</th><td>Fixé par chaque centre d&#39;examen : renseignez-vous auprès du centre le plus proche de chez vous</td></tr>
+          <tr><th scope="row">Modalités de passage</th><td>Sur papier, dans un centre d&#39;examen agréé. Épreuves collectives de 2 h 30 (compréhension de l&#39;oral 30 min, compréhension des écrits 1 h, production écrite 1 h), puis épreuve individuelle de production orale de 20 min au plus, après 30 min de préparation, devant deux examinateurs</td></tr>
+          <tr><th scope="row">Validité</th><td>À vie</td></tr>
+          <tr><th scope="row">Conditions préalables</th><td>Aucun : vous pouvez vous inscrire directement au DELF B2 sans avoir passé le B1 ni un autre test</td></tr>
+          <tr><th scope="row">Nouvelle tentative</th><td>Autant de fois que vous le souhaitez, à une session suivante, à condition d&#39;avoir reçu vos résultats avant de vous réinscrire</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source : <a href="https://www.france-education-international.fr/delf-dalf" rel="noopener" target="_blank">page officielle de l’examen</a></p>
+      
+      
+      <h2 id="sample-questions">Exemples de questions de l’examen DELF B2</h2>
+      <p>Essayez 8 questions tirées des différents domaines de l’examen. Choisissez votre réponse, puis ouvrez Voir la réponse pour la vérifier.</p>
+      <div class="seo-cq" data-qb-q="delf/comprehension-des-ecrits/89" data-key="3">
+        <p class="seo-cq-dom"><a href="/delf/comprehension-des-ecrits/">1.0 Compréhension des écrits (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Une libraire de Toulouse confie dans un entretien écrit : « On nous annonce la mort du livre depuis l&#39;arrivée de la télévision. Puis d&#39;internet. Puis des liseuses. Nous sommes toujours là, un peu fatigués d&#39;assister à nos propres funérailles. » Quel ton adopte-t-elle ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Une colère violente contre les médias numériques</li><li>B. Un enthousiasme pour les liseuses électroniques</li><li>C. Une profonde tristesse devant la disparition des librairies</li><li>D. Un humour lassé face aux prophéties répétées</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : D. Un humour lassé face aux prophéties répétées</strong></p>
+          <p>« Un peu fatigués d&#39;assister à nos propres funérailles » est une image drôle qui exprime la lassitude.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/comprehension-des-ecrits/39" data-key="1">
+        <p class="seo-cq-dom"><a href="/delf/comprehension-des-ecrits/">1.0 Compréhension des écrits (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> Extrait d&#39;un article de Genève : « La ville a installé des fontaines d&#39;eau potable dans tous les parcs. Ces équipements, très appréciés l&#39;été, réduisent aussi l&#39;achat de bouteilles en plastique. » À quoi renvoie « ces équipements » ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Aux parcs de la ville de Genève</li><li>B. Aux fontaines installées dans les parcs</li><li>C. Aux bancs publics situés près des points d&#39;eau</li><li>D. Aux bouteilles en plastique vendues</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : B. Aux fontaines installées dans les parcs</strong></p>
+          <p>« Ces équipements » reprend « des fontaines d&#39;eau potable » mentionnées dans la phrase précédente.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/comprehension-de-l-oral/60" data-key="0">
+        <p class="seo-cq-dom"><a href="/delf/comprehension-de-l-oral/">2.0 Compréhension de l&#39;oral (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Transcription d&#39;un bulletin d&#39;informations régional : « Trafic perturbé ce matin sur la ligne de train entre Nantes et Angers. En cause, un arbre tombé sur les voies pendant la nuit. La circulation devrait reprendre normalement en début d&#39;après-midi. » Pourquoi le trafic est-il perturbé ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Un arbre est tombé sur les voies pendant la nuit</li><li>B. Une panne électrique a touché la gare d&#39;Angers</li><li>C. Les conducteurs de train sont en grève ce matin</li><li>D. Des travaux sont prévus sur la ligne toute la semaine</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : A. Un arbre est tombé sur les voies pendant la nuit</strong></p>
+          <p>Le bulletin indique : « En cause, un arbre tombé sur les voies pendant la nuit ».</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/comprehension-de-l-oral/117" data-key="3">
+        <p class="seo-cq-dom"><a href="/delf/comprehension-de-l-oral/">2.0 Compréhension de l&#39;oral (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Un conférencier dit : « On pourrait penser que... En réalité, ... ». Pour une question sur son opinion, quelle stratégie d&#39;écoute est la plus utile ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Ignorer les mots de liaison pour se concentrer uniquement sur les noms et les verbes</li><li>B. Retenir surtout l&#39;idée qui précède « En réalité »</li><li>C. Considérer que les deux idées ont la même valeur</li><li>D. Repérer les connecteurs d&#39;opposition qui introduisent sa vraie position</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : D. Repérer les connecteurs d&#39;opposition qui introduisent sa vraie position</strong></p>
+          <p>« On pourrait penser que » présente une idée qu&#39;il va écarter ; « En réalité » introduit sa véritable opinion.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/grammaire-et-lexique-b2/18" data-key="0">
+        <p class="seo-cq-dom"><a href="/delf/grammaire-et-lexique-b2/">3.0 Grammaire et lexique B2</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> « Dans son discours, la ministre a mis l&#39;accent sur la formation. » Que signifie l&#39;expression ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Elle a souligné son importance</li><li>B. Elle en a minimisé l&#39;importance</li><li>C. Elle a parlé avec un accent</li><li>D. Elle l&#39;a sévèrement critiquée</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : A. Elle a souligné son importance</strong></p>
+          <p>« Mettre l&#39;accent sur », c&#39;est insister sur un point.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/grammaire-et-lexique-b2/90" data-key="0">
+        <p class="seo-cq-dom"><a href="/delf/grammaire-et-lexique-b2/">3.0 Grammaire et lexique B2</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> « Le départ du président est ___ : il quittera ses fonctions demain. » Quel mot convient ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. imminent</li><li>B. immanent</li><li>C. émanant</li><li>D. éminent</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : A. imminent</strong></p>
+          <p>« Imminent » qualifie ce qui va se produire très prochainement.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/production-ecrite/33" data-key="1">
+        <p class="seo-cq-dom"><a href="/delf/production-ecrite/">4.0 Production écrite (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Quelle phrase concède un point avant de défendre sa position ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Le télétravail isole les salariés, donc il faut l&#39;interdire.</li><li>B. Certes, le télétravail isole ; il évite néanmoins de longs trajets.</li><li>C. Le télétravail évite de longs trajets, et il isole aussi.</li><li>D. Comme le télétravail isole, il permet d&#39;éviter les trajets.</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : B. Certes, le télétravail isole ; il évite néanmoins de longs trajets.</strong></p>
+          <p>« Certes ... néanmoins » reconnaît un inconvénient puis affirme la position : c&#39;est la concession.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="delf/production-orale/15" data-key="2">
+        <p class="seo-cq-dom"><a href="/delf/production-orale/">5.0 Production orale (DELF B2)</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Quel élément de la grille est favorisé par l&#39;emploi de connecteurs variés ?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Le tirage du sujet</li><li>B. La prononciation des voyelles nasales du français</li><li>C. L&#39;enchaînement logique des idées</li><li>D. La durée de la préparation</li></ul>
+        <details class="seo-cq-ans"><summary>Voir la réponse</summary>
+          <p><strong>Réponse : C. L&#39;enchaînement logique des idées</strong></p>
+          <p>La grille valorise des idées qui s&#39;enchaînent logiquement grâce à des connecteurs variés.</p>
+        </details>
+      </div>
+      <h2>Domaines de l’examen</h2>
+      <ul>
+          <li><a href="/delf/comprehension-des-ecrits/"><strong>1.0 Compréhension des écrits (DELF B2)</strong>, 140 questions</a></li>
+          <li><a href="/delf/comprehension-de-l-oral/"><strong>2.0 Compréhension de l&#39;oral (DELF B2)</strong>, 120 questions</a></li>
+          <li><a href="/delf/grammaire-et-lexique-b2/"><strong>3.0 Grammaire et lexique B2</strong>, 128 questions</a></li>
+          <li><a href="/delf/production-ecrite/"><strong>4.0 Production écrite (DELF B2)</strong>, 60 questions</a></li>
+          <li><a href="/delf/production-orale/"><strong>5.0 Production orale (DELF B2)</strong>, 52 questions</a></li>
+      </ul>
+      <h2 id="acronyms">Liste des sigles de l’examen <span translate="no">DELF B2</span></h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">DELF</dt><dd>Diplôme d&#39;études en langue française, diplôme officiel des niveaux A1 à B2 du CECRL</dd></div>
+        <div><dt translate="no">DALF</dt><dd>Diplôme approfondi de langue française, diplôme officiel des niveaux C1 et C2</dd></div>
+        <div><dt translate="no">CECRL</dt><dd>Cadre européen commun de référence pour les langues, qui décrit six niveaux de A1 à C2</dd></div>
+        <div><dt translate="no">FEI</dt><dd>France Éducation international, établissement qui gère le DELF et le DALF pour le ministère de l&#39;Éducation nationale</dd></div>
+        <div><dt translate="no">CIEP</dt><dd>Centre international d&#39;études pédagogiques, ancien nom de France Éducation international</dd></div>
+        <div><dt translate="no">TCF</dt><dd>Test de connaissance du français, test de niveau proposé par France Éducation international</dd></div>
+        <div><dt translate="no">TEF</dt><dd>Test d&#39;évaluation de français, test de niveau de la Chambre de commerce et d&#39;industrie de Paris Île-de-France</dd></div>
+        <div><dt translate="no">CO</dt><dd>Compréhension de l&#39;oral, première épreuve collective du DELF (30 minutes au B2)</dd></div>
+        <div><dt translate="no">CE</dt><dd>Compréhension des écrits, deuxième épreuve collective du DELF (1 heure au B2)</dd></div>
+        <div><dt translate="no">PE</dt><dd>Production écrite, troisième épreuve collective du DELF (1 heure au B2, 250 mots minimum)</dd></div>
+        <div><dt translate="no">PO</dt><dd>Production orale, épreuve individuelle du DELF (20 minutes au plus au B2, après 30 minutes de préparation)</dd></div>
+        <div><dt translate="no">A1</dt><dd>Niveau introductif ou de découverte du CECRL</dd></div>
+        <div><dt translate="no">A2</dt><dd>Niveau intermédiaire ou de survie du CECRL</dd></div>
+        <div><dt translate="no">B1</dt><dd>Niveau seuil du CECRL, premier niveau d&#39;utilisateur indépendant</dd></div>
+        <div><dt translate="no">B2</dt><dd>Niveau avancé ou indépendant du CECRL, celui du DELF B2</dd></div>
+        <div><dt translate="no">C1</dt><dd>Niveau autonome du CECRL, évalué par le DALF C1</dd></div>
+        <div><dt translate="no">C2</dt><dd>Niveau de maîtrise du CECRL, évalué par le DALF C2</dd></div>
+        <div><dt translate="no">FLE</dt><dd>Français langue étrangère, enseignement du français à des personnes dont ce n&#39;est pas la langue maternelle</dd></div>
+        <div><dt translate="no">FLS</dt><dd>Français langue seconde, français appris dans un pays ou une école où il est la langue de scolarisation</dd></div>
+        <div><dt translate="no">QCM</dt><dd>Questionnaire à choix multiples ; au DELF B2, il faut choisir la bonne réponse parmi trois choix</dd></div>
+        <div><dt translate="no">DGESCO</dt><dd>Direction générale de l&#39;enseignement scolaire, qui signe avec France Éducation international la convention du DELF scolaire en France</dd></div>
+        <div><dt translate="no">CASNAV</dt><dd>Centre académique pour la scolarisation des enfants allophones nouvellement arrivés et des enfants issus de familles itinérantes et de voyageurs</dd></div>
+        <div><dt translate="no">UPE2A</dt><dd>Unité pédagogique pour élèves allophones arrivants, dispositif de français langue seconde dans les écoles françaises</dd></div>
+        <div><dt translate="no">RFI</dt><dd>Radio France Internationale, qui propose en ligne des tests pour situer son niveau de français</dd></div>
+        <div><dt translate="no">COD</dt><dd>Complément d&#39;objet direct, avec lequel le participe passé conjugué avec avoir s&#39;accorde s&#39;il est placé avant</dd></div>
+        <div><dt translate="no">COI</dt><dd>Complément d&#39;objet indirect, introduit par une préposition (parler à quelqu&#39;un) et repris par lui, leur, y ou en</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/delf/acronyms/">Les 26 sigles de l’examen DELF B2</a></p>
+      <h2 id="key-terms">Termes et notions clés de l’examen <span translate="no">DELF B2</span></h2>
+      <dl class="seo-terms">
+        <div><dt>Épreuves collectives</dt><dd>Les trois épreuves passées en salle avec d&#39;autres candidats : compréhension de l&#39;oral, compréhension des écrits et production écrite, 2 h 30 au total</dd></div>
+        <div><dt>Épreuve individuelle</dt><dd>La production orale, passée seul devant deux examinateurs</dd></div>
+        <div><dt>Note éliminatoire</dt><dd>Note inférieure à 5 sur 25 dans une épreuve, qui fait échouer au diplôme même avec un total de 50 sur 100</dd></div>
+        <div><dt>Convocation</dt><dd>Document reçu après l&#39;inscription, avec le lieu, la date, l&#39;heure et le code candidat</dd></div>
+        <div><dt>Code candidat</dt><dd>Numéro inscrit sur la convocation, à recopier sur la première page de la copie, un chiffre par case</dd></div>
+        <div><dt>Nom d&#39;emprunt</dt><dd>Pseudonyme à utiliser dans ses réponses écrites pour respecter l&#39;anonymat de la copie</dd></div>
+        <div><dt>Attestation de réussite</dt><dd>Document provisoire remis par le centre après la réussite, en attendant le diplôme officiel</dd></div>
+        <div><dt>Double évaluation</dt><dd>Principe selon lequel deux correcteurs notent les épreuves collectives et deux examinateurs l&#39;épreuve individuelle</dd></div>
+        <div><dt>Version tout public</dt><dd>Version du DELF pour les adolescents et les adultes</dd></div>
+        <div><dt>Version junior</dt><dd>Version du DELF pour les adolescents, avec des thèmes adaptés à leur vie personnelle et scolaire</dd></div>
+        <div><dt>Version scolaire</dt><dd>Version du DELF passée dans le cadre scolaire ; en France, elle ne concerne que les niveaux A1, A2 et B1</dd></div>
+        <div><dt>DELF Prim</dt><dd>Version du DELF pour les enfants scolarisés en école élémentaire</dd></div>
+        <div><dt>DELF Pro</dt><dd>Version du DELF orientée vers le monde professionnel, pour les grands adolescents et les adultes</dd></div>
+        <div><dt>Document déclencheur</dt><dd>Court document qui sert de point de départ à la production écrite ou au monologue suivi</dd></div>
+        <div><dt>Consigne</dt><dd>Énoncé qui précise le type de texte, le destinataire, le thème et la longueur attendus</dd></div>
+        <div><dt>Brouillon</dt><dd>Feuille fournie pour préparer ses idées et son plan ; elle n&#39;est pas corrigée</dd></div>
+        <div><dt>Grille d&#39;évaluation</dt><dd>Liste des critères et des points utilisée par les correcteurs et les examinateurs</dd></div>
+        <div><dt>Monologue suivi</dt><dd>Première partie de l&#39;oral : dégager le thème d&#39;un document et défendre un point de vue argumenté pendant 5 à 7 minutes</dd></div>
+        <div><dt>Exercice en interaction</dt><dd>Deuxième partie de l&#39;oral : un débat où l&#39;examinateur pose des questions et le candidat défend et nuance sa position</dd></div>
+        <div><dt>Problématique</dt><dd>Question soulevée par le document, que le candidat formule puis discute</dd></div>
+        <div><dt>Texte argumentatif</dt><dd>Texte qui défend une position avec des arguments et des exemples pour convaincre</dd></div>
+        <div><dt>Texte informatif</dt><dd>Texte qui présente des faits ou une situation, souvent sur la France ou l&#39;espace francophone</dd></div>
+        <div><dt>Vrai ou faux avec justification</dt><dd>Type de question de compréhension des écrits où il faut cocher vrai ou faux puis relever la phrase du texte qui le prouve</dd></div>
+        <div><dt>Question à réponse courte</dt><dd>Question où l&#39;on écrit un mot, une date, un chiffre ou une reformulation</dd></div>
+        <div><dt>Respect de la consigne</dt><dd>Critère de la production écrite : type de texte, thème et 250 mots minimum</dd></div>
+        <div><dt>Correction sociolinguistique</dt><dd>Critère qui évalue les formules d&#39;appel et de politesse et le registre adaptés au destinataire</dd></div>
+        <div><dt>Cohérence et cohésion</dt><dd>Critère qui évalue la structure en paragraphes, la ponctuation, la mise en page et les connecteurs</dd></div>
+        <div><dt>Registre de langue</dt><dd>Niveau de langue (familier, courant, soutenu) choisi selon la situation et le destinataire</dd></div>
+        <div><dt>Formule d&#39;appel</dt><dd>Formule qui ouvre une lettre, par exemple « Madame, Monsieur, »</dd></div>
+        <div><dt>Formule de politesse</dt><dd>Formule qui termine une lettre formelle, par exemple « Veuillez agréer, Madame, Monsieur, mes salutations distinguées »</dd></div>
+        <div><dt>Connecteur logique</dt><dd>Mot qui marque le lien entre les idées : cause, conséquence, opposition, concession, but</dd></div>
+        <div><dt>Concession</dt><dd>Fait de reconnaître un argument adverse avant de défendre sa position (certes, bien que, toutefois)</dd></div>
+        <div><dt>Nuancer</dt><dd>Présenter les avantages et les inconvénients, ou limiter une affirmation, au lieu d&#39;un avis tranché</dd></div>
+        <div><dt>Reformuler</dt><dd>Dire la même idée avec d&#39;autres mots ou une autre structure de phrase</dd></div>
+        <div><dt>Concordance des temps</dt><dd>Règle qui adapte le temps de la subordonnée au temps de la principale, au discours indirect par exemple</dd></div>
+        <div><dt>Subjonctif</dt><dd>Mode employé après les expressions de volonté, de sentiment, de doute et certaines conjonctions (bien que, pour que)</dd></div>
+        <div><dt>Conditionnel</dt><dd>Mode de l&#39;hypothèse, de la politesse et de l&#39;information non confirmée</dd></div>
+        <div><dt>Gérondif</dt><dd>Forme en + participe présent qui exprime la simultanéité, la manière, le moyen ou la condition</dd></div>
+        <div><dt>Plus-que-parfait</dt><dd>Temps qui marque une action antérieure à une autre action passée</dd></div>
+        <div><dt>Périphrase</dt><dd>Groupe de mots qui remplace un mot oublié ou évite une répétition</dd></div>
+        <div><dt>Morphosyntaxe</dt><dd>Critère de l&#39;oral qui évalue les phrases, les temps, les accords et l&#39;autocorrection</dd></div>
+        <div><dt>Phonologie</dt><dd>Critère de l&#39;oral qui évalue la clarté de la prononciation, le débit et l&#39;intonation</dd></div>
+      </dl>
+      <h2>Ressources d’étude</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DDELF%2520B2%2520DELF%2520B2%2520(Dipl%25C3%25B4me%2520d&#39;%25C3%25A9tudes%2520en%2520langue%2520fran%25C3%25A7aise)" rel="nofollow sponsored">Cours DELF B2 sur Udemy</a></li>
+      </ul>
+      <h2>À propos de ce test d’entraînement</h2>
+      <p>Le test d’entraînement DELF B2 (Diplôme d&#39;études en langue française) de QuizBuffet est conçu pour la préparation à l’examen. Chaque question est classée par objectif d’examen et par niveau de difficulté (facile, moyen, assez difficile, difficile), ce qui vous permet de travailler en priorité les points à renforcer. Les sessions sont courtes par défaut (vous choisissez le nombre de questions par session, ou toutes celles du domaine) : vous pouvez ainsi réviser dès que vous avez un moment.</p>
+      <p>Chaque erreur est suivie d’une explication comparative, qui montre pourquoi votre choix était erroné et quelle est réellement la bonne notion. Votre progression est enregistrée localement, dans votre navigateur : rien n’est envoyé sur un serveur et aucune inscription n’est demandée.</p>
+      <p class="cert-trust">Les questions sont rédigées à partir des objectifs publiés pour l’examen <span translate="no">DELF B2</span>, puis vérifiées (exactitude et équilibre) avant leur mise en ligne. <a href="/about/">Comment QuizBuffet rédige et relit ses questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Dernière mise à jour : 23 décembre 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">Le guide DELF B2</h2>
+        <p class="cert-guide-subtitle">Tout ce qu’il faut savoir avant de passer l’examen DELF B2 (Diplôme d&#39;études en langue française)</p>
+      </header>
+
+      <h3 id="delf-why-it-matters">Pourquoi DELF B2 compte en 2026</h3>
+      <p>La certification DELF B2 (Diplôme d'études en langue française) compte parmi les titres les plus reconnus délivrés par France Éducation international. En 2026, les données de recrutement montrent encore que DELF B2 figure dans les offres d’emploi comme une exigence ou un atout majeur pour les postes visés. Elle atteste que vous savez mobiliser de véritables connaissances pratiques, et pas seulement restituer des faits, dans 5 domaines d’examen distincts, dont le plus fortement pondéré est « Compréhension des écrits (DELF B2) ». Pour les candidats qui évoluent dans l’écosystème France Éducation international, DELF B2 indique clairement à un recruteur que vous avez investi dans une compétence mesurable et vérifiée par un tiers.</p>
+
+      <h3 id="delf-who-should-take">À qui s’adresse DELF B2</h3>
+      <p>DELF B2 s’adresse avant tout aux professionnels qui travaillent dans l’écosystème France Éducation international ou qui souhaitent s’en rapprocher. En bref : Questions d'entraînement au DELF B2 avec corrigés : compréhension des écrits, compréhension de l'oral sur transcriptions, grammaire et lexique B2, méthode de la production écrite et orale. En début de carrière, DELF B2 est l’un des titres les plus rapides à ajouter à un CV parmi ceux que les recruteurs recherchent activement. En milieu de carrière, cette certification officialise les compétences que vous utilisez déjà au quotidien et ouvre l’accès aux postes qui l’exigent. En cas de reconversion, elle vous fournit un programme structuré qui indique précisément quoi étudier et dans quel ordre, selon le poids réel de chaque partie à l’examen.</p>
+
+      <h3 id="delf-exam-structure">Structure et difficulté de l’examen</h3>
+      <p>L’examen DELF B2 (Diplôme d'études en langue française) est organisé en 5 domaines, chacun pondéré selon le guide officiel publié par France Éducation international. Le domaine le plus lourd est « Compréhension des écrits (DELF B2) », avec <strong>28 % de l’examen</strong> : c’est donc là que vous devez concentrer l’essentiel de votre préparation. Le plus léger est « Production orale (DELF B2) », avec 10 % : vous pouvez lui consacrer un temps de révision à peu près proportionnel, sans en faire trop. <br><br>Précisions sur le format : 4 épreuves notées sur 25 · Réussite à 50 sur 100, avec au moins 5 sur 25 par épreuve · 2 h 30 d'épreuves collectives et 20 min d'oral · Diplôme valable à vie. Suivre la pondération des domaines est le levier le plus efficace, et celui que les candidats négligent le plus : beaucoup révisent trop des parties peu pondérées, simplement parce qu’ils s’y sentent à l’aise.</p>
+
+      <h3 id="delf-study-plan">Comment se préparer</h3>
+      <p>Un plan pratique en quatre étapes pour DELF B2 :</p>
+      <ol class="cert-guide-steps">
+        <li>Lisez le guide officiel de l’examen DELF B2 publié par France Éducation international et notez chaque sous-objectif. Cette liste devient votre feuille de route.</li>
+        <li>Faites les quiz par domaine de cette page dans l’ordre de pondération (le plus lourd d’abord). Visez 80 % dans chaque domaine avant de passer au suivant.</li>
+        <li>Quand vous manquez une question, lisez l’explication de chaque mauvaise réponse : c’est dans cette comparaison que la compréhension se construit.</li>
+        <li>Une fois chaque domaine à 80 % ou plus, refaites le quiz mixte à plusieurs reprises pour vous mettre dans les conditions réelles de l’examen, tous thèmes confondus.</li>
+      </ol>
+
+      <h3 id="delf-career">Débouchés et rémunération</h3>
+      <p>DELF B2 ouvre l’accès à des postes de l’écosystème France Éducation international pour lesquels la certification sert de critère de sélection. La rémunération varie selon la région et l’employeur, mais ce titre relève systématiquement le niveau à partir duquel vous pouvez négocier.</p>
+
+      <h3 id="delf-pitfalls">Les pièges courants</h3>
+      <p>Trois pièges font échouer les candidats à DELF B2 : (1) apprendre des sigles par cœur au lieu de s’exercer à appliquer les notions à des cas concrets, alors que l’examen repose sur des mises en situation et non sur du vocabulaire. (2) Délaisser le domaine le plus pondéré parce qu’il paraît moins intéressant : négliger « Compréhension des écrits (DELF B2) » peut suffire à faire échouer tout l’examen. (3) Ne pas chronométrer ses séances d’entraînement, alors que l’examen se déroule en temps limité et que la gestion du temps est une compétence à part entière. Entraînez-vous en temps limité pendant les deux dernières semaines de préparation.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">DELF B2</span> : vos questions, nos réponses</h2>
+        <div class="cert-faq-item">
+          <h3>Comment se déroule l&#39;examen du DELF B2 ?</h3>
+          <p>Le DELF B2 compte quatre épreuves. Les trois épreuves collectives se suivent et durent 2 h 30 : compréhension de l&#39;oral (30 minutes), compréhension des écrits (1 heure) et production écrite (1 heure). L&#39;épreuve individuelle de production orale dure 20 minutes au plus, après 30 minutes de préparation, devant deux examinateurs : un monologue suivi où vous défendez un point de vue, puis un débat avec l&#39;examinateur.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Quelle note faut-il pour réussir le DELF B2 ?</h3>
+          <p>Chaque épreuve est notée sur 25, soit 100 points au total. Il faut au moins 50 sur 100, et au moins 5 sur 25 dans chaque épreuve : une note inférieure à 5 sur 25 est éliminatoire, même si le total dépasse 50.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Le DELF B2 est-il valable à vie ?</h3>
+          <p>Oui. Le manuel du candidat indique que le diplôme est valable à vie. Après la réussite, votre centre peut vous remettre une attestation de réussite provisoire en attendant le diplôme officiel.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>À quoi sert le DELF B2 ?</h3>
+          <p>Selon France Éducation international, le DELF B2, comme les DALF C1 et C2, permet d&#39;entrer à l&#39;université française, européenne ou francophone et dans certaines grandes écoles. Il peut aussi valoriser un CV pour un emploi où l&#39;on parle français. Vérifiez toujours le niveau exigé par l&#39;établissement ou l&#39;employeur qui vous intéresse.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Combien coûte le DELF B2 et où s&#39;inscrire ?</h3>
+          <p>Les tarifs et les dates sont fixés par chaque centre d&#39;examen agréé, en France comme à l&#39;étranger. Le site de France Éducation international publie la liste des centres : contactez le plus proche de chez vous. Après l&#39;inscription, vous recevez une convocation avec le lieu, la date et l&#39;heure.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Faut-il avoir le DELF B1 pour passer le DELF B2 ?</h3>
+          <p>Non. Chaque diplôme est indépendant : vous pouvez vous inscrire directement au niveau de votre choix, sans justifier d&#39;un diplôme ou d&#39;un test précédent. Pour estimer votre niveau, France Éducation international propose notamment le TCF.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Peut-on repasser le DELF B2 en cas d&#39;échec ?</h3>
+          <p>Oui. Vous pouvez vous inscrire au même examen pour une session suivante, autant de fois que vous le souhaitez, à condition d&#39;avoir reçu vos résultats avant de vous réinscrire. Les résultats doivent être communiqués dans un délai de deux mois au plus.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Ce quiz suffit-il pour préparer le DELF B2 ?</h3>
+          <p>Non, c&#39;est un complément. Le vrai examen fait écouter des documents audio, demande un texte argumenté d&#39;au moins 250 mots et un oral face à deux examinateurs. Un quiz à choix multiples ne peut pas noter ces productions. Il vous aide à lire vite et juste, à repérer les opinions dans des transcriptions, à revoir la grammaire B2 et à connaître la méthode et la grille de chaque épreuve.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Tests d’entraînement associés</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus-cs0-004/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+ (CS0-004)</div>
+            <div class="cert-related-code" translate="no">CS0-004</div>
+            <div class="cert-related-tag">The current CySA+ exam: threat detection, vulnerability management, and incident response, now with AI in the SOC</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Parcours avec cet examen : <a href="/roadmap/language-and-admissions/">Langues et admissions</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/delf/acronyms/">Les 26 sigles de l’examen DELF B2</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-23">Publié le 23 décembre 2026</time>
+        · Par <span>la rédaction de QuizBuffet</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

@@ -41,6 +41,10 @@ export default {
   'home.banner.codes.title': 'Learn to talk on the radio',
   'home.banner.codes.note': 'Military Radio Basics ({radio} questions), Military Brevity Codes ({brevity}) and Police Radio Codes ({police}).',
   'home.banner.codes.cta': 'Start with radio basics',
+  'home.banner.citizenship.kicker': 'New category: Citizenship',
+  'home.banner.citizenship.title': 'Citizenship practice tests',
+  'home.banner.citizenship.note': 'United States ({us} questions), Canada ({ca}), Australia ({au}, also in French, Spanish and Swahili), France ({fr}) and Germany ({de}).',
+  'home.banner.citizenship.cta': 'Start with the U.S. test',
   // Stars-and-stripes slide of the home banner (U.S. Citizenship Test)
   'home.featuredTest.title': 'U.S. Citizenship Test',
   'home.featuredTest.sub': 'Practice the 2025 civics test: all 128 official questions, 300 practice questions, free',

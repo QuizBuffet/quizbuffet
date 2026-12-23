@@ -33,7 +33,7 @@ DIFFS = {'easy', 'medium', 'medium-hard', 'hard'}
 ABCD = {'a', 'b', 'c', 'd'}
 
 # Correct medical/technical lowercase-then-uppercase tokens. Do not flag.
-ACRONYM_WHITELIST = {'pVT', 'mGy', 'mIU', 'kPa', 'pH', 'mL', 'mRNA', 'tRNA', 'rRNA', 'kWh', 'mAh', 'dBA', 'eGFR',
+ACRONYM_WHITELIST = {'eMASS', 'kVA', 'pVT', 'mGy', 'mIU', 'kPa', 'pH', 'mL', 'mRNA', 'tRNA', 'rRNA', 'kWh', 'mAh', 'dBA', 'eGFR',
                      'iOS', 'ePHI', 'mPOS', 'eSIM', 'iFIX', 'gRPC', 'nSELECT', 'uXXXX', 'xHH', 'mTLS', 'iXBRL',
                      'iSCSI', 'eSATA', 'aPTT', 'aVR', 'aVL', 'aVF', 'tPA', 'hCG', 'hGH',
                      'sUAS', 'eBGP', 'iBGP', 'mTOR', 'gNMI', 'mDNS', 'vSAN', 'vCPU', 'vPC', 'eAPI',

@@ -1,0 +1,50 @@
+// Hawaii Life Producer and Accident and Health or Sickness exams: in-scope concepts from the January 1, 2026 content outlines
+// (Life and Accident and Health general knowledge, plus the Hawaii state law sections).
+export const services = [
+  // Life policies and annuities
+  { a: 'Ordinary whole life', d: 'Permanent coverage with premiums payable for life, a guaranteed death benefit and guaranteed cash value' },
+  { a: 'Single-premium life', d: 'Permanent coverage paid for with one lump-sum premium at issue' },
+  { a: 'Universal life', d: 'Permanent coverage with flexible premiums, an adjustable death benefit and a credited interest rate' },
+  { a: 'Variable life', d: 'Permanent coverage whose cash value is invested in separate accounts chosen by the owner' },
+  { a: 'Indexed life', d: 'Permanent coverage whose interest credit follows a market index, subject to a cap and a floor' },
+  { a: 'Decreasing term', d: 'Term coverage whose death benefit falls over the term, often used to cover a mortgage' },
+  { a: 'Convertible term', d: 'Term coverage that can be exchanged for permanent coverage without proof of insurability' },
+  { a: 'Deferred annuity', d: 'Annuity that builds value during an accumulation period before income payments begin' },
+  { a: 'Survivorship life', d: 'One policy on two lives that pays at the second death' },
+  // Provisions, riders and options
+  { a: 'Waiver of premium', d: 'Rider that keeps the policy in force without premium while the insured is totally disabled' },
+  { a: 'Guaranteed insurability', d: 'Rider that lets the insured buy more coverage at set dates without proving insurability' },
+  { a: 'Grace period', d: 'Time after a premium due date during which the policy stays in force' },
+  { a: 'Incontestability', d: 'Clause that bars the insurer from contesting the policy for misstatements after a set period' },
+  { a: 'Nonforfeiture options', d: 'Cash surrender, reduced paid-up and extended term choices for a lapsing policy with cash value' },
+  { a: 'Settlement options', d: 'Ways the death benefit can be paid, such as lump sum, interest only, fixed period or life income' },
+  { a: 'Irrevocable beneficiary', d: 'Beneficiary whose consent is needed before the owner can change the beneficiary or take most actions' },
+  { a: 'Free look', d: 'Period after delivery when the owner can return the policy for a full refund' },
+  // Application, underwriting and contract law
+  { a: 'Insurable interest', d: 'A real financial or emotional stake in the insured life, required when the policy is bought' },
+  { a: 'Conditional receipt', d: 'Receipt given with the first premium that starts coverage on the stated conditions' },
+  { a: 'Representation', d: 'Statement on an application believed true to the best of what the applicant knows' },
+  { a: 'Aleatory contract', d: 'Contract with an exchange of unequal values that depends on an uncertain event' },
+  { a: 'Contract of adhesion', d: 'Contract drafted by one party and accepted as written, so ambiguities are read against the insurer' },
+  { a: 'Replacement', d: 'Buying a new policy or annuity that ends or reduces an existing one' },
+  { a: 'Key person insurance', d: 'Business-owned coverage on an employee whose death would cause a financial loss to the business' },
+  { a: 'Buy-sell agreement', d: 'Agreement, often funded by life insurance, for owners to buy the interest of an owner who dies' },
+  // Health
+  { a: 'Elimination period', d: 'Waiting time after a disability begins before disability income benefits start' },
+  { a: 'Coinsurance', d: 'Percentage split of covered costs between insurer and insured after the deductible' },
+  { a: 'Residual disability', d: 'Benefit based on lost income when the insured returns to work at reduced earnings' },
+  { a: 'Guaranteed renewable', d: 'Policy the insurer must renew, though it may raise premiums for a whole class' },
+  { a: 'Noncancelable', d: 'Policy the insurer must renew with no change in premium to a stated age' },
+  { a: 'Medicare supplement', d: 'Standardized private policy that pays some costs Original Medicare leaves to the patient' },
+  { a: 'Subrogation', d: 'The insurer\'s right to recover what it paid from a third party who caused the loss' },
+  { a: 'Coordination of benefits', d: 'Rules that set a primary and secondary plan so payments do not exceed the expense' },
+  // Hawaii law
+  { a: 'Insurance Commissioner', d: 'Hawaii official who administers and enforces the Insurance Code, HRS chapter 431' },
+  { a: 'Certificate of authority', d: 'Permission from the commissioner for an insurer to transact insurance in Hawaii' },
+  { a: 'Temporary license', d: 'Producer license the commissioner may issue without an exam to service a business, such as after a producer dies' },
+  { a: 'Controlled business', d: 'Insurance a producer places on his or her own life, property or risks, or those of immediate family or an employer or firm the producer belongs to' },
+  { a: 'Guaranty association', d: 'Hawaii Life and Disability Insurance Guaranty Association, which protects policyholders of failed member insurers within limits' },
+  { a: 'Prepaid Health Care Act', d: 'Hawaii law, HRS chapter 393, that requires employers to provide health care coverage to eligible employees' },
+  { a: 'Temporary Disability Insurance', d: 'Hawaii program, HRS chapter 392, that partly replaces wages lost to off-the-job sickness or injury' },
+  { a: 'Mandated benefits', d: 'Coverages Hawaii law requires accident and health policies to include, such as newborn coverage' },
+];

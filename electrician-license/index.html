@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEC / State License Practice Test (Coming Soon)</title>
-  <meta name="description" content="NEC / State License practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <title>Journeyman Electrician Practice Test: Free NEC Questions</title>
+  <meta name="description" content="Free journeyman electrician practice test on the NEC: 704 questions on services, feeders, branch circuits, wiring methods, motors and load calculations">
   <link rel="canonical" href="https://quizbuffet.com/electrician-license/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="NEC / State License Practice Test (Coming Soon)">
-  <meta property="og:description" content="NEC / State License practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta property="og:title"       content="Journeyman Electrician Practice Test: Free NEC Questions">
+  <meta property="og:description" content="Free journeyman electrician practice test on the NEC: 704 questions on services, feeders, branch circuits, wiring methods, motors and load calculations">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/electrician-license.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/electrician-license/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="NEC / State License Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="NEC / State License practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback">
+  <meta name="twitter:title"       content="Journeyman Electrician Practice Test: Free NEC Questions">
+  <meta name="twitter:description" content="Free journeyman electrician practice test on the NEC: 704 questions on services, feeders, branch circuits, wiring methods, motors and load calculations">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/electrician-license.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=546e7c21" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=546e7c21"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/electrician-license.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,25 @@
     },
     {
       "@type": "Course",
-      "name": "NEC / State License Practice Test (Coming Soon)",
-      "courseCode": "NEC / State License",
-      "description": "Electrician licensing covers the National Electrical Code (NEC), wiring methods, conductor sizing, overcurrent protection, grounding and bonding, motors, transformers, hazardous locations, and safety. Licensed at apprentice, journeyman, and master levels by state regulators.",
+      "name": "Journeyman Electrician Practice Test: Free NEC Questions",
+      "courseCode": "NEC Journeyman",
+      "description": "Electricians are licensed by states (and in some places by cities), so the exam you take depends on where you work. This practice test is modeled on the Texas Journeyman Electrician exam, which PSI gives for the Texas Department of Licensing and Regulation (TDLR). Since September 1, 2026, Texas exams have been referenced to the 2026 National Electrical Code (NEC), so every question here is written to the 2026 NEC. The bank follows the Texas outline: definitions, theory and plan reading; services and separately derived systems; feeders; branch circuits and conductors; wiring methods; equipment and devices; motors, generators and controls; and special occupancies, equipment and renewable energy, with load calculations, voltage drop, box fill and motor sizing worked in the calculation questions. The same NEC topics make up most of other state exams, such as the North Carolina electrical contractor exams. Questions are in our own words and never quote the NEC, so keep your own code book open while you practice. QuizBuffet is independent and is not affiliated with TDLR, PSI, NFPA or any state electrical board.",
       "url": "https://quizbuffet.com/electrician-license/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "educationalCredentialAwarded": "Electrician License (Apprentice / Journeyman / Master)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Definitions, Electrical Theory and Plan Reading",
+        "Services, Service Equipment and Separately Derived Systems",
+        "Electrical Feeders",
+        "Branch Circuits and Conductors",
+        "Electrical Wiring Methods and Materials",
+        "Electrical Equipment and Devices",
+        "Motors, Generators and Control Devices",
+        "Special Occupancies, Equipment and Renewable Energy"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +181,489 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "Electrician License (Apprentice / Journeyman / Master)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT12H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Definitions, Electrical Theory and Plan Reading"
+        },
+        {
+          "@type": "Thing",
+          "name": "Services, Service Equipment and Separately Derived Systems"
+        },
+        {
+          "@type": "Thing",
+          "name": "Electrical Feeders"
+        },
+        {
+          "@type": "Thing",
+          "name": "Branch Circuits and Conductors"
+        },
+        {
+          "@type": "Thing",
+          "name": "Electrical Wiring Methods and Materials"
+        },
+        {
+          "@type": "Thing",
+          "name": "Electrical Equipment and Devices"
+        },
+        {
+          "@type": "Thing",
+          "name": "Motors, Generators and Control Devices"
+        },
+        {
+          "@type": "Thing",
+          "name": "Special Occupancies, Equipment and Renewable Energy"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Definitions, Electrical Theory and Plan Reading Questions",
+          "url": "https://quizbuffet.com/electrician-license/definitions-theory-plans/",
+          "numberOfItems": 48,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Services, Service Equipment and Separately Derived Systems Questions",
+          "url": "https://quizbuffet.com/electrician-license/services-and-separately-derived-systems/",
+          "numberOfItems": 88,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Electrical Feeders Questions",
+          "url": "https://quizbuffet.com/electrician-license/electrical-feeders/",
+          "numberOfItems": 52,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Branch Circuits and Conductors Questions",
+          "url": "https://quizbuffet.com/electrician-license/branch-circuits-and-conductors/",
+          "numberOfItems": 124,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Electrical Wiring Methods and Materials Questions",
+          "url": "https://quizbuffet.com/electrician-license/wiring-methods-and-materials/",
+          "numberOfItems": 104,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Electrical Equipment and Devices Questions",
+          "url": "https://quizbuffet.com/electrician-license/equipment-and-devices/",
+          "numberOfItems": 104,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Motors, Generators and Control Devices Questions",
+          "url": "https://quizbuffet.com/electrician-license/motors-generators-controls/",
+          "numberOfItems": 80,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free NEC Journeyman Special Occupancies, Equipment and Renewable Energy Questions",
+          "url": "https://quizbuffet.com/electrician-license/special-occupancies-and-renewables/",
+          "numberOfItems": 104,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/electrician-license/#sample-questions",
+      "name": "NEC Journeyman Sample Questions",
+      "url": "https://quizbuffet.com/electrician-license/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "Electrician License (Apprentice / Journeyman / Master)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Resistors of 6, 12 and 12 ohms are connected in parallel. What is the equivalent resistance?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "6 ohms"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "4 ohms"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "30 ohms"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "3 ohms",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "1/R = 1/6 + 1/12 + 1/12 = 4/12, so R = 3 ohms."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A small pump building has a service that supplies only one branch circuit. What is the minimum rating of its service disconnect?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "60 A rating"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "30 A rating"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "100 A rating"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "15 A rating",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "For installations supplying only one branch circuit, the service disconnect may be rated as low as 15 A."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A feeder serves three 120 V circuits on a 120/240 V panel: 16 A and 12 A on line 1, 20 A on line 2. What current is on the more loaded line?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "48 A on line 1"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "20 A on line 2"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "24 A on line 2"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "28 A on line 1",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Loads on the same line add: 16 + 12 = 28 A, which is more than the 20 A on line 2."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A family room has a wet bar sink, and a receptacle is planned 4 feet from the outside edge of the sink bowl. What applies?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "No protection, because a wet bar is not a kitchen"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "GFCI protection only if it is on the counter"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "AFCI protection only, since it is a family room"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "GFCI protection, since it is near a sink",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Receptacles within 6 feet of the top inside edge of any dwelling sink need GFCI protection, so a wet bar sink triggers the rule."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A 100 A rated panelboard is fed by a feeder protected at 150 A with no main breaker in the panel. What is the problem?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Nothing, panels accept any feeder rating"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The feeder conductors are oversized for 100 A"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The panel needs a 150 A neutral bar"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "The panel lacks protection at or below its rating",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A panelboard must be protected by an overcurrent device rated no higher than the panelboard rating, so 150 A protection for a 100 A panel is not allowed."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Two 277 V snap switches fed from different phases of a 480Y/277 V system share a two-gang box. What is required?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A GFCI device on one of the circuits"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A separate EGC for each switch"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Nothing extra, because each switch is rated for 277 V"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "A barrier, since over 300 V exists between them",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Snap switches in the same enclosure must be arranged so the voltage between adjacent devices does not exceed 300 V, or barriers must be installed; two phases of 480Y/277 V have 480 V between them."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A stationary motor rated 1/8 hp or less normally runs continuously, like a clock motor. What may serve as its controller?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A cord and plug only"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A separate horsepower-rated controller"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A thermostat only"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "The branch-circuit overcurrent device",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "For these small, normally running motors, the branch-circuit overcurrent device may serve as the controller."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Level 2 EV charger draws 32 A at 240 V. What minimum branch-circuit breaker is needed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "32 A breaker for the charger"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "30 A breaker for the charger"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "50 A breaker for the charger"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "40 A breaker for the charger",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The charger is a continuous load: 32 x 1.25 = 40 A, a standard size."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the Texas journeyman electrician exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It has two separate portions. The NEC Knowledge portion has 59 items (3 of them unscored) in 130 minutes, and the Calculations portion has 26 items (2 unscored) in 110 minutes. You must score at least 70% on each portion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which NEC edition is the Texas electrician exam based on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Since September 1, 2026, Texas electrician exams are referenced to the 2026 NEC, the edition TDLR adopted as the state electrical code on that date. Bring a soft-bound NEC; spiral or ring-bound copies and the NEC Handbook are not allowed, and only permanent tabs made by the publisher are accepted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the journeyman electrician exam open book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In Texas you may use your own NEC during both portions, and you may highlight and add notes before test day, but you may not mark the book during the exam. North Carolina contractor exams are also open book for the NEC, with separate closed-book questions on state law and business."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the Texas journeyman electrician exam cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The PSI fee is $80 for both portions, and the retake fee is $80 whether you fail one portion or both. TDLR also charges a $30 application fee."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many hours do you need to become a journeyman electrician in Texas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TDLR requires 8,000 hours of on-the-job training under the supervision of a Texas master electrician. You may apply once you have 7,000 hours, but the full 8,000 must be done before the license is issued."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the electrician license exam the same in every state?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Each state, and sometimes each city, sets its own license levels, NEC edition and exam. For example, North Carolina licenses electrical contractors (Limited, Intermediate and Unlimited) with a 100-question, 6-hour exam that needs 70% to pass, and its July 2025 handbook lists the 2020 NEC. Check your own board before you study."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if you fail the electrician exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Texas you can retest as many times as needed during your eligibility period by paying the retake fee. In North Carolina you must wait 3 months after a failed exam and get a new approval from the Board before testing again in the same classification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this practice test quote the NEC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The NEC is copyrighted by NFPA, so every question explains the rule in plain words and asks you to apply it. Practice with your own code book beside you, just as you will on the real open-book exam."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The NEC Journeyman Study Guide",
+      "description": "Free journeyman electrician practice test on the NEC: 704 questions on services, feeders, branch circuits, wiring methods, motors and load calculations",
+      "url": "https://quizbuffet.com/electrician-license/",
+      "datePublished": "2026-09-06",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/electrician-license.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/electrician-license/"
+      }
     }
   ]
 }
@@ -175,126 +678,314 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> Electrician License (Apprentice / Journeyman / Master)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #3</div>
-      <h1 class="cs-hero-title">Electrician License (Apprentice / Journeyman / Master)</h1>
-      <p class="cs-hero-meta"><strong translate="no">NEC / State License</strong> · State Boards · Trades</p>
-      <p class="cs-hero-tagline">State-licensed credential for residential and commercial electrical work</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">NEC / State License</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="electrician-license">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: Electrician License (Apprentice / Journeyman / Master) (NEC / State License)">
-        <input type="hidden" name="cert_slug" value="electrician-license">
-        <input type="hidden" name="cert_name" value="Electrician License (Apprentice / Journeyman / Master)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Electrician%20License%20(Apprentice%20%2F%20Journeyman%20%2F%20Master)%20(NEC%20%2F%20State%20License)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>Electrician licensing covers the National Electrical Code (NEC), wiring methods, conductor sizing, overcurrent protection, grounding and bonding, motors, transformers, hazardous locations, and safety. Licensed at apprentice, journeyman, and master levels by state regulators.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=State%20Boards%20NEC%20%2F%20State%20License%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official State Boards exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNEC%2520%252F%2520State%2520License%2520Electrician%2520License%2520(Apprentice%2520%252F%2520Journeyman%2520%252F%2520Master)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">NEC / State License courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=NEC%20%2F%20State%20License%20Electrician%20License%20(Apprentice%20%2F%20Journeyman%20%2F%20Master)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">NEC / State License study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=NEC%20%2F%20State%20License%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">NEC / State License</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus-cs0-004/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+ (CS0-004)</div>
-            <div class="cs-related-meta">CS0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "electrician-license";
-        var code = "NEC / State License";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Electrician License (Apprentice / Journeyman / Master)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Electrician License (Apprentice / Journeyman / Master)</nav>
+      <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="United States" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">Journeyman Electrician Practice Test and Practice Exam Questions (<span translate="no">NEC Journeyman</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">NEC Journeyman</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free Journeyman Electrician practice test with <strong>704+ exam-style questions</strong> across 8 domains, organized like the real <span translate="no">NEC Journeyman</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>Electricians are licensed by states (and in some places by cities), so the exam you take depends on where you work. This practice test is modeled on the Texas Journeyman Electrician exam, which PSI gives for the Texas Department of Licensing and Regulation (TDLR). Since September 1, 2026, Texas exams have been referenced to the 2026 National Electrical Code (NEC), so every question here is written to the 2026 NEC. The bank follows the Texas outline: definitions, theory and plan reading; services and separately derived systems; feeders; branch circuits and conductors; wiring methods; equipment and devices; motors, generators and controls; and special occupancies, equipment and renewable energy, with load calculations, voltage drop, box fill and motor sizing worked in the calculation questions. The same NEC topics make up most of other state exams, such as the North Carolina electrical contractor exams. Questions are in our own words and never quote the NEC, so keep your own code book open while you practice. QuizBuffet is independent and is not affiliated with TDLR, PSI, NFPA or any state electrical board.</p>
+      <p><em>Modeled on the Texas journeyman exam · 2026 NEC · 85 items in two portions · 70% on each portion · $80 PSI fee · Open book</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>85 items in two portions: NEC Knowledge 59 items (56 scored) and Calculations 26 items (24 scored)</td></tr>
+          <tr><th scope="row">Time limit</th><td>240 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>70% correct on each portion</td></tr>
+          <tr><th scope="row">Cost</th><td>$80 for both portions, paid to PSI; the retake fee is also $80</td></tr>
+          <tr><th scope="row">Delivery</th><td>PSI test centers in Texas; open book with your own soft-bound NEC, 2026 edition, and a silent non-programmable calculator</td></tr>
+          <tr><th scope="row">Validity</th><td>The Texas journeyman license is valid for one year and is renewed annually</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>8,000 hours of on-the-job training under a Texas master electrician (you may apply at 7,000 hours) and TDLR approval to test</td></tr>
+          <tr><th scope="row">Retake policy</th><td>You may test as many times as needed during your eligibility period, paying the $80 retake fee for one or both portions</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://test-takers.psiexams.com/api/content/bulletin/1682" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">NEC Journeyman Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="electrician-license/definitions-theory-plans/44" data-key="0">
+        <p class="seo-cq-dom"><a href="/electrician-license/definitions-theory-plans/">1.0 Definitions, Electrical Theory and Plan Reading</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Resistors of 6, 12 and 12 ohms are connected in parallel. What is the equivalent resistance?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 3 ohms</li><li>B. 6 ohms</li><li>C. 4 ohms</li><li>D. 30 ohms</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. 3 ohms</strong></p>
+          <p>1/R = 1/6 + 1/12 + 1/12 = 4/12, so R = 3 ohms.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/services-and-separately-derived-systems/46" data-key="2">
+        <p class="seo-cq-dom"><a href="/electrician-license/services-and-separately-derived-systems/">2.0 Services, Service Equipment and Separately Derived Systems</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A small pump building has a service that supplies only one branch circuit. What is the minimum rating of its service disconnect?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 60 A rating</li><li>B. 30 A rating</li><li>C. 15 A rating</li><li>D. 100 A rating</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. 15 A rating</strong></p>
+          <p>For installations supplying only one branch circuit, the service disconnect may be rated as low as 15 A.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/electrical-feeders/32" data-key="3">
+        <p class="seo-cq-dom"><a href="/electrician-license/electrical-feeders/">3.0 Electrical Feeders</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> A feeder serves three 120 V circuits on a 120/240 V panel: 16 A and 12 A on line 1, 20 A on line 2. What current is on the more loaded line?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 48 A on line 1</li><li>B. 20 A on line 2</li><li>C. 24 A on line 2</li><li>D. 28 A on line 1</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. 28 A on line 1</strong></p>
+          <p>Loads on the same line add: 16 + 12 = 28 A, which is more than the 20 A on line 2.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/branch-circuits-and-conductors/26" data-key="0">
+        <p class="seo-cq-dom"><a href="/electrician-license/branch-circuits-and-conductors/">4.0 Branch Circuits and Conductors</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A family room has a wet bar sink, and a receptacle is planned 4 feet from the outside edge of the sink bowl. What applies?</p>
+        
+        <ul class="seo-cq-choices"><li>A. GFCI protection, since it is near a sink</li><li>B. No protection, because a wet bar is not a kitchen</li><li>C. GFCI protection only if it is on the counter</li><li>D. AFCI protection only, since it is a family room</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. GFCI protection, since it is near a sink</strong></p>
+          <p>Receptacles within 6 feet of the top inside edge of any dwelling sink need GFCI protection, so a wet bar sink triggers the rule.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/wiring-methods-and-materials/15" data-key="3">
+        <p class="seo-cq-dom"><a href="/electrician-license/wiring-methods-and-materials/">5.0 Electrical Wiring Methods and Materials</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A 100 A rated panelboard is fed by a feeder protected at 150 A with no main breaker in the panel. What is the problem?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Nothing, panels accept any feeder rating</li><li>B. The feeder conductors are oversized for 100 A</li><li>C. The panel needs a 150 A neutral bar</li><li>D. The panel lacks protection at or below its rating</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. The panel lacks protection at or below its rating</strong></p>
+          <p>A panelboard must be protected by an overcurrent device rated no higher than the panelboard rating, so 150 A protection for a 100 A panel is not allowed.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/equipment-and-devices/103" data-key="1">
+        <p class="seo-cq-dom"><a href="/electrician-license/equipment-and-devices/">6.0 Electrical Equipment and Devices</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Two 277 V snap switches fed from different phases of a 480Y/277 V system share a two-gang box. What is required?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A GFCI device on one of the circuits</li><li>B. A barrier, since over 300 V exists between them</li><li>C. A separate EGC for each switch</li><li>D. Nothing extra, because each switch is rated for 277 V</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. A barrier, since over 300 V exists between them</strong></p>
+          <p>Snap switches in the same enclosure must be arranged so the voltage between adjacent devices does not exceed 300 V, or barriers must be installed; two phases of 480Y/277 V have 480 V between them.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/motors-generators-controls/59" data-key="0">
+        <p class="seo-cq-dom"><a href="/electrician-license/motors-generators-controls/">7.0 Motors, Generators and Control Devices</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A stationary motor rated 1/8 hp or less normally runs continuously, like a clock motor. What may serve as its controller?</p>
+        
+        <ul class="seo-cq-choices"><li>A. The branch-circuit overcurrent device</li><li>B. A cord and plug only</li><li>C. A separate horsepower-rated controller</li><li>D. A thermostat only</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. The branch-circuit overcurrent device</strong></p>
+          <p>For these small, normally running motors, the branch-circuit overcurrent device may serve as the controller.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="electrician-license/special-occupancies-and-renewables/12" data-key="1">
+        <p class="seo-cq-dom"><a href="/electrician-license/special-occupancies-and-renewables/">8.0 Special Occupancies, Equipment and Renewable Energy</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A Level 2 EV charger draws 32 A at 240 V. What minimum branch-circuit breaker is needed?</p>
+        
+        <ul class="seo-cq-choices"><li>A. 32 A breaker for the charger</li><li>B. 40 A breaker for the charger</li><li>C. 30 A breaker for the charger</li><li>D. 50 A breaker for the charger</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. 40 A breaker for the charger</strong></p>
+          <p>The charger is a continuous load: 32 x 1.25 = 40 A, a standard size.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/electrician-license/definitions-theory-plans/"><strong>1.0 Definitions, Electrical Theory and Plan Reading</strong>, 48 questions (7% of exam)</a></li>
+          <li><a href="/electrician-license/services-and-separately-derived-systems/"><strong>2.0 Services, Service Equipment and Separately Derived Systems</strong>, 88 questions (12% of exam)</a></li>
+          <li><a href="/electrician-license/electrical-feeders/"><strong>3.0 Electrical Feeders</strong>, 52 questions (7% of exam)</a></li>
+          <li><a href="/electrician-license/branch-circuits-and-conductors/"><strong>4.0 Branch Circuits and Conductors</strong>, 124 questions (18% of exam)</a></li>
+          <li><a href="/electrician-license/wiring-methods-and-materials/"><strong>5.0 Electrical Wiring Methods and Materials</strong>, 104 questions (15% of exam)</a></li>
+          <li><a href="/electrician-license/equipment-and-devices/"><strong>6.0 Electrical Equipment and Devices</strong>, 104 questions (15% of exam)</a></li>
+          <li><a href="/electrician-license/motors-generators-controls/"><strong>7.0 Motors, Generators and Control Devices</strong>, 80 questions (11% of exam)</a></li>
+          <li><a href="/electrician-license/special-occupancies-and-renewables/"><strong>8.0 Special Occupancies, Equipment and Renewable Energy</strong>, 104 questions (15% of exam)</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">NEC Journeyman</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">NEC</dt><dd>National Electrical Code (NFPA 70), the installation code most states adopt; Texas exams use the 2026 edition</dd></div>
+        <div><dt translate="no">NFPA</dt><dd>National Fire Protection Association, the publisher of the NEC</dd></div>
+        <div><dt translate="no">TDLR</dt><dd>Texas Department of Licensing and Regulation, which licenses electricians in Texas</dd></div>
+        <div><dt translate="no">PSI</dt><dd>The testing company that delivers the Texas and North Carolina electrician exams</dd></div>
+        <div><dt translate="no">AHJ</dt><dd>Authority having jurisdiction, the inspector or agency that enforces the code and approves installations</dd></div>
+        <div><dt translate="no">OCPD</dt><dd>Overcurrent protective device, a fuse or circuit breaker</dd></div>
+        <div><dt translate="no">GFCI</dt><dd>Ground-fault circuit interrupter, which opens a circuit when leakage current to ground reaches a few milliamperes to protect people</dd></div>
+        <div><dt translate="no">AFCI</dt><dd>Arc-fault circuit interrupter, which opens a circuit when it detects a dangerous arc</dd></div>
+        <div><dt translate="no">GFPE</dt><dd>Ground-fault protection of equipment, set at higher currents than a GFCI to protect equipment from arcing ground faults</dd></div>
+        <div><dt translate="no">SPD</dt><dd>Surge protective device, required at dwelling unit services</dd></div>
+        <div><dt translate="no">EGC</dt><dd>Equipment grounding conductor, the path that carries fault current back so the breaker trips</dd></div>
+        <div><dt translate="no">GEC</dt><dd>Grounding electrode conductor, which connects the system to the grounding electrode</dd></div>
+        <div><dt translate="no">MBJ</dt><dd>Main bonding jumper, the link between the neutral and the equipment grounding system at the service</dd></div>
+        <div><dt translate="no">SBJ</dt><dd>System bonding jumper, the link between the neutral and equipment ground at a separately derived system</dd></div>
+        <div><dt translate="no">SDS</dt><dd>Separately derived system, such as a transformer secondary with no direct connection to the service conductors</dd></div>
+        <div><dt translate="no">IBT</dt><dd>Intersystem bonding termination, the bonding point for communications and other systems at the service</dd></div>
+        <div><dt translate="no">CCC</dt><dd>Current-carrying conductor, counted when applying ampacity adjustment factors</dd></div>
+        <div><dt translate="no">AWG</dt><dd>American Wire Gauge, the size system for conductors up to 4/0</dd></div>
+        <div><dt translate="no">kcmil</dt><dd>Thousand circular mils, the size unit for conductors larger than 4/0 AWG</dd></div>
+        <div><dt translate="no">CM</dt><dd>Circular mils, the cross-sectional area unit used in voltage drop and conductor sizing calculations</dd></div>
+        <div><dt translate="no">VD</dt><dd>Voltage drop, the voltage lost along conductors because of their resistance</dd></div>
+        <div><dt translate="no">FLC</dt><dd>Full-load current; for motor conductors and protection the NEC tables are used instead of the nameplate</dd></div>
+        <div><dt translate="no">FLA</dt><dd>Full-load amperes from a motor nameplate, used to size overload protection</dd></div>
+        <div><dt translate="no">LRC</dt><dd>Locked-rotor current, the high current a motor draws when starting or stalled</dd></div>
+        <div><dt translate="no">SF</dt><dd>Service factor, a motor nameplate value that affects the overload setting</dd></div>
+        <div><dt translate="no">MCA</dt><dd>Minimum circuit ampacity marked on air conditioning and refrigeration equipment</dd></div>
+        <div><dt translate="no">MOCP</dt><dd>Maximum overcurrent protection marked on air conditioning and refrigeration equipment</dd></div>
+        <div><dt translate="no">SCCR</dt><dd>Short-circuit current rating, the fault current equipment can safely withstand</dd></div>
+        <div><dt translate="no">AIC</dt><dd>Ampere interrupting capacity, the fault current a fuse or breaker can safely interrupt</dd></div>
+        <div><dt translate="no">VA</dt><dd>Volt-amperes, the unit of apparent power used in load calculations</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/electrician-license/acronyms/">All 54 NEC Journeyman acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">NEC Journeyman</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Ampacity</dt><dd>The current a conductor can carry continuously under its conditions of use without exceeding its temperature rating</dd></div>
+        <div><dt>Continuous load</dt><dd>A load whose maximum current is expected to last 3 hours or more; conductors and breakers are sized at 125 percent of it</dd></div>
+        <div><dt>Branch circuit</dt><dd>The conductors between the final overcurrent device and the outlets</dd></div>
+        <div><dt>Feeder</dt><dd>The conductors between the service equipment or other source and the final branch-circuit overcurrent device</dd></div>
+        <div><dt>Service</dt><dd>The conductors and equipment that deliver energy from the utility to the premises wiring</dd></div>
+        <div><dt>Service point</dt><dd>The point where the utility conductors connect to the premises wiring</dd></div>
+        <div><dt>Grounded conductor</dt><dd>A system conductor that is intentionally grounded, usually the neutral</dd></div>
+        <div><dt>Bonding</dt><dd>Connecting metal parts so they are electrically continuous and can carry fault current safely</dd></div>
+        <div><dt>Effective ground-fault current path</dt><dd>An intentionally built, low-impedance path that lets fault current open the overcurrent device</dd></div>
+        <div><dt>Grounding electrode system</dt><dd>All electrodes present at a building, such as rods, water pipe, building steel and footing steel, bonded together</dd></div>
+        <div><dt>Concrete-encased electrode</dt><dd>At least 20 ft of 1/2 in steel bar or 4 AWG bare copper in a footing, near its bottom and covered by at least 2 in of concrete</dd></div>
+        <div><dt>Separately derived system</dt><dd>A premises system supplied by a source other than the service, such as a transformer, with no direct conductor connection to the supply</dd></div>
+        <div><dt>Readily accessible</dt><dd>Reachable quickly for operation or inspection without climbing over obstacles or using a portable ladder</dd></div>
+        <div><dt>Within sight</dt><dd>Visible and not more than 50 ft away</dd></div>
+        <div><dt>Dwelling unit</dt><dd>One or more rooms with permanent provisions for living, sleeping, cooking and sanitation</dd></div>
+        <div><dt>Small-appliance branch circuit</dt><dd>A 20 A circuit serving kitchen countertop and dining area receptacles; a dwelling needs at least two</dd></div>
+        <div><dt>General lighting load</dt><dd>The dwelling load figured at 3 VA per square foot of floor area</dd></div>
+        <div><dt>Demand factor</dt><dd>A percentage applied to connected load because not every load runs at once</dd></div>
+        <div><dt>Noncoincident loads</dt><dd>Loads that do not run at the same time, such as heating and cooling; only the larger is counted</dd></div>
+        <div><dt>Box fill</dt><dd>The volume a box must have for its conductors, devices, clamps and fittings</dd></div>
+        <div><dt>Conduit fill</dt><dd>The share of a raceway area conductors may occupy: 53 percent for one, 31 percent for two, 40 percent for more than two</dd></div>
+        <div><dt>Ambient temperature correction</dt><dd>A factor that lowers ampacity when conductors run in spaces hotter than 30 C</dd></div>
+        <div><dt>Adjustment factor</dt><dd>A factor that lowers ampacity when more than three current-carrying conductors share a raceway or cable</dd></div>
+        <div><dt>Voltage drop</dt><dd>Voltage lost along conductors; single-phase VD = 2KIL/CM and three-phase VD = 1.732KIL/CM</dd></div>
+        <div><dt>Next size up rule</dt><dd>For devices 800 A or less, the next higher standard breaker size may be used when the conductor ampacity is not a standard size</dd></div>
+        <div><dt>Feeder tap</dt><dd>Conductors taken from a feeder without overcurrent protection at the tap point, allowed under the 10 ft and 25 ft rules</dd></div>
+        <div><dt>Interrupting rating</dt><dd>The highest fault current a fuse or breaker can safely open at its rated voltage</dd></div>
+        <div><dt>Working space</dt><dd>The clear space in front of electrical equipment: depth by voltage and condition, at least 30 in wide and 6.5 ft high</dd></div>
+        <div><dt>Inverse time breaker</dt><dd>A breaker that trips faster as the overcurrent gets larger</dd></div>
+        <div><dt>Dual-element fuse</dt><dd>A time-delay fuse that rides through motor starting current but opens quickly on a short circuit</dd></div>
+        <div><dt>Motor overload protection</dt><dd>Protection set from the nameplate current, usually 125 or 115 percent, that keeps a motor from overheating</dd></div>
+        <div><dt>Motor controller</dt><dd>A device that starts and stops a motor</dd></div>
+        <div><dt>Hazardous (classified) location</dt><dd>A place with flammable gas or vapor (Class I), combustible dust (Class II) or ignitible fibers (Class III)</dd></div>
+        <div><dt>Explosionproof enclosure</dt><dd>An enclosure that contains an internal explosion and keeps it from igniting the surrounding atmosphere</dd></div>
+        <div><dt>Equipotential bonding</dt><dd>Bonding pool metal parts, water and the deck so everything a swimmer touches is at the same voltage</dd></div>
+        <div><dt>Emergency system</dt><dd>A legally required life-safety system, such as egress lighting, that must have power within 10 seconds</dd></div>
+        <div><dt>Legally required standby system</dt><dd>A code-required system for loads such as sewage pumps that must have power within 60 seconds</dd></div>
+        <div><dt>Optional standby system</dt><dd>A standby system chosen by the owner to protect property or comfort</dd></div>
+        <div><dt>Transfer switch</dt><dd>Equipment that moves load between normal and standby sources without connecting them together</dd></div>
+        <div><dt>Rapid shutdown</dt><dd>A PV function that lowers conductor voltage on a building quickly so firefighters can work safely</dd></div>
+        <div><dt>Inverter</dt><dd>Equipment that changes DC from a PV array or battery into AC</dd></div>
+        <div><dt>Energy management system</dt><dd>Controls that cap a load such as EV charging, so circuits may be sized on the capped value</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DNEC%2520Journeyman%2520Electrician%2520License%2520(Apprentice%2520%252F%2520Journeyman%2520%252F%2520Master)" rel="nofollow sponsored">Electrician License courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's Electrician License (Apprentice / Journeyman / Master) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">NEC Journeyman</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The NEC Journeyman Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for Electrician License (Apprentice / Journeyman / Master)</p>
+      </header>
+
+      <h3 id="electrician-license-why-it-matters">Why NEC Journeyman matters in 2026</h3>
+      <p>Electrician License (Apprentice / Journeyman / Master) is one of the most recognized credentials issued by State licensing boards (Texas TDLR / PSI model), and 2026 hiring data continues to show NEC Journeyman on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 8 distinct exam domains, with the largest weight on Branch Circuits and Conductors. For candidates competing in the State licensing boards (Texas TDLR / PSI model) ecosystem, NEC Journeyman is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="electrician-license-who-should-take">Who should take NEC Journeyman</h3>
+      <p>NEC Journeyman is most useful for professionals working in or moving toward the State licensing boards (Texas TDLR / PSI model) ecosystem. In short: Journeyman-level NEC practice for state electrician license exams. If you are early in your career, NEC Journeyman is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="electrician-license-exam-structure">Exam structure and difficulty</h3>
+      <p>The Electrician License (Apprentice / Journeyman / Master) exam is organized into 8 domains, each weighted by the official State licensing boards (Texas TDLR / PSI model) exam guide. The heaviest weighting is Branch Circuits and Conductors at <strong>18% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Electrical Feeders at 7%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Modeled on the Texas journeyman exam · 2026 NEC · 85 items in two portions · 70% on each portion · $80 PSI fee · Open book. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="electrician-license-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for NEC Journeyman:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official State licensing boards (Texas TDLR / PSI model) exam guide for NEC Journeyman and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="electrician-license-career">Career outcomes and salary</h3>
+      <p>Holders of NEC Journeyman in the US currently see compensation in the range of <strong>$42k to $105k</strong> per year, with median around <strong>$65k</strong>. Electrician (apprentice → master tier) Salary varies by region, employer size, and complementary skills, but the NEC Journeyman credential consistently lifts the floor of what you can negotiate against. <span class="cert-salary-source">Source: BLS (Electricians), ZipRecruiter, 2026.</span></p>
+
+      <h3 id="electrician-license-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill NEC Journeyman candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Branch Circuits and Conductors. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">NEC Journeyman</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the Texas journeyman electrician exam?</h3>
+          <p>It has two separate portions. The NEC Knowledge portion has 59 items (3 of them unscored) in 130 minutes, and the Calculations portion has 26 items (2 unscored) in 110 minutes. You must score at least 70% on each portion.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which NEC edition is the Texas electrician exam based on?</h3>
+          <p>Since September 1, 2026, Texas electrician exams are referenced to the 2026 NEC, the edition TDLR adopted as the state electrical code on that date. Bring a soft-bound NEC; spiral or ring-bound copies and the NEC Handbook are not allowed, and only permanent tabs made by the publisher are accepted.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the journeyman electrician exam open book?</h3>
+          <p>Yes. In Texas you may use your own NEC during both portions, and you may highlight and add notes before test day, but you may not mark the book during the exam. North Carolina contractor exams are also open book for the NEC, with separate closed-book questions on state law and business.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the Texas journeyman electrician exam cost?</h3>
+          <p>The PSI fee is $80 for both portions, and the retake fee is $80 whether you fail one portion or both. TDLR also charges a $30 application fee.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many hours do you need to become a journeyman electrician in Texas?</h3>
+          <p>TDLR requires 8,000 hours of on-the-job training under the supervision of a Texas master electrician. You may apply once you have 7,000 hours, but the full 8,000 must be done before the license is issued.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is the electrician license exam the same in every state?</h3>
+          <p>No. Each state, and sometimes each city, sets its own license levels, NEC edition and exam. For example, North Carolina licenses electrical contractors (Limited, Intermediate and Unlimited) with a 100-question, 6-hour exam that needs 70% to pass, and its July 2025 handbook lists the 2020 NEC. Check your own board before you study.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if you fail the electrician exam?</h3>
+          <p>In Texas you can retest as many times as needed during your eligibility period by paying the retake fee. In North Carolina you must wait 3 months after a failed exam and get a new approval from the Board before testing again in the same classification.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does this practice test quote the NEC?</h3>
+          <p>No. The NEC is copyrighted by NFPA, so every question explains the rule in plain words and asks you to apply it. Practice with your own code book beside you, just as you will on the real open-book exam.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-itf-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA ITF+</div>
+            <div class="cert-related-code" translate="no">FC0-U61</div>
+            <div class="cert-related-tag">IT fundamentals for beginners and career changers</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cysa-plus-cs0-004/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+ (CS0-004)</div>
+            <div class="cert-related-code" translate="no">CS0-004</div>
+            <div class="cert-related-tag">The current CySA+ exam: threat detection, vulnerability management, and incident response, now with AI in the SOC</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/workplace-safety-and-trades/">Workplace Safety and Trades</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/electrician-license/acronyms/">All 54 NEC Journeyman acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-09-06">Published: September 6, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

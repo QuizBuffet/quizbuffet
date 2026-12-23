@@ -5929,7 +5929,7 @@ html, body {
    Every slide is one link built from the same parts, in the same places: .hb-art (decoration,
    behind), .hb-kicker, .hb-title, .hb-sub, .hb-cta, .hb-note. Each keeps its own colours:
    .hb-usj (stars and stripes), .hb-tf (TOEFL), .hb-rs (US Road Signs, guide-sign green), .hb-sp (Security+
-   SY0-801, indigo with shields), .hb-rdo (Codes and Radio, olive field radio), .ny (New
+   SY0-801, indigo with shields), .hb-rdo (Codes and Radio, olive field radio), .hb-ctz (Citizenship, burgundy passport), .ny (New
    Year countdown with lights and snow). Plain CSS and inline SVG; the only image requests are the
    road signs slide's two lazy sign drawings. Everything that moves animates transform or
    opacity only, and only on the slide that shows while the slot is on screen (see the pause
@@ -6096,6 +6096,26 @@ html, body {
 }
 @keyframes rdo-talk { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
 
+/* Slide: Citizenship (U.S., Canada, Australia, France, Germany), a burgundy passport cover with a
+   closed passport (left) and a round ink stamp with a check (right), CSS only, decoration, kept clear
+   of the text. The stamp presses down now and then only with no-preference motion. */
+.hb-ctz { background: #3a0f1d radial-gradient(120% 95% at 50% 0%, #74263d 0%, #551a2d 45%, #2e0a16 100%); }
+.hb-slide > .ctz-art::before { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(240, 198, 116, 0.3); border-radius: 9px; }
+.ctz-art b { position: absolute; bottom: -14px; box-sizing: border-box; }
+.ctz-book { left: 38px; width: 30px; height: 40px; border: 2px solid #f0c674; border-radius: 3px 5px 5px 3px; background: #43121f; box-shadow: inset 4px 0 0 rgba(0, 0, 0, 0.25); transform: rotate(-8deg); }
+.ctz-book::before { content: ''; position: absolute; left: 50%; top: 22%; width: 40%; aspect-ratio: 1; border: 2px solid #f0c674; border-radius: 50%; transform: translateX(-50%); }
+.ctz-book::after { content: ''; position: absolute; left: 25%; right: 25%; bottom: 18%; height: 2px; background: #f0c674; }
+.ctz-stamp { right: 38px; width: 42px; height: 42px; border: 2px solid rgba(240, 198, 116, 0.85); border-radius: 50%; box-shadow: inset 0 0 0 3px #551a2d, inset 0 0 0 4px rgba(240, 198, 116, 0.6); transform: rotate(-14deg); }
+.ctz-stamp::after { content: ''; position: absolute; left: 34%; top: 22%; width: 22%; height: 40%; border: solid #f0c674; border-width: 0 3px 3px 0; transform: rotate(40deg); }
+.ctz-kicker { color: #f0c674; }
+.ctz-note { color: #f6e8ec; }
+.ctz-cta { color: #551a2d; }
+@media (hover: hover) { .hb-ctz:hover .ctz-cta { background: #f0c674; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ctz-stamp { animation: ctz-press 6s ease-in-out infinite; }
+}
+@keyframes ctz-press { 0%, 80%, 100% { transform: rotate(-14deg) scale(1); } 86% { transform: rotate(-14deg) scale(1.14); } 90% { transform: rotate(-14deg) scale(0.96); } }
+
 /* Slide: New Year countdown (js/components/newYear/), in season Dec 1 to Jan 7 (js/data/homeSlides.js).
    Snow falls inside the slide (::before, ::after); a string of lights hangs along the top edge. */
 .ny { padding-top: 34px; background: #16203b radial-gradient(120% 95% at 50% 0%, #34467c 0%, #212d54 42%, #141c36 100%); }
@@ -6247,6 +6267,13 @@ html, body {
   .rdo-title { max-width: 15em; }
   .rdo-note { max-width: 30em; }
   .rdo-cta { padding-left: 30px; padding-right: 30px; }
+  .ctz-art b { bottom: -16px; }
+  .ctz-book { left: 18px; width: 48px; height: 64px; border-width: 3px; }
+  .ctz-stamp { right: 18px; width: 64px; height: 64px; border-width: 3px; box-shadow: inset 0 0 0 5px #551a2d, inset 0 0 0 7px rgba(240, 198, 116, 0.6); }
+  .ctz-stamp::after { border-width: 0 4px 4px 0; }
+  .ctz-title { max-width: 16em; }
+  .ctz-note { max-width: 34em; }
+  .ctz-cta { padding-left: 30px; padding-right: 30px; }
   .ny { padding-top: 40px; }
   .hb-slide > .ny-clock { gap: 10px; margin-top: 14px; }
   .ny-unit { width: 72px; }
@@ -6271,11 +6298,23 @@ html, body {
   .rdo-wave { right: 4%; bottom: auto; top: 50%; gap: 5px; height: 60px; margin-top: -30px; }
   .rdo-wave i { width: 7px; border-radius: 4px; }
 }
+@media (min-width: 1040px) {
+  .ctz-art b { bottom: auto; top: 50%; }
+  .ctz-book { left: 4%; width: 72px; height: 96px; margin-top: -48px; border-width: 4px; }
+  .ctz-stamp { right: 4%; width: 94px; height: 94px; margin-top: -47px; border-width: 4px; box-shadow: inset 0 0 0 7px #551a2d, inset 0 0 0 9px rgba(240, 198, 116, 0.6); }
+  .ctz-stamp::after { border-width: 0 6px 6px 0; }
+}
 /* Narrow phones: six dots (with the New Year slide in season) make the capsule 176px wide, which
-   reached the corner art of the road signs, Security+ and radio slides under about 390px. Here the
+   reached the corner art of the road signs, Security+, radio and citizenship slides under about 390px. Here the
    dots step 24px (still a 24 x 44 target) and the corner art sits 16px in and at most about 50px
-   wide, so neither touches the capsule from 320px up (the side tabs end before 16px in). */
-@media (max-width: 399px) {
+   wide, so neither touches the capsule from 320px up (the side tabs end before 16px in). With the
+   citizenship slide there are seven dots in season (204px at 28px, 176px at 24px), so this rule
+   runs up to 439px, and under 360px the corner art of those four slides is drawn at 80% (zoom, so
+   it also moves toward the edge) while seven dots show. */
+@media (max-width: 359px) {
+  .hb:has(.hb-dot:nth-child(7)) *:is(.hb-rs, .hb-sp, .hb-rdo, .hb-ctz) > .hb-art { zoom: 0.8; }
+}
+@media (max-width: 439px) {
   .hb-dot { width: 24px; }
   .rs-art img { width: 40px; height: 40px; }
   .rs-stop, .sp-old { left: 16px; }
@@ -6283,6 +6322,8 @@ html, body {
   .rdo-lcd { left: 16px; padding: 2px 4px; font-size: 10px; letter-spacing: 0; }
   .rdo-wave { right: 16px; gap: 2px; }
   .rdo-wave i { width: 3px; }
+  .ctz-book { left: 16px; width: 26px; height: 34px; }
+  .ctz-stamp { right: 16px; width: 36px; height: 36px; }
 }
 /* Nothing animates on a slide that is not the one showing, or while the slot is off screen. */
 .hb.is-away .hb-slide *,

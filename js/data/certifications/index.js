@@ -4103,6 +4103,300 @@ export const certifications = [
     "bankDate": "2026-12-22"
   },
   {
+    "slug": "delaware-real-estate-license",
+    "name": "Delaware Real Estate Salesperson Exam",
+    "code": "DREC",
+    "vendor": "Delaware Real Estate Commission / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Delaware state law practice for the real estate salesperson exam",
+    "domains": [
+      {
+        "slug": "property-characteristics",
+        "name": "Delaware Real Property Characteristics and Land Use",
+        "number": "1.0",
+        "weight": 8.96
+      },
+      {
+        "slug": "ownership-and-title",
+        "name": "Delaware Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 7.46
+      },
+      {
+        "slug": "value-and-appraisal",
+        "name": "Delaware Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 8.96
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Delaware Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 13.42
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Delaware Real Estate Practice",
+        "number": "5.0",
+        "weight": 8.46
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Delaware Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 7.46
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Delaware Financing and Settlement",
+        "number": "7.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Delaware Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "commission-and-licensing",
+        "name": "Delaware Real Estate Commission and Licensing",
+        "number": "9.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "licensee-activities",
+        "name": "Delaware Statutory Rules for Licensee Activities",
+        "number": "10.0",
+        "weight": 7.96
+      },
+      {
+        "slug": "agency-relationships",
+        "name": "Delaware Agency Relationships and Rule 14",
+        "number": "11.0",
+        "weight": 5.97
+      },
+      {
+        "slug": "property-law",
+        "name": "Delaware Condo, Landlord Tenant, Transfer and Fair Housing Law",
+        "number": "12.0",
+        "weight": 6.97
+      },
+      {
+        "slug": "additional-topics",
+        "name": "Delaware Additional State Topics",
+        "number": "13.0",
+        "weight": 6.47
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Delaware real estate exam",
+      "DE real estate license exam",
+      "Delaware salesperson exam"
+    ],
+    "group": "real-estate",
+    "pace": 107,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "kansas-real-estate-license",
+    "name": "Kansas Real Estate Salesperson Exam",
+    "code": "KREC",
+    "vendor": "Kansas Real Estate Commission / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Kansas state law practice for the real estate salesperson exam",
+    "domains": [
+      {
+        "slug": "property-characteristics",
+        "name": "Kansas Real Property Characteristics and Land Use",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "ownership-and-title",
+        "name": "Kansas Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 8
+      },
+      {
+        "slug": "value-and-appraisal",
+        "name": "Kansas Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Kansas Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 14.5
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Kansas Real Estate Practice",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Kansas Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 8
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Kansas Financing and Settlement",
+        "number": "7.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Kansas Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "commission-and-licensing",
+        "name": "Kansas Real Estate Commission and Licensing",
+        "number": "9.0",
+        "weight": 5.5
+      },
+      {
+        "slug": "licensee-activities",
+        "name": "Kansas Rules for Licensee Activities",
+        "number": "10.0",
+        "weight": 5
+      },
+      {
+        "slug": "prohibited-acts",
+        "name": "Kansas Prohibited Acts for Licensees",
+        "number": "11.0",
+        "weight": 7
+      },
+      {
+        "slug": "brokerage-relationships",
+        "name": "Kansas Brokerage Relationships (BRRETA)",
+        "number": "12.0",
+        "weight": 10
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Kansas real estate exam",
+      "KREC exam",
+      "Kansas real estate license exam"
+    ],
+    "group": "real-estate",
+    "pace": 115,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "indiana-real-estate-license",
+    "name": "Indiana Real Estate Broker Exam",
+    "code": "IREC",
+    "vendor": "Indiana Real Estate Commission / Pearson VUE",
+    "category": "Real Estate",
+    "tagline": "National and Indiana state law practice for the real estate broker exam",
+    "domains": [
+      {
+        "slug": "property-characteristics",
+        "name": "Indiana Real Property Characteristics and Land Use",
+        "number": "1.0",
+        "weight": 7.5
+      },
+      {
+        "slug": "ownership-and-title",
+        "name": "Indiana Ownership, Transfer, and Recording of Title",
+        "number": "2.0",
+        "weight": 6
+      },
+      {
+        "slug": "value-and-appraisal",
+        "name": "Indiana Property Value and Appraisal",
+        "number": "3.0",
+        "weight": 7.5
+      },
+      {
+        "slug": "contracts-and-agency",
+        "name": "Indiana Real Estate Contracts and Agency",
+        "number": "4.0",
+        "weight": 11.5
+      },
+      {
+        "slug": "real-estate-practice",
+        "name": "Indiana Real Estate Practice",
+        "number": "5.0",
+        "weight": 9
+      },
+      {
+        "slug": "disclosures-and-environmental",
+        "name": "Indiana Property Disclosures and Environmental Issues",
+        "number": "6.0",
+        "weight": 7
+      },
+      {
+        "slug": "financing-and-settlement",
+        "name": "Indiana Financing and Settlement",
+        "number": "7.0",
+        "weight": 6
+      },
+      {
+        "slug": "real-estate-math",
+        "name": "Indiana Real Estate Math Calculations",
+        "number": "8.0",
+        "weight": 6
+      },
+      {
+        "slug": "real-estate-commission",
+        "name": "Indiana Real Estate Commission",
+        "number": "9.0",
+        "weight": 4
+      },
+      {
+        "slug": "licensing",
+        "name": "Indiana Real Estate Licensing",
+        "number": "10.0",
+        "weight": 7
+      },
+      {
+        "slug": "statutory-requirements",
+        "name": "Indiana Statutory and Regulatory Requirements",
+        "number": "11.0",
+        "weight": 9.5
+      },
+      {
+        "slug": "agency-relationships",
+        "name": "Indiana Real Estate Agency Relationships",
+        "number": "12.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "licensee-conduct",
+        "name": "Indiana Licensee Conduct",
+        "number": "13.0",
+        "weight": 7
+      },
+      {
+        "slug": "office-procedures",
+        "name": "Indiana Real Estate Office Procedures",
+        "number": "14.0",
+        "weight": 5.5
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Indiana real estate exam",
+      "Indiana broker exam",
+      "Indiana real estate license exam"
+    ],
+    "group": "real-estate",
+    "pace": 99,
+    "bankDate": "2026-12-23"
+  },
+  {
     "slug": "texas-insurance-license",
     "name": "Texas Life and Health Insurance Agent Exam",
     "code": "TX Life & Health",
@@ -4448,6 +4742,774 @@ export const certifications = [
     "group": "insurance-license",
     "pace": 67,
     "bankDate": "2026-12-22"
+  },
+  {
+    "slug": "hawaii-insurance-license",
+    "name": "Hawaii Life and Health Insurance Producer Exam",
+    "code": "HI Life & Health",
+    "vendor": "Hawaii Insurance Division (DCCA) / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Hawaii Life Producer and Accident and Health or Sickness exams, general knowledge and Hawaii law parts",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Hawaii Life Policy Types",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Hawaii Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Hawaii Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Hawaii Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Hawaii Accident and Health Policy Types",
+        "number": "5.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Hawaii Accident and Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Hawaii Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Hawaii Accident and Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "hawaii-laws-all-lines",
+        "name": "Hawaii Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 20
+      },
+      {
+        "slug": "hawaii-laws-life",
+        "name": "Hawaii Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 6.8
+      },
+      {
+        "slug": "hawaii-laws-health",
+        "name": "Hawaii Laws for Accident and Health Insurance",
+        "number": "11.0",
+        "weight": 6.8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Hawaii insurance exam",
+      "Hawaii life and health insurance license",
+      "Hawaii insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 75,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "indiana-insurance-license",
+    "name": "Indiana Life and Health Insurance Producer Exam",
+    "code": "IN Life & Health",
+    "vendor": "Indiana Department of Insurance / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Indiana Life and Health producer exam, general knowledge and Indiana law sections",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Indiana Life Policy Types",
+        "number": "1.0",
+        "weight": 10.6
+      },
+      {
+        "slug": "life-provisions-riders",
+        "name": "Indiana Life Policy Provisions, Riders, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10.2
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Indiana Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8.5
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Indiana Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.7
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Indiana Accident and Health Policy Types",
+        "number": "5.0",
+        "weight": 11.4
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Indiana Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10.2
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Indiana Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.7
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Indiana Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.7
+      },
+      {
+        "slug": "indiana-laws-all-lines",
+        "name": "Indiana Insurance Laws and Rules Common to All Lines",
+        "number": "9.0",
+        "weight": 17
+      },
+      {
+        "slug": "indiana-life-regulations",
+        "name": "Indiana Life Insurance Regulations",
+        "number": "10.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "indiana-health-regulations",
+        "name": "Indiana Health Insurance Regulations",
+        "number": "11.0",
+        "weight": 6.5
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Indiana insurance exam",
+      "Indiana life and health insurance license",
+      "Indiana insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 72,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "idaho-insurance-license",
+    "name": "Idaho Life and Health Insurance Producer Exam",
+    "code": "ID Life & Health",
+    "vendor": "Idaho Department of Insurance / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Idaho Life Producer and Accident and Health or Sickness Producer exams, general and Idaho law parts",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Idaho Life Policy Types",
+        "number": "1.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Idaho Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Idaho Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8.8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Idaho Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Idaho Health Policy Types",
+        "number": "5.0",
+        "weight": 12
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Idaho Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Idaho Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Idaho Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 6
+      },
+      {
+        "slug": "idaho-laws-all-lines",
+        "name": "Idaho Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "idaho-laws-life",
+        "name": "Idaho Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "idaho-laws-health",
+        "name": "Idaho Laws for Health and Disability Insurance",
+        "number": "11.0",
+        "weight": 7.2
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Idaho insurance exam",
+      "Idaho life and health insurance license",
+      "Idaho insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 84,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "colorado-insurance-license",
+    "name": "Colorado Life and Health Insurance Producer Exam",
+    "code": "CO Life & Health",
+    "vendor": "Colorado Division of Insurance / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Colorado Life and Accident and Health producer exams, general knowledge and Colorado law parts",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Colorado Life Policy Types",
+        "number": "1.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "life-provisions-riders",
+        "name": "Colorado Life Provisions, Riders, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Colorado Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8.4
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Colorado Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Colorado Accident and Health Policy Types",
+        "number": "5.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Colorado Accident and Health Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Colorado Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.6
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Colorado Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "colorado-laws-all-lines",
+        "name": "Colorado Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 14
+      },
+      {
+        "slug": "colorado-laws-life",
+        "name": "Colorado Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "colorado-laws-health",
+        "name": "Colorado Laws for Sickness and Accident Insurance",
+        "number": "11.0",
+        "weight": 8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Colorado insurance exam",
+      "Colorado life and health insurance license",
+      "Colorado insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 80,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "kansas-insurance-license",
+    "name": "Kansas Life and Health Insurance Producer Exam",
+    "code": "KS Life & Health",
+    "vendor": "Kansas Insurance Department / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Kansas Life and Accident and Health Producer exam, general knowledge and Kansas law sections",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Kansas Life Policy Types",
+        "number": "1.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Kansas Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Kansas Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8.4
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Kansas Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Kansas Accident and Health Policy Types",
+        "number": "5.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Kansas Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Kansas Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Kansas Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "kansas-laws-all-lines",
+        "name": "Kansas Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 12.8
+      },
+      {
+        "slug": "kansas-laws-life",
+        "name": "Kansas Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 8
+      },
+      {
+        "slug": "kansas-laws-health",
+        "name": "Kansas Laws for Accident and Health Insurance",
+        "number": "11.0",
+        "weight": 8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Kansas insurance exam",
+      "Kansas life and health insurance license",
+      "Kansas insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "connecticut-insurance-license",
+    "name": "Connecticut Life and Health Insurance Producer Exam",
+    "code": "CT Life & Health",
+    "vendor": "Connecticut Insurance Department / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Connecticut Life, Accident and Health or Sickness Producer exam, general knowledge and Connecticut law",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Connecticut Life Policy Types",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Connecticut Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Connecticut Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Connecticut Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Connecticut Health Policy Types",
+        "number": "5.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Connecticut Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Connecticut Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.6
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Connecticut Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "ct-laws-all-lines",
+        "name": "Connecticut Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 17.2
+      },
+      {
+        "slug": "ct-laws-life",
+        "name": "Connecticut Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "ct-laws-health",
+        "name": "Connecticut Laws for Accident and Health Insurance",
+        "number": "11.0",
+        "weight": 8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Connecticut insurance exam",
+      "CT life and health insurance exam",
+      "Connecticut insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 62,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "delaware-insurance-license",
+    "name": "Delaware Life and Health Insurance Producer Exam",
+    "code": "DE Life & Health",
+    "vendor": "Delaware Department of Insurance / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Delaware Life Producer and Accident and Health Producer exams, general knowledge and Delaware law portions",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Delaware Life Policy Types",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Delaware Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Delaware Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Delaware Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Delaware Health Policy Types",
+        "number": "5.0",
+        "weight": 10.4
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Delaware Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Delaware Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Delaware Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "delaware-laws-all-lines",
+        "name": "Delaware Insurance Laws Common to All Lines and to Life and Health",
+        "number": "9.0",
+        "weight": 12
+      },
+      {
+        "slug": "delaware-laws-life",
+        "name": "Delaware Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 6.4
+      },
+      {
+        "slug": "delaware-laws-health",
+        "name": "Delaware Laws for Health Insurance",
+        "number": "11.0",
+        "weight": 8
+      },
+      {
+        "slug": "delaware-insurance-ethics",
+        "name": "Delaware Insurance Ethics and Unfair Practices",
+        "number": "12.0",
+        "weight": 7.6
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Delaware insurance exam",
+      "Delaware life and health insurance license",
+      "Delaware insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "district-of-columbia-insurance-license",
+    "name": "District of Columbia Life and Health Insurance Producer Exam",
+    "code": "DC Life & Health",
+    "vendor": "DC Department of Insurance, Securities and Banking (DISB) / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the DC Life and Health producer exams, general knowledge and District of Columbia law",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "District of Columbia Life Policy Types",
+        "number": "1.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "District of Columbia Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "District of Columbia Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "District of Columbia Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "District of Columbia Health Policy Types",
+        "number": "5.0",
+        "weight": 10.8
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "District of Columbia Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "District of Columbia Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "District of Columbia Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.2
+      },
+      {
+        "slug": "dc-laws-all-lines",
+        "name": "District of Columbia Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 20
+      },
+      {
+        "slug": "dc-laws-life",
+        "name": "District of Columbia Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 6.8
+      },
+      {
+        "slug": "dc-laws-health",
+        "name": "District of Columbia Laws for Accident and Health Insurance",
+        "number": "11.0",
+        "weight": 6.8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "DC insurance exam",
+      "Washington DC life and health insurance license",
+      "DC insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "pace": 82,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "iowa-insurance-license",
+    "name": "Iowa Life and Health Insurance Producer Exam",
+    "code": "IA Life & Health",
+    "vendor": "Iowa Insurance Division / Pearson VUE",
+    "category": "Insurance",
+    "tagline": "Practice for the Iowa Life and Accident and Health producer exams, general knowledge and Iowa law parts",
+    "domains": [
+      {
+        "slug": "life-policy-types",
+        "name": "Iowa Life Policy Types",
+        "number": "1.0",
+        "weight": 10.4
+      },
+      {
+        "slug": "life-riders-provisions",
+        "name": "Iowa Life Policy Riders, Provisions, Options and Exclusions",
+        "number": "2.0",
+        "weight": 10.4
+      },
+      {
+        "slug": "life-application-underwriting",
+        "name": "Iowa Life Application, Underwriting and Policy Delivery",
+        "number": "3.0",
+        "weight": 8.8
+      },
+      {
+        "slug": "life-retirement-concepts",
+        "name": "Iowa Life Retirement and Other Insurance Concepts",
+        "number": "4.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "health-policy-types",
+        "name": "Iowa Accident and Health Policy Types",
+        "number": "5.0",
+        "weight": 11.2
+      },
+      {
+        "slug": "health-provisions-riders",
+        "name": "Iowa Accident and Health Policy Provisions, Clauses and Riders",
+        "number": "6.0",
+        "weight": 10.4
+      },
+      {
+        "slug": "social-insurance-health-concepts",
+        "name": "Iowa Social Insurance and Other Health Concepts",
+        "number": "7.0",
+        "weight": 8
+      },
+      {
+        "slug": "health-field-underwriting",
+        "name": "Iowa Health Field Underwriting Procedures",
+        "number": "8.0",
+        "weight": 5.6
+      },
+      {
+        "slug": "iowa-laws-all-lines",
+        "name": "Iowa Insurance Laws Common to All Lines",
+        "number": "9.0",
+        "weight": 13.6
+      },
+      {
+        "slug": "iowa-laws-life",
+        "name": "Iowa Laws for Life Insurance and Annuities",
+        "number": "10.0",
+        "weight": 7.2
+      },
+      {
+        "slug": "iowa-laws-health",
+        "name": "Iowa Laws for Accident and Health Insurance",
+        "number": "11.0",
+        "weight": 8.8
+      }
+    ],
+    "country": "US",
+    "aliases": [
+      "Iowa insurance exam",
+      "Iowa life and health insurance license",
+      "Iowa insurance producer exam"
+    ],
+    "group": "insurance-license",
+    "bankDate": "2026-12-23"
   },
   {
     "slug": "nmls-mlo",
@@ -9402,5 +10464,1221 @@ export const certifications = [
     ],
     "pace": 49,
     "bankDate": "2026-12-15"
+  },
+  {
+    "slug": "isaca-cisa",
+    "name": "CISA (Certified Information Systems Auditor)",
+    "code": "CISA",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "Information systems audit certification",
+    "domains": [
+      {
+        "slug": "information-system-auditing-process",
+        "name": "Information System Auditing Process",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "governance-and-management-of-it",
+        "name": "Governance and Management of IT",
+        "number": "2.0",
+        "weight": 18
+      },
+      {
+        "slug": "is-acquisition-development-implementation",
+        "name": "Information Systems Acquisition, Development and Implementation",
+        "number": "3.0",
+        "weight": 12
+      },
+      {
+        "slug": "is-operations-business-resilience",
+        "name": "Information Systems Operations and Business Resilience",
+        "number": "4.0",
+        "weight": 26
+      },
+      {
+        "slug": "protection-of-information-assets",
+        "name": "Protection of Information Assets",
+        "number": "5.0",
+        "weight": 26
+      }
+    ],
+    "aliases": [
+      "CISA",
+      "Certified Information Systems Auditor",
+      "ISACA CISA"
+    ],
+    "pace": 96,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "sscp",
+    "name": "Systems Security Certified Practitioner (SSCP)",
+    "code": "SSCP",
+    "vendor": "ISC2",
+    "category": "Cybersecurity",
+    "tagline": "ISC2's hands-on certification for people who run and monitor security day to day",
+    "domains": [
+      {
+        "slug": "security-concepts-and-practices",
+        "name": "Security Concepts and Practices",
+        "weight": 16
+      },
+      {
+        "slug": "access-controls",
+        "name": "Access Controls",
+        "weight": 15
+      },
+      {
+        "slug": "risk-identification-monitoring-and-analysis",
+        "name": "Risk Identification, Monitoring and Analysis",
+        "weight": 15
+      },
+      {
+        "slug": "incident-response-and-recovery",
+        "name": "Incident Response and Recovery",
+        "weight": 14
+      },
+      {
+        "slug": "cryptography",
+        "name": "SSCP Cryptography",
+        "weight": 9
+      },
+      {
+        "slug": "network-and-communications-security",
+        "name": "Network and Communications Security",
+        "weight": 16
+      },
+      {
+        "slug": "systems-and-application-security",
+        "name": "Systems and Application Security",
+        "weight": 15
+      }
+    ],
+    "aliases": [
+      "SSCP",
+      "ISC2 SSCP",
+      "Systems Security Practitioner"
+    ],
+    "pace": 58,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "isaca-cism",
+    "name": "CISM (Certified Information Security Manager)",
+    "code": "CISM",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "Information security management certification",
+    "domains": [
+      {
+        "slug": "information-security-governance",
+        "name": "Information Security Governance",
+        "number": "1.0",
+        "weight": 18
+      },
+      {
+        "slug": "information-security-risk-management",
+        "name": "Information Security Risk Management",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "information-security-program",
+        "name": "Information Security Program",
+        "number": "3.0",
+        "weight": 33
+      },
+      {
+        "slug": "incident-management",
+        "name": "Incident Management",
+        "number": "4.0",
+        "weight": 29
+      }
+    ],
+    "aliases": [
+      "CISM",
+      "ISACA CISM",
+      "Certified Information Security Manager"
+    ],
+    "pace": 96,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "ase-automotive",
+    "name": "ASE Automotive Certification",
+    "code": "ASE A1-A9",
+    "vendor": "ASE",
+    "category": "Automotive",
+    "tagline": "Industry-standard certification for automotive technicians",
+    "domains": [
+      {
+        "slug": "a1-engine-repair",
+        "name": "A1 Engine Repair",
+        "weight": 11
+      },
+      {
+        "slug": "a2-automatic-transmission",
+        "name": "A2 Automatic Transmission/Transaxle",
+        "weight": 11
+      },
+      {
+        "slug": "a3-manual-drive-train",
+        "name": "A3 Manual Drive Train and Axles",
+        "weight": 10
+      },
+      {
+        "slug": "a4-suspension-steering",
+        "name": "A4 Suspension and Steering",
+        "weight": 10
+      },
+      {
+        "slug": "a5-brakes",
+        "name": "A5 Brakes",
+        "weight": 10
+      },
+      {
+        "slug": "a6-electrical-electronic",
+        "name": "A6 Electrical/Electronic Systems",
+        "weight": 12
+      },
+      {
+        "slug": "a7-heating-air-conditioning",
+        "name": "A7 Heating and Air Conditioning",
+        "weight": 12
+      },
+      {
+        "slug": "a8-engine-performance",
+        "name": "A8 Engine Performance",
+        "weight": 12
+      },
+      {
+        "slug": "a9-light-vehicle-diesel",
+        "name": "A9 Light Vehicle Diesel Engines",
+        "weight": 12
+      }
+    ],
+    "aliases": [
+      "ASE",
+      "ASE A1",
+      "ASE Master Tech"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "google-cloud-associate-cloud-engineer",
+    "name": "Google Cloud Associate Cloud Engineer",
+    "code": "ACE",
+    "vendor": "Google Cloud",
+    "category": "Cloud",
+    "tagline": "Entry-level Google Cloud engineering certification",
+    "domains": [
+      {
+        "slug": "setting-up-cloud-environment",
+        "name": "Setting Up a Google Cloud Solution Environment",
+        "weight": 20
+      },
+      {
+        "slug": "planning-implementing-solution",
+        "name": "Planning and Implementing a Google Cloud Solution",
+        "weight": 30
+      },
+      {
+        "slug": "operating-cloud-solution",
+        "name": "Ensuring Successful Operation of a Google Cloud Solution",
+        "weight": 30
+      },
+      {
+        "slug": "access-and-security",
+        "name": "Configuring Google Cloud Access and Security",
+        "weight": 20
+      }
+    ],
+    "aliases": [
+      "GCP ACE",
+      "Associate Cloud Engineer",
+      "GCP Associate"
+    ],
+    "pace": 120,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "isaca-ccoa",
+    "name": "ISACA Certified Cybersecurity Operations Analyst (CCOA)",
+    "code": "CCOA",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "Hands-on SOC analyst certification from ISACA",
+    "domains": [
+      {
+        "slug": "technology-essentials",
+        "name": "Technology Essentials",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "cybersecurity-principles-and-risk",
+        "name": "Cybersecurity Principles and Risk",
+        "number": "2.0",
+        "weight": 20
+      },
+      {
+        "slug": "adversarial-ttps",
+        "name": "Adversarial Tactics, Techniques, and Procedures",
+        "number": "3.0",
+        "weight": 10
+      },
+      {
+        "slug": "incident-detection-and-response",
+        "name": "Incident Detection and Response",
+        "number": "4.0",
+        "weight": 34
+      },
+      {
+        "slug": "securing-assets",
+        "name": "Securing Assets",
+        "number": "5.0",
+        "weight": 11
+      }
+    ],
+    "aliases": [
+      "CCOA",
+      "ISACA CCOA",
+      "Cybersecurity Operations Analyst"
+    ],
+    "pace": 103,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "police-corrections-entrance-exam",
+    "name": "Police and Corrections Entrance Exam",
+    "code": "Police Entrance",
+    "vendor": "Varies by agency",
+    "category": "Government and Legal",
+    "tagline": "General-style practice for police and corrections applicants",
+    "domains": [
+      {
+        "slug": "reading-comprehension",
+        "name": "Police Reading Comprehension",
+        "number": "1.0",
+        "weight": 25
+      },
+      {
+        "slug": "grammar-spelling-vocabulary",
+        "name": "Grammar, Spelling and Vocabulary",
+        "number": "2.0",
+        "weight": 25
+      },
+      {
+        "slug": "writing-clarity",
+        "name": "Writing Clarity",
+        "number": "3.0",
+        "weight": 17
+      },
+      {
+        "slug": "arithmetic",
+        "name": "Arithmetic Word Problems",
+        "number": "4.0",
+        "weight": 17
+      },
+      {
+        "slug": "situational-judgment",
+        "name": "Situational Judgment and Reasoning",
+        "number": "5.0",
+        "weight": 16
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "Police Exam",
+      "Corrections Officer Exam",
+      "Police Written Test"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "isaca-aaism",
+    "name": "ISACA Advanced in AI Security Management (AAISM)",
+    "code": "AAISM",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "AI security management certification for CISM and CISSP holders",
+    "domains": [
+      {
+        "slug": "ai-governance-program-management",
+        "name": "AI Governance and Program Management",
+        "number": "1.0",
+        "weight": 31
+      },
+      {
+        "slug": "ai-risk-opportunity-management",
+        "name": "AI Risk and Opportunity Management",
+        "number": "2.0",
+        "weight": 31
+      },
+      {
+        "slug": "ai-technologies-controls",
+        "name": "AI Technologies and Controls",
+        "number": "3.0",
+        "weight": 38
+      }
+    ],
+    "aliases": [
+      "AAISM",
+      "ISACA AAISM",
+      "AI Security Management"
+    ],
+    "pace": 100,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "isaca-aair",
+    "name": "ISACA Advanced in AI Risk (AAIR)",
+    "code": "AAIR",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "AI risk certification for experienced risk professionals",
+    "domains": [
+      {
+        "slug": "ai-risk-governance",
+        "name": "AI Risk Governance and Framework Integration",
+        "number": "1.0",
+        "weight": 37
+      },
+      {
+        "slug": "ai-life-cycle-risk-management",
+        "name": "AI Life Cycle Risk Management",
+        "number": "2.0",
+        "weight": 21
+      },
+      {
+        "slug": "ai-risk-program-management",
+        "name": "AI Risk Program Management",
+        "number": "3.0",
+        "weight": 42
+      }
+    ],
+    "aliases": [
+      "AAIR",
+      "ISACA AAIR",
+      "Advanced in AI Risk"
+    ],
+    "pace": 100,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "teas",
+    "name": "TEAS (Test of Essential Academic Skills)",
+    "code": "TEAS",
+    "vendor": "ATI (Assessment Technologies Institute)",
+    "category": "Healthcare",
+    "tagline": "Free ATI TEAS 7 practice questions in reading, math, science and English, with an explanation for every choice",
+    "domains": [
+      {
+        "slug": "reading",
+        "name": "TEAS Reading",
+        "number": "1.0",
+        "weight": 26
+      },
+      {
+        "slug": "math",
+        "name": "TEAS Mathematics",
+        "number": "2.0",
+        "weight": 23
+      },
+      {
+        "slug": "science",
+        "name": "TEAS Science",
+        "number": "3.0",
+        "weight": 29
+      },
+      {
+        "slug": "english-language-usage",
+        "name": "TEAS English and Language Usage",
+        "number": "4.0",
+        "weight": 22
+      }
+    ],
+    "aliases": [
+      "ATI TEAS",
+      "TEAS 7",
+      "Nursing entrance exam"
+    ],
+    "pace": 74,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "real-estate-appraiser-exam",
+    "name": "National Uniform Appraiser Exam (Licensed and Certified Residential)",
+    "code": "AQB Appraiser",
+    "vendor": "Appraiser Qualifications Board",
+    "category": "Real Estate",
+    "tagline": "Practice for the Licensed Residential and Certified Residential appraiser exams, from market analysis and the three approaches to USPAP",
+    "domains": [
+      {
+        "slug": "real-estate-market-and-hbu",
+        "name": "Real Estate Market and Highest and Best Use",
+        "number": "1.0",
+        "weight": 16.9
+      },
+      {
+        "slug": "property-description-and-legal-interests",
+        "name": "Property Description and Legal Interests",
+        "number": "2.0",
+        "weight": 10.9
+      },
+      {
+        "slug": "land-or-site-valuation",
+        "name": "Land or Site Valuation",
+        "number": "3.0",
+        "weight": 4.5
+      },
+      {
+        "slug": "sales-comparison-approach",
+        "name": "Sales Comparison Approach",
+        "number": "4.0",
+        "weight": 20.9
+      },
+      {
+        "slug": "cost-approach-and-depreciation",
+        "name": "Cost Approach and Depreciation",
+        "number": "5.0",
+        "weight": 11.4
+      },
+      {
+        "slug": "income-approach-to-value",
+        "name": "Income Approach to Value",
+        "number": "6.0",
+        "weight": 6.5
+      },
+      {
+        "slug": "reconciliation-of-value-indications",
+        "name": "Reconciliation of Value Indications",
+        "number": "7.0",
+        "weight": 3
+      },
+      {
+        "slug": "uspap-and-valuation-bias",
+        "name": "USPAP and Valuation Bias",
+        "number": "8.0",
+        "weight": 19.9
+      },
+      {
+        "slug": "emerging-methods-and-statistics",
+        "name": "Emerging Appraisal Methods and Statistics",
+        "number": "9.0",
+        "weight": 6
+      }
+    ],
+    "aliases": [
+      "Appraiser exam",
+      "AQB exam",
+      "Residential appraiser exam"
+    ],
+    "pace": 115,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "shrm-cp",
+    "name": "SHRM Certified Professional (SHRM-CP)",
+    "code": "SHRM-CP",
+    "vendor": "SHRM",
+    "category": "Human Resources",
+    "tagline": "Society for Human Resource Management early-career HR credential",
+    "domains": [
+      {
+        "slug": "leadership-competencies",
+        "name": "Leadership Competency Cluster",
+        "number": "1.0",
+        "weight": 19
+      },
+      {
+        "slug": "interpersonal-competencies",
+        "name": "Interpersonal Competency Cluster",
+        "number": "2.0",
+        "weight": 14
+      },
+      {
+        "slug": "business-competencies",
+        "name": "Business Competency Cluster",
+        "number": "3.0",
+        "weight": 17
+      },
+      {
+        "slug": "people-knowledge",
+        "name": "People Knowledge Domain",
+        "number": "4.0",
+        "weight": 19
+      },
+      {
+        "slug": "organization-knowledge",
+        "name": "Organization Knowledge Domain",
+        "number": "5.0",
+        "weight": 18
+      },
+      {
+        "slug": "workplace-knowledge",
+        "name": "Workplace Knowledge Domain",
+        "number": "6.0",
+        "weight": 13
+      }
+    ],
+    "aliases": [
+      "SHRM CP",
+      "SHRM Certified Professional",
+      "SHRM CP exam"
+    ],
+    "pace": 99,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "adobe-certified-professional-photoshop",
+    "name": "Adobe Certified Professional: Photoshop",
+    "code": "ACP Photoshop",
+    "vendor": "Adobe",
+    "category": "Design",
+    "tagline": "Adobe's entry-level Photoshop certification, delivered by Certiport",
+    "domains": [
+      {
+        "slug": "working-in-the-design-industry",
+        "name": "Working in the Design Industry",
+        "number": "1.0",
+        "weight": 20
+      },
+      {
+        "slug": "project-setup-and-interface",
+        "name": "Project Setup and Interface",
+        "number": "2.0",
+        "weight": 22
+      },
+      {
+        "slug": "organizing-documents",
+        "name": "Organizing Documents",
+        "number": "3.0",
+        "weight": 16
+      },
+      {
+        "slug": "creating-and-modifying-visual-elements",
+        "name": "Creating and Modifying Visual Elements",
+        "number": "4.0",
+        "weight": 30
+      },
+      {
+        "slug": "publishing-digital-media",
+        "name": "Publishing Digital Media",
+        "number": "5.0",
+        "weight": 12
+      }
+    ],
+    "aliases": [
+      "Photoshop certification",
+      "Photoshop ACP",
+      "Visual Design using Photoshop"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "usps-virtual-entry-assessment",
+    "name": "USPS Virtual Entry Assessment (unofficial practice)",
+    "code": "USPS VEA",
+    "vendor": "United States Postal Service",
+    "category": "Government and Legal",
+    "tagline": "Unofficial practice for the mail carrier entry assessment",
+    "domains": [
+      {
+        "slug": "work-situations",
+        "name": "VEA Work Situations",
+        "weight": 30
+      },
+      {
+        "slug": "checking-for-accuracy",
+        "name": "VEA Checking for Accuracy",
+        "weight": 25
+      },
+      {
+        "slug": "what-motivates-you",
+        "name": "VEA What Motivates You",
+        "weight": 15
+      },
+      {
+        "slug": "tell-us-your-story",
+        "name": "VEA Tell Us Your Story",
+        "weight": 15
+      },
+      {
+        "slug": "describe-your-work-style",
+        "name": "VEA Describe Your Work Style",
+        "weight": 15
+      }
+    ],
+    "country": "US",
+    "bankWeights": true,
+    "aliases": [
+      "VEA",
+      "USPS VEA",
+      "postal exam 474"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "isaca-aaia",
+    "name": "ISACA Advanced in AI Audit (AAIA)",
+    "code": "AAIA",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "AI audit certification for CISA holders and experienced IT auditors",
+    "domains": [
+      {
+        "slug": "ai-governance-and-risk",
+        "name": "AI Governance and Risk",
+        "number": "1.0",
+        "weight": 33
+      },
+      {
+        "slug": "ai-operations",
+        "name": "AI Operations",
+        "number": "2.0",
+        "weight": 46
+      },
+      {
+        "slug": "ai-auditing-tools-and-techniques",
+        "name": "AI Auditing Tools and Techniques",
+        "number": "3.0",
+        "weight": 21
+      }
+    ],
+    "aliases": [
+      "AAIA",
+      "ISACA AAIA",
+      "Advanced in AI Audit"
+    ],
+    "pace": 100,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "firefighter-entrance-exam",
+    "name": "Firefighter Entrance Exam",
+    "code": "Firefighter Entrance",
+    "vendor": "Varies by department",
+    "category": "Government and Legal",
+    "tagline": "Practice for the written firefighter entrance exam",
+    "domains": [
+      {
+        "slug": "human-relations",
+        "name": "Firefighter Human Relations and Teamwork",
+        "number": "1.0",
+        "weight": 40
+      },
+      {
+        "slug": "mechanical-reasoning",
+        "name": "Firefighter Mechanical Reasoning",
+        "number": "2.0",
+        "weight": 24
+      },
+      {
+        "slug": "firefighter-math",
+        "name": "Firefighter Math",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "reading-comprehension",
+        "name": "Firefighter Reading Comprehension",
+        "number": "4.0",
+        "weight": 16
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "Firefighter Written Test",
+      "FireTEAM",
+      "Fire Department Exam"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "enrolled-agent",
+    "name": "Enrolled Agent (Special Enrollment Examination)",
+    "code": "SEE",
+    "vendor": "IRS",
+    "category": "Finance",
+    "tagline": "IRS license to represent taxpayers, in three exam parts",
+    "domains": [
+      {
+        "slug": "part-1-preliminary-work",
+        "name": "Part 1: Preliminary Work and Taxpayer Data",
+        "number": "1.1",
+        "weight": 5.3
+      },
+      {
+        "slug": "part-1-income-and-assets",
+        "name": "Part 1: Income and Assets",
+        "number": "1.2",
+        "weight": 6.7
+      },
+      {
+        "slug": "part-1-deductions-and-credits",
+        "name": "Part 1: Deductions and Credits",
+        "number": "1.3",
+        "weight": 6.7
+      },
+      {
+        "slug": "part-1-taxation",
+        "name": "Part 1: Taxation of Individuals",
+        "number": "1.4",
+        "weight": 5.8
+      },
+      {
+        "slug": "part-1-advising-individuals",
+        "name": "Part 1: Advising the Individual Taxpayer",
+        "number": "1.5",
+        "weight": 4.4
+      },
+      {
+        "slug": "part-1-specialized-returns",
+        "name": "Part 1: Specialized Returns for Individuals",
+        "number": "1.6",
+        "weight": 4.4
+      },
+      {
+        "slug": "part-2-business-entities",
+        "name": "Part 2: Business Entities and Considerations",
+        "number": "2.1",
+        "weight": 11.6
+      },
+      {
+        "slug": "part-2-business-tax-preparation",
+        "name": "Part 2: Business Tax Preparation",
+        "number": "2.2",
+        "weight": 14.7
+      },
+      {
+        "slug": "part-2-specialized-returns",
+        "name": "Part 2: Specialized Returns and Taxpayers",
+        "number": "2.3",
+        "weight": 7.1
+      },
+      {
+        "slug": "part-3-practices-and-procedures",
+        "name": "Part 3: Practices and Procedures",
+        "number": "3.1",
+        "weight": 10.2
+      },
+      {
+        "slug": "part-3-representation",
+        "name": "Part 3: Representation Before the IRS",
+        "number": "3.2",
+        "weight": 9.8
+      },
+      {
+        "slug": "part-3-specific-areas",
+        "name": "Part 3: Specific Areas of Representation",
+        "number": "3.3",
+        "weight": 8
+      },
+      {
+        "slug": "part-3-filing-process",
+        "name": "Part 3: Filing Process",
+        "number": "3.4",
+        "weight": 5.3
+      }
+    ],
+    "aliases": [
+      "EA exam",
+      "SEE exam",
+      "Enrolled Agent exam"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "cfa-level-1",
+    "name": "CFA Level I",
+    "code": "CFA I",
+    "vendor": "CFA Institute",
+    "category": "Finance",
+    "tagline": "First level of the Chartered Financial Analyst program",
+    "domains": [
+      {
+        "slug": "ethical-and-professional-standards",
+        "name": "Ethical and Professional Standards",
+        "number": "1.0",
+        "weight": 12
+      },
+      {
+        "slug": "quantitative-methods",
+        "name": "Quantitative Methods",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "economics",
+        "name": "CFA Level I Economics",
+        "number": "3.0",
+        "weight": 7
+      },
+      {
+        "slug": "financial-statement-analysis",
+        "name": "Financial Statement Analysis",
+        "number": "4.0",
+        "weight": 13
+      },
+      {
+        "slug": "corporate-finance",
+        "name": "Corporate Finance",
+        "number": "5.0",
+        "weight": 7
+      },
+      {
+        "slug": "equities",
+        "name": "Equities",
+        "number": "6.0",
+        "weight": 13
+      },
+      {
+        "slug": "fixed-income",
+        "name": "Fixed Income",
+        "number": "7.0",
+        "weight": 13
+      },
+      {
+        "slug": "derivatives",
+        "name": "Derivatives",
+        "number": "8.0",
+        "weight": 7
+      },
+      {
+        "slug": "alternative-investments",
+        "name": "Alternative Investments",
+        "number": "9.0",
+        "weight": 7
+      },
+      {
+        "slug": "portfolio-construction",
+        "name": "Portfolio Construction",
+        "number": "10.0",
+        "weight": 9
+      }
+    ],
+    "aliases": [
+      "CFA Level 1",
+      "CFA L1",
+      "Chartered Financial Analyst Level I"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "cmmc-ccp",
+    "name": "CMMC Certified Professional (CCP)",
+    "code": "CCP",
+    "vendor": "ISACA",
+    "category": "Cybersecurity",
+    "tagline": "The entry credential for working in the CMMC assessment ecosystem",
+    "domains": [
+      {
+        "slug": "cmmc-ecosystem",
+        "name": "CMMC Ecosystem",
+        "number": "1.0",
+        "weight": 5
+      },
+      {
+        "slug": "code-of-professional-conduct",
+        "name": "CMMC-AB Code of Professional Conduct (Ethics)",
+        "number": "2.0",
+        "weight": 5
+      },
+      {
+        "slug": "governance-and-source-documents",
+        "name": "CMMC Governance and Source Documents",
+        "number": "3.0",
+        "weight": 15
+      },
+      {
+        "slug": "model-construct-and-implementation-evaluation",
+        "name": "CMMC Model Construct and Implementation Evaluation",
+        "number": "4.0",
+        "weight": 35
+      },
+      {
+        "slug": "cmmc-assessment-process",
+        "name": "CMMC Assessment Process (CAP)",
+        "number": "5.0",
+        "weight": 25
+      },
+      {
+        "slug": "scoping",
+        "name": "CMMC Scoping",
+        "number": "6.0",
+        "weight": 15
+      }
+    ],
+    "aliases": [
+      "CMMC CCP",
+      "Certified CMMC Professional",
+      "CMMC Professional"
+    ],
+    "pace": 74,
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "autodesk-certified-user-autocad",
+    "name": "Autodesk Certified User: AutoCAD",
+    "code": "ACU AutoCAD",
+    "vendor": "Autodesk",
+    "category": "Design",
+    "tagline": "Autodesk's entry-level AutoCAD certification, delivered by Certiport",
+    "domains": [
+      {
+        "slug": "draw-and-modify-objects",
+        "name": "Draw and Modify Objects",
+        "number": "1.0",
+        "weight": 24
+      },
+      {
+        "slug": "draw-with-accuracy",
+        "name": "Draw with Accuracy",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "basic-editing",
+        "name": "Basic Editing",
+        "number": "3.0",
+        "weight": 26
+      },
+      {
+        "slug": "annotation",
+        "name": "Annotation",
+        "number": "4.0",
+        "weight": 24
+      },
+      {
+        "slug": "layouts-and-printing",
+        "name": "Layouts and Printing",
+        "number": "5.0",
+        "weight": 14
+      }
+    ],
+    "aliases": [
+      "AutoCAD Certified User",
+      "ACU AutoCAD",
+      "AutoCAD certification"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "electrician-license",
+    "name": "Electrician License (Apprentice / Journeyman / Master)",
+    "code": "NEC Journeyman",
+    "vendor": "State licensing boards (Texas TDLR / PSI model)",
+    "category": "Trades",
+    "tagline": "Journeyman-level NEC practice for state electrician license exams",
+    "domains": [
+      {
+        "slug": "definitions-theory-plans",
+        "name": "Definitions, Electrical Theory and Plan Reading",
+        "number": "1.0",
+        "weight": 7
+      },
+      {
+        "slug": "services-and-separately-derived-systems",
+        "name": "Services, Service Equipment and Separately Derived Systems",
+        "number": "2.0",
+        "weight": 12
+      },
+      {
+        "slug": "electrical-feeders",
+        "name": "Electrical Feeders",
+        "number": "3.0",
+        "weight": 7
+      },
+      {
+        "slug": "branch-circuits-and-conductors",
+        "name": "Branch Circuits and Conductors",
+        "number": "4.0",
+        "weight": 18
+      },
+      {
+        "slug": "wiring-methods-and-materials",
+        "name": "Electrical Wiring Methods and Materials",
+        "number": "5.0",
+        "weight": 15
+      },
+      {
+        "slug": "equipment-and-devices",
+        "name": "Electrical Equipment and Devices",
+        "number": "6.0",
+        "weight": 15
+      },
+      {
+        "slug": "motors-generators-controls",
+        "name": "Motors, Generators and Control Devices",
+        "number": "7.0",
+        "weight": 11
+      },
+      {
+        "slug": "special-occupancies-and-renewables",
+        "name": "Special Occupancies, Equipment and Renewable Energy",
+        "number": "8.0",
+        "weight": 15
+      }
+    ],
+    "lang": "en",
+    "country": "US",
+    "aliases": [
+      "Journeyman electrician exam",
+      "Texas journeyman electrician",
+      "NEC practice test"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "delf",
+    "name": "DELF B2 (Diplôme d'études en langue française)",
+    "code": "DELF B2",
+    "vendor": "France Éducation international",
+    "category": "Languages",
+    "tagline": "Questions d'entraînement au DELF B2 avec corrigés : compréhension des écrits, compréhension de l'oral sur transcriptions, grammaire et lexique B2, méthode de la production écrite et orale",
+    "domains": [
+      {
+        "slug": "comprehension-des-ecrits",
+        "number": "1.0",
+        "name": "Compréhension des écrits (DELF B2)",
+        "weight": 28
+      },
+      {
+        "slug": "comprehension-de-l-oral",
+        "number": "2.0",
+        "name": "Compréhension de l'oral (DELF B2)",
+        "weight": 24
+      },
+      {
+        "slug": "grammaire-et-lexique-b2",
+        "number": "3.0",
+        "name": "Grammaire et lexique B2",
+        "weight": 26
+      },
+      {
+        "slug": "production-ecrite",
+        "number": "4.0",
+        "name": "Production écrite (DELF B2)",
+        "weight": 12
+      },
+      {
+        "slug": "production-orale",
+        "number": "5.0",
+        "name": "Production orale (DELF B2)",
+        "weight": 10
+      }
+    ],
+    "lang": "fr",
+    "bankWeights": true,
+    "aliases": [
+      "DELF",
+      "DELF B2 tout public",
+      "diplôme de français B2"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "cambridge-english-qualifications",
+    "name": "Cambridge English C1 Advanced",
+    "code": "C1 Advanced",
+    "vendor": "Cambridge University Press and Assessment",
+    "category": "English Language",
+    "tagline": "Cambridge English exam at C1 level for university study and professional work",
+    "domains": [
+      {
+        "slug": "exam-format-and-scoring",
+        "name": "C1 Advanced Exam Format and Scoring",
+        "number": "1.0",
+        "weight": 8
+      },
+      {
+        "slug": "use-of-english-vocabulary",
+        "name": "C1 Advanced Use of English: Vocabulary in Context",
+        "number": "2.0",
+        "weight": 16
+      },
+      {
+        "slug": "use-of-english-grammar-and-word-formation",
+        "name": "C1 Advanced Use of English: Grammar, Word Formation and Transformations",
+        "number": "3.0",
+        "weight": 20
+      },
+      {
+        "slug": "reading-comprehension",
+        "name": "C1 Advanced Reading Comprehension",
+        "number": "4.0",
+        "weight": 20
+      },
+      {
+        "slug": "listening-transcripts",
+        "name": "C1 Advanced Listening (Transcript Practice)",
+        "number": "5.0",
+        "weight": 16
+      },
+      {
+        "slug": "writing",
+        "name": "C1 Advanced Writing Tasks and Assessment",
+        "number": "6.0",
+        "weight": 10
+      },
+      {
+        "slug": "speaking",
+        "name": "C1 Advanced Speaking Test",
+        "number": "7.0",
+        "weight": 10
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "CAE",
+      "Cambridge Advanced",
+      "C1 Advanced"
+    ],
+    "bankDate": "2026-12-23"
+  },
+  {
+    "slug": "pte-academic",
+    "name": "PTE Academic (Pearson Test of English)",
+    "code": "PTE",
+    "vendor": "Pearson",
+    "category": "English Language",
+    "tagline": "Computer-based English test used for study and migration",
+    "domains": [
+      {
+        "slug": "pte-speaking",
+        "name": "PTE Academic Speaking",
+        "weight": 16
+      },
+      {
+        "slug": "pte-writing",
+        "name": "PTE Academic Writing",
+        "weight": 18
+      },
+      {
+        "slug": "pte-reading",
+        "name": "PTE Academic Reading",
+        "weight": 28
+      },
+      {
+        "slug": "pte-listening",
+        "name": "PTE Academic Listening",
+        "weight": 26
+      },
+      {
+        "slug": "pte-test-day-and-scores",
+        "name": "PTE Academic Test Day, Policies and Scores",
+        "weight": 12
+      }
+    ],
+    "bankWeights": true,
+    "aliases": [
+      "PTE",
+      "Pearson Test of English",
+      "Pearson PTE"
+    ],
+    "bankDate": "2026-12-23"
   }
 ];

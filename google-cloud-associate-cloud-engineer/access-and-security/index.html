@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuring Google Cloud Access and Security Practice Quiz</title>
+  <meta name="description" content="Test yourself on ACE Configuring Google Cloud Access and Security (20% of the exam). 140 free questions with instant feedback and explanations. No signup">
+  <link rel="canonical" href="https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="Configuring Google Cloud Access and Security Practice Quiz">
+  <meta property="og:description" content="Test yourself on ACE Configuring Google Cloud Access and Security (20% of the exam). 140 free questions with instant feedback and explanations. No signup">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-access-and-security.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Configuring Google Cloud Access and Security Practice Quiz">
+  <meta name="twitter:description" content="Test yourself on ACE Configuring Google Cloud Access and Security (20% of the exam). 140 free questions with instant feedback and explanations. No signup">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-access-and-security.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
+  <style>
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Google Cloud Associate Cloud Engineer Practice Test",
+          "item": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Configuring Google Cloud Access and Security",
+          "item": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "Configuring Google Cloud Access and Security Practice Quiz",
+      "description": "Test yourself on ACE Configuring Google Cloud Access and Security (20% of the exam). 140 free questions with instant feedback and explanations. No signup",
+      "url": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/",
+      "image": "https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-access-and-security.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "about": {
+        "@type": "Thing",
+        "name": "Configuring Google Cloud Access and Security"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 140,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "Google Cloud Associate Cloud Engineer: Configuring Google Cloud Access and Security",
+        "inDefinedTermSet": "Google Cloud Associate Cloud Engineer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ACE Practice Test",
+        "url": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A partner should read objects in a single bucket named partner-drop, but nothing else in the project. Where should you grant the role?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the partner-drop bucket itself, so access stops at that one bucket."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Your manager asks you to list every role binding currently set on the project web-prod. Which command shows the project's allow policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "gcloud projects get-iam-policy web-prod."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Maria has Editor on the folder Finance. A project admin in a Finance project tries to remove her access by editing only the project policy. What happens?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It remains, since the folder grant is inherited from above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A platform team wants one custom role to use in several projects inside a folder. At which levels can custom roles be defined?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the organization level or the project level, but not on folders."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/google-cloud-associate-cloud-engineer/">Google Cloud Associate Cloud Engineer</a> &rsaquo; Configuring Google Cloud Access and Security</nav>
+      <h1>Configuring Google Cloud Access and Security <span translate="no">ACE</span> Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ACE domains">
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/setting-up-cloud-environment/">Setting Up a Google Cloud Solution Environment</a>
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/planning-implementing-solution/">Planning and Implementing a Google Cloud Solution</a>
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/operating-cloud-solution/">Ensuring Successful Operation of a Google Cloud Solution</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">Configuring Google Cloud Access and Security</span>
+      </nav>
+      <p><strong>140 exam-style questions</strong> covering <strong>20% of the <span translate="no">ACE</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/google-cloud-associate-cloud-engineer/">Google Cloud Associate Cloud Engineer practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/561">
+        <summary>A partner should read objects in a single bucket named partner-drop, but nothing else in the project. Where should you grant the role?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. On the organization, so the grant survives if the bucket moves to another project</li>
+            <li class="seo-sample-answer">B. On the project, so the partner can find the bucket among the others</li>
+            <li class="seo-sample-answer seo-sample-correct">C. On the partner-drop bucket itself, so access stops at that one bucket</li>
+            <li class="seo-sample-answer">D. On the billing account, because the partner&#39;s downloads create egress charges</li>
+        </ul>
+        <p class="seo-sample-explain">Granting the role on the bucket follows least privilege: the partner can read only that bucket&#39;s objects.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/563">
+        <summary>Your manager asks you to list every role binding currently set on the project web-prod. Which command shows the project&#39;s allow policy?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. gcloud projects describe web-prod --show-bindings</li>
+            <li class="seo-sample-answer seo-sample-correct">B. gcloud projects get-iam-policy web-prod</li>
+            <li class="seo-sample-answer">C. gcloud iam roles list --project=web-prod</li>
+            <li class="seo-sample-answer">D. gcloud iam service-accounts list --project=web-prod</li>
+        </ul>
+        <p class="seo-sample-explain">get-iam-policy returns the allow policy of the project, including every binding of a role to its principals.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/562">
+        <summary>Maria has Editor on the folder Finance. A project admin in a Finance project tries to remove her access by editing only the project policy. What happens?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Her access becomes read-only, because the project downgrades inherited roles</li>
+            <li class="seo-sample-answer">B. Her access is suspended until an organization admin approves the change</li>
+            <li class="seo-sample-answer">C. Her access ends, because project bindings override folder bindings</li>
+            <li class="seo-sample-answer seo-sample-correct">D. It remains, since the folder grant is inherited from above</li>
+        </ul>
+        <p class="seo-sample-explain">The effective policy is the union of the resource policy and its ancestors, so the folder grant still applies until it is removed at the folder.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/564">
+        <summary>A platform team wants one custom role to use in several projects inside a folder. At which levels can custom roles be defined?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. At the organization level or the project level, but not on folders</li>
+            <li class="seo-sample-answer">B. At the billing account level, which links them to every project it pays for</li>
+            <li class="seo-sample-answer">C. At any resource level, including individual buckets and VM instances</li>
+            <li class="seo-sample-answer">D. At the folder level only, so they apply to every project the folder contains</li>
+        </ul>
+        <p class="seo-sample-explain">Custom roles can be created in an organization or in a project. Folders cannot hold custom role definitions, so an organization-level role serves projects across folders.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/566">
+        <summary>A project has grown for years, and many users hold roles with permissions they never use. Which Google Cloud feature suggests smaller roles based on use?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Cloud Asset Inventory exports, which delete unused roles on a schedule</li>
+            <li class="seo-sample-answer">B. VPC Flow Logs, which show which users connected to which subnets</li>
+            <li class="seo-sample-answer seo-sample-correct">C. IAM role recommendations, which are based on observed usage</li>
+            <li class="seo-sample-answer">D. Cloud Billing reports, which list users who created the most charges</li>
+        </ul>
+        <p class="seo-sample-explain">Role recommendations compare granted permissions with those used recently and suggest removing or replacing excess roles.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/571">
+        <summary>While creating a custom role, gcloud rejects one permission you listed. The list-testable-permissions output shows its custom role support level as NOT_SUPPORTED. What does that mean?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The permission is still in testing and will work after you wait a few hours</li>
+            <li class="seo-sample-answer">B. The permission can be added after the API is disabled and enabled again</li>
+            <li class="seo-sample-answer">C. The permission works only when the custom role stage is set to GA</li>
+            <li class="seo-sample-answer seo-sample-correct">D. It cannot be used in custom roles, only in predefined roles</li>
+        </ul>
+        <p class="seo-sample-explain">Permissions marked NOT_SUPPORTED cannot be added to custom roles; you would need a predefined role that contains it.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/576">
+        <summary>A developer testing a private Cloud Run service wants to call it as invoker-sa without a key. Which command produces the token to send?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. gcloud auth print-identity-token --impersonate-service-account=invoker-sa@p.iam.gserviceaccount.com --audiences=SERVICE_URL</li>
+            <li class="seo-sample-answer">B. gcloud auth print-access-token --audiences=SERVICE_URL --key=invoker-sa</li>
+            <li class="seo-sample-answer">C. gcloud run services describe SERVICE --token --as=invoker-sa</li>
+            <li class="seo-sample-answer">D. gcloud iam service-accounts keys create token.txt --iam-account=invoker-sa@p.iam.gserviceaccount.com</li>
+        </ul>
+        <p class="seo-sample-explain">Cloud Run checks ID tokens; impersonating the invoker account with the service URL as audience produces one.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/access-and-security/567">
+        <summary>A team tries to add a time-limited Owner grant using an IAM condition, and gcloud rejects the binding. What is the likely reason, and what is a better approach?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Conditions work only on buckets, so the grant must move to a bucket policy</li>
+            <li class="seo-sample-answer">B. Conditions require policy version 1, so downgrade the policy and retry</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Basic roles cannot take conditions; use predefined roles with one</li>
+            <li class="seo-sample-answer">D. Conditions require an organization policy to be set first, so set one and retry</li>
+        </ul>
+        <p class="seo-sample-explain">IAM conditions cannot be attached to basic roles such as Owner, Editor, or Viewer, so a conditional grant should use predefined or custom roles.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Workforce Identity Federation:</strong> Lets employees sign in to Google Cloud with an external identity provider without syncing accounts</li>
+          <li><strong>Workload Identity Federation:</strong> Lets workloads outside Google Cloud get short-lived credentials without service account keys</li>
+          <li><strong>Custom role:</strong> An IAM role with a chosen list of permissions, defined at the organization or project level</li>
+          <li><strong>Organization policy:</strong> A constraint set on an organization, folder, or project that limits how resources can be configured</li>
+          <li><strong>Cloud Identity:</strong> Google identity service that manages users and groups for an organization</li>
+          <li><strong>Billing account:</strong> The account that pays for the projects linked to it</li>
+          <li><strong>Service account:</strong> An identity used by applications and workloads instead of a person</li>
+          <li><strong>Service account impersonation:</strong> Acting as a service account with short-lived credentials, allowed by the Service Account Token Creator role</li>
+          <li><strong>Resource hierarchy:</strong> The organization, folder, project, and resource levels that IAM and organization policies are inherited through</li>
+          <li><strong>Quota:</strong> A limit on how much of a resource a project can use, which can be raised by request</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/google-cloud-associate-cloud-engineer/access-and-security/"&gt;Google Cloud Associate Cloud Engineer Configuring Google Cloud Access and Security practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other <span translate="no">ACE</span> Domains</h2>
+      <ul>
+          <li><a href="/google-cloud-associate-cloud-engineer/setting-up-cloud-environment/">Setting Up a Google Cloud Solution Environment</a></li>
+          <li><a href="/google-cloud-associate-cloud-engineer/planning-implementing-solution/">Planning and Implementing a Google Cloud Solution</a></li>
+          <li><a href="/google-cloud-associate-cloud-engineer/operating-cloud-solution/">Ensuring Successful Operation of a Google Cloud Solution</a></li>
+      </ul>
+      <p><a href="/google-cloud-associate-cloud-engineer/">&larr; Back to <span translate="no">ACE</span> practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ACE</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

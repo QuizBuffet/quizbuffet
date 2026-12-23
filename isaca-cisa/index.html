@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CISA Practice Test (Coming Soon)</title>
-  <meta name="description" content="CISA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>CISA (Certified Information Systems Auditor) Practice Test</title>
+  <meta name="description" content="Free CISA (Certified Information Systems Auditor) practice test online: 800 exam-style questions across 5 domains with instant feedback and explanations">
   <link rel="canonical" href="https://quizbuffet.com/isaca-cisa/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="CISA Practice Test (Coming Soon)">
-  <meta property="og:description" content="CISA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="CISA (Certified Information Systems Auditor) Practice Test">
+  <meta property="og:description" content="Free CISA (Certified Information Systems Auditor) practice test online: 800 exam-style questions across 5 domains with instant feedback and explanations">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/isaca-cisa.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/isaca-cisa/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="CISA Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="CISA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="CISA (Certified Information Systems Auditor) Practice Test">
+  <meta name="twitter:description" content="Free CISA (Certified Information Systems Auditor) practice test online: 800 exam-style questions across 5 domains with instant feedback and explanations">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/isaca-cisa.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=546e7c21" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=546e7c21"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/isaca-cisa.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,22 @@
     },
     {
       "@type": "Course",
-      "name": "CISA Practice Test (Coming Soon)",
+      "name": "CISA (Certified Information Systems Auditor) Practice Test",
       "courseCode": "CISA",
-      "description": "CISA covers auditing information systems, governance and management of IT, acquisition and development, operations and resilience, and protection of information assets.",
+      "description": "CISA (Certified Information Systems Auditor) is the ISACA certification for IT and IS auditors and for control, assurance, and information security professionals. The exam follows five domains: the information system auditing process (audit standards, risk-based planning, sampling, evidence, reporting), governance and management of IT (strategy, policies, enterprise risk, privacy, vendors), information systems acquisition, development, and implementation (business cases, SDLC controls, testing, migration, post-implementation review), information systems operations and business resilience (operations, change and incident management, BIA, backup, BCP and DRP), and protection of information assets (access management, network security, encryption, PKI, cloud, monitoring, incident response, forensics). QuizBuffet is an independent practice site and is not affiliated with or endorsed by ISACA or PSI.",
       "url": "https://quizbuffet.com/isaca-cisa/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "educationalCredentialAwarded": "CISA (Certified Information Systems Auditor)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Information System Auditing Process",
+        "Governance and Management of IT",
+        "Information Systems Acquisition, Development and Implementation",
+        "Information Systems Operations and Business Resilience",
+        "Protection of Information Assets"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +178,456 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "CISA (Certified Information Systems Auditor)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT13H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Information System Auditing Process"
+        },
+        {
+          "@type": "Thing",
+          "name": "Governance and Management of IT"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Systems Acquisition, Development and Implementation"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Systems Operations and Business Resilience"
+        },
+        {
+          "@type": "Thing",
+          "name": "Protection of Information Assets"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free CISA Information System Auditing Process Questions",
+          "url": "https://quizbuffet.com/isaca-cisa/information-system-auditing-process/",
+          "numberOfItems": 144,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISA Governance and Management of IT Questions",
+          "url": "https://quizbuffet.com/isaca-cisa/governance-and-management-of-it/",
+          "numberOfItems": 144,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISA Information Systems Acquisition, Development and Implementation Questions",
+          "url": "https://quizbuffet.com/isaca-cisa/is-acquisition-development-implementation/",
+          "numberOfItems": 96,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISA Information Systems Operations and Business Resilience Questions",
+          "url": "https://quizbuffet.com/isaca-cisa/is-operations-business-resilience/",
+          "numberOfItems": 208,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISA Protection of Information Assets Questions",
+          "url": "https://quizbuffet.com/isaca-cisa/protection-of-information-assets/",
+          "numberOfItems": 208,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/isaca-cisa/#sample-questions",
+      "name": "CISA Sample Questions",
+      "url": "https://quizbuffet.com/isaca-cisa/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CISA (Certified Information Systems Auditor)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Repeated access review failures across three business units all stem from the absence of a central identity process. How should the auditor report this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "As a training issue for the reviewers in each unit"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "As three unrelated findings each owned by its own unit"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "As a single low-rated note since each unit fixed its review"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "As a systemic issue with one root-cause recommendation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Grouping by root cause highlights the underlying weakness and leads to a lasting fix."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A distributor replaces a manual three-way match of invoices with an automated match in its ERP. What is the MOST significant audit benefit?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Automated matching cannot be bypassed by anyone, including administrators with configuration rights"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The ERP vendor becomes responsible for control failures"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Testing of general controls is no longer needed"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Once proven, the automated control performs consistently and can need less testing",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Automated controls run the same way each time, so with good general controls a smaller test can support reliance."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Which pair correctly contrasts quality assurance with quality control in software delivery?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Assurance applies only to hardware, and control applies only to software"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Assurance is performed only by customers, and control only by outside regulators"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Assurance happens only after release, while control happens before any design work begins"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Assurance focuses on process to prevent defects, and control inspects products to find them",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "QA builds quality into the process, while QC checks finished output to detect defects."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A retailer runs a dozen IT projects that each use different status reporting formats, making portfolio decisions difficult. What should be established to address this?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "An outsourced vendor that runs every project and reports only on exceptions"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A quality assurance team that tests each system once it is built and live"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A separate steering committee for every project with its own reporting template"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "A project management office that sets common methods and reporting standards",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A PMO standardizes methods, templates and reporting so the portfolio can be compared and governed."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "At a credit union, the core banking database still runs on an operating system version that the vendor stopped supporting two years ago. Which risk should the IS auditor highlight first?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Users will need retraining on a newer operating system later"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Backup jobs will stop running once the support period has ended"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The database license will become invalid on the unsupported operating system version"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Newly found vulnerabilities in the OS will not receive security patches",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Once vendor support ends, no further security fixes are issued, so new vulnerabilities stay open on a critical system."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A government agency records the approved settings for each server type. What is this approved set of settings called?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A recovery time objective"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A service level agreement signed with the business"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A chart of accounts used for IT cost allocation reporting"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "A configuration baseline",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A baseline is the approved, documented configuration against which later changes and drift are measured."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "All employees of a regional bank connect to the office Wi-Fi with one pre-shared key that has not changed in three years. Which recommendation BEST improves control?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Hide the network name so that outsiders cannot find the Wi-Fi"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Change the shared key once a year and send it out by email"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Lower the access point power so the signal stays in the building"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Move to WPA2 or WPA3 Enterprise with per-user 802.1X login",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Individual authentication through a RADIUS server ties access to each user and lets IT revoke one person without changing a shared key."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Opposing counsel challenges a forensic report because the examiner cannot explain how certain files were recovered. Which practice would have BEST prevented this challenge?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Using the most expensive commercial forensic tool on the market"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Writing the report from memory after the case concluded"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Deleting working files after the report to protect confidentiality"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Detailed contemporaneous notes of each tool, step, and finding",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Recording methods as the work happens lets another expert repeat and verify the results."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the CISA exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CISA exam has 150 multiple-choice questions and you get 4 hours (240 minutes) to finish. Each question has four options and one best answer, and there is no penalty for a wrong answer, so answer every question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the CISA passing score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISACA reports scores on a scale from 200 to 800, and you need 450 or higher to pass. Your score is based on the total number of questions you answer correctly; the domain results on your report are for information only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the CISA exam cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The registration fee is US$575 for ISACA members and US$760 for nonmembers. Fees are nonrefundable and nontransferable, and after you pass there is a US$50 application processing fee to become certified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need experience to take the CISA exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can sit the exam without experience, but to become certified you need five or more years of experience in IS/IT audit, control, assurance, or security, with waivers available for up to three years. You have five years from passing the exam to apply for certification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What domains are on the CISA exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are five domains: Information System Auditing Process, Governance and Management of IT, Information Systems Acquisition, Development and Implementation, Information Systems Operations and Business Resilience, and Protection of Information Assets. The last two carry the most weight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I take the CISA exam online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ISACA exams are given at PSI test centers or online with a remote proctor. For the online exam you complete a room scan and a mirror check at check-in, and the exam is closed book with no breaks unless the proctor allows one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I fail the CISA exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get up to four attempts in a rolling 12 months and pay the full fee for each. You must wait 30 days after a first attempt, then 90 days after the second and after the third."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do I have to take the exam after I register?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Registration gives you a six-month eligibility period. You can schedule as early as 48 hours after paying, appointments open 90 days ahead, and you can reschedule without penalty up to 48 hours before your appointment."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The CISA Study Guide",
+      "description": "Free CISA (Certified Information Systems Auditor) practice test online: 800 exam-style questions across 5 domains with instant feedback and explanations",
+      "url": "https://quizbuffet.com/isaca-cisa/",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/isaca-cisa.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/isaca-cisa/"
+      }
     }
   ]
 }
@@ -175,126 +642,308 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> CISA (Certified Information Systems Auditor)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #25</div>
-      <h1 class="cs-hero-title">CISA (Certified Information Systems Auditor)</h1>
-      <p class="cs-hero-meta"><strong translate="no">CISA</strong> · ISACA · Cybersecurity</p>
-      <p class="cs-hero-tagline">Information systems audit certification</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">CISA</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="isaca-cisa">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: CISA (Certified Information Systems Auditor) (CISA)">
-        <input type="hidden" name="cert_slug" value="isaca-cisa">
-        <input type="hidden" name="cert_name" value="CISA (Certified Information Systems Auditor)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20CISA%20(Certified%20Information%20Systems%20Auditor)%20(CISA)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>CISA covers auditing information systems, governance and management of IT, acquisition and development, operations and resilience, and protection of information assets.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=ISACA%20CISA%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official ISACA exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCISA%2520CISA%2520(Certified%2520Information%2520Systems%2520Auditor)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">CISA courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=CISA%20CISA%20(Certified%20Information%20Systems%20Auditor)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">CISA study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=CISA%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">CISA</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-pentest-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA PenTest+</div>
-            <div class="cs-related-meta">PT0-003 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-security-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Security+</div>
-            <div class="cs-related-meta">SY0-701 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "isaca-cisa";
-        var code = "CISA";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "CISA (Certified Information Systems Auditor)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CISA (Certified Information Systems Auditor)</nav>
+      <h1>CISA (Certified Information Systems Auditor) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CISA</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free CISA (Certified Information Systems Auditor) practice test with <strong>800+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">CISA</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>CISA (Certified Information Systems Auditor) is the ISACA certification for IT and IS auditors and for control, assurance, and information security professionals. The exam follows five domains: the information system auditing process (audit standards, risk-based planning, sampling, evidence, reporting), governance and management of IT (strategy, policies, enterprise risk, privacy, vendors), information systems acquisition, development, and implementation (business cases, SDLC controls, testing, migration, post-implementation review), information systems operations and business resilience (operations, change and incident management, BIA, backup, BCP and DRP), and protection of information assets (access management, network security, encryption, PKI, cloud, monitoring, incident response, forensics). QuizBuffet is an independent practice site and is not affiliated with or endorsed by ISACA or PSI.</p>
+      <p><em>150 multiple-choice questions · 4 hours · Scaled score 200 to 800, pass at 450 · PSI test center or online remote proctoring</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>150</td></tr>
+          <tr><th scope="row">Time limit</th><td>240 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>450 on a scale of 200 to 800</td></tr>
+          <tr><th scope="row">Cost</th><td>US$575 for ISACA members, US$760 for nonmembers</td></tr>
+          <tr><th scope="row">Delivery</th><td>PSI test center or online remote proctoring</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>None to sit the exam; certification needs 5 or more years of IS/IT audit, control, assurance, or security experience (waivers up to 3 years), applied for within 5 years of passing</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Up to 4 attempts in a rolling 12 months: wait 30 days after the first attempt, then 90 days after the second and third</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.isaca.org/credentialing/cisa" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">CISA Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="isaca-cisa/information-system-auditing-process/15" data-key="1">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/information-system-auditing-process/">1.0 Information System Auditing Process</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> Repeated access review failures across three business units all stem from the absence of a central identity process. How should the auditor report this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. As a training issue for the reviewers in each unit</li><li>B. As a systemic issue with one root-cause recommendation</li><li>C. As three unrelated findings each owned by its own unit</li><li>D. As a single low-rated note since each unit fixed its review</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. As a systemic issue with one root-cause recommendation</strong></p>
+          <p>Grouping by root cause highlights the underlying weakness and leads to a lasting fix.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/information-system-auditing-process/97" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/information-system-auditing-process/">1.0 Information System Auditing Process</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A distributor replaces a manual three-way match of invoices with an automated match in its ERP. What is the MOST significant audit benefit?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Automated matching cannot be bypassed by anyone, including administrators with configuration rights</li><li>B. The ERP vendor becomes responsible for control failures</li><li>C. Testing of general controls is no longer needed</li><li>D. Once proven, the automated control performs consistently and can need less testing</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Once proven, the automated control performs consistently and can need less testing</strong></p>
+          <p>Automated controls run the same way each time, so with good general controls a smaller test can support reliance.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/governance-and-management-of-it/177" data-key="0">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/governance-and-management-of-it/">2.0 Governance and Management of IT</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Which pair correctly contrasts quality assurance with quality control in software delivery?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Assurance focuses on process to prevent defects, and control inspects products to find them</li><li>B. Assurance applies only to hardware, and control applies only to software</li><li>C. Assurance is performed only by customers, and control only by outside regulators</li><li>D. Assurance happens only after release, while control happens before any design work begins</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Assurance focuses on process to prevent defects, and control inspects products to find them</strong></p>
+          <p>QA builds quality into the process, while QC checks finished output to detect defects.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/is-acquisition-development-implementation/356" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/is-acquisition-development-implementation/">3.0 Information Systems Acquisition, Development and Implementation</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A retailer runs a dozen IT projects that each use different status reporting formats, making portfolio decisions difficult. What should be established to address this?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An outsourced vendor that runs every project and reports only on exceptions</li><li>B. A quality assurance team that tests each system once it is built and live</li><li>C. A separate steering committee for every project with its own reporting template</li><li>D. A project management office that sets common methods and reporting standards</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. A project management office that sets common methods and reporting standards</strong></p>
+          <p>A PMO standardizes methods, templates and reporting so the portfolio can be compared and governed.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/is-operations-business-resilience/515" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/is-operations-business-resilience/">4.0 Information Systems Operations and Business Resilience</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> At a credit union, the core banking database still runs on an operating system version that the vendor stopped supporting two years ago. Which risk should the IS auditor highlight first?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Users will need retraining on a newer operating system later</li><li>B. Backup jobs will stop running once the support period has ended</li><li>C. The database license will become invalid on the unsupported operating system version</li><li>D. Newly found vulnerabilities in the OS will not receive security patches</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Newly found vulnerabilities in the OS will not receive security patches</strong></p>
+          <p>Once vendor support ends, no further security fixes are issued, so new vulnerabilities stay open on a critical system.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/is-operations-business-resilience/482" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/is-operations-business-resilience/">4.0 Information Systems Operations and Business Resilience</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> A government agency records the approved settings for each server type. What is this approved set of settings called?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A recovery time objective</li><li>B. A service level agreement signed with the business</li><li>C. A chart of accounts used for IT cost allocation reporting</li><li>D. A configuration baseline</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. A configuration baseline</strong></p>
+          <p>A baseline is the approved, documented configuration against which later changes and drift are measured.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/protection-of-information-assets/753" data-key="0">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/protection-of-information-assets/">5.0 Protection of Information Assets</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> All employees of a regional bank connect to the office Wi-Fi with one pre-shared key that has not changed in three years. Which recommendation BEST improves control?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Move to WPA2 or WPA3 Enterprise with per-user 802.1X login</li><li>B. Hide the network name so that outsiders cannot find the Wi-Fi</li><li>C. Change the shared key once a year and send it out by email</li><li>D. Lower the access point power so the signal stays in the building</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Move to WPA2 or WPA3 Enterprise with per-user 802.1X login</strong></p>
+          <p>Individual authentication through a RADIUS server ties access to each user and lets IT revoke one person without changing a shared key.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cisa/protection-of-information-assets/792" data-key="1">
+        <p class="seo-cq-dom"><a href="/isaca-cisa/protection-of-information-assets/">5.0 Protection of Information Assets</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Opposing counsel challenges a forensic report because the examiner cannot explain how certain files were recovered. Which practice would have BEST prevented this challenge?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Using the most expensive commercial forensic tool on the market</li><li>B. Detailed contemporaneous notes of each tool, step, and finding</li><li>C. Writing the report from memory after the case concluded</li><li>D. Deleting working files after the report to protect confidentiality</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Detailed contemporaneous notes of each tool, step, and finding</strong></p>
+          <p>Recording methods as the work happens lets another expert repeat and verify the results.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/isaca-cisa/information-system-auditing-process/"><strong>1.0 Information System Auditing Process</strong>, 144 questions (18% of exam)</a></li>
+          <li><a href="/isaca-cisa/governance-and-management-of-it/"><strong>2.0 Governance and Management of IT</strong>, 144 questions (18% of exam)</a></li>
+          <li><a href="/isaca-cisa/is-acquisition-development-implementation/"><strong>3.0 Information Systems Acquisition, Development and Implementation</strong>, 96 questions (12% of exam)</a></li>
+          <li><a href="/isaca-cisa/is-operations-business-resilience/"><strong>4.0 Information Systems Operations and Business Resilience</strong>, 208 questions (26% of exam)</a></li>
+          <li><a href="/isaca-cisa/protection-of-information-assets/"><strong>5.0 Protection of Information Assets</strong>, 208 questions (26% of exam)</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">CISA</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">BCP</dt><dd>Business Continuity Plan</dd></div>
+        <div><dt translate="no">BIA</dt><dd>Business Impact Analysis</dd></div>
+        <div><dt translate="no">CAAT</dt><dd>Computer-Assisted Audit Technique</dd></div>
+        <div><dt translate="no">CIO</dt><dd>Chief Information Officer</dd></div>
+        <div><dt translate="no">CISO</dt><dd>Chief Information Security Officer</dd></div>
+        <div><dt translate="no">CMDB</dt><dd>Configuration Management Database</dd></div>
+        <div><dt translate="no">COBIT</dt><dd>Control Objectives for Information and Related Technologies</dd></div>
+        <div><dt translate="no">CSA</dt><dd>Control Self-Assessment</dd></div>
+        <div><dt translate="no">DLP</dt><dd>Data Loss Prevention</dd></div>
+        <div><dt translate="no">DRP</dt><dd>Disaster Recovery Plan</dd></div>
+        <div><dt translate="no">EA</dt><dd>Enterprise Architecture</dd></div>
+        <div><dt translate="no">EUC</dt><dd>End-User Computing</dd></div>
+        <div><dt translate="no">ERM</dt><dd>Enterprise Risk Management</dd></div>
+        <div><dt translate="no">ERP</dt><dd>Enterprise Resource Planning</dd></div>
+        <div><dt translate="no">GRC</dt><dd>Governance, Risk, and Compliance</dd></div>
+        <div><dt translate="no">IAM</dt><dd>Identity and Access Management</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+        <div><dt translate="no">IS</dt><dd>Information Systems</dd></div>
+        <div><dt translate="no">ITAF</dt><dd>Information Technology Assurance Framework (ISACA audit and assurance standards)</dd></div>
+        <div><dt translate="no">ITGC</dt><dd>IT General Controls</dd></div>
+        <div><dt translate="no">KGI</dt><dd>Key Goal Indicator</dd></div>
+        <div><dt translate="no">KPI</dt><dd>Key Performance Indicator</dd></div>
+        <div><dt translate="no">KRI</dt><dd>Key Risk Indicator</dd></div>
+        <div><dt translate="no">MFA</dt><dd>Multi-Factor Authentication</dd></div>
+        <div><dt translate="no">MTD</dt><dd>Maximum Tolerable Downtime</dd></div>
+        <div><dt translate="no">PII</dt><dd>Personally Identifiable Information</dd></div>
+        <div><dt translate="no">PIR</dt><dd>Post-Implementation Review</dd></div>
+        <div><dt translate="no">PKI</dt><dd>Public Key Infrastructure</dd></div>
+        <div><dt translate="no">PMO</dt><dd>Project Management Office</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/isaca-cisa/acronyms/">All 44 CISA acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">CISA</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Audit charter</dt><dd>Document approved by the audit committee that sets the audit function purpose, authority, and responsibility</dd></div>
+        <div><dt>Audit committee</dt><dd>Board committee that oversees audit and to which the audit function reports for independence</dd></div>
+        <div><dt>Inherent risk</dt><dd>Risk of a material error before considering any related controls</dd></div>
+        <div><dt>Control risk</dt><dd>Risk that a material error will not be prevented or detected by internal controls</dd></div>
+        <div><dt>Detection risk</dt><dd>Risk that audit procedures fail to detect a material error that exists</dd></div>
+        <div><dt>Risk-based audit planning</dt><dd>Focusing audit resources on the areas with the highest risk to the organization</dd></div>
+        <div><dt>Preventive control</dt><dd>Control designed to stop an error or incident before it happens</dd></div>
+        <div><dt>Detective control</dt><dd>Control designed to find and report an error or incident after it occurs</dd></div>
+        <div><dt>Compensating control</dt><dd>Alternate control that reduces risk when a primary control is missing or weak</dd></div>
+        <div><dt>Statistical sampling</dt><dd>Objective sample selection that lets the auditor quantify sampling risk</dd></div>
+        <div><dt>Attribute sampling</dt><dd>Sampling that estimates the rate of occurrence of a control deviation</dd></div>
+        <div><dt>Variable sampling</dt><dd>Sampling that estimates a monetary or quantity amount of a population</dd></div>
+        <div><dt>Audit evidence</dt><dd>Information the auditor obtains that must be sufficient, reliable, relevant, and useful</dd></div>
+        <div><dt>Continuous auditing</dt><dd>Automated testing that evaluates controls or transactions close to real time</dd></div>
+        <div><dt>Follow-up audit</dt><dd>Review that checks whether management carried out agreed corrective actions</dd></div>
+        <div><dt>IT governance</dt><dd>Board and executive direction that aligns IT with enterprise goals and manages IT risk</dd></div>
+        <div><dt>IT steering committee</dt><dd>Management group that prioritizes IT projects and monitors their delivery</dd></div>
+        <div><dt>Balanced scorecard</dt><dd>Performance tool that measures results across several perspectives beyond finance</dd></div>
+        <div><dt>Risk appetite</dt><dd>Amount of risk an enterprise is willing to accept in pursuit of its objectives</dd></div>
+        <div><dt>Residual risk</dt><dd>Risk that remains after controls and other responses are applied</dd></div>
+        <div><dt>Data owner</dt><dd>Business manager accountable for classifying data and approving access to it</dd></div>
+        <div><dt>Right to audit clause</dt><dd>Contract term that lets the customer or its auditors review a vendor controls</dd></div>
+        <div><dt>Business case</dt><dd>Document that justifies an investment with costs, benefits, risks, and options</dd></div>
+        <div><dt>Agile development</dt><dd>Iterative approach that delivers working software in short increments</dd></div>
+        <div><dt>Parallel changeover</dt><dd>Running old and new systems together until the new one is proven</dd></div>
+        <div><dt>Regression testing</dt><dd>Retesting to confirm a change did not break existing functions</dd></div>
+        <div><dt>Data conversion</dt><dd>Moving and transforming data from the old system into the new one with completeness checks</dd></div>
+        <div><dt>Change management</dt><dd>Process that authorizes, tests, approves, and records changes to production</dd></div>
+        <div><dt>Emergency change</dt><dd>Urgent fix made outside the normal cycle and approved and documented after the fact</dd></div>
+        <div><dt>Problem management</dt><dd>Process that finds and removes the root cause of recurring incidents</dd></div>
+        <div><dt>Hot site</dt><dd>Fully equipped recovery facility that can take over within hours</dd></div>
+        <div><dt>Cold site</dt><dd>Recovery facility with power and space but no installed equipment</dd></div>
+        <div><dt>Tabletop exercise</dt><dd>Discussion-based walkthrough of a continuity or incident plan</dd></div>
+        <div><dt>Least privilege</dt><dd>Granting users only the access their job requires</dd></div>
+        <div><dt>Segregation of duties</dt><dd>Splitting incompatible tasks so one person cannot both commit and hide an error or fraud</dd></div>
+        <div><dt>Defense in depth</dt><dd>Layering several independent controls so one failure does not expose an asset</dd></div>
+        <div><dt>Digital certificate</dt><dd>Electronic credential issued by a certificate authority that binds a public key to an identity</dd></div>
+        <div><dt>Chain of custody</dt><dd>Record of who handled evidence and when, which keeps it admissible</dd></div>
+        <div><dt>Penetration test</dt><dd>Authorized simulated attack that tests whether weaknesses can be exploited</dd></div>
+        <div><dt>Social engineering</dt><dd>Manipulating people into revealing information or granting access</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCISA%2520CISA%2520(Certified%2520Information%2520Systems%2520Auditor)" rel="nofollow sponsored">CISA courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's CISA (Certified Information Systems Auditor) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">CISA</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The CISA Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for CISA (Certified Information Systems Auditor)</p>
+      </header>
+
+      <h3 id="isaca-cisa-why-it-matters">Why CISA matters in 2026</h3>
+      <p>CISA (Certified Information Systems Auditor) is one of the most recognized credentials issued by ISACA, and 2026 hiring data continues to show CISA on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 5 distinct exam domains, with the largest weight on Information Systems Operations and Business Resilience. For candidates competing in the ISACA ecosystem, CISA is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="isaca-cisa-who-should-take">Who should take CISA</h3>
+      <p>CISA is most useful for professionals working in or moving toward the ISACA ecosystem. In short: Information systems audit certification. If you are early in your career, CISA is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="isaca-cisa-exam-structure">Exam structure and difficulty</h3>
+      <p>The CISA (Certified Information Systems Auditor) exam is organized into 5 domains, each weighted by the official ISACA exam guide. The heaviest weighting is Information Systems Operations and Business Resilience at <strong>26% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Information Systems Acquisition, Development and Implementation at 12%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: 150 multiple-choice questions · 4 hours · Scaled score 200 to 800, pass at 450 · PSI test center or online remote proctoring. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="isaca-cisa-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for CISA:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official ISACA exam guide for CISA and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="isaca-cisa-career">Career outcomes and salary</h3>
+      <p>CISA opens doors to roles in the ISACA ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="isaca-cisa-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill CISA candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Information Systems Operations and Business Resilience. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">CISA</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the CISA exam?</h3>
+          <p>The CISA exam has 150 multiple-choice questions and you get 4 hours (240 minutes) to finish. Each question has four options and one best answer, and there is no penalty for a wrong answer, so answer every question.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the CISA passing score?</h3>
+          <p>ISACA reports scores on a scale from 200 to 800, and you need 450 or higher to pass. Your score is based on the total number of questions you answer correctly; the domain results on your report are for information only.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the CISA exam cost?</h3>
+          <p>The registration fee is US$575 for ISACA members and US$760 for nonmembers. Fees are nonrefundable and nontransferable, and after you pass there is a US$50 application processing fee to become certified.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Do I need experience to take the CISA exam?</h3>
+          <p>You can sit the exam without experience, but to become certified you need five or more years of experience in IS/IT audit, control, assurance, or security, with waivers available for up to three years. You have five years from passing the exam to apply for certification.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What domains are on the CISA exam?</h3>
+          <p>There are five domains: Information System Auditing Process, Governance and Management of IT, Information Systems Acquisition, Development and Implementation, Information Systems Operations and Business Resilience, and Protection of Information Assets. The last two carry the most weight.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can I take the CISA exam online?</h3>
+          <p>Yes. ISACA exams are given at PSI test centers or online with a remote proctor. For the online exam you complete a room scan and a mirror check at check-in, and the exam is closed book with no breaks unless the proctor allows one.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What happens if I fail the CISA exam?</h3>
+          <p>You get up to four attempts in a rolling 12 months and pay the full fee for each. You must wait 30 days after a first attempt, then 90 days after the second and after the third.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long do I have to take the exam after I register?</h3>
+          <p>Registration gives you a six-month eligibility period. You can schedule as early as 48 hours after paying, appointments open 90 days ahead, and you can reschedule without penalty up to 48 hours before your appointment.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code" translate="no">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-pentest-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA PenTest+</div>
+            <div class="cert-related-code" translate="no">PT0-003</div>
+            <div class="cert-related-tag">Penetration testing and vulnerability management for security professionals</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-security-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Security+</div>
+            <div class="cert-related-code" translate="no">SY0-701</div>
+            <div class="cert-related-tag">Core security skills for IT professionals defending enterprise environments</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/cybersecurity/">Cybersecurity</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/isaca-cisa/acronyms/">All 44 CISA acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-23">Published: December 23, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

@@ -5,7 +5,8 @@
 //   Test; questions = its count in data/counts.json, signs = distinct `sign` ids in its bank:
 //   update both when the bank changes), 'secplus' (Security+ SY0-801; questions = its count in
 //   data/counts.json), 'codes' (Codes and Radio: tests = { slug: its count in data/counts.json }
-//   for the three tests its note names), 'countdown' (New Year).
+//   for the three tests its note names), 'citizenship' (Citizenship category: tests = { slug: its
+//   count in data/counts.json } for the five tests its note names), 'countdown' (New Year).
 // href is where a click on the slide goes.
 // Optional dates, checked in the visitor's browser, so a slide drops out with no new build:
 //   from / to: 'MM-DD', a season that returns every year (it may run over New Year);
@@ -17,5 +18,6 @@ export const HOME_SLIDES = [
   { look: 'road-signs', href: '/us-road-signs-practice-test/', questions: 473, signs: 360 },
   { look: 'secplus', href: '/comptia-security-plus-sy0-801/', questions: 1900 },
   { look: 'codes', href: '/military-radio-basics/', tests: { 'military-radio-basics': 500, 'military-brevity-codes': 601, 'police-radio-codes': 328 } },
+  { look: 'citizenship', href: '/us-citizenship-test/', tests: { 'us-citizenship-test': 300, 'canadian-citizenship-test': 820, 'australian-citizenship-test': 600, 'examen-civique-france': 700, einbuergerungstest: 914 } },
   { look: 'countdown', href: '#cert-list', from: '12-01', to: '01-07' },
 ];

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensuring Successful Operation of a Google Cloud Quiz</title>
+  <meta name="description" content="Test yourself on ACE Ensuring Successful Operation of a Google Cloud Solution (30% of the exam). 208 free questions with instant feedback">
+  <link rel="canonical" href="https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="QuizBuffet">
+  <meta property="og:title"       content="Ensuring Successful Operation of a Google Cloud Quiz">
+  <meta property="og:description" content="Test yourself on ACE Ensuring Successful Operation of a Google Cloud Solution (30% of the exam). 208 free questions with instant feedback">
+  <meta property="og:image"       content="https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-operating-cloud-solution.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type"   content="image/png">
+  <meta property="og:url"         content="https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Ensuring Successful Operation of a Google Cloud Quiz">
+  <meta name="twitter:description" content="Test yourself on ACE Ensuring Successful Operation of a Google Cloud Solution (30% of the exam). 208 free questions with instant feedback">
+  <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-operating-cloud-solution.png">
+
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/markdown" title="LLM-friendly index" href="/llms.txt">
+  <link rel="alternate" type="text/markdown" title="LLM full content" href="/llms-full.txt">
+  <link rel="alternate" type="application/rss+xml" title="QuizBuffet, new certs and updates" href="/feed.xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-title" content="QuizBuffet">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="#333333">
+
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+
+  <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB"],
+      wait_for_update: 500
+    });
+    gtag('consent', 'default', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted',
+      functionality_storage: 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted',
+      wait_for_update: 500
+    });
+    try{
+      if(localStorage.getItem('qb_consent')==='granted'){
+        gtag('consent','update',{analytics_storage:'granted', ad_storage:'granted', ad_user_data:'granted'});
+      }
+    }catch(e){}
+  </script>
+  <script>
+    // Keep automated browsers out of GA4: headless/automation (navigator.webdriver),
+    // Lighthouse runs, self-identified crawlers, and user agents no real browser sends (empty or
+    // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
+    try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
+  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
+       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
+       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
+       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
+       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
+       html.js #seo-static display:none rule once JS runs), and the domain page's
+       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
+       not section-title. A prior pass restored this family here on the (unverified) belief
+       that section-title appears on these page types; if you can find a real occurrence,
+       re-revert with the file/line, but re-verify against the actual generated HTML this
+       specific way first, not just the class's existence somewhere in css/style.css. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
+  <style>
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
+    #cs-marquee{min-height:62px}
+    #hero{min-height:360px}
+    #featured{min-height:240px}
+    #total-badge{min-height:120px}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
+    body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
+    body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
+    body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
+    @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
+    @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
+  </style>
+
+  <script type="application/ld+json" id="json-ld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://quizbuffet.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Google Cloud Associate Cloud Engineer Practice Test",
+          "item": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ensuring Successful Operation of a Google Cloud Solution",
+          "item": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/"
+        }
+      ]
+    },
+    {
+      "@type": "Quiz",
+      "provider": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "name": "Ensuring Successful Operation of a Google Cloud Quiz",
+      "description": "Test yourself on ACE Ensuring Successful Operation of a Google Cloud Solution (30% of the exam). 208 free questions with instant feedback",
+      "url": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/",
+      "image": "https://quizbuffet.com/icons/og/google-cloud-associate-cloud-engineer-operating-cloud-solution.png",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "about": {
+        "@type": "Thing",
+        "name": "Ensuring Successful Operation of a Google Cloud Solution"
+      },
+      "educationalLevel": "Professional certification",
+      "learningResourceType": "Practice Quiz",
+      "isAccessibleForFree": true,
+      "numberOfItems": 208,
+      "assesses": {
+        "@type": "DefinedTerm",
+        "name": "Google Cloud Associate Cloud Engineer: Ensuring Successful Operation of a Google Cloud Solution",
+        "inDefinedTermSet": "Google Cloud Associate Cloud Engineer"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "Free ACE Practice Test",
+        "url": "https://quizbuffet.com/google-cloud-associate-cloud-engineer/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Temporary export files land in a bucket each night and are useless after one week. How should an engineer remove them automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add a lifecycle rule with a Delete action and an age condition of 7 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Log archives in a Standard bucket are read often for 30 days and rarely afterward. Which lifecycle configuration lowers storage cost for older files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A SetStorageClass action moving 30-day-old objects to Coldline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A team wants daily Firestore backups kept for two weeks with no custom code. What should they configure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Firestore backup schedule with daily recurrence and 14-day retention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A data scientist needs an NVIDIA T4 GPU on an N1 VM. Which setting must accompany the GPU when creating the instance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set the host maintenance policy to terminate."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <noscript>
+    <div style="background:#1c1c1c;color:#fff;padding:12px 18px;text-align:center;font:14px/1.5 Nunito,system-ui,sans-serif">
+      JavaScript is disabled. You can still read this page, but QuizBuffet's interactive practice quizzes, navigation, and settings require JavaScript.
+    </div>
+  </noscript>
+  <div id="nav" role="navigation" aria-label="Main navigation"></div>
+  <main id="main-content">
+    <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; <a href="/google-cloud-associate-cloud-engineer/">Google Cloud Associate Cloud Engineer</a> &rsaquo; Ensuring Successful Operation of a Google Cloud Solution</nav>
+      <h1>Ensuring Successful Operation of a Google Cloud Solution <span translate="no">ACE</span> Practice Quiz</h1>
+      <nav class="seo-domain-pills" aria-label="ACE domains">
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/setting-up-cloud-environment/">Setting Up a Google Cloud Solution Environment</a>
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/planning-implementing-solution/">Planning and Implementing a Google Cloud Solution</a>
+          <span class="seo-domain-pill seo-domain-pill-current" aria-current="page">Ensuring Successful Operation of a Google Cloud Solution</span>
+          <a class="seo-domain-pill" href="/google-cloud-associate-cloud-engineer/access-and-security/">Configuring Google Cloud Access and Security</a>
+      </nav>
+      <p><strong>208 exam-style questions</strong> covering <strong>30% of the <span translate="no">ACE</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
+      <p>This domain is part of the <a href="/google-cloud-associate-cloud-engineer/">Google Cloud Associate Cloud Engineer practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
+      <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/364">
+        <summary>Temporary export files land in a bucket each night and are useless after one week. How should an engineer remove them automatically?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Set a 7-day retention policy on the bucket so the files expire on schedule</li>
+            <li class="seo-sample-answer">B. Schedule a Cloud Scheduler job that changes the files to Archive class</li>
+            <li class="seo-sample-answer">C. Enable soft delete with a 7-day window so the files disappear after that</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Add a lifecycle rule with a Delete action and an age condition of 7 days</li>
+        </ul>
+        <p class="seo-sample-explain">A lifecycle rule with action Delete and condition age: 7 removes each object once it is 7 days old, with no scripts.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/370">
+        <summary>Log archives in a Standard bucket are read often for 30 days and rarely afterward. Which lifecycle configuration lowers storage cost for older files?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A retention policy of 30 days that locks the objects in Standard class</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A SetStorageClass action moving 30-day-old objects to Coldline</li>
+            <li class="seo-sample-answer">C. A Delete action that removes objects as soon as they reach 30 days old</li>
+            <li class="seo-sample-answer">D. An AbortIncompleteMultipartUpload action set to run after 30 days</li>
+        </ul>
+        <p class="seo-sample-explain">SetStorageClass with an age condition changes older objects to a cheaper class suited to rare access.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/359">
+        <summary>A team wants daily Firestore backups kept for two weeks with no custom code. What should they configure?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. A persistent disk snapshot schedule attached to the Firestore instance</li>
+            <li class="seo-sample-answer">B. A Cloud SQL automated backup window aimed at the Firestore database</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A Firestore backup schedule with daily recurrence and 14-day retention</li>
+            <li class="seo-sample-answer">D. A lifecycle rule on the Firestore database that copies documents nightly</li>
+        </ul>
+        <p class="seo-sample-explain">Firestore scheduled backups run daily or weekly and keep each backup for the retention you set.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/360">
+        <summary>A data scientist needs an NVIDIA T4 GPU on an N1 VM. Which setting must accompany the GPU when creating the instance?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Set the host maintenance policy to terminate</li>
+            <li class="seo-sample-answer">B. Set the VM to use a shared-core machine type</li>
+            <li class="seo-sample-answer">C. Give the VM an IPv6-only network interface</li>
+            <li class="seo-sample-answer">D. Turn off the boot disk for the VM entirely</li>
+        </ul>
+        <p class="seo-sample-explain">N1 VMs with attached GPUs cannot live migrate, so the on-host maintenance policy must be TERMINATE.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/361">
+        <summary>An engineer needs to read a few rows from a Bigtable table by row key prefix to verify a write path. Which tool is designed for this?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. bq head with the Bigtable table name passed as the dataset</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The cbt CLI, for example cbt read TABLE prefix=user123</li>
+            <li class="seo-sample-answer">C. gcloud firestore export with a key prefix filter applied</li>
+            <li class="seo-sample-answer">D. gcloud sql connect pointing at the Bigtable instance name</li>
+        </ul>
+        <p class="seo-sample-explain">cbt is the Bigtable command-line tool and reads rows by key or prefix from a table.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/356">
+        <summary>An engineer wants recommendations to resize VMs that are overprovisioned, using the CLI. Which command lists them?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. gcloud compute instances describe with a rightsizing filter set</li>
+            <li class="seo-sample-answer seo-sample-correct">B. gcloud recommender recommendations list (machine type)</li>
+            <li class="seo-sample-answer">C. gcloud logging read with a resize recommendation log filter</li>
+            <li class="seo-sample-answer">D. gcloud monitoring dashboards list with an idle-instance filter</li>
+        </ul>
+        <p class="seo-sample-explain">The machine type recommender suggests rightsizing based on observed utilization.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/362">
+        <summary>Before creating VerticalPodAutoscaler objects in an existing GKE Standard cluster, what must be done at the cluster level?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Run gcloud container clusters update with --enable-vertical-pod-autoscaling</li>
+            <li class="seo-sample-answer">B. Convert the cluster to a regional cluster with three control plane replicas</li>
+            <li class="seo-sample-answer">C. Enable node auto-provisioning so VPA can create node pools for each Pod</li>
+            <li class="seo-sample-answer">D. Install the metrics server manually on each node with a DaemonSet</li>
+        </ul>
+        <p class="seo-sample-explain">In Standard clusters VPA must be enabled on the cluster before VerticalPodAutoscaler objects take effect.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="google-cloud-associate-cloud-engineer/operating-cloud-solution/353">
+        <summary>On-premises servers must resolve records in a Cloud DNS private zone across Cloud Interconnect. What enables queries to arrive from on-premises?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. An inbound DNS server policy, which adds entry points in the VPC</li>
+            <li class="seo-sample-answer">B. Making the private zone public so on-premises can reach it</li>
+            <li class="seo-sample-answer">C. A peering zone created in the on-premises DNS server</li>
+            <li class="seo-sample-answer">D. A forwarding zone for the private domain pointing to on-premises servers</li>
+        </ul>
+        <p class="seo-sample-explain">Inbound server policies create addresses in the VPC that on-premises resolvers can forward queries to.</p>
+      </details>
+      <h2>Key Terms in This Domain</h2>
+      <ul class="seo-key-terms">
+          <li><strong>Cloud Logging:</strong> Stores, searches, and routes logs through the Log Router and sinks</li>
+          <li><strong>Billing export:</strong> Sends detailed billing data to a BigQuery dataset for analysis</li>
+          <li><strong>GKE Autopilot:</strong> GKE mode where Google manages the nodes and you pay for Pod resource requests</li>
+          <li><strong>Node pool:</strong> A group of GKE nodes that share the same configuration</li>
+          <li><strong>Eventarc:</strong> Routes events from Google Cloud sources to Cloud Run and other targets</li>
+          <li><strong><span translate="no">BigQuery</span>:</strong> Serverless data warehouse for SQL analytics</li>
+          <li><strong>Ops Agent:</strong> Agent that collects logs and metrics from Compute Engine VMs</li>
+          <li><strong>Organization policy:</strong> A constraint set on an organization, folder, or project that limits how resources can be configured</li>
+          <li><strong>Cloud Identity:</strong> Google identity service that manages users and groups for an organization</li>
+          <li><strong>Workforce Identity Federation:</strong> Lets employees sign in to Google Cloud with an external identity provider without syncing accounts</li>
+      </ul>
+      <section class="seo-share">
+        <h2>Link to this quiz</h2>
+        <p>Studying with a group or teaching a class? Send this address or paste the link into your notes, wiki, or course page:</p>
+        <p><code class="seo-share-url">https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/</code></p>
+        <p><code class="seo-share-snippet">&lt;a href="https://quizbuffet.com/google-cloud-associate-cloud-engineer/operating-cloud-solution/"&gt;Google Cloud Associate Cloud Engineer Ensuring Successful Operation of a Google Cloud Solution practice quiz on QuizBuffet&lt;/a&gt;</code></p>
+      </section>
+      <h2>Other <span translate="no">ACE</span> Domains</h2>
+      <ul>
+          <li><a href="/google-cloud-associate-cloud-engineer/setting-up-cloud-environment/">Setting Up a Google Cloud Solution Environment</a></li>
+          <li><a href="/google-cloud-associate-cloud-engineer/planning-implementing-solution/">Planning and Implementing a Google Cloud Solution</a></li>
+          <li><a href="/google-cloud-associate-cloud-engineer/access-and-security/">Configuring Google Cloud Access and Security</a></li>
+      </ul>
+      <p><a href="/google-cloud-associate-cloud-engineer/">&larr; Back to <span translate="no">ACE</span> practice test overview</a></p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">ACE</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+  </main>
+  <div id="footer" role="contentinfo"></div>
+  <script type="module" src="/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

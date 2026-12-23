@@ -1,0 +1,48 @@
+// Iowa Life and Accident and Health producer exams: in-scope concepts from the content outlines effective January 1, 2027
+// (Life and Accident and Health general knowledge, plus the Iowa state law sections).
+export const services = [
+  // Life policies and annuities
+  { a: 'Term life insurance', d: 'Coverage for a set period that pays only if the insured dies during the term and builds no cash value' },
+  { a: 'Whole life insurance', d: 'Permanent coverage with level premiums, a guaranteed death benefit, and guaranteed cash value' },
+  { a: 'Universal life insurance', d: 'Permanent coverage with flexible premiums and an adjustable death benefit' },
+  { a: 'Variable life insurance', d: 'Permanent coverage whose cash value is invested in separate accounts chosen by the owner' },
+  { a: 'Fixed annuity', d: 'An annuity that credits a guaranteed minimum interest rate and pays a set income' },
+  { a: 'Variable annuity', d: 'An annuity whose values follow separate account investments, sold only with a securities registration' },
+  { a: 'Accelerated death benefit', d: 'A rider that pays part of the death benefit early if the insured is terminally or chronically ill' },
+  { a: 'Waiver of premium', d: 'A rider or provision that waives premiums while the insured is totally disabled' },
+  { a: 'Incontestable clause', d: 'After two years in force, a life policy cannot be contested for misstatements in the application' },
+  { a: 'Nonforfeiture options', d: 'Cash surrender, reduced paid-up, or extended term insurance when a cash value policy lapses' },
+  { a: 'Settlement options', d: 'Ways to pay life proceeds, such as lump sum, interest only, fixed period, fixed amount, or life income' },
+  { a: 'Life settlement', d: 'Sale of a life policy to a third party for more than its cash value and less than its death benefit' },
+  { a: 'Buy-sell agreement', d: 'A contract for business owners to buy a deceased or disabled owner\'s interest, often funded with insurance' },
+  { a: 'Key person insurance', d: 'Coverage the business owns on a vital employee to offset lost profits and replacement costs' },
+  { a: 'Qualified retirement plan', d: 'An employer plan that meets IRS rules for deductible contributions and tax-deferred growth' },
+  { a: 'Group conversion privilege', d: 'The right to convert group life to an individual policy without proof of insurability after coverage ends' },
+  // Accident and health
+  { a: 'Disability income insurance', d: 'Coverage that replaces part of earned income lost to a covered sickness or injury' },
+  { a: 'Business overhead expense', d: 'Coverage that pays a disabled owner\'s business operating costs, but not the owner\'s salary' },
+  { a: 'Elimination period', d: 'The waiting time between the start of a disability and the start of benefits' },
+  { a: 'Major medical', d: 'Broad medical expense coverage with a deductible, coinsurance, and an out-of-pocket maximum' },
+  { a: 'Coinsurance', d: 'The percentage split of covered costs between insurer and insured after the deductible' },
+  { a: 'Coordination of benefits', d: 'Rules that decide which plan pays first so total benefits do not exceed the expense' },
+  { a: 'Medicare supplement insurance', d: 'Standardized private coverage that fills gaps in Original Medicare, such as deductibles and coinsurance' },
+  { a: 'Long-term care insurance', d: 'Coverage for skilled, intermediate, custodial, home health, and adult day care when ADLs are lost or cognition is impaired' },
+  { a: 'COBRA continuation', d: 'Federal right to keep employer group health coverage for 18, 29, or 36 months after a qualifying event' },
+  { a: 'Guaranteed renewable', d: 'The insurer must renew to a stated age but may raise premiums for a whole class' },
+  { a: 'Noncancelable', d: 'The insurer must renew to a stated age at the same premium' },
+  { a: 'Subrogation', d: 'The insurer\'s right to recover what it paid from the party who caused the loss' },
+  { a: 'Workers compensation', d: 'No-fault coverage employers provide for job-related injuries and illnesses' },
+  // Underwriting and contract law
+  { a: 'Conditional receipt', d: 'A receipt for premium that gives coverage from application or exam if the applicant is insurable as applied' },
+  { a: 'Representations', d: 'Application statements believed true; only material misrepresentations allow the insurer to void coverage' },
+  { a: 'Contract of adhesion', d: 'A contract written by one party, so ambiguous terms are read in favor of the insured' },
+  { a: 'Aleatory contract', d: 'A contract with an unequal exchange that depends on an uncertain event' },
+  // Iowa law
+  { a: 'Iowa Insurance Commissioner', d: 'Head of the Iowa Insurance Division, who enforces the insurance laws and may examine, hold hearings, and impose penalties' },
+  { a: 'Producer license', d: 'An Iowa resident producer must be 18, pass the exams, apply within 90 days, and pay a $50 license fee' },
+  { a: 'Continuing education', d: 'Iowa resident producers complete 36 CE credits each term, including 3 in ethics' },
+  { a: 'Unfair trade practices', d: 'Acts barred by Iowa Code 507B, such as misrepresentation, rebating, twisting, and unfair discrimination' },
+  { a: 'Iowa Life and Health Insurance Guaranty Association', d: 'Pays covered claims of insolvent member insurers up to the limits in Iowa Code 508C' },
+  { a: 'Iowa Long-Term Care Partnership Program', d: 'Qualified LTC policies that let Medicaid disregard assets equal to the benefits paid' },
+  { a: 'Hawki program', d: 'Iowa\'s health coverage program for uninsured children under 19 in families up to 300 percent of the federal poverty level' },
+];

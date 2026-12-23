@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>USPS VEA Practice Test (Coming Soon)</title>
-  <meta name="description" content="USPS VEA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>USPS Virtual Entry Assessment Practice (Unofficial)</title>
+  <meta name="description" content="Free USPS Virtual Entry Assessment (unofficial practice) practice test online: 400 exam-style questions across 5 domains with instant feedback">
   <link rel="canonical" href="https://quizbuffet.com/usps-virtual-entry-assessment/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="USPS VEA Practice Test (Coming Soon)">
-  <meta property="og:description" content="USPS VEA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="USPS Virtual Entry Assessment Practice (Unofficial)">
+  <meta property="og:description" content="Free USPS Virtual Entry Assessment (unofficial practice) practice test online: 400 exam-style questions across 5 domains with instant feedback">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/usps-virtual-entry-assessment.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/usps-virtual-entry-assessment/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="USPS VEA Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="USPS VEA practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="USPS Virtual Entry Assessment Practice (Unofficial)">
+  <meta name="twitter:description" content="Free USPS Virtual Entry Assessment (unofficial practice) practice test online: 400 exam-style questions across 5 domains with instant feedback">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/usps-virtual-entry-assessment.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=546e7c21" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=546e7c21"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/usps-virtual-entry-assessment.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,22 @@
     },
     {
       "@type": "Course",
-      "name": "USPS VEA Practice Test (Coming Soon)",
+      "name": "USPS Virtual Entry Assessment Practice (Unofficial)",
       "courseCode": "USPS VEA",
-      "description": "The Virtual Entry Assessment is used when hiring for USPS jobs such as mail carrier. It asks work-style and judgment questions and includes memory tasks. This is unofficial practice material.",
+      "description": "The Virtual Entry Assessment (VEA) is the online test USPS requires for some entry jobs, including Rural Carrier Associate, City Carrier Assistant, Mail Handler Assistant, PSE Mail Processing Clerk and PSE Sales and Services/Distribution Associate. USPS uses four versions (Exams 474, 475, 476 and 477, by job group), and its candidate guide lists six exercises: a Realistic Job Preview (not scored), Work Situations, Checking for Accuracy, What Motivates You, Tell Us Your Story and Describe Your Work Style. Different versions may contain different exercises. Most of the VEA asks about judgment, preferences and work history, and USPS publishes no answer key and no scoring method for it, so nobody outside USPS can tell you the \"right\" answers. This bank is unofficial practice for the style of each exercise: the work situation, motivation, story and work style items are keyed to the qualities a postal job plainly calls for (safety, reliability, honesty, following procedures, mail security and customer service), and the accuracy items have one real mismatch to find. Answer the real assessment honestly. The records in the accuracy items are made up. The weights shown are our own share of questions per section. QuizBuffet is independent and is not affiliated with or endorsed by the United States Postal Service.",
       "url": "https://quizbuffet.com/usps-virtual-entry-assessment/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "educationalCredentialAwarded": "USPS Virtual Entry Assessment (unofficial practice)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "VEA Work Situations",
+        "VEA Checking for Accuracy",
+        "VEA What Motivates You",
+        "VEA Tell Us Your Story",
+        "VEA Describe Your Work Style"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +178,448 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "USPS Virtual Entry Assessment (unofficial practice)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT7H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "VEA Work Situations"
+        },
+        {
+          "@type": "Thing",
+          "name": "VEA Checking for Accuracy"
+        },
+        {
+          "@type": "Thing",
+          "name": "VEA What Motivates You"
+        },
+        {
+          "@type": "Thing",
+          "name": "VEA Tell Us Your Story"
+        },
+        {
+          "@type": "Thing",
+          "name": "VEA Describe Your Work Style"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free USPS VEA VEA Work Situations Questions",
+          "url": "https://quizbuffet.com/usps-virtual-entry-assessment/work-situations/",
+          "numberOfItems": 120,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free USPS VEA VEA Checking for Accuracy Questions",
+          "url": "https://quizbuffet.com/usps-virtual-entry-assessment/checking-for-accuracy/",
+          "numberOfItems": 100,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free USPS VEA VEA What Motivates You Questions",
+          "url": "https://quizbuffet.com/usps-virtual-entry-assessment/what-motivates-you/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free USPS VEA VEA Tell Us Your Story Questions",
+          "url": "https://quizbuffet.com/usps-virtual-entry-assessment/tell-us-your-story/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free USPS VEA VEA Describe Your Work Style Questions",
+          "url": "https://quizbuffet.com/usps-virtual-entry-assessment/describe-your-work-style/",
+          "numberOfItems": 60,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/usps-virtual-entry-assessment/#sample-questions",
+      "name": "USPS VEA Sample Questions",
+      "url": "https://quizbuffet.com/usps-virtual-entry-assessment/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "USPS Virtual Entry Assessment (unofficial practice)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A carrier must step away from the vehicle to make a delivery. What should they do with the mail inside?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Leave the doors open since you will be back in a minute"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Ask a person walking by to watch the vehicle until you return"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Park somewhere visible and trust that nobody will bother the mail"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Lock the vehicle so the mail is secure while you are away from it",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Locking the vehicle keeps mail secure."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A coworker regularly leaves work for the next shift, and you often finish it. What is the most effective response?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Keep finishing it, since complaining could make things awkward"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Leave their work unfinished so the supervisor sees it from the next shift"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Post a note in the break room about people who leave work behind"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Talk to the coworker privately first, then involve the supervisor if it goes on",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A private conversation first, then escalation if needed, is fair and effective."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Record on file: Lorraine Hendricks; 1261 Ridgeview Way; Pueblo, CO; ZIP 34364; phone (701) 555-0176. Customer entry on screen: Lorraine Hendrix; 1261 Ridgeview Way; Pueblo, CO; ZIP 34364; phone (701) 555-0176. Look for the one line on screen that does not match the record. Which line on screen contains the error?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ZIP Code: 34364"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "City and state: Pueblo, CO"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Street: 1261 Ridgeview Way"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Name: Lorraine Hendrix",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "This is the mismatch: the last name is spelled Hendrix on screen but Hendricks in the record. Every other field on screen matches the record."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Record on file: Rosalind Ashworth; 7644 Cypress Rd; Billings, MT; ZIP 13617; phone (814) 555-0123. Customer entry on screen: Rosalind Ashworth; 7649 Cypress Rd; Billings, MT; ZIP 13617; phone (814) 555-0123. Look for the one line on screen that does not match the record. Which screen line contains the error?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ZIP Code: 13617"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Phone: (814) 555-0123"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Name: Rosalind Ashworth"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Street: 7649 Cypress Rd",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "This is the mismatch: the house number is 7649 on screen but 7644 in the record. Every other field on screen matches the record."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A preview mentions that carriers meet dogs, uneven paths, and changing conditions at many stops. Which statement best fits that environment?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "I like predictable indoor spaces where nothing changes from day to day."
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "I enjoy outdoor work, and I tend to relax once I know a route well."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Outdoor surprises bother me, so I would want a route with no animals."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "I like varied outdoor settings and stay alert to what is around me.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Changing stops with dogs and rough ground call for someone who likes variety outdoors and stays alert."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Monday mail after a holiday can be much heavier than usual. Which preference fits those days?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Heavy days stress me out, so I prefer even workloads."
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "I like busy days if someone else handles the extra mail."
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "I prefer quiet days when the work comes in a trickle."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Heavy days give me energy because I like being busy.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Liking busy days fits the volume swings the job brings."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "At a past retail job, a customer yelled about a price. Which account shows the best handling of that pressure?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "I yelled back so the customer knew I would not be pushed around."
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "I gave the lower price so the customer would stop yelling at me."
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "I walked away to the back room until the customer had left."
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "I listened, stayed polite, and got a manager when it was beyond me.",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Staying polite and escalating appropriately handles the pressure well."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A worker wakes up sick and cannot come in. Which statement is more like a dependable employee?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "I text a coworker and ask them to tell the supervisor"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "I call in once my shift has already started"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "I come in anyway and leave early if I feel worse"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "I call in as early as possible following the station's process",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Early notice through the proper process lets the station arrange coverage."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is on the USPS Virtual Entry Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The USPS candidate guide lists six exercises: a Realistic Job Preview with no questions, Work Situations (pick the response you are most and least likely to choose), Checking for Accuracy (does the customer information on screen match USPS records), What Motivates You and Describe Your Work Style (pick one of two statements), and Tell Us Your Story (questions about your work history). Not every version has every exercise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What score do you need to pass the VEA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The guide says you must score at least 70% to pass. The Realistic Job Preview is the only section that is not scored. USPS does not publish how the other sections are scored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long do you have to take the VEA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You have 72 hours (three days) from the time the email invitation is sent. The test itself generally takes about 30 to 45 minutes, and USPS recommends, but does not require, finishing it in one sitting. Check your spam folder for the invitation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you retake the VEA if you fail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not the same version for one year. If you do not pass, you cannot be considered for that position or other positions in the same job group, but you can take a different version of the VEA if you apply to a job that requires it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need to study for the VEA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The USPS guide says you do not need to study for it. Practice can still help you get used to the question styles and the accuracy checking task, so nothing on the real test surprises you. Answer the real one honestly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this practice test have the real VEA answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. USPS publishes no answer key and no scoring rules for the VEA, and this bank is unofficial. Our keyed answers reflect qualities a postal job clearly asks for, such as safety, reliability and following procedures, not inside knowledge of how USPS scores anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which jobs require the Virtual Entry Assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The guide names Rural Carrier Associate, City Carrier Assistant, Mail Handler Assistant, PSE Mail Processing Clerk and PSE Sales and Services/Distribution Associate. The four versions are Exam 474 (Mail Carrier), 475 (Mail Handler), 476 (Mail Processing) and 477 (Customer Service Clerk)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The USPS VEA Study Guide",
+      "description": "Free USPS Virtual Entry Assessment (unofficial practice) practice test online: 400 exam-style questions across 5 domains with instant feedback",
+      "url": "https://quizbuffet.com/usps-virtual-entry-assessment/",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/usps-virtual-entry-assessment.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/usps-virtual-entry-assessment/"
+      }
     }
   ]
 }
@@ -175,126 +634,291 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> USPS Virtual Entry Assessment (unofficial practice)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #20</div>
-      <h1 class="cs-hero-title">USPS Virtual Entry Assessment (unofficial practice)</h1>
-      <p class="cs-hero-meta"><strong translate="no">USPS VEA</strong> · United States Postal Service · Government and Legal</p>
-      <p class="cs-hero-tagline">Unofficial practice for the mail carrier entry assessment</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">USPS VEA</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="usps-virtual-entry-assessment">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: USPS Virtual Entry Assessment (unofficial practice) (USPS VEA)">
-        <input type="hidden" name="cert_slug" value="usps-virtual-entry-assessment">
-        <input type="hidden" name="cert_name" value="USPS Virtual Entry Assessment (unofficial practice)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20USPS%20Virtual%20Entry%20Assessment%20(unofficial%20practice)%20(USPS%20VEA)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>The Virtual Entry Assessment is used when hiring for USPS jobs such as mail carrier. It asks work-style and judgment questions and includes memory tasks. This is unofficial practice material.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=United%20States%20Postal%20Service%20USPS%20VEA%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official United States Postal Service exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DUSPS%2520VEA%2520USPS%2520Virtual%2520Entry%2520Assessment%2520(unofficial%2520practice)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">USPS VEA courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=USPS%20VEA%20USPS%20Virtual%20Entry%20Assessment%20(unofficial%20practice)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">USPS VEA study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=USPS%20VEA%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">USPS VEA</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cloud-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Cloud+</div>
-            <div class="cs-related-meta">CV0-004 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-itf-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA ITF+</div>
-            <div class="cs-related-meta">FC0-U61 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus-cs0-004/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+ (CS0-004)</div>
-            <div class="cs-related-meta">CS0-004 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "usps-virtual-entry-assessment";
-        var code = "USPS VEA";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "USPS Virtual Entry Assessment (unofficial practice)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; USPS Virtual Entry Assessment (unofficial practice)</nav>
+      <h1><img src="/icons/flags/us.svg" width="20" height="15" alt="United States" class="cert-flag" style="display:inline-block;vertical-align:-1px;margin-right:6px;border-radius:2px">USPS Virtual Entry Assessment (unofficial practice) Practice Test and Practice Exam Questions (<span translate="no">USPS VEA</span>)</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">USPS VEA</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free USPS Virtual Entry Assessment (unofficial practice) practice test with <strong>400+ exam-style questions</strong> across 5 domains, organized like the real <span translate="no">USPS VEA</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The Virtual Entry Assessment (VEA) is the online test USPS requires for some entry jobs, including Rural Carrier Associate, City Carrier Assistant, Mail Handler Assistant, PSE Mail Processing Clerk and PSE Sales and Services/Distribution Associate. USPS uses four versions (Exams 474, 475, 476 and 477, by job group), and its candidate guide lists six exercises: a Realistic Job Preview (not scored), Work Situations, Checking for Accuracy, What Motivates You, Tell Us Your Story and Describe Your Work Style. Different versions may contain different exercises. Most of the VEA asks about judgment, preferences and work history, and USPS publishes no answer key and no scoring method for it, so nobody outside USPS can tell you the &quot;right&quot; answers. This bank is unofficial practice for the style of each exercise: the work situation, motivation, story and work style items are keyed to the qualities a postal job plainly calls for (safety, reliability, honesty, following procedures, mail security and customer service), and the accuracy items have one real mismatch to find. Answer the real assessment honestly. The records in the accuracy items are made up. The weights shown are our own share of questions per section. QuizBuffet is independent and is not affiliated with or endorsed by the United States Postal Service.</p>
+      <p><em>Work Situations, Checking for Accuracy, What Motivates You, Tell Us Your Story and Describe Your Work Style practice · Every answer explained · Unofficial: USPS publishes no answer key</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Time limit</th><td>30-45 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>At least 70%</td></tr>
+          <tr><th scope="row">Delivery</th><td>Online on a computer, laptop, tablet or smartphone, within 72 hours of the email invitation</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>Apply for a USPS job that requires the VEA; the test invitation arrives by email</td></tr>
+          <tr><th scope="row">Retake policy</th><td>If you do not pass, you cannot retake that version for one year; you can still take other versions for jobs that require them</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://about.usps.com/careers/global/pdf/vea-guide.pdf" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">USPS VEA Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/work-situations/13" data-key="2">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/work-situations/">VEA Work Situations</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A carrier must step away from the vehicle to make a delivery. What should they do with the mail inside?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Leave the doors open since you will be back in a minute</li><li>B. Ask a person walking by to watch the vehicle until you return</li><li>C. Lock the vehicle so the mail is secure while you are away from it</li><li>D. Park somewhere visible and trust that nobody will bother the mail</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. Lock the vehicle so the mail is secure while you are away from it</strong></p>
+          <p>Locking the vehicle keeps mail secure.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/work-situations/74" data-key="1">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/work-situations/">VEA Work Situations</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> A coworker regularly leaves work for the next shift, and you often finish it. What is the most effective response?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Keep finishing it, since complaining could make things awkward</li><li>B. Talk to the coworker privately first, then involve the supervisor if it goes on</li><li>C. Leave their work unfinished so the supervisor sees it from the next shift</li><li>D. Post a note in the break room about people who leave work behind</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Talk to the coworker privately first, then involve the supervisor if it goes on</strong></p>
+          <p>A private conversation first, then escalation if needed, is fair and effective.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/checking-for-accuracy/97" data-key="1">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/checking-for-accuracy/">VEA Checking for Accuracy</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Record on file: Lorraine Hendricks; 1261 Ridgeview Way; Pueblo, CO; ZIP 34364; phone (701) 555-0176. Customer entry on screen: Lorraine Hendrix; 1261 Ridgeview Way; Pueblo, CO; ZIP 34364; phone (701) 555-0176. Look for the one line on screen that does not match the record. Which line on screen contains the error?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ZIP Code: 34364</li><li>B. Name: Lorraine Hendrix</li><li>C. City and state: Pueblo, CO</li><li>D. Street: 1261 Ridgeview Way</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Name: Lorraine Hendrix</strong></p>
+          <p>This is the mismatch: the last name is spelled Hendrix on screen but Hendricks in the record. Every other field on screen matches the record.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/checking-for-accuracy/42" data-key="3">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/checking-for-accuracy/">VEA Checking for Accuracy</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> Record on file: Rosalind Ashworth; 7644 Cypress Rd; Billings, MT; ZIP 13617; phone (814) 555-0123. Customer entry on screen: Rosalind Ashworth; 7649 Cypress Rd; Billings, MT; ZIP 13617; phone (814) 555-0123. Look for the one line on screen that does not match the record. Which screen line contains the error?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ZIP Code: 13617</li><li>B. Phone: (814) 555-0123</li><li>C. Name: Rosalind Ashworth</li><li>D. Street: 7649 Cypress Rd</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Street: 7649 Cypress Rd</strong></p>
+          <p>This is the mismatch: the house number is 7649 on screen but 7644 in the record. Every other field on screen matches the record.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/what-motivates-you/16" data-key="2">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/what-motivates-you/">VEA What Motivates You</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A preview mentions that carriers meet dogs, uneven paths, and changing conditions at many stops. Which statement best fits that environment?</p>
+        
+        <ul class="seo-cq-choices"><li>A. I like predictable indoor spaces where nothing changes from day to day.</li><li>B. I enjoy outdoor work, and I tend to relax once I know a route well.</li><li>C. I like varied outdoor settings and stay alert to what is around me.</li><li>D. Outdoor surprises bother me, so I would want a route with no animals.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. I like varied outdoor settings and stay alert to what is around me.</strong></p>
+          <p>Changing stops with dogs and rough ground call for someone who likes variety outdoors and stays alert.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/what-motivates-you/10" data-key="3">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/what-motivates-you/">VEA What Motivates You</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> Monday mail after a holiday can be much heavier than usual. Which preference fits those days?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Heavy days stress me out, so I prefer even workloads.</li><li>B. I like busy days if someone else handles the extra mail.</li><li>C. I prefer quiet days when the work comes in a trickle.</li><li>D. Heavy days give me energy because I like being busy.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Heavy days give me energy because I like being busy.</strong></p>
+          <p>Liking busy days fits the volume swings the job brings.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/tell-us-your-story/60" data-key="0">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/tell-us-your-story/">VEA Tell Us Your Story</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> At a past retail job, a customer yelled about a price. Which account shows the best handling of that pressure?</p>
+        
+        <ul class="seo-cq-choices"><li>A. I listened, stayed polite, and got a manager when it was beyond me.</li><li>B. I yelled back so the customer knew I would not be pushed around.</li><li>C. I gave the lower price so the customer would stop yelling at me.</li><li>D. I walked away to the back room until the customer had left.</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. I listened, stayed polite, and got a manager when it was beyond me.</strong></p>
+          <p>Staying polite and escalating appropriately handles the pressure well.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="usps-virtual-entry-assessment/describe-your-work-style/50" data-key="0">
+        <p class="seo-cq-dom"><a href="/usps-virtual-entry-assessment/describe-your-work-style/">VEA Describe Your Work Style</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> A worker wakes up sick and cannot come in. Which statement is more like a dependable employee?</p>
+        
+        <ul class="seo-cq-choices"><li>A. I call in as early as possible following the station&#39;s process</li><li>B. I text a coworker and ask them to tell the supervisor</li><li>C. I call in once my shift has already started</li><li>D. I come in anyway and leave early if I feel worse</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. I call in as early as possible following the station&#39;s process</strong></p>
+          <p>Early notice through the proper process lets the station arrange coverage.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/usps-virtual-entry-assessment/work-situations/"><strong>VEA Work Situations</strong>, 120 questions</a></li>
+          <li><a href="/usps-virtual-entry-assessment/checking-for-accuracy/"><strong>VEA Checking for Accuracy</strong>, 100 questions</a></li>
+          <li><a href="/usps-virtual-entry-assessment/what-motivates-you/"><strong>VEA What Motivates You</strong>, 60 questions</a></li>
+          <li><a href="/usps-virtual-entry-assessment/tell-us-your-story/"><strong>VEA Tell Us Your Story</strong>, 60 questions</a></li>
+          <li><a href="/usps-virtual-entry-assessment/describe-your-work-style/"><strong>VEA Describe Your Work Style</strong>, 60 questions</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">USPS VEA</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">USPS</dt><dd>United States Postal Service</dd></div>
+        <div><dt translate="no">VEA</dt><dd>Virtual Entry Assessment, the online test required for some USPS entry jobs</dd></div>
+        <div><dt translate="no">RCA</dt><dd>Rural Carrier Associate</dd></div>
+        <div><dt translate="no">CCA</dt><dd>City Carrier Assistant</dd></div>
+        <div><dt translate="no">MHA</dt><dd>Mail Handler Assistant</dd></div>
+        <div><dt translate="no">PSE</dt><dd>Postal Support Employee</dd></div>
+        <div><dt translate="no">SSDA</dt><dd>Sales and Services/Distribution Associate</dd></div>
+        <div><dt translate="no">MC</dt><dd>Mail Carrier, the job group for VEA Exam 474</dd></div>
+        <div><dt translate="no">MH</dt><dd>Mail Handler, the job group for VEA Exam 475</dd></div>
+        <div><dt translate="no">MP</dt><dd>Mail Processing, the job group for VEA Exam 476</dd></div>
+        <div><dt translate="no">CS</dt><dd>Customer Service Clerk, the job group for VEA Exam 477</dd></div>
+        <div><dt translate="no">RJP</dt><dd>Realistic Job Preview, the unscored opening section of the VEA</dd></div>
+        <div><dt translate="no">ZIP</dt><dd>Zone Improvement Plan, the USPS postal code system</dd></div>
+        <div><dt translate="no">ZIP+4</dt><dd>A ZIP Code with four extra digits that narrow delivery to a smaller area</dd></div>
+        <div><dt translate="no">PO</dt><dd>Post Office</dd></div>
+        <div><dt translate="no">PO Box</dt><dd>A rented locked box at a Post Office for receiving mail</dd></div>
+        <div><dt translate="no">LLV</dt><dd>Long Life Vehicle, a common older USPS delivery truck</dd></div>
+        <div><dt translate="no">NGDV</dt><dd>Next Generation Delivery Vehicle</dd></div>
+        <div><dt translate="no">PPE</dt><dd>Personal protective equipment, such as gloves, safety shoes or hearing protection</dd></div>
+        <div><dt translate="no">SJT</dt><dd>Situational judgment test, the general style of the Work Situations exercise</dd></div>
+        <div><dt translate="no">Apt</dt><dd>Apartment, a common secondary address unit</dd></div>
+        <div><dt translate="no">Ste</dt><dd>Suite, a common secondary address unit for businesses</dd></div>
+        <div><dt translate="no">St</dt><dd>Street, a common street suffix abbreviation</dd></div>
+        <div><dt translate="no">Ave</dt><dd>Avenue, a common street suffix abbreviation</dd></div>
+        <div><dt translate="no">Blvd</dt><dd>Boulevard, a common street suffix abbreviation</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/usps-virtual-entry-assessment/acronyms/">All 25 USPS VEA acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">USPS VEA</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Virtual Entry Assessment</dt><dd>The online test USPS requires for some entry jobs; applicants must score at least 70% to pass</dd></div>
+        <div><dt>Email invitation</dt><dd>The message USPS sends after you apply, with instructions to take the VEA</dd></div>
+        <div><dt>72-hour window</dt><dd>The time from the invitation to complete the VEA before you are removed from consideration</dd></div>
+        <div><dt>Realistic Job Preview</dt><dd>The opening section describing daily tasks, rewards and challenges; it has no questions and is not scored</dd></div>
+        <div><dt>Work Situations</dt><dd>Job-related situations with four responses, where you pick the one you are most likely and least likely to do</dd></div>
+        <div><dt>Checking for Accuracy</dt><dd>An exercise that asks whether customer information on screen matches USPS records</dd></div>
+        <div><dt>What Motivates You</dt><dd>Items where you choose which of two statements best reflects your job preferences</dd></div>
+        <div><dt>Tell Us Your Story</dt><dd>Questions about your work history; school, sports or other activities can serve as examples</dd></div>
+        <div><dt>Describe Your Work Style</dt><dd>Items where you choose which of two statements is more like you</dd></div>
+        <div><dt>Job group</dt><dd>The family of jobs a VEA version covers: Mail Carrier, Mail Handler, Mail Processing or Customer Service Clerk</dd></div>
+        <div><dt>Exam 474</dt><dd>Virtual Entry Assessment, Mail Carrier version</dd></div>
+        <div><dt>Exam 475</dt><dd>Virtual Entry Assessment, Mail Handler version</dd></div>
+        <div><dt>Exam 476</dt><dd>Virtual Entry Assessment, Mail Processing version</dd></div>
+        <div><dt>Exam 477</dt><dd>Virtual Entry Assessment, Customer Service Clerk version</dd></div>
+        <div><dt>Retake wait</dt><dd>One year before you can retake a VEA version you did not pass</dd></div>
+        <div><dt>Reasonable accommodation</dt><dd>Help for applicants with disabilities to take part in the assessment, decided case by case</dd></div>
+        <div><dt>Section 508 version</dt><dd>An accessible version of the VEA that anyone can choose from the launch page</dd></div>
+        <div><dt>Rehabilitation Act of 1973</dt><dd>The federal law under which USPS provides accommodations to qualified applicants with disabilities</dd></div>
+        <div><dt>Rural Carrier Associate</dt><dd>A non-career carrier who delivers mail on rural routes</dd></div>
+        <div><dt>City Carrier Assistant</dt><dd>A non-career carrier who delivers city routes on foot and by vehicle</dd></div>
+        <div><dt>Mail Handler Assistant</dt><dd>A non-career employee who loads, unloads and moves mail in processing facilities</dd></div>
+        <div><dt>PSE Mail Processing Clerk</dt><dd>A non-career clerk who sorts and processes mail in a plant</dd></div>
+        <div><dt>Sales and Services/Distribution Associate</dt><dd>A retail clerk who serves customers at the counter and distributes mail</dd></div>
+        <div><dt>Situational judgment</dt><dd>Choosing the most effective response to a realistic work problem</dd></div>
+        <div><dt>Least effective response</dt><dd>The choice that would cause the most harm or the worst result in a work situation</dd></div>
+        <div><dt>Accountable mail</dt><dd>Mail such as certified or registered items that needs a signature or extra records</dd></div>
+        <div><dt>Scanning</dt><dd>Recording a parcel at each step so tracking shows the customer where it is</dd></div>
+        <div><dt>Mail security</dt><dd>Keeping mail locked, attended and unopened so it reaches only the right person</dd></div>
+        <div><dt>Dog safety</dt><dd>Habits that prevent bites, such as not entering a yard with a loose dog and reporting it</dd></div>
+        <div><dt>Near miss</dt><dd>A close call that caused no injury but shows a hazard worth reporting</dd></div>
+        <div><dt>Route notes</dt><dd>Written details about a route, such as hazards and vacant addresses, that help substitutes</dd></div>
+        <div><dt>Transposed digits</dt><dd>Two neighboring digits swapped, such as 4517 for 4157, a common accuracy error</dd></div>
+        <div><dt>Secondary address</dt><dd>The apartment, suite or unit part of an address</dd></div>
+        <div><dt>Street suffix</dt><dd>The type part of a street name, such as St, Ave or Rd</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DUSPS%2520VEA%2520USPS%2520Virtual%2520Entry%2520Assessment%2520(unofficial%2520practice)" rel="nofollow sponsored">USPS Virtual Entry Assessment courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's USPS Virtual Entry Assessment (unofficial practice) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">USPS VEA</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The USPS VEA Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for USPS Virtual Entry Assessment (unofficial practice)</p>
+      </header>
+
+      <h3 id="usps-virtual-entry-assessment-why-it-matters">Why USPS VEA matters in 2026</h3>
+      <p>USPS Virtual Entry Assessment (unofficial practice) is one of the most recognized credentials issued by United States Postal Service, and 2026 hiring data continues to show USPS VEA on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 5 distinct exam domains, with the largest weight on VEA Work Situations. For candidates competing in the United States Postal Service ecosystem, USPS VEA is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="usps-virtual-entry-assessment-who-should-take">Who should take USPS VEA</h3>
+      <p>USPS VEA is most useful for professionals working in or moving toward the United States Postal Service ecosystem. In short: Unofficial practice for the mail carrier entry assessment. If you are early in your career, USPS VEA is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="usps-virtual-entry-assessment-exam-structure">Exam structure and difficulty</h3>
+      <p>The USPS Virtual Entry Assessment (unofficial practice) exam is organized into 5 domains, each weighted by the official United States Postal Service exam guide. The heaviest weighting is VEA Work Situations at <strong>30% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is VEA Describe Your Work Style at 15%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: Work Situations, Checking for Accuracy, What Motivates You, Tell Us Your Story and Describe Your Work Style practice · Every answer explained · Unofficial: USPS publishes no answer key. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="usps-virtual-entry-assessment-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for USPS VEA:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official United States Postal Service exam guide for USPS VEA and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="usps-virtual-entry-assessment-career">Career outcomes and salary</h3>
+      <p>USPS VEA opens doors to roles in the United States Postal Service ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="usps-virtual-entry-assessment-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill USPS VEA candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting VEA Work Situations. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">USPS VEA</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>What is on the USPS Virtual Entry Assessment?</h3>
+          <p>The USPS candidate guide lists six exercises: a Realistic Job Preview with no questions, Work Situations (pick the response you are most and least likely to choose), Checking for Accuracy (does the customer information on screen match USPS records), What Motivates You and Describe Your Work Style (pick one of two statements), and Tell Us Your Story (questions about your work history). Not every version has every exercise.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What score do you need to pass the VEA?</h3>
+          <p>The guide says you must score at least 70% to pass. The Realistic Job Preview is the only section that is not scored. USPS does not publish how the other sections are scored.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How long do you have to take the VEA?</h3>
+          <p>You have 72 hours (three days) from the time the email invitation is sent. The test itself generally takes about 30 to 45 minutes, and USPS recommends, but does not require, finishing it in one sitting. Check your spam folder for the invitation.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you retake the VEA if you fail?</h3>
+          <p>Not the same version for one year. If you do not pass, you cannot be considered for that position or other positions in the same job group, but you can take a different version of the VEA if you apply to a job that requires it.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Do you need to study for the VEA?</h3>
+          <p>The USPS guide says you do not need to study for it. Practice can still help you get used to the question styles and the accuracy checking task, so nothing on the real test surprises you. Answer the real one honestly.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Does this practice test have the real VEA answers?</h3>
+          <p>No. USPS publishes no answer key and no scoring rules for the VEA, and this bank is unofficial. Our keyed answers reflect qualities a postal job clearly asks for, such as safety, reliability and following procedures, not inside knowledge of how USPS scores anything.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Which jobs require the Virtual Entry Assessment?</h3>
+          <p>The guide names Rural Carrier Associate, City Carrier Assistant, Mail Handler Assistant, PSE Mail Processing Clerk and PSE Sales and Services/Distribution Associate. The four versions are Exam 474 (Mail Carrier), 475 (Mail Handler), 476 (Mail Processing) and 477 (Customer Service Clerk).</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/police-corrections-entrance-exam/">
+            <div class="cert-related-vendor">Varies by agency</div>
+            <div class="cert-related-name">Police and Corrections Entrance Exam</div>
+            <div class="cert-related-code" translate="no">Police Entrance</div>
+            <div class="cert-related-tag">General-style practice for police and corrections applicants</div>
+          </a>
+          <a class="cert-related-card" href="/firefighter-entrance-exam/">
+            <div class="cert-related-vendor">Varies by department</div>
+            <div class="cert-related-name">Firefighter Entrance Exam</div>
+            <div class="cert-related-code" translate="no">Firefighter Entrance</div>
+            <div class="cert-related-tag">Practice for the written firefighter entrance exam</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-cloud-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Cloud+</div>
+            <div class="cert-related-code" translate="no">CV0-004</div>
+            <div class="cert-related-tag">Cloud infrastructure skills for engineers and sysadmins</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/military-citizenship-and-public-service/">Military, Citizenship and Public Service</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/usps-virtual-entry-assessment/acronyms/">All 25 USPS VEA acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-23">Published: December 23, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

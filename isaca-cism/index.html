@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-coming-soon="1">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CISM Practice Test (Coming Soon)</title>
-  <meta name="description" content="CISM practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <title>CISM (Certified Information Security Manager) Practice Test</title>
+  <meta name="description" content="Free CISM (Certified Information Security Manager) practice test online: 700 exam-style questions across 4 domains with instant feedback and explanations">
   <link rel="canonical" href="https://quizbuffet.com/isaca-cism/">
-  <meta name="robots" content="noindex, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <meta property="og:type"        content="website">
   <meta property="og:site_name"   content="QuizBuffet">
-  <meta property="og:title"       content="CISM Practice Test (Coming Soon)">
-  <meta property="og:description" content="CISM practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta property="og:title"       content="CISM (Certified Information Security Manager) Practice Test">
+  <meta property="og:description" content="Free CISM (Certified Information Security Manager) practice test online: 700 exam-style questions across 4 domains with instant feedback and explanations">
   <meta property="og:image"       content="https://quizbuffet.com/icons/og/isaca-cism.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <meta property="og:url"         content="https://quizbuffet.com/isaca-cism/">
 
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="CISM Practice Test (Coming Soon)">
-  <meta name="twitter:description" content="CISM practice test, coming soon to QuizBuffet. Soon you&#39;ll be able to test yourself on every exam domain with instant feedback and explanations. No">
+  <meta name="twitter:title"       content="CISM (Certified Information Security Manager) Practice Test">
+  <meta name="twitter:description" content="Free CISM (Certified Information Security Manager) practice test online: 700 exam-style questions across 4 domains with instant feedback and explanations">
   <meta name="twitter:image"       content="https://quizbuffet.com/icons/og/isaca-cism.png">
 
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
@@ -40,7 +40,13 @@
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <!-- J11: does NOT add classList.add('js') here (unlike the coming-soon template). Doing
+       so immediately would trip css/style.css's html.js #seo-static{display:none} before
+       #app has anything real to show, hiding this page's fast, real, always-present static
+       content in favor of a blank gap while the SPA's JS boots. The page's init script adds
+       the 'js' class itself, right after its first real content write to #app, so the
+       handoff from static to interactive happens in one step with nothing hidden early. -->
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -86,41 +92,41 @@
   </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
+  <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
-       (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
-       home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
-       all 363 generated pages matches only the repo root index.html; the "Exam Domains"
-       h2 on a cert page is a bare, unclassed h2 inside #seo-static (itself hidden by the
-       html.js #seo-static display:none rule once JS runs), and the domain page's
-       sibling-nav/sample-question markup uses seo-domain-pills/seo-sample-star classes,
-       not section-title. A prior pass restored this family here on the (unverified) belief
-       that section-title appears on these page types; if you can find a real occurrence,
-       re-revert with the file/line, but re-verify against the actual generated HTML this
-       specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=546e7c21" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=546e7c21"></noscript>
+  <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
+       at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
+       cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
+       Verified against the live runtime DOM of /comptia-security-plus/ on 2026-09-06, not static grep. -->
+  <style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=6e9b2293" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=6e9b2293"></noscript>
+  <!-- The hero's right panel needs the exam facts in this lazy file, and the SPA waits for it
+       before it first draws the hero (so the panel never pops in); fetch it beside app.js. -->
+  <link rel="modulepreload" href="/js/data/certifications/full/isaca-cism.js">
+  <!-- #app stays hidden until the SPA's init has drawn real content and added html.js (same task),
+       so the empty route shell (painted while init awaits its data) never pushes the static page
+       down: the static copy is swapped for the app in one step (CLS up to 0.85 on domain pages). -->
   <style>
-    #app{min-height:100vh}
-    #nav{min-height:88px}
+    #app{min-height:100vh}#app:empty{min-height:0}html:not(.js) #app{display:none}html.js #seo-static{display:none}
+    #nav{min-height:97px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
     #featured{min-height:240px}
     #total-badge{min-height:120px}
-    @media (max-width:720px){#nav{min-height:96px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:720px){#nav{min-height:97px}#hero{min-height:280px}#total-badge{min-height:140px}}
+    @media (max-width:559px){#nav{min-height:99px}}
     body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1}
     body::before{background-image:radial-gradient(circle,rgba(0,0,0,0.09) 1px,transparent 1px);background-size:44px 44px}
     body::after{background-image:radial-gradient(circle,rgba(0,0,0,0.06) 1px,transparent 1px);background-size:66px 66px;background-position:22px 22px}
     @keyframes bg-pulse-a{0%,100%{opacity:.4}50%{opacity:1}}
     @keyframes bg-pulse-b{0%,100%{opacity:1}50%{opacity:.2}}
   </style>
+  <!-- AdSense disabled until a real ca-pub client is wired up. To re-enable: restore the script tag here AND in index.html, uncomment the push() in js/components/ad/renderAd.js. -->
 
   <script type="application/ld+json" id="json-ld">
 {
@@ -145,10 +151,21 @@
     },
     {
       "@type": "Course",
-      "name": "CISM Practice Test (Coming Soon)",
+      "name": "CISM (Certified Information Security Manager) Practice Test",
       "courseCode": "CISM",
-      "description": "CISM covers information security governance, risk management, program development and management, and incident management.",
+      "description": "The ISACA Certified Information Security Manager (CISM) exam is for people who manage, design, oversee, and assess an enterprise information security function. It follows the CISM exam content outline: information security governance (enterprise governance, legal and regulatory requirements, roles, strategy, enterprise architecture, frameworks, and strategic planning), information security risk management (threat landscape, vulnerability and control deficiency analysis, risk assessment, risk response, ownership, and reporting), the information security program (architecture, resources, standards, policies, asset classification, control design, testing, awareness, third parties, and metrics), and incident management (response planning, BIA, BCP, DRP, classification, testing, investigation, containment, communications, recovery, and post-incident review). Questions are written from a manager's point of view, so the best answer is the one that fits business goals and risk appetite. QuizBuffet is an independent practice site and is not affiliated with or endorsed by ISACA or PSI.",
       "url": "https://quizbuffet.com/isaca-cism/",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-23",
+      "educationalCredentialAwarded": "CISM (Certified Information Security Manager)",
+      "learningResourceType": "Practice Test",
+      "isAccessibleForFree": true,
+      "teaches": [
+        "Information Security Governance",
+        "Information Security Risk Management",
+        "Information Security Program",
+        "Incident Management"
+      ],
       "provider": {
         "@type": "Organization",
         "name": "QuizBuffet",
@@ -160,7 +177,445 @@
           "url": "https://artivicolab.com/"
         }
       },
-      "educationalCredentialAwarded": "CISM (Certified Information Security Manager)"
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT12H"
+      },
+      "about": [
+        {
+          "@type": "Thing",
+          "name": "Information Security Governance"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Security Risk Management"
+        },
+        {
+          "@type": "Thing",
+          "name": "Information Security Program"
+        },
+        {
+          "@type": "Thing",
+          "name": "Incident Management"
+        }
+      ],
+      "hasPart": [
+        {
+          "@type": "Quiz",
+          "name": "Free CISM Information Security Governance Questions",
+          "url": "https://quizbuffet.com/isaca-cism/information-security-governance/",
+          "numberOfItems": 128,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISM Information Security Risk Management Questions",
+          "url": "https://quizbuffet.com/isaca-cism/information-security-risk-management/",
+          "numberOfItems": 140,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISM Information Security Program Questions",
+          "url": "https://quizbuffet.com/isaca-cism/information-security-program/",
+          "numberOfItems": 228,
+          "isAccessibleForFree": true
+        },
+        {
+          "@type": "Quiz",
+          "name": "Free CISM Incident Management Questions",
+          "url": "https://quizbuffet.com/isaca-cism/incident-management/",
+          "numberOfItems": 204,
+          "isAccessibleForFree": true
+        }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    },
+    {
+      "@type": "Quiz",
+      "@id": "https://quizbuffet.com/isaca-cism/#sample-questions",
+      "name": "CISM Sample Questions",
+      "url": "https://quizbuffet.com/isaca-cism/#sample-questions",
+      "inLanguage": "en-US",
+      "about": {
+        "@type": "Thing",
+        "name": "CISM (Certified Information Security Manager)"
+      },
+      "learningResourceType": "Practice problem",
+      "isAccessibleForFree": true,
+      "hasPart": [
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company wants a framework focused on governance and management of enterprise information and technology, linking IT goals to business goals. Which framework BEST fits this purpose?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "ISO/IEC 27002"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "ITIL 4 service management practices"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A secure coding checklist for web developers"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "COBIT",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "COBIT is ISACA's framework for governance and management of enterprise IT and links IT goals to enterprise goals."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is the MAIN reason security architecture should align with enterprise architecture?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "So the company can buy all its tools from a single vendor"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "So security teams can avoid talking to business units at all"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "So auditors no longer need to review the security controls"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "So controls fit the way the business and its systems actually work",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Alignment keeps controls coherent with business processes and systems, avoiding gaps and duplicated effort."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Leadership wants to adopt a promising but immature technology quickly. What should the security manager provide to support the decision?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A statement that the technology is unsafe and must be refused by every business unit"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A plan to adopt it without controls and fix issues later"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A vendor brochure describing the product's strengths"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "An analysis of the risk compared with the stated risk appetite",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Security enables informed decisions: comparing the expected risk with appetite lets leadership accept, treat or reject it knowingly."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data loss prevention tool is installed and generating alerts, but nobody reviews them. How should this control be rated?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Effective, because the tool is installed and running daily"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Fully mature, because the vendor certified the product"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Not applicable, because alert review is an optional step"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Ineffective, because it exists but does not reduce risk",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A control is effective only when it operates as intended; unreviewed alerts mean no response and no risk reduction."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A security program review covers tools in depth but says nothing about staff or procedures. What does this review MOST likely miss?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "That tools must be replaced every year to stay effective"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "That staff should be managed outside the security program"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "That technology spending should exceed all other program costs"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "That program resources include people and processes as well as technology",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Programs depend on skilled people and defined processes, not just on tools."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The awareness program covers many generic topics, but recent incidents all involved mishandling customer records. What is the BEST adjustment?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Replace awareness entirely with stronger technical data controls"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Add a disclaimer that awareness cannot prevent every possible incident"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Keep the generic topics and simply make the courses mandatory twice"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Reprioritize content around data handling risks from the incidents",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Using incident data to focus training on the actual risk areas makes the program more relevant and effective."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Customers must be told about a breach of their account data. Which message content is MOST appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Technical indicators that customers can load into their own firewalls"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A detailed account of the security tools the company had failed to buy"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A statement that the incident was minor without any supporting facts"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "What happened, what data was affected, and the steps customers can take",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Clear, factual notices help affected people protect themselves and maintain trust."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Reviews keep producing the same recommendations because nothing changes afterward. What is the BEST fix?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Write longer review reports with more technical detail in them"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Send recommendations to all staff without naming any owners"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Stop holding reviews since recommendations are ignored anyway"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Assign owners and due dates to each recommendation and track them",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Tracking with clear owners and dates turns recommendations into completed improvements."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many questions are on the CISM exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The CISM exam has 150 multiple-choice questions, and you get 4 hours (240 minutes) to finish. Each question has four options and one best answer, and there is no penalty for a wrong answer, so answer every question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the CISM passing score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISACA reports scores on a scale from 200 to 800, and you need 450 or higher to pass. Your score is based on all the questions you answer correctly, not on any single domain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does the CISM exam cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The exam registration fee is US$575 for ISACA members and US$760 for nonmembers. After you pass, there is a US$50 application processing fee to become certified."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the CISM domains?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are four: Information Security Governance, Information Security Risk Management, Information Security Program, and Incident Management. The program domain carries the most weight on the exam, followed by incident management."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need experience to take the CISM exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can take the exam without it, but to become certified you need five or more years of information security management experience, with waivers available for up to two years. You have five years after passing to apply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you take the CISM exam online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ISACA exams are given at PSI test centers or as remotely proctored exams. You have six months from registration to take the exam, and you can book as early as 48 hours after paying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many times can you retake the CISM exam?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get four attempts in a rolling 12-month period. Wait 30 days after a first attempt, then 90 days after the second and third, and pay the full fee each time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CISM harder than CISSP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They test different angles. CISM focuses on managing a security program: governance, risk, the program itself, and incidents, always from a business point of view. CISSP covers more technical ground across eight domains. Many candidates find the CISM managerial mindset the hardest part to learn."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The CISM Study Guide",
+      "description": "Free CISM (Certified Information Security Manager) practice test online: 700 exam-style questions across 4 domains with instant feedback and explanations",
+      "url": "https://quizbuffet.com/isaca-cism/",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "inLanguage": "en-US",
+      "image": "https://quizbuffet.com/icons/og/isaca-cism.png",
+      "author": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "QuizBuffet",
+        "url": "https://quizbuffet.com",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "Artivico Lab",
+          "alternateName": "ArtivicoLab",
+          "url": "https://artivicolab.com/"
+        },
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://quizbuffet.com/favicon-96x96.png"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://quizbuffet.com/isaca-cism/"
+      }
     }
   ]
 }
@@ -175,126 +630,316 @@
   </noscript>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs">
-    
-    <nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> CISM (Certified Information Security Manager)</nav>
-
-    <section class="cs-hero">
-      <div class="cs-hero-tag">COMING SOON · PRIORITY #24</div>
-      <h1 class="cs-hero-title">CISM (Certified Information Security Manager)</h1>
-      <p class="cs-hero-meta"><strong translate="no">CISM</strong> · ISACA · Cybersecurity</p>
-      <p class="cs-hero-tagline">Information security management certification</p>
-    </section>
-
-    <section class="cs-notify" aria-labelledby="cs-notify-h">
-      <h2 id="cs-notify-h">Get notified when this launches</h2>
-      <p class="cs-notify-pitch">Be first to know when free <strong><span translate="no">CISM</span></strong> practice questions go live. One email when it ships, no spam.</p>
-      <form class="cs-notify-form" id="cs-notify-form" action="https://formspree.io/f/REPLACE_WITH_FORMSPREE_ID" method="POST" data-cert="isaca-cism">
-        <input type="hidden" name="_subject" value="QuizBuffet notify: CISM (Certified Information Security Manager) (CISM)">
-        <input type="hidden" name="cert_slug" value="isaca-cism">
-        <input type="hidden" name="cert_name" value="CISM (Certified Information Security Manager)">
-        <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
-        <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
-      </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20CISM%20(Certified%20Information%20Security%20Manager)%20(CISM)">artivicolab@gmail.com</a></p>
-      <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
-    </section>
-
-    
-    <section class="cs-about">
-      <h2>About this certification</h2>
-      <p>CISM covers information security governance, risk management, program development and management, and incident management.</p>
-    </section>
-    
-
-    <section class="cs-resources">
-      <h2>Free study resources</h2>
-      <ul class="cs-resource-list">
-        <li><a href="https://www.google.com/search?q=ISACA%20CISM%20official%20exam%20guide" rel="noopener" target="_blank" data-cs-out="vendor">Official ISACA exam guide</a> <span class="cs-resource-meta">(search)</span></li>
-        <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCISM%2520CISM%2520(Certified%2520Information%2520Security%2520Manager)" rel="sponsored noopener" target="_blank" data-cs-out="udemy">CISM courses on Udemy</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.amazon.com/s?k=CISM%20CISM%20(Certified%20Information%20Security%20Manager)%20study%20guide%20exam%20prep&tag=0003aa-20" rel="sponsored noopener" target="_blank" data-cs-out="amazon">CISM study guides on Amazon</a> <span class="cs-resource-meta">(affiliate)</span></li>
-        <li><a href="https://www.youtube.com/results?search_query=CISM%20exam%20prep" rel="noopener" target="_blank" data-cs-out="youtube">Free YouTube exam-prep playlists</a></li>
-      </ul>
-    </section>
-
-    
-    <section class="cs-related">
-      <h2>While you wait, practice these</h2>
-      <p class="cs-related-pitch">Live certs in the same category. Start drilling now while <span translate="no">CISM</span> is built out.</p>
-      <div class="cs-related-grid">
-        
-          <a class="cs-related-card" href="/comptia-cysa-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA CySA+</div>
-            <div class="cs-related-meta">CS0-003 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-pentest-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA PenTest+</div>
-            <div class="cs-related-meta">PT0-003 · CompTIA</div>
-          </a>
-        
-          <a class="cs-related-card" href="/comptia-security-plus/" data-cs-out="related">
-            <div class="cs-related-name">CompTIA Security+</div>
-            <div class="cs-related-meta">SY0-701 · CompTIA</div>
-          </a>
-        
-      </div>
-    </section>
-    
-
-    <p class="cs-back"><a href="/">← Back to all certifications</a></p>
-
-    <script>
-      (function () {
-        var slug = "isaca-cism";
-        var code = "CISM";
-        function track(name, params) {
-          try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
-        }
-        track('cs_view', { cert_slug: slug, cert_code: code });
-
-        var form = document.getElementById('cs-notify-form');
-        var status = document.getElementById('cs-notify-status');
-        if (form) {
-          form.addEventListener('submit', function (e) {
-            track('cs_notify_signup', { cert_slug: slug, cert_code: code });
-            // If the Formspree ID hasn't been set, fall back to mailto so the user still gets through.
-            if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
-              e.preventDefault();
-              var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "CISM (Certified Information Security Manager)" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
-              if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
-              return;
-            }
-            // Async submit to Formspree so we can show inline confirmation
-            e.preventDefault();
-            var data = new FormData(form);
-            fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-              .then(function (r) {
-                if (r.ok) {
-                  if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
-                  form.reset();
-                } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
-                }
-              })
-              .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
-              });
-          });
-        }
-
-        // Track outbound resource and related-cert clicks
-        document.querySelectorAll('[data-cs-out]').forEach(function (a) {
-          a.addEventListener('click', function () {
-            track('cs_outbound_click', { cert_slug: slug, dest: a.getAttribute('data-cs-out'), href: a.href });
-          });
-        });
-      })();
-    </script>
-      
-    </section>
     <div id="app"></div>
+    <section id="seo-static">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; CISM (Certified Information Security Manager)</nav>
+      <h1>CISM (Certified Information Security Manager) Practice Test and Practice Exam Questions</h1>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">CISM</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
+      <p>Free CISM (Certified Information Security Manager) practice test with <strong>700+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">CISM</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
+      <p>The ISACA Certified Information Security Manager (CISM) exam is for people who manage, design, oversee, and assess an enterprise information security function. It follows the CISM exam content outline: information security governance (enterprise governance, legal and regulatory requirements, roles, strategy, enterprise architecture, frameworks, and strategic planning), information security risk management (threat landscape, vulnerability and control deficiency analysis, risk assessment, risk response, ownership, and reporting), the information security program (architecture, resources, standards, policies, asset classification, control design, testing, awareness, third parties, and metrics), and incident management (response planning, BIA, BCP, DRP, classification, testing, investigation, containment, communications, recovery, and post-incident review). Questions are written from a manager&#39;s point of view, so the best answer is the one that fits business goals and risk appetite. QuizBuffet is an independent practice site and is not affiliated with or endorsed by ISACA or PSI.</p>
+      <p><em>150 multiple-choice questions · 4 hours · Scaled score 200-800, pass at 450 · PSI test center or remote proctored</em></p>
+      <h2>Exam at a Glance</h2>
+      <table class="cert-exam-table">
+        <tbody>
+          <tr><th scope="row">Questions</th><td>150</td></tr>
+          <tr><th scope="row">Time limit</th><td>240 minutes</td></tr>
+          <tr><th scope="row">Passing score</th><td>450 on a scale of 200 to 800</td></tr>
+          <tr><th scope="row">Cost</th><td>US$575 for ISACA members, US$760 for nonmembers (nonrefundable)</td></tr>
+          <tr><th scope="row">Delivery</th><td>PSI test center or remote proctored; English, Spanish, Simplified Chinese, Japanese, French, or German</td></tr>
+          <tr><th scope="row">Prerequisites</th><td>None to sit the exam. To certify: five or more years of information security management experience (waivers for up to two years), a US$50 application fee, and an application within five years of passing</td></tr>
+          <tr><th scope="row">Retake policy</th><td>Up to four attempts in a rolling 12 months: wait 30 days after the first attempt, then 90 days after the second and third; the full fee is due for each attempt</td></tr>
+        </tbody>
+      </table>
+      <p class="cert-exam-source">Source: <a href="https://www.isaca.org/credentialing/cism" rel="noopener" target="_blank">official exam page</a></p>
+      
+      
+      <h2 id="sample-questions">CISM Sample Questions</h2>
+      <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-governance/126" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-governance/">1.0 Information Security Governance</a></p>
+        <p class="seo-cq-text"><strong>1.</strong> A company wants a framework focused on governance and management of enterprise information and technology, linking IT goals to business goals. Which framework BEST fits this purpose?</p>
+        
+        <ul class="seo-cq-choices"><li>A. ISO/IEC 27002</li><li>B. ITIL 4 service management practices</li><li>C. A secure coding checklist for web developers</li><li>D. COBIT</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. COBIT</strong></p>
+          <p>COBIT is ISACA&#39;s framework for governance and management of enterprise IT and links IT goals to enterprise goals.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-governance/115" data-key="2">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-governance/">1.0 Information Security Governance</a></p>
+        <p class="seo-cq-text"><strong>2.</strong> What is the MAIN reason security architecture should align with enterprise architecture?</p>
+        
+        <ul class="seo-cq-choices"><li>A. So the company can buy all its tools from a single vendor</li><li>B. So security teams can avoid talking to business units at all</li><li>C. So controls fit the way the business and its systems actually work</li><li>D. So auditors no longer need to review the security controls</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: C. So controls fit the way the business and its systems actually work</strong></p>
+          <p>Alignment keeps controls coherent with business processes and systems, avoiding gaps and duplicated effort.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-risk-management/26" data-key="1">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-risk-management/">2.0 Information Security Risk Management</a></p>
+        <p class="seo-cq-text"><strong>3.</strong> Leadership wants to adopt a promising but immature technology quickly. What should the security manager provide to support the decision?</p>
+        
+        <ul class="seo-cq-choices"><li>A. A statement that the technology is unsafe and must be refused by every business unit</li><li>B. An analysis of the risk compared with the stated risk appetite</li><li>C. A plan to adopt it without controls and fix issues later</li><li>D. A vendor brochure describing the product&#39;s strengths</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. An analysis of the risk compared with the stated risk appetite</strong></p>
+          <p>Security enables informed decisions: comparing the expected risk with appetite lets leadership accept, treat or reject it knowingly.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-risk-management/133" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-risk-management/">2.0 Information Security Risk Management</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A data loss prevention tool is installed and generating alerts, but nobody reviews them. How should this control be rated?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Effective, because the tool is installed and running daily</li><li>B. Fully mature, because the vendor certified the product</li><li>C. Not applicable, because alert review is an optional step</li><li>D. Ineffective, because it exists but does not reduce risk</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Ineffective, because it exists but does not reduce risk</strong></p>
+          <p>A control is effective only when it operates as intended; unreviewed alerts mean no response and no risk reduction.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-program/93" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-program/">3.0 Information Security Program</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A security program review covers tools in depth but says nothing about staff or procedures. What does this review MOST likely miss?</p>
+        
+        <ul class="seo-cq-choices"><li>A. That tools must be replaced every year to stay effective</li><li>B. That staff should be managed outside the security program</li><li>C. That technology spending should exceed all other program costs</li><li>D. That program resources include people and processes as well as technology</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. That program resources include people and processes as well as technology</strong></p>
+          <p>Programs depend on skilled people and defined processes, not just on tools.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/information-security-program/201" data-key="0">
+        <p class="seo-cq-dom"><a href="/isaca-cism/information-security-program/">3.0 Information Security Program</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> The awareness program covers many generic topics, but recent incidents all involved mishandling customer records. What is the BEST adjustment?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Reprioritize content around data handling risks from the incidents</li><li>B. Replace awareness entirely with stronger technical data controls</li><li>C. Add a disclaimer that awareness cannot prevent every possible incident</li><li>D. Keep the generic topics and simply make the courses mandatory twice</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Reprioritize content around data handling risks from the incidents</strong></p>
+          <p>Using incident data to focus training on the actual risk areas makes the program more relevant and effective.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/incident-management/36" data-key="0">
+        <p class="seo-cq-dom"><a href="/isaca-cism/incident-management/">4.0 Incident Management</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> Customers must be told about a breach of their account data. Which message content is MOST appropriate?</p>
+        
+        <ul class="seo-cq-choices"><li>A. What happened, what data was affected, and the steps customers can take</li><li>B. Technical indicators that customers can load into their own firewalls</li><li>C. A detailed account of the security tools the company had failed to buy</li><li>D. A statement that the incident was minor without any supporting facts</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. What happened, what data was affected, and the steps customers can take</strong></p>
+          <p>Clear, factual notices help affected people protect themselves and maintain trust.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="isaca-cism/incident-management/40" data-key="3">
+        <p class="seo-cq-dom"><a href="/isaca-cism/incident-management/">4.0 Incident Management</a></p>
+        <p class="seo-cq-text"><strong>8.</strong> Reviews keep producing the same recommendations because nothing changes afterward. What is the BEST fix?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Write longer review reports with more technical detail in them</li><li>B. Send recommendations to all staff without naming any owners</li><li>C. Stop holding reviews since recommendations are ignored anyway</li><li>D. Assign owners and due dates to each recommendation and track them</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Assign owners and due dates to each recommendation and track them</strong></p>
+          <p>Tracking with clear owners and dates turns recommendations into completed improvements.</p>
+        </details>
+      </div>
+      <h2>Exam Domains</h2>
+      <ul>
+          <li><a href="/isaca-cism/information-security-governance/"><strong>1.0 Information Security Governance</strong>, 128 questions (18% of exam)</a></li>
+          <li><a href="/isaca-cism/information-security-risk-management/"><strong>2.0 Information Security Risk Management</strong>, 140 questions (20% of exam)</a></li>
+          <li><a href="/isaca-cism/information-security-program/"><strong>3.0 Information Security Program</strong>, 228 questions (33% of exam)</a></li>
+          <li><a href="/isaca-cism/incident-management/"><strong>4.0 Incident Management</strong>, 204 questions (29% of exam)</a></li>
+      </ul>
+      <h2 id="acronyms"><span translate="no">CISM</span> Acronyms List</h2>
+      <dl class="seo-terms">
+        <div><dt translate="no">CISM</dt><dd>Certified Information Security Manager</dd></div>
+        <div><dt translate="no">ISACA</dt><dd>Professional association that owns the CISM, CISA, CRISC, CGEIT, and CDPSE certifications</dd></div>
+        <div><dt translate="no">CISO</dt><dd>Chief Information Security Officer</dd></div>
+        <div><dt translate="no">BIA</dt><dd>Business Impact Analysis</dd></div>
+        <div><dt translate="no">BCP</dt><dd>Business Continuity Plan</dd></div>
+        <div><dt translate="no">DRP</dt><dd>Disaster Recovery Plan</dd></div>
+        <div><dt translate="no">IRP</dt><dd>Incident Response Plan</dd></div>
+        <div><dt translate="no">RTO</dt><dd>Recovery Time Objective</dd></div>
+        <div><dt translate="no">RPO</dt><dd>Recovery Point Objective</dd></div>
+        <div><dt translate="no">MTO</dt><dd>Maximum Tolerable Outage</dd></div>
+        <div><dt translate="no">MTD</dt><dd>Maximum Tolerable Downtime</dd></div>
+        <div><dt translate="no">SDO</dt><dd>Service Delivery Objective</dd></div>
+        <div><dt translate="no">AIW</dt><dd>Acceptable Interruption Window</dd></div>
+        <div><dt translate="no">ALE</dt><dd>Annualized Loss Expectancy</dd></div>
+        <div><dt translate="no">SLE</dt><dd>Single Loss Expectancy</dd></div>
+        <div><dt translate="no">ARO</dt><dd>Annualized Rate of Occurrence</dd></div>
+        <div><dt translate="no">ROI</dt><dd>Return on Investment</dd></div>
+        <div><dt translate="no">ROSI</dt><dd>Return on Security Investment</dd></div>
+        <div><dt translate="no">KPI</dt><dd>Key Performance Indicator</dd></div>
+        <div><dt translate="no">KRI</dt><dd>Key Risk Indicator</dd></div>
+        <div><dt translate="no">KGI</dt><dd>Key Goal Indicator</dd></div>
+        <div><dt translate="no">COBIT</dt><dd>Control Objectives for Information and Related Technologies, ISACA governance framework</dd></div>
+        <div><dt translate="no">ISMS</dt><dd>Information Security Management System</dd></div>
+        <div><dt translate="no">NIST CSF</dt><dd>NIST Cybersecurity Framework</dd></div>
+        <div><dt translate="no">RACI</dt><dd>Responsible, Accountable, Consulted, Informed</dd></div>
+        <div><dt translate="no">SLA</dt><dd>Service Level Agreement</dd></div>
+        <div><dt translate="no">SIEM</dt><dd>Security Information and Event Management</dd></div>
+        <div><dt translate="no">SOC</dt><dd>Security Operations Center</dd></div>
+        <div><dt translate="no">IDS</dt><dd>Intrusion Detection System</dd></div>
+        <div><dt translate="no">IPS</dt><dd>Intrusion Prevention System</dd></div>
+      </dl>
+      <p class="cert-acro-more"><a href="/isaca-cism/acronyms/">All 44 CISM acronyms</a></p>
+      <h2 id="key-terms"><span translate="no">CISM</span> Key Terms and Concepts</h2>
+      <dl class="seo-terms">
+        <div><dt>Information security governance</dt><dd>Leadership, structures, and processes that make security support business objectives</dd></div>
+        <div><dt>Business alignment</dt><dd>Linking security strategy and spending to the goals of the business</dd></div>
+        <div><dt>Security strategy</dt><dd>Long-term plan that moves security from its current state to a desired state</dd></div>
+        <div><dt>Steering committee</dt><dd>Group of senior stakeholders that guides and prioritizes security across the enterprise</dd></div>
+        <div><dt>Business case</dt><dd>Document that justifies a security investment by its costs, benefits, and risk reduction</dd></div>
+        <div><dt>Enterprise architecture</dt><dd>Structured view of business processes, data, applications, and technology that security must fit</dd></div>
+        <div><dt>Security culture</dt><dd>Shared values and behaviors that shape how people treat information and risk</dd></div>
+        <div><dt>Risk appetite</dt><dd>Amount of risk an organization is willing to accept in pursuit of its goals</dd></div>
+        <div><dt>Risk tolerance</dt><dd>Acceptable deviation from the risk appetite for a given objective</dd></div>
+        <div><dt>Risk capacity</dt><dd>Maximum loss an organization can absorb before its survival is threatened</dd></div>
+        <div><dt>Inherent risk</dt><dd>Risk level before any controls are applied</dd></div>
+        <div><dt>Residual risk</dt><dd>Risk that remains after controls are applied</dd></div>
+        <div><dt>Risk owner</dt><dd>Person accountable for managing a risk and approving its treatment</dd></div>
+        <div><dt>Control owner</dt><dd>Person responsible for operating and maintaining a control</dd></div>
+        <div><dt>Risk register</dt><dd>Record of identified risks, their ratings, owners, and treatment status</dd></div>
+        <div><dt>Risk mitigation</dt><dd>Treatment that applies controls to reduce likelihood or impact</dd></div>
+        <div><dt>Risk transfer</dt><dd>Treatment that shifts financial impact to another party, such as an insurer</dd></div>
+        <div><dt>Risk avoidance</dt><dd>Treatment that stops the activity that creates the risk</dd></div>
+        <div><dt>Risk acceptance</dt><dd>Informed decision by the risk owner to keep a risk within appetite</dd></div>
+        <div><dt>Gap analysis</dt><dd>Comparison of the current state of controls with a desired state or framework</dd></div>
+        <div><dt>Threat landscape</dt><dd>The changing set of threat actors, methods, and trends facing an organization</dd></div>
+        <div><dt>Control deficiency</dt><dd>A control that is missing, poorly designed, or not operating as intended</dd></div>
+        <div><dt>Compensating control</dt><dd>Alternative control that reduces risk when the primary control cannot be used</dd></div>
+        <div><dt>Defense in depth</dt><dd>Layered controls so one failure does not expose an asset</dd></div>
+        <div><dt>Asset classification</dt><dd>Assigning assets to sensitivity or criticality levels that set required protection</dd></div>
+        <div><dt>Data owner</dt><dd>Business manager who decides classification and access for a set of information</dd></div>
+        <div><dt>Data custodian</dt><dd>Role that stores and protects information on behalf of the owner</dd></div>
+        <div><dt>Policy</dt><dd>High-level statement of management intent and direction</dd></div>
+        <div><dt>Standard</dt><dd>Mandatory requirement that supports a policy with specific, measurable rules</dd></div>
+        <div><dt>Procedure</dt><dd>Step-by-step instructions for carrying out a task</dd></div>
+        <div><dt>Guideline</dt><dd>Recommended practice that is advisory rather than mandatory</dd></div>
+        <div><dt>Security metrics</dt><dd>Measures that show how well security meets its objectives, tailored to each audience</dd></div>
+        <div><dt>Security awareness program</dt><dd>Ongoing training and communication that shapes secure behavior</dd></div>
+        <div><dt>Third-party risk management</dt><dd>Assessing, contracting, and monitoring suppliers and other external parties</dd></div>
+        <div><dt>Right to audit</dt><dd>Contract clause that lets the customer review a provider&#39;s controls</dd></div>
+        <div><dt>Incident response plan</dt><dd>Documented process for preparing for, detecting, handling, and learning from incidents</dd></div>
+        <div><dt>Business impact analysis</dt><dd>Process that finds critical processes and the impact of their disruption over time</dd></div>
+        <div><dt>Business continuity plan</dt><dd>Plan to keep critical business processes running during a disruption</dd></div>
+        <div><dt>Disaster recovery plan</dt><dd>Plan to restore IT systems and data after a disruption</dd></div>
+        <div><dt>Hot site</dt><dd>Fully equipped recovery facility that can take over quickly</dd></div>
+        <div><dt>Warm site</dt><dd>Partly equipped recovery facility that needs some setup before use</dd></div>
+        <div><dt>Cold site</dt><dd>Facility with power and space but little or no equipment</dd></div>
+        <div><dt>Tabletop exercise</dt><dd>Discussion-based walkthrough of a scenario to test plans and roles</dd></div>
+        <div><dt>Incident severity</dt><dd>Rating based on business impact that sets response priority and escalation</dd></div>
+        <div><dt>Chain of custody</dt><dd>Record of who handled evidence and when, to keep it admissible</dd></div>
+        <div><dt>Containment</dt><dd>Actions that limit the spread and damage of an incident</dd></div>
+        <div><dt>Eradication</dt><dd>Removing the cause of an incident, such as malware or attacker access</dd></div>
+        <div><dt>Root cause analysis</dt><dd>Finding the underlying reason an incident happened so it does not recur</dd></div>
+        <div><dt>Lessons learned</dt><dd>Post-incident review that improves plans, controls, and training</dd></div>
+      </dl>
+      <h2>Study Resources</h2>
+      <ul>
+          <li><a href="https://trk.udemy.com/c/7254431/3193860/39854?u=https%3A%2F%2Fwww.udemy.com%2Fcourses%2Fsearch%2F%3Fq%3DCISM%2520CISM%2520(Certified%2520Information%2520Security%2520Manager)" rel="nofollow sponsored">CISM courses on Udemy</a></li>
+      </ul>
+      <h2>About This Practice Test</h2>
+      <p>QuizBuffet's CISM (Certified Information Security Manager) practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
+      <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
+      <p class="cert-trust">Questions are written against the published <span translate="no">CISM</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
+    </section>
+    <article class="cert-guide-content">
+      
+    <section class="cert-guide">
+      <header class="cert-guide-header">
+        <h2 class="cert-section-title">The CISM Guide</h2>
+        <p class="cert-guide-subtitle">Everything you need to know before sitting for CISM (Certified Information Security Manager)</p>
+      </header>
+
+      <h3 id="isaca-cism-why-it-matters">Why CISM matters in 2026</h3>
+      <p>CISM (Certified Information Security Manager) is one of the most recognized credentials issued by ISACA, and 2026 hiring data continues to show CISM on job postings as either required or strongly preferred for the roles it targets. The certification validates that you can apply real working knowledge, not just recall facts, across 4 distinct exam domains, with the largest weight on Information Security Program. For candidates competing in the ISACA ecosystem, CISM is a clear signal to a hiring manager that you have invested in measurable, third-party-verified competence.</p>
+
+      <h3 id="isaca-cism-who-should-take">Who should take CISM</h3>
+      <p>CISM is most useful for professionals working in or moving toward the ISACA ecosystem. In short: Information security management certification. If you are early in your career, CISM is one of the fastest credentials to add to a résumé that recruiters actively screen for. If you are mid-career, it formalizes the skills you already use day-to-day and unlocks roles that gate on it. If you are switching tracks, it gives you a structured curriculum that tells you exactly what to study, in what order, weighted by what the real exam tests.</p>
+
+      <h3 id="isaca-cism-exam-structure">Exam structure and difficulty</h3>
+      <p>The CISM (Certified Information Security Manager) exam is organized into 4 domains, each weighted by the official ISACA exam guide. The heaviest weighting is Information Security Program at <strong>33% of the exam</strong>, so that is where you should spend the most preparation time. The lightest is Information Security Governance at 18%, meaning you can dedicate roughly proportional review time without over-investing. <br><br>Format details: 150 multiple-choice questions · 4 hours · Scaled score 200-800, pass at 450 · PSI test center or remote proctored. Following the domain weights is the single biggest leverage point candidates miss, because many over-study lower-weighted material that feels comfortable.</p>
+
+      <h3 id="isaca-cism-study-plan">How to prepare</h3>
+      <p>A practical four-step plan for CISM:</p>
+      <ol class="cert-guide-steps">
+        <li>Read the official ISACA exam guide for CISM and write down every sub-objective. This becomes your study checklist.</li>
+        <li>Use the domain practice quizzes on this page in weight order (heaviest first). Aim for 80% on each domain before moving on.</li>
+        <li>When you miss a question, read the explanation for every wrong answer, because that contrastive learning is where understanding compounds.</li>
+        <li>Once every domain is at 80%+, take the Mix Quiz repeatedly to simulate real exam conditions across all topics.</li>
+      </ol>
+
+      <h3 id="isaca-cism-career">Career outcomes and salary</h3>
+      <p>CISM opens doors to roles in the ISACA ecosystem where the certification appears as a hiring filter. Compensation varies by region and employer, but the credential consistently lifts the floor of what you can negotiate against.</p>
+
+      <h3 id="isaca-cism-pitfalls">Common pitfalls</h3>
+      <p>The three traps that kill CISM candidates: (1) over-memorizing acronyms instead of practicing the application of concepts in scenarios, when the exam is scenario-driven, not a vocab quiz. (2) Skipping the heaviest-weighted domain because it feels less interesting, which can fail the whole exam by neglecting Information Security Program. (3) Not timing practice sessions, when the exam has a real clock and pacing is its own skill. Build timing into your last two weeks of prep.</p>
+    </section>
+      
+      <section class="cert-faq">
+        <h2 class="cert-section-title"><span translate="no">CISM</span> questions, answered</h2>
+        <div class="cert-faq-item">
+          <h3>How many questions are on the CISM exam?</h3>
+          <p>The CISM exam has 150 multiple-choice questions, and you get 4 hours (240 minutes) to finish. Each question has four options and one best answer, and there is no penalty for a wrong answer, so answer every question.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What is the CISM passing score?</h3>
+          <p>ISACA reports scores on a scale from 200 to 800, and you need 450 or higher to pass. Your score is based on all the questions you answer correctly, not on any single domain.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How much does the CISM exam cost?</h3>
+          <p>The exam registration fee is US$575 for ISACA members and US$760 for nonmembers. After you pass, there is a US$50 application processing fee to become certified.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>What are the CISM domains?</h3>
+          <p>There are four: Information Security Governance, Information Security Risk Management, Information Security Program, and Incident Management. The program domain carries the most weight on the exam, followed by incident management.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Do you need experience to take the CISM exam?</h3>
+          <p>You can take the exam without it, but to become certified you need five or more years of information security management experience, with waivers available for up to two years. You have five years after passing to apply.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Can you take the CISM exam online?</h3>
+          <p>Yes. ISACA exams are given at PSI test centers or as remotely proctored exams. You have six months from registration to take the exam, and you can book as early as 48 hours after paying.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>How many times can you retake the CISM exam?</h3>
+          <p>You get four attempts in a rolling 12-month period. Wait 30 days after a first attempt, then 90 days after the second and third, and pay the full fee each time.</p>
+        </div>
+        <div class="cert-faq-item">
+          <h3>Is CISM harder than CISSP?</h3>
+          <p>They test different angles. CISM focuses on managing a security program: governance, risk, the program itself, and incidents, always from a business point of view. CISSP covers more technical ground across eight domains. Many candidates find the CISM managerial mindset the hardest part to learn.</p>
+        </div>
+      </section>
+      <section class="cert-related">
+        <h2>Related Practice Tests</h2>
+        <div class="cert-related-grid">
+          <a class="cert-related-card" href="/comptia-cysa-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA CySA+</div>
+            <div class="cert-related-code" translate="no">CS0-003</div>
+            <div class="cert-related-tag">Threat detection and incident response for security analysts</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-pentest-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA PenTest+</div>
+            <div class="cert-related-code" translate="no">PT0-003</div>
+            <div class="cert-related-tag">Penetration testing and vulnerability management for security professionals</div>
+          </a>
+          <a class="cert-related-card" href="/comptia-security-plus/">
+            <div class="cert-related-vendor">CompTIA</div>
+            <div class="cert-related-name">CompTIA Security+</div>
+            <div class="cert-related-code" translate="no">SY0-701</div>
+            <div class="cert-related-tag">Core security skills for IT professionals defending enterprise environments</div>
+          </a>
+        </div>
+      </section>
+      <p class="cert-roadmaps">Roadmaps with this test: <a href="/roadmap/cybersecurity/">Cybersecurity</a></p>
+      
+      
+      
+      <p class="cert-acro-link"><a href="/isaca-cism/acronyms/">All 44 CISM acronyms</a></p>
+      
+      <p class="cert-byline cert-guide-byline">
+        <time datetime="2026-12-23">Published: December 23, 2026</time>
+        · By <span>QuizBuffet Editorial</span>
+      </p>
+    </article>
   </main>
   <div id="footer" role="contentinfo"></div>
   <script type="module" src="/js/app.js"></script>

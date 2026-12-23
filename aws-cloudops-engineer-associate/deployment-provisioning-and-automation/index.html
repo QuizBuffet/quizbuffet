@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/",
       "image": "https://quizbuffet.com/icons/og/aws-cloudops-engineer-associate-deployment-provisioning-and-automation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Deployment, Provisioning, and Automation"
@@ -218,7 +218,7 @@
           "name": "A CloudOps team wants every new EC2 instance to launch from the latest approved image without manual image lookup. Which approach helps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Publish the approved AMI ID to Systems Manager Parameter Store and reference it during launch."
+            "text": "Reference an approved AMI ID kept in Parameter Store."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A container image tag named latest caused an ECS service to deploy an unexpected version. What practice reduces this risk?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use immutable image tags or image digests in deployment definitions."
+            "text": "Pin immutable image tags or image digests."
           }
         }
       ]
@@ -271,88 +271,88 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Amazon EC2 Image Builder</li>
-            <li class="seo-sample-answer">B. AWS Backup</li>
-            <li class="seo-sample-answer">C. Amazon Route 53</li>
-            <li class="seo-sample-answer">D. AWS WAF</li>
+            <li class="seo-sample-answer">B. AWS Backup AMI copy plans</li>
+            <li class="seo-sample-answer">C. Amazon Route 53 Resolver</li>
+            <li class="seo-sample-answer">D. AWS WAF managed rule groups</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Amazon EC2 Image Builder, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">EC2 Image Builder automates AMI creation through recipes, components and test phases, so every image is built, patched and validated the same way.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/225">
         <summary>A CloudOps team wants every new EC2 instance to launch from the latest approved image without manual image lookup. Which approach helps?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Publish the approved AMI ID to Systems Manager Parameter Store and reference it during launch</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Reference an approved AMI ID kept in Parameter Store</li>
             <li class="seo-sample-answer">B. Use a Route 53 hosted zone for AMI IDs</li>
             <li class="seo-sample-answer">C. Use AWS Cost Explorer tags only</li>
-            <li class="seo-sample-answer">D. Use GuardDuty findings as launch parameters</li>
+            <li class="seo-sample-answer">D. Use GuardDuty findings as launch template parameters</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Publish the approved AMI ID to Systems Manager Parameter Store and reference it during launch, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Storing the approved AMI ID in a Parameter Store parameter lets launch templates and CloudFormation resolve the latest approved image at launch time.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/222">
         <summary>A team needs to store and scan container images before ECS deployments. Which AWS service is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. Amazon Elastic Container Registry</li>
             <li class="seo-sample-answer">A. Amazon EFS</li>
-            <li class="seo-sample-answer">C. AWS CloudTrail Lake</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Amazon Elastic Container Registry</li>
+            <li class="seo-sample-answer">C. AWS CloudTrail Lake event data stores</li>
             <li class="seo-sample-answer">D. Amazon SES</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Amazon Elastic Container Registry, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Amazon ECR is the managed container registry for ECS, and it can scan images for vulnerabilities on push or continuously with Amazon Inspector.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/226">
         <summary>A container image tag named latest caused an ECS service to deploy an unexpected version. What practice reduces this risk?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. Use immutable image tags or image digests in deployment definitions</li>
             <li class="seo-sample-answer">A. Disable CloudWatch metrics</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Pin immutable image tags or image digests</li>
             <li class="seo-sample-answer">C. Enable S3 Transfer Acceleration</li>
-            <li class="seo-sample-answer">D. Create a VPC peering connection</li>
+            <li class="seo-sample-answer">D. Create a VPC peering connection to the registry account</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Use immutable image tags or image digests in deployment definitions, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">A mutable tag such as latest can point to a different image at any time; immutable tags or a pinned image digest guarantee the exact version deployed.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/230">
         <summary>A container deployment fails because the task execution role cannot pull an image from a private ECR repository. What should be fixed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. Grant the required ECR pull permissions to the task execution role</li>
             <li class="seo-sample-answer">A. Change the ALB idle timeout</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Grant the required ECR pull permissions to the task execution role</li>
             <li class="seo-sample-answer">C. Enable S3 bucket versioning</li>
-            <li class="seo-sample-answer">D. Create a Route 53 health check</li>
+            <li class="seo-sample-answer">D. Create a Route 53 health check for the ECR registry endpoint</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Grant the required ECR pull permissions to the task execution role, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">The ECS task execution role is what the agent uses to pull from private ECR, so it needs ecr:GetAuthorizationToken and the image pull permissions.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/223">
         <summary>An AMI pipeline should fail if compliance checks do not pass after installing updates. What should the engineer add?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. A validation or test phase in the EC2 Image Builder pipeline</li>
             <li class="seo-sample-answer">A. A CloudFront cache behavior</li>
             <li class="seo-sample-answer">B. A Route 53 weighted record</li>
-            <li class="seo-sample-answer">D. An S3 Lifecycle expiration rule</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A test phase in the EC2 Image Builder pipeline</li>
+            <li class="seo-sample-answer">D. An S3 Lifecycle expiration rule on the image bucket</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by A validation or test phase in the EC2 Image Builder pipeline, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Image Builder pipelines run test components after the build phase; a failed test stops the pipeline, so a non-compliant AMI is never distributed.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/227">
         <summary>An EC2 Image Builder recipe installs a package from the internet, but private build instances have no egress path. What should be corrected?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. Provide controlled network access or internal package repositories for the build environment</li>
             <li class="seo-sample-answer">A. Change the CloudFormation stack name</li>
             <li class="seo-sample-answer">B. Enable DynamoDB point-in-time recovery</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Give the build environment controlled egress or an internal package repository</li>
             <li class="seo-sample-answer">D. Create an ACM certificate</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Provide controlled network access or internal package repositories for the build environment, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">The build instance must reach the package source, so give it a controlled egress path (NAT gateway or proxy) or host the package in an internal repository.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/224">
         <summary>A container image must be promoted from development to production only after vulnerability scanning passes. Which workflow fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. Use ECR image scanning results as a promotion gate in the deployment process</li>
             <li class="seo-sample-answer">A. Copy the image to an EBS snapshot</li>
             <li class="seo-sample-answer">B. Create an IAM password policy</li>
-            <li class="seo-sample-answer">C. Increase the Auto Scaling maximum capacity</li>
+            <li class="seo-sample-answer">C. Increase the Auto Scaling maximum capacity of the cluster</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Gate promotion on ECR image scanning results</li>
         </ul>
-        <p class="seo-sample-explain">AMI and container image management is best addressed by Use ECR image scanning results as a promotion gate in the deployment process, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Gating promotion on ECR scan findings means only images without blocking vulnerabilities move from the development repository or tag to production.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/aws-cloudops-engineer-associate/">&larr; Back to <span translate="no">SOA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-solutions-architect-professional/design-for-new-solutions/",
       "image": "https://quizbuffet.com/icons/og/aws-solutions-architect-professional-design-for-new-solutions.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Design for New Solutions"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A gaming studio is launching a latency-sensitive multiplayer backend. The proposed design creates risk around Infrastructure as code. Which change should be made before production approval?",
+          "name": "A gaming studio (current focus: infrastructure as code) is launching a latency-sensitive multiplayer backend. The proposed design creates risk around this focus area. Which change should be made before production approval?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use AWS CodePipeline with staged deployments, automated tests, approvals, and rollback paths such as blue/green or canary release patterns."
+            "text": "Use CodePipeline with staged deployments, tests, approvals, and rollback."
           }
         },
         {
           "@type": "Question",
-          "name": "A healthcare analytics provider is designing a new multi-Region service for regulated data. A design review identifies CI/CD deployment strategy as the unresolved architectural decision. Which option is the best recommendation?",
+          "name": "A healthcare analytics provider (current focus: CI/CD deployment strategy) is designing a new multi-Region service for regulated data. A design review identifies this focus area as the unresolved architectural decision. Which option is the best recommendation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Delegate specialized deployment complexity to AWS services such as AWS Proton, AWS Service Catalog, or managed container services when platform teams need standardized self-service."
+            "text": "Delegate complex deployment patterns to Proton or managed container services."
           }
         },
         {
           "@type": "Question",
-          "name": "A logistics company is deploying a new event-driven shipment tracking solution. The fraud detection workload has requirements that make Infrastructure as code the main design decision. What should the solutions architect recommend?",
+          "name": "A logistics company (current focus: infrastructure as code) is deploying a new event-driven shipment tracking solution. The fraud detection workload has requirements that make this focus area the main design decision. What should the solutions architect recommend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Adopt managed services such as AWS Lambda, Amazon RDS, AWS Fargate, or AWS Elastic Beanstalk when they reduce undifferentiated provisioning and patching work."
+            "text": "Adopt managed services like Lambda, RDS, or Fargate to cut provisioning work."
           }
         },
         {
           "@type": "Question",
-          "name": "A retail enterprise is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing CI/CD deployment strategy. Which design choice is most appropriate?",
+          "name": "A retail enterprise (current focus: CI/CD deployment strategy) is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing this focus area. Which design choice is most appropriate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use AWS CodePipeline with staged deployments, automated tests, approvals, and rollback paths such as blue/green or canary release patterns."
+            "text": "Build a managed pipeline that runs tests and supports canary rollback."
           }
         }
       ]
@@ -266,10 +266,10 @@
       <p>This domain is part of the <a href="/aws-solutions-architect-professional/">AWS Certified Solutions Architect Professional practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/157">
-        <summary>A gaming studio is launching a latency-sensitive multiplayer backend. The proposed design creates risk around Infrastructure as code. Which change should be made before production approval?</summary>
+        <summary>A gaming studio (current focus: infrastructure as code) is launching a latency-sensitive multiplayer backend. The proposed design creates risk around this focus area. Which change should be made before production approval?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Use AWS CodePipeline with staged deployments, automated tests, approvals, and rollback paths such as blue/green or canary release patterns</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Use CodePipeline with staged deployments, tests, approvals, and rollback</li>
             <li class="seo-sample-answer">B. Use placement groups in cluster mode for workloads spread across multiple AZs</li>
             <li class="seo-sample-answer">C. Use AWS Auto Scaling without health checks so unhealthy instances stay in service</li>
             <li class="seo-sample-answer">D. Use AWS Lambda with no concurrency limits as a DDoS mitigation strategy</li>
@@ -277,10 +277,10 @@
         <p class="seo-sample-explain">A managed CI/CD pipeline supports controlled promotion and recovery when a release fails.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/161">
-        <summary>A healthcare analytics provider is designing a new multi-Region service for regulated data. A design review identifies CI/CD deployment strategy as the unresolved architectural decision. Which option is the best recommendation?</summary>
+        <summary>A healthcare analytics provider (current focus: CI/CD deployment strategy) is designing a new multi-Region service for regulated data. A design review identifies this focus area as the unresolved architectural decision. Which option is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Delegate specialized deployment complexity to AWS services such as AWS Proton, AWS Service Catalog, or managed container services when platform teams need standardized self-service</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Delegate complex deployment patterns to Proton or managed container services</li>
             <li class="seo-sample-answer">B. Use IAM password policy to enforce VPC routing decisions</li>
             <li class="seo-sample-answer">C. Use IAM session policies to expand a role beyond its attached permissions</li>
             <li class="seo-sample-answer">D. Connect on-premises with only a single Site-to-Site VPN tunnel for production</li>
@@ -288,68 +288,68 @@
         <p class="seo-sample-explain">Delegated AWS platform services make advanced deployment patterns available without every team building the same tooling.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/158">
-        <summary>A logistics company is deploying a new event-driven shipment tracking solution. The fraud detection workload has requirements that make Infrastructure as code the main design decision. What should the solutions architect recommend?</summary>
+        <summary>A logistics company (current focus: infrastructure as code) is deploying a new event-driven shipment tracking solution. The fraud detection workload has requirements that make this focus area the main design decision. What should the solutions architect recommend?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use AWS Backup without vault lock to satisfy ransomware-resistant retention</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Adopt managed services such as AWS Lambda, Amazon RDS, AWS Fargate, or AWS Elastic Beanstalk when they reduce undifferentiated provisioning and patching work</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Adopt managed services like Lambda, RDS, or Fargate to cut provisioning work</li>
             <li class="seo-sample-answer">C. Use AWS Budgets without alert subscribers to track spend</li>
             <li class="seo-sample-answer">D. Allow public S3 ACLs for any bucket that serves static content</li>
         </ul>
         <p class="seo-sample-explain">Managed services can reduce operational burden while preserving the deployment goals.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/162">
-        <summary>A retail enterprise is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing CI/CD deployment strategy. Which design choice is most appropriate?</summary>
+        <summary>A retail enterprise (current focus: CI/CD deployment strategy) is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing this focus area. Which design choice is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use a public VIF on Direct Connect to reach private VPC subnets</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use AWS CodePipeline with staged deployments, automated tests, approvals, and rollback paths such as blue/green or canary release patterns</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Build a managed pipeline that runs tests and supports canary rollback</li>
             <li class="seo-sample-answer">C. Skip permission boundaries when delegating IAM administration to development teams</li>
             <li class="seo-sample-answer">D. Use Reserved Instances purchased for one Region to cover usage in a different Region</li>
         </ul>
         <p class="seo-sample-explain">A managed CI/CD pipeline supports controlled promotion and recovery when a release fails.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/166">
-        <summary>A gaming studio is launching a latency-sensitive multiplayer backend. The architecture team must choose a new-solution pattern for change management processes. Which recommendation best fits a professional-level design?</summary>
+        <summary>A gaming studio (current focus: change management processes) is launching a latency-sensitive multiplayer backend. The architecture team must choose a new-solution pattern for this focus area. Which recommendation best fits a professional-level design?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use On-Demand for stable 24/7 production while sitting on unused 1-year RIs</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Delegate specialized deployment complexity to AWS services such as AWS Proton, AWS Service Catalog, or managed container services when platform teams need standardized self-service</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Use AWS Proton so platform teams provide standard deployment pipelines</li>
             <li class="seo-sample-answer">C. Use AWS Health Dashboard as a real-time intrusion detection engine</li>
             <li class="seo-sample-answer">D. Use AWS Organizations as a routing protocol between VPCs</li>
         </ul>
         <p class="seo-sample-explain">Delegated AWS platform services make advanced deployment patterns available without every team building the same tooling.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/159">
-        <summary>A healthcare analytics provider is designing a new multi-Region service for regulated data. A design review identifies Infrastructure as code as the unresolved architectural decision. Which option is the best recommendation?</summary>
+        <summary>A healthcare analytics provider (current focus: infrastructure as code) is designing a new multi-Region service for regulated data. A design review identifies this focus area as the unresolved architectural decision. Which option is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use a NAT gateway as a stateful inspection firewall for east-west traffic</li>
             <li class="seo-sample-answer">B. Disable AWS Shield Standard for cost savings</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Delegate specialized deployment complexity to AWS services such as AWS Proton, AWS Service Catalog, or managed container services when platform teams need standardized self-service</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Offer standardized self-service through AWS Proton or Service Catalog</li>
             <li class="seo-sample-answer">D. Use AWS Backup vault lock in governance mode to enforce regulatory immutability</li>
         </ul>
         <p class="seo-sample-explain">Delegated AWS platform services make advanced deployment patterns available without every team building the same tooling.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/163">
-        <summary>A manufacturing company is modernizing a new plant operations platform. The architecture team must choose a new-solution pattern for CI/CD deployment strategy. Which recommendation best fits a professional-level design?</summary>
+        <summary>A manufacturing company (current focus: CI/CD deployment strategy) is modernizing a new plant operations platform. The architecture team must choose a new-solution pattern for this focus area. Which recommendation best fits a professional-level design?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use Amazon Route 53 Resolver DNS Firewall to authenticate API Gateway requests</li>
             <li class="seo-sample-answer">B. Use a single public subnet for all tiers and accounts</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Adopt managed services such as AWS Lambda, Amazon RDS, AWS Fargate, or AWS Elastic Beanstalk when they reduce undifferentiated provisioning and patching work</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Use managed compute and databases to avoid patching servers yourself</li>
             <li class="seo-sample-answer">D. Use CloudWatch dashboards as the disaster recovery runbook</li>
         </ul>
         <p class="seo-sample-explain">Managed services can reduce operational burden while preserving the deployment goals.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/160">
-        <summary>A retail enterprise is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing Infrastructure as code. Which design choice is most appropriate?</summary>
+        <summary>A retail enterprise (current focus: infrastructure as code) is creating a new ordering system that must handle seasonal spikes. The launch must satisfy business, operational, and governance goals while addressing this focus area. Which design choice is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use manual console clicks for production deployments to retain hands-on control</li>
             <li class="seo-sample-answer">B. Skip patching for instances behind a private subnet because they have no internet access</li>
             <li class="seo-sample-answer">C. Use Amazon CloudWatch metrics alone without alarms to drive operational response</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Use AWS CodePipeline with staged deployments, automated tests, approvals, and rollback paths such as blue/green or canary release patterns</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Promote releases through CodePipeline stages with automated tests and approvals</li>
         </ul>
         <p class="seo-sample-explain">A managed CI/CD pipeline supports controlled promotion and recovery when a release fails.</p>
       </details>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-solutions-architect-professional/">&larr; Back to <span translate="no">SAP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SAP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

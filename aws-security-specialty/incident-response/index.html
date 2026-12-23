@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-security-specialty/incident-response/",
       "image": "https://quizbuffet.com/icons/og/aws-security-specialty-incident-response.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Incident Response"
@@ -210,7 +210,7 @@
           "name": "A GuardDuty finding indicates possible EC2 credential exfiltration. The security team wants a repeatable plan that analysts can execute consistently. What should the runbook define first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Triage steps, severity criteria, affected-resource identification, containment actions, and evidence preservation."
+            "text": "Triage steps, severity criteria, affected resources, containment actions, and evidence preservation."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A runbook for AI application abuse must address prompt injection and unsafe output attempts. What should it include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Detection inputs, guardrail outcomes, abuse-scoping steps, model access review, and safe evidence handling."
+            "text": "Detection inputs, guardrail outcomes, abuse scoping, model access review, and safe evidence handling."
           }
         }
       ]
@@ -271,8 +271,8 @@
         <summary>A GuardDuty finding indicates possible EC2 credential exfiltration. The security team wants a repeatable plan that analysts can execute consistently. What should the runbook define first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Triage steps, severity criteria, affected-resource identification, containment actions, and evidence preservation</li>
-            <li class="seo-sample-answer">B. Immediate termination of every EC2 instance in the account</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Triage steps, severity criteria, affected resources, containment actions, and evidence preservation</li>
+            <li class="seo-sample-answer">B. Immediate termination of every EC2 instance in the account, followed by redeployment from the latest AMIs</li>
             <li class="seo-sample-answer">C. Only a link to the GuardDuty console with no response steps</li>
             <li class="seo-sample-answer">D. A request to disable CloudTrail during investigation</li>
         </ul>
@@ -285,7 +285,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. How findings create OpsItems, required context fields, assignment, escalation, and linked automation documents</li>
             <li class="seo-sample-answer">B. Use OpsCenter only as a generic bookmark folder</li>
             <li class="seo-sample-answer">C. Place production credentials in OpsItem descriptions</li>
-            <li class="seo-sample-answer">D. Create OpsItems manually only after all remediation is complete</li>
+            <li class="seo-sample-answer">D. Create OpsItems manually only after all remediation is complete, so the record reflects the final state</li>
         </ul>
         <p class="seo-sample-explain">OpsCenter is most effective when incident intake, ownership, context, and automation links are defined before incidents occur.</p>
       </details>
@@ -293,7 +293,7 @@
         <summary>A company has separate playbooks for public S3 bucket exposure, compromised IAM credentials, and suspicious container runtime activity. What should be standardized across all playbooks?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The same containment command for every incident type</li>
+            <li class="seo-sample-answer">A. The same containment command for every incident type, so analysts do not need to learn several procedures</li>
             <li class="seo-sample-answer seo-sample-correct">B. Roles, severity model, communication path, evidence handling, escalation triggers, and closure criteria</li>
             <li class="seo-sample-answer">C. A requirement to wait for business hours before any response</li>
             <li class="seo-sample-answer">D. A policy to delete raw evidence after summary writing</li>
@@ -304,8 +304,8 @@
         <summary>A runbook for AI application abuse must address prompt injection and unsafe output attempts. What should it include?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Store every user prompt publicly for community analysis</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Detection inputs, guardrail outcomes, abuse-scoping steps, model access review, and safe evidence handling</li>
+            <li class="seo-sample-answer">A. Store every user prompt in a public repository so the community can help analyze the attack patterns</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Detection inputs, guardrail outcomes, abuse scoping, model access review, and safe evidence handling</li>
             <li class="seo-sample-answer">C. Treat all model refusals as successful attacks</li>
             <li class="seo-sample-answer">D. Disable all application authentication to reproduce abuse</li>
         </ul>
@@ -318,7 +318,7 @@
             <li class="seo-sample-answer">A. A blank template that responders fill in after closure</li>
             <li class="seo-sample-answer seo-sample-correct">B. Current state summary, completed actions, open hypotheses, evidence locations, and next decisions</li>
             <li class="seo-sample-answer">C. Only a list of AWS service names with no actions</li>
-            <li class="seo-sample-answer">D. A requirement that the original responder stay online indefinitely</li>
+            <li class="seo-sample-answer">D. A requirement that the original responder stays online until the incident is closed, however long it takes</li>
         </ul>
         <p class="seo-sample-explain">Shift handoff needs operational context that prevents repeated work and preserves decision continuity.</p>
       </details>
@@ -327,7 +327,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Delete the IAM user and all CloudTrail records immediately</li>
-            <li class="seo-sample-answer">B. Rotate unrelated KMS keys before confirming the principal&#39;s actions</li>
+            <li class="seo-sample-answer">B. Rotate unrelated KMS keys and database passwords before confirming which API calls the principal made</li>
             <li class="seo-sample-answer seo-sample-correct">C. Deactivate the access key, preserve CloudTrail activity, and investigate recent API calls by the principal</li>
             <li class="seo-sample-answer">D. Open administrator access to all responders by default</li>
         </ul>
@@ -338,7 +338,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Runbooks edited only in an untracked chat thread</li>
-            <li class="seo-sample-answer">B. A plan that depends entirely on one engineer&#39;s memory</li>
+            <li class="seo-sample-answer">B. A plan that depends entirely on one senior engineer&#39;s memory of how past incidents were handled</li>
             <li class="seo-sample-answer seo-sample-correct">C. Version-controlled runbooks with approvals, test history, and mapped evidence requirements</li>
             <li class="seo-sample-answer">D. A single emergency role with no logging requirement</li>
         </ul>
@@ -349,7 +349,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable S3 Versioning after the first suspicious delete</li>
-            <li class="seo-sample-answer">B. Make the bucket public so external analysts can inspect it quickly</li>
+            <li class="seo-sample-answer">B. Make the bucket public for a short time so that the external forensic analysts can inspect it quickly</li>
             <li class="seo-sample-answer">C. Delete lifecycle and access logs to reduce storage charges</li>
             <li class="seo-sample-answer seo-sample-correct">D. Steps to isolate write paths, preserve object versions, review access logs, and validate clean recovery points</li>
         </ul>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-security-specialty/">&larr; Back to <span translate="no">SCS-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

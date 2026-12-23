@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-solutions-architect-associate/design-secure-architectures/",
       "image": "https://quizbuffet.com/icons/og/aws-solutions-architect-associate-design-secure-architectures.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Design Secure Architectures"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches Secure access to AWS resources in AWS Solutions Architect Associate Domain 1.0 Design Secure Architectures?",
+          "name": "What does designing secure access to AWS resources mean?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.. Secure access to AWS resources means designing identity, authorization, and account controls that allow…"
+            "text": "Granting identities only the access they need, with strong authentication and account controls."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines IAM users?",
+          "name": "What is an IAM user?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.. IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs. This is the correct…"
+            "text": "A long-term identity in one account with its own credentials."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must design secure access to AWS resources using Secure access to AWS resources. Which answer best describes the design concept?",
+          "name": "A startup runs everything in one AWS account with shared admin users. Which change most improves its access security?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Secure access to AWS resources is the best fit when the secure AWS architecture requires this design behavior: Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and…"
+            "text": "Give each person their own identity with least-privilege roles and MFA."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must design secure access to AWS resources using IAM users. Which answer best describes the design concept?",
+          "name": "An application on EC2 needs to read from S3. Why is an IAM user with access keys the wrong choice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM users is the best fit when the secure AWS architecture requires this design behavior: IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.. IAM users are long-term identities in an AWS account that…"
+            "text": "Stored keys can leak; an instance role supplies temporary ones."
           }
         }
       ]
@@ -266,92 +266,92 @@
       <p>This domain is part of the <a href="/aws-solutions-architect-associate/">AWS Certified Solutions Architect Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/1">
-        <summary>Which description best matches Secure access to AWS resources in AWS Solutions Architect Associate Domain 1.0 Design Secure Architectures?</summary>
+        <summary>What does designing secure access to AWS resources mean?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.</li>
-            <li class="seo-sample-answer">B. IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.</li>
-            <li class="seo-sample-answer">C. IAM groups collect IAM users so permissions can be assigned consistently to multiple users.</li>
-            <li class="seo-sample-answer">D. IAM roles provide temporary credentials and permissions that can be assumed by AWS services, users, or accounts.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Granting identities only the access they need, with strong authentication and account controls</li>
+            <li class="seo-sample-answer">B. Giving every developer administrator access so that no task is ever blocked by a permission error</li>
+            <li class="seo-sample-answer">C. Sharing the root user&#39;s password with the operations team so that urgent changes can be made</li>
+            <li class="seo-sample-answer">D. Opening every security group to 0.0.0.0/0 so that services can reach each other without trouble</li>
         </ul>
-        <p class="seo-sample-explain">Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure. This is the correct answer.</p>
+        <p class="seo-sample-explain">Secure access combines identity, authorization, and account boundaries so required work happens with minimal exposure.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/5">
-        <summary>Which option correctly defines IAM users?</summary>
+        <summary>What is an IAM user?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Role switching lets a user or identity assume another IAM role to receive temporary permissions for a task.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.</li>
-            <li class="seo-sample-answer">C. Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.</li>
-            <li class="seo-sample-answer">D. Cross-account access allows identities in one AWS account to access resources in another account through roles or resource policies.</li>
+            <li class="seo-sample-answer">A. A temporary identity that AWS creates for each API call and deletes after a few seconds</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A long-term identity in one account with its own credentials</li>
+            <li class="seo-sample-answer">C. A collection of other users that shares one set of permissions with everyone in it</li>
+            <li class="seo-sample-answer">D. An identity that lives in an outside directory and signs in through SAML</li>
         </ul>
-        <p class="seo-sample-explain">IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs. This is the correct answer.</p>
+        <p class="seo-sample-explain">IAM users represent a person or app with long-term credentials.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/2">
-        <summary>A solutions architect must design secure access to AWS resources using Secure access to AWS resources. Which answer best describes the design concept?</summary>
+        <summary>A startup runs everything in one AWS account with shared admin users. Which change most improves its access security?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Service control policies is the best fit when the secure AWS architecture requires this design behavior: Service control policies set maximum permission boundaries across accounts in AWS Organizations.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Secure access to AWS resources is the best fit when the secure AWS architecture requires this design behavior: Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.</li>
-            <li class="seo-sample-answer">C. Resource policies is the best fit when the secure AWS architecture requires this design behavior: Resource policies are attached to resources and define which principals can access those resources and under what conditions.</li>
-            <li class="seo-sample-answer">D. Federated access is the best fit when the secure AWS architecture requires this design behavior: Federated access allows users from an external identity provider or directory to access AWS using temporary credentials or roles.</li>
+            <li class="seo-sample-answer">A. Create one shared IAM user for the whole team and rotate its password every year</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Give each person their own identity with least-privilege roles and MFA</li>
+            <li class="seo-sample-answer">C. Store the admin access keys in the code repository so that the team can find them easily</li>
+            <li class="seo-sample-answer">D. Turn off CloudTrail to reduce noise from the many admin actions in the account</li>
         </ul>
-        <p class="seo-sample-explain">Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure. This matches the secure architecture scenario without confusing identity access, network protection, application security, threat detection, encryption, backup, or data governance. This is the correct answer.</p>
+        <p class="seo-sample-explain">Individual identities and scoped roles allow auditing and limit damage from one compromise.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/6">
-        <summary>A solutions architect must design secure access to AWS resources using IAM users. Which answer best describes the design concept?</summary>
+        <summary>An application on EC2 needs to read from S3. Why is an IAM user with access keys the wrong choice?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Private subnets is the best fit when the secure AWS architecture requires this design behavior: Private subnets contain resources that should not be directly reachable from the internet.</li>
-            <li class="seo-sample-answer">B. Security groups is the best fit when the secure AWS architecture requires this design behavior: Security groups are stateful virtual firewalls that control inbound and outbound traffic for supported AWS resources.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. IAM users is the best fit when the secure AWS architecture requires this design behavior: IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.</li>
-            <li class="seo-sample-answer">D. Network ACLs is the best fit when the secure AWS architecture requires this design behavior: Network ACLs are stateless subnet-level traffic filters that evaluate inbound and outbound traffic separately.</li>
+            <li class="seo-sample-answer">A. IAM users cannot be granted any permissions for Amazon S3 buckets or objects</li>
+            <li class="seo-sample-answer">B. EC2 instances cannot make API calls to S3 without a NAT gateway and an IAM user</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Stored keys can leak; an instance role supplies temporary ones</li>
+            <li class="seo-sample-answer">D. Access keys expire every 15 minutes, so the application would fail constantly</li>
         </ul>
-        <p class="seo-sample-explain">IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs. This matches the secure architecture scenario without confusing identity access, network protection, application security, threat detection, encryption, backup, or data governance. This is the correct answer.</p>
+        <p class="seo-sample-explain">Roles deliver rotating credentials through instance metadata with no stored secrets.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/10">
-        <summary>A solutions architect must design secure access to AWS resources using IAM groups. Which answer best describes the design concept?</summary>
+        <summary>A team of 30 analysts needs the same read-only data permissions. What is the easiest way to manage this with IAM users?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. VPN connectivity is the best fit when the secure AWS architecture requires this design behavior: VPN connectivity secures network traffic between AWS and another network over encrypted tunnels.</li>
-            <li class="seo-sample-answer">B. AWS Direct Connect security is the best fit when the secure AWS architecture requires this design behavior: AWS Direct Connect security uses private dedicated connectivity and often additional encryption designs when needed for sensitive hybrid traffic.</li>
-            <li class="seo-sample-answer">C. AWS Secrets Manager is the best fit when the secure AWS architecture requires this design behavior: AWS Secrets Manager stores, rotates, and manages secrets such as database credentials, API keys, and passwords.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. IAM groups is the best fit when the secure AWS architecture requires this design behavior: IAM groups collect IAM users so permissions can be assigned consistently to multiple users.</li>
+            <li class="seo-sample-answer">A. Attach the same inline policy separately to each of the 30 analysts&#39; users</li>
+            <li class="seo-sample-answer">B. Create one shared analyst login for the whole team to use together</li>
+            <li class="seo-sample-answer">C. Attach the policy to the S3 bucket and list each user&#39;s password in it</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Put the analysts in a group and attach the policy to the group</li>
         </ul>
-        <p class="seo-sample-explain">IAM groups collect IAM users so permissions can be assigned consistently to multiple users. This matches the secure architecture scenario without confusing identity access, network protection, application security, threat detection, encryption, backup, or data governance. This is the correct answer.</p>
+        <p class="seo-sample-explain">New analysts get access by joining the group, and changes apply to everyone.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/3">
-        <summary>A secure architecture decision must separate identity, workload, and data controls. Which scenario best matches Secure access to AWS resources?</summary>
+        <summary>Which practice is a core part of securing access across many AWS accounts?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to Route tables when the security requirement depends on this architectural distinction: Route tables determine where subnet or gateway traffic is directed within a VPC architecture.</li>
-            <li class="seo-sample-answer">B. A design points to VPC endpoints when the security requirement depends on this architectural distinction: VPC endpoints provide private connectivity from a VPC to supported AWS services without requiring public internet routing.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A design points to Secure access to AWS resources when the security requirement depends on this architectural distinction: Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.</li>
-            <li class="seo-sample-answer">D. A design points to AWS PrivateLink when the security requirement depends on this architectural distinction: AWS PrivateLink provides private connectivity to supported services through private IP addresses in a VPC.</li>
+            <li class="seo-sample-answer">A. Separate IAM users in each account with the same password for every person</li>
+            <li class="seo-sample-answer">B. One account per developer with full administrator rights and no central policies</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Federated central identity plus organization-wide guardrails</li>
+            <li class="seo-sample-answer">D. Disabling MFA for users who sign in from the office network</li>
         </ul>
-        <p class="seo-sample-explain">Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure. This distinction matters because choosing a nearby concept would lead to the wrong access model, network boundary, credential design, encryption control, or data protection strategy. This is the correct answer.</p>
+        <p class="seo-sample-explain">Centralized sign-in and organization-wide controls keep access consistent across accounts.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/7">
-        <summary>A company needs secure access across users, services, or accounts without over-permissioning identities. Which scenario best matches IAM users?</summary>
+        <summary>A company still uses IAM users for its engineers. Which practice best reduces risk from their credentials?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to Amazon Cognito when the security requirement depends on this architectural distinction: Amazon Cognito provides user sign-up, sign-in, and access control for web and mobile applications.</li>
-            <li class="seo-sample-answer">B. A design points to AWS WAF when the security requirement depends on this architectural distinction: AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules.</li>
-            <li class="seo-sample-answer">C. A design points to AWS Shield when the security requirement depends on this architectural distinction: AWS Shield provides managed protection against distributed denial-of-service attacks.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A design points to IAM users when the security requirement depends on this architectural distinction: IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs.</li>
+            <li class="seo-sample-answer">A. Give every IAM user the AdministratorAccess policy so that no one needs to share accounts</li>
+            <li class="seo-sample-answer">B. Embed each user&#39;s access keys in a shared script so that the keys are easy to rotate</li>
+            <li class="seo-sample-answer">C. Create a second IAM user for each engineer as a backup login</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Require MFA and remove unused access keys and passwords</li>
         </ul>
-        <p class="seo-sample-explain">IAM users are long-term identities in an AWS account that can be assigned credentials and permissions for specific access needs. This distinction matters because choosing a nearby concept would lead to the wrong access model, network boundary, credential design, encryption control, or data protection strategy. This is the correct answer.</p>
+        <p class="seo-sample-explain">MFA blocks password-only attacks, and removing unused credentials shrinks the attack surface.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/4">
-        <summary>A regulated workload must use the right data security control for encryption, keys, certificates, backup, replication, or lifecycle requirements. Which answer applies Secure access to AWS resources most accurately?</summary>
+        <summary>An auditor asks how the company limits damage if one engineer&#39;s credentials are stolen. Which design best answers this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Macie is the correct architecture choice when the secure access, workload protection, or data security decision depends on this exact meaning: Amazon Macie discovers and helps protect sensitive data such as personally identifiable information in Amazon S3.</li>
-            <li class="seo-sample-answer">B. Security segmentation is the correct architecture choice when the secure access, workload protection, or data security decision depends on this exact meaning: Security segmentation separates workloads or tiers by subnet, route, security group, network ACL, account, or service boundary to reduce blast radius.</li>
-            <li class="seo-sample-answer">C. Data security controls is the correct architecture choice when the secure access, workload protection, or data security decision depends on this exact meaning: Data security controls protect data access, classification, encryption, retention, backup, replication, and recovery according to business and compliance requirements.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Secure access to AWS resources is the correct architecture choice when the secure access, workload protection, or data security decision depends on this exact meaning: Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure.</li>
+            <li class="seo-sample-answer">A. Long-lived access keys for every engineer, rotated once a year by the security team</li>
+            <li class="seo-sample-answer">B. A single administrator role that every engineer assumes for all daily work</li>
+            <li class="seo-sample-answer">C. An IP allow list on the AWS console with no other controls on any account</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Short-lived, task-scoped role credentials with MFA on sensitive roles</li>
         </ul>
-        <p class="seo-sample-explain">Secure access to AWS resources means designing identity, authorization, and account controls that allow required access while reducing unnecessary permissions and exposure. This applies the concept at the point where a solutions architect must choose the secure design that meets business requirements while reducing risk and unnecessary access. This is the correct answer.</p>
+        <p class="seo-sample-explain">Temporary, narrow permissions limit what a stolen credential can do and for how long.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-solutions-architect-associate/">&larr; Back to <span translate="no">SAA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SAA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

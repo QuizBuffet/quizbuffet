@@ -156,7 +156,7 @@
       "description": "AWS Certified CloudOps Engineer Associate (SOA-C03) validates the ability to deploy, manage, and operate workloads on AWS. It covers monitoring and logging, performance optimization, reliability and business continuity, deployment and automation, security and compliance, and networking and content delivery, including hands-on use of CloudWatch, CloudFormation, Systems Manager, IAM, VPC, and the AWS CLI.",
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified CloudOps Engineer Associate",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -275,27 +275,27 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
+              "position": 0,
               "text": "Only CloudTrail lookup events"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "Only AWS Cost Explorer forecasts"
+              "position": 1,
+              "text": "Only the AWS Cost Explorer forecasts for the application"
             },
             {
               "@type": "Answer",
-              "position": 3,
+              "position": 2,
               "text": "Only VPC route table entries"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
-            "text": "Text widgets for runbook context and metric widgets for live CloudWatch data",
+            "position": 3,
+            "text": "Text widgets for runbooks plus metric widgets",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "CloudWatch dashboards is best addressed by Text widgets for runbook context and metric widgets for live CloudWatch data, because it matches the operational requirement in the scenario. This is the correct answer."
+              "text": "Text widgets (Markdown, with links) hold the runbook context, and metric widgets show the live data on the same dashboard."
             }
           }
         },
@@ -327,7 +327,7 @@
             "text": "AWS Compute Optimizer",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "compute performance optimization is best addressed by AWS Compute Optimizer, because it matches the operational requirement in the scenario. This is the correct answer."
+              "text": "Compute Optimizer analyzes CloudWatch utilization and recommends better sized instance types; tags help find the owners."
             }
           }
         },
@@ -356,10 +356,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "An alias record with Evaluate Target Health or an associated health check, depending on the routing design",
+            "text": "An alias record with Evaluate Target Health",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "ELB and Route 53 health checks is best addressed by An alias record with Evaluate Target Health or an associated health check, depending on the routing design, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer."
+              "text": "An alias record to the ALB with Evaluate Target Health (or a health check for non-alias designs) lets failover routing react to its health."
             }
           }
         },
@@ -371,7 +371,7 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
+              "position": 0,
               "text": "Disable all CloudWatch alarms"
             },
             {
@@ -387,11 +387,11 @@
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
-            "text": "Scale the cache nodes, adjust TTLs, or review the eviction policy",
+            "position": 1,
+            "text": "Scale the nodes, adjust TTLs, or change eviction",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "caching for dynamic scalability is best addressed by Scale the cache nodes, adjust TTLs, or review the eviction policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer."
+              "text": "Evictions mean the data does not fit, so add or enlarge nodes, shorten TTLs or choose a fitting eviction policy."
             }
           }
         },
@@ -409,7 +409,7 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "An S3 public bucket for all credentials"
+              "text": "A public S3 bucket that holds all deployment credentials"
             },
             {
               "@type": "Answer",
@@ -420,10 +420,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "An IAM role or credentials with only the permissions required for the managed resources",
+            "text": "A scoped IAM role with only the permissions it needs",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "third-party deployment automation tools is best addressed by An IAM role or credentials with only the permissions required for the managed resources, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer."
+              "text": "Terraform should run with a role whose policy allows only the actions on the resources it manages, ideally with temporary credentials."
             }
           }
         },
@@ -452,10 +452,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation",
+            "text": "An EventBridge rule targeting SSM Automation",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "event-driven automation is best addressed by An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer."
+              "text": "An EventBridge rule can match the CloudTrail API call (for example AuthorizeSecurityGroupIngress) and target an SSM Automation runbook."
             }
           }
         },
@@ -467,12 +467,12 @@
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
+              "position": 0,
               "text": "A security group egress rule only"
             },
             {
               "@type": "Answer",
-              "position": 2,
+              "position": 1,
               "text": "An S3 Lifecycle policy"
             },
             {
@@ -483,11 +483,11 @@
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
+            "position": 2,
             "text": "A service control policy",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A service control policy is the standard AWS answer. It addresses Secure multi-account strategies cleanly here."
+              "text": "An SCP limits what any principal in the account can do, so a local administrator's allow cannot override it."
             }
           }
         },
@@ -519,7 +519,7 @@
             "text": "Weighted routing policy",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A team wants to split 10% of DNS responses to a new endpoint for testing. Weighted routing distributes DNS responses according to assigned weights, enabling controlled percentage-based traffic shifts. This is the correct answer."
+              "text": "Weighted routing returns records in proportion to their weights, for example 90 and 10."
             }
           }
         }
@@ -592,7 +592,7 @@
       "description": "Free AWS CloudOps Engineer Associate practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup",
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/",
       "datePublished": "2026-05-06",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-cloudops-engineer-associate.png",
       "author": {
@@ -665,14 +665,14 @@
       
       <h2 id="sample-questions">SOA-C03 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/32" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/32" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/">1.0 Monitoring, Logging, Analysis, Remediation, and Performance Optimization</a></p>
         <p class="seo-cq-text"><strong>1.</strong> A manager needs a dashboard that explains runbook links and shows live metrics. Which combination is appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>D. Text widgets for runbook context and metric widgets for live CloudWatch data</li><li>A. Only CloudTrail lookup events</li><li>B. Only AWS Cost Explorer forecasts</li><li>C. Only VPC route table entries</li></ul>
+        <ul class="seo-cq-choices"><li>A. Only CloudTrail lookup events</li><li>B. Only the AWS Cost Explorer forecasts for the application</li><li>C. Only VPC route table entries</li><li>D. Text widgets for runbooks plus metric widgets</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Text widgets for runbook context and metric widgets for live CloudWatch data</strong></p>
-          <p>CloudWatch dashboards is best addressed by Text widgets for runbook context and metric widgets for live CloudWatch data, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+          <p><strong>Answer: D. Text widgets for runbooks plus metric widgets</strong></p>
+          <p>Text widgets (Markdown, with links) hold the runbook context, and metric widgets show the live data on the same dashboard.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/monitoring-logging-analysis-remediation-and-performance-optimization/64" data-key="0">
@@ -682,57 +682,57 @@
         <ul class="seo-cq-choices"><li>A. AWS Compute Optimizer</li><li>B. AWS Secrets Manager</li><li>C. Amazon Route 53 Resolver</li><li>D. AWS Backup Audit Manager reports</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: A. AWS Compute Optimizer</strong></p>
-          <p>compute performance optimization is best addressed by AWS Compute Optimizer, because it matches the operational requirement in the scenario. This is the correct answer.</p>
+          <p>Compute Optimizer analyzes CloudWatch utilization and recommends better sized instance types; tags help find the owners.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/153" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A company wants DNS failover based on the health of an ALB endpoint. Which Route 53 configuration is suitable?</p>
         
-        <ul class="seo-cq-choices"><li>A. An alias record with Evaluate Target Health or an associated health check, depending on the routing design</li><li>B. A private hosted zone without health evaluation</li><li>C. An S3 access point alias</li><li>D. A VPC endpoint policy</li></ul>
+        <ul class="seo-cq-choices"><li>A. An alias record with Evaluate Target Health</li><li>B. A private hosted zone without health evaluation</li><li>C. An S3 access point alias</li><li>D. A VPC endpoint policy</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. An alias record with Evaluate Target Health or an associated health check, depending on the routing design</strong></p>
-          <p>ELB and Route 53 health checks is best addressed by An alias record with Evaluate Target Health or an associated health check, depending on the routing design, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+          <p><strong>Answer: A. An alias record with Evaluate Target Health</strong></p>
+          <p>An alias record to the ALB with Evaluate Target Health (or a health check for non-alias designs) lets failover routing react to its health.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/128" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/reliability-and-business-continuity/">2.0 Reliability and Business Continuity</a></p>
         <p class="seo-cq-text"><strong>4.</strong> An ElastiCache cluster is experiencing node memory pressure and evictions. What should be considered?</p>
         
-        <ul class="seo-cq-choices"><li>B. Scale the cache nodes, adjust TTLs, or review the eviction policy</li><li>A. Disable all CloudWatch alarms</li><li>C. Increase Route 53 DNS TTL for the database endpoint</li><li>D. Create an S3 access point</li></ul>
+        <ul class="seo-cq-choices"><li>A. Disable all CloudWatch alarms</li><li>B. Scale the nodes, adjust TTLs, or change eviction</li><li>C. Increase Route 53 DNS TTL for the database endpoint</li><li>D. Create an S3 access point</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Scale the cache nodes, adjust TTLs, or review the eviction policy</strong></p>
-          <p>caching for dynamic scalability is best addressed by Scale the cache nodes, adjust TTLs, or review the eviction policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+          <p><strong>Answer: B. Scale the nodes, adjust TTLs, or change eviction</strong></p>
+          <p>Evictions mean the data does not fit, so add or enlarge nodes, shorten TTLs or choose a fitting eviction policy.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/295" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A CloudOps engineer wants Terraform to manage AWS resources using least privilege. What should be created?</p>
         
-        <ul class="seo-cq-choices"><li>A. An IAM role or credentials with only the permissions required for the managed resources</li><li>B. An unrestricted administrator user for every deployment</li><li>C. An S3 public bucket for all credentials</li><li>D. A CloudFront key group for IAM actions</li></ul>
+        <ul class="seo-cq-choices"><li>A. A scoped IAM role with only the permissions it needs</li><li>B. An unrestricted administrator user for every deployment</li><li>C. A public S3 bucket that holds all deployment credentials</li><li>D. A CloudFront key group for IAM actions</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. An IAM role or credentials with only the permissions required for the managed resources</strong></p>
-          <p>third-party deployment automation tools is best addressed by An IAM role or credentials with only the permissions required for the managed resources, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+          <p><strong>Answer: A. A scoped IAM role with only the permissions it needs</strong></p>
+          <p>Terraform should run with a role whose policy allows only the actions on the resources it manages, ideally with temporary credentials.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/deployment-provisioning-and-automation/320" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/deployment-provisioning-and-automation/">3.0 Deployment, Provisioning, and Automation</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A CloudTrail event for security group changes should trigger a Systems Manager Automation runbook. What should be created?</p>
         
-        <ul class="seo-cq-choices"><li>A. An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation</li><li>B. An S3 multipart upload rule</li><li>C. An RDS parameter group</li><li>D. A CloudFront response headers policy for the runbook</li></ul>
+        <ul class="seo-cq-choices"><li>A. An EventBridge rule targeting SSM Automation</li><li>B. An S3 multipart upload rule</li><li>C. An RDS parameter group</li><li>D. A CloudFront response headers policy for the runbook</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation</strong></p>
-          <p>event-driven automation is best addressed by An EventBridge rule matching the CloudTrail event and targeting Systems Manager Automation, because it matches the provisioning, deployment, or automation requirement in the scenario. This is the correct answer.</p>
+          <p><strong>Answer: A. An EventBridge rule targeting SSM Automation</strong></p>
+          <p>An EventBridge rule can match the CloudTrail API call (for example AuthorizeSecurityGroupIngress) and target an SSM Automation runbook.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/349" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/349" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-cloudops-engineer-associate/security-and-compliance/">4.0 Security and Compliance</a></p>
         <p class="seo-cq-text"><strong>7.</strong> An organization wants to deny use of unapproved services in a child account even if an administrator in that account allows them. What should be configured?</p>
         
-        <ul class="seo-cq-choices"><li>C. A service control policy</li><li>A. A security group egress rule only</li><li>B. An S3 Lifecycle policy</li><li>D. An ALB listener rule on the child account</li></ul>
+        <ul class="seo-cq-choices"><li>A. A security group egress rule only</li><li>B. An S3 Lifecycle policy</li><li>C. A service control policy</li><li>D. An ALB listener rule on the child account</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. A service control policy</strong></p>
-          <p>A service control policy is the standard AWS answer. It addresses Secure multi-account strategies cleanly here.</p>
+          <p>An SCP limits what any principal in the account can do, so a local administrator&#39;s allow cannot override it.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-cloudops-engineer-associate/networking-and-content-delivery/452" data-key="1">
@@ -742,7 +742,7 @@
         <ul class="seo-cq-choices"><li>A. MX routing policy</li><li>B. Weighted routing policy</li><li>C. CAA routing policy</li><li>D. Private-only delegation policy</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: B. Weighted routing policy</strong></p>
-          <p>A team wants to split 10% of DNS responses to a new endpoint for testing. Weighted routing distributes DNS responses according to assigned weights, enabling controlled percentage-based traffic shifts. This is the correct answer.</p>
+          <p>Weighted routing returns records in proportion to their weights, for example 90 and 10.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -917,7 +917,7 @@
       <p>QuizBuffet's AWS Certified CloudOps Engineer Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -1013,7 +1013,7 @@
       <p class="cert-acro-link"><a href="/aws-cloudops-engineer-associate/acronyms/">All 56 SOA-C03 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

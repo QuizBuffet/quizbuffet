@@ -156,7 +156,7 @@
       "description": "AWS Certified Security Specialty (SCS-C03) validates expertise securing cloud solutions on AWS. It covers detection (GuardDuty, Security Hub, Macie, Security Lake, CloudTrail, CloudWatch), incident response, infrastructure security across edge and compute (WAF, Shield, Network Firewall, Inspector), identity and access management at scale (IAM, IAM Identity Center, Cognito, Verified Permissions), data protection in transit and at rest (KMS, CloudHSM, ACM, Secrets Manager), and multi-account security governance (Organizations, Control Tower, Config, Audit Manager).",
       "url": "https://quizbuffet.com/aws-security-specialty/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified Security Specialty",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -293,7 +293,7 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Only the CloudWatch dashboard refresh interval"
+              "text": "The CloudWatch dashboard refresh interval and the time range shown on its security widgets"
             },
             {
               "@type": "Answer",
@@ -330,13 +330,13 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Grant the key fewer permissions but keep it active"
+              "text": "Reduce the key's permissions to read-only but keep it active so the attacker's activity can be watched"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes",
+            "text": "Deactivate the key, rotate affected credentials, review API activity, and remove unauthorized changes",
             "answerExplanation": {
               "@type": "Comment",
               "text": "Credential compromise response must stop use, scope actions, and remove persistence or changes made by the attacker."
@@ -352,7 +352,7 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Always pull the latest tag during production deployment"
+              "text": "Pull the latest tag of each public base image during every production deployment"
             },
             {
               "@type": "Answer",
@@ -368,7 +368,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests",
+            "text": "Trusted base images, verified provenance, vulnerability scanning, and pinned digests",
             "answerExplanation": {
               "@type": "Comment",
               "text": "Container supply chain hardening depends on trusted sources and repeatable references to known image content."
@@ -389,7 +389,7 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "A public node security group for all admin ports"
+              "text": "A public node security group that opens all admin ports so administrators can reach the kubelet directly"
             },
             {
               "@type": "Answer",
@@ -400,7 +400,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs",
+            "text": "Cluster access entries or auth configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs",
             "answerExplanation": {
               "@type": "Comment",
               "text": "Secure Kubernetes administration requires identity mapping, authorization, and audit evidence."
@@ -448,7 +448,7 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Let every caller set any session tag"
+              "text": "Let every caller set any session tag key and value when assuming the role"
             },
             {
               "@type": "Answer",
@@ -490,7 +490,7 @@
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use the same unrestricted decrypt role for all tenants"
+              "text": "Use the same unrestricted decrypt role for all tenants and log every decrypt call to CloudTrail"
             }
           ],
           "acceptedAnswer": {
@@ -531,7 +531,7 @@
             "text": "AWS Firewall Manager",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Here, Central policy configuration enforcement can use Firewall Manager to apply WAF policies across accounts in AWS Organizations."
+              "text": "Firewall Manager applies AWS WAF policies across accounts in AWS Organizations."
             }
           }
         }
@@ -604,7 +604,7 @@
       "description": "Free AWS Security Specialty practice test online: 600 exam-style questions across 6 domains with instant feedback and explanations. No signup. Covers",
       "url": "https://quizbuffet.com/aws-security-specialty/",
       "datePublished": "2026-05-06",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-security-specialty.png",
       "author": {
@@ -681,7 +681,7 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/detection/">1.0 Detection</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Security Hub is not showing findings from Inspector in one account. What should be analyzed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Only the workload&#39;s CPU reservation</li><li>B. Only the CloudWatch dashboard refresh interval</li><li>C. Inspector enablement, Security Hub integration, account membership, Region, and permissions</li><li>D. Only the EFS throughput mode</li></ul>
+        <ul class="seo-cq-choices"><li>A. Only the workload&#39;s CPU reservation</li><li>B. The CloudWatch dashboard refresh interval and the time range shown on its security widgets</li><li>C. Inspector enablement, Security Hub integration, account membership, Region, and permissions</li><li>D. Only the EFS throughput mode</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. Inspector enablement, Security Hub integration, account membership, Region, and permissions</strong></p>
           <p>Findings require the source service, aggregation path, and target Region/account integration to be configured.</p>
@@ -691,9 +691,9 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/incident-response/">2.0 Incident Response</a></p>
         <p class="seo-cq-text"><strong>2.</strong> An IAM access key is confirmed compromised. What should be done to contain and eradicate the threat?</p>
         
-        <ul class="seo-cq-choices"><li>A. Leave the key active until the owner returns</li><li>B. Delete audit logs that include the access key ID</li><li>C. Grant the key fewer permissions but keep it active</li><li>D. Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes</li></ul>
+        <ul class="seo-cq-choices"><li>A. Leave the key active until the owner returns</li><li>B. Delete audit logs that include the access key ID</li><li>C. Reduce the key&#39;s permissions to read-only but keep it active so the attacker&#39;s activity can be watched</li><li>D. Deactivate the key, rotate affected credentials, review API activity, and remove unauthorized changes</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Deactivate the key, rotate affected credentials, review recent API activity, and remove unauthorized changes</strong></p>
+          <p><strong>Answer: D. Deactivate the key, rotate affected credentials, review API activity, and remove unauthorized changes</strong></p>
           <p>Credential compromise response must stop use, scope actions, and remove persistence or changes made by the attacker.</p>
         </details>
       </div>
@@ -701,9 +701,9 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/infrastructure-security/">3.0 Infrastructure Security</a></p>
         <p class="seo-cq-text"><strong>3.</strong> A team uses multiple base images from public registries. What supply chain control should be implemented?</p>
         
-        <ul class="seo-cq-choices"><li>A. Always pull the latest tag during production deployment</li><li>B. Trust any public image if it has many downloads</li><li>C. Remove vulnerability scanning from the pipeline</li><li>D. Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests</li></ul>
+        <ul class="seo-cq-choices"><li>A. Pull the latest tag of each public base image during every production deployment</li><li>B. Trust any public image if it has many downloads</li><li>C. Remove vulnerability scanning from the pipeline</li><li>D. Trusted base images, verified provenance, vulnerability scanning, and pinned digests</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Use trusted base images, verify image provenance, scan vulnerabilities, and pin versions or digests</strong></p>
+          <p><strong>Answer: D. Trusted base images, verified provenance, vulnerability scanning, and pinned digests</strong></p>
           <p>Container supply chain hardening depends on trusted sources and repeatable references to known image content.</p>
         </details>
       </div>
@@ -711,9 +711,9 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/infrastructure-security/">3.0 Infrastructure Security</a></p>
         <p class="seo-cq-text"><strong>4.</strong> An EKS administrator needs cluster access through IAM-authenticated identities. What should be governed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</li><li>B. Only the color of the kubeconfig file</li><li>C. A public node security group for all admin ports</li><li>D. A container image tag named admin</li></ul>
+        <ul class="seo-cq-choices"><li>A. Cluster access entries or auth configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</li><li>B. Only the color of the kubeconfig file</li><li>C. A public node security group that opens all admin ports so administrators can reach the kubelet directly</li><li>D. A container image tag named admin</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Cluster access mappings or authentication configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</strong></p>
+          <p><strong>Answer: A. Cluster access entries or auth configuration, RBAC bindings, and CloudTrail or Kubernetes audit logs</strong></p>
           <p>Secure Kubernetes administration requires identity mapping, authorization, and audit evidence.</p>
         </details>
       </div>
@@ -731,7 +731,7 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/identity-and-access-management/">4.0 Identity and Access Management</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A cross-account role uses session tags for project scoping. What must the trust policy control?</p>
         
-        <ul class="seo-cq-choices"><li>A. Let every caller set any session tag</li><li>B. Delete resource tags from all target resources</li><li>C. Which principals can pass session tags and which tag keys or values are allowed</li><li>D. Use tags only in role descriptions</li></ul>
+        <ul class="seo-cq-choices"><li>A. Let every caller set any session tag key and value when assuming the role</li><li>B. Delete resource tags from all target resources</li><li>C. Which principals can pass session tags and which tag keys or values are allowed</li><li>D. Use tags only in role descriptions</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. Which principals can pass session tags and which tag keys or values are allowed</strong></p>
           <p>Session tags can influence authorization and audit, so tag passing must be constrained.</p>
@@ -741,7 +741,7 @@
         <p class="seo-cq-dom"><a href="/aws-security-specialty/data-protection/">5.0 Data Protection</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A multi-tenant application stores encrypted objects in S3 and wants tenant separation in key usage. What design should be considered?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use separate KMS keys or encryption context controls aligned to tenant isolation requirements</li><li>B. One public KMS key policy for every tenant</li><li>C. Disable object encryption and rely on bucket names</li><li>D. Use the same unrestricted decrypt role for all tenants</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use separate KMS keys or encryption context controls aligned to tenant isolation requirements</li><li>B. One public KMS key policy for every tenant</li><li>C. Disable object encryption and rely on bucket names</li><li>D. Use the same unrestricted decrypt role for all tenants and log every decrypt call to CloudTrail</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: A. Use separate KMS keys or encryption context controls aligned to tenant isolation requirements</strong></p>
           <p>Tenant-sensitive encryption design can use key separation and encryption context to support audit and access boundaries.</p>
@@ -754,7 +754,7 @@
         <ul class="seo-cq-choices"><li>A. Amazon EFS tiering configuration</li><li>B. AWS Firewall Manager</li><li>C. AWS Certificate Manager only</li><li>D. Amazon SQS FIFO queues</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: B. AWS Firewall Manager</strong></p>
-          <p>Here, Central policy configuration enforcement can use Firewall Manager to apply WAF policies across accounts in AWS Organizations.</p>
+          <p>Firewall Manager applies AWS WAF policies across accounts in AWS Organizations.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -935,7 +935,7 @@
       <p>QuizBuffet's AWS Certified Security Specialty practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -1031,7 +1031,7 @@
       <p class="cert-acro-link"><a href="/aws-security-specialty/acronyms/">All 72 SCS-C03 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

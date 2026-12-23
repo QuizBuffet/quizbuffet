@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/mos-excel/tables-and-table-data/",
       "image": "https://quizbuffet.com/icons/og/mos-excel-tables-and-table-data.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Manage Tables and Table Data"
@@ -207,6 +207,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "A table uses a blue style, and the manager wants a green style instead. Which tab has the gallery of table styles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Table Design."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "A user clicks inside a block of customer data with headings in row 1 and wants to turn it into an Excel table. Which shortcut opens the Create Table dialog?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -215,10 +223,10 @@
         },
         {
           "@type": "Question",
-          "name": "In the Create Table dialog, a user's data has column labels in its first row. Which setting makes Excel use those labels as the table's headers?",
+          "name": "A user wants a table to keep working as a table, with filters and structured references, but to show no style colors at all. Which option fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "My table has headers."
+            "text": "Table Styles gallery > Clear."
           }
         },
         {
@@ -227,14 +235,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Adds headers Column1, Column2, .... Tables always have headers, so Excel adds a row with generic names above the data."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "A user wants to choose a table style and create the table in the same step from the Home tab. Which command does this?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Home > Format as Table."
           }
         }
       ]
@@ -266,6 +266,17 @@
       <p><strong>61 exam-style questions</strong> covering <strong>12% of the <span translate="no">MO-210</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/mos-excel/">Microsoft Office Specialist: Excel Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/271">
+        <summary>A table uses a blue style, and the manager wants a green style instead. Which tab has the gallery of table styles?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Table Design</li>
+            <li class="seo-sample-answer">B. Page Layout</li>
+            <li class="seo-sample-answer">C. Data</li>
+            <li class="seo-sample-answer">D. Formulas</li>
+        </ul>
+        <p class="seo-sample-explain">The Table Design tab, shown when a table cell is selected, includes the Table Styles gallery.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/269">
         <summary>A user clicks inside a block of customer data with headings in row 1 and wants to turn it into an Excel table. Which shortcut opens the Create Table dialog?</summary>
         
@@ -277,16 +288,16 @@
         </ul>
         <p class="seo-sample-explain">Ctrl+T opens the Create Table dialog for the current data range.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/270">
-        <summary>In the Create Table dialog, a user&#39;s data has column labels in its first row. Which setting makes Excel use those labels as the table&#39;s headers?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/277">
+        <summary>A user wants a table to keep working as a table, with filters and structured references, but to show no style colors at all. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Banded Rows option</li>
-            <li class="seo-sample-answer seo-sample-correct">B. My table has headers</li>
-            <li class="seo-sample-answer">C. Total Row option</li>
-            <li class="seo-sample-answer">D. First Column option</li>
+            <li class="seo-sample-answer">A. Convert to Range</li>
+            <li class="seo-sample-answer">B. Home &gt; Clear &gt; Clear All</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Table Styles gallery &gt; Clear</li>
+            <li class="seo-sample-answer">D. Uncheck Header Row</li>
         </ul>
-        <p class="seo-sample-explain">Checking My table has headers tells Excel to use the first row as header names instead of adding new ones.</p>
+        <p class="seo-sample-explain">Clear removes the table style while keeping the table and its features.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/274">
         <summary>A user creates a table from data that has no heading row and leaves My table has headers unchecked. What does Excel do?</summary>
@@ -299,73 +310,62 @@
         </ul>
         <p class="seo-sample-explain">Tables always have headers, so Excel adds a row with generic names above the data.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/275">
-        <summary>A user wants to choose a table style and create the table in the same step from the Home tab. Which command does this?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/278">
+        <summary>A range has two columns both headed Sales. After the range is converted to a table, what happens to the second heading?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Home &gt; Cell Styles</li>
-            <li class="seo-sample-answer">B. Insert &gt; Recommended Charts</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Home &gt; Format as Table</li>
-            <li class="seo-sample-answer">D. Home &gt; Conditional Formatting &gt; Color Scales</li>
+            <li class="seo-sample-answer">A. It stays Sales, matching the first</li>
+            <li class="seo-sample-answer">B. It becomes Column2</li>
+            <li class="seo-sample-answer">C. The table cannot be created</li>
+            <li class="seo-sample-answer seo-sample-correct">D. It is renamed Sales2</li>
         </ul>
-        <p class="seo-sample-explain">Format as Table lets the user pick a style and then confirms the range to create the table.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/276">
-        <summary>A user converts a styled table with banded blue rows to a range. What happens to the colors?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. They are removed with the table features</li>
-            <li class="seo-sample-answer seo-sample-correct">B. They stay as regular cell formatting</li>
-            <li class="seo-sample-answer">C. They change to the default Normal style</li>
-            <li class="seo-sample-answer">D. They turn into conditional formatting rules</li>
-        </ul>
-        <p class="seo-sample-explain">Convert to Range keeps the table&#39;s look as normal formatting while removing table features.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/279">
-        <summary>A team wants every new table they create in a workbook to use a particular green style automatically. What should they do?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Set As Default on that style</li>
-            <li class="seo-sample-answer">B. Apply the style to one table and save</li>
-            <li class="seo-sample-answer">C. Choose Page Layout &gt; Colors &gt; Green</li>
-            <li class="seo-sample-answer">D. Create a cell style named Table</li>
-        </ul>
-        <p class="seo-sample-explain">Set As Default makes that style the one new tables use in the workbook.</p>
+        <p class="seo-sample-explain">Table headers must be unique, so Excel adds a number to repeated names.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/280">
         <summary>A cell in a table was given a manual yellow fill before a new table style was applied. After applying a blue style, the cell is still yellow. Why?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Table styles never change fill colors</li>
+            <li class="seo-sample-answer">A. Table styles do not include fill colors</li>
             <li class="seo-sample-answer">B. The cell is outside the table</li>
             <li class="seo-sample-answer">C. The style failed to apply</li>
             <li class="seo-sample-answer seo-sample-correct">D. Direct formatting wins</li>
         </ul>
         <p class="seo-sample-explain">Formatting applied directly to a cell is kept on top of the table style.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/284">
-        <summary>A user tries to rename a table to Q1 Orders and Excel refuses. Which name would Excel accept?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/283">
+        <summary>A table covers A1:D50, but data in E1:E50 should become part of it. Which command adds the column to the table directly?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Q1</li>
-            <li class="seo-sample-answer">B. Q1 Orders 2025</li>
-            <li class="seo-sample-answer">C. Orders/Q1</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Q1_Orders</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Table Design &gt; Resize Table, then select A1:E50</li>
+            <li class="seo-sample-answer">B. Convert to Range first</li>
+            <li class="seo-sample-answer">C. Insert &gt; Table on E1:E50</li>
+            <li class="seo-sample-answer">D. Data &gt; Sort</li>
         </ul>
-        <p class="seo-sample-explain">Table names follow the same rules as defined names: no spaces, unique in the workbook, and not a cell reference.</p>
+        <p class="seo-sample-explain">Resize Table lets the user set a new range for the table.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/tables-and-table-data/288">
+        <summary>A workbook already has a defined name called Inventory. A user tries to rename a table to Inventory. What happens?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The table is renamed and the defined name is deleted</li>
+            <li class="seo-sample-answer">B. Both are kept and formulas use the table</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Excel refuses because the name is already in use</li>
+            <li class="seo-sample-answer">D. The table is renamed Inventory2 automatically</li>
+        </ul>
+        <p class="seo-sample-explain">Table names and defined names share one set of names, so a table cannot take a name already defined.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
           <li><strong>Excel Tables:</strong> Creating, naming, styling, total rows, banded rows, and converting to a range</li>
           <li><strong>Cell Formatting:</strong> Number formats, alignment, orientation, wrap text, merge, cell styles, and Format Painter</li>
           <li><strong>Named Ranges:</strong> Defining names in the Name Box or Name Manager and using them in formulas</li>
+          <li><strong>Conditional Formatting:</strong> Highlight rules, top and bottom rules, data bars, color scales, icon sets, and clearing rules</li>
           <li><strong>Sort and Filter:</strong> Multi-level sorts, AutoFilter, number, text, and date filters</li>
           <li><strong>Charts:</strong> Chart types, chart sheets, data series, switching row and column, elements, layouts, styles, and alt text</li>
+          <li><strong>Navigation:</strong> Find, Go To, the Name Box, and hyperlinks to cells, sheets, and files</li>
           <li><strong>Page Setup:</strong> Orientation, margins, scaling, print titles, headers and footers, and print areas</li>
           <li><strong>Inspect and Share:</strong> Document Inspector, Accessibility Checker, Compatibility Checker, alternative file formats, comments, and notes</li>
           <li><strong>Paste Special:</strong> Values, formats, formulas, transpose, and operations such as multiply</li>
-          <li><strong>Sparklines:</strong> Line, column, and win/loss charts inside a single cell</li>
-          <li><strong>Conditional Formatting:</strong> Highlight rules, top and bottom rules, data bars, color scales, icon sets, and clearing rules</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/mos-excel/">&larr; Back to <span translate="no">MO-210</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

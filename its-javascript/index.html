@@ -156,7 +156,7 @@
       "description": "The Certiport Information Technology Specialist (ITS) JavaScript certification shows you can read and write syntactically correct JavaScript that solves a given problem in the browser. Certiport recommends at least 150 hours of instruction or hands-on experience. The exam objectives cover five areas: Operators, Methods, and Keywords (arithmetic and assignment operators, best practices, internal and external scripts, try and catch, and the Browser Object Model), Variables, Data Types, and Functions (primitives, type conversion, arrays, objects and the Date object, Math functions, and scope), Decisions and Loops, the Document Object Model (the DOM tree, events, output, and creating and changing elements), and HTML Forms (reading and setting form values, input validation, and form submission).",
       "url": "https://quizbuffet.com/its-javascript/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "IT Specialist JavaScript",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -330,38 +330,6 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A calculator demo evaluates text: `console.log(eval(\"10 / 4\") + 1);`. What is logged?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Logs `2.51`"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Logs `3`"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Logs `10 / 41`"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Logs `3.5`",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "eval runs the text as code, giving 2.5, and then 1 is added."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
           "text": "A countdown subtracts dates: `let a = new Date(2024, 0, 1); let b = new Date(2024, 0, 11); console.log((b - a) / (1000 * 60 * 60 * 24));`. What is logged?",
           "suggestedAnswer": [
             {
@@ -394,31 +362,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A case lacks a break: `let x = 1; switch (x) { case 1: console.log(\"one\"); case 2: console.log(\"two\"); break; case 3: console.log(\"three\"); }`. What is logged?",
+          "text": "A validator compares two NaN checks: `console.log(isNaN(\"hello\"), Number.isNaN(\"hello\"));`. What is logged?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "one, two, three"
+              "position": 1,
+              "text": "`false false`"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Only two"
+              "text": "`false true`"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Only one"
+              "text": "`true true`"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "one, then two",
+            "position": 0,
+            "text": "`true false`",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Without break, execution falls into case 2 until its break."
+              "text": "isNaN converts the string first; Number.isNaN is true only for the NaN value itself."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A flag is coerced: `console.log(!!\"0\", !!0);`. What is logged?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Output: `0 0`"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Output: `false false`"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Output: `true true`"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Output: `true false`",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Any non-empty string is truthy, even 0 in quotes, while the number 0 is falsy."
             }
           }
         },
@@ -579,7 +579,7 @@
       "description": "Free Certiport ITS JavaScript practice test online: 500 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers",
       "url": "https://quizbuffet.com/its-javascript/",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-15",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/its-javascript.png",
       "author": {
@@ -666,19 +666,9 @@
           <p>Reserved words are allowed as property names and in dot access.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-javascript/variables-data-types-functions/117" data-key="1">
-        <p class="seo-cq-dom"><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> A calculator demo evaluates text: `console.log(eval(&quot;10 / 4&quot;) + 1);`. What is logged?</p>
-        
-        <ul class="seo-cq-choices"><li>A. Logs `2.51`</li><li>B. Logs `3.5`</li><li>C. Logs `3`</li><li>D. Logs `10 / 41`</li></ul>
-        <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Logs `3.5`</strong></p>
-          <p>eval runs the text as code, giving 2.5, and then 1 is added.</p>
-        </details>
-      </div>
       <div class="seo-cq" data-qb-q="its-javascript/variables-data-types-functions/164" data-key="2">
         <p class="seo-cq-dom"><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A countdown subtracts dates: `let a = new Date(2024, 0, 1); let b = new Date(2024, 0, 11); console.log((b - a) / (1000 * 60 * 60 * 24));`. What is logged?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A countdown subtracts dates: `let a = new Date(2024, 0, 1); let b = new Date(2024, 0, 11); console.log((b - a) / (1000 * 60 * 60 * 24));`. What is logged?</p>
         
         <ul class="seo-cq-choices"><li>A. Logs `11`</li><li>B. Logs `864000000`</li><li>C. Logs `10`</li><li>D. Logs `NaN`</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
@@ -686,14 +676,24 @@
           <p>Subtracting dates gives milliseconds, and dividing by a day&#39;s milliseconds gives 10.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="its-javascript/decisions-and-loops/257" data-key="1">
-        <p class="seo-cq-dom"><a href="/its-javascript/decisions-and-loops/">3.0 Decisions and Loops</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> A case lacks a break: `let x = 1; switch (x) { case 1: console.log(&quot;one&quot;); case 2: console.log(&quot;two&quot;); break; case 3: console.log(&quot;three&quot;); }`. What is logged?</p>
+      <div class="seo-cq" data-qb-q="its-javascript/variables-data-types-functions/119" data-key="0">
+        <p class="seo-cq-dom"><a href="/its-javascript/variables-data-types-functions/">2.0 Variables, Data Types, and Functions</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A validator compares two NaN checks: `console.log(isNaN(&quot;hello&quot;), Number.isNaN(&quot;hello&quot;));`. What is logged?</p>
         
-        <ul class="seo-cq-choices"><li>A. one, two, three</li><li>B. one, then two</li><li>C. Only two</li><li>D. Only one</li></ul>
+        <ul class="seo-cq-choices"><li>A. `true false`</li><li>B. `false false`</li><li>C. `false true`</li><li>D. `true true`</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. one, then two</strong></p>
-          <p>Without break, execution falls into case 2 until its break.</p>
+          <p><strong>Answer: A. `true false`</strong></p>
+          <p>isNaN converts the string first; Number.isNaN is true only for the NaN value itself.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="its-javascript/decisions-and-loops/234" data-key="0">
+        <p class="seo-cq-dom"><a href="/its-javascript/decisions-and-loops/">3.0 Decisions and Loops</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> A flag is coerced: `console.log(!!&quot;0&quot;, !!0);`. What is logged?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Output: `true false`</li><li>B. Output: `0 0`</li><li>C. Output: `false false`</li><li>D. Output: `true true`</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. Output: `true false`</strong></p>
+          <p>Any non-empty string is truthy, even 0 in quotes, while the number 0 is falsy.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="its-javascript/document-object-model/379" data-key="3">
@@ -777,7 +777,7 @@
       <p>QuizBuffet's IT Specialist JavaScript practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-15">Last updated: December 15, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -869,7 +869,7 @@
       
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-12-09">Published: December 9, 2026</time> · <time datetime="2026-12-15">Updated: December 15, 2026</time>
+        <time datetime="2026-12-09">Published: December 9, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

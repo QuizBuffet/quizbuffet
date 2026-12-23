@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/",
       "image": "https://quizbuffet.com/icons/og/aws-ml-engineer-associate-deployment-and-orchestration-of-ml-workflows.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Deployment and Orchestration of ML Workflows"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches SageMaker real-time endpoint in AWS MLA-C01 Domain 3.0 Deployment and Orchestration of ML Workflows?",
+          "name": "Which statement about a SageMaker real-time endpoint is accurate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.. SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to…"
+            "text": "A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency.. This statement is accurate: A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions…"
           }
         },
         {
           "@type": "Question",
-          "name": "Which description best matches SageMaker batch transform in AWS MLA-C01 Domain 3.0 Deployment and Orchestration of ML Workflows?",
+          "name": "What best describes SageMaker batch transform?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.. SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required. This is the correct…"
+            "text": "SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running.. This statement is accurate: SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running."
           }
         },
         {
           "@type": "Question",
-          "name": "An ML engineer must select deployment infrastructure involving SageMaker real-time endpoint. Which answer best describes the choice?",
+          "name": "A checkout page sends checkout requests to a fraud model on every purchase and needs an answer in under 100 ms, with steady traffic all day. Which inference option fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SageMaker real-time endpoint is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.. SageMaker…"
+            "text": "Deploy the checkout requests to a SageMaker real-time endpoint.. A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency, which meets the need in this scenario: synchronous, low-latency answers…"
           }
         },
         {
           "@type": "Question",
-          "name": "An ML engineer must select deployment infrastructure involving SageMaker batch transform. Which answer best describes the choice?",
+          "name": "Every night, 40 million customer records stored in S3 must be scored, and nobody needs results until morning. Which option fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SageMaker batch transform is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.. SageMaker batch transform involves…"
+            "text": "Score the customer records with SageMaker batch transform.. SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running, which meets the need in this scenario: offline scoring of a full dataset."
           }
         }
       ]
@@ -266,92 +266,92 @@
       <p>This domain is part of the <a href="/aws-ml-engineer-associate/">AWS Certified Machine Learning Engineer Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/271">
-        <summary>Which description best matches SageMaker real-time endpoint in AWS MLA-C01 Domain 3.0 Deployment and Orchestration of ML Workflows?</summary>
+        <summary>Which statement about a SageMaker real-time endpoint is accurate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.</li>
-            <li class="seo-sample-answer">B. SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.</li>
-            <li class="seo-sample-answer">C. SageMaker asynchronous endpoint involves hosting inference requests that can be queued and processed later when payloads are large or processing takes longer.</li>
-            <li class="seo-sample-answer">D. SageMaker serverless endpoint involves deploying inference without managing instances when traffic is intermittent or unpredictable.</li>
+            <li class="seo-sample-answer">A. A SageMaker real-time endpoint runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running.</li>
+            <li class="seo-sample-answer">B. A SageMaker real-time endpoint runs inference without managing instances, scales with traffic and bills per use, but can have cold starts.</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency.</li>
+            <li class="seo-sample-answer">D. A SageMaker real-time endpoint queues requests, processes large payloads or long jobs (up to about an hour) and writes results to S3, and can scale to zero.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users. This is the correct answer.</p>
+        <p class="seo-sample-explain">This statement is accurate: A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/275">
-        <summary>Which description best matches SageMaker batch transform in AWS MLA-C01 Domain 3.0 Deployment and Orchestration of ML Workflows?</summary>
+        <summary>What best describes SageMaker batch transform?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Provided container involves using a managed or prebuilt container image that already includes supported inference or training dependencies.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.</li>
-            <li class="seo-sample-answer">C. Custom container involves building a container image when the workload needs custom libraries, frameworks, inference code, or runtime behavior.</li>
-            <li class="seo-sample-answer">D. Deployment rollback strategy involves returning a deployment to a previous known-good model or infrastructure version after a failed or risky release.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running.</li>
+            <li class="seo-sample-answer">B. SageMaker batch transform queues requests, processes large payloads or long jobs (up to about an hour) and writes results to S3, and can scale to zero.</li>
+            <li class="seo-sample-answer">C. SageMaker batch transform hosts many models that share one container on one endpoint, loading each model from S3 when it is requested.</li>
+            <li class="seo-sample-answer">D. SageMaker batch transform is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required. This is the correct answer.</p>
+        <p class="seo-sample-explain">This statement is accurate: SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/272">
-        <summary>An ML engineer must select deployment infrastructure involving SageMaker real-time endpoint. Which answer best describes the choice?</summary>
+        <summary>A checkout page sends checkout requests to a fraud model on every purchase and needs an answer in under 100 ms, with steady traffic all day. Which inference option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. On-demand resources is the best fit when an ML deployment or orchestration workflow requires this behavior: On-demand resources involves provisioning resources when needed without an upfront long-term capacity commitment.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. SageMaker real-time endpoint is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.</li>
-            <li class="seo-sample-answer">C. Provisioned resources is the best fit when an ML deployment or orchestration workflow requires this behavior: Provisioned resources involves allocating capacity ahead of demand to meet predictable performance or availability requirements.</li>
-            <li class="seo-sample-answer">D. SageMaker endpoint auto scaling is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker endpoint auto scaling involves automatically adjusting endpoint capacity based on metrics such as invocations, latency, or utilization.</li>
+            <li class="seo-sample-answer">A. Send the checkout requests to a SageMaker asynchronous endpoint.</li>
+            <li class="seo-sample-answer">B. Host the checkout requests on a SageMaker serverless endpoint.</li>
+            <li class="seo-sample-answer">C. Score the checkout requests with SageMaker batch transform.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Deploy the checkout requests to a SageMaker real-time endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users. This matches the ML deployment and orchestration scenario without confusing endpoints, compute, containers, scaling, infrastructure as code, networking, orchestration, or CI/CD services. This is the correct answer.</p>
+        <p class="seo-sample-explain">A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency, which meets the need in this scenario: synchronous, low-latency answers for steady traffic.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/276">
-        <summary>An ML engineer must select deployment infrastructure involving SageMaker batch transform. Which answer best describes the choice?</summary>
+        <summary>Every night, 40 million customer records stored in S3 must be scored, and nobody needs results until morning. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS CloudFormation for ML infrastructure is the best fit when an ML deployment or orchestration workflow requires this behavior: AWS CloudFormation for ML infrastructure involves using declarative templates to provision and update ML infrastructure consistently.</li>
-            <li class="seo-sample-answer">B. AWS CDK for ML infrastructure is the best fit when an ML deployment or orchestration workflow requires this behavior: AWS CDK for ML infrastructure involves defining ML infrastructure with programming languages that synthesize infrastructure templates.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. SageMaker batch transform is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.</li>
-            <li class="seo-sample-answer">D. Amazon ECR for ML containers is the best fit when an ML deployment or orchestration workflow requires this behavior: Amazon ECR for ML containers involves storing, versioning, and retrieving container images used for ML training or inference.</li>
+            <li class="seo-sample-answer">A. Host the customer records on a multi-model endpoint.</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Score the customer records with SageMaker batch transform.</li>
+            <li class="seo-sample-answer">C. Host the customer records on a SageMaker serverless endpoint.</li>
+            <li class="seo-sample-answer">D. Deploy the customer records to a SageMaker real-time endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required. This matches the ML deployment and orchestration scenario without confusing endpoints, compute, containers, scaling, infrastructure as code, networking, orchestration, or CI/CD services. This is the correct answer.</p>
+        <p class="seo-sample-explain">SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running, which meets the need in this scenario: offline scoring of a full dataset.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/280">
-        <summary>An ML engineer must select deployment infrastructure involving SageMaker asynchronous endpoint. Which answer best describes the choice?</summary>
+        <summary>Requests carrying 500 MB video files take up to 20 minutes each to process, and callers can be notified when results land in S3. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS CodePipeline is the best fit when an ML deployment or orchestration workflow requires this behavior: AWS CodePipeline involves automating release pipelines that connect source, build, test, approval, and deployment stages.</li>
-            <li class="seo-sample-answer">B. AWS CodeBuild is the best fit when an ML deployment or orchestration workflow requires this behavior: AWS CodeBuild involves building and testing code or artifacts in a managed build environment for ML workflows.</li>
-            <li class="seo-sample-answer">C. SageMaker real-time endpoint is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. SageMaker asynchronous endpoint is the best fit when an ML deployment or orchestration workflow requires this behavior: SageMaker asynchronous endpoint involves hosting inference requests that can be queued and processed later when payloads are large or processing takes longer.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Send the video files to a SageMaker asynchronous endpoint.</li>
+            <li class="seo-sample-answer">B. Deploy the video files to a SageMaker real-time endpoint.</li>
+            <li class="seo-sample-answer">C. Score the video files with SageMaker batch transform.</li>
+            <li class="seo-sample-answer">D. Host the video files on a multi-model endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker asynchronous endpoint involves hosting inference requests that can be queued and processed later when payloads are large or processing takes longer. This matches the ML deployment and orchestration scenario without confusing endpoints, compute, containers, scaling, infrastructure as code, networking, orchestration, or CI/CD services. This is the correct answer.</p>
+        <p class="seo-sample-explain">A SageMaker asynchronous endpoint queues requests, processes large payloads or long jobs (up to about an hour) and writes results to S3, and can scale to zero, which meets the need in this scenario: large payloads and long processing with queued requests.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/273">
-        <summary>A model must be deployed with the right latency, compute, container, or inference pattern. Which scenario best matches SageMaker real-time endpoint?</summary>
+        <summary>A mobile app sends recommendation requests one at a time and waits for the prediction before showing the next screen. Traffic is constant. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A workflow points to VPC configuration for SageMaker endpoints when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: VPC configuration for SageMaker endpoints involves placing SageMaker endpoints in VPC networking so access to resources can be controlled through private network paths.</li>
-            <li class="seo-sample-answer">B. A workflow points to SageMaker Pipelines when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: SageMaker Pipelines involves orchestrating ML workflow steps such as processing, training, evaluation, registration, and deployment.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A workflow points to SageMaker real-time endpoint when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.</li>
-            <li class="seo-sample-answer">D. A workflow points to Amazon MWAA when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: Amazon MWAA involves using managed Apache Airflow to orchestrate scheduled or dependency-based workflows, including ML pipeline tasks.</li>
+            <li class="seo-sample-answer">A. Send the recommendation requests to a SageMaker asynchronous endpoint.</li>
+            <li class="seo-sample-answer">B. Host the recommendation requests on a SageMaker serverless endpoint.</li>
+            <li class="seo-sample-answer">C. Score the recommendation requests with SageMaker batch transform.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Deploy the recommendation requests to a SageMaker real-time endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users. This distinction matters because choosing a nearby concept would lead to the wrong endpoint type, compute target, scaling signal, infrastructure method, container workflow, or pipeline stage. This is the correct answer.</p>
+        <p class="seo-sample-explain">A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency, which meets the need in this scenario: a continuously running synchronous endpoint.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/277">
-        <summary>A model must be deployed with the right latency, compute, container, or inference pattern. Which scenario best matches SageMaker batch transform?</summary>
+        <summary>A team scores policy renewals once a month and does not want any endpoint running between runs. Which inference option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A workflow points to SageMaker serverless endpoint when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: SageMaker serverless endpoint involves deploying inference without managing instances when traffic is intermittent or unpredictable.</li>
-            <li class="seo-sample-answer">B. A workflow points to Multi-model endpoint when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: Multi-model endpoint involves hosting multiple models behind one endpoint to improve operational efficiency when models can share infrastructure.</li>
-            <li class="seo-sample-answer">C. A workflow points to CPU inference environment when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: CPU inference environment involves using CPU-based compute when model latency, cost, and workload characteristics do not require GPU acceleration.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A workflow points to SageMaker batch transform when endpoint selection, infrastructure scripting, scaling, CI/CD, or orchestration depends on this distinction: SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required.</li>
+            <li class="seo-sample-answer">A. Deploy the policy renewals to a SageMaker real-time endpoint.</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Score the policy renewals with SageMaker batch transform.</li>
+            <li class="seo-sample-answer">C. Host the policy renewals on a multi-model endpoint.</li>
+            <li class="seo-sample-answer">D. Send the policy renewals to a SageMaker asynchronous endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker batch transform involves running offline inference against a batch dataset when immediate responses are not required. This distinction matters because choosing a nearby concept would lead to the wrong endpoint type, compute target, scaling signal, infrastructure method, container workflow, or pipeline stage. This is the correct answer.</p>
+        <p class="seo-sample-explain">SageMaker batch transform runs inference over a whole dataset in S3 as a job, with no persistent endpoint left running, which meets the need in this scenario: a scheduled job with no running endpoint.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ml-engineer-associate/deployment-and-orchestration-of-ml-workflows/274">
-        <summary>An ML engineer must select the deployment pattern that matches latency, traffic, cost, and release-risk requirements. Which answer applies SageMaker real-time endpoint most accurately?</summary>
+        <summary>Small bid requests arrive constantly and must be answered immediately, and the team wants instances kept warm to avoid any cold start. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. SageMaker Neo is the correct ML engineering choice when the deployment and orchestration decision depends on this exact behavior: SageMaker Neo involves optimizing models for deployment on edge devices or specific hardware targets.</li>
-            <li class="seo-sample-answer">B. Provided container is the correct ML engineering choice when the deployment and orchestration decision depends on this exact behavior: Provided container involves using a managed or prebuilt container image that already includes supported inference or training dependencies.</li>
-            <li class="seo-sample-answer">C. Custom container is the correct ML engineering choice when the deployment and orchestration decision depends on this exact behavior: Custom container involves building a container image when the workload needs custom libraries, frameworks, inference code, or runtime behavior.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. SageMaker real-time endpoint is the correct ML engineering choice when the deployment and orchestration decision depends on this exact behavior: SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users.</li>
+            <li class="seo-sample-answer">A. Score the bid requests with SageMaker batch transform.</li>
+            <li class="seo-sample-answer">B. Send the bid requests to a SageMaker asynchronous endpoint.</li>
+            <li class="seo-sample-answer">C. Host the bid requests on a SageMaker serverless endpoint.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Deploy the bid requests to a SageMaker real-time endpoint.</li>
         </ul>
-        <p class="seo-sample-explain">SageMaker real-time endpoint involves hosting a model for low-latency predictions that must return responses immediately to applications or users. This applies the concept at the point where an ML engineer must deploy, automate, scale, and operate ML workflows while balancing latency, cost, reliability, and maintainability. This is the correct answer.</p>
+        <p class="seo-sample-explain">A SageMaker real-time endpoint is a persistent endpoint, kept running on instances, that returns predictions synchronously with low latency, which meets the need in this scenario: warm instances with immediate responses.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-ml-engineer-associate/">&larr; Back to <span translate="no">MLA-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">MLA-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

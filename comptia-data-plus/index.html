@@ -271,63 +271,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "If an analyst misidentifies String, the wrong data approach could be applied. Which option is correct?",
+          "text": "A data engineering team builds high-volume Spark jobs and already uses Java libraries. Which language fits naturally?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Operationally, A timestamp records the exact date and time when an event occurs or a record is created or changed."
+              "text": "DAX, the formula language used for calculated measures inside Power BI"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Operationally, Large objects store very large data values such as documents, images, multimedia, or long text."
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Operationally, A binary large object stores large binary data such as images, audio, video, or files inside a database."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Operationally, A string data type stores text values such as names, labels, codes, descriptions, or categories.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "A string data type stores text values such as names, labels, codes, descriptions, or categories. Misidentifying it can lead to applying the wrong data approach. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A ticket references Boolean but lists three similar terms as distractors. Which one is actually Boolean?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "The most accurate interpretation is that A varchar data type stores variable-length character values."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "The most accurate interpretation is that An nvarchar data type stores variable-length Unicode character values for multilingual or special-character text."
+              "text": "HTML"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "The most accurate interpretation is that Null values represent missing, unknown, or undefined data rather than zero, blank text, or false."
+              "text": "CSS style rules"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "The most accurate interpretation is that A Boolean data type stores true/false or yes/no values.",
+            "text": "Scala",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A Boolean data type stores true/false or yes/no values. Recognizing it among similar terms prevents confusion in design and documentation. This is the correct answer."
+              "text": "Correct. Scala runs on the JVM and is Spark's native language."
             }
           }
         },
@@ -335,31 +303,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the correct definition of Filter.",
+          "text": "What is a reason an organization might keep data on-premises?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Nested queries place one query inside another so the inner query can provide values or results for the outer query."
-            },
-            {
-              "@type": "Answer",
               "position": 1,
-              "text": "Indexing creates a data structure that helps a database find rows more quickly without scanning every record."
+              "text": "On-premises hardware scales instantly whenever demand spikes for a few hours"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Parameterization uses placeholders for query values to improve reuse, safety, and manageability."
+              "text": "It requires no maintenance"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It costs nothing"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Strict control, regulatory, or data residency requirements",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. Some rules or policies favor keeping data in owned facilities."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A daily load accidentally ran twice, inserting each order a second time. Which check best detects this kind of duplication?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Checking that every order total is positive and below a set maximum value"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Verifying that the order date column uses one consistent date format"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Comparing the number of columns in today's file with yesterday's file"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "A filter limits data to rows or records that meet specified conditions.",
+            "text": "Counting rows per order ID and flagging any ID that appears more than once",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A filter limits data to rows or records that meet specified conditions. This is the correct answer."
+              "text": "A uniqueness check on the business key reveals records loaded more than once."
             }
           }
         },
@@ -367,63 +367,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "If an analyst misidentifies Nested queries, the wrong data technique could be applied. Which option is correct?",
+          "text": "An analyst adds weather data to store sales records to see whether rain affects sales. What is this called?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Operationally, Indexing creates a data structure that helps a database find rows more quickly without scanning every record."
+              "text": "Data deletion, removing fields that are not needed for the analysis"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Operationally, Parameterization uses placeholders for query values to improve reuse, safety, and manageability."
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Operationally, Subsets reduce the amount of data processed by selecting only relevant rows, columns, or samples."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Operationally, Nested queries place one query inside another so the inner query can provide values or results for the outer query.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Nested queries place one query inside another so the inner query can provide values or results for the outer query. Misidentifying it can lead to applying the wrong data technique. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "When you encounter String functions during an analysis task, which definition applies?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "In this scenario, Basic statistical methods summarize, explain, infer, predict, or recommend actions from data."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "In this scenario, Prescriptive analytics recommends actions or decisions based on data, constraints, goals, and possible outcomes."
+              "text": "Data sampling, selecting a subset of records for faster analysis"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "In this scenario, Descriptive analytics summarizes what has happened using measures, trends, totals, categories, and historical patterns."
+              "text": "Data validation, checking values against format and range rules"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "In this scenario, String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case.",
+            "text": "Data augmentation, enriching a dataset with additional context or attributes",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case. Identifying it correctly determines which technique or measure to apply. This is the correct answer."
+              "text": "Augmentation adds new data or attributes, such as weather, to improve analysis."
             }
           }
         },
@@ -431,31 +399,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An analyst is working with Logical functions. Which answer best describes its purpose or behavior?",
+          "text": "What does an individual contributor audience usually need from a report?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "In this scenario, Measures of dispersion describe how spread out values are, such as range, variance, standard deviation, or interquartile range."
+              "text": "High-level strategy summaries meant for the board of directors"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "In this scenario, Date functions calculate, extract, compare, or format date and time values."
+              "text": "Company-wide yearly totals with no breakdown by person or task"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "In this scenario, String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case."
+              "text": "Detailed data warehouse design documents, table schemas, and load jobs"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "In this scenario, Logical functions evaluate conditions and return results based on true/false logic or conditional rules.",
+            "text": "Actionable detail for daily work, such as their queue or targets",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Logical functions evaluate conditions and return results based on true/false logic or conditional rules. Identifying it correctly determines which technique or measure to apply. This is the correct answer."
+              "text": "Individual contributors need specific, operational information they can act on."
             }
           }
         },
@@ -463,31 +431,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is Ad hoc report best described in a visualization and reporting context?",
+          "text": "An analyst writes a calculated column for profit margin on each row and then sums it in a chart. The totals are wrong. What would fix this?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "A dynamic dashboard updates, filters, or responds interactively based on data refreshes or user actions."
+              "text": "Round the calculated column to whole numbers before summing it"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Report frequency defines how often a report or dashboard is delivered, refreshed, or generated."
+              "text": "Sort the rows by margin so the largest margins are summed first"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "A recurring report is produced on a regular schedule such as daily, weekly, monthly, or quarterly."
+              "text": "Delete the rows with low margins so the total looks more accurate"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "An ad hoc report is created for a specific one-time question, situation, or request rather than a standing schedule.",
+            "text": "Define margin as a measure of total profit divided by total revenue",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "An ad hoc report is created for a specific one-time question, situation, or request rather than a standing schedule. This is the correct answer."
+              "text": "Ratios should be computed at the aggregated level, which measures do correctly."
             }
           }
         },
@@ -495,31 +463,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A project note mentions Encryption at rest along with nearby data governance concepts. Which statement matches the actual concept?",
+          "text": "A retail chain wants managers to see at a glance which states had the highest sales growth last quarter. Which visual fits best?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Operationally, encryption transforms readable data into unreadable ciphertext unless the proper key is used."
+              "text": "A pie chart with one slice for each state's growth"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Operationally, encryption in transit protects data while it moves across networks or between systems."
+              "text": "A pivot table listed alphabetically by state name"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Operationally, data usage defines how data may be accessed, processed, analyzed, shared, or applied for business purposes."
+              "text": "A line chart with one line for each of the 50 states"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "The most accurate interpretation is that encryption at rest protects stored data on disks, databases, backups, or storage platforms.",
+            "text": "A choropleth map with states shaded by growth rate",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Encryption at rest protects stored data on disks, databases, backups, or storage platforms. Encryption at rest helps protect sensitive data and control how it is accessed, used, shared, or exposed. This is the correct answer."
+              "text": "A choropleth (filled) map shades each state by its value, so regional patterns show at a glance."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Analysts waste hours finding which table holds current sales. What governance improvement helps most?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "More copies of the sales table placed in additional folders so that one is easier to find"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Fewer column names"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A new server"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A data catalog with metadata such as owner, description, and freshness",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. Metadata makes the right table easy to identify."
             }
           }
         }
@@ -665,84 +665,84 @@
       
       <h2 id="sample-questions">DA0-002 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-concepts-and-environments/96" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-concepts-and-environments/340" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-concepts-and-environments/">Data Concepts and Environments</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> If an analyst misidentifies String, the wrong data approach could be applied. Which option is correct?</p>
+        <p class="seo-cq-text"><strong>1.</strong> A data engineering team builds high-volume Spark jobs and already uses Java libraries. Which language fits naturally?</p>
         
-        <ul class="seo-cq-choices"><li>A. Operationally, A timestamp records the exact date and time when an event occurs or a record is created or changed.</li><li>B. Operationally, Large objects store very large data values such as documents, images, multimedia, or long text.</li><li>C. Operationally, A string data type stores text values such as names, labels, codes, descriptions, or categories.</li><li>D. Operationally, A binary large object stores large binary data such as images, audio, video, or files inside a database.</li></ul>
+        <ul class="seo-cq-choices"><li>A. DAX, the formula language used for calculated measures inside Power BI</li><li>B. HTML</li><li>C. CSS style rules</li><li>D. Scala</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Operationally, A string data type stores text values such as names, labels, codes, descriptions, or categories.</strong></p>
-          <p>A string data type stores text values such as names, labels, codes, descriptions, or categories. Misidentifying it can lead to applying the wrong data approach. This is the correct answer.</p>
+          <p><strong>Answer: D. Scala</strong></p>
+          <p>Correct. Scala runs on the JVM and is Spark&#39;s native language.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-concepts-and-environments/119" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-concepts-and-environments/238" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-concepts-and-environments/">Data Concepts and Environments</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A ticket references Boolean but lists three similar terms as distractors. Which one is actually Boolean?</p>
+        <p class="seo-cq-text"><strong>2.</strong> What is a reason an organization might keep data on-premises?</p>
         
-        <ul class="seo-cq-choices"><li>A. The most accurate interpretation is that A varchar data type stores variable-length character values.</li><li>B. The most accurate interpretation is that An nvarchar data type stores variable-length Unicode character values for multilingual or special-character text.</li><li>C. The most accurate interpretation is that Null values represent missing, unknown, or undefined data rather than zero, blank text, or false.</li><li>D. The most accurate interpretation is that A Boolean data type stores true/false or yes/no values.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Strict control, regulatory, or data residency requirements</li><li>B. On-premises hardware scales instantly whenever demand spikes for a few hours</li><li>C. It requires no maintenance</li><li>D. It costs nothing</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. The most accurate interpretation is that A Boolean data type stores true/false or yes/no values.</strong></p>
-          <p>A Boolean data type stores true/false or yes/no values. Recognizing it among similar terms prevents confusion in design and documentation. This is the correct answer.</p>
+          <p><strong>Answer: A. Strict control, regulatory, or data residency requirements</strong></p>
+          <p>Correct. Some rules or policies favor keeping data in owned facilities.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/405" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/463" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-acquisition-and-preparation/">Data Acquisition and Preparation</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> Select the correct definition of Filter.</p>
+        <p class="seo-cq-text"><strong>3.</strong> A daily load accidentally ran twice, inserting each order a second time. Which check best detects this kind of duplication?</p>
         
-        <ul class="seo-cq-choices"><li>A. Nested queries place one query inside another so the inner query can provide values or results for the outer query.</li><li>B. Indexing creates a data structure that helps a database find rows more quickly without scanning every record.</li><li>C. Parameterization uses placeholders for query values to improve reuse, safety, and manageability.</li><li>D. A filter limits data to rows or records that meet specified conditions.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Checking that every order total is positive and below a set maximum value</li><li>B. Verifying that the order date column uses one consistent date format</li><li>C. Comparing the number of columns in today&#39;s file with yesterday&#39;s file</li><li>D. Counting rows per order ID and flagging any ID that appears more than once</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. A filter limits data to rows or records that meet specified conditions.</strong></p>
-          <p>A filter limits data to rows or records that meet specified conditions. This is the correct answer.</p>
+          <p><strong>Answer: D. Counting rows per order ID and flagging any ID that appears more than once</strong></p>
+          <p>A uniqueness check on the business key reveals records loaded more than once.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/424" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/501" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-acquisition-and-preparation/">Data Acquisition and Preparation</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> If an analyst misidentifies Nested queries, the wrong data technique could be applied. Which option is correct?</p>
+        <p class="seo-cq-text"><strong>4.</strong> An analyst adds weather data to store sales records to see whether rain affects sales. What is this called?</p>
         
-        <ul class="seo-cq-choices"><li>A. Operationally, Indexing creates a data structure that helps a database find rows more quickly without scanning every record.</li><li>B. Operationally, Parameterization uses placeholders for query values to improve reuse, safety, and manageability.</li><li>C. Operationally, Nested queries place one query inside another so the inner query can provide values or results for the outer query.</li><li>D. Operationally, Subsets reduce the amount of data processed by selecting only relevant rows, columns, or samples.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Data deletion, removing fields that are not needed for the analysis</li><li>B. Data sampling, selecting a subset of records for faster analysis</li><li>C. Data validation, checking values against format and range rules</li><li>D. Data augmentation, enriching a dataset with additional context or attributes</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Operationally, Nested queries place one query inside another so the inner query can provide values or results for the outer query.</strong></p>
-          <p>Nested queries place one query inside another so the inner query can provide values or results for the outer query. Misidentifying it can lead to applying the wrong data technique. This is the correct answer.</p>
+          <p><strong>Answer: D. Data augmentation, enriching a dataset with additional context or attributes</strong></p>
+          <p>Augmentation adds new data or attributes, such as weather, to improve analysis.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-analysis/642" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-analysis/589" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-analysis/">Data Analysis</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> When you encounter String functions during an analysis task, which definition applies?</p>
+        <p class="seo-cq-text"><strong>5.</strong> What does an individual contributor audience usually need from a report?</p>
         
-        <ul class="seo-cq-choices"><li>A. In this scenario, Basic statistical methods summarize, explain, infer, predict, or recommend actions from data.</li><li>B. In this scenario, Prescriptive analytics recommends actions or decisions based on data, constraints, goals, and possible outcomes.</li><li>C. In this scenario, Descriptive analytics summarizes what has happened using measures, trends, totals, categories, and historical patterns.</li><li>D. In this scenario, String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case.</li></ul>
+        <ul class="seo-cq-choices"><li>A. High-level strategy summaries meant for the board of directors</li><li>B. Actionable detail for daily work, such as their queue or targets</li><li>C. Company-wide yearly totals with no breakdown by person or task</li><li>D. Detailed data warehouse design documents, table schemas, and load jobs</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. In this scenario, String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case.</strong></p>
-          <p>String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case. Identifying it correctly determines which technique or measure to apply. This is the correct answer.</p>
+          <p><strong>Answer: B. Actionable detail for daily work, such as their queue or targets</strong></p>
+          <p>Individual contributors need specific, operational information they can act on.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-analysis/634" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-analysis/619" data-key="2">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-analysis/">Data Analysis</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> An analyst is working with Logical functions. Which answer best describes its purpose or behavior?</p>
+        <p class="seo-cq-text"><strong>6.</strong> An analyst writes a calculated column for profit margin on each row and then sums it in a chart. The totals are wrong. What would fix this?</p>
         
-        <ul class="seo-cq-choices"><li>A. In this scenario, Measures of dispersion describe how spread out values are, such as range, variance, standard deviation, or interquartile range.</li><li>B. In this scenario, Logical functions evaluate conditions and return results based on true/false logic or conditional rules.</li><li>C. In this scenario, Date functions calculate, extract, compare, or format date and time values.</li><li>D. In this scenario, String functions manipulate text by extracting, joining, trimming, replacing, searching, or changing case.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Round the calculated column to whole numbers before summing it</li><li>B. Sort the rows by margin so the largest margins are summed first</li><li>C. Define margin as a measure of total profit divided by total revenue</li><li>D. Delete the rows with low margins so the total looks more accurate</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. In this scenario, Logical functions evaluate conditions and return results based on true/false logic or conditional rules.</strong></p>
-          <p>Logical functions evaluate conditions and return results based on true/false logic or conditional rules. Identifying it correctly determines which technique or measure to apply. This is the correct answer.</p>
+          <p><strong>Answer: C. Define margin as a measure of total profit divided by total revenue</strong></p>
+          <p>Ratios should be computed at the aggregated level, which measures do correctly.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/visualization-and-reporting/745" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/visualization-and-reporting/682" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/visualization-and-reporting/">Visualization and Reporting</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> How is Ad hoc report best described in a visualization and reporting context?</p>
+        <p class="seo-cq-text"><strong>7.</strong> A retail chain wants managers to see at a glance which states had the highest sales growth last quarter. Which visual fits best?</p>
         
-        <ul class="seo-cq-choices"><li>A. A dynamic dashboard updates, filters, or responds interactively based on data refreshes or user actions.</li><li>B. Report frequency defines how often a report or dashboard is delivered, refreshed, or generated.</li><li>C. An ad hoc report is created for a specific one-time question, situation, or request rather than a standing schedule.</li><li>D. A recurring report is produced on a regular schedule such as daily, weekly, monthly, or quarterly.</li></ul>
+        <ul class="seo-cq-choices"><li>A. A pie chart with one slice for each state&#39;s growth</li><li>B. A choropleth map with states shaded by growth rate</li><li>C. A pivot table listed alphabetically by state name</li><li>D. A line chart with one line for each of the 50 states</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. An ad hoc report is created for a specific one-time question, situation, or request rather than a standing schedule.</strong></p>
-          <p>An ad hoc report is created for a specific one-time question, situation, or request rather than a standing schedule. This is the correct answer.</p>
+          <p><strong>Answer: B. A choropleth map with states shaded by growth rate</strong></p>
+          <p>A choropleth (filled) map shades each state by its value, so regional patterns show at a glance.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-data-plus/data-governance/927" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-data-plus/data-governance/864" data-key="2">
         <p class="seo-cq-dom"><a href="/comptia-data-plus/data-governance/">Data Governance</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> A project note mentions Encryption at rest along with nearby data governance concepts. Which statement matches the actual concept?</p>
+        <p class="seo-cq-text"><strong>8.</strong> Analysts waste hours finding which table holds current sales. What governance improvement helps most?</p>
         
-        <ul class="seo-cq-choices"><li>A. Operationally, encryption transforms readable data into unreadable ciphertext unless the proper key is used.</li><li>B. The most accurate interpretation is that encryption at rest protects stored data on disks, databases, backups, or storage platforms.</li><li>C. Operationally, encryption in transit protects data while it moves across networks or between systems.</li><li>D. Operationally, data usage defines how data may be accessed, processed, analyzed, shared, or applied for business purposes.</li></ul>
+        <ul class="seo-cq-choices"><li>A. More copies of the sales table placed in additional folders so that one is easier to find</li><li>B. Fewer column names</li><li>C. A data catalog with metadata such as owner, description, and freshness</li><li>D. A new server</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. The most accurate interpretation is that encryption at rest protects stored data on disks, databases, backups, or storage platforms.</strong></p>
-          <p>Encryption at rest protects stored data on disks, databases, backups, or storage platforms. Encryption at rest helps protect sensitive data and control how it is accessed, used, shared, or exposed. This is the correct answer.</p>
+          <p><strong>Answer: C. A data catalog with metadata such as owner, description, and freshness</strong></p>
+          <p>Correct. Metadata makes the right table easy to identify.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

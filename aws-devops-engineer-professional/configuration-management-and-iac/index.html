@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-devops-engineer-professional/configuration-management-and-iac/",
       "image": "https://quizbuffet.com/icons/og/aws-devops-engineer-professional-configuration-management-and-iac.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Configuration Management and IaC"
@@ -272,7 +272,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A version-controlled template with Resources, Parameters, Outputs, and explicit dependencies where needed</li>
-            <li class="seo-sample-answer">B. A runbook that asks operators to create resources in console order</li>
+            <li class="seo-sample-answer">B. A runbook that asks operators to create each resource in console order and record the IDs in a shared spreadsheet</li>
             <li class="seo-sample-answer">C. A plain text checklist stored with no resource definitions</li>
             <li class="seo-sample-answer">D. A single unmanaged JSON file containing only resource names</li>
         </ul>
@@ -283,7 +283,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Outputs with an export or a consumed stack output pattern</li>
-            <li class="seo-sample-answer">B. Mappings only</li>
+            <li class="seo-sample-answer">B. Mappings that hold the endpoint value for each environment and Region</li>
             <li class="seo-sample-answer">C. Conditions only</li>
             <li class="seo-sample-answer">D. Metadata only</li>
         </ul>
@@ -317,7 +317,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Let every tool update every resource whenever it detects drift</li>
             <li class="seo-sample-answer seo-sample-correct">B. Use each IaC tool with clear ownership boundaries to avoid conflicting resource management</li>
-            <li class="seo-sample-answer">C. Disable all state and drift tracking because two tools are present</li>
+            <li class="seo-sample-answer">C. Disable all state files and drift tracking because two tools are present, so neither tool reports conflicts</li>
             <li class="seo-sample-answer">D. Convert all infrastructure changes into manual console steps</li>
         </ul>
         <p class="seo-sample-explain">Multiple IaC tools can coexist when ownership is explicit and the same resource is not managed by competing systems. This is the correct answer.</p>
@@ -326,7 +326,7 @@
         <summary>A CloudFormation template creates an Auto Scaling group and an Application Load Balancer target group. The group should not launch instances until the target group exists. What should the template use if implicit references are insufficient?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A random sleep command in a developer laptop script</li>
+            <li class="seo-sample-answer">A. A sleep command in a wrapper script that waits a few minutes before the Auto Scaling group is created</li>
             <li class="seo-sample-answer">B. A resource tag named CreateAfter</li>
             <li class="seo-sample-answer seo-sample-correct">C. DependsOn or references that express the resource dependency</li>
             <li class="seo-sample-answer">D. A longer stack name</li>
@@ -348,7 +348,7 @@
         <summary>A security team wants infrastructure templates to be reviewed like application code. What template management practice is best?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Allow operators to edit live stack resources directly for speed</li>
+            <li class="seo-sample-answer">A. Allow operators to edit live stack resources directly in the console for speed, then update the template afterward</li>
             <li class="seo-sample-answer">B. Store the only template copy in a local downloads folder</li>
             <li class="seo-sample-answer">C. Recreate templates from CloudTrail after each release</li>
             <li class="seo-sample-answer seo-sample-correct">D. Keep templates in version control and require pull request review before deployment</li>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-devops-engineer-professional/">&larr; Back to <span translate="no">DOP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

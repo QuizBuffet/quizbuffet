@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-javascript/variables-data-types-functions/",
       "image": "https://quizbuffet.com/icons/og/its-javascript-variables-data-types-functions.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Variables, Data Types, and Functions"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A form value is checked with `console.log(typeof \"42\");`. What is logged?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "`string`."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A variable is declared but never assigned: `let price; console.log(price);`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,18 +215,26 @@
         },
         {
           "@type": "Question",
-          "name": "A data loader inspects an empty value: `console.log(typeof null);`. What is logged?",
+          "name": "A username check runs `console.log(\"Hello\".length);`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`object` is logged."
+            "text": "Logs `5`."
           }
         },
         {
           "@type": "Question",
-          "name": "A shipping form parses a weight: `console.log(parseFloat(\"3.5kg\") + 1);`. What is logged?",
+          "name": "A search helper chains string methods: `console.log(\"JavaScript\".toUpperCase().indexOf(\"S\"));`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`4.5` is logged. parseFloat reads 3.5 and stops at k, and 3.5 + 1 is 4.5."
+            "text": "It logs `4`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Input with no digits is parsed: `console.log(parseInt(\"abc\"));`. What is logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Output: `NaN`."
           }
         }
       ]
@@ -266,17 +266,6 @@
       <p><strong>125 exam-style questions</strong> covering <strong>25% of the <span translate="no">ITS JavaScript</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/101">
-        <summary>A form value is checked with `console.log(typeof &quot;42&quot;);`. What is logged?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `number`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `string`</li>
-            <li class="seo-sample-answer">C. `integer`</li>
-            <li class="seo-sample-answer">D. `text`</li>
-        </ul>
-        <p class="seo-sample-explain">Anything in quotes is a string, even if it looks numeric.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/102">
         <summary>A variable is declared but never assigned: `let price; console.log(price);`. What is logged?</summary>
         
@@ -288,27 +277,27 @@
         </ul>
         <p class="seo-sample-explain">A declared variable with no value holds undefined.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/108">
-        <summary>A data loader inspects an empty value: `console.log(typeof null);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/107">
+        <summary>A username check runs `console.log(&quot;Hello&quot;.length);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `undefined` is logged</li>
-            <li class="seo-sample-answer">B. `empty` is logged</li>
-            <li class="seo-sample-answer seo-sample-correct">C. `object` is logged</li>
-            <li class="seo-sample-answer">D. `null` is logged</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Logs `5`</li>
+            <li class="seo-sample-answer">B. Logs `6`</li>
+            <li class="seo-sample-answer">C. Logs `undefined`</li>
+            <li class="seo-sample-answer">D. Logs `4`</li>
         </ul>
-        <p class="seo-sample-explain">A long-standing quirk makes typeof null return object.</p>
+        <p class="seo-sample-explain">length counts every character in the string.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/109">
-        <summary>A shipping form parses a weight: `console.log(parseFloat(&quot;3.5kg&quot;) + 1);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/113">
+        <summary>A search helper chains string methods: `console.log(&quot;JavaScript&quot;.toUpperCase().indexOf(&quot;S&quot;));`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `4` is logged</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `4.5` is logged</li>
-            <li class="seo-sample-answer">C. `3.5kg1` is logged</li>
-            <li class="seo-sample-answer">D. `NaN` is logged</li>
+            <li class="seo-sample-answer">A. It logs `-1`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. It logs `4`</li>
+            <li class="seo-sample-answer">C. It logs `5`</li>
+            <li class="seo-sample-answer">D. It logs `0`</li>
         </ul>
-        <p class="seo-sample-explain">parseFloat reads 3.5 and stops at k, and 3.5 + 1 is 4.5.</p>
+        <p class="seo-sample-explain">JAVASCRIPT has S at index 4, counting from 0.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/110">
         <summary>Input with no digits is parsed: `console.log(parseInt(&quot;abc&quot;));`. What is logged?</summary>
@@ -321,38 +310,49 @@
         </ul>
         <p class="seo-sample-explain">When no digits start the string, parseInt returns NaN.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/114">
-        <summary>A puzzle on a code review asks for `console.log(typeof typeof 42);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/109">
+        <summary>A shipping form parses a weight: `console.log(parseFloat(&quot;3.5kg&quot;) + 1);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. It logs `number`</li>
-            <li class="seo-sample-answer">B. It logs `typeof`</li>
-            <li class="seo-sample-answer">C. It logs `undefined`</li>
-            <li class="seo-sample-answer seo-sample-correct">D. It logs `string`</li>
+            <li class="seo-sample-answer">A. `4` is logged</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `4.5` is logged</li>
+            <li class="seo-sample-answer">C. `3.5kg1` is logged</li>
+            <li class="seo-sample-answer">D. `NaN` is logged</li>
         </ul>
-        <p class="seo-sample-explain">typeof 42 is the string number, and typeof of any string is string.</p>
+        <p class="seo-sample-explain">parseFloat reads 3.5 and stops at k, and 3.5 + 1 is 4.5.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/115">
-        <summary>A price parser runs `console.log(parseInt(&quot;12.99&quot;), parseFloat(&quot;12.99.5&quot;));`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/117">
+        <summary>A calculator demo evaluates text: `console.log(eval(&quot;10 / 4&quot;) + 1);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. `12 12.99`</li>
-            <li class="seo-sample-answer">B. `13 12.99`</li>
-            <li class="seo-sample-answer">C. `12 NaN`</li>
-            <li class="seo-sample-answer">D. `12.99 12.995`</li>
+            <li class="seo-sample-answer">A. Logs `2.51`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Logs `3.5`</li>
+            <li class="seo-sample-answer">C. Logs `3`</li>
+            <li class="seo-sample-answer">D. Logs `10 / 41`</li>
         </ul>
-        <p class="seo-sample-explain">parseInt stops at the point, and parseFloat stops at the second point.</p>
+        <p class="seo-sample-explain">eval runs the text as code, giving 2.5, and then 1 is added.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/120">
-        <summary>A compact display uses `console.log((1234.5).toPrecision(2));`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/118">
+        <summary>A US report formats a large value: `console.log((1234567.891).toLocaleString(&quot;en-US&quot;));`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Logs `12`</li>
-            <li class="seo-sample-answer">B. Logs `1200`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Logs `1.2e+3`</li>
-            <li class="seo-sample-answer">D. Logs `1234.50`</li>
+            <li class="seo-sample-answer">A. `1234567.891`</li>
+            <li class="seo-sample-answer">B. `1,234,567.89`</li>
+            <li class="seo-sample-answer">C. `1.234.567,891`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `1,234,567.891`</li>
         </ul>
-        <p class="seo-sample-explain">Two significant digits cannot show 1234 normally, so exponent form is used.</p>
+        <p class="seo-sample-explain">en-US groups thousands with commas and keeps up to three decimals.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-javascript/variables-data-types-functions/123">
+        <summary>Strict mode is limited to one function: `function f() { &quot;use strict&quot;; y = 1; } x = 2; console.log(x); f();`. What happens?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. 2 is logged, then f throws a ReferenceError</li>
+            <li class="seo-sample-answer">B. Nothing runs, because of a SyntaxError</li>
+            <li class="seo-sample-answer">C. A ReferenceError for x before anything logs</li>
+            <li class="seo-sample-answer">D. 2 is logged and nothing else happens</li>
+        </ul>
+        <p class="seo-sample-explain">The outer code is sloppy, so x works; inside f the undeclared y fails.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -377,7 +377,7 @@
       </ul>
       <p><a href="/its-javascript/">&larr; Back to <span translate="no">ITS JavaScript</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

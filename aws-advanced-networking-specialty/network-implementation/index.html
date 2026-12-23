@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-advanced-networking-specialty/network-implementation/",
       "image": "https://quizbuffet.com/icons/og/aws-advanced-networking-specialty-network-implementation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Implementation"
@@ -270,9 +270,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Provide the LOA-CFA and confirm the port location, cross-connect details, optics, and speed settings</li>
-            <li class="seo-sample-answer">B. Use a single hosted zone for both internet and split-horizon private records without separation</li>
-            <li class="seo-sample-answer">C. Disable VPC route propagation and manage every prefix manually at scale</li>
-            <li class="seo-sample-answer">D. Use ALB access logs as the primary source for VPC-internal east-west traffic analysis</li>
+            <li class="seo-sample-answer">B. Provide the VIF VLAN ID, BGP ASN and MD5 key to the facility so it can patch the circuit to AWS</li>
+            <li class="seo-sample-answer">C. Send the facility the Site-to-Site VPN configuration file downloaded from the VPC console</li>
+            <li class="seo-sample-answer">D. Ask AWS Support to ship a router to the colocation facility for the cross-connect</li>
         </ul>
         <p class="seo-sample-explain">The facility can complete the cross-connect only when the authorization, port assignment, and physical interface details align.</p>
       </details>
@@ -281,9 +281,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. End-to-end MTU compatibility across routers, VIFs, AWS paths, and instances</li>
-            <li class="seo-sample-answer">B. Skip BFD and rely on default BGP keepalive timers for sub-second failover</li>
-            <li class="seo-sample-answer">C. Use a single shared CDK app deployed manually for production and dev</li>
-            <li class="seo-sample-answer">D. Advertise the same prefix from every BGP peer with identical attributes</li>
+            <li class="seo-sample-answer">B. Only the MTU setting on the customer router interface facing Direct Connect</li>
+            <li class="seo-sample-answer">C. That the VPC has DNS hostnames turned on so jumbo frames can be resolved</li>
+            <li class="seo-sample-answer">D. That the instances use a cluster placement group so jumbo frames are allowed</li>
         </ul>
         <p class="seo-sample-explain">Large frames work only when every segment in the data path supports the selected MTU.</p>
       </details>
@@ -291,10 +291,10 @@
         <summary>A company wants two 10 Gbps Direct Connect connections to behave as a single logical bundle. What should the engineer create?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Treat AWS PrivateLink as a layer 3 routed mesh between VPCs</li>
+            <li class="seo-sample-answer">A. Two separate private virtual interfaces on each connection, joined by ECMP at the VPC</li>
             <li class="seo-sample-answer seo-sample-correct">B. A Direct Connect link aggregation group using compatible dedicated connections</li>
-            <li class="seo-sample-answer">C. Use AWS Firewall Manager only after each account opts in individually with no central policy</li>
-            <li class="seo-sample-answer">D. Use ACM-imported certificates without renewal monitoring or alerting</li>
+            <li class="seo-sample-answer">C. A Direct Connect gateway with both connections associated in different Regions</li>
+            <li class="seo-sample-answer">D. A hosted connection that the partner upgrades to 20 Gbps on one port</li>
         </ul>
         <p class="seo-sample-explain">A link aggregation group combines supported Direct Connect circuits for a single logical bundle with greater aggregate capacity.</p>
       </details>
@@ -302,10 +302,10 @@
         <summary>The AWS Direct Connect port is available, but the customer router does not show link up. What should be checked first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use an external CA without ACM Private CA for AWS-native certificate distribution</li>
+            <li class="seo-sample-answer">A. BGP neighbor state, ASN and MD5 key on the private virtual interface</li>
             <li class="seo-sample-answer seo-sample-correct">B. Cross-connect status, optics, cabling, speed, duplex, and interface state</li>
-            <li class="seo-sample-answer">C. Use a Site-to-Site VPN as the only path for sustained 10 Gbps throughput</li>
-            <li class="seo-sample-answer">D. Use AWS PrivateLink to share full IP-level connectivity between two VPCs</li>
+            <li class="seo-sample-answer">C. The VPC route tables and the virtual private gateway route propagation</li>
+            <li class="seo-sample-answer">D. The customer gateway object and VPN tunnel options in the AWS console</li>
         </ul>
         <p class="seo-sample-explain">A physical link failure is most likely corrected by verifying the facility patch, transceivers, and interface negotiation.</p>
       </details>
@@ -313,10 +313,10 @@
         <summary>A static VPN route to a newly added on-premises CIDR is missing. What action is required?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use sticky sessions to compensate for missing identity tokens in API calls</li>
+            <li class="seo-sample-answer">A. Wait for BGP to learn the new CIDR, since static VPNs import prefixes automatically</li>
             <li class="seo-sample-answer seo-sample-correct">B. Add the new CIDR to the VPN static routes and update corresponding on-premises routing</li>
-            <li class="seo-sample-answer">C. Skip CloudFormation drift detection and trust manual change tickets</li>
-            <li class="seo-sample-answer">D. Use a Direct Connect public VIF to reach a private VPC subnet</li>
+            <li class="seo-sample-answer">C. Turn on route propagation in the VPC route table and nothing else</li>
+            <li class="seo-sample-answer">D. Recreate the VPN connection so the new on-premises CIDR is discovered</li>
         </ul>
         <p class="seo-sample-explain">Static routing does not learn new prefixes automatically, so each side must include the new destination.</p>
       </details>
@@ -324,10 +324,10 @@
         <summary>A private virtual interface remains down after the circuit comes up. Which settings should be matched on the customer router?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Place the customer gateway IP inside the VPC CIDR range</li>
-            <li class="seo-sample-answer">B. Choose subnets without ENA-supported instance types for high packet-per-second workloads</li>
+            <li class="seo-sample-answer">A. The LOA-CFA, cross-connect ID and optic type, which must match before BGP starts</li>
+            <li class="seo-sample-answer">B. The customer gateway public IP and IPsec pre-shared keys for each tunnel</li>
             <li class="seo-sample-answer seo-sample-correct">C. VLAN tag, BGP peer addresses, ASN, authentication if used, and allowed prefixes</li>
-            <li class="seo-sample-answer">D. Create a public hosted zone to serve only VPC-internal DNS queries</li>
+            <li class="seo-sample-answer">D. The VPC route table entries and the security groups of the target instances</li>
         </ul>
         <p class="seo-sample-explain">A VIF requires the logical VLAN and BGP parameters to match before route exchange can occur.</p>
       </details>
@@ -335,10 +335,10 @@
         <summary>A design requires resilience to a colocation facility failure. What implementation meets the requirement?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use the AWS CLI from a developer laptop as the production deployment automation tool</li>
-            <li class="seo-sample-answer">B. Use an ALB host-based routing rule to load balance non-HTTP TCP services</li>
+            <li class="seo-sample-answer">A. Two connections on separate customer devices at the same Direct Connect location, sharing one meet-me room and patch panel</li>
+            <li class="seo-sample-answer">B. One connection with a link aggregation group across four ports on one router</li>
             <li class="seo-sample-answer seo-sample-correct">C. Provision redundant Direct Connect connections in separate locations with diverse customer equipment where possible</li>
-            <li class="seo-sample-answer">D. Use Global Accelerator to reduce data egress charges to on-premises</li>
+            <li class="seo-sample-answer">D. A single connection with a larger port speed and a 4-hour support SLA</li>
         </ul>
         <p class="seo-sample-explain">Facility and equipment diversity reduces the chance that one site or router failure removes all private connectivity.</p>
       </details>
@@ -346,9 +346,9 @@
         <summary>A hosted connection appears in the customer account but cannot be used yet. What is the required AWS-side step?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use AS_PATH prepending to make a path more preferred than its peer</li>
-            <li class="seo-sample-answer">B. Use Route 53 Resolver outbound endpoints inside an isolated subnet without on-prem reachability</li>
-            <li class="seo-sample-answer">C. Use DNS TTL values as a hybrid routing protocol</li>
+            <li class="seo-sample-answer">A. Create a new LOA-CFA request so the partner can reprovision the hosted port</li>
+            <li class="seo-sample-answer">B. Associate the hosted connection with a link aggregation group in the account</li>
+            <li class="seo-sample-answer">C. Wait for AWS to create the virtual interface automatically after 24 hours</li>
             <li class="seo-sample-answer seo-sample-correct">D. Accept the hosted connection and create the required virtual interface</li>
         </ul>
         <p class="seo-sample-explain">Hosted connectivity is not usable by the customer account until it is accepted and a VIF is configured.</p>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-advanced-networking-specialty/">&larr; Back to <span translate="no">ANS-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

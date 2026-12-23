@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-developer-associate/security/",
       "image": "https://quizbuffet.com/icons/og/aws-developer-associate-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Security"
@@ -218,7 +218,7 @@
           "name": "A developer wants application users to authenticate through a social provider but keep authorization decisions in the application. Which split is appropriate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use the identity provider for authentication and application logic for authorization."
+            "text": "The identity provider authenticates; application logic authorizes."
           }
         },
         {
@@ -272,7 +272,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. Use Amazon Cognito federation with the corporate identity provider</li>
             <li class="seo-sample-answer">B. Create IAM users for every employee</li>
             <li class="seo-sample-answer">C. Store corporate passwords in DynamoDB</li>
-            <li class="seo-sample-answer">D. Use an API Gateway usage plan as the identity provider</li>
+            <li class="seo-sample-answer">D. Use an API Gateway usage plan as the identity provider for employees</li>
         </ul>
         <p class="seo-sample-explain">Amazon Cognito can federate users from a SAML identity provider and issue tokens that the application can use for authenticated access. This is the correct answer.</p>
       </details>
@@ -280,9 +280,9 @@
         <summary>A developer wants application users to authenticate through a social provider but keep authorization decisions in the application. Which split is appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Use the identity provider for authentication and application logic for authorization</li>
+            <li class="seo-sample-answer seo-sample-correct">A. The identity provider authenticates; application logic authorizes</li>
             <li class="seo-sample-answer">B. Use S3 bucket ACLs as the user login system</li>
-            <li class="seo-sample-answer">C. Treat every authenticated user as an administrator</li>
+            <li class="seo-sample-answer">C. Treat every authenticated user as an administrator of the application</li>
             <li class="seo-sample-answer">D. Use KMS encryption context as the user directory</li>
         </ul>
         <p class="seo-sample-explain">The identity provider proves who the user is; the application can still enforce resource-level decisions from claims and its own data. This is the correct answer.</p>
@@ -305,7 +305,7 @@
             <li class="seo-sample-answer">A. The user&#39;s plaintext password</li>
             <li class="seo-sample-answer seo-sample-correct">B. Group or role claims in the validated token</li>
             <li class="seo-sample-answer">C. The API Gateway deployment ID</li>
-            <li class="seo-sample-answer">D. The Lambda function memory size</li>
+            <li class="seo-sample-answer">D. The Lambda function memory size and timeout settings</li>
         </ul>
         <p class="seo-sample-explain">Cognito group membership can appear in token claims, letting the backend enforce role-specific behavior after token validation. This is the correct answer.</p>
       </details>
@@ -315,7 +315,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Increase DynamoDB read capacity</li>
             <li class="seo-sample-answer seo-sample-correct">B. Use secure token storage patterns and reduce script exposure</li>
-            <li class="seo-sample-answer">C. Use a longer SQS visibility timeout</li>
+            <li class="seo-sample-answer">C. Use a longer SQS visibility timeout for the token refresh queue</li>
             <li class="seo-sample-answer">D. Add a Lambda layer for logging only</li>
         </ul>
         <p class="seo-sample-explain">Bearer tokens can be used by anyone who obtains them, so storage choices and XSS defenses directly affect token safety. This is the correct answer.</p>
@@ -348,7 +348,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Lambda reserved concurrency</li>
             <li class="seo-sample-answer">B. DynamoDB conditional write</li>
-            <li class="seo-sample-answer">C. CloudFront origin request policy</li>
+            <li class="seo-sample-answer">C. CloudFront origin request policy that forwards the token header</li>
             <li class="seo-sample-answer seo-sample-correct">D. A JWT authorizer or Cognito authorizer on the API</li>
         </ul>
         <p class="seo-sample-explain">An API authorizer can validate token issuer, audience, signature, and claims before the backend handler is invoked. This is the correct answer.</p>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-developer-associate/">&larr; Back to <span translate="no">DVA-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DVA-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

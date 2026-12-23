@@ -156,7 +156,7 @@
       "description": "AWS Certified Developer Associate (DVA-C02) validates the ability to develop, test, deploy, and debug AWS cloud-based applications. It covers application development with Lambda, API Gateway, SDKs, DynamoDB and other data stores, security (IAM, KMS, Cognito, secrets), CI/CD with CodeBuild/CodePipeline/CodeDeploy and SAM/CloudFormation, plus troubleshooting and optimization with CloudWatch and X-Ray.",
       "url": "https://quizbuffet.com/aws-developer-associate/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified Developer Associate",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -360,7 +360,7 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Only a longer token expiration"
+              "text": "Only a longer token expiration for the user sessions"
             },
             {
               "@type": "Answer",
@@ -392,7 +392,7 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "A CSS lint test"
+              "text": "A linter run on the function source code"
             },
             {
               "@type": "Answer",
@@ -402,7 +402,7 @@
             {
               "@type": "Answer",
               "position": 3,
-              "text": "A DNS lookup for the API domain only"
+              "text": "A DNS lookup for the API domain only, run from the build server"
             }
           ],
           "acceptedAnswer": {
@@ -461,7 +461,7 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Only in the client browser after success"
+              "text": "Only in the client browser after a successful checkout completes"
             },
             {
               "@type": "Answer",
@@ -488,7 +488,7 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "API Gateway stage description only"
+              "text": "API Gateway stage description and the stage's deployment history only"
             },
             {
               "@type": "Answer",
@@ -596,7 +596,7 @@
       "description": "Free AWS Certified Developer Associate practice exam online: 500 DVA-C02 questions with explanations across all four domains. No signup.",
       "url": "https://quizbuffet.com/aws-developer-associate/",
       "datePublished": "2026-05-06",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-developer-associate.png",
       "author": {
@@ -703,7 +703,7 @@
         <p class="seo-cq-dom"><a href="/aws-developer-associate/security/">2.0 Security</a></p>
         <p class="seo-cq-text"><strong>4.</strong> A compliance requirement says data must be protected both while stored and while sent to users. What should the developer combine?</p>
         
-        <ul class="seo-cq-choices"><li>A. Only a longer token expiration</li><li>B. At-rest encryption and TLS for client connections</li><li>C. Only a dead-letter queue</li><li>D. Only a CloudWatch alarm</li></ul>
+        <ul class="seo-cq-choices"><li>A. Only a longer token expiration for the user sessions</li><li>B. At-rest encryption and TLS for client connections</li><li>C. Only a dead-letter queue</li><li>D. Only a CloudWatch alarm</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: B. At-rest encryption and TLS for client connections</strong></p>
           <p>Stored data and network traffic are different exposure points, so both at-rest encryption and TLS are needed. This is the correct answer.</p>
@@ -713,7 +713,7 @@
         <p class="seo-cq-dom"><a href="/aws-developer-associate/deployment/">3.0 Deployment</a></p>
         <p class="seo-cq-text"><strong>5.</strong> A deployment succeeds but the application cannot call DynamoDB. Which test is useful?</p>
         
-        <ul class="seo-cq-choices"><li>A. An integration test that performs the expected table operation</li><li>B. A CSS lint test</li><li>C. A repository branch name check only</li><li>D. A DNS lookup for the API domain only</li></ul>
+        <ul class="seo-cq-choices"><li>A. An integration test that performs the expected table operation</li><li>B. A linter run on the function source code</li><li>C. A repository branch name check only</li><li>D. A DNS lookup for the API domain only, run from the build server</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: A. An integration test that performs the expected table operation</strong></p>
           <p>A deployed integration test validates IAM permissions, table name configuration, and SDK behavior together. This is the correct answer.</p>
@@ -733,7 +733,7 @@
         <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
         <p class="seo-cq-text"><strong>7.</strong> A developer wants a metric whenever a downstream payment call fails. Where should the metric be emitted?</p>
         
-        <ul class="seo-cq-choices"><li>A. Only in the deployment template comments</li><li>B. Only in the client browser after success</li><li>C. In the error-handling path that detects the failed payment call</li><li>D. Only in a nightly manual report</li></ul>
+        <ul class="seo-cq-choices"><li>A. Only in the deployment template comments</li><li>B. Only in the client browser after a successful checkout completes</li><li>C. In the error-handling path that detects the failed payment call</li><li>D. Only in a nightly manual report</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. In the error-handling path that detects the failed payment call</strong></p>
           <p>Emitting the metric at the point of detected failure ties the count to the actual application outcome. This is the correct answer.</p>
@@ -743,7 +743,7 @@
         <p class="seo-cq-dom"><a href="/aws-developer-associate/troubleshooting-and-optimization/">4.0 Troubleshooting and Optimization</a></p>
         <p class="seo-cq-text"><strong>8.</strong> A Lambda function times out while calling an RDS database in a private subnet. What should be investigated?</p>
         
-        <ul class="seo-cq-choices"><li>A. API Gateway stage description only</li><li>B. Lambda function tags only</li><li>C. VPC routing, security groups, DNS, and database connection handling</li><li>D. CloudTrail event selector names</li></ul>
+        <ul class="seo-cq-choices"><li>A. API Gateway stage description and the stage&#39;s deployment history only</li><li>B. Lambda function tags only</li><li>C. VPC routing, security groups, DNS, and database connection handling</li><li>D. CloudTrail event selector names</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. VPC routing, security groups, DNS, and database connection handling</strong></p>
           <p>Private database integration failures can come from network path, security controls, name resolution, or connection exhaustion. This is the correct answer.</p>
@@ -973,7 +973,7 @@
       <p>QuizBuffet's AWS Certified Developer Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DVA-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -1077,7 +1077,7 @@
       <p class="cert-acro-link"><a href="/aws-developer-associate/acronyms/">All 48 DVA-C02 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

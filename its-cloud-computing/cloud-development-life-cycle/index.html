@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-cloud-computing/cloud-development-life-cycle/",
       "image": "https://quizbuffet.com/icons/og/its-cloud-computing-cloud-development-life-cycle.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Implementing the Cloud Development Life Cycle"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Why should a source code management system be set up before a team starts writing cloud app code?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It tracks every change and lets the team work together safely."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "In Git, what is a commit?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,18 +215,26 @@
         },
         {
           "@type": "Question",
-          "name": "Why does a developer create a branch before building a new feature?",
+          "name": "What is a code repository?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To work on changes apart from the main code until they are ready."
+            "text": "A store for a project's files and their full change history."
           }
         },
         {
           "@type": "Question",
-          "name": "Which files should usually be listed in .gitignore?",
+          "name": "Why does a project keep a file such as requirements.txt or package.json?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Secrets, local settings, and generated build output."
+            "text": "It lists the packages the app needs so setup is repeatable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a developer create a branch before building a new feature?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "To work on changes apart from the main code until they are ready."
           }
         }
       ]
@@ -266,17 +266,6 @@
       <p><strong>90 exam-style questions</strong> covering <strong>18% of the <span translate="no">ITS Cloud</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cloud-computing/">IT Specialist Cloud Computing practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/281">
-        <summary>Why should a source code management system be set up before a team starts writing cloud app code?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. It makes the code run faster once it is deployed to the cloud provider</li>
-            <li class="seo-sample-answer">B. It replaces the need for any testing</li>
-            <li class="seo-sample-answer seo-sample-correct">C. It tracks every change and lets the team work together safely</li>
-            <li class="seo-sample-answer">D. It hosts the production app for users</li>
-        </ul>
-        <p class="seo-sample-explain">Version history and collaboration start from the first line.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/282">
         <summary>In Git, what is a commit?</summary>
         
@@ -288,27 +277,16 @@
         </ul>
         <p class="seo-sample-explain">Commits record what changed and why.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/285">
-        <summary>Why does a developer create a branch before building a new feature?</summary>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/283">
+        <summary>What is a code repository?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. To work on changes apart from the main code until they are ready</li>
-            <li class="seo-sample-answer">B. To delete the main code and start fresh</li>
-            <li class="seo-sample-answer">C. To make the repository public for everyone on the internet to download</li>
-            <li class="seo-sample-answer">D. To speed up the production servers</li>
+            <li class="seo-sample-answer">A. A virtual machine that only runs databases for the development team</li>
+            <li class="seo-sample-answer">B. A monitoring dashboard for app errors</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A store for a project&#39;s files and their full change history</li>
+            <li class="seo-sample-answer">D. A pricing sheet for cloud services</li>
         </ul>
-        <p class="seo-sample-explain">Branches keep unfinished work isolated.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/286">
-        <summary>Which files should usually be listed in .gitignore?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Secrets, local settings, and generated build output</li>
-            <li class="seo-sample-answer">B. The main source code files of the app</li>
-            <li class="seo-sample-answer">C. The README that explains the project</li>
-            <li class="seo-sample-answer">D. The list of package dependencies</li>
-        </ul>
-        <p class="seo-sample-explain">These should not be stored in the repository.</p>
+        <p class="seo-sample-explain">Repositories hold code and its versions.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/287">
         <summary>Why does a project keep a file such as requirements.txt or package.json?</summary>
@@ -321,16 +299,27 @@
         </ul>
         <p class="seo-sample-explain">A manifest makes setup repeatable.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/289">
-        <summary>Why does a team require pull requests before changes reach the main branch?</summary>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/285">
+        <summary>Why does a developer create a branch before building a new feature?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Pull requests delete old commits to save space</li>
-            <li class="seo-sample-answer">B. Pull requests copy the new code to every user&#39;s phone for early feedback</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Teammates review the changes and automated checks run before merging</li>
-            <li class="seo-sample-answer">D. Pull requests make merging impossible</li>
+            <li class="seo-sample-answer seo-sample-correct">A. To work on changes apart from the main code until they are ready</li>
+            <li class="seo-sample-answer">B. To delete the main code and start fresh</li>
+            <li class="seo-sample-answer">C. To make the repository public for everyone on the internet to download</li>
+            <li class="seo-sample-answer">D. To speed up the production servers</li>
         </ul>
-        <p class="seo-sample-explain">Reviews and checks catch problems early.</p>
+        <p class="seo-sample-explain">Branches keep unfinished work isolated.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/288">
+        <summary>Why do developers create an isolated virtual environment, such as a Python venv, for each project?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. It lets the app run without any operating system underneath it at all</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Each project gets its own package versions without clashes</li>
+            <li class="seo-sample-answer">C. It encrypts every file in the project folder</li>
+            <li class="seo-sample-answer">D. It uploads the code to production automatically</li>
+        </ul>
+        <p class="seo-sample-explain">Isolation prevents version conflicts between projects.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/290">
         <summary>Two developers edited the same lines of a file on different branches. What happens when the second branch is merged?</summary>
@@ -342,6 +331,17 @@
             <li class="seo-sample-answer">D. The repository is locked for a week</li>
         </ul>
         <p class="seo-sample-explain">Git cannot guess which edit to keep.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/292">
+        <summary>Why should commit messages describe what changed and why?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Git rejects any commit message that is shorter than 100 words in length</li>
+            <li class="seo-sample-answer">B. Messages make the code run faster</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Future readers can understand and trace changes quickly</li>
+            <li class="seo-sample-answer">D. Messages are shown to end users in the app</li>
+        </ul>
+        <p class="seo-sample-explain">Clear history speeds debugging and audits.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/cloud-development-life-cycle/294">
         <summary>A database password was committed to a shared repository three commits ago. What is the correct response?</summary>
@@ -377,7 +377,7 @@
       </ul>
       <p><a href="/its-cloud-computing/">&larr; Back to <span translate="no">ITS Cloud</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Cloud</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

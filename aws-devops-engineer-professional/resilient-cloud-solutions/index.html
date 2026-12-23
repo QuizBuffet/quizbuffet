@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-devops-engineer-professional/resilient-cloud-solutions/",
       "image": "https://quizbuffet.com/icons/og/aws-devops-engineer-professional-resilient-cloud-solutions.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Resilient Cloud Solutions"
@@ -210,7 +210,7 @@
           "name": "A production web application runs in one Availability Zone behind an Application Load Balancer. The business requires the service to remain available during an Availability Zone impairment. What should the DevOps engineer implement?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deploy the application across multiple Availability Zones with the load balancer enabled in each zone."
+            "text": "Deploy the application across multiple Availability Zones with the load balancer in each zone."
           }
         },
         {
@@ -271,8 +271,8 @@
         <summary>A production web application runs in one Availability Zone behind an Application Load Balancer. The business requires the service to remain available during an Availability Zone impairment. What should the DevOps engineer implement?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Deploy the application across multiple Availability Zones with the load balancer enabled in each zone</li>
-            <li class="seo-sample-answer">B. Increase the size of the single EC2 instance in the current Availability Zone</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Deploy the application across multiple Availability Zones with the load balancer in each zone</li>
+            <li class="seo-sample-answer">B. Increase the size of the single EC2 instance in the current Availability Zone and enable detailed monitoring</li>
             <li class="seo-sample-answer">C. Create daily AMIs without changing the live placement</li>
             <li class="seo-sample-answer">D. Put the existing instances behind a private hosted zone only</li>
         </ul>
@@ -304,7 +304,7 @@
         <summary>A pilot light DR design is proposed. What should remain running or ready in the recovery Region?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Full production capacity serving all traffic continuously</li>
+            <li class="seo-sample-answer">A. Full production capacity running in the recovery Region and serving all traffic continuously</li>
             <li class="seo-sample-answer seo-sample-correct">B. Core infrastructure and replicated data needed to scale the application during recovery</li>
             <li class="seo-sample-answer">C. Only a document describing how to rebuild everything</li>
             <li class="seo-sample-answer">D. No replicated data until after a disaster starts</li>
@@ -328,8 +328,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Read scaling from the standby in every engine mode</li>
             <li class="seo-sample-answer">B. Zero data loss across all possible disasters</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Automatic failover to a standby or alternate database instance when supported conditions occur</li>
-            <li class="seo-sample-answer">D. Automatic active-active writes in every AWS Region</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Automatic failover to a standby instance when supported failure conditions occur</li>
+            <li class="seo-sample-answer">D. Automatic active-active writes in every AWS Region, with the standby accepting writes during peaks</li>
         </ul>
         <p class="seo-sample-explain">RDS Multi-AZ deployments are designed to improve database availability through managed failover within a Region. This is the correct answer.</p>
       </details>
@@ -350,7 +350,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The load balancer cannot route HTTP requests</li>
             <li class="seo-sample-answer">B. Security groups automatically copy local files</li>
-            <li class="seo-sample-answer">C. Multi-AZ compute always converts local volumes into shared storage</li>
+            <li class="seo-sample-answer">C. Multi-AZ compute automatically converts local volumes into shared storage across the zones</li>
             <li class="seo-sample-answer seo-sample-correct">D. Uploaded files are still tied to one instance or zone-local storage path</li>
         </ul>
         <p class="seo-sample-explain">Multi-AZ compute does not make instance-local data durable or shared across replacement instances. This is the correct answer.</p>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-devops-engineer-professional/">&larr; Back to <span translate="no">DOP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

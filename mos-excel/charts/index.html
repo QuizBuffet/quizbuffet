@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/mos-excel/charts/",
       "image": "https://quizbuffet.com/icons/og/mos-excel-charts.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Manage Charts"
@@ -207,6 +207,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "A user selects data and wants a default chart placed as an object on the same worksheet. Which shortcut does this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alt+F1."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "A manager wants to show how monthly website visits rose and fell over two years. Which chart type is best suited?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -215,26 +223,18 @@
         },
         {
           "@type": "Question",
-          "name": "A budget officer wants to show what share of one year's spending went to each of five departments. Which chart type fits?",
+          "name": "A chart must show monthly revenue in millions and profit margin as a percentage. On one axis, the margin line is flat near zero. Which chart type solves this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Pie."
+            "text": "Combo, with the margin on a secondary axis."
           }
         },
         {
           "@type": "Question",
-          "name": "An embedded chart sits on the Data sheet. The analyst wants it moved to its own chart sheet named Trend. Which command does this?",
+          "name": "A user selects a range with two series, 2024 and 2025 sales by region, and inserts a pie chart. What does the pie show?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chart Design > Move Chart > New sheet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "A researcher wants to see whether hours of study relate to exam scores across 80 students, with both values numeric. Which chart type fits?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Scatter."
+            "text": "Only the first series, 2024."
           }
         }
       ]
@@ -266,6 +266,17 @@
       <p><strong>85 exam-style questions</strong> covering <strong>17% of the <span translate="no">MO-210</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/mos-excel/">Microsoft Office Specialist: Excel Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="mos-excel/charts/420">
+        <summary>A user selects data and wants a default chart placed as an object on the same worksheet. Which shortcut does this?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Alt+F1</li>
+            <li class="seo-sample-answer">B. F11, for a chart sheet</li>
+            <li class="seo-sample-answer">C. Ctrl+F1</li>
+            <li class="seo-sample-answer">D. Shift+F11</li>
+        </ul>
+        <p class="seo-sample-explain">Alt+F1 inserts a chart of the default type as an embedded object on the current sheet.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/charts/416">
         <summary>A manager wants to show how monthly website visits rose and fell over two years. Which chart type is best suited?</summary>
         
@@ -276,39 +287,6 @@
             <li class="seo-sample-answer seo-sample-correct">D. Line</li>
         </ul>
         <p class="seo-sample-explain">Line charts show changes over time, connecting values in sequence.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/charts/417">
-        <summary>A budget officer wants to show what share of one year&#39;s spending went to each of five departments. Which chart type fits?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Pie</li>
-            <li class="seo-sample-answer">B. Line of spending by month</li>
-            <li class="seo-sample-answer">C. Scatter of department spending</li>
-            <li class="seo-sample-answer">D. Stock, for price ranges</li>
-        </ul>
-        <p class="seo-sample-explain">A pie chart shows how each part contributes to one whole, which suits five shares of a single total.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/charts/422">
-        <summary>An embedded chart sits on the Data sheet. The analyst wants it moved to its own chart sheet named Trend. Which command does this?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Cut the chart and paste it on a new worksheet</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Chart Design &gt; Move Chart &gt; New sheet</li>
-            <li class="seo-sample-answer">C. Home &gt; Format &gt; Move or Copy Sheet</li>
-            <li class="seo-sample-answer">D. Change Chart Type</li>
-        </ul>
-        <p class="seo-sample-explain">Move Chart can place the chart on a new chart sheet, which can be named in the dialog.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/charts/423">
-        <summary>A researcher wants to see whether hours of study relate to exam scores across 80 students, with both values numeric. Which chart type fits?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Clustered Column, one bar per student</li>
-            <li class="seo-sample-answer">B. Pie of the scores</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Scatter</li>
-            <li class="seo-sample-answer">D. Stacked Area</li>
-        </ul>
-        <p class="seo-sample-explain">A scatter chart plots pairs of numeric values to show a relationship.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/charts/424">
         <summary>A chart must show monthly revenue in millions and profit margin as a percentage. On one axis, the margin line is flat near zero. Which chart type solves this?</summary>
@@ -321,16 +299,27 @@
         </ul>
         <p class="seo-sample-explain">A combo chart can plot one series on a secondary axis, giving the percentages their own scale.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/charts/429">
-        <summary>A chart should compare the percentage mix of three products in each region, so every region&#39;s column reaches the same height. Which chart type fits?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/charts/427">
+        <summary>A user selects a range with two series, 2024 and 2025 sales by region, and inserts a pie chart. What does the pie show?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Stacked Column, by amount</li>
-            <li class="seo-sample-answer">B. Clustered Bar</li>
-            <li class="seo-sample-answer seo-sample-correct">C. 100% Stacked Column</li>
-            <li class="seo-sample-answer">D. One pie per region</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Only the first series, 2024</li>
+            <li class="seo-sample-answer">B. Both years as two rings</li>
+            <li class="seo-sample-answer">C. Both years added together</li>
+            <li class="seo-sample-answer">D. An error saying pies need one column</li>
         </ul>
-        <p class="seo-sample-explain">This scales each column to 100 percent, showing each product&#39;s share.</p>
+        <p class="seo-sample-explain">A pie chart plots a single series, so only the first one appears.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/charts/425">
+        <summary>A sales manager wants each quarter&#39;s column to show total sales, divided into segments for each of three products. Which chart type fits?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Stacked Column</li>
+            <li class="seo-sample-answer">B. Clustered Column, side by side</li>
+            <li class="seo-sample-answer">C. Line with markers per product</li>
+            <li class="seo-sample-answer">D. Doughnut of all quarters</li>
+        </ul>
+        <p class="seo-sample-explain">Stacked columns show each category&#39;s total, with segments for each series.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/charts/430">
         <summary>A finance team wants to show how a starting cash balance rises and falls through gains and expenses to an ending balance. Which chart type is built for this?</summary>
@@ -343,16 +332,27 @@
         </ul>
         <p class="seo-sample-explain">Waterfall charts show how positive and negative values add up from a start to an end total.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/charts/436">
-        <summary>Measurements were taken at uneven times: 1, 2, 5, 12, and 30 minutes. A line chart spaces these readings evenly along the bottom, distorting the trend. Which chart type spaces them by their real values?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/charts/429">
+        <summary>A chart should compare the percentage mix of three products in each region, so every region&#39;s column reaches the same height. Which chart type fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Line chart with markers at each reading</li>
-            <li class="seo-sample-answer">B. Stacked Line</li>
-            <li class="seo-sample-answer">C. Clustered Column with times as labels</li>
-            <li class="seo-sample-answer seo-sample-correct">D. XY scatter</li>
+            <li class="seo-sample-answer">A. Stacked Column, by amount</li>
+            <li class="seo-sample-answer">B. Clustered Bar</li>
+            <li class="seo-sample-answer seo-sample-correct">C. 100% Stacked Column</li>
+            <li class="seo-sample-answer">D. One pie per region</li>
         </ul>
-        <p class="seo-sample-explain">Scatter charts place x values on a numeric axis, so uneven gaps keep their true distance.</p>
+        <p class="seo-sample-explain">This scales each column to 100 percent, showing each product&#39;s share.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/charts/440">
+        <summary>An analyst wants a chart showing each department&#39;s salary median, quartiles, and outliers. Which chart type fits?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Histogram by department</li>
+            <li class="seo-sample-answer">B. Stock (high, low, close)</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Box and Whisker</li>
+            <li class="seo-sample-answer">D. Pareto of salaries</li>
+        </ul>
+        <p class="seo-sample-explain">Box and whisker charts show the median, quartiles, range, and outliers of a distribution.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/mos-excel/">&larr; Back to <span translate="no">MO-210</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

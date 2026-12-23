@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/isc2-cissp/security-architecture-and-engineering/",
       "image": "https://quizbuffet.com/icons/og/isc2-cissp-security-architecture-and-engineering.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Security Architecture and Engineering"
@@ -210,7 +210,7 @@
           "name": "A regional bank's architecture review board is finalizing the security model for a new core banking platform. Executives need a risk-based explanation for secure design principles. Which response best aligns with secure engineering practice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use threat modeling during requirements and architecture to identify assets, trust boundaries, misuse cases, and likely attack paths."
+            "text": "Threat-model during requirements and design to find trust boundaries and likely attack paths."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "A pharmaceutical lab is reviewing the security architecture of an instrument-control system for a new facility. A security assurance review must address secure design principles. What should the security professional recommend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Design components to fail securely when dependencies, authorization checks, or validation services are unavailable."
+            "text": "Design components to fail securely when dependencies or validation services are unavailable."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A federal agency is selecting cryptographic primitives for a system handling controlled unclassified information. The security architect must make a design decision involving secure design principles. What is the best recommendation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Apply least privilege so each subject, service, and component receives the minimum access needed for its function."
+            "text": "Apply least privilege so each subject and component gets only the access its function needs."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A defense contractor is selecting hardware roots of trust for a classified computing platform. A proposed solution creates risk around secure design principles. Which design change best addresses the concern?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use segregation of duties so no single role can initiate, approve, and conceal a high-risk action."
+            "text": "Separate duties so no single role can initiate, approve, and conceal a high-risk action."
           }
         }
       ]
@@ -273,9 +273,9 @@
         <summary>A regional bank&#39;s architecture review board is finalizing the security model for a new core banking platform. Executives need a risk-based explanation for secure design principles. Which response best aligns with secure engineering practice?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Use threat modeling during requirements and architecture to identify assets, trust boundaries, misuse cases, and likely attack paths</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Threat-model during requirements and design to find trust boundaries and likely attack paths</li>
             <li class="seo-sample-answer">B. Disable secure error handling so failures bubble up unhandled</li>
-            <li class="seo-sample-answer">C. Give developers and ops the same broad standing access to production</li>
+            <li class="seo-sample-answer">C. Give developers and ops the same broad standing access to production so releases move faster</li>
             <li class="seo-sample-answer">D. Pick a complex design to signal sophistication to stakeholders</li>
         </ul>
         <p class="seo-sample-explain">Secure design begins early enough to influence requirements and architecture rather than discovering major threats after deployment. This is the correct answer.</p>
@@ -284,8 +284,8 @@
         <summary>A pharmaceutical lab is reviewing the security architecture of an instrument-control system for a new facility. A security assurance review must address secure design principles. What should the security professional recommend?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Design components to fail securely when dependencies, authorization checks, or validation services are unavailable</li>
-            <li class="seo-sample-answer">B. Use a single broad production role for both developers and operators</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Design components to fail securely when dependencies or validation services are unavailable</li>
+            <li class="seo-sample-answer">B. Use a single broad production role for both developers and operators to simplify troubleshooting</li>
             <li class="seo-sample-answer">C. Add complexity to a design as a signal of sophistication</li>
             <li class="seo-sample-answer">D. Bolt on controls after go-live without updating requirements</li>
         </ul>
@@ -295,8 +295,8 @@
         <summary>A federal agency is selecting cryptographic primitives for a system handling controlled unclassified information. The security architect must make a design decision involving secure design principles. What is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Trust any device that has reached the internal network with no further verification</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Apply least privilege so each subject, service, and component receives the minimum access needed for its function</li>
+            <li class="seo-sample-answer">A. Trust any device that has reached the internal network with no further verification of its posture</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Apply least privilege so each subject and component gets only the access its function needs</li>
             <li class="seo-sample-answer">C. Turn off exception handling so production failures are visible</li>
             <li class="seo-sample-answer">D. Grant developers and operators identical, unrestricted production rights</li>
         </ul>
@@ -306,8 +306,8 @@
         <summary>A defense contractor is selecting hardware roots of trust for a classified computing platform. A proposed solution creates risk around secure design principles. Which design change best addresses the concern?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Skip secure error handling to make failures more obvious to operators</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use segregation of duties so no single role can initiate, approve, and conceal a high-risk action</li>
+            <li class="seo-sample-answer">A. Skip secure error handling to make failures more obvious to operators and quicker to debug</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Separate duties so no single role can initiate, approve, and conceal a high-risk action</li>
             <li class="seo-sample-answer">C. Issue developers identical production privileges to operations staff</li>
             <li class="seo-sample-answer">D. Select more complex options to display engineering depth</li>
         </ul>
@@ -319,7 +319,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Grant developers full production privileges identical to operators</li>
             <li class="seo-sample-answer seo-sample-correct">B. Document shared responsibility boundaries when a design uses cloud or outsourced services</li>
-            <li class="seo-sample-answer">C. Choose a complex pattern over a simpler one to look more sophisticated</li>
+            <li class="seo-sample-answer">C. Choose a complex pattern over a simpler one to look more sophisticated in the design review</li>
             <li class="seo-sample-answer">D. Apply controls retroactively without revisiting the design baseline</li>
         </ul>
         <p class="seo-sample-explain">Shared responsibility clarifies which party operates and verifies each control. This is the correct answer.</p>
@@ -329,7 +329,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Bolt controls onto a deployed system without revising requirements</li>
-            <li class="seo-sample-answer">B. Skip device verification once a workload is on the internal network</li>
+            <li class="seo-sample-answer">B. Skip device verification once a workload is on the internal network, since the perimeter checked it</li>
             <li class="seo-sample-answer seo-sample-correct">C. Use defense in depth with layered preventive, detective, and corrective controls</li>
             <li class="seo-sample-answer">D. Disable error suppression so all failures propagate to users</li>
         </ul>
@@ -342,7 +342,7 @@
             <li class="seo-sample-answer">A. Trust internal-network devices implicitly with no further validation</li>
             <li class="seo-sample-answer">B. Disable structured error handling so all errors surface verbosely</li>
             <li class="seo-sample-answer seo-sample-correct">C. Keep designs simple and small enough to be reviewed, tested, and operated reliably</li>
-            <li class="seo-sample-answer">D. Drop separation of duties between developers and operators in production</li>
+            <li class="seo-sample-answer">D. Drop separation of duties between developers and operators in production to speed up fixes</li>
         </ul>
         <p class="seo-sample-explain">Complexity increases the chance of hidden security defects and operational mistakes. This is the correct answer.</p>
       </details>
@@ -352,8 +352,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Choose architectural complexity to impress reviewers</li>
             <li class="seo-sample-answer">B. Add controls post-launch without revisiting the original architecture</li>
-            <li class="seo-sample-answer">C. Treat being inside the perimeter as evidence the device is trusted</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Configure secure defaults so new systems start in a hardened state without requiring administrators to disable unsafe options</li>
+            <li class="seo-sample-answer">C. Treat being inside the perimeter as evidence the device is trusted and needs no posture check</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Ship systems with secure defaults so administrators need not disable unsafe options</li>
         </ul>
         <p class="seo-sample-explain">Secure defaults reduce exposure from misconfiguration and rushed deployments. This is the correct answer.</p>
       </details>
@@ -388,7 +388,7 @@
       </ul>
       <p><a href="/isc2-cissp/">&larr; Back to <span translate="no">CISSP</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

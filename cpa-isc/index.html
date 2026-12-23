@@ -242,31 +242,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?",
+          "text": "Which of the following BEST describes the primary advantage of an enterprise resource planning (ERP) system over a collection of separate, standalone departmental systems?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Recovery Time Objective (RTO), the maximum elapsed time between a disruption and the restoration of a system to full operation"
+              "text": "ERP systems cost less to buy and implement because they are sold as one package at a volume discount"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Service Level Agreement (SLA), the contractual commitment between a service provider and customer defining minimum acceptable performance and availability standards"
+              "text": "ERP systems eliminate the need for internal controls because the system automatically enforces all accounting policies without human intervention"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Mean Time Between Failures (MTBF), the average time a system operates before experiencing a failure, used to predict when the next failure will occur"
+              "text": "ERP systems are more secure than standalone systems because they use a single login for all modules, reducing the number of passwords employees must remember"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time",
+            "text": "A single integrated database shared by all business functions, which reduces manual reconciliation between departments",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Recovery Point Objective (RPO) defines the maximum tolerable data loss: 'How old can the most recent backup/restore point be and still allow the business to resume operations?' For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data, so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups."
+              "text": "The defining architectural advantage of ERP is the single integrated database shared across all business modules. When a sales order is entered in the Sales module, it flows automatically to Inventory (reducing stock), Finance (creating a receivable), and Shipping, so departments work from the same data and far less manual reconciliation between separate systems is needed."
             }
           }
         },
@@ -274,31 +274,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Under an IaaS agreement with a public cloud provider, which of the following responsibilities is RETAINED by the customer organization rather than delegated to the cloud service provider?",
+          "text": "In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Physical security of the data center facility, including badge access, surveillance cameras, and environmental controls such as temperature and fire suppression"
+              "text": "Recovery Time Objective (RTO), the maximum time allowed to restore a system after a disruption"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Maintenance and patching of the hypervisor layer that manages virtual machine isolation between tenants"
+              "text": "Service Level Agreement (SLA), the contractual commitment between a provider and a customer defining minimum performance and availability standards"
             },
             {
               "@type": "Answer",
-              "position": 3,
-              "text": "Redundancy of power supply and network connectivity to the physical data center facility"
+              "position": 2,
+              "text": "Mean Time Between Failures (MTBF): the average time a system operates before experiencing a failure, used to predict when the next failure will occur"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
-            "text": "Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines",
+            "position": 3,
+            "text": "Recovery Point Objective (RPO), the maximum tolerable data loss, measured as the age of the data that must be recovered",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Under IaaS, the cloud shared responsibility model assigns the following to the customer: (1) Guest OS configuration and security patching, the customer installs and manages the operating system running on the virtual machine; (2) Application security, installing, configuring, and maintaining applications and their access controls; (3) Data encryption, deciding whether to encrypt data at rest within the VM (using OS-level or application-level encryption); (4) Identity and access management, managing who can access the virtual machines and applications; (5) Network security group configuration, configuring firewall rules for network access to the VMs. The provider handles everything below: physical hardware, hypervisor, network infrastructure, and data center facilities."
+              "text": "Recovery Point Objective (RPO) defines the maximum tolerable data loss: 'How old can the most recent backup/restore point be and still allow the business to resume operations?' For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data; so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups."
             }
           }
         },
@@ -316,7 +316,7 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Community cloud, because it is restricted to a specific set of organizations with shared interests and is therefore exclusive to those members"
+              "text": "Community cloud, because it is restricted to a set of organizations with shared interests"
             },
             {
               "@type": "Answer",
@@ -327,10 +327,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party",
+            "text": "Private cloud, because the infrastructure serves one organization only, whether it is hosted on-premises or by a third party",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A private cloud provisions all computing resources exclusively for one organization, no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without 'noisy neighbor' effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant)."
+              "text": "A private cloud provisions all computing resources exclusively for one organization; no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without 'noisy neighbor' effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant)."
             }
           }
         },
@@ -338,63 +338,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "COBIT 2019 defines a governance system for enterprise IT based on six principles. An organization uses COBIT 2019 to design its IT governance structure. Which COBIT 2019 principle recognizes that the governance system should be tailored to the organization's specific context, including its size, industry, risk profile, and strategic objectives?",
+          "text": "A security awareness program includes a module on password security. The module teaches employees that strong passwords should be at least 15 characters long, be screened against lists of known breached passwords, and be changed every 90 days. An IS auditor reviewing the training content identifies that one element contradicts current NIST guidance. Which element is inconsistent with NIST SP 800-63B Digital Identity Guidelines?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Principle 1: Provide Stakeholder Value, the governance system should create and optimize value for all stakeholders"
+              "text": "The 15-character minimum, since NIST recommends shorter passwords because they are easier to remember"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Principle 2: Holistic Approach, the governance system should address all relevant components in a systemic way"
+              "text": "Screening against breached-password lists, since NIST says such blocklists give users false confidence"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Principle 6: End-to-End Governance System, the governance system should cover all functions and processes throughout the enterprise"
+              "text": "None of them, since all three elements match NIST SP 800-63B and the content is fully aligned with it"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise's specific context using design factors",
+            "text": "The 90-day change rule, since NIST discourages forced periodic changes without signs of compromise",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "COBIT 2019 Principle 5 (Tailored to Enterprise Needs) addresses organizational customization: COBIT 2019 introduced design factors, specific contextual variables that influence how an organization should design its governance system, including: enterprise strategy, enterprise goals, risk profile, IT-related issues, threat landscape, compliance requirements, IT role, sourcing model, IT implementation methods, enterprise size. The principle explicitly rejects a one-size-fits-all approach, a startup requires different governance than a global financial institution, and COBIT 2019 provides tools to design an appropriate governance system for each specific context."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "During a cyber-attack, an attacker conducts passive reconnaissance on a target company. Which activity is MOST consistent with passive reconnaissance?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Sending probe packets to the company's servers to identify open ports and running services"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Attempting to log into the company's VPN using a list of common passwords"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Sending phishing emails to company employees to collect credentials"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Reviewing the company's LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target's systems",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Passive reconnaissance gathers information about the target without direct interaction with target systems, the attacker uses publicly available sources: (1) LinkedIn: employee names, titles, skills, technology stacks, organizational hierarchy; (2) Job postings: reveal technology requirements ('must know Oracle ERP', 'experience with Cisco ASA firewalls') exposing the company's technology stack; (3) Press releases and filings: business relationships, acquisitions, key systems; (4) DNS records (public lookups): mail servers, web servers, IP ranges, subdomains; (5) WHOIS: domain registration information; (6) Google hacking (Google dorks): finding exposed files, login pages, error messages indexed by search engines; (7) Shodan.io: internet-connected device discovery without touching target systems. Passive reconnaissance is undetectable by the target because it uses public sources, not direct system interaction."
+              "text": "NIST SP 800-63B says verifiers should not require passwords to be changed arbitrarily, such as periodically (Revision 4 makes this a firm requirement), and should force a change only when there is evidence of compromise. Mandatory rotation drives predictable patterns such as Summer2024! to Fall2024!, adds user burden, and gives little security benefit. NIST also asks verifiers to screen passwords against blocklists, allow long passphrases, and use rate limiting instead of forced rotation."
             }
           }
         },
@@ -407,26 +375,90 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "CIS Control 1 addresses data protection, identifying and classifying all data assets to establish a baseline for data security controls"
+              "text": "CIS Control 1 addresses data protection: identifying and classifying all data assets to establish a baseline for data security controls"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "CIS Control 1 addresses email and web browser protections, securing the primary attack vectors for phishing and malicious downloads"
+              "text": "CIS Control 1 addresses email and web browser protections; securing the primary attack vectors for phishing and malicious downloads"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "CIS Control 1 addresses malware defenses, deploying anti-malware software on all endpoints as the foundational security control"
+              "text": "CIS Control 1 covers malware defenses, deploying anti-malware software on every endpoint"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization's network, since you cannot secure what you cannot see",
+            "text": "Inventory and control of enterprise assets, identifying and managing every hardware asset on the network",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that 'you cannot secure what you cannot see', organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls, access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework."
+              "text": "CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that 'you cannot secure what you cannot see'; organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls; access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "The NIST Cybersecurity Framework (CSF) organizes cybersecurity activities into six Core Functions. Which option lists all six NIST CSF Core Functions in their correct order?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Plan, Protect, Detect, Respond, Recover, Review"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Identify, Protect, Detect, Respond, Recover, Govern"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Assess, Plan, Implement, Monitor, Review, Report"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Govern, Identify, Protect, Detect, Respond, Recover",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "NIST CSF 2.0 (released February 2024) defines six Core Functions: (1) Govern (GV): establishes and monitors the organization's cybersecurity risk management strategy, expectations, and policy; new in CSF 2.0; (2) Identify (ID): develops understanding of cybersecurity risks to systems, assets, data, and capabilities; (3) Protect (PR): implements safeguards to ensure delivery of critical infrastructure services; (4) Detect (DE): implements activities to identify cybersecurity events; (5) Respond (RS): implements activities to take action regarding detected cybersecurity incidents; (6) Recover (RC): implements activities to restore capabilities or services impaired by a cybersecurity incident. CSF 1.1 had five functions (ID, PR, DE, RS, RC); CSF 2.0 added Govern as the overarching management function."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A service auditor is drafting a SOC 2 Type 2 report and the engagement partner reviews the draft to confirm all required elements are present. Which combination of elements must a SOC 2 Type 2 report include?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Only the service auditor's opinion and the date, since the description and tests are optional in Type 2 reports"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A general-use distribution statement and a list of every control framework available in the industry"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The service organization's audited financial statements and the user entities' internal control narratives"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Management's assertion, the system description, the auditor's opinion on description, design, and operating effectiveness, tests and results, and a use restriction",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Correct. A SOC 2 Type 2 report includes management's assertion, the system description, the service auditor's opinion (description, suitability of design, operating effectiveness), the tests of controls and results, and a restricted-use statement."
             }
           }
         },
@@ -439,58 +471,26 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "An unmodified opinion with an other-matter paragraph describing the missing evidence"
+              "text": "An unmodified opinion with an other-matter paragraph describing the three months of missing evidence"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "A qualified opinion, because scope limitations are never severe enough to disclaim"
+              "text": "A qualified opinion, because scope limitations do not justify a disclaimer in a SOC 1 Type 2 engagement"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "An adverse opinion, because missing evidence indicates the controls failed"
+              "text": "An adverse opinion, because the missing evidence indicates the controls failed during those three months"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive",
+            "text": "A disclaimer of opinion, because sufficient appropriate evidence cannot be obtained and the possible effects are pervasive",
             "answerExplanation": {
               "@type": "Comment",
               "text": "Correct. A pervasive scope limitation that prevents sufficient appropriate evidence, with no alternative procedures, results in a disclaimer of opinion."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "During a SOC 2 examination, the service organization's system description identifies several complementary user entity controls related to user access provisioning. The service auditor is determining the appropriate way to address these CUECs in the report. Which action is appropriate?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Issue a qualified opinion solely because CUECs exist, since their presence indicates the service organization's controls are incomplete"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Test the design and operating effectiveness of each CUEC at the service organization's premises"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Remove the CUECs from the description so the opinion can cover all relevant controls without exception"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Correct. The service auditor evaluates whether CUECs are described well enough for user entities to implement them, but does not test CUEC operating effectiveness because they operate at user entities."
             }
           }
         }
@@ -628,84 +628,84 @@
       
       <h2 id="sample-questions">ISC Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/41" data-key="3">
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/17" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?</p>
+        <p class="seo-cq-text"><strong>1.</strong> Which of the following BEST describes the primary advantage of an enterprise resource planning (ERP) system over a collection of separate, standalone departmental systems?</p>
         
-        <ul class="seo-cq-choices"><li>A. Recovery Time Objective (RTO), the maximum elapsed time between a disruption and the restoration of a system to full operation</li><li>B. Service Level Agreement (SLA), the contractual commitment between a service provider and customer defining minimum acceptable performance and availability standards</li><li>C. Mean Time Between Failures (MTBF), the average time a system operates before experiencing a failure, used to predict when the next failure will occur</li><li>D. Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time</li></ul>
+        <ul class="seo-cq-choices"><li>A. ERP systems cost less to buy and implement because they are sold as one package at a volume discount</li><li>B. ERP systems eliminate the need for internal controls because the system automatically enforces all accounting policies without human intervention</li><li>C. ERP systems are more secure than standalone systems because they use a single login for all modules, reducing the number of passwords employees must remember</li><li>D. A single integrated database shared by all business functions, which reduces manual reconciliation between departments</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Recovery Point Objective (RPO), the maximum age of data that must be recovered for operations to resume acceptably, representing the maximum tolerable data loss measured in time</strong></p>
-          <p>Recovery Point Objective (RPO) defines the maximum tolerable data loss: &#39;How old can the most recent backup/restore point be and still allow the business to resume operations?&#39; For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data, so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups.</p>
+          <p><strong>Answer: D. A single integrated database shared by all business functions, which reduces manual reconciliation between departments</strong></p>
+          <p>The defining architectural advantage of ERP is the single integrated database shared across all business modules. When a sales order is entered in the Sales module, it flows automatically to Inventory (reducing stock), Finance (creating a receivable), and Shipping, so departments work from the same data and far less manual reconciliation between separate systems is needed.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/12" data-key="2">
+      <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/41" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> Under an IaaS agreement with a public cloud provider, which of the following responsibilities is RETAINED by the customer organization rather than delegated to the cloud service provider?</p>
+        <p class="seo-cq-text"><strong>2.</strong> In disaster recovery planning, which term describes the maximum amount of data an organization can afford to lose, measured in time, before the loss is unacceptable to the business?</p>
         
-        <ul class="seo-cq-choices"><li>A. Physical security of the data center facility, including badge access, surveillance cameras, and environmental controls such as temperature and fire suppression</li><li>B. Maintenance and patching of the hypervisor layer that manages virtual machine isolation between tenants</li><li>C. Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines</li><li>D. Redundancy of power supply and network connectivity to the physical data center facility</li></ul>
+        <ul class="seo-cq-choices"><li>A. Recovery Time Objective (RTO), the maximum time allowed to restore a system after a disruption</li><li>B. Service Level Agreement (SLA), the contractual commitment between a provider and a customer defining minimum performance and availability standards</li><li>C. Mean Time Between Failures (MTBF): the average time a system operates before experiencing a failure, used to predict when the next failure will occur</li><li>D. Recovery Point Objective (RPO), the maximum tolerable data loss, measured as the age of the data that must be recovered</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Configuration of operating system security settings, application-level access controls, and encryption of data stored within the virtual machines</strong></p>
-          <p>Under IaaS, the cloud shared responsibility model assigns the following to the customer: (1) Guest OS configuration and security patching, the customer installs and manages the operating system running on the virtual machine; (2) Application security, installing, configuring, and maintaining applications and their access controls; (3) Data encryption, deciding whether to encrypt data at rest within the VM (using OS-level or application-level encryption); (4) Identity and access management, managing who can access the virtual machines and applications; (5) Network security group configuration, configuring firewall rules for network access to the VMs. The provider handles everything below: physical hardware, hypervisor, network infrastructure, and data center facilities.</p>
+          <p><strong>Answer: D. Recovery Point Objective (RPO), the maximum tolerable data loss, measured as the age of the data that must be recovered</strong></p>
+          <p>Recovery Point Objective (RPO) defines the maximum tolerable data loss: &#39;How old can the most recent backup/restore point be and still allow the business to resume operations?&#39; For example, RPO of 1 hour means the organization can afford to lose at most 1 hour of data; so backups or replication must occur at least every hour. If RPO = 4 hours, a daily backup is insufficient. RPO drives backup frequency and replication technology choices: low RPO (near-zero) requires synchronous replication; moderate RPO (hours) can use incremental backups or asynchronous replication; high RPO (days) allows daily full backups.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="cpa-isc/information-systems-and-data-management/9" data-key="3">
         <p class="seo-cq-dom"><a href="/cpa-isc/information-systems-and-data-management/">1.0 Information Systems and Data Management</a></p>
         <p class="seo-cq-text"><strong>3.</strong> Which cloud deployment model provisions computing resources for the exclusive use of a single organization, providing the highest degree of control and isolation from other cloud tenants?</p>
         
-        <ul class="seo-cq-choices"><li>A. Public cloud, because public cloud resources are accessible only to subscribers who have authenticated with a username and password, ensuring exclusivity</li><li>B. Community cloud, because it is restricted to a specific set of organizations with shared interests and is therefore exclusive to those members</li><li>C. Hybrid cloud, because it combines private and public cloud resources and gives the organization control over which workloads run on dedicated infrastructure</li><li>D. Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party</li></ul>
+        <ul class="seo-cq-choices"><li>A. Public cloud, because public cloud resources are accessible only to subscribers who have authenticated with a username and password, ensuring exclusivity</li><li>B. Community cloud, because it is restricted to a set of organizations with shared interests</li><li>C. Hybrid cloud, because it combines private and public cloud resources and gives the organization control over which workloads run on dedicated infrastructure</li><li>D. Private cloud, because the infrastructure serves one organization only, whether it is hosted on-premises or by a third party</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Private cloud, because the infrastructure is provisioned exclusively for one organization and is not shared with other tenants, whether managed on-premises or by a third party</strong></p>
-          <p>A private cloud provisions all computing resources exclusively for one organization, no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without &#39;noisy neighbor&#39; effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant).</p>
+          <p><strong>Answer: D. Private cloud, because the infrastructure serves one organization only, whether it is hosted on-premises or by a third party</strong></p>
+          <p>A private cloud provisions all computing resources exclusively for one organization; no other tenants share the infrastructure. The organization gains: (1) Maximum control over configuration, security policies, and data residency; (2) Consistent performance without &#39;noisy neighbor&#39; effects; (3) Ability to meet strict regulatory requirements (certain government, defense, and financial sector requirements mandate private cloud or on-premises deployment). Private clouds can be located on-premises (managed by the organization) or in a dedicated off-premises facility (managed by a third-party provider but isolated for the single tenant).</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/22" data-key="2">
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/107" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> COBIT 2019 defines a governance system for enterprise IT based on six principles. An organization uses COBIT 2019 to design its IT governance structure. Which COBIT 2019 principle recognizes that the governance system should be tailored to the organization&#39;s specific context, including its size, industry, risk profile, and strategic objectives?</p>
+        <p class="seo-cq-text"><strong>4.</strong> A security awareness program includes a module on password security. The module teaches employees that strong passwords should be at least 15 characters long, be screened against lists of known breached passwords, and be changed every 90 days. An IS auditor reviewing the training content identifies that one element contradicts current NIST guidance. Which element is inconsistent with NIST SP 800-63B Digital Identity Guidelines?</p>
         
-        <ul class="seo-cq-choices"><li>A. Principle 1: Provide Stakeholder Value, the governance system should create and optimize value for all stakeholders</li><li>B. Principle 2: Holistic Approach, the governance system should address all relevant components in a systemic way</li><li>C. Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise&#39;s specific context using design factors</li><li>D. Principle 6: End-to-End Governance System, the governance system should cover all functions and processes throughout the enterprise</li></ul>
+        <ul class="seo-cq-choices"><li>A. The 15-character minimum, since NIST recommends shorter passwords because they are easier to remember</li><li>B. Screening against breached-password lists, since NIST says such blocklists give users false confidence</li><li>C. The 90-day change rule, since NIST discourages forced periodic changes without signs of compromise</li><li>D. None of them, since all three elements match NIST SP 800-63B and the content is fully aligned with it</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Principle 5: Tailored to Enterprise Needs, the governance system should be customized to suit the enterprise&#39;s specific context using design factors</strong></p>
-          <p>COBIT 2019 Principle 5 (Tailored to Enterprise Needs) addresses organizational customization: COBIT 2019 introduced design factors, specific contextual variables that influence how an organization should design its governance system, including: enterprise strategy, enterprise goals, risk profile, IT-related issues, threat landscape, compliance requirements, IT role, sourcing model, IT implementation methods, enterprise size. The principle explicitly rejects a one-size-fits-all approach, a startup requires different governance than a global financial institution, and COBIT 2019 provides tools to design an appropriate governance system for each specific context.</p>
-        </details>
-      </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/33" data-key="2">
-        <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> During a cyber-attack, an attacker conducts passive reconnaissance on a target company. Which activity is MOST consistent with passive reconnaissance?</p>
-        
-        <ul class="seo-cq-choices"><li>A. Sending probe packets to the company&#39;s servers to identify open ports and running services</li><li>B. Attempting to log into the company&#39;s VPN using a list of common passwords</li><li>C. Reviewing the company&#39;s LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target&#39;s systems</li><li>D. Sending phishing emails to company employees to collect credentials</li></ul>
-        <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Reviewing the company&#39;s LinkedIn profiles, job postings, press releases, and public DNS records to map the organizational structure, technology stack, and key personnel without directly interacting with the target&#39;s systems</strong></p>
-          <p>Passive reconnaissance gathers information about the target without direct interaction with target systems, the attacker uses publicly available sources: (1) LinkedIn: employee names, titles, skills, technology stacks, organizational hierarchy; (2) Job postings: reveal technology requirements (&#39;must know Oracle ERP&#39;, &#39;experience with Cisco ASA firewalls&#39;) exposing the company&#39;s technology stack; (3) Press releases and filings: business relationships, acquisitions, key systems; (4) DNS records (public lookups): mail servers, web servers, IP ranges, subdomains; (5) WHOIS: domain registration information; (6) Google hacking (Google dorks): finding exposed files, login pages, error messages indexed by search engines; (7) Shodan.io: internet-connected device discovery without touching target systems. Passive reconnaissance is undetectable by the target because it uses public sources, not direct system interaction.</p>
+          <p><strong>Answer: C. The 90-day change rule, since NIST discourages forced periodic changes without signs of compromise</strong></p>
+          <p>NIST SP 800-63B says verifiers should not require passwords to be changed arbitrarily, such as periodically (Revision 4 makes this a firm requirement), and should force a change only when there is evidence of compromise. Mandatory rotation drives predictable patterns such as Summer2024! to Fall2024!, adds user burden, and gives little security benefit. NIST also asks verifiers to screen passwords against blocklists, allow long passphrases, and use rate limiting instead of forced rotation.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/21" data-key="2">
         <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> The CIS Controls (Center for Internet Security Controls) are widely recognized security best practices. CIS Control 1 focuses on which security practice?</p>
+        <p class="seo-cq-text"><strong>5.</strong> The CIS Controls (Center for Internet Security Controls) are widely recognized security best practices. CIS Control 1 focuses on which security practice?</p>
         
-        <ul class="seo-cq-choices"><li>A. CIS Control 1 addresses data protection, identifying and classifying all data assets to establish a baseline for data security controls</li><li>B. CIS Control 1 addresses email and web browser protections, securing the primary attack vectors for phishing and malicious downloads</li><li>C. CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization&#39;s network, since you cannot secure what you cannot see</li><li>D. CIS Control 1 addresses malware defenses, deploying anti-malware software on all endpoints as the foundational security control</li></ul>
+        <ul class="seo-cq-choices"><li>A. CIS Control 1 addresses data protection: identifying and classifying all data assets to establish a baseline for data security controls</li><li>B. CIS Control 1 addresses email and web browser protections; securing the primary attack vectors for phishing and malicious downloads</li><li>C. Inventory and control of enterprise assets, identifying and managing every hardware asset on the network</li><li>D. CIS Control 1 covers malware defenses, deploying anti-malware software on every endpoint</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. CIS Control 1 addresses enterprise asset inventory, identifying and managing all hardware assets connected to the organization&#39;s network, since you cannot secure what you cannot see</strong></p>
-          <p>CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that &#39;you cannot secure what you cannot see&#39;, organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls, access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework.</p>
+          <p><strong>Answer: C. Inventory and control of enterprise assets, identifying and managing every hardware asset on the network</strong></p>
+          <p>CIS Control 1 (Inventory and Control of Enterprise Assets) recognizes that &#39;you cannot secure what you cannot see&#39;; organizations must first know what hardware assets exist on their networks before applying security controls. CIS Control 1 requires: actively managing all enterprise assets (laptops, servers, mobile devices, IoT devices, network equipment); maintaining an accurate, current inventory; addressing unauthorized assets (rogue devices discovered on the network must be identified and handled). This foundational control enables all subsequent controls; access management, patching, malware defense, and data protection all depend on knowing which assets exist. CIS Controls 1 and 2 (software inventory) together form the foundation of the entire CIS Controls framework.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/security-confidentiality-and-privacy/13" data-key="3">
+        <p class="seo-cq-dom"><a href="/cpa-isc/security-confidentiality-and-privacy/">2.0 Security, Confidentiality and Privacy</a></p>
+        <p class="seo-cq-text"><strong>6.</strong> The NIST Cybersecurity Framework (CSF) organizes cybersecurity activities into six Core Functions. Which option lists all six NIST CSF Core Functions in their correct order?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Plan, Protect, Detect, Respond, Recover, Review</li><li>B. Identify, Protect, Detect, Respond, Recover, Govern</li><li>C. Assess, Plan, Implement, Monitor, Review, Report</li><li>D. Govern, Identify, Protect, Detect, Respond, Recover</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: D. Govern, Identify, Protect, Detect, Respond, Recover</strong></p>
+          <p>NIST CSF 2.0 (released February 2024) defines six Core Functions: (1) Govern (GV): establishes and monitors the organization&#39;s cybersecurity risk management strategy, expectations, and policy; new in CSF 2.0; (2) Identify (ID): develops understanding of cybersecurity risks to systems, assets, data, and capabilities; (3) Protect (PR): implements safeguards to ensure delivery of critical infrastructure services; (4) Detect (DE): implements activities to identify cybersecurity events; (5) Respond (RS): implements activities to take action regarding detected cybersecurity incidents; (6) Recover (RC): implements activities to restore capabilities or services impaired by a cybersecurity incident. CSF 1.1 had five functions (ID, PR, DE, RS, RC); CSF 2.0 added Govern as the overarching management function.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/74" data-key="1">
+        <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A service auditor is drafting a SOC 2 Type 2 report and the engagement partner reviews the draft to confirm all required elements are present. Which combination of elements must a SOC 2 Type 2 report include?</p>
+        
+        <ul class="seo-cq-choices"><li>A. Only the service auditor&#39;s opinion and the date, since the description and tests are optional in Type 2 reports</li><li>B. Management&#39;s assertion, the system description, the auditor&#39;s opinion on description, design, and operating effectiveness, tests and results, and a use restriction</li><li>C. A general-use distribution statement and a list of every control framework available in the industry</li><li>D. The service organization&#39;s audited financial statements and the user entities&#39; internal control narratives</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Management&#39;s assertion, the system description, the auditor&#39;s opinion on description, design, and operating effectiveness, tests and results, and a use restriction</strong></p>
+          <p>Correct. A SOC 2 Type 2 report includes management&#39;s assertion, the system description, the service auditor&#39;s opinion (description, suitability of design, operating effectiveness), the tests of controls and results, and a restricted-use statement.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/67" data-key="0">
         <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> Midway through a SOC 1 Type 2 engagement, the service organization cannot provide evidence supporting the operation of controls for a three-month gap in the examination period, and no alternative procedures are available. The scope limitation is significant and pervasive. What is the most appropriate report outcome?</p>
+        <p class="seo-cq-text"><strong>8.</strong> Midway through a SOC 1 Type 2 engagement, the service organization cannot provide evidence supporting the operation of controls for a three-month gap in the examination period, and no alternative procedures are available. The scope limitation is significant and pervasive. What is the most appropriate report outcome?</p>
         
-        <ul class="seo-cq-choices"><li>A. A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive</li><li>B. An unmodified opinion with an other-matter paragraph describing the missing evidence</li><li>C. A qualified opinion, because scope limitations are never severe enough to disclaim</li><li>D. An adverse opinion, because missing evidence indicates the controls failed</li></ul>
+        <ul class="seo-cq-choices"><li>A. A disclaimer of opinion, because sufficient appropriate evidence cannot be obtained and the possible effects are pervasive</li><li>B. An unmodified opinion with an other-matter paragraph describing the three months of missing evidence</li><li>C. A qualified opinion, because scope limitations do not justify a disclaimer in a SOC 1 Type 2 engagement</li><li>D. An adverse opinion, because the missing evidence indicates the controls failed during those three months</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. A disclaimer of opinion, because the service auditor cannot obtain sufficient appropriate evidence and the possible effects are pervasive</strong></p>
+          <p><strong>Answer: A. A disclaimer of opinion, because sufficient appropriate evidence cannot be obtained and the possible effects are pervasive</strong></p>
           <p>Correct. A pervasive scope limitation that prevents sufficient appropriate evidence, with no alternative procedures, results in a disclaimer of opinion.</p>
-        </details>
-      </div>
-      <div class="seo-cq" data-qb-q="cpa-isc/soc-engagements/58" data-key="1">
-        <p class="seo-cq-dom"><a href="/cpa-isc/soc-engagements/">3.0 Considerations for System and Organization Controls (SOC) Engagements</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> During a SOC 2 examination, the service organization&#39;s system description identifies several complementary user entity controls related to user access provisioning. The service auditor is determining the appropriate way to address these CUECs in the report. Which action is appropriate?</p>
-        
-        <ul class="seo-cq-choices"><li>A. Issue a qualified opinion solely because CUECs exist, since their presence indicates the service organization&#39;s controls are incomplete</li><li>B. Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness</li><li>C. Test the design and operating effectiveness of each CUEC at the service organization&#39;s premises</li><li>D. Remove the CUECs from the description so the opinion can cover all relevant controls without exception</li></ul>
-        <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Evaluate whether the CUECs are described clearly enough for user entities to understand and implement them, without testing their operating effectiveness</strong></p>
-          <p>Correct. The service auditor evaluates whether CUECs are described well enough for user entities to implement them, but does not test CUEC operating effectiveness because they operate at user entities.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

@@ -156,7 +156,7 @@
       "description": "Cloud+ validates your ability to deploy, secure, and manage cloud environments across providers. It covers architecture decisions, automation with IaC, backup and recovery, identity management, DevOps pipelines, and troubleshooting real-world cloud issues. Built for professionals with 2-3 years of hands-on cloud or systems experience.",
       "url": "https://quizbuffet.com/comptia-cloud-plus/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "CompTIA Cloud+",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -293,7 +293,7 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Rendering farm jobs producing video frames that can be reassigned to other instances on interruption"
+              "text": "Rendering farm jobs producing video frames that can be reassigned to other instances on interruption without losing finished frames"
             },
             {
               "@type": "Answer",
@@ -304,10 +304,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption",
+            "text": "A real-time payment service that must finish every transaction within 200ms with no interruption",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances, an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer."
+              "text": "A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances: an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer."
             }
           }
         },
@@ -315,63 +315,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An Application Gateway is configured to terminate SSL at the gateway and forward traffic to backend servers over HTTP. A security audit flags this as a compliance concern. What is the recommended remediation?",
+          "text": "Which characteristic of containers MOST directly contributes to workload optimization compared to virtual machines?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Disable the Application Gateway and use the Network Load Balancer instead"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Move the SSL certificate from the Application Gateway to each individual backend server"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Replace HTTPS with HTTP for all traffic to eliminate encryption complexity"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "End-to-end SSL (also called SSL bridging) re-encrypts traffic from the Application Gateway to the backend servers, ensuring data is encrypted throughout the entire request path and resolving the compliance concern. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "What is a community cloud deployment model?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "A cloud environment accessible to anyone on the internet"
+              "text": "Containers include a full operating system with a dedicated kernel for each instance, providing complete isolation between workloads"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "A cloud environment operated by a single organization for their exclusive use"
+              "text": "Containers provide hardware pass-through for GPU workloads"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "A combination of public and private cloud resources connected by a network"
+              "text": "Containers automatically provision new physical hosts when capacity is exhausted"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
-            "text": "A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers",
+            "position": 1,
+            "text": "Containers share the host OS kernel, giving faster startup, lower memory overhead, and higher workload density",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Community cloud is a shared model for a defined group of organizations with common concerns, such as the same regulatory requirements, security classification level, or industry standards. Members share infrastructure costs while maintaining more isolation than public cloud. This is the correct answer."
+              "text": "Because containers share the host OS kernel rather than booting their own, they start in seconds (or milliseconds), consume far less memory per instance, and allow many more workloads to run on the same physical hardware compared to VMs. This is the correct answer."
             }
           }
         },
@@ -379,31 +347,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A government agency operates under FedRAMP requirements and wants to migrate to cloud. Which action is MOST important during cloud provider selection?",
+          "text": "A team stores Terraform state in a remote backend. The state file is in JSON format. A developer manually edits the state file to remove a resource record that Terraform is struggling to delete. What risk does this create?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Selecting the cheapest available cloud region"
+              "text": "No risk: manually editing state files is a recommended Terraform practice"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Selecting a provider headquartered in Washington D.C."
+              "text": "Terraform ignores the state file and reconciles directly with the cloud provider on every plan, so the edit has no effect"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Ensuring the provider offers the largest instance types available"
+              "text": "The JSON state file is automatically backed up before any manual edit"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Verifying that the cloud provider's services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency's data classification",
+            "text": "Hand edits can corrupt the state or break references, so Terraform loses track of resources",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "FedRAMP authorization is a prerequisite for federal agency cloud use. The provider must hold FedRAMP authorization at the appropriate impact level matching the agency's data classification, using a non-FedRAMP-authorized cloud service violates federal security requirements. This is the correct answer."
+              "text": "The Terraform state file is a structured JSON document with cross-references between resources. Manual editing risks introducing JSON syntax errors or inconsistent resource references: causing state corruption that can prevent future operations or cause duplicate resource creation. Terraform provides state manipulation commands to avoid direct file editing. This is the correct answer."
             }
           }
         },
@@ -411,31 +379,95 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "What characterizes a minor version update in cloud software lifecycle management?",
+          "text": "A CloudFormation template uses Conditions to control whether a Multi-AZ database is created. The condition evaluates to true only in production. During a staging deployment, the team notices the multi-AZ database was created anyway. What is the MOST likely cause?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Minor updates always contain breaking changes requiring application code modifications"
+              "position": 0,
+              "text": "AWS CloudFormation ignores Conditions in staging environments"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Minor updates are only applied once per year"
+              "text": "Multi-AZ databases are created regardless of CloudFormation Conditions in every account and region"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Minor updates exclusively fix security vulnerabilities without adding any new features"
+              "text": "CloudFormation Conditions only work for networking resources"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "The staging deployment received the production parameter value, so the condition evaluated true",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The most likely cause is that the wrong parameter value was passed: if the deployment script or pipeline passed 'production' as the environment parameter to the staging deployment, the condition would evaluate true and create the multi-AZ database. Parameter validation in the pipeline prevents this. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company discovers data corruption that was introduced 45 days ago but not detected until today. Their backup retention is 30 days. What does this reveal about their retention policy?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The 30-day retention is sufficient, corruption should be detected within 30 days"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Corruption cannot occur in cloud environments with proper backups"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The corruption could be fixed by applying the 30-day-old backup over the current data"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Retention is shorter than the detection window, so no clean backup remains",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "If corruption is not detected until after the retention period expires, no pre-corruption backup exists for recovery; all remaining backups contain the corrupted data. Retention periods must account for realistic detection timelines, not just operational convenience. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is baseline deviation detection in cloud security monitoring?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Comparing cloud costs against the annual IT budget baseline"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Measuring application performance against SLO baseline targets"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Comparing code deployments against the approved release baseline"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently",
+            "text": "Flagging behavior or traffic that departs sharply from established normal patterns",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Minor versions (e.g., 14.5 → 14.6) add new capabilities or improvements within a major version's compatibility contract, applications designed for 14.x should work with all 14.x minor versions without code changes. This is the correct answer."
+              "text": "Baseline deviation detection establishes what is 'normal' for each cloud resource, user, and workload; then alerts when actual behavior significantly differs (unusual login times, unexpected API call patterns, abnormal data transfer volumes). Deviations from normal are often the first indicator of compromise. This is the correct answer."
             }
           }
         },
@@ -443,31 +475,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A healthcare organization keeps patient records for 10 years per state regulation. HIPAA requires a minimum of 6 years. The state law is more stringent. Which retention period MUST the organization apply?",
+          "text": "A Terraform resource block for an AWS RDS instance does not include the `deletion_protection = true` attribute. A developer accidentally runs `terraform destroy` and deletes the production database. Which Terraform configuration prevents this?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "6 years, federal HIPAA requirements always supersede state laws"
+              "text": "Terraform cannot prevent resource deletion, manual processes must protect databases"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "The organization can choose either 6 or 10 years based on cost preference"
+              "text": "Set the `prevent_destroy` flag only in the terraform.tfvars file"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "No retention period applies since the regulations conflict"
+              "text": "Terraform destroy prompts for confirmation first, so this accident cannot happen in practice"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation",
+            "text": "Set deletion_protection = true and a lifecycle prevent_destroy block on the resource",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "When multiple regulations apply, organizations must comply with the most stringent requirement to satisfy all applicable regulations simultaneously. The 10-year state requirement exceeds HIPAA's 6-year minimum, 10 years satisfies both. This is the correct answer."
+              "text": "Defense-in-depth for critical resources: AWS-level deletion protection prevents the API from deleting the instance, Terraform lifecycle prevent_destroy blocks the terraform plan from even generating a destroy action, and CI/CD controls add human approval for any destroy operations. Multiple independent layers prevent accidental production database deletion. This is the correct answer."
             }
           }
         },
@@ -475,63 +507,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A CI/CD build pipeline for a containerized cloud application should include which build stages in what order?",
+          "text": "A cloud security review identifies that a Lambda function has an execution role with iam:* permissions. What privilege escalation risk does this create?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Build container image → Push to production → Test later"
+              "text": "No risk: Lambda functions cannot use IAM permissions for privilege escalation"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Deploy to production → Test if it works → Rollback if needed"
+              "text": "iam:* only grants read access to IAM resources, not the ability to create or modify"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Security scan → Push to production → Run tests after deployment"
+              "text": "Lambda execution roles are separate from IAM and cannot interact with IAM resources"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval",
+            "text": "Anyone able to trigger the function could create admin users, attach policies, or mint access keys",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "The correct build pipeline progression shifts quality gates left: early unit tests catch failures before expensive container builds, image security scanning catches vulnerabilities before deployment, staging deployment validates in a realistic environment, and production deployment follows all preceding validations. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A cloud application can connect to services using IP addresses but fails when using hostnames. `ping google.com` fails with 'Name or service not known'. What is the MOST likely cause?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "The instance lacks sufficient CPU to perform DNS lookups"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "The instance needs to be rebooted for DNS to function"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "DNS resolution requires special cloud provider licensing"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 0,
-            "text": "DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Working IP connectivity with failed hostname resolution confirms DNS is the issue. Root causes include: missing or incorrect /etc/resolv.conf, unreachable DNS server IP, or security group/NACL blocking UDP 53 to the DNS resolver. This is the correct answer."
+              "text": "Wildcard iam:* grants all IAM actions; a compromised or misused Lambda with this role can perform any IAM action including creating admin users and access keys. This is a critical least-privilege violation. This is the correct answer."
             }
           }
         }
@@ -604,7 +604,7 @@
       "description": "Free CompTIA Cloud+ practice test online: 1200 exam-style questions across 6 domains with instant feedback and explanations. No signup. Covers the CV0-004",
       "url": "https://quizbuffet.com/comptia-cloud-plus/",
       "datePublished": "2026-04-28",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/comptia-cloud-plus.png",
       "author": {
@@ -681,80 +681,80 @@
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/cloud-architecture/">1.0 Cloud Architecture</a></p>
         <p class="seo-cq-text"><strong>1.</strong> Which of the following workloads is LEAST suitable for spot instances?</p>
         
-        <ul class="seo-cq-choices"><li>A. A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption</li><li>B. Genomic sequencing batch jobs that run for several hours and can restart from checkpoints</li><li>C. Rendering farm jobs producing video frames that can be reassigned to other instances on interruption</li><li>D. A log analysis pipeline processing last week&#39;s log files in parallel</li></ul>
+        <ul class="seo-cq-choices"><li>A. A real-time payment service that must finish every transaction within 200ms with no interruption</li><li>B. Genomic sequencing batch jobs that run for several hours and can restart from checkpoints</li><li>C. Rendering farm jobs producing video frames that can be reassigned to other instances on interruption without losing finished frames</li><li>D. A log analysis pipeline processing last week&#39;s log files in parallel</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. A real-time payment processing service that must complete every transaction within 200ms with zero tolerance for interruption</strong></p>
-          <p>A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances, an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer.</p>
+          <p><strong>Answer: A. A real-time payment service that must finish every transaction within 200ms with no interruption</strong></p>
+          <p>A real-time payment processing service with strict latency requirements and zero interruption tolerance is fundamentally incompatible with spot instances: an interruption mid-transaction would cause transaction failures and financial data integrity issues. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/cloud-architecture/83" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/cloud-architecture/305" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/cloud-architecture/">1.0 Cloud Architecture</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> An Application Gateway is configured to terminate SSL at the gateway and forward traffic to backend servers over HTTP. A security audit flags this as a compliance concern. What is the recommended remediation?</p>
+        <p class="seo-cq-text"><strong>2.</strong> Which characteristic of containers MOST directly contributes to workload optimization compared to virtual machines?</p>
         
-        <ul class="seo-cq-choices"><li>A. Disable the Application Gateway and use the Network Load Balancer instead</li><li>B. Move the SSL certificate from the Application Gateway to each individual backend server</li><li>C. Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers</li><li>D. Replace HTTPS with HTTP for all traffic to eliminate encryption complexity</li></ul>
+        <ul class="seo-cq-choices"><li>A. Containers include a full operating system with a dedicated kernel for each instance, providing complete isolation between workloads</li><li>B. Containers share the host OS kernel, giving faster startup, lower memory overhead, and higher workload density</li><li>C. Containers provide hardware pass-through for GPU workloads</li><li>D. Containers automatically provision new physical hosts when capacity is exhausted</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Enable end-to-end SSL by re-encrypting traffic between the Application Gateway and backend servers</strong></p>
-          <p>End-to-end SSL (also called SSL bridging) re-encrypts traffic from the Application Gateway to the backend servers, ensuring data is encrypted throughout the entire request path and resolving the compliance concern. This is the correct answer.</p>
+          <p><strong>Answer: B. Containers share the host OS kernel, giving faster startup, lower memory overhead, and higher workload density</strong></p>
+          <p>Because containers share the host OS kernel rather than booting their own, they start in seconds (or milliseconds), consume far less memory per instance, and allow many more workloads to run on the same physical hardware compared to VMs. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/401" data-key="0">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/556" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/deployment/">2.0 Deployment</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> What is a community cloud deployment model?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A team stores Terraform state in a remote backend. The state file is in JSON format. A developer manually edits the state file to remove a resource record that Terraform is struggling to delete. What risk does this create?</p>
         
-        <ul class="seo-cq-choices"><li>A. A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers</li><li>B. A cloud environment accessible to anyone on the internet</li><li>C. A cloud environment operated by a single organization for their exclusive use</li><li>D. A combination of public and private cloud resources connected by a network</li></ul>
+        <ul class="seo-cq-choices"><li>A. No risk: manually editing state files is a recommended Terraform practice</li><li>B. Terraform ignores the state file and reconciles directly with the cloud provider on every plan, so the edit has no effect</li><li>C. The JSON state file is automatically backed up before any manual edit</li><li>D. Hand edits can corrupt the state or break references, so Terraform loses track of resources</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. A cloud infrastructure shared among a specific group of organizations with common interests, requirements, or compliance obligations, such as government agencies or healthcare providers</strong></p>
-          <p>Community cloud is a shared model for a defined group of organizations with common concerns, such as the same regulatory requirements, security classification level, or industry standards. Members share infrastructure costs while maintaining more isolation than public cloud. This is the correct answer.</p>
+          <p><strong>Answer: D. Hand edits can corrupt the state or break references, so Terraform loses track of resources</strong></p>
+          <p>The Terraform state file is a structured JSON document with cross-references between resources. Manual editing risks introducing JSON syntax errors or inconsistent resource references: causing state corruption that can prevent future operations or cause duplicate resource creation. Terraform provides state manipulation commands to avoid direct file editing. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/476" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/deployment/520" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/deployment/">2.0 Deployment</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A government agency operates under FedRAMP requirements and wants to migrate to cloud. Which action is MOST important during cloud provider selection?</p>
+        <p class="seo-cq-text"><strong>4.</strong> A CloudFormation template uses Conditions to control whether a Multi-AZ database is created. The condition evaluates to true only in production. During a staging deployment, the team notices the multi-AZ database was created anyway. What is the MOST likely cause?</p>
         
-        <ul class="seo-cq-choices"><li>A. Selecting the cheapest available cloud region</li><li>B. Selecting a provider headquartered in Washington D.C.</li><li>C. Ensuring the provider offers the largest instance types available</li><li>D. Verifying that the cloud provider&#39;s services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency&#39;s data classification</li></ul>
+        <ul class="seo-cq-choices"><li>A. AWS CloudFormation ignores Conditions in staging environments</li><li>B. The staging deployment received the production parameter value, so the condition evaluated true</li><li>C. Multi-AZ databases are created regardless of CloudFormation Conditions in every account and region</li><li>D. CloudFormation Conditions only work for networking resources</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Verifying that the cloud provider&#39;s services and regions are FedRAMP authorized at the appropriate impact level (Low, Moderate, or High) for the agency&#39;s data classification</strong></p>
-          <p>FedRAMP authorization is a prerequisite for federal agency cloud use. The provider must hold FedRAMP authorization at the appropriate impact level matching the agency&#39;s data classification, using a non-FedRAMP-authorized cloud service violates federal security requirements. This is the correct answer.</p>
+          <p><strong>Answer: B. The staging deployment received the production parameter value, so the condition evaluated true</strong></p>
+          <p>The most likely cause is that the wrong parameter value was passed: if the deployment script or pipeline passed &#39;production&#39; as the environment parameter to the staging deployment, the condition would evaluate true and create the multi-AZ database. Parameter validation in the pipeline prevents this. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/operations/729" data-key="0">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/operations/684" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/operations/">3.0 Operations</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> What characterizes a minor version update in cloud software lifecycle management?</p>
+        <p class="seo-cq-text"><strong>5.</strong> A company discovers data corruption that was introduced 45 days ago but not detected until today. Their backup retention is 30 days. What does this reveal about their retention policy?</p>
         
-        <ul class="seo-cq-choices"><li>A. Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently</li><li>B. Minor updates always contain breaking changes requiring application code modifications</li><li>C. Minor updates are only applied once per year</li><li>D. Minor updates exclusively fix security vulnerabilities without adding any new features</li></ul>
+        <ul class="seo-cq-choices"><li>A. The 30-day retention is sufficient, corruption should be detected within 30 days</li><li>B. Corruption cannot occur in cloud environments with proper backups</li><li>C. The corruption could be fixed by applying the 30-day-old backup over the current data</li><li>D. Retention is shorter than the detection window, so no clean backup remains</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Minor version updates add new features or improvements while maintaining backwards compatibility with the current major version, generally lower risk than major updates and often applied more frequently</strong></p>
-          <p>Minor versions (e.g., 14.5 → 14.6) add new capabilities or improvements within a major version&#39;s compatibility contract, applications designed for 14.x should work with all 14.x minor versions without code changes. This is the correct answer.</p>
+          <p><strong>Answer: D. Retention is shorter than the detection window, so no clean backup remains</strong></p>
+          <p>If corruption is not detected until after the retention period expires, no pre-corruption backup exists for recovery; all remaining backups contain the corrupted data. Retention periods must account for realistic detection timelines, not just operational convenience. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/security/794" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/security/953" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/security/">4.0 Security</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> A healthcare organization keeps patient records for 10 years per state regulation. HIPAA requires a minimum of 6 years. The state law is more stringent. Which retention period MUST the organization apply?</p>
+        <p class="seo-cq-text"><strong>6.</strong> What is baseline deviation detection in cloud security monitoring?</p>
         
-        <ul class="seo-cq-choices"><li>A. 6 years, federal HIPAA requirements always supersede state laws</li><li>B. The organization can choose either 6 or 10 years based on cost preference</li><li>C. 10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation</li><li>D. No retention period applies since the regulations conflict</li></ul>
+        <ul class="seo-cq-choices"><li>A. Flagging behavior or traffic that departs sharply from established normal patterns</li><li>B. Comparing cloud costs against the annual IT budget baseline</li><li>C. Measuring application performance against SLO baseline targets</li><li>D. Comparing code deployments against the approved release baseline</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. 10 years, when multiple regulations apply, the most stringent requirement governs. Organizations must comply with the most restrictive applicable regulation</strong></p>
-          <p>When multiple regulations apply, organizations must comply with the most stringent requirement to satisfy all applicable regulations simultaneously. The 10-year state requirement exceeds HIPAA&#39;s 6-year minimum, 10 years satisfies both. This is the correct answer.</p>
+          <p><strong>Answer: A. Flagging behavior or traffic that departs sharply from established normal patterns</strong></p>
+          <p>Baseline deviation detection establishes what is &#39;normal&#39; for each cloud resource, user, and workload; then alerts when actual behavior significantly differs (unusual login times, unexpected API call patterns, abnormal data transfer volumes). Deviations from normal are often the first indicator of compromise. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/devops-fundamentals/1026" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/devops-fundamentals/1100" data-key="2">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/devops-fundamentals/">5.0 DevOps Fundamentals</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> A CI/CD build pipeline for a containerized cloud application should include which build stages in what order?</p>
+        <p class="seo-cq-text"><strong>7.</strong> A Terraform resource block for an AWS RDS instance does not include the `deletion_protection = true` attribute. A developer accidentally runs `terraform destroy` and deletes the production database. Which Terraform configuration prevents this?</p>
         
-        <ul class="seo-cq-choices"><li>A. Build container image → Push to production → Test later</li><li>B. Deploy to production → Test if it works → Rollback if needed</li><li>C. Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval</li><li>D. Security scan → Push to production → Run tests after deployment</li></ul>
+        <ul class="seo-cq-choices"><li>A. Terraform cannot prevent resource deletion, manual processes must protect databases</li><li>B. Set the `prevent_destroy` flag only in the terraform.tfvars file</li><li>C. Set deletion_protection = true and a lifecycle prevent_destroy block on the resource</li><li>D. Terraform destroy prompts for confirmation first, so this accident cannot happen in practice</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Code checkout → Dependency installation → Compile/build → Unit tests → Build container image → Security scan image → Push to registry → Integration tests → Staging deployment → Acceptance tests → Production deployment approval</strong></p>
-          <p>The correct build pipeline progression shifts quality gates left: early unit tests catch failures before expensive container builds, image security scanning catches vulnerabilities before deployment, staging deployment validates in a realistic environment, and production deployment follows all preceding validations. This is the correct answer.</p>
+          <p><strong>Answer: C. Set deletion_protection = true and a lifecycle prevent_destroy block on the resource</strong></p>
+          <p>Defense-in-depth for critical resources: AWS-level deletion protection prevents the API from deleting the instance, Terraform lifecycle prevent_destroy blocks the terraform plan from even generating a destroy action, and CI/CD controls add human approval for any destroy operations. Multiple independent layers prevent accidental production database deletion. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-cloud-plus/troubleshooting/1133" data-key="0">
+      <div class="seo-cq" data-qb-q="comptia-cloud-plus/troubleshooting/1182" data-key="2">
         <p class="seo-cq-dom"><a href="/comptia-cloud-plus/troubleshooting/">6.0 Troubleshooting</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> A cloud application can connect to services using IP addresses but fails when using hostnames. `ping google.com` fails with &#39;Name or service not known&#39;. What is the MOST likely cause?</p>
+        <p class="seo-cq-text"><strong>8.</strong> A cloud security review identifies that a Lambda function has an execution role with iam:* permissions. What privilege escalation risk does this create?</p>
         
-        <ul class="seo-cq-choices"><li>A. DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver</li><li>B. The instance lacks sufficient CPU to perform DNS lookups</li><li>C. The instance needs to be rebooted for DNS to function</li><li>D. DNS resolution requires special cloud provider licensing</li></ul>
+        <ul class="seo-cq-choices"><li>A. No risk: Lambda functions cannot use IAM permissions for privilege escalation</li><li>B. iam:* only grants read access to IAM resources, not the ability to create or modify</li><li>C. Anyone able to trigger the function could create admin users, attach policies, or mint access keys</li><li>D. Lambda execution roles are separate from IAM and cannot interact with IAM resources</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. DNS resolution is failing, the instance either has no DNS server configured, is configured with an unreachable DNS server IP, or the security group is blocking UDP port 53 traffic to the DNS resolver</strong></p>
-          <p>Working IP connectivity with failed hostname resolution confirms DNS is the issue. Root causes include: missing or incorrect /etc/resolv.conf, unreachable DNS server IP, or security group/NACL blocking UDP 53 to the DNS resolver. This is the correct answer.</p>
+          <p><strong>Answer: C. Anyone able to trigger the function could create admin users, attach policies, or mint access keys</strong></p>
+          <p>Wildcard iam:* grants all IAM actions; a compromised or misused Lambda with this role can perform any IAM action including creating admin users and access keys. This is a critical least-privilege violation. This is the correct answer.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -886,7 +886,7 @@
       <p>QuizBuffet's CompTIA Cloud+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CV0-004</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -982,7 +982,7 @@
       <p class="cert-acro-link"><a href="/comptia-cloud-plus/acronyms/">All 98 CV0-004 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-04-28">Published: April 28, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-04-28">Published: April 28, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

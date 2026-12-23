@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/ceh/reconnaissance-techniques/",
       "image": "https://quizbuffet.com/icons/og/ceh-reconnaissance-techniques.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-15",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Reconnaissance Techniques"
@@ -210,7 +210,7 @@
           "name": "What is the PRIMARY distinction between passive and active reconnaissance in the context of ethical hacking?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Passive reconnaissance gathers intelligence without directly interacting with the target system; active reconnaissance directly probes or interacts with the target, risking detection."
+            "text": "Passive gathers intelligence without touching the target's systems; active probes the target directly and risks detection."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "In the CEH footprinting methodology, what is the FIRST step before beginning any active or passive information gathering?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Define the scope and obtain written authorization, confirming what targets are in scope, what techniques are permitted, and having signed permission from the target organization."
+            "text": "Define the scope and get signed written authorization."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "An attacker begins planning an attack against a financial institution. Which combination of information types would a thorough footprinting operation MOST seek to collect about the target organization?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Network ranges, IP addresses, domain names, employee names and emails, technologies in use, operating hours, physical locations, security policies, business partners, and internet-facing services, a complete intelligence picture enabling targeted attack planning."
+            "text": "Network ranges, domains, employee names and emails, technologies, locations, partners, policies, and internet-facing services."
           }
         },
         {
@@ -274,10 +274,10 @@
         <summary>What is the PRIMARY distinction between passive and active reconnaissance in the context of ethical hacking?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Passive reconnaissance gathers intelligence without directly interacting with the target system; active reconnaissance directly probes or interacts with the target, risking detection</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Passive gathers intelligence without touching the target&#39;s systems; active probes the target directly and risks detection</li>
             <li class="seo-sample-answer">B. Passive reconnaissance is only performed by defenders; active reconnaissance is exclusively used by offensive penetration testers</li>
             <li class="seo-sample-answer">C. Passive reconnaissance uses automated scanning tools; active reconnaissance relies exclusively on manual OSINT research techniques</li>
-            <li class="seo-sample-answer">D. Passive reconnaissance is always legal; active reconnaissance always requires law enforcement authorization before proceeding</li>
+            <li class="seo-sample-answer">D. Passive reconnaissance is legal in every case; active reconnaissance requires law enforcement authorization before proceeding</li>
         </ul>
         <p class="seo-sample-explain">Passive reconnaissance gathers intelligence about a target using publicly available information sources, search engines, WHOIS databases, social media, DNS records, job postings, without sending any traffic directly to the target&#39;s systems. The target has no awareness of the activity. Active reconnaissance involves direct interaction with the target&#39;s infrastructure, port scanning with Nmap, banner grabbing, network enumeration, which generates traffic that the target&#39;s IDS/SIEM may detect and log.</p>
       </details>
@@ -285,20 +285,20 @@
         <summary>In the CEH footprinting methodology, what is the FIRST step before beginning any active or passive information gathering?</summary>
         
         <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Define the scope and get signed written authorization</li>
             <li class="seo-sample-answer">B. Perform a full Nmap scan of the target IP range to identify all active hosts and open services</li>
-            <li class="seo-sample-answer seo-sample-correct">A. Define the scope and obtain written authorization, confirming what targets are in scope, what techniques are permitted, and having signed permission from the target organization</li>
             <li class="seo-sample-answer">C. Send phishing emails to identified employee email addresses to harvest credentials for deeper access</li>
             <li class="seo-sample-answer">D. Query the target&#39;s WHOIS records to identify the registrar and registration contact information</li>
         </ul>
-        <p class="seo-sample-explain">Before any footprinting activity, passive or active, an ethical hacker must have clearly defined scope and written authorization. The Rules of Engagement (RoE) and/or Statement of Work must specify: which IP ranges, domains, and systems are in scope; what reconnaissance techniques are permitted (passive only, or including active scanning); testing windows; emergency contacts; and escalation procedures. Without written authorization, all footprinting activities, even passive OSINT, may violate computer fraud laws or professional ethics codes. Scope definition prevents unauthorized reconnaissance of third-party systems adjacent to the target.</p>
+        <p class="seo-sample-explain">Before any footprinting activity: passive or active: an ethical hacker must have clearly defined scope and written authorization. The Rules of Engagement (RoE) and/or Statement of Work must specify: which IP ranges, domains, and systems are in scope; what reconnaissance techniques are permitted (passive only, or including active scanning); testing windows; emergency contacts; and escalation procedures. Without written authorization, all footprinting activities, even passive OSINT, may violate computer fraud laws or professional ethics codes. Scope definition prevents unauthorized reconnaissance of third-party systems adjacent to the target.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="ceh/reconnaissance-techniques/3">
         <summary>An attacker begins planning an attack against a financial institution. Which combination of information types would a thorough footprinting operation MOST seek to collect about the target organization?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Only the organization&#39;s financial earnings and stock price, the target&#39;s cybersecurity posture cannot be inferred from operational information</li>
-            <li class="seo-sample-answer">B. Nothing public is useful, effective footprinting only works by obtaining confidential internal documents through insider access</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Network ranges, IP addresses, domain names, employee names and emails, technologies in use, operating hours, physical locations, security policies, business partners, and internet-facing services, a complete intelligence picture enabling targeted attack planning</li>
+            <li class="seo-sample-answer">B. Nothing public is useful: effective footprinting only works by obtaining confidential internal documents through insider access</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Network ranges, domains, employee names and emails, technologies, locations, partners, policies, and internet-facing services</li>
             <li class="seo-sample-answer">D. Only the CEO and CISO names, spear-phishing these two executives provides sufficient access to all organizational resources</li>
         </ul>
         <p class="seo-sample-explain">Comprehensive footprinting collects intelligence across multiple dimensions: Technical (domain names, IP ranges, internet-facing services, OS and application versions, SSL certificates, DNS records), Organizational (employee names/titles/emails, org chart, business units, physical locations), Operational (business hours, maintenance windows, third-party vendors and partners), and Security posture (published security policies, incident reports, job postings for security roles). This complete picture enables the attacker to prioritize attack vectors, craft targeted phishing lures, identify vulnerable systems, and plan the attack timeline.</p>
@@ -309,7 +309,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. site:targetorg.com intitle:&quot;login&quot; OR intitle:&quot;admin&quot; OR intitle:&quot;sign in&quot; OR intitle:&quot;portal&quot;</li>
             <li class="seo-sample-answer">B. site:targetorg.com filetype:pdf OR filetype:doc, finds all document files that may contain embedded login credentials</li>
-            <li class="seo-sample-answer">C. site:targetorg.com intext:&quot;server error&quot;, finds pages with error messages revealing login endpoints</li>
+            <li class="seo-sample-answer">C. site:targetorg.com intext:&quot;server error&quot;</li>
             <li class="seo-sample-answer">D. site:targetorg.com cache:login, retrieves Google&#39;s cached version of all pages containing login functionality</li>
         </ul>
         <p class="seo-sample-explain">Combining site: (domain scoping) with intitle: (title matching) and OR operators creates a highly targeted search for authentication interfaces. Pages with &#39;login&#39;, &#39;admin&#39;, &#39;sign in&#39;, or &#39;portal&#39; in their HTML title tags are explicitly designed as authentication entry points. Discovering these pages identifies potential attack surfaces for password attacks, credential stuffing, authentication bypass, or session management vulnerabilities. The GHDB (Google Hacking Database at exploit-db.com) documents hundreds of refined dorks for specific login page types.</p>
@@ -319,7 +319,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Finds all web servers owned by Target Corporation running on non-standard ports, used for HTTP enumeration of alternative web services</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Identifies all internet-facing systems belonging to Target Corporation with Remote Desktop Protocol (RDP) open on port 3389, facilitating targeted RDP credential attacks, brute-force, or exploitation of RDP vulnerabilities (BlueKeep, DejaBlue)</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Internet-facing Target Corporation hosts with RDP open on 3389, for RDP brute force or exploits such as BlueKeep</li>
             <li class="seo-sample-answer">C. Maps Target Corporation&#39;s email infrastructure by identifying mail exchange servers on port 3389</li>
             <li class="seo-sample-answer">D. Finds Target Corporation&#39;s DNS servers on port 3389 for zone transfer reconnaissance and domain enumeration</li>
         </ul>
@@ -329,10 +329,10 @@
         <summary>A penetration tester performs footprinting on a target organization. They search LinkedIn for employee names and titles, query the WHOIS database for domain registration details, and review the company&#39;s job postings to identify technologies in use. Which type of reconnaissance is being performed, and what is the risk to the tester?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">B. Active reconnaissance, directly querying WHOIS and LinkedIn sends probes directly to target company servers, risking detection by their security team</li>
-            <li class="seo-sample-answer seo-sample-correct">A. Passive reconnaissance, information is gathered from public third-party sources without any direct interaction with the target&#39;s own infrastructure, making detection extremely unlikely</li>
-            <li class="seo-sample-answer">C. Social engineering reconnaissance, the tester is impersonating an employee to gather information through human interaction</li>
-            <li class="seo-sample-answer">D. Semi-active reconnaissance, WHOIS queries are passive but LinkedIn searches are classified as active because they require a login account to search employee profiles</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Passive reconnaissance: public third-party sources are used with no contact with the target&#39;s own systems, so detection is unlikely</li>
+            <li class="seo-sample-answer">B. Active reconnaissance: directly querying WHOIS and LinkedIn sends probes directly to target company servers, risking detection by their security team</li>
+            <li class="seo-sample-answer">C. Social engineering reconnaissance: the tester is impersonating an employee to gather information through human interaction</li>
+            <li class="seo-sample-answer">D. Semi-active reconnaissance: WHOIS queries are passive but LinkedIn searches are classified as active because they require a login account to search employee profiles</li>
         </ul>
         <p class="seo-sample-explain">All described activities use public third-party sources: LinkedIn (a social network platform), WHOIS databases (maintained by registrars and ICANN, not the target), and job posting sites (public HR content). None of these activities send any traffic to the target organization&#39;s own servers or infrastructure, the target has no technical means to detect these activities through their network monitoring tools. This is the defining characteristic of passive reconnaissance.</p>
       </details>
@@ -342,8 +342,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The job postings reveal the salary ranges for security roles, helping the red team calculate the organization&#39;s security budget for report benchmarking purposes</li>
             <li class="seo-sample-answer">B. The postings indicate the organization is growing its security team, which has no direct bearing on attack surface identification or vulnerability exploitation planning</li>
-            <li class="seo-sample-answer">C. Nothing, job postings are human resources documents with no technical information relevant to attack planning or vulnerability identification</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The postings reveal specific security product brands and versions in use. Palo Alto GlobalProtect (VPN/ZTNA) and Fortinet FortiClient EMS (endpoint management), allowing the red team to research CVEs for those specific products, identify attack techniques for those platforms, and craft targeted phishing lures referencing these familiar technologies</li>
+            <li class="seo-sample-answer">C. Nothing: job postings are human resources documents with no technical information relevant to attack planning or vulnerability identification</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The VPN and endpoint products in use (GlobalProtect, FortiClient EMS), so the team can research their CVEs and craft matching phishing lures</li>
         </ul>
         <p class="seo-sample-explain">&#39;Senior Palo Alto Networks Engineer&#39; with GlobalProtect experience reveals a Palo Alto Networks NGFW/ZTNA deployment. &#39;FortiGate VPN Administrator&#39; with FortiClient EMS reveals Fortinet&#39;s endpoint management and VPN infrastructure. This intelligence: (1) Narrows CVE research to Palo Alto and Fortinet product vulnerability databases, (2) Enables testing of known attack techniques for these specific platforms (e.g., CVE-2024-3400 PAN-OS command injection, CVE-2023-27997 FortiGate heap overflow), (3) Enables creation of realistic phishing lures referencing GlobalProtect or FortiClient updates, and (4) Provides context for social engineering scripts referencing the organization&#39;s actual security tools.</p>
       </details>
@@ -351,12 +351,12 @@
         <summary>A penetration tester uses the Google dork: &#39;site:targetorg.com filetype:xls OR filetype:xlsx OR filetype:csv&#39;. What is the purpose of this specific search query?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. To find all Excel and CSV spreadsheet files indexed by Google on the target&#39;s domain, which may contain sensitive data like employee lists, financial data, customer PII, or internal system configurations inadvertently published to the web</li>
+            <li class="seo-sample-answer">A. To identify all subdomains of the target organization using Excel files as a DNS enumeration data source</li>
             <li class="seo-sample-answer">B. To enumerate all web server IP addresses associated with the target domain by examining Excel file metadata</li>
             <li class="seo-sample-answer">C. To download a copy of the target organization&#39;s website for offline analysis without network traffic to the target</li>
-            <li class="seo-sample-answer seo-sample-correct">D. To identify all subdomains of the target organization using Excel files as a DNS enumeration data source</li>
+            <li class="seo-sample-answer seo-sample-correct">D. To find spreadsheet and CSV files indexed on the domain that may expose staff lists, finances, PII, or configurations</li>
         </ul>
-        <p class="seo-sample-explain">Subdomain enumeration uses DNS zone transfers, brute-force subdomain guessing, and certificate transparency logs, not Excel file searches. While Excel files might incidentally contain internal hostnames, searching for XLS/CSV files is specifically for data discovery, not subdomain enumeration.</p>
+        <p class="seo-sample-explain">Searching for spreadsheet file types on a target domain is specifically designed to find data files accidentally published to the organization&#39;s web servers. Excel (XLS, XLSX) and CSV files frequently contain: employee rosters (names, emails, phone numbers, departments), customer data (PII, account numbers, a major compliance violation), financial projections, partner lists, vendor databases, and sometimes even password lists or server configuration data. These are among the most valuable OSINT finds during footprinting, Google dorking routinely reveals files that organizations did not intend to make publicly accessible.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -390,7 +390,7 @@
       </ul>
       <p><a href="/ceh/">&larr; Back to <span translate="no">CEH</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CEH</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-15">Last updated: May 15, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

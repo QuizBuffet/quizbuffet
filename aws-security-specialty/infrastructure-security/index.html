@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-security-specialty/infrastructure-security/",
       "image": "https://quizbuffet.com/icons/og/aws-security-specialty-infrastructure-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Infrastructure Security"
@@ -210,7 +210,7 @@
           "name": "A retail site expects credential stuffing against its login endpoint during a sale. Which edge strategy should the security architect select?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use AWS WAF rate-based and bot-control protections at CloudFront with authentication failure monitoring."
+            "text": "AWS WAF rate-based and Bot Control rules at CloudFront, with login failure monitoring."
           }
         },
         {
@@ -271,9 +271,9 @@
         <summary>A retail site expects credential stuffing against its login endpoint during a sale. Which edge strategy should the security architect select?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Use AWS WAF rate-based and bot-control protections at CloudFront with authentication failure monitoring</li>
+            <li class="seo-sample-answer seo-sample-correct">A. AWS WAF rate-based and Bot Control rules at CloudFront, with login failure monitoring</li>
             <li class="seo-sample-answer">B. Increase the origin database storage class only</li>
-            <li class="seo-sample-answer">C. Use VPC network ACLs as the only login protection</li>
+            <li class="seo-sample-answer">C. Use VPC network ACLs on the origin subnets as the only protection for the login endpoint during the sale</li>
             <li class="seo-sample-answer">D. Disable access logging during the sale</li>
         </ul>
         <p class="seo-sample-explain">Credential stuffing is a layer 7 abuse pattern, so edge filtering and rate controls near CloudFront can reduce malicious login attempts before they reach the origin.</p>
@@ -283,7 +283,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Use CloudFront geographic restrictions and AWS WAF IP sets with logging</li>
-            <li class="seo-sample-answer">B. Use only a private subnet route table on the origin</li>
+            <li class="seo-sample-answer">B. Use a private subnet route table on the origin to drop traffic from the embargoed countries</li>
             <li class="seo-sample-answer">C. Use only Lambda execution role permissions</li>
             <li class="seo-sample-answer">D. Use only EBS encryption on origin instances</li>
         </ul>
@@ -295,7 +295,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use only Shield Advanced without any web-layer rules</li>
             <li class="seo-sample-answer seo-sample-correct">B. Apply AWS WAF managed rule groups for common web exploits and tune exceptions with logs</li>
-            <li class="seo-sample-answer">C. Rely only on security groups for query-string inspection</li>
+            <li class="seo-sample-answer">C. Rely on security groups on the API origin to inspect query strings and block malicious paths</li>
             <li class="seo-sample-answer">D. Move all application logs into a private subnet</li>
         </ul>
         <p class="seo-sample-explain">Managed web exploit rules can block OWASP-style attacks while logs support safe tuning for legitimate traffic.</p>
@@ -306,7 +306,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use CloudFront cache behaviors for MQTT authorization</li>
             <li class="seo-sample-answer seo-sample-correct">B. Use AWS IoT policies that scope device principals to approved MQTT topics and actions</li>
-            <li class="seo-sample-answer">C. Use S3 Object Lock on device messages as the only control</li>
+            <li class="seo-sample-answer">C. Use S3 Object Lock on stored device messages as the only control for the sensitive topics</li>
             <li class="seo-sample-answer">D. Use network ACLs to inspect MQTT topic names</li>
         </ul>
         <p class="seo-sample-explain">AWS IoT policies authorize device communication at the IoT service edge and limit topic access.</p>
@@ -318,7 +318,7 @@
             <li class="seo-sample-answer">A. Wildcard CORS origins and methods for ease of integration</li>
             <li class="seo-sample-answer seo-sample-correct">B. Restrictive S3 CORS rules for the approved origin, methods, and headers</li>
             <li class="seo-sample-answer">C. A security group attached to the S3 bucket</li>
-            <li class="seo-sample-answer">D. A Lambda execution role with no bucket policy review</li>
+            <li class="seo-sample-answer">D. A Lambda execution role that uploads the files for the browser, with no bucket policy review</li>
         </ul>
         <p class="seo-sample-explain">CORS rules should allow only the required browser origin and operations for the application.</p>
       </details>
@@ -329,7 +329,7 @@
             <li class="seo-sample-answer">A. Expose the origin directly and scale only the database</li>
             <li class="seo-sample-answer">B. Use IAM permission boundaries to filter HTTP floods</li>
             <li class="seo-sample-answer seo-sample-correct">C. Front the origin with CloudFront, AWS WAF, and Shield Advanced protections</li>
-            <li class="seo-sample-answer">D. Disable all caching to force requests to the origin</li>
+            <li class="seo-sample-answer">D. Disable all caching on the distribution so that every request is forced through to the origin for inspection</li>
         </ul>
         <p class="seo-sample-explain">CloudFront and AWS WAF reduce origin exposure, while Shield Advanced adds DDoS response capabilities for protected resources.</p>
       </details>
@@ -339,7 +339,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Set one very low global rate limit for all clients</li>
             <li class="seo-sample-answer">B. Remove WAF protections to avoid false positives</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Combine AWS WAF rate limiting, partner-specific allow rules, and monitoring to tune thresholds</li>
+            <li class="seo-sample-answer seo-sample-correct">C. AWS WAF rate limiting, partner-specific allow rules, and monitoring to tune thresholds</li>
             <li class="seo-sample-answer">D. Move the API to a single private EC2 instance with no edge controls</li>
         </ul>
         <p class="seo-sample-explain">A blended edge strategy can limit abusive rates while making explicit allowance for known trusted client patterns.</p>
@@ -349,7 +349,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. EC2 instance metadata abuse from the browser</li>
-            <li class="seo-sample-answer">B. KMS grant sprawl on unrelated databases</li>
+            <li class="seo-sample-answer">B. KMS grant sprawl on unrelated databases that share the same AWS account as the bucket</li>
             <li class="seo-sample-answer">C. Patch drift on container hosts</li>
             <li class="seo-sample-answer seo-sample-correct">D. Misconfigured CORS allowing unintended origins to access objects</li>
         </ul>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-security-specialty/">&larr; Back to <span translate="no">SCS-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

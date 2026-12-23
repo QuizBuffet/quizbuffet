@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/reliability-and-business-continuity/",
       "image": "https://quizbuffet.com/icons/og/aws-cloudops-engineer-associate-reliability-and-business-continuity.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Reliability and Business Continuity"
@@ -210,7 +210,7 @@
           "name": "A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An Auto Scaling group with a target tracking scaling policy."
+            "text": "An Auto Scaling group with target tracking."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "An Auto Scaling group scales in too aggressively and terminates instances before requests complete. Which adjustment is most appropriate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tune cooldowns, health checks, and termination policies."
+            "text": "Tune cooldowns, health checks, and termination policy."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "An ECS service must maintain the desired number of tasks during variable load. Which configuration supports this requirement?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ECS service auto scaling based on CloudWatch metrics."
+            "text": "ECS Service Auto Scaling on CloudWatch metrics."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A stateless application must run across multiple Availability Zones and add instances when average request count per target rises. Which policy should be used?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An Auto Scaling target tracking policy using ALBRequestCountPerTarget."
+            "text": "Target tracking on ALBRequestCountPerTarget."
           }
         }
       ]
@@ -270,89 +270,89 @@
         <summary>A web application on EC2 has traffic spikes every weekday morning. The operations team wants capacity to increase automatically based on demand. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling group with a target tracking scaling policy</li>
-            <li class="seo-sample-answer">B. An S3 Lifecycle rule for old access logs</li>
+            <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling group with target tracking</li>
+            <li class="seo-sample-answer">B. An S3 Lifecycle rule for the old application access logs</li>
             <li class="seo-sample-answer">C. A Route 53 private hosted zone</li>
             <li class="seo-sample-answer">D. An AWS Backup plan for the instances</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by An Auto Scaling group with a target tracking scaling policy, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">An Auto Scaling group with target tracking (for example on average CPU or request count) adds instances as demand rises and removes them later.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/114">
         <summary>An Auto Scaling group scales in too aggressively and terminates instances before requests complete. Which adjustment is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. Tune cooldowns, health checks, and termination policies</li>
             <li class="seo-sample-answer">A. Enable S3 Intelligent-Tiering</li>
             <li class="seo-sample-answer">B. Create a CloudTrail Lake query</li>
             <li class="seo-sample-answer">C. Change the ACM validation method</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Tune cooldowns, health checks, and termination policy</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Tune cooldowns, health checks, and termination policies, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Cooldowns and warmup slow down scale-in decisions, and connection draining with suitable termination policies let requests finish first.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/112">
         <summary>An ECS service must maintain the desired number of tasks during variable load. Which configuration supports this requirement?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. ECS service auto scaling based on CloudWatch metrics</li>
-            <li class="seo-sample-answer">A. EBS fast snapshot restore</li>
+            <li class="seo-sample-answer">A. EBS fast snapshot restore for the container volumes</li>
+            <li class="seo-sample-answer seo-sample-correct">B. ECS Service Auto Scaling on CloudWatch metrics</li>
             <li class="seo-sample-answer">C. S3 Transfer Acceleration</li>
             <li class="seo-sample-answer">D. IAM Access Analyzer</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by ECS service auto scaling based on CloudWatch metrics, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">ECS Service Auto Scaling adjusts the desired task count from CloudWatch metrics, and the service scheduler keeps that many tasks running.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/115">
         <summary>A stateless application must run across multiple Availability Zones and add instances when average request count per target rises. Which policy should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. An Auto Scaling target tracking policy using ALBRequestCountPerTarget</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Target tracking on ALBRequestCountPerTarget</li>
             <li class="seo-sample-answer">B. A manual Systems Manager run command every hour</li>
             <li class="seo-sample-answer">C. An EFS lifecycle policy</li>
             <li class="seo-sample-answer">D. A GuardDuty finding export</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by An Auto Scaling target tracking policy using ALBRequestCountPerTarget, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Target tracking on the predefined ALBRequestCountPerTarget metric adds instances when requests per target rise.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/118">
         <summary>An EC2 Auto Scaling group has instances failing health checks but not being replaced. Which setting should be reviewed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. The Auto Scaling health check type, grace period, and load balancer health check integration</li>
-            <li class="seo-sample-answer">A. The S3 replication destination Region</li>
+            <li class="seo-sample-answer">A. The S3 replication destination Region for the instance logs</li>
             <li class="seo-sample-answer">B. The DynamoDB table partition key</li>
             <li class="seo-sample-answer">C. The CloudFront cache policy TTL</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The health check type and grace period of the group</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by The Auto Scaling health check type, grace period, and load balancer health check integration, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">With EC2 health checks only, the group ignores load balancer health; use the ELB health check type and a suitable grace period.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/113">
         <summary>A Lambda-based workload is throttled during bursts because concurrent executions exceed the configured limit. What should be evaluated?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. Reserved concurrency, account concurrency quotas, and upstream retry behavior</li>
-            <li class="seo-sample-answer">A. S3 bucket versioning and object lock</li>
+            <li class="seo-sample-answer">A. S3 bucket versioning and Object Lock on the event bucket</li>
             <li class="seo-sample-answer">B. Route 53 weighted routing only</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Reserved concurrency, account quotas, and retries</li>
             <li class="seo-sample-answer">D. RDS storage autoscaling only</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Reserved concurrency, account concurrency quotas, and upstream retry behavior, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">Throttling comes from reserved concurrency on the function or the account concurrency quota, and callers should retry with backoff.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/116">
         <summary>An operations team wants predictable extra capacity before a planned marketing event. Which scaling option should be added?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. Scheduled scaling for the Auto Scaling group</li>
             <li class="seo-sample-answer">A. Route 53 Resolver DNS Firewall</li>
-            <li class="seo-sample-answer">C. Amazon Macie sensitive data discovery</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Scheduled scaling for the Auto Scaling group</li>
+            <li class="seo-sample-answer">C. Amazon Macie sensitive data discovery for the campaign bucket</li>
             <li class="seo-sample-answer">D. AWS Backup Vault Lock</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Scheduled scaling for the Auto Scaling group, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">A scheduled action raises minimum or desired capacity before the event starts and can lower it afterwards.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/reliability-and-business-continuity/117">
         <summary>A Kubernetes workload on EKS needs pod replicas to increase based on CPU. Which component should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. Horizontal Pod Autoscaler with metrics available to the cluster</li>
             <li class="seo-sample-answer">A. S3 Batch Operations</li>
-            <li class="seo-sample-answer">B. AWS Certificate Manager private CA</li>
+            <li class="seo-sample-answer">B. An AWS Certificate Manager private CA for the cluster</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The Horizontal Pod Autoscaler with cluster metrics</li>
             <li class="seo-sample-answer">D. Route 53 failover routing</li>
         </ul>
-        <p class="seo-sample-explain">compute scaling mechanisms is best addressed by Horizontal Pod Autoscaler with metrics available to the cluster, because it matches the availability, recovery, or scaling requirement in the scenario. This is the correct answer.</p>
+        <p class="seo-sample-explain">The Kubernetes Horizontal Pod Autoscaler changes the replica count from CPU metrics, which need the Metrics Server in the cluster.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/aws-cloudops-engineer-associate/">&larr; Back to <span translate="no">SOA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

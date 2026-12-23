@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-devops-engineer-professional/incident-and-event-response/",
       "image": "https://quizbuffet.com/icons/og/aws-devops-engineer-professional-incident-and-event-response.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Incident and Event Response"
@@ -274,7 +274,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. Use an EventBridge rule that matches GuardDuty finding events and targets an incident workflow</li>
             <li class="seo-sample-answer">B. Schedule a daily script that searches for new findings</li>
             <li class="seo-sample-answer">C. Ask analysts to refresh the GuardDuty console manually</li>
-            <li class="seo-sample-answer">D. Store the finding ID in a static parameter and wait for a deployment</li>
+            <li class="seo-sample-answer">D. Store the finding ID in a static Parameter Store parameter and wait for the next deployment to read it</li>
         </ul>
         <p class="seo-sample-explain">GuardDuty findings are emitted as events, and EventBridge can route matching events directly to response automation or notification targets. This is the correct answer.</p>
       </details>
@@ -285,7 +285,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. Narrow the event pattern to specific sources, detail types, resources, or event names</li>
             <li class="seo-sample-answer">B. Increase the number of responders on every alert</li>
             <li class="seo-sample-answer">C. Delete all event rules and rely on memory</li>
-            <li class="seo-sample-answer">D. Match on random request IDs instead of event meaning</li>
+            <li class="seo-sample-answer">D. Match on the random request IDs in each API call instead of on the event source and meaning</li>
         </ul>
         <p class="seo-sample-explain">Specific event patterns reduce noise and make incident response events actionable. This is the correct answer.</p>
       </details>
@@ -296,7 +296,7 @@
             <li class="seo-sample-answer">A. Only successful stack creation events</li>
             <li class="seo-sample-answer seo-sample-correct">B. CloudFormation stack status change events for failed or rollback states</li>
             <li class="seo-sample-answer">C. Only monthly billing events</li>
-            <li class="seo-sample-answer">D. Only S3 object lifecycle transition events</li>
+            <li class="seo-sample-answer">D. Only S3 object lifecycle transition events from the bucket that stores the templates</li>
         </ul>
         <p class="seo-sample-explain">Stack status events identify failed infrastructure changes and can be routed to the correct owner for response. This is the correct answer.</p>
       </details>
@@ -329,7 +329,7 @@
             <li class="seo-sample-answer">A. Send every event to one generic target with no classification</li>
             <li class="seo-sample-answer">B. Disable event matching and rely on a shared mailbox</li>
             <li class="seo-sample-answer seo-sample-correct">C. Create separate event rules that match each event type and route to different targets</li>
-            <li class="seo-sample-answer">D. Use the EC2 instance name as the only event selector for IAM events</li>
+            <li class="seo-sample-answer">D. Use the EC2 instance name as the only event selector, including for the unauthorized IAM change events</li>
         </ul>
         <p class="seo-sample-explain">Different operational and security events need different owners, severity, and remediation paths. This is the correct answer.</p>
       </details>
@@ -339,8 +339,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Low-priority ticket for the next planning meeting</li>
             <li class="seo-sample-answer">B. Silent remediation with no communication record</li>
-            <li class="seo-sample-answer seo-sample-correct">C. High-severity incident with immediate escalation to service owners and leadership communications</li>
-            <li class="seo-sample-answer">D. Developer-only notification with no service owner involvement</li>
+            <li class="seo-sample-answer seo-sample-correct">C. High-severity incident with immediate escalation to service owners and leadership</li>
+            <li class="seo-sample-answer">D. Developer-only notification in the team channel, with no service owner or leadership involvement</li>
         </ul>
         <p class="seo-sample-explain">Customer-impacting global checkout failure requires urgent response, clear ownership, and coordinated communication. This is the correct answer.</p>
       </details>
@@ -348,7 +348,7 @@
         <summary>A pipeline emits custom events when a release starts, succeeds, or fails. Which design makes those events useful for incident workflows?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Put the entire event meaning only in a free-form message string</li>
+            <li class="seo-sample-answer">A. Put the entire event meaning only in a free-form message string that responders read and interpret by hand</li>
             <li class="seo-sample-answer">B. Use a different field schema for every service release</li>
             <li class="seo-sample-answer">C. Include deployment secrets as event fields for convenience</li>
             <li class="seo-sample-answer seo-sample-correct">D. Include stable detail fields such as service, environment, version, status, and owner</li>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-devops-engineer-professional/">&larr; Back to <span translate="no">DOP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

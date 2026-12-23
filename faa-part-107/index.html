@@ -372,10 +372,10 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Yes, Part 107 over-people restrictions apply only to non-participant human beings; the remote PIC may conduct sustained flight over participants in the operation",
+            "text": "Yes, Part 107 over-people restrictions apply only to non-participant human beings",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Under 14 CFR 107.110 and 107.120, the restrictions on operations over human beings apply to persons who are not participants in the operation; participants who are aware of and part of the sUAS operation are not subject to the same restrictions."
+              "text": "Under 14 CFR 107.39, the restrictions on operations over human beings apply to persons who are not participants in the operation; participants who are aware of and part of the sUAS operation are not subject to the same restrictions."
             }
           }
         },
@@ -415,63 +415,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A remote pilot obtains a LAANC authorization for a 1-hour window beginning at 10:00 AM in Class D airspace. Due to equipment setup delays, the pilot is unable to launch until 11:15 AM. The LAANC authorization has expired. Under Part 107, what must the pilot do?",
+          "text": "A remote pilot wants to check conditions at a nearby towered airport before an sUAS flight. The sectional chart's airport data block lists an 'ATIS' frequency. What does tuning to the ATIS frequency provide?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Proceed with the flight because LAANC authorizations carry a 30-minute grace period for late starts"
+              "text": "A tower clearance line where the pilot requests entry into the Class D surface area before launching"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Fly immediately at or below 50 ft AGL only, which is considered a grace-altitude exemption during authorization gaps"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Contact the ATC tower by radio to verbally extend the expired LAANC authorization for an additional hour"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Obtain a new LAANC authorization or DroneZone approval covering the actual intended flight time before launching",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "An expired LAANC authorization is no longer valid; the remote pilot must obtain a new authorization covering the actual intended launch time before beginning the flight in controlled airspace."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "On a hot day at a high-elevation airport, a remote pilot calculates a density altitude of 7,500 ft while the field elevation is only 4,200 ft MSL. What performance change should the remote pilot anticipate for the sUAS compared to operations at sea level on a standard day?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Improved performance because the thinner air creates less aerodynamic drag on the propellers and airframe"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Improved stability due to reduced air mass turbulence at high density altitude conditions"
+              "text": "The common traffic advisory frequency on which pilots self-announce their position in the traffic pattern"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "No significant performance change because sUAS electric motors produce constant thrust independent of air density"
+              "text": "Raw automated sensor weather from an AWOS or ASOS unit, with no runway or NOTAM information included"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Significantly degraded performance including reduced thrust for a given RPM, longer time to reach hover, and reduced payload capacity",
+            "text": "A continuous recorded broadcast of weather, active runways and other non-control airport information",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "At high density altitude, air is less dense, so propellers must spin faster to generate the same thrust; battery consumption increases, flight times decrease, payload capacity is reduced, and hover ceilings may be exceeded more quickly, all resulting in significantly degraded performance."
+              "text": "ATIS (Automatic Terminal Information Service) is a continuous recording of non-control information at busier airports: current weather, active runways, approaches in use and NOTAMs, which a remote pilot can use during preflight planning."
             }
           }
         },
@@ -479,31 +447,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A remote pilot's LiPo battery is rated at 5,000 mAh with a 25C continuous discharge rate. During a demanding flight with the sUAS drawing peak currents, the pilot wants to know the maximum continuous current draw the battery is rated to supply. What is the battery's rated continuous discharge current?",
+          "text": "A remote pilot reviews a winds aloft forecast and reads the group '2318' for the 3,000-foot level. How should this winds aloft group be decoded?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "200 amps, calculated by multiplying the voltage (typically 22.2 V for a 6S pack) by the C-rating"
+              "text": "Wind from 023 degrees at 18 knots with a temperature of 23 degrees Fahrenheit"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "5,025 mAh, calculated by adding the capacity and C-rating together as if they were additive units"
+              "text": "Wind from 230 degrees at 18 miles per hour, with no temperature digits appended at this level"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "25 amps, calculated by dividing the C-rating by the capacity in amp-hours"
+              "text": "Wind from 180 degrees at 23 knots; the group reverses direction and speed digits at lower forecast altitudes"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "125 amps, calculated by multiplying 5,000 mAh by 25C (5 Ah × 25 = 125 A)",
+            "text": "Wind from 230 degrees at 18 knots, no temperature data included at this altitude level",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Battery C-rating represents the multiple of the battery's capacity that can be discharged continuously; for a 5,000 mAh (5 Ah) battery at 25C: 5 Ah × 25 = 125 A maximum continuous discharge current; this is the fundamental C-rating calculation."
+              "text": "In winds aloft forecasts, the first two digits give the true wind direction in tens of degrees (23 = 230) and the next two the speed in knots (18 = 18 kt); temperature is not forecast for the 3,000-foot level, so no temperature digits follow."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A remote pilot's sUAS performance chart shows hover endurance of 20 minutes at a density altitude of 2,000 ft and 15 minutes at a density altitude of 4,000 ft. The planned operation will take place at a density altitude of 3,000 ft. Using linear interpolation, what is the estimated hover endurance at 3,000 ft density altitude?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "20 minutes, because performance charts are read by rounding up to the nearest listed data point"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "15 minutes, because conservative planning means taking the lower adjacent data point instead of interpolating"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "22 minutes, because performance improves linearly with altitude and 3,000 ft is below the peak efficiency point"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Approximately 17.5 minutes, interpolated midway between 20 and 15 minutes at the midpoint density altitude of 3,000 ft",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Linear interpolation between 2,000 ft (20 min) and 4,000 ft (15 min): the midpoint 3,000 ft is exactly halfway; interpolated value = 20 + (15 - 20) × (3,000 - 2,000) / (4,000 - 2,000) = 20 - 2.5 = 17.5 minutes."
             }
           }
         },
@@ -543,31 +543,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A remote pilot who is experiencing repeated equipment issues during a complex mission says, 'These things always go wrong for me, there's nothing I can do about it.' This statement reflects which hazardous attitude?",
+          "text": "During a high-energy sUAS aerial chase sequence for a film production, a warning appears on the ground control station indicating a potential GPS anomaly. Without reading the full warning message, the remote pilot immediately switches to manual mode and makes aggressive stick inputs. This behavior reflects which hazardous attitude?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Macho, the pilot is using fatalistic language to mask frustration with the technical difficulty"
+              "text": "Macho: the pilot is demonstrating skill by switching modes quickly under pressure"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Anti-authority, the pilot is blaming the equipment manufacturer's authority for the failures"
+              "text": "Anti-authority: the pilot is refusing to follow the flight controller's automated guidance"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "Impulsivity, the pilot feels urgency to finish the mission despite recognizing that problems exist"
+              "position": 3,
+              "text": "Invulnerability: the pilot believes aggressive manual inputs cannot cause harm"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
-            "text": "Resignation, the pilot feels that outcomes are beyond their control and that their actions make no difference",
+            "position": 2,
+            "text": "Impulsivity: the pilot acted immediately without thinking through the warning or its implications",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Resignation is the hazardous attitude of feeling that nothing one does matters and that fate or bad luck controls outcomes; the antidote is 'I'm not helpless, I can make a difference'; pilots who feel resigned may fail to take corrective action when it could prevent an accident."
+              "text": "Impulsivity is the hazardous attitude of feeling compelled to do something, anything, immediately without thinking it through; not reading the full warning before making aggressive inputs is a textbook impulsive response; the antidote is 'Not so fast, think first.'"
             }
           }
         },
@@ -575,31 +575,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "During a GPS-assisted automated sUAS mission near a military installation, the aircraft begins drifting slowly in one direction and the GCS shows GPS accuracy degrading with increasing position error radius. The pilot suspects GPS jamming. What immediate action should the pilot take?",
+          "text": "A remote pilot review session covers the Yerkes-Dodson law as it applies to operator performance during sUAS missions. According to this principle, how does the level of stress or arousal affect operational performance?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Increase the sUAS altitude immediately; GPS jamming is only effective below 200 ft AGL and climbing above this threshold restores normal GPS reception"
+              "position": 1,
+              "text": "Performance increases linearly with increasing stress; higher arousal produces better concentration and faster reaction time whatever the task complexity"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Activate the emergency RTH mode, which uses Galileo satellite signals that are immune to GPS jamming because they operate on a different frequency"
+              "text": "Stress has no measurable effect on sUAS operator performance"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Hover the aircraft in place and wait; GPS accuracy degrades cyclically and will recover within 5 minutes when the jamming frequency shifts"
+              "text": "Low arousal produces the highest performance because calm, relaxed operators make fewer impulsive errors; any arousal above the resting baseline reduces accuracy"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "Switch to manual or attitude mode, take manual control of the aircraft, and navigate it back to the landing zone using visual reference before GPS loss becomes complete",
+            "position": 0,
+            "text": "Performance peaks at a moderate level of arousal; too little arousal leads to complacency and inattention",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "When GPS accuracy is degrading and jamming is suspected, the pilot should immediately switch to manual/attitude mode to take direct control before GPS loss is complete; navigating visually back to the landing zone while the aircraft is still maneuverable and in VLOS is the safest response to GNSS degradation."
+              "text": "The Yerkes-Dodson law describes an inverted U-shaped relationship between arousal and performance: too little arousal produces boredom, complacency, and inattention (low performance); moderate arousal produces optimal alertness and performance; excessive arousal produces anxiety, channelized attention, impaired decision-making, and degraded performance; the goal is to maintain arousal in the optimal moderate range."
             }
           }
         }
@@ -767,10 +767,10 @@
         <p class="seo-cq-dom"><a href="/faa-part-107/operations-over-people/">2.0 Operations Over People</a></p>
         <p class="seo-cq-text"><strong>2.</strong> A film production crew uses a Category 3 sUAS on a closed set. The camera operators, director, and other crew members are all participants in the operation and have been briefed accordingly. Can the Category 3 sUAS conduct sustained flight directly over the participating crew members?</p>
         
-        <ul class="seo-cq-choices"><li>A. Yes, Part 107 over-people restrictions apply only to non-participant human beings; the remote PIC may conduct sustained flight over participants in the operation</li><li>B. No, Category 3 restricts all sustained over-people flight to controlled sites regardless of whether the persons below are participants</li><li>C. Yes, but only if each participating crew member wears a hard hat meeting OSHA impact protection standards</li><li>D. No, Category 3 prohibits sustained flight over any person, including participants, who is closer than 25 feet to the aircraft during operation</li></ul>
+        <ul class="seo-cq-choices"><li>A. Yes, Part 107 over-people restrictions apply only to non-participant human beings</li><li>B. No, Category 3 restricts all sustained over-people flight to controlled sites regardless of whether the persons below are participants</li><li>C. Yes, but only if each participating crew member wears a hard hat meeting OSHA impact protection standards</li><li>D. No, Category 3 prohibits sustained flight over any person, including participants, who is closer than 25 feet to the aircraft during operation</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Yes, Part 107 over-people restrictions apply only to non-participant human beings; the remote PIC may conduct sustained flight over participants in the operation</strong></p>
-          <p>Under 14 CFR 107.110 and 107.120, the restrictions on operations over human beings apply to persons who are not participants in the operation; participants who are aware of and part of the sUAS operation are not subject to the same restrictions.</p>
+          <p><strong>Answer: A. Yes, Part 107 over-people restrictions apply only to non-participant human beings</strong></p>
+          <p>Under 14 CFR 107.39, the restrictions on operations over human beings apply to persons who are not participants in the operation; participants who are aware of and part of the sUAS operation are not subject to the same restrictions.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="faa-part-107/remote-identification/65" data-key="0">
@@ -783,34 +783,34 @@
           <p>Under 14 CFR 89.305, the UAS identification required for Remote ID broadcast must be a serial number that complies with the ANSI/CTA-2063-A standard for small unmanned aircraft serial numbers.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/airspace-classification-and-operational-requirements/115" data-key="2">
+      <div class="seo-cq" data-qb-q="faa-part-107/airspace-classification-and-operational-requirements/102" data-key="3">
         <p class="seo-cq-dom"><a href="/faa-part-107/airspace-classification-and-operational-requirements/">4.0 Airspace Classification and Operational Requirements</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A remote pilot obtains a LAANC authorization for a 1-hour window beginning at 10:00 AM in Class D airspace. Due to equipment setup delays, the pilot is unable to launch until 11:15 AM. The LAANC authorization has expired. Under Part 107, what must the pilot do?</p>
+        <p class="seo-cq-text"><strong>4.</strong> A remote pilot wants to check conditions at a nearby towered airport before an sUAS flight. The sectional chart&#39;s airport data block lists an &#39;ATIS&#39; frequency. What does tuning to the ATIS frequency provide?</p>
         
-        <ul class="seo-cq-choices"><li>A. Proceed with the flight because LAANC authorizations carry a 30-minute grace period for late starts</li><li>B. Fly immediately at or below 50 ft AGL only, which is considered a grace-altitude exemption during authorization gaps</li><li>C. Obtain a new LAANC authorization or DroneZone approval covering the actual intended flight time before launching</li><li>D. Contact the ATC tower by radio to verbally extend the expired LAANC authorization for an additional hour</li></ul>
+        <ul class="seo-cq-choices"><li>A. A tower clearance line where the pilot requests entry into the Class D surface area before launching</li><li>B. The common traffic advisory frequency on which pilots self-announce their position in the traffic pattern</li><li>C. Raw automated sensor weather from an AWOS or ASOS unit, with no runway or NOTAM information included</li><li>D. A continuous recorded broadcast of weather, active runways and other non-control airport information</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Obtain a new LAANC authorization or DroneZone approval covering the actual intended flight time before launching</strong></p>
-          <p>An expired LAANC authorization is no longer valid; the remote pilot must obtain a new authorization covering the actual intended launch time before beginning the flight in controlled airspace.</p>
+          <p><strong>Answer: D. A continuous recorded broadcast of weather, active runways and other non-control airport information</strong></p>
+          <p>ATIS (Automatic Terminal Information Service) is a continuous recording of non-control information at busier airports: current weather, active runways, approaches in use and NOTAMs, which a remote pilot can use during preflight planning.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/weather/143" data-key="3">
+      <div class="seo-cq" data-qb-q="faa-part-107/weather/146" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/weather/">5.0 Weather</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> On a hot day at a high-elevation airport, a remote pilot calculates a density altitude of 7,500 ft while the field elevation is only 4,200 ft MSL. What performance change should the remote pilot anticipate for the sUAS compared to operations at sea level on a standard day?</p>
+        <p class="seo-cq-text"><strong>5.</strong> A remote pilot reviews a winds aloft forecast and reads the group &#39;2318&#39; for the 3,000-foot level. How should this winds aloft group be decoded?</p>
         
-        <ul class="seo-cq-choices"><li>A. Improved performance because the thinner air creates less aerodynamic drag on the propellers and airframe</li><li>B. Improved stability due to reduced air mass turbulence at high density altitude conditions</li><li>C. No significant performance change because sUAS electric motors produce constant thrust independent of air density</li><li>D. Significantly degraded performance including reduced thrust for a given RPM, longer time to reach hover, and reduced payload capacity</li></ul>
+        <ul class="seo-cq-choices"><li>A. Wind from 230 degrees at 18 knots, no temperature data included at this altitude level</li><li>B. Wind from 023 degrees at 18 knots with a temperature of 23 degrees Fahrenheit</li><li>C. Wind from 230 degrees at 18 miles per hour, with no temperature digits appended at this level</li><li>D. Wind from 180 degrees at 23 knots; the group reverses direction and speed digits at lower forecast altitudes</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Significantly degraded performance including reduced thrust for a given RPM, longer time to reach hover, and reduced payload capacity</strong></p>
-          <p>At high density altitude, air is less dense, so propellers must spin faster to generate the same thrust; battery consumption increases, flight times decrease, payload capacity is reduced, and hover ceilings may be exceeded more quickly, all resulting in significantly degraded performance.</p>
+          <p><strong>Answer: A. Wind from 230 degrees at 18 knots, no temperature data included at this altitude level</strong></p>
+          <p>In winds aloft forecasts, the first two digits give the true wind direction in tens of degrees (23 = 230) and the next two the speed in knots (18 = 18 kt); temperature is not forecast for the 3,000-foot level, so no temperature digits follow.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/loading-and-performance/188" data-key="0">
+      <div class="seo-cq" data-qb-q="faa-part-107/loading-and-performance/191" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/loading-and-performance/">6.0 Loading and Performance</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> A remote pilot&#39;s LiPo battery is rated at 5,000 mAh with a 25C continuous discharge rate. During a demanding flight with the sUAS drawing peak currents, the pilot wants to know the maximum continuous current draw the battery is rated to supply. What is the battery&#39;s rated continuous discharge current?</p>
+        <p class="seo-cq-text"><strong>6.</strong> A remote pilot&#39;s sUAS performance chart shows hover endurance of 20 minutes at a density altitude of 2,000 ft and 15 minutes at a density altitude of 4,000 ft. The planned operation will take place at a density altitude of 3,000 ft. Using linear interpolation, what is the estimated hover endurance at 3,000 ft density altitude?</p>
         
-        <ul class="seo-cq-choices"><li>A. 125 amps, calculated by multiplying 5,000 mAh by 25C (5 Ah × 25 = 125 A)</li><li>B. 200 amps, calculated by multiplying the voltage (typically 22.2 V for a 6S pack) by the C-rating</li><li>C. 5,025 mAh, calculated by adding the capacity and C-rating together as if they were additive units</li><li>D. 25 amps, calculated by dividing the C-rating by the capacity in amp-hours</li></ul>
+        <ul class="seo-cq-choices"><li>A. Approximately 17.5 minutes, interpolated midway between 20 and 15 minutes at the midpoint density altitude of 3,000 ft</li><li>B. 20 minutes, because performance charts are read by rounding up to the nearest listed data point</li><li>C. 15 minutes, because conservative planning means taking the lower adjacent data point instead of interpolating</li><li>D. 22 minutes, because performance improves linearly with altitude and 3,000 ft is below the peak efficiency point</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. 125 amps, calculated by multiplying 5,000 mAh by 25C (5 Ah × 25 = 125 A)</strong></p>
-          <p>Battery C-rating represents the multiple of the battery&#39;s capacity that can be discharged continuously; for a 5,000 mAh (5 Ah) battery at 25C: 5 Ah × 25 = 125 A maximum continuous discharge current; this is the fundamental C-rating calculation.</p>
+          <p><strong>Answer: A. Approximately 17.5 minutes, interpolated midway between 20 and 15 minutes at the midpoint density altitude of 3,000 ft</strong></p>
+          <p>Linear interpolation between 2,000 ft (20 min) and 4,000 ft (15 min): the midpoint 3,000 ft is exactly halfway; interpolated value = 20 + (15 - 20) × (3,000 - 2,000) / (4,000 - 2,000) = 20 - 2.5 = 17.5 minutes.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="faa-part-107/radio-communications-and-airport-operations/209" data-key="3">
@@ -823,24 +823,24 @@
           <p>Runway distance remaining signs have black backgrounds with white numerals and display the remaining runway length in thousands of feet; a &#39;5&#39; sign means 5,000 feet of runway remain ahead, helping pilots monitor their position during landing or takeoff rolls.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/emergency-procedures-and-aeronautical-decision-making/231" data-key="3">
+      <div class="seo-cq" data-qb-q="faa-part-107/emergency-procedures-and-aeronautical-decision-making/254" data-key="2">
         <p class="seo-cq-dom"><a href="/faa-part-107/emergency-procedures-and-aeronautical-decision-making/">8.0 Emergency Procedures and Aeronautical Decision-Making</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> A remote pilot who is experiencing repeated equipment issues during a complex mission says, &#39;These things always go wrong for me, there&#39;s nothing I can do about it.&#39; This statement reflects which hazardous attitude?</p>
+        <p class="seo-cq-text"><strong>8.</strong> During a high-energy sUAS aerial chase sequence for a film production, a warning appears on the ground control station indicating a potential GPS anomaly. Without reading the full warning message, the remote pilot immediately switches to manual mode and makes aggressive stick inputs. This behavior reflects which hazardous attitude?</p>
         
-        <ul class="seo-cq-choices"><li>A. Macho, the pilot is using fatalistic language to mask frustration with the technical difficulty</li><li>B. Anti-authority, the pilot is blaming the equipment manufacturer&#39;s authority for the failures</li><li>C. Impulsivity, the pilot feels urgency to finish the mission despite recognizing that problems exist</li><li>D. Resignation, the pilot feels that outcomes are beyond their control and that their actions make no difference</li></ul>
+        <ul class="seo-cq-choices"><li>A. Macho: the pilot is demonstrating skill by switching modes quickly under pressure</li><li>B. Anti-authority: the pilot is refusing to follow the flight controller&#39;s automated guidance</li><li>C. Impulsivity: the pilot acted immediately without thinking through the warning or its implications</li><li>D. Invulnerability: the pilot believes aggressive manual inputs cannot cause harm</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Resignation, the pilot feels that outcomes are beyond their control and that their actions make no difference</strong></p>
-          <p>Resignation is the hazardous attitude of feeling that nothing one does matters and that fate or bad luck controls outcomes; the antidote is &#39;I&#39;m not helpless, I can make a difference&#39;; pilots who feel resigned may fail to take corrective action when it could prevent an accident.</p>
+          <p><strong>Answer: C. Impulsivity: the pilot acted immediately without thinking through the warning or its implications</strong></p>
+          <p>Impulsivity is the hazardous attitude of feeling compelled to do something, anything, immediately without thinking it through; not reading the full warning before making aggressive inputs is a textbook impulsive response; the antidote is &#39;Not so fast, think first.&#39;</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="faa-part-107/physiology-and-maintenance/293" data-key="1">
+      <div class="seo-cq" data-qb-q="faa-part-107/physiology-and-maintenance/275" data-key="0">
         <p class="seo-cq-dom"><a href="/faa-part-107/physiology-and-maintenance/">9.0 Physiology and Maintenance</a></p>
-        <p class="seo-cq-text"><strong>9.</strong> During a GPS-assisted automated sUAS mission near a military installation, the aircraft begins drifting slowly in one direction and the GCS shows GPS accuracy degrading with increasing position error radius. The pilot suspects GPS jamming. What immediate action should the pilot take?</p>
+        <p class="seo-cq-text"><strong>9.</strong> A remote pilot review session covers the Yerkes-Dodson law as it applies to operator performance during sUAS missions. According to this principle, how does the level of stress or arousal affect operational performance?</p>
         
-        <ul class="seo-cq-choices"><li>A. Increase the sUAS altitude immediately; GPS jamming is only effective below 200 ft AGL and climbing above this threshold restores normal GPS reception</li><li>B. Switch to manual or attitude mode, take manual control of the aircraft, and navigate it back to the landing zone using visual reference before GPS loss becomes complete</li><li>C. Activate the emergency RTH mode, which uses Galileo satellite signals that are immune to GPS jamming because they operate on a different frequency</li><li>D. Hover the aircraft in place and wait; GPS accuracy degrades cyclically and will recover within 5 minutes when the jamming frequency shifts</li></ul>
+        <ul class="seo-cq-choices"><li>A. Performance peaks at a moderate level of arousal; too little arousal leads to complacency and inattention</li><li>B. Performance increases linearly with increasing stress; higher arousal produces better concentration and faster reaction time whatever the task complexity</li><li>C. Stress has no measurable effect on sUAS operator performance</li><li>D. Low arousal produces the highest performance because calm, relaxed operators make fewer impulsive errors; any arousal above the resting baseline reduces accuracy</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Switch to manual or attitude mode, take manual control of the aircraft, and navigate it back to the landing zone using visual reference before GPS loss becomes complete</strong></p>
-          <p>When GPS accuracy is degrading and jamming is suspected, the pilot should immediately switch to manual/attitude mode to take direct control before GPS loss is complete; navigating visually back to the landing zone while the aircraft is still maneuverable and in VLOS is the safest response to GNSS degradation.</p>
+          <p><strong>Answer: A. Performance peaks at a moderate level of arousal; too little arousal leads to complacency and inattention</strong></p>
+          <p>The Yerkes-Dodson law describes an inverted U-shaped relationship between arousal and performance: too little arousal produces boredom, complacency, and inattention (low performance); moderate arousal produces optimal alertness and performance; excessive arousal produces anxiety, channelized attention, impaired decision-making, and degraded performance; the goal is to maintain arousal in the optimal moderate range.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

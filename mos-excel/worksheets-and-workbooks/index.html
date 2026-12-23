@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/mos-excel/worksheets-and-workbooks/",
       "image": "https://quizbuffet.com/icons/og/mos-excel-worksheets-and-workbooks.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Manage Worksheets and Workbooks"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "An office assistant received a comma-separated file of vendor contacts and wants to bring it into the open workbook. They want to preview the columns before anything lands on a sheet. Which command should they use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Data > From Text/CSV."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A clerk imports a CSV file with From Text/CSV and clicks Load in the preview window without changing any settings. Where does the imported data appear?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,10 +215,18 @@
         },
         {
           "@type": "Question",
-          "name": "In the From Text/CSV preview, names such as José and Müller show strange symbols in place of the accented letters. The file was saved in UTF-8 by another program. Which setting most likely fixes the preview?",
+          "name": "An office assistant received a comma-separated file of vendor contacts and wants to bring it into the open workbook. They want to preview the columns before anything lands on a sheet. Which command should they use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Change File Origin to 65001: Unicode (UTF-8)."
+            "text": "Data > From Text/CSV."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A team imported a CSV file of weekly orders with From Text/CSV. Each Monday the same file on the shared drive is overwritten with new data. How can the workbook show the new orders without importing the file again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data > Refresh All."
           }
         },
         {
@@ -266,17 +266,6 @@
       <p><strong>134 exam-style questions</strong> covering <strong>27% of the <span translate="no">MO-210</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/mos-excel/">Microsoft Office Specialist: Excel Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/1">
-        <summary>An office assistant received a comma-separated file of vendor contacts and wants to bring it into the open workbook. They want to preview the columns before anything lands on a sheet. Which command should they use?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Insert &gt; Object &gt; Create from File</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Data &gt; From Text/CSV</li>
-            <li class="seo-sample-answer">C. Home &gt; Paste &gt; Paste Special &gt; Text</li>
-            <li class="seo-sample-answer">D. File &gt; Share &gt; Send a Copy</li>
-        </ul>
-        <p class="seo-sample-explain">From Text/CSV, in the Get &amp; Transform Data group on the Data tab, opens a preview of the file with delimiter and data type settings before loading.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/2">
         <summary>A clerk imports a CSV file with From Text/CSV and clicks Load in the preview window without changing any settings. Where does the imported data appear?</summary>
         
@@ -288,27 +277,16 @@
         </ul>
         <p class="seo-sample-explain">By default, Load places the data as an Excel table on a new worksheet and keeps a query that can be refreshed.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/5">
-        <summary>In the From Text/CSV preview, names such as José and Müller show strange symbols in place of the accented letters. The file was saved in UTF-8 by another program. Which setting most likely fixes the preview?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/1">
+        <summary>An office assistant received a comma-separated file of vendor contacts and wants to bring it into the open workbook. They want to preview the columns before anything lands on a sheet. Which command should they use?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Change File Origin to 65001: Unicode (UTF-8)</li>
-            <li class="seo-sample-answer">B. Change Data Type Detection to Do not detect data types</li>
-            <li class="seo-sample-answer">C. Change the Delimiter to Custom</li>
-            <li class="seo-sample-answer">D. Select Transform Data and remove the column</li>
+            <li class="seo-sample-answer">A. Insert &gt; Object &gt; Create from File</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Data &gt; From Text/CSV</li>
+            <li class="seo-sample-answer">C. Home &gt; Paste &gt; Paste Special &gt; Text</li>
+            <li class="seo-sample-answer">D. File &gt; Share &gt; Send a Copy</li>
         </ul>
-        <p class="seo-sample-explain">File Origin sets the character encoding Excel uses to read the file; choosing UTF-8 makes the accented letters display correctly.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/6">
-        <summary>A planner is importing a CSV file and wants the data to start at cell B4 of an existing Summary sheet rather than on a new sheet. What should they do in the preview window?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Choose Load To, pick Table, then Existing worksheet and enter Summary!$B$4</li>
-            <li class="seo-sample-answer">B. Click Load, then cut the table and paste it at B4</li>
-            <li class="seo-sample-answer">C. Click Transform Data and type B4 in the formula bar</li>
-            <li class="seo-sample-answer">D. Select B4 first, then click Load</li>
-        </ul>
-        <p class="seo-sample-explain">Load To opens the Import Data dialog, where Existing worksheet lets you choose the exact starting cell for the table.</p>
+        <p class="seo-sample-explain">From Text/CSV, in the Get &amp; Transform Data group on the Data tab, opens a preview of the file with delimiter and data type settings before loading.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/7">
         <summary>A team imported a CSV file of weekly orders with From Text/CSV. Each Monday the same file on the shared drive is overwritten with new data. How can the workbook show the new orders without importing the file again?</summary>
@@ -321,16 +299,27 @@
         </ul>
         <p class="seo-sample-explain">Imported data is backed by a query, so Refresh All rereads the source file and updates the table in place.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/9">
-        <summary>A shipping list in a CSV file has ZIP codes such as 02134 and 07030. After a quick import, the codes appear as 2134 and 7030. The analyst wants to keep the leading zeros in a refreshable import. What should the analyst do?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/6">
+        <summary>A planner is importing a CSV file and wants the data to start at cell B4 of an existing Summary sheet rather than on a new sheet. What should they do in the preview window?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Transform Data, then set the ZIP column to Text</li>
-            <li class="seo-sample-answer">B. Widen the ZIP column after loading</li>
-            <li class="seo-sample-answer">C. Change File Origin to UTF-8</li>
-            <li class="seo-sample-answer">D. Set the Delimiter to Fixed Width</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Choose Load To, pick Table, then Existing worksheet and enter Summary!$B$4</li>
+            <li class="seo-sample-answer">B. Click Load, then cut the table and paste it at B4</li>
+            <li class="seo-sample-answer">C. Click Transform Data and type B4 in the formula bar</li>
+            <li class="seo-sample-answer">D. Select B4 first, then click Load</li>
         </ul>
-        <p class="seo-sample-explain">Power Query detected the column as a number, which drops leading zeros; changing the column type to Text keeps them on every refresh.</p>
+        <p class="seo-sample-explain">Load To opens the Import Data dialog, where Existing worksheet lets you choose the exact starting cell for the table.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/5">
+        <summary>In the From Text/CSV preview, names such as José and Müller show strange symbols in place of the accented letters. The file was saved in UTF-8 by another program. Which setting most likely fixes the preview?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Change File Origin to 65001: Unicode (UTF-8)</li>
+            <li class="seo-sample-answer">B. Change Data Type Detection to Do not detect data types</li>
+            <li class="seo-sample-answer">C. Change the Delimiter to Custom</li>
+            <li class="seo-sample-answer">D. Select Transform Data and remove the column</li>
+        </ul>
+        <p class="seo-sample-explain">File Origin sets the character encoding Excel uses to read the file; choosing UTF-8 makes the accented letters display correctly.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/10">
         <summary>An analyst enters a URL in From Web. The Navigator window lists Document, Table 0, Table 1, and Table 2. Only one of them holds the population figures the analyst wants. How can they make sure they load the right one?</summary>
@@ -338,10 +327,21 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Load all of them and delete the extra sheets afterward</li>
             <li class="seo-sample-answer seo-sample-correct">B. Click each table and check its preview</li>
-            <li class="seo-sample-answer">C. Choose Document because it always contains the main table</li>
+            <li class="seo-sample-answer">C. Choose Document because it holds the main table</li>
             <li class="seo-sample-answer">D. Pick the table with the highest number</li>
         </ul>
         <p class="seo-sample-explain">Selecting an item in the Navigator shows its contents in the preview pane, so the analyst can confirm the right table before clicking Load.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/11">
+        <summary>A data lead wants to import a large CSV file so other team members can build reports from it later. For now, they do not want any rows placed on a worksheet. Which Load To option fits?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Table on a new worksheet</li>
+            <li class="seo-sample-answer">B. PivotTable Report</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Only Create Connection</li>
+            <li class="seo-sample-answer">D. Existing worksheet starting at A1</li>
+        </ul>
+        <p class="seo-sample-explain">Only Create Connection saves the query in the workbook without loading rows to a sheet, so it can be used or loaded later.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/worksheets-and-workbooks/13">
         <summary>A CSV file has 5,000 rows. In the Product Code column, rows 1 to 300 hold whole numbers, and later rows hold codes such as A-7781. With default settings, the later codes load as errors. Which preview setting best prevents this?</summary>
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/mos-excel/">&larr; Back to <span translate="no">MO-210</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

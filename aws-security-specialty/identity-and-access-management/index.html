@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-security-specialty/identity-and-access-management/",
       "image": "https://quizbuffet.com/icons/og/aws-security-specialty-identity-and-access-management.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Identity and Access Management"
@@ -210,7 +210,7 @@
           "name": "A security team is replacing per-user IAM policies with a model that can scale across hundreds of engineers and workloads. What design should be used?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Define job-function roles and group assignments, then attach managed policies that represent approved permission sets."
+            "text": "Job-function roles and group assignments with managed policies for approved permission sets."
           }
         },
         {
@@ -271,8 +271,8 @@
         <summary>A security team is replacing per-user IAM policies with a model that can scale across hundreds of engineers and workloads. What design should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Define job-function roles and group assignments, then attach managed policies that represent approved permission sets</li>
-            <li class="seo-sample-answer">B. Attach a unique inline policy to every individual user</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Job-function roles and group assignments with managed policies for approved permission sets</li>
+            <li class="seo-sample-answer">B. Attach a unique inline policy to every individual user so each engineer&#39;s access is tailored exactly</li>
             <li class="seo-sample-answer">C. Share one administrator user across all engineers</li>
             <li class="seo-sample-answer">D. Use security group membership as the AWS permission model</li>
         </ul>
@@ -285,7 +285,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. Create reviewed policy templates for common job functions and migrate teams to those templates</li>
             <li class="seo-sample-answer">B. Keep copying old wildcard policies because they are already working</li>
             <li class="seo-sample-answer">C. Delete all policies before understanding dependencies</li>
-            <li class="seo-sample-answer">D. Allow every team to create administrator roles to avoid policy review</li>
+            <li class="seo-sample-answer">D. Allow every team to create administrator roles so that no policy review is needed for new access</li>
         </ul>
         <p class="seo-sample-explain">Reviewed templates reduce copy-paste permission drift and create a consistent baseline for future access changes.</p>
       </details>
@@ -295,7 +295,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. One role with AdministratorAccess in every account</li>
             <li class="seo-sample-answer seo-sample-correct">B. Separate roles or permission sets by environment with group-based assignment</li>
-            <li class="seo-sample-answer">C. One IAM user per environment with shared passwords</li>
+            <li class="seo-sample-answer">C. One IAM user per environment, with a shared password that the developer team rotates every quarter</li>
             <li class="seo-sample-answer">D. Resource tags only, with no IAM policies</li>
         </ul>
         <p class="seo-sample-explain">Environment-specific roles allow permissions to reflect risk and job need without granting broad access everywhere.</p>
@@ -304,7 +304,7 @@
         <summary>A workload needs separate permissions for deployment, runtime, and break-glass operations. What model is appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use one role for deployment, runtime, and emergency actions</li>
+            <li class="seo-sample-answer">A. Use one shared role for deployment, runtime, and emergency actions so that permissions stay simple to manage</li>
             <li class="seo-sample-answer seo-sample-correct">B. Use distinct roles for each operational context with different trust policies and permissions</li>
             <li class="seo-sample-answer">C. Use local application configuration files as the IAM authority</li>
             <li class="seo-sample-answer">D. Use only resource names to imply permission level</li>
@@ -315,7 +315,7 @@
         <summary>A SAML federation setup allows users into the wrong AWS role. What should be checked?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Only the EC2 instance type in the account</li>
+            <li class="seo-sample-answer">A. The EC2 instance type and AMI used by the workloads in the account the users land in</li>
             <li class="seo-sample-answer seo-sample-correct">B. Identity provider group mappings, SAML attributes, role trust policy, and permission set assignment</li>
             <li class="seo-sample-answer">C. Only the S3 bucket storage class</li>
             <li class="seo-sample-answer">D. Only CloudFront response headers</li>
@@ -327,7 +327,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Unreviewed inline policies written manually in the console</li>
-            <li class="seo-sample-answer">B. A policy that grants iam:* to every team role</li>
+            <li class="seo-sample-answer">B. A policy that grants iam:* to every team role so teams can create any role they need without waiting</li>
             <li class="seo-sample-answer seo-sample-correct">C. Reusable managed policies and permission boundaries applied through infrastructure as code</li>
             <li class="seo-sample-answer">D. An email thread listing allowed actions</li>
         </ul>
@@ -348,7 +348,7 @@
         <summary>A company needs a central way to provide read-only, billing, and security-audit access across many accounts. What should be created?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Separate unmanaged IAM users in each account for every employee</li>
+            <li class="seo-sample-answer">A. Separate unmanaged IAM users in each account for every employee who needs audit or billing access</li>
             <li class="seo-sample-answer">B. One account root user login for auditors</li>
             <li class="seo-sample-answer">C. Bucket ACLs that list every auditor</li>
             <li class="seo-sample-answer seo-sample-correct">D. Standardized roles or IAM Identity Center permission sets assigned to appropriate groups</li>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-security-specialty/">&larr; Back to <span translate="no">SCS-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

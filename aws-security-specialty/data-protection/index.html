@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-security-specialty/data-protection/",
       "image": "https://quizbuffet.com/icons/og/aws-security-specialty-data-protection.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Protection"
@@ -274,7 +274,7 @@
             <li class="seo-sample-answer seo-sample-correct">A. An ELB security policy that permits only approved TLS versions and ciphers</li>
             <li class="seo-sample-answer">B. An S3 Lifecycle rule on access logs</li>
             <li class="seo-sample-answer">C. An IAM password policy for application users</li>
-            <li class="seo-sample-answer">D. EBS encryption on the load balancer targets only</li>
+            <li class="seo-sample-answer">D. EBS encryption on the load balancer target volumes</li>
         </ul>
         <p class="seo-sample-explain">ELB security policies define the TLS protocol and cipher suites used by HTTPS listeners.</p>
       </details>
@@ -283,7 +283,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A trusted public certificate on the HTTPS endpoint that matches the application domain</li>
-            <li class="seo-sample-answer">B. A private AMI hardened with CIS settings</li>
+            <li class="seo-sample-answer">B. A private AMI hardened with CIS benchmark settings and deployed behind the public application domain</li>
             <li class="seo-sample-answer">C. An SQS dead-letter queue for failed events</li>
             <li class="seo-sample-answer">D. A KMS key alias that matches the DNS name</li>
         </ul>
@@ -295,7 +295,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use public subnets for the database</li>
             <li class="seo-sample-answer seo-sample-correct">B. Require SSL or TLS at the database layer and distribute the correct trust bundle to clients</li>
-            <li class="seo-sample-answer">C. Enable S3 Object Lock on database exports only</li>
+            <li class="seo-sample-answer">C. Enable S3 Object Lock in compliance mode on the bucket that receives the nightly database export files</li>
             <li class="seo-sample-answer">D. Increase the database backup retention period</li>
         </ul>
         <p class="seo-sample-explain">Database-side TLS enforcement and trusted certificates ensure clients establish encrypted database sessions.</p>
@@ -315,7 +315,7 @@
         <summary>A private application must consume an AWS service without traversing the public internet. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A public NAT gateway route to every service</li>
+            <li class="seo-sample-answer">A. A NAT gateway route so the private subnets reach the public AWS service endpoints over HTTPS</li>
             <li class="seo-sample-answer seo-sample-correct">B. A VPC endpoint with appropriate endpoint policy and private DNS settings</li>
             <li class="seo-sample-answer">C. An open security group on the application</li>
             <li class="seo-sample-answer">D. A bucket lifecycle policy</li>
@@ -329,7 +329,7 @@
             <li class="seo-sample-answer">A. Use a wider cache TTL for API responses</li>
             <li class="seo-sample-answer">B. Store API logs in an encrypted bucket only</li>
             <li class="seo-sample-answer seo-sample-correct">C. Set viewer protocol policy to redirect or require HTTPS and use HTTPS-only origin protocol policy</li>
-            <li class="seo-sample-answer">D. Use an IAM permissions boundary on the distribution owner</li>
+            <li class="seo-sample-answer">D. Attach an IAM permissions boundary to the distribution owner that denies cloudfront:UpdateDistribution outside change windows</li>
         </ul>
         <p class="seo-sample-explain">CloudFront can enforce HTTPS from viewers and use encrypted connections to origins.</p>
       </details>
@@ -337,7 +337,7 @@
         <summary>An application sends customer data to an external partner API. The security team requires encryption and server identity validation. What should the client verify?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Only the HTTP response body length</li>
+            <li class="seo-sample-answer">A. The HTTP status code and response body length returned by the partner API on each call</li>
             <li class="seo-sample-answer">B. Only the local instance profile name</li>
             <li class="seo-sample-answer seo-sample-correct">C. The partner endpoint certificate chain and hostname during TLS negotiation</li>
             <li class="seo-sample-answer">D. Only the S3 storage class of archived payloads</li>
@@ -349,7 +349,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Enable DynamoDB point-in-time recovery</li>
-            <li class="seo-sample-answer">B. Use a NAT gateway for inbound API traffic</li>
+            <li class="seo-sample-answer">B. Route inbound client traffic for the private API through a NAT gateway placed in a dedicated public subnet</li>
             <li class="seo-sample-answer">C. Change the API stage description</li>
             <li class="seo-sample-answer seo-sample-correct">D. Configure the API&#39;s custom domain or fronting load balancer with an approved TLS security policy</li>
         </ul>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-security-specialty/">&larr; Back to <span translate="no">SCS-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SCS-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

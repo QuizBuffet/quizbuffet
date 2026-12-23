@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-device-configuration/data-access-management/",
       "image": "https://quizbuffet.com/icons/og/its-device-configuration-data-access-management.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Access and Management"
@@ -207,26 +207,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A user wants their Documents folder backed up to the cloud and available on their phone. Which Microsoft service fits?",
+          "name": "A user tries to copy a 5 GB disk image to a USB drive and gets \"The file is too large for the destination file system.\" The drive is FAT32. Why?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "OneDrive."
+            "text": "FAT32 limits single files to 4 GB."
           }
         },
         {
           "@type": "Question",
-          "name": "A department wants a shared site with document libraries, lists, and team pages for the whole group. Which service fits?",
+          "name": "A manager needs to send email and schedule meetings with clients. Which app handles both?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SharePoint."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "A laptop has a small SSD, but the user's OneDrive holds 400 GB. Which feature lets them see all files without downloading everything?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Files On-Demand."
+            "text": "Outlook."
           }
         },
         {
@@ -235,6 +227,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Always keep on this device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A user wants to make it harder to accidentally change a template file. Which file attribute fits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read-only."
           }
         }
       ]
@@ -266,38 +266,27 @@
       <p><strong>70 exam-style questions</strong> covering <strong>14% of the <span translate="no">ITS Device Configuration</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-device-configuration/">IT Specialist Device Configuration and Management practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/241">
-        <summary>A user wants their Documents folder backed up to the cloud and available on their phone. Which Microsoft service fits?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/246">
+        <summary>A user tries to copy a 5 GB disk image to a USB drive and gets &quot;The file is too large for the destination file system.&quot; The drive is FAT32. Why?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Windows Defender Firewall</li>
-            <li class="seo-sample-answer">B. Event Viewer</li>
-            <li class="seo-sample-answer seo-sample-correct">C. OneDrive</li>
-            <li class="seo-sample-answer">D. Device Manager</li>
+            <li class="seo-sample-answer seo-sample-correct">A. FAT32 limits single files to 4 GB</li>
+            <li class="seo-sample-answer">B. The USB port is USB 2.0</li>
+            <li class="seo-sample-answer">C. The file is encrypted by OneDrive and cannot leave it</li>
+            <li class="seo-sample-answer">D. The drive is full</li>
         </ul>
-        <p class="seo-sample-explain">OneDrive stores and syncs personal files across devices.</p>
+        <p class="seo-sample-explain">FAT32&#39;s maximum file size is just under 4 GB.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/242">
-        <summary>A department wants a shared site with document libraries, lists, and team pages for the whole group. Which service fits?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/248">
+        <summary>A manager needs to send email and schedule meetings with clients. Which app handles both?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. SharePoint</li>
-            <li class="seo-sample-answer">B. Windows 365 Cloud PCs</li>
-            <li class="seo-sample-answer">C. Outlook mail</li>
-            <li class="seo-sample-answer">D. Microsoft Paint</li>
+            <li class="seo-sample-answer">A. Azure Virtual Machines</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Outlook</li>
+            <li class="seo-sample-answer">C. Windows Sandbox</li>
+            <li class="seo-sample-answer">D. SharePoint lists</li>
         </ul>
-        <p class="seo-sample-explain">SharePoint hosts team sites and document libraries.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/249">
-        <summary>A laptop has a small SSD, but the user&#39;s OneDrive holds 400 GB. Which feature lets them see all files without downloading everything?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Delivery Optimization</li>
-            <li class="seo-sample-answer">B. Storage Spaces</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Files On-Demand</li>
-            <li class="seo-sample-answer">D. BitLocker To Go</li>
-        </ul>
-        <p class="seo-sample-explain">Files On-Demand shows online-only placeholders that download when opened.</p>
+        <p class="seo-sample-explain">Outlook handles email, calendars, and contacts.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/250">
         <summary>Before a flight, a user wants a OneDrive folder available offline. What should they choose on the folder?</summary>
@@ -310,16 +299,38 @@
         </ul>
         <p class="seo-sample-explain">This option downloads the files and keeps them local.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/251">
-        <summary>A user wants to share a OneDrive file with one client so only that person can open it. Which link setting fits?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/254">
+        <summary>A user wants to make it harder to accidentally change a template file. Which file attribute fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Make the file hidden</li>
-            <li class="seo-sample-answer">B. Anyone with the link</li>
-            <li class="seo-sample-answer">C. People in your organization</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Specific people</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Read-only</li>
+            <li class="seo-sample-answer">B. Hidden</li>
+            <li class="seo-sample-answer">C. Archive</li>
+            <li class="seo-sample-answer">D. System</li>
         </ul>
-        <p class="seo-sample-explain">Specific people limits access to the named recipients.</p>
+        <p class="seo-sample-explain">The read-only attribute blocks normal changes to the file.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/249">
+        <summary>A laptop has a small SSD, but the user&#39;s OneDrive holds 400 GB. Which feature lets them see all files without downloading everything?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Delivery Optimization</li>
+            <li class="seo-sample-answer">B. Storage Spaces</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Files On-Demand</li>
+            <li class="seo-sample-answer">D. BitLocker To Go</li>
+        </ul>
+        <p class="seo-sample-explain">Files On-Demand shows online-only placeholders that download when opened.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/262">
+        <summary>A user moves a file from an NTFS drive D: to another NTFS drive E:. What happens to its permissions?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. It inherits E:&#39;s folder permissions</li>
+            <li class="seo-sample-answer">B. It becomes encrypted</li>
+            <li class="seo-sample-answer">C. It keeps D:&#39;s permissions</li>
+            <li class="seo-sample-answer">D. It loses all permissions</li>
+        </ul>
+        <p class="seo-sample-explain">A move across volumes is a copy then delete, so the file takes the destination&#39;s permissions.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/256">
         <summary>A technician initializes a new 4 TB data drive as MBR and finds only about 2 TB usable. What should they do?</summary>
@@ -332,40 +343,29 @@
         </ul>
         <p class="seo-sample-explain">MBR addresses only about 2 TB; GPT supports far larger disks.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/257">
-        <summary>A technician needs six partitions on one disk without extended partitions. Which partition style supports that?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/270">
+        <summary>A team shares an exFAT external drive and wants different users to have different folder access on it. What is the problem?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. FAT32 with small clusters</li>
-            <li class="seo-sample-answer">B. exFAT on the whole disk</li>
-            <li class="seo-sample-answer seo-sample-correct">C. GPT</li>
-            <li class="seo-sample-answer">D. MBR</li>
+            <li class="seo-sample-answer seo-sample-correct">A. exFAT does not support permissions</li>
+            <li class="seo-sample-answer">B. exFAT is read-only</li>
+            <li class="seo-sample-answer">C. exFAT only works on Windows 10, not on Windows 11</li>
+            <li class="seo-sample-answer">D. exFAT cannot hold folders</li>
         </ul>
-        <p class="seo-sample-explain">GPT supports up to 128 partitions in Windows.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/data-access-management/264">
-        <summary>In File Explorer, a OneDrive file shows a cloud icon. What does that mean?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. It was deleted</li>
-            <li class="seo-sample-answer seo-sample-correct">B. It is online-only</li>
-            <li class="seo-sample-answer">C. It is always kept on the device</li>
-            <li class="seo-sample-answer">D. It failed to sync</li>
-        </ul>
-        <p class="seo-sample-explain">A cloud icon marks a placeholder that downloads when opened.</p>
+        <p class="seo-sample-explain">Per-user permissions require NTFS.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
-          <li><strong>Cloud Storage:</strong> OneDrive, SharePoint, Microsoft 365, sharing, and offline sync</li>
           <li><strong>Disks and File Systems:</strong> Partitions, NTFS, FAT32, exFAT, GPT, MBR, and file attributes</li>
           <li><strong>Permissions and Shares:</strong> NTFS and share permissions, effective permissions, mapped drives, and ownership</li>
           <li><strong>Backup and Restore:</strong> File History, previous versions, and full disk backup and restore</li>
-          <li><strong>Windows Update:</strong> Update settings, optional updates, drivers, and update history</li>
-          <li><strong>Firewall and Sign-in:</strong> Windows Defender Firewall profiles, Windows Hello, MFA, and strong passwords</li>
+          <li><strong>Cloud Storage:</strong> OneDrive, SharePoint, Microsoft 365, sharing, and offline sync</li>
           <li><strong>Hardware and Drivers:</strong> Device Manager, Disk Management, driver rollback, and peripherals</li>
           <li><strong>Active Directory:</strong> Domain accounts, centralized management, Group Policy, and policy precedence</li>
-          <li><strong>Installing Windows:</strong> Upgrade vs custom install, Microsoft vs local account, and joining a domain</li>
           <li><strong>User Accounts:</strong> Microsoft, domain, and local accounts, standard vs administrator, and profiles</li>
+          <li><strong>Desktop and Accessibility:</strong> Start, taskbar, display, power, Narrator, Magnifier, Sticky Keys, and live captions</li>
+          <li><strong>Windows Update:</strong> Update settings, optional updates, drivers, and update history</li>
+          <li><strong>Firewall and Sign-in:</strong> Windows Defender Firewall profiles, Windows Hello, MFA, and strong passwords</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/its-device-configuration/">&larr; Back to <span translate="no">ITS Device Configuration</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Device Configuration</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

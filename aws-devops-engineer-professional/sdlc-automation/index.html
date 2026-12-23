@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-devops-engineer-professional/sdlc-automation/",
       "image": "https://quizbuffet.com/icons/og/aws-devops-engineer-professional-sdlc-automation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "SDLC Automation"
@@ -272,7 +272,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A staged CI/CD pipeline with source, build, test, approval, and deploy actions</li>
-            <li class="seo-sample-answer">B. A single manual deployment script that operators run from a workstation</li>
+            <li class="seo-sample-answer">B. A single manual deployment script that operators run from a workstation after an email approval</li>
             <li class="seo-sample-answer">C. A production deployment that starts before build artifacts are created</li>
             <li class="seo-sample-answer">D. A repository branch naming policy with no automated stages</li>
         </ul>
@@ -284,7 +284,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Automate build, test, and deployment feedback loops around version-controlled changes</li>
             <li class="seo-sample-answer">B. Delay all tests until after production deployment</li>
-            <li class="seo-sample-answer">C. Use production servers as the primary build environment</li>
+            <li class="seo-sample-answer">C. Use production servers as the primary build environment so builds match the runtime exactly</li>
             <li class="seo-sample-answer">D. Remove source control so developers can patch faster</li>
         </ul>
         <p class="seo-sample-explain">DevOps-oriented SDLC automation shortens feedback loops and makes version-controlled changes the unit of release. This is the correct answer.</p>
@@ -306,7 +306,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Build a new artifact independently inside every target account</li>
             <li class="seo-sample-answer seo-sample-correct">B. A central pipeline that assumes cross-account deployment roles and promotes the same artifact</li>
-            <li class="seo-sample-answer">C. Share long-term access keys from production with the build account</li>
+            <li class="seo-sample-answer">C. Share long-term access keys from the production account with the build account for each deployment step</li>
             <li class="seo-sample-answer">D. Deploy only from developer laptops into each account</li>
         </ul>
         <p class="seo-sample-explain">A central pipeline with cross-account roles preserves artifact identity while separating duties across target accounts. This is the correct answer.</p>
@@ -327,7 +327,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Overwrite the same artifact name for every build</li>
-            <li class="seo-sample-answer">B. Edit the Lambda function code manually after pipeline deployment</li>
+            <li class="seo-sample-answer">B. Edit the Lambda function code manually in the console after each pipeline deployment finishes</li>
             <li class="seo-sample-answer seo-sample-correct">C. Trace each deployment artifact to an immutable source revision and build run</li>
             <li class="seo-sample-answer">D. Use one shared branch for all hotfixes without tagging releases</li>
         </ul>
@@ -338,7 +338,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Use the root user for every environment deployment</li>
-            <li class="seo-sample-answer">B. Use the same unrestricted role for build, test, and production deployment</li>
+            <li class="seo-sample-answer">B. Use the same unrestricted role for build, test, and production deployment so permissions are simple to manage</li>
             <li class="seo-sample-answer seo-sample-correct">C. Use one pipeline with separate stages and scoped deployment roles for each environment</li>
             <li class="seo-sample-answer">D. Deploy directly from feature branches to production without gates</li>
         </ul>
@@ -349,7 +349,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Long-lived branches that merge only after months of development</li>
-            <li class="seo-sample-answer">B. Production deployment on every commit with no environment separation</li>
+            <li class="seo-sample-answer">B. Production deployment on every commit with no environment separation, relying on fast rollback instead</li>
             <li class="seo-sample-answer">C. Manual copy of source files between environments</li>
             <li class="seo-sample-answer seo-sample-correct">D. Automated validation on frequent commits with promotion gates for protected environments</li>
         </ul>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-devops-engineer-professional/">&larr; Back to <span translate="no">DOP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

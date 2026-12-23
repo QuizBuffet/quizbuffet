@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-advanced-networking-specialty/network-security-compliance-and-governance/",
       "image": "https://quizbuffet.com/icons/og/aws-advanced-networking-specialty-network-security-compliance-and-governance.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Security, Compliance, and Governance"
@@ -270,9 +270,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. AWS WAF with managed rules, rate-based rules, and logging for the web ACL</li>
-            <li class="seo-sample-answer">B. S3 Lifecycle expiration for access logs</li>
-            <li class="seo-sample-answer">C. VPC peering between the internet and the application VPC</li>
-            <li class="seo-sample-answer">D. An IAM password policy for application users only</li>
+            <li class="seo-sample-answer">B. Security group rules on the ALB that deny source addresses sending SQL keywords</li>
+            <li class="seo-sample-answer">C. Network ACL deny rules on the ALB subnets for each flooding client address</li>
+            <li class="seo-sample-answer">D. AWS Shield Standard alone, which also filters SQL injection at the load balancer</li>
         </ul>
         <p class="seo-sample-explain">AWS WAF can inspect HTTP requests, block common web exploits, rate-limit abusive clients, and provide rule-level logs.</p>
       </details>
@@ -281,9 +281,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Amazon API Gateway with authorizers, throttling, AWS WAF, and private integration as needed</li>
-            <li class="seo-sample-answer">B. An ALB target group stickiness setting</li>
-            <li class="seo-sample-answer">C. Security group egress rules on database instances only</li>
-            <li class="seo-sample-answer">D. A Route 53 private hosted zone for the public hostname</li>
+            <li class="seo-sample-answer">B. A Network Load Balancer with TLS listeners that validates request bodies and throttles clients</li>
+            <li class="seo-sample-answer">C. A Gateway Load Balancer that sends API calls through firewall appliances for throttling</li>
+            <li class="seo-sample-answer">D. An internet-facing ALB with security group rules that limit requests per second</li>
         </ul>
         <p class="seo-sample-explain">API Gateway and AWS WAF can enforce web request controls while keeping backend services private.</p>
       </details>
@@ -291,10 +291,10 @@
         <summary>A gaming service uses UDP on custom ports and is exposed through public endpoints. The team needs DDoS protection beyond web-layer rules. What should be enabled?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Transit Gateway route propagation without inspection</li>
+            <li class="seo-sample-answer">A. AWS WAF rate-based rules on the UDP endpoints, tuned for the game&#39;s packet rate</li>
             <li class="seo-sample-answer seo-sample-correct">B. AWS Shield Advanced with appropriate protected resources and response runbooks</li>
-            <li class="seo-sample-answer">C. An ALB target group stickiness setting</li>
-            <li class="seo-sample-answer">D. Security group egress rules on database instances only</li>
+            <li class="seo-sample-answer">C. Security groups that allow only the game&#39;s UDP ports and block all other protocols</li>
+            <li class="seo-sample-answer">D. Amazon GuardDuty with automatic blocking of DDoS sources at the network edge</li>
         </ul>
         <p class="seo-sample-explain">Shield Advanced adds enhanced DDoS detection, mitigation support, and operational protections for eligible public resources.</p>
       </details>
@@ -302,10 +302,10 @@
         <summary>A compliance rule requires TLS and approved ciphers for inbound HTTPS. Which setting should be maintained?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. NAT gateway routing for inbound clients</li>
+            <li class="seo-sample-answer">A. Security group rules on the load balancer that allow only port 443 from clients and block plain HTTP on port 80 entirely</li>
             <li class="seo-sample-answer seo-sample-correct">B. Load balancer listener TLS security policies and ACM certificates that meet the compliance baseline</li>
-            <li class="seo-sample-answer">C. S3 Lifecycle expiration for access logs</li>
-            <li class="seo-sample-answer">D. VPC peering between the internet and the application VPC</li>
+            <li class="seo-sample-answer">C. AWS WAF rules that reject requests sent with older TLS versions and weak ciphers</li>
+            <li class="seo-sample-answer">D. Self-signed certificates on the targets so each backend negotiates approved ciphers</li>
         </ul>
         <p class="seo-sample-explain">Listener security policies and certificates determine the inbound TLS versions, ciphers, and server identity.</p>
       </details>
@@ -313,10 +313,10 @@
         <summary>A workload should access only approved external domains over HTTP and HTTPS. What design supports this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. S3 object lock on firewall logs only</li>
+            <li class="seo-sample-answer">A. Security group outbound rules that list the approved domain names as destinations</li>
             <li class="seo-sample-answer seo-sample-correct">B. Egress proxy or firewall policy with domain-aware controls and logging</li>
-            <li class="seo-sample-answer">C. VPC peering to an external SaaS provider</li>
-            <li class="seo-sample-answer">D. A public hosted zone with lower TTL values</li>
+            <li class="seo-sample-answer">C. Network ACL rules that resolve approved domains each time a packet leaves the subnet</li>
+            <li class="seo-sample-answer">D. Route 53 Resolver query logging, which blocks connections to unapproved domains</li>
         </ul>
         <p class="seo-sample-explain">Domain-aware egress controls can restrict destinations while providing evidence for review.</p>
       </details>
@@ -324,10 +324,10 @@
         <summary>Inbound internet traffic must pass through centralized inspection before reaching application VPCs. What architecture fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A Route 53 private hosted zone for the public hostname</li>
-            <li class="seo-sample-answer">B. NAT gateway routing for inbound clients</li>
+            <li class="seo-sample-answer">A. NAT gateways in a perimeter VPC that translate inbound client connections and filter them against an allow list before routing on</li>
+            <li class="seo-sample-answer">B. Security groups on each application instance, reviewed monthly by the security team</li>
             <li class="seo-sample-answer seo-sample-correct">C. Ingress routing through a perimeter VPC using AWS Network Firewall or Gateway Load Balancer appliances</li>
-            <li class="seo-sample-answer">D. S3 Lifecycle expiration for access logs</li>
+            <li class="seo-sample-answer">D. VPC Flow Logs on the application VPCs, with alarms when suspicious traffic arrives</li>
         </ul>
         <p class="seo-sample-explain">A perimeter inspection layer can enforce policy before traffic reaches application subnets.</p>
       </details>
@@ -335,10 +335,10 @@
         <summary>A network firewall must inspect inbound traffic before it reaches a three-tier application. What must route tables enforce?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. An IAM password policy for application users only</li>
-            <li class="seo-sample-answer">B. Transit Gateway route propagation without inspection</li>
+            <li class="seo-sample-answer">A. Routes from application subnets straight to the internet gateway, with the firewall watching a copy</li>
+            <li class="seo-sample-answer">B. One route table for all subnets that sends traffic to the internet gateway first</li>
             <li class="seo-sample-answer seo-sample-correct">C. Routes from ingress subnets to inspection endpoints before application subnet targets</li>
-            <li class="seo-sample-answer">D. An ALB target group stickiness setting</li>
+            <li class="seo-sample-answer">D. Security groups on the firewall endpoints that forward packets to application subnets</li>
         </ul>
         <p class="seo-sample-explain">Inspection is effective only when route tables make the firewall part of the inbound traffic path.</p>
       </details>
@@ -346,10 +346,10 @@
         <summary>An internet-facing ALB should not be reachable directly except through CloudFront and AWS WAF. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. VPC peering between the internet and the application VPC</li>
-            <li class="seo-sample-answer">B. An IAM password policy for application users only</li>
-            <li class="seo-sample-answer">C. Transit Gateway route propagation without inspection</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Origin access controls such as security group restrictions, custom headers, or AWS-managed prefix lists as applicable</li>
+            <li class="seo-sample-answer">A. A public hosted zone record that hides the ALB&#39;s DNS name from internet users</li>
+            <li class="seo-sample-answer">B. An internal ALB scheme, since CloudFront can reach internal ALBs over the internet</li>
+            <li class="seo-sample-answer">C. A network ACL that allows only the company&#39;s office IP ranges on port 443</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Origin restrictions such as the CloudFront prefix list in the security group and a secret custom header</li>
         </ul>
         <p class="seo-sample-explain">Direct origin access must be constrained so clients cannot bypass edge inspection and filtering controls.</p>
       </details>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-advanced-networking-specialty/">&larr; Back to <span translate="no">ANS-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

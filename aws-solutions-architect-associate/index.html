@@ -156,7 +156,7 @@
       "description": "AWS Certified Solutions Architect Associate (SAA-C03) validates the ability to design solutions on AWS that are secure, resilient, high-performing, and cost-optimized, based on the AWS Well-Architected Framework. Aimed at candidates with at least 1 year of hands-on experience designing cloud solutions on AWS.",
       "url": "https://quizbuffet.com/aws-solutions-architect-associate/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified Solutions Architect Associate",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -259,31 +259,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS WAF.",
+          "text": "Which statement about IAM groups is correct?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "A data backup strategy defines how data is copied, retained, protected, and restored to meet recovery requirements."
-            },
-            {
-              "@type": "Answer",
               "position": 1,
-              "text": "A data replication strategy copies data across Availability Zones, Regions, or services to improve availability, durability, or recovery capability."
+              "text": "A group can contain other groups, so permissions are inherited through several levels"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Data lifecycle policies automate movement, retention, transition, or deletion of data based on age, access pattern, or compliance requirements."
+              "text": "A group can be assumed like a role to get temporary credentials"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A group can contain IAM roles as members"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
-            "text": "AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules.",
+            "position": 0,
+            "text": "A group cannot be named as a principal in a resource policy",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules. This is the correct answer."
+              "text": "Groups only hold users; resource policies name users, roles, accounts, or services."
             }
           }
         },
@@ -291,31 +291,95 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Which option correctly defines Least privilege?",
+          "text": "An audit finds active access keys for the root user. What should be done?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Data security controls protect data access, classification, encryption, retention, backup, replication, and recovery according to business and compliance requirements."
+              "position": 1,
+              "text": "Rotate the root keys every 90 days and keep using them"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Encryption at rest protects stored data such as objects, volumes, databases, backups, and snapshots."
+              "text": "Store the root keys in a password manager for emergencies"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Encryption in transit protects data while it moves between clients, services, networks, or applications."
+              "text": "Attach a policy to the root user that limits its keys"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Delete the root access keys and use IAM roles for automation",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Root keys give unrestricted API access and should not exist."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A static S3 website should serve as a maintenance page when the main site fails. Which setup fits?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A second ALB in the same Availability Zone as the first"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "An S3 Lifecycle rule on the website"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A NAT gateway for the website"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Failover routing with the S3 site as secondary",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "When the primary fails its health check, users get the maintenance page."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An origin server sometimes fails, and users of a static site should still see content. Which CloudFront feature helps?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "A shorter TTL so the edge asks the failing origin for content more often than before"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Geo restriction that blocks users from countries near the failing origin"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Field-level encryption on the requests that go to the failing origin"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "Least privilege grants only the permissions required for a task and no more.",
+            "text": "An origin group with a primary and a secondary origin for failover",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Least privilege grants only the permissions required for a task and no more. This is the correct answer."
+              "text": "CloudFront retries the secondary origin when the primary returns errors."
             }
           }
         },
@@ -323,191 +387,127 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies Elastic Load Balancing.",
+          "text": "An analytics team runs heavy reports that slow other readers on an Aurora cluster. Which feature isolates them?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "AWS Step Functions coordinates distributed application workflows by orchestrating steps, branching, retries, and service integrations."
+              "text": "The cluster's writer endpoint for all reporting queries"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Amazon API Gateway creates and manages APIs that expose application functions, services, or serverless backends."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "A REST API exposes resources through standard HTTP methods for communication between clients and services."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "Elastic Load Balancing distributes incoming traffic across multiple targets to improve availability, scalability, and fault tolerance.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Elastic Load Balancing distributes incoming traffic across multiple targets to improve availability, scalability, and fault tolerance. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies Throttling.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Microservices architecture divides an application into smaller independently deployable services that can scale and evolve separately."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Stateless workloads do not store required session state locally, making them easier to replace, scale, and distribute."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Stateful workloads maintain data or session state that must be preserved across requests, failures, or scaling events."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS Global Accelerator.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Amazon EC2 Auto Scaling automatically adjusts the number of EC2 instances based on demand or health conditions."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "AWS Auto Scaling helps coordinate scaling for multiple AWS resources based on defined policies and demand."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "AWS Lambda memory sizing affects available CPU and performance, so memory should be selected based on workload requirements and testing."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Which option correctly defines Network Load Balancer selection?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Write-intensive database design selects database capacity, partitioning, or services that can handle high write volume."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Amazon RDS Proxy improves application scalability by pooling and managing database connections."
+              "text": "Aurora Backtrack to rewind the database before reports run"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Provisioned IOPS provides predictable storage performance for workloads that require consistent database or block storage I/O."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Network Load Balancer is selected for high-performance Layer 4 TCP, UDP, or TLS traffic handling.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Network Load Balancer is selected for high-performance Layer 4 TCP, UDP, or TLS traffic handling. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies On-Demand compute.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Cost-optimized database selection chooses the database service, engine, capacity mode, and deployment model that meet workload needs at lowest practical cost."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "DynamoDB capacity modes let architects choose on-demand or provisioned capacity based on traffic predictability and cost goals."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Aurora Serverless cost fit applies when relational database capacity varies and automatic scaling can reduce idle database cost."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "On-Demand compute is best for flexible, short-term, unpredictable, or no-commitment workloads despite higher unit cost.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "On-Demand compute is best for flexible, short-term, unpredictable, or no-commitment workloads despite higher unit cost. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "How is Amazon FSx cost fit best understood when designing cost-optimized AWS architectures?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Spot Instances reduce cost for interruption-tolerant workloads by using spare EC2 capacity that AWS can reclaim."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Right-sized instances match CPU, memory, storage, and network capacity to actual workload needs to avoid overprovisioning."
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "AWS Compute Optimizer recommends resource changes based on utilization to improve performance and reduce cost."
+              "text": "A larger storage volume set on the Aurora cluster"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Amazon FSx cost fit means choosing a managed file system only when the workload needs its specific Windows, Lustre, ONTAP, or OpenZFS capabilities.",
+            "text": "A custom endpoint pointing at dedicated reporting replicas",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Amazon FSx cost fit means choosing a managed file system only when the workload needs its specific Windows, Lustre, ONTAP, or OpenZFS capabilities. This is the correct answer."
+              "text": "Custom endpoints route a set of connections to chosen replicas, keeping reports away from other reads."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does Amazon ElastiCache do?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "It stores large media files on disk for streaming to users worldwide"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "It copies relational tables to a data warehouse each night"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "It encrypts data at rest for every service in the account"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "It caches frequently read data in memory to cut latency and database load",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "ElastiCache provides managed Redis OSS, Valkey, or Memcached in-memory stores."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is the main cost tradeoff of adding database read replicas?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Replicas are free but slow down writes on the primary by half"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Replicas reduce storage cost because data is split across them"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Replicas remove the need for backups, lowering backup cost"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Each replica adds read capacity and also its own charges",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Replicas should be added for real read scaling or availability needs, not by default."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A regional Linux Reserved Instance was bought for one m5.2xlarge, but the team now runs two m5.xlarge instances. What happens to the discount?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "The discount is lost because the instance size no longer matches the reservation exactly"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The discount applies to only one m5.xlarge and the second is billed at the full rate"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The RI converts into a Savings Plan automatically once a size mismatch is detected"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Size flexibility applies the discount across both m5.xlarge instances",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Regional Linux RIs with default tenancy apply across sizes in the same family using normalization factors."
             }
           }
         }
@@ -580,7 +580,7 @@
       "description": "Free AWS Solutions Architect Associate practice test online: 600 exam-style questions across 4 domains with instant feedback and explanations. No signup",
       "url": "https://quizbuffet.com/aws-solutions-architect-associate/",
       "datePublished": "2026-05-04",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-solutions-architect-associate.png",
       "author": {
@@ -653,84 +653,84 @@
       
       <h2 id="sample-questions">SAA-C03 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/125" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/11" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-secure-architectures/">1.0 Design Secure Architectures</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> Select the description that best identifies AWS WAF.</p>
+        <p class="seo-cq-text"><strong>1.</strong> Which statement about IAM groups is correct?</p>
         
-        <ul class="seo-cq-choices"><li>A. A data backup strategy defines how data is copied, retained, protected, and restored to meet recovery requirements.</li><li>B. A data replication strategy copies data across Availability Zones, Regions, or services to improve availability, durability, or recovery capability.</li><li>C. Data lifecycle policies automate movement, retention, transition, or deletion of data based on age, access pattern, or compliance requirements.</li><li>D. AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules.</li></ul>
+        <ul class="seo-cq-choices"><li>A. A group cannot be named as a principal in a resource policy</li><li>B. A group can contain other groups, so permissions are inherited through several levels</li><li>C. A group can be assumed like a role to get temporary credentials</li><li>D. A group can contain IAM roles as members</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules.</strong></p>
-          <p>AWS WAF protects web applications by filtering HTTP and HTTPS requests based on configurable rules. This is the correct answer.</p>
+          <p><strong>Answer: A. A group cannot be named as a principal in a resource policy</strong></p>
+          <p>Groups only hold users; resource policies name users, roles, accounts, or services.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/21" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-secure-architectures/27" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-secure-architectures/">1.0 Design Secure Architectures</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> Which option correctly defines Least privilege?</p>
+        <p class="seo-cq-text"><strong>2.</strong> An audit finds active access keys for the root user. What should be done?</p>
         
-        <ul class="seo-cq-choices"><li>A. Data security controls protect data access, classification, encryption, retention, backup, replication, and recovery according to business and compliance requirements.</li><li>B. Least privilege grants only the permissions required for a task and no more.</li><li>C. Encryption at rest protects stored data such as objects, volumes, databases, backups, and snapshots.</li><li>D. Encryption in transit protects data while it moves between clients, services, networks, or applications.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Delete the root access keys and use IAM roles for automation</li><li>B. Rotate the root keys every 90 days and keep using them</li><li>C. Store the root keys in a password manager for emergencies</li><li>D. Attach a policy to the root user that limits its keys</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Least privilege grants only the permissions required for a task and no more.</strong></p>
-          <p>Least privilege grants only the permissions required for a task and no more. This is the correct answer.</p>
+          <p><strong>Answer: A. Delete the root access keys and use IAM roles for automation</strong></p>
+          <p>Root keys give unrestricted API access and should not exist.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/209" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/334" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-resilient-architectures/">2.0 Design Resilient Architectures</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> Select the description that best identifies Elastic Load Balancing.</p>
+        <p class="seo-cq-text"><strong>3.</strong> A static S3 website should serve as a maintenance page when the main site fails. Which setup fits?</p>
         
-        <ul class="seo-cq-choices"><li>A. AWS Step Functions coordinates distributed application workflows by orchestrating steps, branching, retries, and service integrations.</li><li>B. Amazon API Gateway creates and manages APIs that expose application functions, services, or serverless backends.</li><li>C. A REST API exposes resources through standard HTTP methods for communication between clients and services.</li><li>D. Elastic Load Balancing distributes incoming traffic across multiple targets to improve availability, scalability, and fault tolerance.</li></ul>
+        <ul class="seo-cq-choices"><li>A. A second ALB in the same Availability Zone as the first</li><li>B. An S3 Lifecycle rule on the website</li><li>C. A NAT gateway for the website</li><li>D. Failover routing with the S3 site as secondary</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Elastic Load Balancing distributes incoming traffic across multiple targets to improve availability, scalability, and fault tolerance.</strong></p>
-          <p>Elastic Load Balancing distributes incoming traffic across multiple targets to improve availability, scalability, and fault tolerance. This is the correct answer.</p>
+          <p><strong>Answer: D. Failover routing with the S3 site as secondary</strong></p>
+          <p>When the primary fails its health check, users get the maintenance page.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/321" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/262" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-resilient-architectures/">2.0 Design Resilient Architectures</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> Select the description that best identifies Throttling.</p>
+        <p class="seo-cq-text"><strong>4.</strong> An origin server sometimes fails, and users of a static site should still see content. Which CloudFront feature helps?</p>
         
-        <ul class="seo-cq-choices"><li>A. Microservices architecture divides an application into smaller independently deployable services that can scale and evolve separately.</li><li>B. Stateless workloads do not store required session state locally, making them easier to replace, scale, and distribute.</li><li>C. Stateful workloads maintain data or session state that must be preserved across requests, failures, or scaling events.</li><li>D. Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it.</li></ul>
+        <ul class="seo-cq-choices"><li>A. A shorter TTL so the edge asks the failing origin for content more often than before</li><li>B. An origin group with a primary and a secondary origin for failover</li><li>C. Geo restriction that blocks users from countries near the failing origin</li><li>D. Field-level encryption on the requests that go to the failing origin</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it.</strong></p>
-          <p>Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it. This is the correct answer.</p>
+          <p><strong>Answer: B. An origin group with a primary and a secondary origin for failover</strong></p>
+          <p>CloudFront retries the secondary origin when the primary returns errors.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/445" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/416" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-high-performing-architectures/">3.0 Design High-Performing Architectures</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> Select the description that best identifies AWS Global Accelerator.</p>
+        <p class="seo-cq-text"><strong>5.</strong> An analytics team runs heavy reports that slow other readers on an Aurora cluster. Which feature isolates them?</p>
         
-        <ul class="seo-cq-choices"><li>A. Amazon EC2 Auto Scaling automatically adjusts the number of EC2 instances based on demand or health conditions.</li><li>B. AWS Auto Scaling helps coordinate scaling for multiple AWS resources based on defined policies and demand.</li><li>C. AWS Lambda memory sizing affects available CPU and performance, so memory should be selected based on workload requirements and testing.</li><li>D. AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints.</li></ul>
+        <ul class="seo-cq-choices"><li>A. The cluster&#39;s writer endpoint for all reporting queries</li><li>B. Aurora Backtrack to rewind the database before reports run</li><li>C. A custom endpoint pointing at dedicated reporting replicas</li><li>D. A larger storage volume set on the Aurora cluster</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints.</strong></p>
-          <p>AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints. This is the correct answer.</p>
+          <p><strong>Answer: C. A custom endpoint pointing at dedicated reporting replicas</strong></p>
+          <p>Custom endpoints route a set of connections to chosen replicas, keeping reports away from other reads.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/453" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/421" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-high-performing-architectures/">3.0 Design High-Performing Architectures</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> Which option correctly defines Network Load Balancer selection?</p>
+        <p class="seo-cq-text"><strong>6.</strong> What does Amazon ElastiCache do?</p>
         
-        <ul class="seo-cq-choices"><li>A. Write-intensive database design selects database capacity, partitioning, or services that can handle high write volume.</li><li>B. Network Load Balancer is selected for high-performance Layer 4 TCP, UDP, or TLS traffic handling.</li><li>C. Amazon RDS Proxy improves application scalability by pooling and managing database connections.</li><li>D. Provisioned IOPS provides predictable storage performance for workloads that require consistent database or block storage I/O.</li></ul>
+        <ul class="seo-cq-choices"><li>A. It stores large media files on disk for streaming to users worldwide</li><li>B. It caches frequently read data in memory to cut latency and database load</li><li>C. It copies relational tables to a data warehouse each night</li><li>D. It encrypts data at rest for every service in the account</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Network Load Balancer is selected for high-performance Layer 4 TCP, UDP, or TLS traffic handling.</strong></p>
-          <p>Network Load Balancer is selected for high-performance Layer 4 TCP, UDP, or TLS traffic handling. This is the correct answer.</p>
+          <p><strong>Answer: B. It caches frequently read data in memory to cut latency and database load</strong></p>
+          <p>ElastiCache provides managed Redis OSS, Valkey, or Memcached in-memory stores.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-cost-optimized-architectures/525" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-cost-optimized-architectures/573" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-cost-optimized-architectures/">4.0 Design Cost-Optimized Architectures</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> Select the description that best identifies On-Demand compute.</p>
+        <p class="seo-cq-text"><strong>7.</strong> What is the main cost tradeoff of adding database read replicas?</p>
         
-        <ul class="seo-cq-choices"><li>A. Cost-optimized database selection chooses the database service, engine, capacity mode, and deployment model that meet workload needs at lowest practical cost.</li><li>B. DynamoDB capacity modes let architects choose on-demand or provisioned capacity based on traffic predictability and cost goals.</li><li>C. Aurora Serverless cost fit applies when relational database capacity varies and automatic scaling can reduce idle database cost.</li><li>D. On-Demand compute is best for flexible, short-term, unpredictable, or no-commitment workloads despite higher unit cost.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Replicas are free but slow down writes on the primary by half</li><li>B. Replicas reduce storage cost because data is split across them</li><li>C. Replicas remove the need for backups, lowering backup cost</li><li>D. Each replica adds read capacity and also its own charges</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. On-Demand compute is best for flexible, short-term, unpredictable, or no-commitment workloads despite higher unit cost.</strong></p>
-          <p>On-Demand compute is best for flexible, short-term, unpredictable, or no-commitment workloads despite higher unit cost. This is the correct answer.</p>
+          <p><strong>Answer: D. Each replica adds read capacity and also its own charges</strong></p>
+          <p>Replicas should be added for real read scaling or availability needs, not by default.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-cost-optimized-architectures/505" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-associate/design-cost-optimized-architectures/532" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-associate/design-cost-optimized-architectures/">4.0 Design Cost-Optimized Architectures</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> How is Amazon FSx cost fit best understood when designing cost-optimized AWS architectures?</p>
+        <p class="seo-cq-text"><strong>8.</strong> A regional Linux Reserved Instance was bought for one m5.2xlarge, but the team now runs two m5.xlarge instances. What happens to the discount?</p>
         
-        <ul class="seo-cq-choices"><li>A. Spot Instances reduce cost for interruption-tolerant workloads by using spare EC2 capacity that AWS can reclaim.</li><li>B. Right-sized instances match CPU, memory, storage, and network capacity to actual workload needs to avoid overprovisioning.</li><li>C. Amazon FSx cost fit means choosing a managed file system only when the workload needs its specific Windows, Lustre, ONTAP, or OpenZFS capabilities.</li><li>D. AWS Compute Optimizer recommends resource changes based on utilization to improve performance and reduce cost.</li></ul>
+        <ul class="seo-cq-choices"><li>A. The discount is lost because the instance size no longer matches the reservation exactly</li><li>B. The discount applies to only one m5.xlarge and the second is billed at the full rate</li><li>C. The RI converts into a Savings Plan automatically once a size mismatch is detected</li><li>D. Size flexibility applies the discount across both m5.xlarge instances</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Amazon FSx cost fit means choosing a managed file system only when the workload needs its specific Windows, Lustre, ONTAP, or OpenZFS capabilities.</strong></p>
-          <p>Amazon FSx cost fit means choosing a managed file system only when the workload needs its specific Windows, Lustre, ONTAP, or OpenZFS capabilities. This is the correct answer.</p>
+          <p><strong>Answer: D. Size flexibility applies the discount across both m5.xlarge instances</strong></p>
+          <p>Regional Linux RIs with default tenancy apply across sizes in the same family using normalization factors.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -907,7 +907,7 @@
       <p>QuizBuffet's AWS Certified Solutions Architect Associate practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SAA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -1003,7 +1003,7 @@
       <p class="cert-acro-link"><a href="/aws-solutions-architect-associate/acronyms/">All 67 SAA-C03 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-04">Published: May 4, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-04">Published: May 4, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-javascript/document-object-model/",
       "image": "https://quizbuffet.com/icons/og/its-javascript-document-object-model.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Document Object Model"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "In a browser, one object sits above the page and holds document as one of its properties. Which object is it?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "`window`."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "A script needs the root html element of the page. Which expression returns it?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Returns `document.documentElement`. documentElement is the root element, html."
+            "text": "`document.documentElement`. documentElement is the root element, html."
           }
         },
         {
           "@type": "Question",
-          "name": "Given `<div id=\"box\"><p>One</p><p>Two</p></div>`, a script runs `console.log(document.getElementById(\"box\").children.length);`. What is logged?",
+          "name": "A new developer asks what the Document Object Model is. Which description fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`2`."
+            "text": "A tree of objects representing the page that scripts can read and change."
           }
         },
         {
           "@type": "Question",
-          "name": "A div is written with its paragraph on its own indented line: `<div id=\"box\">`, then `<p>One</p>`, then `</div>`. What does `document.getElementById(\"box\").childNodes.length` give?",
+          "name": "Given `<section id=\"s\"><p id=\"p\">x</p></section>`, what does `document.getElementById(\"p\").parentElement.id` give?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Returns `3`."
+            "text": "Returns `s`."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A menu is `<ul id=\"m\"><li>Home</li><li>Shop</li></ul>`. What does `document.getElementById(\"m\").firstElementChild.textContent` give?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "`Home`."
           }
         }
       ]
@@ -266,49 +266,38 @@
       <p><strong>125 exam-style questions</strong> covering <strong>25% of the <span translate="no">ITS JavaScript</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/301">
-        <summary>In a browser, one object sits above the page and holds document as one of its properties. Which object is it?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `document.body`</li>
-            <li class="seo-sample-answer">B. `html`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. `window`</li>
-            <li class="seo-sample-answer">D. `screen`</li>
-        </ul>
-        <p class="seo-sample-explain">window is the global object, and window.document is the page.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/302">
         <summary>A script needs the root html element of the page. Which expression returns it?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Returns `document.documentElement`</li>
-            <li class="seo-sample-answer">B. Returns `document.body`</li>
-            <li class="seo-sample-answer">C. Returns `window.html`</li>
-            <li class="seo-sample-answer">D. Returns `document.root`</li>
+            <li class="seo-sample-answer seo-sample-correct">A. `document.documentElement`</li>
+            <li class="seo-sample-answer">B. `document.body`, the page body</li>
+            <li class="seo-sample-answer">C. `window.html`</li>
+            <li class="seo-sample-answer">D. `document.root`</li>
         </ul>
         <p class="seo-sample-explain">documentElement is the root element, html.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/308">
-        <summary>Given `&lt;div id=&quot;box&quot;&gt;&lt;p&gt;One&lt;/p&gt;&lt;p&gt;Two&lt;/p&gt;&lt;/div&gt;`, a script runs `console.log(document.getElementById(&quot;box&quot;).children.length);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/307">
+        <summary>A new developer asks what the Document Object Model is. Which description fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `4`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `2`</li>
-            <li class="seo-sample-answer">C. `0`</li>
-            <li class="seo-sample-answer">D. `1`</li>
+            <li class="seo-sample-answer">A. A list of the CSS rules that apply to the page</li>
+            <li class="seo-sample-answer">B. The server code that generates the page</li>
+            <li class="seo-sample-answer">C. A copy of the HTML file kept as a string</li>
+            <li class="seo-sample-answer seo-sample-correct">D. A tree of objects representing the page that scripts can read and change</li>
         </ul>
-        <p class="seo-sample-explain">children holds only element nodes, the two p elements.</p>
+        <p class="seo-sample-explain">The browser builds the DOM from the HTML so code can work with it.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/309">
-        <summary>A div is written with its paragraph on its own indented line: `&lt;div id=&quot;box&quot;&gt;`, then `&lt;p&gt;One&lt;/p&gt;`, then `&lt;/div&gt;`. What does `document.getElementById(&quot;box&quot;).childNodes.length` give?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/313">
+        <summary>Given `&lt;section id=&quot;s&quot;&gt;&lt;p id=&quot;p&quot;&gt;x&lt;/p&gt;&lt;/section&gt;`, what does `document.getElementById(&quot;p&quot;).parentElement.id` give?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Returns `0`</li>
-            <li class="seo-sample-answer">B. Returns `1`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Returns `3`</li>
-            <li class="seo-sample-answer">D. Returns `2`</li>
+            <li class="seo-sample-answer">A. Returns `p`</li>
+            <li class="seo-sample-answer">B. An empty string, for no id</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Returns `s`</li>
+            <li class="seo-sample-answer">D. Returns `body`</li>
         </ul>
-        <p class="seo-sample-explain">The line breaks before and after the p become two text nodes around it.</p>
+        <p class="seo-sample-explain">The paragraph&#39;s parent is the section with id s.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/310">
         <summary>A menu is `&lt;ul id=&quot;m&quot;&gt;&lt;li&gt;Home&lt;/li&gt;&lt;li&gt;Shop&lt;/li&gt;&lt;/ul&gt;`. What does `document.getElementById(&quot;m&quot;).firstElementChild.textContent` give?</summary>
@@ -321,38 +310,49 @@
         </ul>
         <p class="seo-sample-explain">firstElementChild is the first li, whose text is Home.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/314">
-        <summary>Given `&lt;ul&gt;&lt;li id=&quot;a&quot;&gt;A&lt;/li&gt; &lt;li&gt;B&lt;/li&gt;&lt;/ul&gt;` with a space between the items, a script logs `a.nextSibling.nodeName` and `a.nextElementSibling.nodeName` for that first li. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/309">
+        <summary>A div is written with its paragraph on its own indented line: `&lt;div id=&quot;box&quot;&gt;`, then `&lt;p&gt;One&lt;/p&gt;`, then `&lt;/div&gt;`. What does `document.getElementById(&quot;box&quot;).childNodes.length` give?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. `#text LI`</li>
-            <li class="seo-sample-answer">B. `LI LI`</li>
-            <li class="seo-sample-answer">C. `#text #text`</li>
-            <li class="seo-sample-answer">D. `null LI`</li>
+            <li class="seo-sample-answer">A. Returns `0`</li>
+            <li class="seo-sample-answer">B. Returns `1`</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Returns `3`</li>
+            <li class="seo-sample-answer">D. Returns `2`</li>
         </ul>
-        <p class="seo-sample-explain">The space is a text node; nextElementSibling skips to the next element.</p>
+        <p class="seo-sample-explain">The line breaks before and after the p become two text nodes around it.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/315">
-        <summary>A script in the head runs `console.log(document.body);` before the body tag is parsed. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/317">
+        <summary>Given `&lt;div&gt;&lt;span&gt;&lt;b id=&quot;x&quot;&gt;!&lt;/b&gt;&lt;/span&gt;&lt;/div&gt;`, what does `document.getElementById(&quot;x&quot;).parentNode.parentNode.nodeName` give?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. An empty body element</li>
-            <li class="seo-sample-answer">B. Output: `undefined`</li>
-            <li class="seo-sample-answer">C. A ReferenceError for body</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Output: `null`</li>
+            <li class="seo-sample-answer">A. `BODY` is returned</li>
+            <li class="seo-sample-answer">B. `B` is returned</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `DIV` is returned</li>
+            <li class="seo-sample-answer">D. `SPAN` is returned</li>
         </ul>
-        <p class="seo-sample-explain">The body element does not exist yet while the head is parsed.</p>
+        <p class="seo-sample-explain">The parent of b is span, and the parent of span is div.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/320">
-        <summary>The markup is `&lt;table id=&quot;t&quot;&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;`. What does `document.getElementById(&quot;t&quot;).firstElementChild.nodeName` give?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/318">
+        <summary>In a normal page, what does `document.documentElement.children.length` give?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `TD`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `TBODY`</li>
-            <li class="seo-sample-answer">C. `TABLE`</li>
-            <li class="seo-sample-answer">D. `TR`</li>
+            <li class="seo-sample-answer seo-sample-correct">A. `2` is returned</li>
+            <li class="seo-sample-answer">B. `3` is returned</li>
+            <li class="seo-sample-answer">C. `0` is returned</li>
+            <li class="seo-sample-answer">D. `1` is returned</li>
         </ul>
-        <p class="seo-sample-explain">The parser inserts a tbody around rows written directly inside a table.</p>
+        <p class="seo-sample-explain">The html element has exactly two element children, head and body.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-javascript/document-object-model/323">
+        <summary>A page script runs `console.log(document.documentElement.parentNode.nodeName);`. What is logged?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. `HTML` is logged</li>
+            <li class="seo-sample-answer">B. `null` is logged</li>
+            <li class="seo-sample-answer">C. `WINDOW` is logged</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `#document` is logged</li>
+        </ul>
+        <p class="seo-sample-explain">The html element&#39;s parent is the document node itself.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -377,7 +377,7 @@
       </ul>
       <p><a href="/its-javascript/">&larr; Back to <span translate="no">ITS JavaScript</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -247,127 +247,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A project team is deciding how to use cloud services. Which statement about PaaS is accurate?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Stop monitoring because the service is in the cloud"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Treat governance as a one-time setup rather than continuous management"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Skip Azure Policy and rely on team agreement to enforce naming and tagging"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "PaaS provides less operating system control than IaaS but more application control than SaaS",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "In this scenario, PaaS sits between infrastructure control and fully managed software consumption."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A business team is comparing cloud options. Which choice correctly describes cloud service type use cases?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Treat Microsoft Entra ID as just a password directory"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Treat dev/test environments as production with the same compliance controls"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Treat Azure ExpressRoute as a backup VPN tunnel for site-to-site connectivity"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Choose IaaS when custom drivers or OS-level configuration are required",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "IaaS provides the most control over the guest environment."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A project team needs a basic Azure design decision related to Azure resources and resource groups. Which answer is correct?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Believe pay-as-you-go means workloads are free when idle but throttled at peak"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Configure MFA only for the most senior administrators"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Choose IaaS for a quick MVP web app where speed-to-market is the only priority"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "An Azure resource is a manageable item such as a virtual machine, storage account, or database",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Resources are the individual service instances that customers create and manage."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A training question asks about Azure subscriptions. Which response best matches Azure fundamentals?",
+          "text": "How are responsibilities split in SaaS?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Use Conditional Access only for blocking sign-ins, never for context-aware grants"
+              "text": "In SaaS, the customer manages the application, runtime, and operating system"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use Azure Key Vault to host source code"
+              "text": "In SaaS, the provider manages the customer's data classification and user access decisions"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use Privileged Identity Management to permanently grant admin roles to all team members"
+              "text": "In SaaS, the customer manages the physical infrastructure while the provider manages the data"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "An Azure subscription is a billing and access boundary for Azure resources",
+            "text": "In SaaS, the provider manages the application, runtime, operating system, and infrastructure",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Subscriptions associate resource usage with billing and access management."
+              "text": "The customer mainly manages data, users, and configuration allowed by the service."
             }
           }
         },
@@ -375,95 +279,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A project team needs a basic Azure design decision related to Azure authentication methods. Which answer is correct?",
+          "text": "When is SaaS the right choice?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Use Azure Front Door as a layer 4 load balancer for non-HTTP TCP traffic"
+              "text": "SaaS is appropriate when an organization needs to install custom software on its own virtual machines"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Treat predictability only as performance predictability and ignore cost predictability"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Disable Microsoft Defender for Cloud to reduce noise during initial deployment"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Single sign-on lets users access multiple applications after signing in once",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "SSO can improve user experience and centralize authentication."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A project team needs to understand Network Watcher. Which answer matches Azure fundamentals?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Skip Azure Service Health alerts and rely on user reports for outage awareness"
+              "text": "SaaS is appropriate when developers want to build and deploy a custom application"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use a NAT gateway as a stateful inspection firewall for east-west traffic"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use Azure Migrate as a real-time monitoring dashboard for production workloads"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Network Watcher can help inspect network topology, connection problems, and packet flow",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "It provides network diagnostic tools for Azure environments."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A project team needs to understand Azure Monitor Log Analytics alerts and Application Insights. Which answer matches Azure fundamentals?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use Azure Virtual Machines for a stateless web app that should scale to zero with no traffic"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Use Application Insights to host static website assets"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Treat resource groups as a global concept that spans multiple subscriptions"
+              "text": "SaaS is appropriate when an organization needs full control of the operating system"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Application Insights monitors application performance, availability, and usage",
+            "text": "SaaS fits an organization that wants to use software without building or running the platform",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Application Insights provides application-level telemetry for developers and operators."
+              "text": "SaaS lets organizations consume finished applications as services."
             }
           }
         },
@@ -471,31 +311,191 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "You want to be alerted when a planned Azure platform maintenance affects the regions hosting your workloads. Which service should you configure alerts on?",
+          "text": "What is a public endpoint?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Azure Advisor"
+              "text": "A public endpoint is reachable only from inside one virtual network through a private IP address"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "Azure Cost Management"
+              "position": 1,
+              "text": "A public endpoint is a resource lock that prevents a service from being deleted"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Microsoft Defender for Cloud"
+              "text": "A public endpoint is a DNS zone that resolves names only inside a virtual network"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "A public endpoint is reachable from the internet through a public IP address or public DNS name",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Public endpoints expose services for internet-accessible communication."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What can storage account settings control?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Storage account settings affect only the color of the Azure portal"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Storage account settings affect only the cost center tag shown on invoices"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Storage account settings affect only the region pair Microsoft assigns"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "Azure Service Health",
+            "text": "Storage account settings affect redundancy, access, performance, and supported features",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Azure Service Health publishes service issues, planned maintenance, and health advisories scoped to your resources."
+              "text": "The storage account configuration influences how data is stored and accessed."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What are Azure management groups used for?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Management groups provide a way to organize resources inside a single resource group"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Management groups provide a way to connect on-premises networks to Azure"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Management groups provide a way to monitor application performance and errors"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Management groups provide a way to organize subscriptions for governance at scale",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Management groups let organizations apply governance settings across many subscriptions."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What do resource locks help prevent?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Resource locks help prevent users from signing in from risky locations"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Resource locks help prevent resources from being deployed to unapproved regions"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Resource locks help prevent applications from receiving too much traffic"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Resource locks help prevent accidental deletion or changes to resources",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Locks protect resources from unintended management operations."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Why are command-line tools useful for Azure management?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Command-line tools help by hiding all actions from audit logs"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Command-line tools help by replacing Azure Resource Manager"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Command-line tools help by removing the need for any permissions"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Command-line tools help automate repeatable Azure tasks",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "CLI and PowerShell are useful when actions need to be scripted."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is Azure Resource Manager (ARM)?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Azure Resource Manager is a monitoring service for logs and metrics"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Azure Resource Manager is a desktop tool for copying files to storage"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Azure Resource Manager is a security service that detects threats"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Azure Resource Manager is the deployment and management service for Azure resources",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "ARM provides a consistent management layer for Azure."
             }
           }
         }
@@ -619,7 +619,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; Microsoft Azure Fundamentals</nav>
       <h1>AZ-900 Azure Fundamentals Practice Test and Practice Exam Questions</h1>
-      <p class="exam-badges"><span class="exam-badge"><span translate="no">AZ-900</span><span aria-hidden="true"> · </span>Updated May 2026</span></p>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">AZ-900</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free AZ-900 Azure Fundamentals practice test with <strong>312+ exam-style questions</strong> across 3 domains, organized like the real <span translate="no">AZ-900</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>Microsoft Azure Fundamentals (AZ-900) is the entry-level Azure certification. It covers cloud concepts (IaaS/PaaS/SaaS, public/private/hybrid, shared responsibility, consumption-based pricing), core Azure architecture and services (regions, availability zones, compute, networking, storage, databases, identity), and Azure management and governance (cost management, Microsoft Entra, role-based access control, Azure Policy, monitoring, support).</p>
       <p><em>40-60 questions · 45 minutes · Multiple-choice and case-study formats · Pass score 700/1000</em></p>
@@ -641,84 +641,84 @@
       
       <h2 id="sample-questions">AZ-900 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/67" data-key="2">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/73" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-cloud-concepts/">1.0 Describe cloud concepts</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> A project team is deciding how to use cloud services. Which statement about PaaS is accurate?</p>
+        <p class="seo-cq-text"><strong>1.</strong> How are responsibilities split in SaaS?</p>
         
-        <ul class="seo-cq-choices"><li>A. Stop monitoring because the service is in the cloud</li><li>B. Treat governance as a one-time setup rather than continuous management</li><li>C. PaaS provides less operating system control than IaaS but more application control than SaaS</li><li>D. Skip Azure Policy and rely on team agreement to enforce naming and tagging</li></ul>
+        <ul class="seo-cq-choices"><li>A. In SaaS, the provider manages the application, runtime, operating system, and infrastructure</li><li>B. In SaaS, the customer manages the application, runtime, and operating system</li><li>C. In SaaS, the provider manages the customer&#39;s data classification and user access decisions</li><li>D. In SaaS, the customer manages the physical infrastructure while the provider manages the data</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. PaaS provides less operating system control than IaaS but more application control than SaaS</strong></p>
-          <p>In this scenario, PaaS sits between infrastructure control and fully managed software consumption.</p>
+          <p><strong>Answer: A. In SaaS, the provider manages the application, runtime, operating system, and infrastructure</strong></p>
+          <p>The customer mainly manages data, users, and configuration allowed by the service.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/82" data-key="1">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-cloud-concepts/72" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-cloud-concepts/">1.0 Describe cloud concepts</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A business team is comparing cloud options. Which choice correctly describes cloud service type use cases?</p>
+        <p class="seo-cq-text"><strong>2.</strong> When is SaaS the right choice?</p>
         
-        <ul class="seo-cq-choices"><li>A. Treat Microsoft Entra ID as just a password directory</li><li>B. Choose IaaS when custom drivers or OS-level configuration are required</li><li>C. Treat dev/test environments as production with the same compliance controls</li><li>D. Treat Azure ExpressRoute as a backup VPN tunnel for site-to-site connectivity</li></ul>
+        <ul class="seo-cq-choices"><li>A. SaaS is appropriate when an organization needs to install custom software on its own virtual machines</li><li>B. SaaS is appropriate when developers want to build and deploy a custom application</li><li>C. SaaS is appropriate when an organization needs full control of the operating system</li><li>D. SaaS fits an organization that wants to use software without building or running the platform</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Choose IaaS when custom drivers or OS-level configuration are required</strong></p>
-          <p>IaaS provides the most control over the guest environment.</p>
+          <p><strong>Answer: D. SaaS fits an organization that wants to use software without building or running the platform</strong></p>
+          <p>SaaS lets organizations consume finished applications as services.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/100" data-key="3">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/139" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> A project team needs a basic Azure design decision related to Azure resources and resource groups. Which answer is correct?</p>
+        <p class="seo-cq-text"><strong>3.</strong> What is a public endpoint?</p>
         
-        <ul class="seo-cq-choices"><li>A. Believe pay-as-you-go means workloads are free when idle but throttled at peak</li><li>B. Configure MFA only for the most senior administrators</li><li>C. Choose IaaS for a quick MVP web app where speed-to-market is the only priority</li><li>D. An Azure resource is a manageable item such as a virtual machine, storage account, or database</li></ul>
+        <ul class="seo-cq-choices"><li>A. A public endpoint is reachable only from inside one virtual network through a private IP address</li><li>B. A public endpoint is a resource lock that prevents a service from being deleted</li><li>C. A public endpoint is reachable from the internet through a public IP address or public DNS name</li><li>D. A public endpoint is a DNS zone that resolves names only inside a virtual network</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. An Azure resource is a manageable item such as a virtual machine, storage account, or database</strong></p>
-          <p>Resources are the individual service instances that customers create and manage.</p>
+          <p><strong>Answer: C. A public endpoint is reachable from the internet through a public IP address or public DNS name</strong></p>
+          <p>Public endpoints expose services for internet-accessible communication.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/105" data-key="0">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/166" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A training question asks about Azure subscriptions. Which response best matches Azure fundamentals?</p>
+        <p class="seo-cq-text"><strong>4.</strong> What can storage account settings control?</p>
         
-        <ul class="seo-cq-choices"><li>A. An Azure subscription is a billing and access boundary for Azure resources</li><li>B. Use Conditional Access only for blocking sign-ins, never for context-aware grants</li><li>C. Use Azure Key Vault to host source code</li><li>D. Use Privileged Identity Management to permanently grant admin roles to all team members</li></ul>
+        <ul class="seo-cq-choices"><li>A. Storage account settings affect only the color of the Azure portal</li><li>B. Storage account settings affect redundancy, access, performance, and supported features</li><li>C. Storage account settings affect only the cost center tag shown on invoices</li><li>D. Storage account settings affect only the region pair Microsoft assigns</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. An Azure subscription is a billing and access boundary for Azure resources</strong></p>
-          <p>Subscriptions associate resource usage with billing and access management.</p>
+          <p><strong>Answer: B. Storage account settings affect redundancy, access, performance, and supported features</strong></p>
+          <p>The storage account configuration influences how data is stored and accessed.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/179" data-key="2">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-architecture-and-services/109" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-architecture-and-services/">2.0 Describe Azure architecture and services</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> A project team needs a basic Azure design decision related to Azure authentication methods. Which answer is correct?</p>
+        <p class="seo-cq-text"><strong>5.</strong> What are Azure management groups used for?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use Azure Front Door as a layer 4 load balancer for non-HTTP TCP traffic</li><li>B. Treat predictability only as performance predictability and ignore cost predictability</li><li>C. Single sign-on lets users access multiple applications after signing in once</li><li>D. Disable Microsoft Defender for Cloud to reduce noise during initial deployment</li></ul>
+        <ul class="seo-cq-choices"><li>A. Management groups provide a way to organize subscriptions for governance at scale</li><li>B. Management groups provide a way to organize resources inside a single resource group</li><li>C. Management groups provide a way to connect on-premises networks to Azure</li><li>D. Management groups provide a way to monitor application performance and errors</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Single sign-on lets users access multiple applications after signing in once</strong></p>
-          <p>SSO can improve user experience and centralize authentication.</p>
+          <p><strong>Answer: A. Management groups provide a way to organize subscriptions for governance at scale</strong></p>
+          <p>Management groups let organizations apply governance settings across many subscriptions.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/300" data-key="1">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/238" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> A project team needs to understand Network Watcher. Which answer matches Azure fundamentals?</p>
+        <p class="seo-cq-text"><strong>6.</strong> What do resource locks help prevent?</p>
         
-        <ul class="seo-cq-choices"><li>A. Skip Azure Service Health alerts and rely on user reports for outage awareness</li><li>B. Network Watcher can help inspect network topology, connection problems, and packet flow</li><li>C. Use a NAT gateway as a stateful inspection firewall for east-west traffic</li><li>D. Use Azure Migrate as a real-time monitoring dashboard for production workloads</li></ul>
+        <ul class="seo-cq-choices"><li>A. Resource locks help prevent users from signing in from risky locations</li><li>B. Resource locks help prevent resources from being deployed to unapproved regions</li><li>C. Resource locks help prevent applications from receiving too much traffic</li><li>D. Resource locks help prevent accidental deletion or changes to resources</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Network Watcher can help inspect network topology, connection problems, and packet flow</strong></p>
-          <p>It provides network diagnostic tools for Azure environments.</p>
+          <p><strong>Answer: D. Resource locks help prevent accidental deletion or changes to resources</strong></p>
+          <p>Locks protect resources from unintended management operations.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/298" data-key="3">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/272" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> A project team needs to understand Azure Monitor Log Analytics alerts and Application Insights. Which answer matches Azure fundamentals?</p>
+        <p class="seo-cq-text"><strong>7.</strong> Why are command-line tools useful for Azure management?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use Azure Virtual Machines for a stateless web app that should scale to zero with no traffic</li><li>B. Use Application Insights to host static website assets</li><li>C. Treat resource groups as a global concept that spans multiple subscriptions</li><li>D. Application Insights monitors application performance, availability, and usage</li></ul>
+        <ul class="seo-cq-choices"><li>A. Command-line tools help by hiding all actions from audit logs</li><li>B. Command-line tools help automate repeatable Azure tasks</li><li>C. Command-line tools help by replacing Azure Resource Manager</li><li>D. Command-line tools help by removing the need for any permissions</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Application Insights monitors application performance, availability, and usage</strong></p>
-          <p>Application Insights provides application-level telemetry for developers and operators.</p>
+          <p><strong>Answer: B. Command-line tools help automate repeatable Azure tasks</strong></p>
+          <p>CLI and PowerShell are useful when actions need to be scripted.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/310" data-key="1">
+      <div class="seo-cq" data-qb-q="microsoft-az-900/describe-azure-management-and-governance/281" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-az-900/describe-azure-management-and-governance/">3.0 Describe Azure management and governance</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> You want to be alerted when a planned Azure platform maintenance affects the regions hosting your workloads. Which service should you configure alerts on?</p>
+        <p class="seo-cq-text"><strong>8.</strong> What is Azure Resource Manager (ARM)?</p>
         
-        <ul class="seo-cq-choices"><li>A. Azure Advisor</li><li>B. Azure Service Health</li><li>C. Azure Cost Management</li><li>D. Microsoft Defender for Cloud</li></ul>
+        <ul class="seo-cq-choices"><li>A. Azure Resource Manager is a monitoring service for logs and metrics</li><li>B. Azure Resource Manager is a desktop tool for copying files to storage</li><li>C. Azure Resource Manager is the deployment and management service for Azure resources</li><li>D. Azure Resource Manager is a security service that detects threats</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Azure Service Health</strong></p>
-          <p>Azure Service Health publishes service issues, planned maintenance, and health advisories scoped to your resources.</p>
+          <p><strong>Answer: C. Azure Resource Manager is the deployment and management service for Azure resources</strong></p>
+          <p>ARM provides a consistent management layer for Azure.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-developer-associate/deployment/",
       "image": "https://quizbuffet.com/icons/og/aws-developer-associate-deployment.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Deployment"
@@ -226,7 +226,7 @@
           "name": "A containerized application must use a specific application configuration file at startup. Where should the file be handled?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Inside the container image or mounted and referenced by the task configuration."
+            "text": "Baked into the container image or mounted via the task definition."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A SAM application has multiple Lambda functions and shared source code. What directory practice helps deployment?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use a clear source tree with function folders and shared modules referenced consistently."
+            "text": "A clear source tree with per-function folders and shared modules."
           }
         }
       ]
@@ -270,7 +270,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. The required runtime dependency or a referenced Lambda layer</li>
-            <li class="seo-sample-answer">B. An API Gateway stage variable</li>
+            <li class="seo-sample-answer">B. An API Gateway stage variable that names the missing library path</li>
             <li class="seo-sample-answer">C. A CodePipeline manual approval</li>
             <li class="seo-sample-answer">D. A CloudWatch alarm</li>
         </ul>
@@ -281,7 +281,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. A Lambda layer or extension included with the functions</li>
-            <li class="seo-sample-answer">B. A DynamoDB global secondary index</li>
+            <li class="seo-sample-answer">B. A DynamoDB global secondary index shared by each of the functions</li>
             <li class="seo-sample-answer">C. A Route 53 record set</li>
             <li class="seo-sample-answer">D. A CodeBuild badge</li>
         </ul>
@@ -291,8 +291,8 @@
         <summary>A containerized application must use a specific application configuration file at startup. Where should the file be handled?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Only in the CodeCommit pull request description</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Inside the container image or mounted and referenced by the task configuration</li>
+            <li class="seo-sample-answer">A. Only in the CodeCommit pull request description for reviewers to read</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Baked into the container image or mounted via the task definition</li>
             <li class="seo-sample-answer">C. Only as an API Gateway model</li>
             <li class="seo-sample-answer">D. Only in a Lambda destination</li>
         </ul>
@@ -303,9 +303,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Store all files in one untracked desktop folder</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use a clear source tree with function folders and shared modules referenced consistently</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A clear source tree with per-function folders and shared modules</li>
             <li class="seo-sample-answer">C. Put handler code only in API Gateway stage names</li>
-            <li class="seo-sample-answer">D. Place deployment templates inside CloudWatch metrics</li>
+            <li class="seo-sample-answer">D. Place deployment templates and handler code inside CloudWatch metrics</li>
         </ul>
         <p class="seo-sample-explain">A predictable structure lets build tools locate handlers, dependencies, templates, and shared modules during packaging. This is the correct answer.</p>
       </details>
@@ -315,7 +315,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. API Gateway throttling limits</li>
             <li class="seo-sample-answer seo-sample-correct">B. Dockerfile COPY paths or repository directory layout</li>
-            <li class="seo-sample-answer">C. Lambda asynchronous destination settings</li>
+            <li class="seo-sample-answer">C. Lambda asynchronous destination settings for the build container</li>
             <li class="seo-sample-answer">D. Cognito user pool domain</li>
         </ul>
         <p class="seo-sample-explain">The Docker build context controls which files are available, so COPY instructions must match the repository layout. This is the correct answer.</p>
@@ -324,7 +324,7 @@
         <summary>A Node.js Lambda deployment uses native dependencies compiled for a laptop OS and fails in AWS. What should the developer do?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Increase the API Gateway timeout</li>
+            <li class="seo-sample-answer">A. Increase the API Gateway timeout so the import has more time to load</li>
             <li class="seo-sample-answer">B. Add an SNS subscription filter</li>
             <li class="seo-sample-answer seo-sample-correct">C. Build dependencies for the Lambda runtime environment</li>
             <li class="seo-sample-answer">D. Rename the handler file only</li>
@@ -335,7 +335,7 @@
         <summary>A CodeBuild project cannot find the buildspec file. What should be checked?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The Lambda reserved concurrency value</li>
+            <li class="seo-sample-answer">A. The Lambda reserved concurrency value on the pipeline&#39;s deploy function</li>
             <li class="seo-sample-answer">B. The SQS visibility timeout</li>
             <li class="seo-sample-answer seo-sample-correct">C. The repository path and expected buildspec.yml location</li>
             <li class="seo-sample-answer">D. The KMS rotation schedule</li>
@@ -348,7 +348,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Disable all unit tests permanently</li>
             <li class="seo-sample-answer">B. Move dependencies into CloudWatch Logs</li>
-            <li class="seo-sample-answer">C. Put the package in every API Gateway stage variable</li>
+            <li class="seo-sample-answer">C. Split the package across every API Gateway stage variable value</li>
             <li class="seo-sample-answer seo-sample-correct">D. Package only production dependencies needed at runtime</li>
         </ul>
         <p class="seo-sample-explain">Removing dev-only dependencies reduces artifact size while preserving the libraries the application actually needs in production. This is the correct answer.</p>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-developer-associate/">&larr; Back to <span translate="no">DVA-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DVA-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-device-configuration/device-security/",
       "image": "https://quizbuffet.com/icons/og/its-device-configuration-device-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Device Security"
@@ -207,6 +207,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Where in Windows 11 can a user check whether the firewall is on for each network type?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Firewall and network protection in Windows Security."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What does Windows Defender Firewall do on a PC?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -215,26 +223,18 @@
         },
         {
           "@type": "Question",
-          "name": "A user joins Wi-Fi at a coffee shop. Which network profile should Windows use there?",
+          "name": "By default, how does Windows Defender Firewall treat unsolicited inbound and outbound connections?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Public."
+            "text": "Blocks unsolicited inbound, allows outbound."
           }
         },
         {
           "@type": "Question",
-          "name": "A video conferencing app cannot receive calls and the vendor says the firewall is blocking it. What should the technician do?",
+          "name": "A technician suspects the firewall is blocking a legacy app. What is the right use of turning the firewall off?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Allow the app through the firewall."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "When allowing a file sync app through the firewall, a technician sees checkboxes for Private and Public. The app is only used at the office on a trusted network. What should be checked?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Private only."
+            "text": "Briefly, to test, then turn it back on."
           }
         }
       ]
@@ -266,6 +266,17 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the <span translate="no">ITS Device Configuration</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-device-configuration/">IT Specialist Device Configuration and Management practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/314">
+        <summary>Where in Windows 11 can a user check whether the firewall is on for each network type?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Firewall and network protection in Windows Security</li>
+            <li class="seo-sample-answer">B. Personalization in Settings</li>
+            <li class="seo-sample-answer">C. Device Manager</li>
+            <li class="seo-sample-answer">D. The Recycle Bin</li>
+        </ul>
+        <p class="seo-sample-explain">This page shows each profile&#39;s firewall status.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/311">
         <summary>What does Windows Defender Firewall do on a PC?</summary>
         
@@ -277,27 +288,27 @@
         </ul>
         <p class="seo-sample-explain">The firewall allows or blocks traffic based on rules and the network profile.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/312">
-        <summary>A user joins Wi-Fi at a coffee shop. Which network profile should Windows use there?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/319">
+        <summary>By default, how does Windows Defender Firewall treat unsolicited inbound and outbound connections?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Private, as at home</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Public</li>
-            <li class="seo-sample-answer">C. Domain, for office PCs</li>
-            <li class="seo-sample-answer">D. No profile at all</li>
+            <li class="seo-sample-answer">A. Allows everything both ways</li>
+            <li class="seo-sample-answer">B. Allows all inbound traffic, blocks all outbound</li>
+            <li class="seo-sample-answer">C. Blocks everything in both directions by default</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Blocks unsolicited inbound, allows outbound</li>
         </ul>
-        <p class="seo-sample-explain">The public profile is the more restrictive choice for untrusted networks.</p>
+        <p class="seo-sample-explain">The default blocks inbound connections without a rule and allows outbound traffic.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/315">
-        <summary>A video conferencing app cannot receive calls and the vendor says the firewall is blocking it. What should the technician do?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/317">
+        <summary>A technician suspects the firewall is blocking a legacy app. What is the right use of turning the firewall off?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Uninstall Microsoft Defender Antivirus</li>
-            <li class="seo-sample-answer">B. Change the desktop theme</li>
-            <li class="seo-sample-answer">C. Turn off the firewall permanently</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Allow the app through the firewall</li>
+            <li class="seo-sample-answer">A. Do not use it for testing in any situation</li>
+            <li class="seo-sample-answer">B. Turn it off on every PC in the company</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Briefly, to test, then turn it back on</li>
+            <li class="seo-sample-answer">D. Leave it off if the app works</li>
         </ul>
-        <p class="seo-sample-explain">Adding the app to the allowed list opens access for it on the chosen profiles.</p>
+        <p class="seo-sample-explain">Turning it off only for a quick test confirms the cause; then a proper rule should be added.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/316">
         <summary>When allowing a file sync app through the firewall, a technician sees checkboxes for Private and Public. The app is only used at the office on a trusted network. What should be checked?</summary>
@@ -310,17 +321,6 @@
         </ul>
         <p class="seo-sample-explain">Allowing only on the profile where it is needed limits exposure.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/317">
-        <summary>A technician suspects the firewall is blocking a legacy app. What is the right use of turning the firewall off?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Never test this way under any condition</li>
-            <li class="seo-sample-answer">B. Turn it off on every PC in the company</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Briefly, to test, then turn it back on</li>
-            <li class="seo-sample-answer">D. Leave it off if the app works</li>
-        </ul>
-        <p class="seo-sample-explain">Turning it off only for a quick test confirms the cause; then a proper rule should be added.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/320">
         <summary>A technician must allow inbound TCP port 8443 for a local service. Which tool creates a port-specific rule?</summary>
         
@@ -332,27 +332,27 @@
         </ul>
         <p class="seo-sample-explain">The advanced console creates inbound rules for specific ports.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/321">
-        <summary>A domain-joined laptop is on the office network. Which firewall profile is active?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/322">
+        <summary>At an airport, a traveler&#39;s laptop shows up in other users&#39; Network view. What is the likely cause?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Guest only</li>
-            <li class="seo-sample-answer">B. The Public profile</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Domain</li>
-            <li class="seo-sample-answer">D. The Private profile</li>
+            <li class="seo-sample-answer seo-sample-correct">A. The network was set as Private</li>
+            <li class="seo-sample-answer">B. The laptop uses a local account</li>
+            <li class="seo-sample-answer">C. The firewall is set to Public</li>
+            <li class="seo-sample-answer">D. BitLocker is turned on</li>
         </ul>
-        <p class="seo-sample-explain">When the PC can authenticate to a domain controller, the domain profile applies.</p>
+        <p class="seo-sample-explain">Private makes the PC discoverable; airports should be Public.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/324">
-        <summary>A user sees a prompt that Windows Defender Firewall has blocked some features of an unknown program and asks to allow access. What should they do?</summary>
+      <details class="seo-sample-q" data-qb-q="its-device-configuration/device-security/328">
+        <summary>In Control Panel, a technician sees a firewall setting labeled &quot;Guest or public networks.&quot; What does it cover?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Always click Allow</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Allow only if the program is known and trusted</li>
-            <li class="seo-sample-answer">C. Turn off the firewall to stop prompts</li>
-            <li class="seo-sample-answer">D. Restart the router</li>
+            <li class="seo-sample-answer">A. Only domain networks</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Untrusted networks such as hotels and cafes</li>
+            <li class="seo-sample-answer">C. Networks with no internet</li>
+            <li class="seo-sample-answer">D. Only Windows guest accounts</li>
         </ul>
-        <p class="seo-sample-explain">Unknown programs requesting network access may be malicious, so check first.</p>
+        <p class="seo-sample-explain">This label covers the public profile used on untrusted networks.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -360,6 +360,7 @@
           <li><strong>Threats and Response:</strong> Viruses, ransomware, spyware, phishing, physical attacks, and antimalware scans</li>
           <li><strong>User Accounts:</strong> Microsoft, domain, and local accounts, standard vs administrator, and profiles</li>
           <li><strong>Hardware and Drivers:</strong> Device Manager, Disk Management, driver rollback, and peripherals</li>
+          <li><strong>Network Troubleshooting:</strong> ipconfig, ping, tracert, Wi-Fi, and domain join</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>
@@ -376,7 +377,7 @@
       </ul>
       <p><a href="/its-device-configuration/">&larr; Back to <span translate="no">ITS Device Configuration</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Device Configuration</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

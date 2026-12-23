@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/ceh/wireless-network-hacking/",
       "image": "https://quizbuffet.com/icons/og/ceh-wireless-network-hacking.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-15",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Wireless Network Hacking"
@@ -210,7 +210,7 @@
           "name": "In wireless networking, what does the term SSID (Service Set Identifier) refer to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The human-readable name that identifies a wireless network, broadcast in AP beacon frames."
+            "text": "The human-readable network name that access points broadcast in beacon frames."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A wireless survey reveals that two neighboring access points are operating on 2.4GHz channels 4 and 6 respectively. What is the security and performance consequence of this channel configuration?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Channels 4 and 6 overlap in the 2.4GHz band, only channels 1, 6, and 11 are non-overlapping, causing adjacent-channel interference and degraded performance for both networks. In the 2.4GHz band, the only three non-overlapping channels are 1, 6, and 11 (in North America).…"
+            "text": "Channels 4 and 6 overlap (only 1, 6, and 11 do not), so the APs cause adjacent-channel interference."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "According to wireless penetration testing methodology, what is the correct FIRST step before attempting any active attacks against a target wireless network?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Performing passive wireless reconnaissance to identify SSIDs, BSSIDs, channels, signal strength, and encryption types."
+            "text": "Passive reconnaissance to map SSIDs, BSSIDs, channels, signal strength, and encryption types."
           }
         }
       ]
@@ -274,7 +274,7 @@
         <summary>In wireless networking, what does the term SSID (Service Set Identifier) refer to?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. The human-readable name that identifies a wireless network, broadcast in AP beacon frames</li>
+            <li class="seo-sample-answer seo-sample-correct">A. The human-readable network name that access points broadcast in beacon frames</li>
             <li class="seo-sample-answer">B. The hardware MAC address of the wireless access point serving the network</li>
             <li class="seo-sample-answer">C. The pre-shared encryption key used to authenticate clients to the wireless network</li>
             <li class="seo-sample-answer">D. The radio frequency channel number on which the access point broadcasts its signal</li>
@@ -297,9 +297,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. OFDMA allows the two APs to share overlapping channels with zero performance impact</li>
-            <li class="seo-sample-answer">B. Channels 4 and 6 are non-overlapping in the 2.4GHz band and will not cause interference</li>
+            <li class="seo-sample-answer">B. Channels 4 and 6 are non-overlapping in the 2.4GHz band and will not cause each other any interference</li>
             <li class="seo-sample-answer">C. Channel 4 devices will automatically migrate to channel 6 via 802.11k neighbor reports</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Channels 4 and 6 overlap in the 2.4GHz band, only channels 1, 6, and 11 are non-overlapping, causing adjacent-channel interference and degraded performance for both networks</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Channels 4 and 6 overlap (only 1, 6, and 11 do not), so the APs cause adjacent-channel interference</li>
         </ul>
         <p class="seo-sample-explain">In the 2.4GHz band, the only three non-overlapping channels are 1, 6, and 11 (in North America). Channels 4 and 6 overlap spectrally, causing adjacent-channel interference (ACI), radio energy from one AP bleeds into the other&#39;s channel, corrupting frames, forcing retransmissions, and reducing throughput for both networks. From a security perspective, ACI can also interfere with wireless monitoring tools operating on these channels.</p>
       </details>
@@ -308,7 +308,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Capturing the WPA2 4-way handshake immediately to begin offline password cracking</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Performing passive wireless reconnaissance to identify SSIDs, BSSIDs, channels, signal strength, and encryption types</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Passive reconnaissance to map SSIDs, BSSIDs, channels, signal strength, and encryption types</li>
             <li class="seo-sample-answer">C. Deploying a deauthentication attack to disconnect clients and observe the network&#39;s reconnection behavior</li>
             <li class="seo-sample-answer">D. Attempting connections to discovered networks using manufacturer default credentials</li>
         </ul>
@@ -320,8 +320,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. To permanently deny the client access to the network by blacklisting its MAC at the AP</li>
             <li class="seo-sample-answer">B. To capture the client&#39;s browser session cookie transmitted during the reconnection</li>
-            <li class="seo-sample-answer">C. To force the AP to rotate the Group Temporal Key (GTK) to a weaker, predictable value</li>
-            <li class="seo-sample-answer seo-sample-correct">D. To trigger a new WPA2 4-way handshake during client reconnection, which is captured for offline dictionary attack</li>
+            <li class="seo-sample-answer">C. To force the AP to rotate the Group Temporal Key (GTK) to a weaker, more predictable value that can be guessed</li>
+            <li class="seo-sample-answer seo-sample-correct">D. To trigger a fresh 4-way handshake on reconnection, which is captured for an offline dictionary attack</li>
         </ul>
         <p class="seo-sample-explain">WPA2 handshake capture requires observing the 4-way handshake between a client and the AP, an event that only occurs during authentication. If no new client is connecting, the attacker must force one. Sending forged deauthentication frames (exploiting the lack of management frame authentication in pre-802.11w networks) causes the client to disconnect and immediately re-initiate the 4-way handshake, which airodump-ng captures for subsequent offline hashcat/aircrack-ng dictionary attack.</p>
       </details>
@@ -329,7 +329,7 @@
         <summary>An access point is configured to suppress its SSID from beacon frames (hidden SSID). A wireless auditor needs to discover the network&#39;s SSID. Which technique MOST reliably reveals a hidden SSID?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Scanning for beacon frames on all 802.11 channels in passive mode, hidden SSIDs still appear in beacons with empty SSID fields</li>
+            <li class="seo-sample-answer">A. Scanning for beacon frames on all 802.11 channels in passive mode: hidden SSIDs still appear in beacons with empty SSID fields</li>
             <li class="seo-sample-answer seo-sample-correct">B. Capturing probe request and response frames exchanged when a legitimate client connects, which include the SSID in plaintext</li>
             <li class="seo-sample-answer">C. Performing an offline dictionary attack against a WPA2 handshake file to brute-force the hidden SSID value</li>
             <li class="seo-sample-answer">D. Executing a ping sweep against the AP&#39;s default management IP address, which returns the SSID in ICMP response headers</li>
@@ -340,10 +340,10 @@
         <summary>Which IEEE 802.11 standard introduced OFDMA (Orthogonal Frequency Division Multiple Access) to enable simultaneous multi-user transmissions, significantly improving efficiency in dense environments, and is marketed as Wi-Fi 6?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. 802.11ac (Wi-Fi 5), introduced MU-MIMO on the 5GHz band</li>
-            <li class="seo-sample-answer">B. 802.11n (Wi-Fi 4), introduced MIMO and dual-band 2.4/5GHz support</li>
-            <li class="seo-sample-answer seo-sample-correct">C. 802.11ax (Wi-Fi 6), introduced OFDMA for simultaneous uplink and downlink multi-user access</li>
-            <li class="seo-sample-answer">D. 802.11ad (WiGig), introduced 60GHz mmWave operation for multi-gigabit short-range links</li>
+            <li class="seo-sample-answer">A. 802.11ac (Wi-Fi 5): introduced MU-MIMO on the 5GHz band</li>
+            <li class="seo-sample-answer">B. 802.11n (Wi-Fi 4): introduced MIMO and dual-band 2.4/5GHz support</li>
+            <li class="seo-sample-answer seo-sample-correct">C. 802.11ax (Wi-Fi 6): introduced OFDMA for multi-user access in both directions</li>
+            <li class="seo-sample-answer">D. 802.11ad (WiGig): introduced 60GHz mmWave operation for multi-gigabit short-range links</li>
         </ul>
         <p class="seo-sample-explain">802.11ax (Wi-Fi 6, released 2019) introduced OFDMA, which subdivides wireless channels into smaller resource units (RUs) that can be simultaneously allocated to different clients. This dramatically improves efficiency in dense environments (airports, stadiums, enterprise offices) by serving multiple users in parallel rather than sequentially. Wi-Fi 6E extends this to the 6GHz band.</p>
       </details>
@@ -351,8 +351,8 @@
         <summary>An attacker at a coffee shop deploys an evil twin AP that matches the SSID of a corporate VPN network and broadcasts with a stronger signal. A victim&#39;s laptop automatically connects to the evil twin. What attack does the attacker MOST likely launch after the victim connects?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A deauthentication flood against the legitimate corporate AP to permanently block the victim&#39;s MAC</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A man-in-the-middle (MITM) attack, routing all victim traffic through the attacker&#39;s system to intercept credentials, session cookies, and unencrypted data</li>
+            <li class="seo-sample-answer">A. A deauthentication flood against the legitimate corporate AP that permanently blocks the victim&#39;s MAC address from rejoining</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A man-in-the-middle attack, routing the victim&#39;s traffic through the attacker to capture credentials and session cookies</li>
             <li class="seo-sample-answer">C. An offline WPA2 brute-force attack against the victim&#39;s encrypted association with the evil twin</li>
             <li class="seo-sample-answer">D. A firmware injection attack that overwrites the victim&#39;s wireless adapter driver via the rogue AP connection</li>
         </ul>
@@ -386,7 +386,7 @@
       </ul>
       <p><a href="/ceh/">&larr; Back to <span translate="no">CEH</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CEH</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-15">Last updated: May 15, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

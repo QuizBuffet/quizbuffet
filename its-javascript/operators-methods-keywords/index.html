@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-javascript/operators-methods-keywords/",
       "image": "https://quizbuffet.com/icons/og/its-javascript-operators-methods-keywords.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "JavaScript Operators, Methods, and Keywords"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A checkout script runs `let x = 10; x += 5; x *= 2; console.log(x);` to double a subtotal. What is logged?",
+          "name": "Consider `let n = 4; let m = n++; console.log(m, n);` in a counter module. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`30`."
+            "text": "`4 5`."
           }
         },
         {
           "@type": "Question",
-          "name": "A loop helper needs the remainder of a division. What does `console.log(17 % 5);` log?",
+          "name": "A teammate wants a shorter form of `total = total * 3;` that does the same thing. Which statement is equivalent?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`2`."
+            "text": "`total *= 3;`."
           }
         },
         {
           "@type": "Question",
-          "name": "A form value is still a string when this runs: `let s = \"5\"; s += 2; console.log(s);`. What is logged?",
+          "name": "Trace the counter in `let i = 3; let r = ++i + i++; console.log(r, i);`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`52`."
+            "text": "`8 5`."
           }
         },
         {
           "@type": "Question",
-          "name": "A script subtracts from a string by mistake: `console.log(\"10\" - 4);`. What is logged?",
+          "name": "Look at `let x = 5; x %= 3; x *= x + 1; console.log(x);`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`6`."
+            "text": "`6` is logged."
           }
         }
       ]
@@ -266,49 +266,27 @@
       <p><strong>100 exam-style questions</strong> covering <strong>20% of the <span translate="no">ITS JavaScript</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/1">
-        <summary>A checkout script runs `let x = 10; x += 5; x *= 2; console.log(x);` to double a subtotal. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/3">
+        <summary>Consider `let n = 4; let m = n++; console.log(m, n);` in a counter module. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. `30`</li>
-            <li class="seo-sample-answer">B. `20`</li>
-            <li class="seo-sample-answer">C. `25`</li>
-            <li class="seo-sample-answer">D. `15`</li>
+            <li class="seo-sample-answer">A. `5 5`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. `4 5`</li>
+            <li class="seo-sample-answer">C. `4 4`</li>
+            <li class="seo-sample-answer">D. `5 4`</li>
         </ul>
-        <p class="seo-sample-explain">x becomes 15 after += 5, then 30 after *= 2.</p>
+        <p class="seo-sample-explain">Postfix n++ hands back the old value 4 to m, then n becomes 5.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/2">
-        <summary>A loop helper needs the remainder of a division. What does `console.log(17 % 5);` log?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/4">
+        <summary>A teammate wants a shorter form of `total = total * 3;` that does the same thing. Which statement is equivalent?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `3`</li>
-            <li class="seo-sample-answer">B. `3.4`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. `2`</li>
-            <li class="seo-sample-answer">D. `12`</li>
+            <li class="seo-sample-answer">A. `total =* 3;`</li>
+            <li class="seo-sample-answer">B. `total += total * 3;`</li>
+            <li class="seo-sample-answer">C. `total **= 3;`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. `total *= 3;`</li>
         </ul>
-        <p class="seo-sample-explain">17 divided by 5 is 3 with 2 left over, and % returns the leftover.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/6">
-        <summary>A form value is still a string when this runs: `let s = &quot;5&quot;; s += 2; console.log(s);`. What is logged?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `5 2`</li>
-            <li class="seo-sample-answer">B. `NaN`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. `52`</li>
-            <li class="seo-sample-answer">D. `7`</li>
-        </ul>
-        <p class="seo-sample-explain">With a string on one side, + joins text, so 2 is appended to give 52.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/7">
-        <summary>A script subtracts from a string by mistake: `console.log(&quot;10&quot; - 4);`. What is logged?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `NaN (not a number)`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `6`</li>
-            <li class="seo-sample-answer">C. `10-4`</li>
-            <li class="seo-sample-answer">D. `104`</li>
-        </ul>
-        <p class="seo-sample-explain">The - operator only works on numbers, so the string 10 is converted first.</p>
+        <p class="seo-sample-explain">*= multiplies the variable by the right side and stores the result back.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/8">
         <summary>Trace the counter in `let i = 3; let r = ++i + i++; console.log(r, i);`. What is logged?</summary>
@@ -321,16 +299,38 @@
         </ul>
         <p class="seo-sample-explain">++i makes i 4 and gives 4; i++ then gives 4 and moves i to 5, so r is 8.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/11">
-        <summary>This line nests one assignment in another: `let a = 2; a += a *= 3; console.log(a);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/10">
+        <summary>Look at `let x = 5; x %= 3; x *= x + 1; console.log(x);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Logs `18`</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Logs `8`</li>
-            <li class="seo-sample-answer">C. Logs `12`</li>
-            <li class="seo-sample-answer">D. Logs `6`</li>
+            <li class="seo-sample-answer">A. `3` is logged</li>
+            <li class="seo-sample-answer">B. `5` is logged</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `6` is logged</li>
+            <li class="seo-sample-answer">D. `9` is logged</li>
         </ul>
-        <p class="seo-sample-explain">The left a is read as 2 first, then a *= 3 yields 6, so a becomes 2 + 6.</p>
+        <p class="seo-sample-explain">x %= 3 leaves 2, and x *= x + 1 computes 2 * (2 + 1).</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/9">
+        <summary>A clock calculation passes a negative value: `console.log(-7 % 3);`. What is logged?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. `-1` is logged</li>
+            <li class="seo-sample-answer">B. `-2` is logged</li>
+            <li class="seo-sample-answer">C. `2` is logged</li>
+            <li class="seo-sample-answer">D. `1` is logged</li>
+        </ul>
+        <p class="seo-sample-explain">JavaScript&#39;s % keeps the sign of the left operand, so -7 % 3 is -1.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/13">
+        <summary>A metrics function divides by zero in three ways: `console.log(5 / 0, -5 / 0, 0 / 0);`. What is logged?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. `Infinity -Infinity NaN`</li>
+            <li class="seo-sample-answer">B. It throws an error on the first division</li>
+            <li class="seo-sample-answer">C. `0 0 0`</li>
+            <li class="seo-sample-answer">D. `Infinity Infinity NaN`</li>
+        </ul>
+        <p class="seo-sample-explain">Dividing a nonzero number by 0 gives a signed Infinity, and 0 / 0 is NaN.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/12">
         <summary>A report label is built with `console.log(1 + 2 + &quot;3&quot; + 4 + 5);`. What is logged?</summary>
@@ -343,16 +343,16 @@
         </ul>
         <p class="seo-sample-explain">1 + 2 is 3, then each later + joins text: 33, 334, 3345.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/16">
-        <summary>Trace both decrements in `let p = 10; let q = p-- - --p; console.log(p, q);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/operators-methods-keywords/17">
+        <summary>A price tool runs `let total = 0.1 + 0.2; total *= 10; console.log(total);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `8 0`</li>
-            <li class="seo-sample-answer">B. `9 1`</li>
-            <li class="seo-sample-answer">C. `8 1`</li>
-            <li class="seo-sample-answer seo-sample-correct">D. `8 2`</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Output: `3.0000000000000004`</li>
+            <li class="seo-sample-answer">B. Output: `3.0`</li>
+            <li class="seo-sample-answer">C. Output: `2.9999999999999996`</li>
+            <li class="seo-sample-answer">D. Output: `3`</li>
         </ul>
-        <p class="seo-sample-explain">p-- gives 10 and leaves 9; --p makes it 8 and gives 8; q is 10 - 8.</p>
+        <p class="seo-sample-explain">0.1 + 0.2 is stored as 0.30000000000000004, and the error survives the multiply.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/its-javascript/">&larr; Back to <span translate="no">ITS JavaScript</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

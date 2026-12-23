@@ -156,7 +156,7 @@
       "description": "Microsoft Azure Administrator (AZ-104) validates skills for managing Azure subscriptions, identities and governance (Microsoft Entra ID, RBAC, Azure Policy, management groups), storage (storage accounts, Azure Files, Blob Storage, redundancy, lifecycle), compute (virtual machines, Container Instances, Container Apps, App Service, scale sets, ARM/Bicep), virtual networking (VNets, NSGs, Bastion, peering, private endpoints, load balancing, DNS), and monitoring with Azure Monitor and backup with Recovery Services and Site Recovery.",
       "url": "https://quizbuffet.com/microsoft-az-104/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "Microsoft Azure Administrator",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -271,31 +271,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An Azure administrator is asked to complete a production task for implement and manage Azure Policy. What should the administrator do?",
+          "text": "A new Azure environment calls for managing built-in Azure roles. Which option should be selected?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Assign licenses by editing CSV files instead of using group-based licensing"
+              "text": "Use the Virtual Machine Contributor role when the user must manage every resource type"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use Azure Policy to grant additional permissions beyond RBAC"
+              "text": "Use a resource lock as the only access-control mechanism"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Treat Azure Reservations as instant cancellable subscriptions with no commitment"
+              "text": "Use the Owner role when a user should manage resources but not grant access"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations",
+            "text": "Use Contributor for managing resources without granting access",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Azure Policy evaluates resources against defined governance rules."
+              "text": "Contributor can create and manage resources but does not grant permission to manage role assignments."
             }
           }
         },
@@ -303,95 +303,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A support ticket reports a configuration issue involving manage built-in Azure roles. Which action is most appropriate?",
+          "text": "A new Azure environment calls for configuring management groups. Which option should be selected?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Use a DNS zone to organize subscriptions and resource groups"
+              "text": "Move the subscription first and review inherited controls afterward"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Give Owner access because the exact task is unclear"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Use a custom role at subscription scope when a built-in role at resource group scope is sufficient"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "Select the most specific built-in role that matches the task instead of defaulting to broad roles",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Least privilege requires choosing only the permissions needed for the job."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A workload team needs help with configure storage tiers. Which Azure administrator action is correct?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Choose archive tier for files that users must open immediately every day"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Treat blob prefixes as Azure file share quotas"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Rely on a storage account name to encrypt data"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "Set the hot tier for frequently accessed blob data",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Hot tier is optimized for frequent access."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "During a compute review, the team identifies a requirement for create App Service plans. What should be configured?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Assign privileged roles permanently to all team members"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Use Bicep without a target scope when deploying at the management group level"
+              "text": "Assume subscription moves keep the old management group's policies"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Treat Azure RBAC role assignments as automatically inherited from on-premises Active Directory"
+              "text": "Move the subscription and delete its role assignments to start clean"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Place related apps in the same plan only when they can share capacity and scaling requirements",
+            "text": "Review inherited policies and roles before moving the subscription",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Apps in the same plan share compute resources."
+              "text": "Moving a subscription can change which governance controls apply."
             }
           }
         },
@@ -399,31 +335,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A production support ticket involves manage virtual machine disks. Which action is most appropriate?",
+          "text": "An Azure storage review flags creating and configuring storage accounts as a requirement. What should be done?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Use Connection Monitor as a substitute for Application Insights APM"
+              "text": "Skip the SNAT port allocation when scaling outbound connections to a single endpoint"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "Treat service endpoints and private endpoints as identical features"
+              "position": 1,
+              "text": "Use a ReadOnly lock to allow VM resizing"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use a DNS zone to organize subscriptions and resource groups"
+              "text": "Assume resource health proves application endpoint connectivity"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "Attach a managed data disk to the VM and initialize it inside the operating system before use",
+            "position": 2,
+            "text": "Configure minimum TLS version to meet organizational security requirements",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Azure attachment makes the disk available, and the guest OS must prepare it for data."
+              "text": "TLS settings help enforce secure client connections."
             }
           }
         },
@@ -431,31 +367,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "During a network review, the team identifies a requirement for use IP flow verify. What should be configured?",
+          "text": "An audit of deploying virtual machines to availability zones and availability sets finds the current process incomplete. What should be changed?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
+              "position": 0,
+              "text": "Treat ACR Tasks as a substitute for App Service deployment slots"
+            },
+            {
+              "@type": "Answer",
               "position": 1,
-              "text": "Use a billing budget as the connectivity test"
+              "text": "Use an availability set that spans multiple Azure regions for datacenter-level protection"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Delete the route table before collecting diagnostic evidence"
+              "text": "Place the Bicep file in a VM disk and expect Azure to deploy it automatically"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Use an availability set to distribute VMs across fault and update domains when availability zones are not used",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Availability sets reduce correlated failures and maintenance impact within a datacenter."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An audit of modifying Bicep files finds the current process incomplete. What should be changed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Add an explicit dependsOn entry for every resource in the file even when one resource already references another"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Reference the other resource by typing its full resource ID as a hardcoded string so the dependency is clear"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use storage soft delete to identify the next hop"
+              "text": "Split the two related resources into separate Bicep files and deploy them in alphabetical order"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Run IP flow verify before changing NSG rules when the blocked traffic path is unclear",
+            "text": "Use symbolic resource names and implicit dependencies when one Bicep resource references another",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Testing the specific flow helps avoid unnecessary or overly broad rule changes."
+              "text": "Bicep can infer deployment order from resource references."
             }
           }
         },
@@ -463,31 +431,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A workload owner asks the Azure administrator to improve configure log settings in Azure Monitor. Which option should be selected?",
+          "text": "An audit of evaluating effective NSG security rules finds the current configuration incomplete. What should be changed?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Assign the Owner role at the tenant root scope to every administrator"
+              "text": "Assume no default rules exist, so traffic not matched by a custom rule is allowed"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Delete the default NSG rules so only custom rules are evaluated"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Skip Network Insights and rely solely on per-NIC NSG flow logs"
+              "text": "Review default rules only and skip the custom rules with lower priority numbers"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Look for default NSG rules after reviewing custom rules",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Default rules can allow or deny traffic when no custom rule takes precedence."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "An operational task involves creating and configuring backup policies. What should the administrator do?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Keep retention at the default for every workload, whatever its recovery or compliance rules"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Set the shortest retention allowed to lower costs, even for data under long-term compliance rules"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Disable Microsoft Entra audit logs to reduce storage cost"
+              "text": "Base retention on how much free space the team thinks the vault has this month"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "Review ingestion volume and table usage when log costs increase unexpectedly",
+            "text": "Set retention according to business recovery and compliance requirements",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Log collection choices and retention affect Azure Monitor cost."
+              "text": "Retention determines how far back recovery points remain available."
             }
           }
         },
@@ -495,31 +495,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An audit finding shows that the current process for query and analyze logs with Log Analytics is incomplete. What should be changed?",
+          "text": "Querying and analyzing logs with Log Analytics is the focus of a change request. Which action is most appropriate?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Disable activity logs in production to reduce storage cost"
+              "text": "Close the alert as resolved as soon as it fires, without checking whether the triggering condition still exists in the logs"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Treat Azure File Sync as a substitute for Azure Backup"
+              "position": 2,
+              "text": "Rely on the alert email subject line alone to decide whether the triggering condition is still occurring"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Create a Log Analytics query and assume the resource is backed up"
+              "text": "Delete the alert rule that fired so the same condition cannot raise another notification during the investigation"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
-            "text": "Check the time range in the Log Analytics query window when expected records do not appear",
+            "position": 1,
+            "text": "Use Log Analytics to investigate alert context and confirm whether the triggering condition is ongoing",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "A wrong query time range can hide relevant log records."
+              "text": "Logs can explain why an alert fired and whether remediation worked."
             }
           }
         }
@@ -600,7 +600,7 @@
       "description": "Free AZ-104 Azure Administrator practice test online: 500 exam-style questions across all five areas with explanations. No signup.",
       "url": "https://quizbuffet.com/microsoft-az-104/",
       "datePublished": "2026-05-07",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/microsoft-az-104.png",
       "author": {
@@ -673,84 +673,84 @@
       
       <h2 id="sample-questions">AZ-104 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/57" data-key="0">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/37" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/manage-azure-identities-and-governance/">1.0 Manage Azure identities and governance</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> An Azure administrator is asked to complete a production task for implement and manage Azure Policy. What should the administrator do?</p>
+        <p class="seo-cq-text"><strong>1.</strong> A new Azure environment calls for managing built-in Azure roles. Which option should be selected?</p>
         
-        <ul class="seo-cq-choices"><li>A. Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations</li><li>B. Assign licenses by editing CSV files instead of using group-based licensing</li><li>C. Use Azure Policy to grant additional permissions beyond RBAC</li><li>D. Treat Azure Reservations as instant cancellable subscriptions with no commitment</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use Contributor for managing resources without granting access</li><li>B. Use the Virtual Machine Contributor role when the user must manage every resource type</li><li>C. Use a resource lock as the only access-control mechanism</li><li>D. Use the Owner role when a user should manage resources but not grant access</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Assign an Azure Policy definition or initiative at the appropriate scope to audit or enforce required configurations</strong></p>
-          <p>Azure Policy evaluates resources against defined governance rules.</p>
+          <p><strong>Answer: A. Use Contributor for managing resources without granting access</strong></p>
+          <p>Contributor can create and manage resources but does not grant permission to manage role assignments.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/40" data-key="3">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/manage-azure-identities-and-governance/103" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/manage-azure-identities-and-governance/">1.0 Manage Azure identities and governance</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A support ticket reports a configuration issue involving manage built-in Azure roles. Which action is most appropriate?</p>
+        <p class="seo-cq-text"><strong>2.</strong> A new Azure environment calls for configuring management groups. Which option should be selected?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use a DNS zone to organize subscriptions and resource groups</li><li>B. Give Owner access because the exact task is unclear</li><li>C. Use a custom role at subscription scope when a built-in role at resource group scope is sufficient</li><li>D. Select the most specific built-in role that matches the task instead of defaulting to broad roles</li></ul>
+        <ul class="seo-cq-choices"><li>A. Move the subscription first and review inherited controls afterward</li><li>B. Assume subscription moves keep the old management group&#39;s policies</li><li>C. Review inherited policies and roles before moving the subscription</li><li>D. Move the subscription and delete its role assignments to start clean</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Select the most specific built-in role that matches the task instead of defaulting to broad roles</strong></p>
-          <p>Least privilege requires choosing only the permissions needed for the job.</p>
+          <p><strong>Answer: C. Review inherited policies and roles before moving the subscription</strong></p>
+          <p>Moving a subscription can change which governance controls apply.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-storage/186" data-key="3">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-storage/145" data-key="2">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/implement-and-manage-storage/">2.0 Implement and manage storage</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> A workload team needs help with configure storage tiers. Which Azure administrator action is correct?</p>
+        <p class="seo-cq-text"><strong>3.</strong> An Azure storage review flags creating and configuring storage accounts as a requirement. What should be done?</p>
         
-        <ul class="seo-cq-choices"><li>A. Choose archive tier for files that users must open immediately every day</li><li>B. Treat blob prefixes as Azure file share quotas</li><li>C. Rely on a storage account name to encrypt data</li><li>D. Set the hot tier for frequently accessed blob data</li></ul>
+        <ul class="seo-cq-choices"><li>A. Skip the SNAT port allocation when scaling outbound connections to a single endpoint</li><li>B. Use a ReadOnly lock to allow VM resizing</li><li>C. Configure minimum TLS version to meet organizational security requirements</li><li>D. Assume resource health proves application endpoint connectivity</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Set the hot tier for frequently accessed blob data</strong></p>
-          <p>Hot tier is optimized for frequent access.</p>
+          <p><strong>Answer: C. Configure minimum TLS version to meet organizational security requirements</strong></p>
+          <p>TLS settings help enforce secure client connections.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/278" data-key="2">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/243" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/deploy-and-manage-azure-compute-resources/">3.0 Deploy and manage Azure compute resources</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> During a compute review, the team identifies a requirement for create App Service plans. What should be configured?</p>
+        <p class="seo-cq-text"><strong>4.</strong> An audit of deploying virtual machines to availability zones and availability sets finds the current process incomplete. What should be changed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Assign privileged roles permanently to all team members</li><li>B. Use Bicep without a target scope when deploying at the management group level</li><li>C. Place related apps in the same plan only when they can share capacity and scaling requirements</li><li>D. Treat Azure RBAC role assignments as automatically inherited from on-premises Active Directory</li></ul>
+        <ul class="seo-cq-choices"><li>A. Treat ACR Tasks as a substitute for App Service deployment slots</li><li>B. Use an availability set that spans multiple Azure regions for datacenter-level protection</li><li>C. Place the Bicep file in a VM disk and expect Azure to deploy it automatically</li><li>D. Use an availability set to distribute VMs across fault and update domains when availability zones are not used</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Place related apps in the same plan only when they can share capacity and scaling requirements</strong></p>
-          <p>Apps in the same plan share compute resources.</p>
+          <p><strong>Answer: D. Use an availability set to distribute VMs across fault and update domains when availability zones are not used</strong></p>
+          <p>Availability sets reduce correlated failures and maintenance impact within a datacenter.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/237" data-key="1">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/deploy-and-manage-azure-compute-resources/208" data-key="0">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/deploy-and-manage-azure-compute-resources/">3.0 Deploy and manage Azure compute resources</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> A production support ticket involves manage virtual machine disks. Which action is most appropriate?</p>
+        <p class="seo-cq-text"><strong>5.</strong> An audit of modifying Bicep files finds the current process incomplete. What should be changed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use Connection Monitor as a substitute for Application Insights APM</li><li>B. Attach a managed data disk to the VM and initialize it inside the operating system before use</li><li>C. Treat service endpoints and private endpoints as identical features</li><li>D. Use a DNS zone to organize subscriptions and resource groups</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use symbolic resource names and implicit dependencies when one Bicep resource references another</li><li>B. Add an explicit dependsOn entry for every resource in the file even when one resource already references another</li><li>C. Reference the other resource by typing its full resource ID as a hardcoded string so the dependency is clear</li><li>D. Split the two related resources into separate Bicep files and deploy them in alphabetical order</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Attach a managed data disk to the VM and initialize it inside the operating system before use</strong></p>
-          <p>Azure attachment makes the disk available, and the guest OS must prepare it for data.</p>
+          <p><strong>Answer: A. Use symbolic resource names and implicit dependencies when one Bicep resource references another</strong></p>
+          <p>Bicep can infer deployment order from resource references.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-virtual-networking/386" data-key="0">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/implement-and-manage-virtual-networking/345" data-key="3">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/implement-and-manage-virtual-networking/">4.0 Implement and manage virtual networking</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> During a network review, the team identifies a requirement for use IP flow verify. What should be configured?</p>
+        <p class="seo-cq-text"><strong>6.</strong> An audit of evaluating effective NSG security rules finds the current configuration incomplete. What should be changed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Run IP flow verify before changing NSG rules when the blocked traffic path is unclear</li><li>B. Use a billing budget as the connectivity test</li><li>C. Delete the route table before collecting diagnostic evidence</li><li>D. Use storage soft delete to identify the next hop</li></ul>
+        <ul class="seo-cq-choices"><li>A. Assume no default rules exist, so traffic not matched by a custom rule is allowed</li><li>B. Delete the default NSG rules so only custom rules are evaluated</li><li>C. Review default rules only and skip the custom rules with lower priority numbers</li><li>D. Look for default NSG rules after reviewing custom rules</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Run IP flow verify before changing NSG rules when the blocked traffic path is unclear</strong></p>
-          <p>Testing the specific flow helps avoid unnecessary or overly broad rule changes.</p>
+          <p><strong>Answer: D. Look for default NSG rules after reviewing custom rules</strong></p>
+          <p>Default rules can allow or deny traffic when no custom rule takes precedence.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/408" data-key="1">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/456" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/monitor-and-maintain-azure-resources/">5.0 Monitor and maintain Azure resources</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> A workload owner asks the Azure administrator to improve configure log settings in Azure Monitor. Which option should be selected?</p>
+        <p class="seo-cq-text"><strong>7.</strong> An operational task involves creating and configuring backup policies. What should the administrator do?</p>
         
-        <ul class="seo-cq-choices"><li>A. Assign the Owner role at the tenant root scope to every administrator</li><li>B. Review ingestion volume and table usage when log costs increase unexpectedly</li><li>C. Skip Network Insights and rely solely on per-NIC NSG flow logs</li><li>D. Disable Microsoft Entra audit logs to reduce storage cost</li></ul>
+        <ul class="seo-cq-choices"><li>A. Keep retention at the default for every workload, whatever its recovery or compliance rules</li><li>B. Set retention according to business recovery and compliance requirements</li><li>C. Set the shortest retention allowed to lower costs, even for data under long-term compliance rules</li><li>D. Base retention on how much free space the team thinks the vault has this month</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Review ingestion volume and table usage when log costs increase unexpectedly</strong></p>
-          <p>Log collection choices and retention affect Azure Monitor cost.</p>
+          <p><strong>Answer: B. Set retention according to business recovery and compliance requirements</strong></p>
+          <p>Retention determines how far back recovery points remain available.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/413" data-key="2">
+      <div class="seo-cq" data-qb-q="microsoft-az-104/monitor-and-maintain-azure-resources/416" data-key="1">
         <p class="seo-cq-dom"><a href="/microsoft-az-104/monitor-and-maintain-azure-resources/">5.0 Monitor and maintain Azure resources</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> An audit finding shows that the current process for query and analyze logs with Log Analytics is incomplete. What should be changed?</p>
+        <p class="seo-cq-text"><strong>8.</strong> Querying and analyzing logs with Log Analytics is the focus of a change request. Which action is most appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>A. Disable activity logs in production to reduce storage cost</li><li>B. Treat Azure File Sync as a substitute for Azure Backup</li><li>C. Check the time range in the Log Analytics query window when expected records do not appear</li><li>D. Create a Log Analytics query and assume the resource is backed up</li></ul>
+        <ul class="seo-cq-choices"><li>A. Close the alert as resolved as soon as it fires, without checking whether the triggering condition still exists in the logs</li><li>B. Use Log Analytics to investigate alert context and confirm whether the triggering condition is ongoing</li><li>C. Rely on the alert email subject line alone to decide whether the triggering condition is still occurring</li><li>D. Delete the alert rule that fired so the same condition cannot raise another notification during the investigation</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Check the time range in the Log Analytics query window when expected records do not appear</strong></p>
-          <p>A wrong query time range can hide relevant log records.</p>
+          <p><strong>Answer: B. Use Log Analytics to investigate alert context and confirm whether the triggering condition is ongoing</strong></p>
+          <p>Logs can explain why an alert fired and whether remediation worked.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -913,7 +913,7 @@
       <p>QuizBuffet's Microsoft Azure Administrator practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">AZ-104</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -1013,7 +1013,7 @@
       <p class="cert-acro-link"><a href="/microsoft-az-104/acronyms/">All 61 AZ-104 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-07">Published: May 7, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-07">Published: May 7, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

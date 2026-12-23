@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/isc2-cissp/communication-and-network-security/",
       "image": "https://quizbuffet.com/icons/og/isc2-cissp-communication-and-network-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Communication and Network Security"
@@ -210,7 +210,7 @@
           "name": "Network engineering at a regional bank is finalizing the segmentation design for a new core banking refresh. The engineering team asks for CISSP-level guidance on secure design principles in network architectures. Which approach is most appropriate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Segment the architecture by trust boundary, business function, and data sensitivity, then enforce traffic flows with routed controls and policy points."
+            "text": "Segment by trust boundary, business function, and data sensitivity, and enforce flows at policy points."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "Operations at a regional utility is segmenting OT and IT networks following an industry-wide ICS warning. The security architect must make a communication and network security decision involving secure design principles in network architectures. What is the best recommendation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Separate management planes from production data planes and restrict administrative access through controlled jump hosts or privileged access paths."
+            "text": "Separate management planes from data planes and reach admin interfaces only through controlled jump hosts."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A federal agency is reviewing its network architecture against zero-trust principles ahead of a TIC 3.0 review. A security assurance review must address secure design principles in network architectures. What should the security professional recommend?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use defense in depth with network, identity, endpoint, application, monitoring, and physical controls rather than relying on a single perimeter."
+            "text": "Use defense in depth across network, identity, endpoint, application, and monitoring controls."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A consumer fintech is hardening its API gateway and edge after a credential-stuffing wave. A network architecture review identifies a weakness in secure design principles in network architectures. Which action should be prioritized?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use secure network architecture reviews to evaluate topology, trust boundaries, routing, remote access, and monitoring before deployment."
+            "text": "Review topology, trust boundaries, routing, remote access, and monitoring before deployment."
           }
         }
       ]
@@ -273,10 +273,10 @@
         <summary>Network engineering at a regional bank is finalizing the segmentation design for a new core banking refresh. The engineering team asks for CISSP-level guidance on secure design principles in network architectures. Which approach is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Segment the architecture by trust boundary, business function, and data sensitivity, then enforce traffic flows with routed controls and policy points</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Segment by trust boundary, business function, and data sensitivity, and enforce flows at policy points</li>
             <li class="seo-sample-answer">B. Provision new partner VPN tunnels with no owner, no monitoring, and no review</li>
             <li class="seo-sample-answer">C. Skip monitoring on TLS-encrypted paths because the traffic is encrypted</li>
-            <li class="seo-sample-answer">D. Allow overlapping IP address ranges across acquired entities and patch routing later</li>
+            <li class="seo-sample-answer">D. Allow overlapping IP address ranges across acquired entities and patch routing later with NAT and static routes</li>
         </ul>
         <p class="seo-sample-explain">Network segmentation limits lateral movement and aligns network access with business and security requirements. This is the correct answer.</p>
       </details>
@@ -284,8 +284,8 @@
         <summary>Operations at a regional utility is segmenting OT and IT networks following an industry-wide ICS warning. The security architect must make a communication and network security decision involving secure design principles in network architectures. What is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Separate management planes from production data planes and restrict administrative access through controlled jump hosts or privileged access paths</li>
-            <li class="seo-sample-answer">B. Stand up site-to-site VPNs for partners without monitoring or ownership records</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Separate management planes from data planes and reach admin interfaces only through controlled jump hosts</li>
+            <li class="seo-sample-answer">B. Stand up site-to-site VPNs for partners without monitoring or ownership records to speed up partner onboarding</li>
             <li class="seo-sample-answer">C. Skip flow monitoring on encrypted paths because confidentiality is covered</li>
             <li class="seo-sample-answer">D. Tolerate overlapping subnets across acquired companies and reconcile later</li>
         </ul>
@@ -295,8 +295,8 @@
         <summary>A federal agency is reviewing its network architecture against zero-trust principles ahead of a TIC 3.0 review. A security assurance review must address secure design principles in network architectures. What should the security professional recommend?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Treat cloud-provider VPC networking as inherently secure with no customer review</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use defense in depth with network, identity, endpoint, application, monitoring, and physical controls rather than relying on a single perimeter</li>
+            <li class="seo-sample-answer">A. Treat cloud-provider VPC networking as inherently secure and skip any customer-side configuration review</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Use defense in depth across network, identity, endpoint, application, and monitoring controls</li>
             <li class="seo-sample-answer">C. Build a single flat network so every system can reach every other system</li>
             <li class="seo-sample-answer">D. Use a single perimeter firewall as the entire network security architecture</li>
         </ul>
@@ -306,8 +306,8 @@
         <summary>A consumer fintech is hardening its API gateway and edge after a credential-stuffing wave. A network architecture review identifies a weakness in secure design principles in network architectures. Which action should be prioritized?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Skip validating customer-side cloud network controls because the provider &#39;handles it&#39;</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use secure network architecture reviews to evaluate topology, trust boundaries, routing, remote access, and monitoring before deployment</li>
+            <li class="seo-sample-answer">A. Skip validating customer-side cloud network controls because the provider says it handles them</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Review topology, trust boundaries, routing, remote access, and monitoring before deployment</li>
             <li class="seo-sample-answer">C. Avoid segmentation to make a single flat network for all systems</li>
             <li class="seo-sample-answer">D. Treat the perimeter firewall as the only network security control</li>
         </ul>
@@ -318,9 +318,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Treat cloud network security as a provider-only responsibility</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use secure access service edge patterns when distributed users need consistent security inspection for cloud and internet access</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Use SASE so distributed users get consistent inspection for cloud and internet traffic</li>
             <li class="seo-sample-answer">C. Use a single flat L2 broadcast domain across the entire enterprise</li>
-            <li class="seo-sample-answer">D. Rely on a single edge firewall as the entirety of network security</li>
+            <li class="seo-sample-answer">D. Rely on a single edge firewall as the entirety of network security for users at every location</li>
         </ul>
         <p class="seo-sample-explain">SASE can combine network access and security policy enforcement for dispersed users and services. This is the correct answer.</p>
       </details>
@@ -330,8 +330,8 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Add a new partner VPN as a permanent fixture with no review schedule</li>
             <li class="seo-sample-answer">B. Disable east-west monitoring on encrypted flows because they&#39;re &#39;protected&#39;</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Design high availability with redundant paths, diverse providers, resilient routing, and tested failover for critical communications</li>
-            <li class="seo-sample-answer">D. Use conflicting RFC1918 ranges between acquired networks and fix routing later</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Build high availability with redundant paths, diverse providers, and tested failover for critical links</li>
+            <li class="seo-sample-answer">D. Use conflicting RFC1918 ranges between acquired networks and fix routing later with ad hoc NAT rules at each site</li>
         </ul>
         <p class="seo-sample-explain">Network availability depends on eliminating avoidable single points of failure and proving failover behavior. This is the correct answer.</p>
       </details>
@@ -340,8 +340,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Provision permanent partner VPNs with no owner or review process</li>
-            <li class="seo-sample-answer">B. Disable network monitoring on encrypted segments because the traffic is encrypted</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Design cloud and hybrid connectivity by clarifying shared responsibility, routing, encryption, logging, and provider dependency risks</li>
+            <li class="seo-sample-answer">B. Disable network monitoring on encrypted segments because the traffic payloads cannot be read anyway</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Design hybrid connectivity with clear shared responsibility, routing, encryption, and logging</li>
             <li class="seo-sample-answer">D. Use the same address ranges in two merged networks and fix it later</li>
         </ul>
         <p class="seo-sample-explain">Hybrid and cloud networking require explicit control ownership and visibility across environments. This is the correct answer.</p>
@@ -350,10 +350,10 @@
         <summary>A SaaS provider is integrating multi-region network controls for a new global tenant onboarding rollout. Executives need a risk-based explanation for secure design principles in network architectures. Which response best aligns with secure network practice?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Assume the cloud provider&#39;s network is secure with no validation of customer scope</li>
+            <li class="seo-sample-answer">A. Assume the cloud provider&#39;s network is secure and skip validating the controls in the customer&#39;s scope</li>
             <li class="seo-sample-answer">B. Use one flat /16 so every device can reach every other device directly</li>
             <li class="seo-sample-answer">C. Rely on one internet firewall as the complete network security strategy</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Apply zero trust principles by continuously verifying identity, device posture, context, and authorization for network access</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Apply zero trust by continuously verifying identity, device posture, and context for each access</li>
         </ul>
         <p class="seo-sample-explain">Zero trust reduces implicit trust based on location and supports secure access across distributed environments. This is the correct answer.</p>
       </details>
@@ -388,7 +388,7 @@
       </ul>
       <p><a href="/isc2-cissp/">&larr; Back to <span translate="no">CISSP</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

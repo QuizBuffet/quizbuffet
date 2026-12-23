@@ -156,7 +156,7 @@
       "description": "AWS Certified Cloud Practitioner (CLF-C02) validates foundational understanding of the AWS Cloud, value proposition and design principles, the shared responsibility model, security and compliance, core services across compute, storage, database, networking, AI/ML and analytics, plus pricing, billing, and support. Designed for individuals with up to 6 months of AWS exposure, it does not expect coding, architecture design, or troubleshooting skills.",
       "url": "https://quizbuffet.com/aws-cloud-practitioner/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified Cloud Practitioner",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -259,63 +259,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS Snowball migration strategy.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "The sustainability pillar focuses on minimizing environmental impact through efficient resource use and sustainable design choices."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Fixed costs require paying for capacity in advance, while variable costs allow paying based on actual resource use."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "On-premises environment costs can include hardware, facilities, power, cooling, maintenance, physical security, and staffing."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "AWS Snowball is a physical data transfer option used to move large amounts of data into or out of AWS when network transfer is impractical or too slow.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "AWS Snowball is a physical data transfer option used to move large amounts of data into or out of AWS when network transfer is impractical or too slow. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Which description best matches Operational excellence pillar in AWS Cloud Practitioner Domain 1.0 Cloud Concepts?",
+          "text": "Which practice fits the performance efficiency pillar?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "High availability means designing systems to remain accessible and operational even when individual components fail."
+              "text": "Keep using the same instance type for years without review"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Elasticity means resources can scale out or in based on demand so capacity better matches actual use."
+              "text": "Pick resources based on what the team used years ago"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Agility means teams can experiment, launch, change, and retire resources quickly without long infrastructure lead times."
+              "text": "Deploy only in one Region to keep latency low everywhere"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "The operational excellence pillar focuses on running and monitoring systems, improving processes, and making operational changes safely.",
+            "text": "Use serverless and managed services where they fit",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "The operational excellence pillar focuses on running and monitoring systems, improving processes, and making operational changes safely. This is the correct answer."
+              "text": "Using serverless and managed services is a performance efficiency principle, since it removes the need to run servers for those tasks."
             }
           }
         },
@@ -323,31 +291,127 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is Managed policies best understood in an AWS security and compliance context?",
+          "text": "A company migrates from an on-premises Oracle database to Amazon Aurora PostgreSQL. What else is usually needed besides copying the data?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "The AWS shared responsibility model defines which security responsibilities belong to AWS and which belong to the customer."
+              "position": 1,
+              "text": "Nothing, because Oracle and PostgreSQL use identical schemas and SQL"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "AWS responsibilities include security of the cloud, such as protecting the infrastructure that runs AWS services."
+              "position": 2,
+              "text": "Buying a Dedicated Host for the Aurora cluster"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Customer responsibilities include security in the cloud, such as managing data, identities, access, and customer-controlled configurations."
+              "text": "Shipping the Oracle servers to an AWS Region"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Converting the schema and code objects for the new engine",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "A heterogeneous migration needs schema conversion, for example with DMS Schema Conversion or the AWS Schema Conversion Tool, as well as data migration."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A company downloads AWS's PCI DSS report from AWS Artifact. What does the report show?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "That the company's own application is PCI DSS compliant"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "That the company no longer needs its own PCI audit for the workload"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A list of card numbers stored in the account"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "How AWS meets the standard for its own part",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "AWS compliance reports cover AWS's controls; the customer must still meet the standard for its own workloads."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is an IAM role?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A user with a permanent password and keys"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "A group of users with the same job"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A list of AWS Regions that an account is allowed to use"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "An identity assumed to get temporary credentials",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Roles have no long-term credentials; trusted entities assume them to get temporary credentials."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is Amazon Elastic Kubernetes Service (Amazon EKS)?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "AWS's own non-Kubernetes container orchestrator"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "A NoSQL key-value database"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "A DNS and domain registration service"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources.",
+            "text": "A managed service for running Kubernetes on AWS",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources. This is the correct answer."
+              "text": "EKS runs the Kubernetes control plane for you so you can run Kubernetes workloads on AWS."
             }
           }
         },
@@ -355,63 +419,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS Config.",
+          "text": "Which kinds of migrations can AWS DMS handle?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "IAM roles provide temporary permissions that can be assumed by users, services, or accounts."
-            },
-            {
-              "@type": "Answer",
               "position": 1,
-              "text": "IAM policies are JSON permission documents that define allowed or denied actions on AWS resources."
+              "text": "Same-engine migrations only, such as MySQL to MySQL"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "AWS Config records and evaluates AWS resource configurations and changes over time.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "AWS Config records and evaluates AWS resource configurations and changes over time. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "How is Security groups best understood in an AWS cloud technology and services context?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Amazon EC2 provides resizable virtual servers in the AWS Cloud."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "EC2 instance types provide different combinations of CPU, memory, storage, and networking for different workload needs."
+              "text": "File system migrations from NFS shares"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Amazon ECS is a managed container orchestration service for running containers on AWS."
+              "text": "Physical server moves into AWS data centers"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
-            "text": "Security groups act as stateful virtual firewalls for AWS resources such as EC2 instances.",
+            "position": 0,
+            "text": "Same-engine and cross-engine database migrations",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Security groups act as stateful virtual firewalls for AWS resources such as EC2 instances. This is the correct answer."
+              "text": "DMS supports same-engine and different-engine migrations, with schema conversion tools for the latter."
             }
           }
         },
@@ -419,31 +451,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is Amazon ElastiCache best understood in an AWS cloud technology and services context?",
+          "text": "A large enterprise wants a designated technical account manager (TAM) who knows its environment and provides proactive guidance. Which plan includes a designated TAM?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Load balancers distribute incoming traffic across multiple targets to improve availability and scalability."
+              "position": 1,
+              "text": "Developer Support for builders testing workloads"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Amazon VPC lets customers define isolated virtual networks in AWS."
+              "position": 2,
+              "text": "Business Support for production workloads"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Subnets divide a VPC into smaller network ranges within an Availability Zone."
+              "text": "Basic Support included with every account"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
-            "text": "Amazon ElastiCache provides managed in-memory caching using engines such as Redis OSS or Memcached.",
+            "position": 0,
+            "text": "Enterprise Support, the top plan",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Amazon ElastiCache provides managed in-memory caching using engines such as Redis OSS or Memcached. This is the correct answer."
+              "text": "Enterprise Support includes a designated TAM; Enterprise On-Ramp gives access to a pool of TAMs instead."
             }
           }
         },
@@ -451,63 +483,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS Cost Explorer.",
+          "text": "A company bought Reserved Instances in one account, but some of the reserved capacity sits unused while another account in the same organization runs matching instances On-Demand. What happens with consolidated billing?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Spot Instances use spare EC2 capacity and can provide large discounts, but they can be interrupted when AWS needs the capacity back."
-            },
-            {
-              "@type": "Answer",
               "position": 1,
-              "text": "Savings Plans provide discounted pricing in exchange for a commitment to a consistent amount of compute usage over a term."
+              "text": "The discount stays locked to the account that purchased the reservation"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Dedicated Hosts provide a physical server dedicated for customer use and can help meet compliance or licensing requirements."
+              "text": "The unused reservation is refunded to the purchasing account"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The other account must buy its own reservation to get any discount"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
-            "text": "AWS Cost Explorer helps visualize, analyze, and forecast AWS costs and usage over time.",
+            "position": 0,
+            "text": "The discount can apply to matching usage in other accounts by default",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "AWS Cost Explorer helps visualize, analyze, and forecast AWS costs and usage over time. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies AWS Trusted Advisor.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "AWS Support plans provide different levels of technical support, response times, guidance, and access to AWS experts."
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "On-Demand Instances let customers pay for compute capacity by the second or hour with no long-term commitment."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Reserved Instances provide a discounted price in exchange for a commitment to use a specific instance configuration or family for a term."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "AWS Trusted Advisor provides recommendations across areas such as cost optimization, performance, security, fault tolerance, and service limits.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "AWS Trusted Advisor provides recommendations across areas such as cost optimization, performance, security, fault tolerance, and service limits. This is the correct answer."
+              "text": "By default, Reserved Instance and Savings Plans discounts are shared across accounts in a consolidated billing family; sharing can be turned off per account."
             }
           }
         }
@@ -580,7 +580,7 @@
       "description": "Free AWS Cloud Practitioner practice test online: 400 exam-style questions across 4 domains with instant feedback and explanations. No signup. Covers",
       "url": "https://quizbuffet.com/aws-cloud-practitioner/",
       "datePublished": "2026-05-04",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-cloud-practitioner.png",
       "author": {
@@ -653,84 +653,84 @@
       
       <h2 id="sample-questions">CLF-C02 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-concepts/77" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-concepts/46" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/cloud-concepts/">1.0 Cloud Concepts</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> Select the description that best identifies AWS Snowball migration strategy.</p>
+        <p class="seo-cq-text"><strong>1.</strong> Which practice fits the performance efficiency pillar?</p>
         
-        <ul class="seo-cq-choices"><li>A. The sustainability pillar focuses on minimizing environmental impact through efficient resource use and sustainable design choices.</li><li>B. Fixed costs require paying for capacity in advance, while variable costs allow paying based on actual resource use.</li><li>C. On-premises environment costs can include hardware, facilities, power, cooling, maintenance, physical security, and staffing.</li><li>D. AWS Snowball is a physical data transfer option used to move large amounts of data into or out of AWS when network transfer is impractical or too slow.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use serverless and managed services where they fit</li><li>B. Keep using the same instance type for years without review</li><li>C. Pick resources based on what the team used years ago</li><li>D. Deploy only in one Region to keep latency low everywhere</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS Snowball is a physical data transfer option used to move large amounts of data into or out of AWS when network transfer is impractical or too slow.</strong></p>
-          <p>AWS Snowball is a physical data transfer option used to move large amounts of data into or out of AWS when network transfer is impractical or too slow. This is the correct answer.</p>
+          <p><strong>Answer: A. Use serverless and managed services where they fit</strong></p>
+          <p>Using serverless and managed services is a performance efficiency principle, since it removes the need to run servers for those tasks.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-concepts/33" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-concepts/75" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/cloud-concepts/">1.0 Cloud Concepts</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> Which description best matches Operational excellence pillar in AWS Cloud Practitioner Domain 1.0 Cloud Concepts?</p>
+        <p class="seo-cq-text"><strong>2.</strong> A company migrates from an on-premises Oracle database to Amazon Aurora PostgreSQL. What else is usually needed besides copying the data?</p>
         
-        <ul class="seo-cq-choices"><li>A. The operational excellence pillar focuses on running and monitoring systems, improving processes, and making operational changes safely.</li><li>B. High availability means designing systems to remain accessible and operational even when individual components fail.</li><li>C. Elasticity means resources can scale out or in based on demand so capacity better matches actual use.</li><li>D. Agility means teams can experiment, launch, change, and retire resources quickly without long infrastructure lead times.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Converting the schema and code objects for the new engine</li><li>B. Nothing, because Oracle and PostgreSQL use identical schemas and SQL</li><li>C. Buying a Dedicated Host for the Aurora cluster</li><li>D. Shipping the Oracle servers to an AWS Region</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. The operational excellence pillar focuses on running and monitoring systems, improving processes, and making operational changes safely.</strong></p>
-          <p>The operational excellence pillar focuses on running and monitoring systems, improving processes, and making operational changes safely. This is the correct answer.</p>
+          <p><strong>Answer: A. Converting the schema and code objects for the new engine</strong></p>
+          <p>A heterogeneous migration needs schema conversion, for example with DMS Schema Conversion or the AWS Schema Conversion Tool, as well as data migration.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/security-and-compliance/185" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/security-and-compliance/120" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/security-and-compliance/">2.0 Security and Compliance</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> How is Managed policies best understood in an AWS security and compliance context?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A company downloads AWS&#39;s PCI DSS report from AWS Artifact. What does the report show?</p>
         
-        <ul class="seo-cq-choices"><li>A. The AWS shared responsibility model defines which security responsibilities belong to AWS and which belong to the customer.</li><li>B. AWS responsibilities include security of the cloud, such as protecting the infrastructure that runs AWS services.</li><li>C. Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources.</li><li>D. Customer responsibilities include security in the cloud, such as managing data, identities, access, and customer-controlled configurations.</li></ul>
+        <ul class="seo-cq-choices"><li>A. How AWS meets the standard for its own part</li><li>B. That the company&#39;s own application is PCI DSS compliant</li><li>C. That the company no longer needs its own PCI audit for the workload</li><li>D. A list of card numbers stored in the account</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources.</strong></p>
-          <p>Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources. This is the correct answer.</p>
+          <p><strong>Answer: A. How AWS meets the standard for its own part</strong></p>
+          <p>AWS compliance reports cover AWS&#39;s controls; the customer must still meet the standard for its own workloads.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/security-and-compliance/141" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/security-and-compliance/177" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/security-and-compliance/">2.0 Security and Compliance</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> Select the description that best identifies AWS Config.</p>
+        <p class="seo-cq-text"><strong>4.</strong> What is an IAM role?</p>
         
-        <ul class="seo-cq-choices"><li>A. IAM roles provide temporary permissions that can be assumed by users, services, or accounts.</li><li>B. IAM policies are JSON permission documents that define allowed or denied actions on AWS resources.</li><li>C. Managed policies are reusable IAM policies managed by AWS or by the customer and attached to identities or resources.</li><li>D. AWS Config records and evaluates AWS resource configurations and changes over time.</li></ul>
+        <ul class="seo-cq-choices"><li>A. An identity assumed to get temporary credentials</li><li>B. A user with a permanent password and keys</li><li>C. A group of users with the same job</li><li>D. A list of AWS Regions that an account is allowed to use</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS Config records and evaluates AWS resource configurations and changes over time.</strong></p>
-          <p>AWS Config records and evaluates AWS resource configurations and changes over time. This is the correct answer.</p>
+          <p><strong>Answer: A. An identity assumed to get temporary credentials</strong></p>
+          <p>Roles have no long-term credentials; trusted entities assume them to get temporary credentials.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-technology-and-services/321" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-technology-and-services/273" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/cloud-technology-and-services/">3.0 Cloud Technology and Services</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> How is Security groups best understood in an AWS cloud technology and services context?</p>
+        <p class="seo-cq-text"><strong>5.</strong> What is Amazon Elastic Kubernetes Service (Amazon EKS)?</p>
         
-        <ul class="seo-cq-choices"><li>A. Amazon EC2 provides resizable virtual servers in the AWS Cloud.</li><li>B. EC2 instance types provide different combinations of CPU, memory, storage, and networking for different workload needs.</li><li>C. Security groups act as stateful virtual firewalls for AWS resources such as EC2 instances.</li><li>D. Amazon ECS is a managed container orchestration service for running containers on AWS.</li></ul>
+        <ul class="seo-cq-choices"><li>A. AWS&#39;s own non-Kubernetes container orchestrator</li><li>B. A NoSQL key-value database</li><li>C. A managed service for running Kubernetes on AWS</li><li>D. A DNS and domain registration service</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Security groups act as stateful virtual firewalls for AWS resources such as EC2 instances.</strong></p>
-          <p>Security groups act as stateful virtual firewalls for AWS resources such as EC2 instances. This is the correct answer.</p>
+          <p><strong>Answer: C. A managed service for running Kubernetes on AWS</strong></p>
+          <p>EKS runs the Kubernetes control plane for you so you can run Kubernetes workloads on AWS.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-technology-and-services/305" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/cloud-technology-and-services/310" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/cloud-technology-and-services/">3.0 Cloud Technology and Services</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> How is Amazon ElastiCache best understood in an AWS cloud technology and services context?</p>
+        <p class="seo-cq-text"><strong>6.</strong> Which kinds of migrations can AWS DMS handle?</p>
         
-        <ul class="seo-cq-choices"><li>A. Load balancers distribute incoming traffic across multiple targets to improve availability and scalability.</li><li>B. Amazon VPC lets customers define isolated virtual networks in AWS.</li><li>C. Amazon ElastiCache provides managed in-memory caching using engines such as Redis OSS or Memcached.</li><li>D. Subnets divide a VPC into smaller network ranges within an Availability Zone.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Same-engine and cross-engine database migrations</li><li>B. Same-engine migrations only, such as MySQL to MySQL</li><li>C. File system migrations from NFS shares</li><li>D. Physical server moves into AWS data centers</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Amazon ElastiCache provides managed in-memory caching using engines such as Redis OSS or Memcached.</strong></p>
-          <p>Amazon ElastiCache provides managed in-memory caching using engines such as Redis OSS or Memcached. This is the correct answer.</p>
+          <p><strong>Answer: A. Same-engine and cross-engine database migrations</strong></p>
+          <p>DMS supports same-engine and different-engine migrations, with schema conversion tools for the latter.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/billing-pricing-and-support/381" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/billing-pricing-and-support/395" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/billing-pricing-and-support/">4.0 Billing, Pricing, and Support</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> Select the description that best identifies AWS Cost Explorer.</p>
+        <p class="seo-cq-text"><strong>7.</strong> A large enterprise wants a designated technical account manager (TAM) who knows its environment and provides proactive guidance. Which plan includes a designated TAM?</p>
         
-        <ul class="seo-cq-choices"><li>A. Spot Instances use spare EC2 capacity and can provide large discounts, but they can be interrupted when AWS needs the capacity back.</li><li>B. Savings Plans provide discounted pricing in exchange for a commitment to a consistent amount of compute usage over a term.</li><li>C. Dedicated Hosts provide a physical server dedicated for customer use and can help meet compliance or licensing requirements.</li><li>D. AWS Cost Explorer helps visualize, analyze, and forecast AWS costs and usage over time.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Enterprise Support, the top plan</li><li>B. Developer Support for builders testing workloads</li><li>C. Business Support for production workloads</li><li>D. Basic Support included with every account</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS Cost Explorer helps visualize, analyze, and forecast AWS costs and usage over time.</strong></p>
-          <p>AWS Cost Explorer helps visualize, analyze, and forecast AWS costs and usage over time. This is the correct answer.</p>
+          <p><strong>Answer: A. Enterprise Support, the top plan</strong></p>
+          <p>Enterprise Support includes a designated TAM; Enterprise On-Ramp gives access to a pool of TAMs instead.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/billing-pricing-and-support/397" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-cloud-practitioner/billing-pricing-and-support/392" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-cloud-practitioner/billing-pricing-and-support/">4.0 Billing, Pricing, and Support</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> Select the description that best identifies AWS Trusted Advisor.</p>
+        <p class="seo-cq-text"><strong>8.</strong> A company bought Reserved Instances in one account, but some of the reserved capacity sits unused while another account in the same organization runs matching instances On-Demand. What happens with consolidated billing?</p>
         
-        <ul class="seo-cq-choices"><li>A. AWS Support plans provide different levels of technical support, response times, guidance, and access to AWS experts.</li><li>B. On-Demand Instances let customers pay for compute capacity by the second or hour with no long-term commitment.</li><li>C. Reserved Instances provide a discounted price in exchange for a commitment to use a specific instance configuration or family for a term.</li><li>D. AWS Trusted Advisor provides recommendations across areas such as cost optimization, performance, security, fault tolerance, and service limits.</li></ul>
+        <ul class="seo-cq-choices"><li>A. The discount can apply to matching usage in other accounts by default</li><li>B. The discount stays locked to the account that purchased the reservation</li><li>C. The unused reservation is refunded to the purchasing account</li><li>D. The other account must buy its own reservation to get any discount</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. AWS Trusted Advisor provides recommendations across areas such as cost optimization, performance, security, fault tolerance, and service limits.</strong></p>
-          <p>AWS Trusted Advisor provides recommendations across areas such as cost optimization, performance, security, fault tolerance, and service limits. This is the correct answer.</p>
+          <p><strong>Answer: A. The discount can apply to matching usage in other accounts by default</strong></p>
+          <p>By default, Reserved Instance and Savings Plans discounts are shared across accounts in a consolidated billing family; sharing can be turned off per account.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -900,7 +900,7 @@
       <p>QuizBuffet's AWS Certified Cloud Practitioner practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CLF-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -996,7 +996,7 @@
       <p class="cert-acro-link"><a href="/aws-cloud-practitioner/acronyms/">All 53 CLF-C02 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-04">Published: May 4, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-05-04">Published: May 4, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/cisco-ccna/network-access/",
       "image": "https://quizbuffet.com/icons/og/cisco-ccna-network-access.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Access"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches VLANs in CCNA Objective 2.0 Network Access?",
+          "name": "What does a VLAN do on a switched network?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VLANs logically segment a Layer 2 network into separate broadcast domains on switches.. VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This is the correct answer."
+            "text": "Splits one physical switch network into separate logical broadcast domains."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines Normal range VLANs?",
+          "name": "What is the normal range of VLAN IDs on Cisco switches?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.. Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches. This is the correct answer."
+            "text": "VLANs 1 through 1005."
           }
         },
         {
           "@type": "Question",
-          "name": "A switch configuration must support the correct VLAN behavior for VLANs. Which answer best describes it?",
+          "name": "Two PCs on the same switch are in VLAN 10 and VLAN 20. What is needed for them to talk to each other?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VLANs is the best match when the network access scenario requires this behavior: VLANs logically segment a Layer 2 network into separate broadcast domains on switches.. VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This matches the…"
+            "text": "A Layer 3 device that routes between the two VLANs."
           }
         },
         {
           "@type": "Question",
-          "name": "A switch configuration must support the correct VLAN behavior for Normal range VLANs. Which answer best describes it?",
+          "name": "Which VLAN IDs in the normal range are reserved for legacy Token Ring and FDDI and cannot be deleted?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Normal range VLANs is the best match when the network access scenario requires this behavior: Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.. Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco…"
+            "text": "1002 through 1005."
           }
         }
       ]
@@ -268,92 +268,92 @@
       <p>This domain is part of the <a href="/cisco-ccna/">Cisco CCNA practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/161">
-        <summary>Which description best matches VLANs in CCNA Objective 2.0 Network Access?</summary>
+        <summary>What does a VLAN do on a switched network?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. VLANs logically segment a Layer 2 network into separate broadcast domains on switches.</li>
-            <li class="seo-sample-answer">B. Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.</li>
-            <li class="seo-sample-answer">C. Access ports carry traffic for a single VLAN and connect end devices such as PCs, printers, or phones.</li>
-            <li class="seo-sample-answer">D. A data VLAN carries ordinary user data traffic from connected endpoints.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Splits one physical switch network into separate logical broadcast domains</li>
+            <li class="seo-sample-answer">B. Joins several routers into one logical routing table for the campus</li>
+            <li class="seo-sample-answer">C. Encrypts frames between hosts that sit on the same access switch</li>
+            <li class="seo-sample-answer">D. Gives every switch port its own separate collision domain and its own routing table</li>
         </ul>
-        <p class="seo-sample-explain">VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This is the correct answer.</p>
+        <p class="seo-sample-explain">Each VLAN is its own broadcast domain, even on shared switches.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/165">
-        <summary>Which option correctly defines Normal range VLANs?</summary>
+        <summary>What is the normal range of VLAN IDs on Cisco switches?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. 802.1Q tags Ethernet frames with VLAN information so multiple VLANs can traverse one trunk link.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.</li>
-            <li class="seo-sample-answer">C. The native VLAN is the VLAN whose traffic is sent untagged across an 802.1Q trunk.</li>
-            <li class="seo-sample-answer">D. Cisco Discovery Protocol is a Cisco proprietary Layer 2 discovery protocol that advertises device information to directly connected Cisco neighbors.</li>
+            <li class="seo-sample-answer">A. VLANs 1006 through 4094</li>
+            <li class="seo-sample-answer seo-sample-correct">B. VLANs 1 through 1005</li>
+            <li class="seo-sample-answer">C. VLANs 0 through 4095, all usable for hosts</li>
+            <li class="seo-sample-answer">D. VLANs 1 through 255, one for each octet value</li>
         </ul>
-        <p class="seo-sample-explain">Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches. This is the correct answer.</p>
+        <p class="seo-sample-explain">IDs 1 to 1005 are the normal range.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/162">
-        <summary>A switch configuration must support the correct VLAN behavior for VLANs. Which answer best describes it?</summary>
+        <summary>Two PCs on the same switch are in VLAN 10 and VLAN 20. What is needed for them to talk to each other?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. EtherChannel is the best match when the network access scenario requires this behavior: EtherChannel bundles multiple physical links into one logical link to increase bandwidth and provide redundancy.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. VLANs is the best match when the network access scenario requires this behavior: VLANs logically segment a Layer 2 network into separate broadcast domains on switches.</li>
-            <li class="seo-sample-answer">C. Layer 2 EtherChannel is the best match when the network access scenario requires this behavior: Layer 2 EtherChannel bundles switchports into one logical Layer 2 port-channel.</li>
-            <li class="seo-sample-answer">D. Layer 3 EtherChannel is the best match when the network access scenario requires this behavior: Layer 3 EtherChannel bundles routed ports into one logical Layer 3 port-channel.</li>
+            <li class="seo-sample-answer">A. A crossover cable added between their two switch access ports</li>
+            <li class="seo-sample-answer">B. Nothing extra, because hosts on one switch can reach each other</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A Layer 3 device that routes between the two VLANs</li>
+            <li class="seo-sample-answer">D. CDP turned on, so the switch learns which hosts need to talk</li>
         </ul>
-        <p class="seo-sample-explain">VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This matches the switching, wireless, or management-access scenario without confusing it with a nearby Network Access concept. This is the correct answer.</p>
+        <p class="seo-sample-explain">Different VLANs are different subnets, so traffic must be routed.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/166">
-        <summary>A switch configuration must support the correct VLAN behavior for Normal range VLANs. Which answer best describes it?</summary>
+        <summary>Which VLAN IDs in the normal range are reserved for legacy Token Ring and FDDI and cannot be deleted?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Designated port is the best match when the network access scenario requires this behavior: A designated port is the forwarding port selected for a network segment in STP.</li>
-            <li class="seo-sample-answer">B. Alternate port is the best match when the network access scenario requires this behavior: An alternate port provides a backup path toward the root bridge and is normally blocking or discarding.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Normal range VLANs is the best match when the network access scenario requires this behavior: Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.</li>
-            <li class="seo-sample-answer">D. PortFast is the best match when the network access scenario requires this behavior: PortFast allows an access port connected to an endpoint to move quickly to forwarding, bypassing normal listening and learning delays.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. 1002 through 1005</li>
+            <li class="seo-sample-answer">B. 1 through 4, the first VLANs created on a switch</li>
+            <li class="seo-sample-answer">C. 1000 through 1001, at the top of the user range</li>
+            <li class="seo-sample-answer">D. 4090 through 4094, at the end of the extended range</li>
         </ul>
-        <p class="seo-sample-explain">Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches. This matches the switching, wireless, or management-access scenario without confusing it with a nearby Network Access concept. This is the correct answer.</p>
+        <p class="seo-sample-explain">VLANs 1002 to 1005 are reserved for those legacy media.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/170">
-        <summary>A switch configuration must support the correct VLAN behavior for Access ports. Which answer best describes it?</summary>
+        <summary>Which commands place interface Gi0/5 into VLAN 20 as an access port?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Cisco wireless architecture is the best match when the network access scenario requires this behavior: Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity.</li>
-            <li class="seo-sample-answer">B. Autonomous AP is the best match when the network access scenario requires this behavior: An autonomous AP is independently configured and managed without relying on a wireless LAN controller for control.</li>
-            <li class="seo-sample-answer">C. Lightweight AP is the best match when the network access scenario requires this behavior: A lightweight AP relies on a wireless LAN controller for centralized control, configuration, and management.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Access ports is the best match when the network access scenario requires this behavior: Access ports carry traffic for a single VLAN and connect end devices such as PCs, printers, or phones.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. switchport mode access and switchport access vlan 20</li>
+            <li class="seo-sample-answer">B. switchport mode trunk and switchport trunk allowed vlan 20</li>
+            <li class="seo-sample-answer">C. vlan 20 and then name access, entered in global mode</li>
+            <li class="seo-sample-answer">D. ip address 20.0.0.1 255.0.0.0 on the interface</li>
         </ul>
-        <p class="seo-sample-explain">Access ports carry traffic for a single VLAN and connect end devices such as PCs, printers, or phones. This matches the switching, wireless, or management-access scenario without confusing it with a nearby Network Access concept. This is the correct answer.</p>
+        <p class="seo-sample-explain">These set the port to access mode and assign VLAN 20.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/163">
-        <summary>A PC is connected to a switchport, but traffic is reaching the wrong broadcast domain. Which scenario best matches VLANs?</summary>
+        <summary>A broadcast storm in the engineering VLAN slows the network. How does a VLAN design limit the damage?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to Loop guard when the switch, WLAN, or management evidence depends on this distinction: Loop guard helps prevent loops caused by a unidirectional link or missing BPDUs on a non-designated port.</li>
-            <li class="seo-sample-answer">B. A scenario points to BPDU filter when the switch, WLAN, or management evidence depends on this distinction: BPDU filter suppresses sending or receiving BPDUs on a port, depending on configuration scope.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A scenario points to VLANs when the switch, WLAN, or management evidence depends on this distinction: VLANs logically segment a Layer 2 network into separate broadcast domains on switches.</li>
-            <li class="seo-sample-answer">D. A scenario points to BPDU guard when the switch, WLAN, or management evidence depends on this distinction: BPDU guard err-disables a PortFast-enabled port if it receives a BPDU.</li>
+            <li class="seo-sample-answer">A. The switch shuts down the VLAN on its own as soon as broadcasts start to flood every port</li>
+            <li class="seo-sample-answer">B. VLANs turn broadcasts into unicasts sent only to the default gateway</li>
+            <li class="seo-sample-answer">C. Each VLAN gets twice the bandwidth while a storm is happening</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The broadcasts stay inside the engineering VLAN instead of reaching every port</li>
         </ul>
-        <p class="seo-sample-explain">VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This distinction matters because the wrong concept would lead to the wrong VLAN, trunk, STP, EtherChannel, WLAN, or management verification step. This is the correct answer.</p>
+        <p class="seo-sample-explain">VLANs contain broadcasts within their own domain.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/167">
-        <summary>A PC is connected to a switchport, but traffic is reaching the wrong broadcast domain. Which scenario best matches Normal range VLANs?</summary>
+        <summary>On a Cisco switch using VTP version 1 or 2, where are normal range VLANs stored?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to AP physical connection when the switch, WLAN, or management evidence depends on this distinction: An AP physical connection commonly uses an access-layer switchport with power, VLAN reachability, and controller connectivity as required.</li>
-            <li class="seo-sample-answer">B. A scenario points to WLC physical connection when the switch, WLAN, or management evidence depends on this distinction: A WLC physical connection commonly uses switch connectivity that supports management, client VLANs, and aggregated links where configured.</li>
-            <li class="seo-sample-answer">C. A scenario points to LAG when the switch, WLAN, or management evidence depends on this distinction: Link aggregation groups combine physical links into a single logical connection for bandwidth and resiliency.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A scenario points to Normal range VLANs when the switch, WLAN, or management evidence depends on this distinction: Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. In the vlan.dat file in flash</li>
+            <li class="seo-sample-answer">B. Only in the running configuration, which is lost on reload</li>
+            <li class="seo-sample-answer">C. On the DHCP server that assigns addresses to the VLANs</li>
+            <li class="seo-sample-answer">D. In NVRAM as part of the IOS image file</li>
         </ul>
-        <p class="seo-sample-explain">Normal range VLANs use VLAN IDs 1 through 1005 and are commonly configured on Cisco switches. This distinction matters because the wrong concept would lead to the wrong VLAN, trunk, STP, EtherChannel, WLAN, or management verification step. This is the correct answer.</p>
+        <p class="seo-sample-explain">Normal range VLANs are kept in vlan.dat, not in the startup configuration.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-access/164">
-        <summary>A Cisco switch lab requires predicting which VLAN traffic is forwarded, tagged, untagged, or routed. Which answer applies VLANs most accurately?</summary>
+        <summary>Hosts in VLAN 30 on Switch A cannot reach hosts in VLAN 30 on Switch B. Both access ports are correct. What should be checked first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Telnet is the correct operational interpretation when the VLAN, trunk, STP, EtherChannel, wireless, or management decision depends on this exact meaning: Telnet provides remote command-line access without encryption and is not preferred for secure management.</li>
-            <li class="seo-sample-answer">B. SSH is the correct operational interpretation when the VLAN, trunk, STP, EtherChannel, wireless, or management decision depends on this exact meaning: SSH provides encrypted remote command-line management access to network devices.</li>
-            <li class="seo-sample-answer">C. HTTP management is the correct operational interpretation when the VLAN, trunk, STP, EtherChannel, wireless, or management decision depends on this exact meaning: HTTP management provides web-based device access without encryption.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. VLANs is the correct operational interpretation when the VLAN, trunk, STP, EtherChannel, wireless, or management decision depends on this exact meaning: VLANs logically segment a Layer 2 network into separate broadcast domains on switches.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Whether VLAN 30 exists on both switches and is allowed on the link between them</li>
+            <li class="seo-sample-answer">B. Whether both switches use the same enable secret password for their console and VTY logins</li>
+            <li class="seo-sample-answer">C. Whether the hosts use different default gateways on each switch</li>
+            <li class="seo-sample-answer">D. Whether DHCP is turned off on both switches for the VLAN 30 subnet</li>
         </ul>
-        <p class="seo-sample-explain">VLANs logically segment a Layer 2 network into separate broadcast domains on switches. This applies the concept at the point where a Cisco administrator must predict actual switch, wireless, or management behavior from configuration and symptoms. This is the correct answer.</p>
+        <p class="seo-sample-explain">The VLAN must exist and be carried across the inter-switch link.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/cisco-ccna/">&larr; Back to <span translate="no">200-301</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">200-301</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

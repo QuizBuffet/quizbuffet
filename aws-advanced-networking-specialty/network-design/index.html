@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-advanced-networking-specialty/network-design/",
       "image": "https://quizbuffet.com/icons/og/aws-advanced-networking-specialty-network-design.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Design"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A company is designing global inbound content distribution design. The requirement is low latency, high availability, and clear operational ownership. Which design should the network specialist recommend?",
+          "name": "A media company serves cacheable images and video segments to viewers on several continents from an S3 bucket in one Region. Which edge service should front the bucket to lower latency for viewers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements."
+            "text": "Amazon CloudFront with the bucket as an origin, so edge locations cache objects near viewers."
           }
         },
         {
           "@type": "Question",
-          "name": "A hybrid and cloud networking team is choosing a pattern for global inbound content distribution design. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?",
+          "name": "A news site sees traffic spikes during breaking stories, and the origin struggles with many cache misses for the same object from different edge locations. Which CloudFront feature reduces origin load?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements."
+            "text": "Origin Shield in the Region closest to the origin, adding a central caching layer."
           }
         },
         {
           "@type": "Question",
-          "name": "A proposed architecture for global inbound content distribution design causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?",
+          "name": "A gaming company runs a UDP game server fleet behind Network Load Balancers in two Regions. Players need two static IP addresses to allowlist and fast failover between Regions. Which design fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements."
+            "text": "AWS Global Accelerator with an endpoint group per Region pointing at each NLB."
           }
         },
         {
           "@type": "Question",
-          "name": "An application migration depends on global inbound content distribution design. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?",
+          "name": "A SaaS provider must serve a dynamic HTTPS API worldwide with lower latency, and responses cannot be cached. Which option improves performance while keeping one regional ALB origin?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements."
+            "text": "CloudFront with a caching-disabled policy, using edge TLS termination and persistent connections to the ALB."
           }
         }
       ]
@@ -266,92 +266,92 @@
       <p>This domain is part of the <a href="/aws-advanced-networking-specialty/">AWS Certified Advanced Networking Specialty practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/1">
-        <summary>A company is designing global inbound content distribution design. The requirement is low latency, high availability, and clear operational ownership. Which design should the network specialist recommend?</summary>
+        <summary>A media company serves cacheable images and video segments to viewers on several continents from an S3 bucket in one Region. Which edge service should front the bucket to lower latency for viewers?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
-            <li class="seo-sample-answer">B. Rely on default BGP timers for sub-second failover detection</li>
-            <li class="seo-sample-answer">C. Use VPC interface endpoints to expose your services to the public internet</li>
-            <li class="seo-sample-answer">D. Use NAT gateway in every private subnet to maximize redundancy and minimize latency</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Amazon CloudFront with the bucket as an origin, so edge locations cache objects near viewers</li>
+            <li class="seo-sample-answer">B. AWS Global Accelerator with the bucket registered as an endpoint in each endpoint group</li>
+            <li class="seo-sample-answer">C. S3 Cross-Region Replication to one bucket per continent, with viewers using the closest bucket URL</li>
+            <li class="seo-sample-answer">D. An internet-facing Network Load Balancer in front of the bucket using IP targets for the S3 endpoint</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It matches the traffic pattern and avoids adding unrelated control planes.</p>
+        <p class="seo-sample-explain">CloudFront caches content at edge locations close to viewers, which cuts latency and origin load for cacheable objects such as images and video segments.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/5">
-        <summary>A hybrid and cloud networking team is choosing a pattern for global inbound content distribution design. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?</summary>
+        <summary>A news site sees traffic spikes during breaking stories, and the origin struggles with many cache misses for the same object from different edge locations. Which CloudFront feature reduces origin load?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
-            <li class="seo-sample-answer">B. Use CloudTrail to detect packet-level anomalies in VPC traffic</li>
-            <li class="seo-sample-answer">C. Use the AWS CLI from a developer laptop as the production deployment automation tool</li>
-            <li class="seo-sample-answer">D. Use a Route 53 alias record pointing to an on-premises IP</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Origin Shield in the Region closest to the origin, adding a central caching layer</li>
+            <li class="seo-sample-answer">B. A field-level encryption profile on the distribution for the article content</li>
+            <li class="seo-sample-answer">C. Shorter TTLs so edge locations refresh content from the origin more often during spikes</li>
+            <li class="seo-sample-answer">D. A separate distribution per country, each pointing at the same origin with geo restriction</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It keeps the data path aligned with the required scope and failure model.</p>
+        <p class="seo-sample-explain">Origin Shield collapses requests from regional edge caches into one layer, which raises the cache hit ratio and cuts origin fetches.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/2">
-        <summary>A proposed architecture for global inbound content distribution design causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?</summary>
+        <summary>A gaming company runs a UDP game server fleet behind Network Load Balancers in two Regions. Players need two static IP addresses to allowlist and fast failover between Regions. Which design fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use an ACM public certificate to sign internal mTLS traffic between EC2 instances</li>
-            <li class="seo-sample-answer seo-sample-correct">B. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
-            <li class="seo-sample-answer">C. Configure DNSSEC by adding a TXT record only, without DS or KSK setup</li>
-            <li class="seo-sample-answer">D. Use AWS Organizations as a routing protocol between VPCs</li>
+            <li class="seo-sample-answer">A. Amazon CloudFront with the NLBs as custom origins and a cache policy that disables caching</li>
+            <li class="seo-sample-answer seo-sample-correct">B. AWS Global Accelerator with an endpoint group per Region pointing at each NLB</li>
+            <li class="seo-sample-answer">C. Route 53 latency-based records pointing at Elastic IP addresses attached to each NLB</li>
+            <li class="seo-sample-answer">D. A Transit Gateway inter-Region peering attachment that advertises the NLB addresses to players</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It addresses the stated availability and operational constraints directly.</p>
+        <p class="seo-sample-explain">Global Accelerator gives two static anycast IPs, supports UDP, carries traffic on the AWS backbone, and fails over between endpoint groups based on health.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/6">
-        <summary>An application migration depends on global inbound content distribution design. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?</summary>
+        <summary>A SaaS provider must serve a dynamic HTTPS API worldwide with lower latency, and responses cannot be cached. Which option improves performance while keeping one regional ALB origin?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Disable VPC route propagation and manage every prefix manually at scale</li>
-            <li class="seo-sample-answer seo-sample-correct">B. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
-            <li class="seo-sample-answer">C. Use Route 53 weighted records to bypass CloudFront cache invalidation</li>
-            <li class="seo-sample-answer">D. Replace Reachability Analyzer with manual ping tests from a single jump host</li>
+            <li class="seo-sample-answer">A. Route 53 geoproximity routing with a positive bias that shifts more distant users toward the single ALB origin</li>
+            <li class="seo-sample-answer seo-sample-correct">B. CloudFront with a caching-disabled policy, using edge TLS termination and persistent connections to the ALB</li>
+            <li class="seo-sample-answer">C. An S3 bucket as a second origin to hold API responses for each user session</li>
+            <li class="seo-sample-answer">D. Larger ALB capacity units reserved in advance to cut round trips for distant users</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It reduces unnecessary exposure while preserving the required connectivity behavior.</p>
+        <p class="seo-sample-explain">CloudFront still helps uncacheable traffic: it ends TLS near the user and reuses warm connections over the AWS network to the origin.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/10">
-        <summary>A multi-account AWS environment must support global outbound content distribution design while meeting low latency, high availability, and clear operational ownership. What should be included in the design?</summary>
+        <summary>Developers in isolated subnets need open source packages from public repositories, but security forbids any route to the internet from those subnets. Which approach meets the rule?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Disable BGP MD5 authentication on a Direct Connect connection</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements</li>
-            <li class="seo-sample-answer">C. Use AWS PrivateLink to share full IP-level connectivity between VPCs</li>
-            <li class="seo-sample-answer">D. Use AWS Config to capture per-packet flow data</li>
+            <li class="seo-sample-answer">A. A NAT gateway in the isolated subnets with a network ACL that allows only package repository ports</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A private repository such as AWS CodeArtifact, reached through interface endpoints, proxying approved packages</li>
+            <li class="seo-sample-answer">C. An egress-only internet gateway, which counts as no internet route because inbound is blocked</li>
+            <li class="seo-sample-answer">D. A Route 53 Resolver rule that resolves repository names to private IP addresses in the VPC</li>
         </ul>
-        <p class="seo-sample-explain">controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements is appropriate for global outbound content distribution design. It uses AWS networking features for the purpose they are designed to serve.</p>
+        <p class="seo-sample-explain">CodeArtifact fetches from public repositories on its side and serves packages over a private endpoint, so the subnets keep no internet route.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/3">
-        <summary>During design review, the team identifies controlled failover and predictable traffic paths during impairment for global inbound content distribution design. Which option provides the most appropriate AWS networking design?</summary>
+        <summary>An e-commerce site must keep serving its static catalog pages when the primary origin Region fails. Which CloudFront feature gives automatic failover to a second origin?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Deploy CloudFront origins as private resources without OAC or signed origins</li>
-            <li class="seo-sample-answer">B. Use a security group as the authoritative DNS zone</li>
-            <li class="seo-sample-answer seo-sample-correct">C. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
-            <li class="seo-sample-answer">D. Disable AWS Shield Standard to reduce baseline latency</li>
+            <li class="seo-sample-answer">A. A second cache behavior with the same path pattern that points at the backup origin</li>
+            <li class="seo-sample-answer">B. Lambda@Edge viewer request functions that ping both origins before each request is forwarded</li>
+            <li class="seo-sample-answer seo-sample-correct">C. An origin group with primary and secondary origins, failing over on chosen status codes</li>
+            <li class="seo-sample-answer">D. A longer default TTL so cached copies keep serving viewers while the primary origin is down</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It gives the architecture a supportable control point for scaling and troubleshooting.</p>
+        <p class="seo-sample-explain">CloudFront origin groups retry the secondary origin when the primary returns configured error codes or times out, giving origin-level failover.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/7">
-        <summary>A company is designing global outbound content distribution design. The requirement is low latency, high availability, and clear operational ownership. Which design should the network specialist recommend?</summary>
+        <summary>Private subnet workloads must download OS patches from the internet, and outbound connections must keep working if one Availability Zone fails. Which egress design fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Disable health checks to reduce latency to backend targets</li>
-            <li class="seo-sample-answer">B. Place all NAT gateways in a single AZ for the entire Region</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements</li>
-            <li class="seo-sample-answer">D. Use sticky sessions to compensate for missing identity tokens in API calls</li>
+            <li class="seo-sample-answer">A. A single NAT gateway in one AZ, shared by every private subnet&#39;s default route in the VPC</li>
+            <li class="seo-sample-answer">B. An internet gateway route added to the private subnets, with security groups blocking every inbound connection attempt</li>
+            <li class="seo-sample-answer seo-sample-correct">C. One NAT gateway in each AZ, with each private subnet&#39;s route table pointing at the NAT gateway in its own AZ</li>
+            <li class="seo-sample-answer">D. An egress-only internet gateway for the IPv4 default route in each private subnet route table</li>
         </ul>
-        <p class="seo-sample-explain">controlled egress through NAT gateways, centralized inspection, VPC endpoints, or caching repositories according to destination and security requirements is appropriate for global outbound content distribution design. It matches the traffic pattern and avoids adding unrelated control planes.</p>
+        <p class="seo-sample-explain">NAT gateways are zonal; one per AZ with AZ-local routes keeps egress working when another AZ fails and avoids cross-AZ charges.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-advanced-networking-specialty/network-design/4">
-        <summary>A multi-account AWS environment must support global inbound content distribution design while meeting low latency, high availability, and clear operational ownership. What should be included in the design?</summary>
+        <summary>A company&#39;s S3 origin behind CloudFront must not be readable directly from the internet. Which configuration keeps viewers on CloudFront only?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use Reachability Analyzer to send synthetic TCP traffic and measure RTT</li>
-            <li class="seo-sample-answer">B. Use an Application Load Balancer for ultra-low latency UDP gaming traffic</li>
-            <li class="seo-sample-answer">C. Use a Network Load Balancer in place of CloudFront for global static content</li>
-            <li class="seo-sample-answer seo-sample-correct">D. CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements</li>
+            <li class="seo-sample-answer">A. A bucket policy that allows the CloudFront edge IP ranges from the AWS managed prefix list</li>
+            <li class="seo-sample-answer">B. S3 static website hosting with public read access and a Referer header check in the bucket policy</li>
+            <li class="seo-sample-answer">C. Signed URLs required on the distribution, with the bucket left public so CloudFront can still fetch each object</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Origin access control (OAC) on the distribution and a bucket policy that allows only that distribution</li>
         </ul>
-        <p class="seo-sample-explain">CloudFront or Global Accelerator selected according to cacheability, protocol, static IP, failover, and origin-protection requirements is appropriate for global inbound content distribution design. It uses AWS networking features for the purpose they are designed to serve.</p>
+        <p class="seo-sample-explain">OAC signs CloudFront&#39;s requests to S3, and a bucket policy scoped to the distribution ARN blocks direct bucket access.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-advanced-networking-specialty/">&larr; Back to <span translate="no">ANS-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

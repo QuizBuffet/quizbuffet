@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/mos-excel/formulas-and-functions/",
       "image": "https://quizbuffet.com/icons/og/mos-excel-formulas-and-functions.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Perform Operations by using Formulas and Functions"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Cell C2 contains =A2*B2. A user copies C2 down to C3. What formula is in C3?",
+          "name": "A calculated column in a table contains =[@Qty]*[@Price]. What does [@Qty] refer to?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "=A3*B3."
+            "text": "The Qty value in the same row."
           }
         },
         {
           "@type": "Question",
-          "name": "A formula contains $E$1. What do the dollar signs do?",
+          "name": "A table named Sales has a column named Amount. Which formula outside the table adds the whole Amount column?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Fix the column and row when copied."
+            "text": "=SUM(Sales[Amount])."
           }
         },
         {
           "@type": "Question",
-          "name": "Cell C2 contains =B2*$E$1, where E1 holds a tax rate. The formula is copied to C5. What does C5 contain?",
+          "name": "A user selects the reference C3 in a formula and presses F4 twice. What does the reference become?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "=B5*$E$1."
+            "text": "C$3."
           }
         },
         {
           "@type": "Question",
-          "name": "Cell C1 contains =A1+B1. A user copies it to D2. What formula is in D2?",
+          "name": "In a table, a user types =[@Hours]*[@Rate] in the first cell of a new column and presses Enter. What happens?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "=B2+C2."
+            "text": "It fills the whole column."
           }
         }
       ]
@@ -266,27 +266,49 @@
       <p><strong>86 exam-style questions</strong> covering <strong>17% of the <span translate="no">MO-210</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/mos-excel/">Microsoft Office Specialist: Excel Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/330">
-        <summary>Cell C2 contains =A2*B2. A user copies C2 down to C3. What formula is in C3?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/335">
+        <summary>A calculated column in a table contains =[@Qty]*[@Price]. What does [@Qty] refer to?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. =A2*B2</li>
-            <li class="seo-sample-answer">B. =A2*B3</li>
-            <li class="seo-sample-answer">C. =B3*C3</li>
-            <li class="seo-sample-answer seo-sample-correct">D. =A3*B3</li>
+            <li class="seo-sample-answer">A. The whole Qty column</li>
+            <li class="seo-sample-answer">B. The Qty column&#39;s header</li>
+            <li class="seo-sample-answer">C. The Qty total in the total row</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The Qty value in the same row</li>
         </ul>
-        <p class="seo-sample-explain">Relative references shift with the copy, so moving down one row changes row 2 to row 3.</p>
+        <p class="seo-sample-explain">The @ sign means this row, so each row multiplies its own Qty and Price.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/331">
-        <summary>A formula contains $E$1. What do the dollar signs do?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/334">
+        <summary>A table named Sales has a column named Amount. Which formula outside the table adds the whole Amount column?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Format the result as currency</li>
-            <li class="seo-sample-answer">B. Make the reference point to another sheet</li>
-            <li class="seo-sample-answer">C. Lock the cell against editing</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Fix the column and row when copied</li>
+            <li class="seo-sample-answer seo-sample-correct">A. =SUM(Sales[Amount])</li>
+            <li class="seo-sample-answer">B. =SUM(Amount[Sales])</li>
+            <li class="seo-sample-answer">C. =SUM(Sales!Amount)</li>
+            <li class="seo-sample-answer">D. =SUM([Sales Amount])</li>
         </ul>
-        <p class="seo-sample-explain">Dollar signs before the column letter and row number make the reference absolute.</p>
+        <p class="seo-sample-explain">A structured reference names the table and the column in square brackets.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/340">
+        <summary>A user selects the reference C3 in a formula and presses F4 twice. What does the reference become?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. $C$3</li>
+            <li class="seo-sample-answer seo-sample-correct">B. C$3</li>
+            <li class="seo-sample-answer">C. $C3</li>
+            <li class="seo-sample-answer">D. C3</li>
+        </ul>
+        <p class="seo-sample-explain">F4 cycles C3 to $C$3, then to C$3, then to $C3, and then back to C3.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/341">
+        <summary>In a table, a user types =[@Hours]*[@Rate] in the first cell of a new column and presses Enter. What happens?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Only the first row gets the formula</li>
+            <li class="seo-sample-answer">B. Excel asks for a column name before calculating</li>
+            <li class="seo-sample-answer">C. The formula returns #NAME? until the table is refreshed</li>
+            <li class="seo-sample-answer seo-sample-correct">D. It fills the whole column</li>
+        </ul>
+        <p class="seo-sample-explain">Tables create a calculated column, filling the formula down for all rows.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/336">
         <summary>Cell C2 contains =B2*$E$1, where E1 holds a tax rate. The formula is copied to C5. What does C5 contain?</summary>
@@ -299,39 +321,6 @@
         </ul>
         <p class="seo-sample-explain">B2 is relative and becomes B5, while $E$1 stays fixed.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/337">
-        <summary>Cell C1 contains =A1+B1. A user copies it to D2. What formula is in D2?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. =A2+B2</li>
-            <li class="seo-sample-answer">B. =B1+C1</li>
-            <li class="seo-sample-answer">C. =A1+B1</li>
-            <li class="seo-sample-answer seo-sample-correct">D. =B2+C2</li>
-        </ul>
-        <p class="seo-sample-explain">Moving one column right and one row down shifts each relative reference the same way.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/338">
-        <summary>Cell B5 contains =$A5*2. A user copies it to D5. What formula is in D5?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. =$C5*2</li>
-            <li class="seo-sample-answer seo-sample-correct">B. =$A5*2</li>
-            <li class="seo-sample-answer">C. =C5*2</li>
-            <li class="seo-sample-answer">D. =$A7*2</li>
-        </ul>
-        <p class="seo-sample-explain">The dollar sign fixes column A, and copying across the same row leaves row 5 unchanged.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/342">
-        <summary>A grid has numbers in A2:A10 and B1:J1. Cell B2 contains =$A2*B$1. A user copies B2 to D5. What formula is in D5?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. =$A2*D$1</li>
-            <li class="seo-sample-answer seo-sample-correct">B. =$A5*D$1</li>
-            <li class="seo-sample-answer">C. =$A5*B$1</li>
-            <li class="seo-sample-answer">D. =C5*D4</li>
-        </ul>
-        <p class="seo-sample-explain">Column A stays fixed while its row changes to 5, and row 1 stays fixed while its column changes to D.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/343">
         <summary>A workbook has sheets Jan, Feb, and Mar in a row, each with a total in B5. Which formula on a Summary sheet adds all three B5 cells?</summary>
         
@@ -343,16 +332,27 @@
         </ul>
         <p class="seo-sample-explain">A 3-D reference names the first and last sheet with a colon to cover B5 on every sheet between them.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/348">
-        <summary>Cell B1 contains =A1. A user copies B1 and pastes it into A1. What does A1 show?</summary>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/344">
+        <summary>Cell D2 contains =B2+C2. A user cuts D2 and pastes it into F7. What formula is in F7?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Zero, from an empty cell</li>
-            <li class="seo-sample-answer">B. The value that was in A1</li>
-            <li class="seo-sample-answer">C. A circular reference warning</li>
-            <li class="seo-sample-answer seo-sample-correct">D. #REF!</li>
+            <li class="seo-sample-answer">A. =D7+E7</li>
+            <li class="seo-sample-answer">B. =B7+C7</li>
+            <li class="seo-sample-answer seo-sample-correct">C. =B2+C2, unchanged</li>
+            <li class="seo-sample-answer">D. #REF! after the move</li>
         </ul>
-        <p class="seo-sample-explain">The relative reference points one column left; from column A there is no column to the left, so the reference is invalid.</p>
+        <p class="seo-sample-explain">Moving a formula by cutting and pasting keeps its references unchanged.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="mos-excel/formulas-and-functions/350">
+        <summary>Cell D5 contains =C5*$B$2. A user inserts a new row above row 1. What does the formula, now in D6, read?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. =C6*$B$2</li>
+            <li class="seo-sample-answer seo-sample-correct">B. =C6*$B$3</li>
+            <li class="seo-sample-answer">C. =C5*$B$2</li>
+            <li class="seo-sample-answer">D. A #REF! error after inserting</li>
+        </ul>
+        <p class="seo-sample-explain">Absolute references stay fixed when copying, but they still adjust when rows are inserted so they keep pointing to the same cell.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/mos-excel/">&larr; Back to <span translate="no">MO-210</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">MO-210</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

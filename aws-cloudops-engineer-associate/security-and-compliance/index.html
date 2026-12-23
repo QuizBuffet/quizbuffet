@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-cloudops-engineer-associate/security-and-compliance/",
       "image": "https://quizbuffet.com/icons/og/aws-cloudops-engineer-associate-security-and-compliance.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Security and Compliance"
@@ -210,7 +210,7 @@
           "name": "A company requires console users to use an additional authentication factor before accessing AWS accounts. Which IAM feature should be enforced?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Multi-factor authentication."
+            "text": "Multi-factor authentication (MFA)."
           }
         },
         {
@@ -270,12 +270,12 @@
         <summary>A company requires console users to use an additional authentication factor before accessing AWS accounts. Which IAM feature should be enforced?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Multi-factor authentication</li>
-            <li class="seo-sample-answer">B. S3 Versioning</li>
-            <li class="seo-sample-answer">C. VPC Flow Logs</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Multi-factor authentication (MFA)</li>
+            <li class="seo-sample-answer">B. S3 Versioning on the account</li>
+            <li class="seo-sample-answer">C. VPC Flow Logs for console traffic</li>
             <li class="seo-sample-answer">D. CloudFront cache policies</li>
         </ul>
-        <p class="seo-sample-explain">Multi-factor authentication. AWS designs this control specifically for IAM features use cases.</p>
+        <p class="seo-sample-explain">MFA requires a second factor (a device code or security key) in addition to the password at sign-in.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/335">
         <summary>An operations team needs workforce users to access multiple AWS accounts through centralized federation. Which service should be considered?</summary>
@@ -286,73 +286,73 @@
             <li class="seo-sample-answer">C. Amazon CloudFront Origin Shield</li>
             <li class="seo-sample-answer">D. AWS Backup Vault Lock</li>
         </ul>
-        <p class="seo-sample-explain">AWS IAM Identity Center. This is the textbook AWS pattern for IAM features.</p>
+        <p class="seo-sample-explain">IAM Identity Center connects to the workforce identity provider and gives users single sign-on to many accounts with permission sets.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/332">
         <summary>An EC2 application must access an S3 bucket without storing long-term access keys on the instance. What should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. An IAM role attached through an instance profile</li>
             <li class="seo-sample-answer">A. An IAM user access key embedded in the application</li>
+            <li class="seo-sample-answer seo-sample-correct">B. An IAM role attached through an instance profile</li>
             <li class="seo-sample-answer">C. A Route 53 health check</li>
             <li class="seo-sample-answer">D. An EBS snapshot policy</li>
         </ul>
-        <p class="seo-sample-explain">Choose An IAM role attached through an instance profile. This is the AWS-recommended fit for this IAM features need.</p>
+        <p class="seo-sample-explain">An instance profile gives the instance a role, and the SDK gets temporary, automatically rotated credentials from instance metadata.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/336">
         <summary>A policy should allow access to an S3 prefix only when the request uses a specific resource tag. What IAM capability supports this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. Policy conditions</li>
             <li class="seo-sample-answer">A. EC2 placement groups</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Policy conditions</li>
             <li class="seo-sample-answer">C. DynamoDB point-in-time recovery</li>
             <li class="seo-sample-answer">D. Route 53 query logging</li>
         </ul>
-        <p class="seo-sample-explain">Policy conditions. This is the AWS-recommended approach for IAM features.</p>
+        <p class="seo-sample-explain">Condition elements, such as aws:ResourceTag or s3:prefix keys, allow access only when the request matches.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/340">
         <summary>A security team needs to identify whether an S3 bucket policy allows access from outside the organization. Which service can help?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">B. IAM Access Analyzer</li>
             <li class="seo-sample-answer">A. Amazon EFS lifecycle management</li>
+            <li class="seo-sample-answer seo-sample-correct">B. IAM Access Analyzer</li>
             <li class="seo-sample-answer">C. RDS Performance Insights</li>
             <li class="seo-sample-answer">D. Route 53 Resolver inbound endpoints</li>
         </ul>
-        <p class="seo-sample-explain">Choose IAM Access Analyzer. This is the AWS-recommended fit for this Access troubleshooting and auditing need.</p>
+        <p class="seo-sample-explain">IAM Access Analyzer finds resources, such as buckets with policies, that are shared outside the zone of trust (the organization or account).</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/333">
         <summary>A workload in one account needs to read an S3 bucket in another account. Which policy combination is commonly required?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">C. An IAM role or principal policy plus an S3 bucket resource policy that allows the access</li>
             <li class="seo-sample-answer">A. A CloudFront invalidation and an S3 lifecycle rule</li>
             <li class="seo-sample-answer">B. A NAT gateway and a route table only</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A caller identity policy plus a bucket policy</li>
             <li class="seo-sample-answer">D. An RDS parameter group and subnet group</li>
         </ul>
-        <p class="seo-sample-explain">An IAM role or principal policy plus an S3 bucket resource policy that allows the access is the standard AWS answer. It addresses IAM features cleanly here.</p>
+        <p class="seo-sample-explain">Cross-account S3 access needs both sides to allow it: a policy on the caller&#39;s role or principal and a bucket policy that grants that principal.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/337">
         <summary>A security team wants to prevent weak account passwords for IAM users. Which setting should be configured?</summary>
         
         <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. CloudTrail Lake retention for sign-in events</li>
+            <li class="seo-sample-answer">B. S3 Transfer Acceleration for the account</li>
             <li class="seo-sample-answer seo-sample-correct">C. IAM account password policy</li>
-            <li class="seo-sample-answer">A. CloudTrail Lake retention</li>
-            <li class="seo-sample-answer">B. S3 Transfer Acceleration</li>
             <li class="seo-sample-answer">D. AWS WAF managed rules</li>
         </ul>
-        <p class="seo-sample-explain">Use IAM account password policy. It directly satisfies the IAM features requirement in this scenario.</p>
+        <p class="seo-sample-explain">The IAM account password policy sets minimum length, character types, expiry and reuse rules for IAM user passwords.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-cloudops-engineer-associate/security-and-compliance/334">
         <summary>A company wants to restrict IAM role assumption to requests that include a specific external ID from a third-party vendor. Which policy element should be used?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">D. A trust policy condition that checks sts:ExternalId</li>
             <li class="seo-sample-answer">A. A password policy minimum length</li>
             <li class="seo-sample-answer">B. An S3 Object Lock retention rule</li>
-            <li class="seo-sample-answer">C. An ALB listener rule</li>
+            <li class="seo-sample-answer">C. An ALB listener rule for the vendor requests</li>
+            <li class="seo-sample-answer seo-sample-correct">D. A trust policy condition on sts:ExternalId</li>
         </ul>
-        <p class="seo-sample-explain">AWS recommends A trust policy condition that checks sts:ExternalId for this IAM features scenario.</p>
+        <p class="seo-sample-explain">The role&#39;s trust policy can require a matching sts:ExternalId in a condition, which protects against the confused deputy problem.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/aws-cloudops-engineer-associate/">&larr; Back to <span translate="no">SOA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SOA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

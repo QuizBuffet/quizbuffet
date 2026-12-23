@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-data-engineer-associate/data-security-and-governance/",
       "image": "https://quizbuffet.com/icons/og/aws-data-engineer-associate-data-security-and-governance.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Security and Governance"
@@ -210,7 +210,7 @@
           "name": "A Glue job running in a VPC must connect to an Amazon RDS source on port 5432. Which security control should allow the connection?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A security group rule that allows the Glue job security group to reach the RDS security group on port 5432."
+            "text": "An RDS group rule allowing the Glue group on 5432."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "A group of analysts needs the same read-only access to curated datasets. Which IAM structure helps manage the users?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "An IAM group with a read-only policy for the required resources."
+            "text": "An IAM group with a read-only policy."
           }
         },
         {
@@ -269,10 +269,10 @@
         <summary>A Glue job running in a VPC must connect to an Amazon RDS source on port 5432. Which security control should allow the connection?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. A security group rule that allows the Glue job security group to reach the RDS security group on port 5432</li>
-            <li class="seo-sample-answer">B. VPC security groups</li>
-            <li class="seo-sample-answer">C. AWS Trusted Advisor</li>
-            <li class="seo-sample-answer">D. AWS Encryption SDK</li>
+            <li class="seo-sample-answer seo-sample-correct">A. An RDS group rule allowing the Glue group on 5432</li>
+            <li class="seo-sample-answer">B. An inbound rule allowing 0.0.0.0/0 on port 5432</li>
+            <li class="seo-sample-answer">C. A network ACL rule that denies all inbound traffic</li>
+            <li class="seo-sample-answer">D. An IAM policy granting rds:Connect to the job role</li>
         </ul>
         <p class="seo-sample-explain">Security groups can reference other security groups, allowing only the Glue job&#39;s network interfaces to reach the database on the required port. This is the correct answer.</p>
       </details>
@@ -280,10 +280,10 @@
         <summary>A group of analysts needs the same read-only access to curated datasets. Which IAM structure helps manage the users?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. An IAM group with a read-only policy for the required resources</li>
-            <li class="seo-sample-answer">B. Amazon GuardDuty</li>
-            <li class="seo-sample-answer">C. AWS Resource Access Manager (RAM)</li>
-            <li class="seo-sample-answer">D. AWS Organizations</li>
+            <li class="seo-sample-answer seo-sample-correct">A. An IAM group with a read-only policy</li>
+            <li class="seo-sample-answer">B. A separate inline policy on each user</li>
+            <li class="seo-sample-answer">C. One shared IAM user for all analysts</li>
+            <li class="seo-sample-answer">D. AdministratorAccess on each analyst&#39;s user</li>
         </ul>
         <p class="seo-sample-explain">An IAM group centralizes permissions for users with the same job function and simplifies updates to analyst access. This is the correct answer.</p>
       </details>
@@ -291,10 +291,10 @@
         <summary>A Redshift cluster should accept connections only from a private analytics subnet. What should be updated?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Audit Manager</li>
+            <li class="seo-sample-answer">A. An IAM policy on the analysts&#39; users</li>
             <li class="seo-sample-answer seo-sample-correct">B. The Redshift security group inbound rules</li>
-            <li class="seo-sample-answer">C. AWS CloudHSM</li>
-            <li class="seo-sample-answer">D. Network ACLs</li>
+            <li class="seo-sample-answer">C. A public endpoint protected by a strong password</li>
+            <li class="seo-sample-answer">D. An S3 bucket policy for the cluster</li>
         </ul>
         <p class="seo-sample-explain">Inbound security group rules control which sources can connect to the Redshift endpoint, so restricting them to the analytics subnet limits database access. This is the correct answer.</p>
       </details>
@@ -302,10 +302,10 @@
         <summary>A Glue job must access S3 and the Data Catalog without static credentials. What IAM identity should be assigned?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Lake Formation tag-based access</li>
+            <li class="seo-sample-answer">A. An IAM user with long-term access keys</li>
             <li class="seo-sample-answer seo-sample-correct">B. An IAM role for the Glue job</li>
-            <li class="seo-sample-answer">C. AWS Glue Data Catalog</li>
-            <li class="seo-sample-answer">D. AWS Signer</li>
+            <li class="seo-sample-answer">C. The account root user&#39;s credentials</li>
+            <li class="seo-sample-answer">D. Access keys stored in the job parameters</li>
         </ul>
         <p class="seo-sample-explain">A Glue job assumes an IAM role at runtime, receiving temporary credentials for the S3 and Data Catalog operations it needs. This is the correct answer.</p>
       </details>
@@ -313,10 +313,10 @@
         <summary>A long-term access key used by an ingestion script was exposed. What should happen first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Lake Formation tag-based access</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Deactivate or rotate the exposed credential and review recent usage</li>
-            <li class="seo-sample-answer">C. AWS IAM policies</li>
-            <li class="seo-sample-answer">D. AWS Glue</li>
+            <li class="seo-sample-answer">A. Wait for the key&#39;s next scheduled rotation</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Disable the key and review its recent use</li>
+            <li class="seo-sample-answer">C. Delete the CloudTrail logs for the key</li>
+            <li class="seo-sample-answer">D. Add MFA to the console password only</li>
         </ul>
         <p class="seo-sample-explain">An exposed credential must be made unusable quickly, then logs should be reviewed to determine whether it was misused. This is the correct answer.</p>
       </details>
@@ -324,10 +324,10 @@
         <summary>A pipeline can no longer reach a private database after a security group cleanup. What should the engineer check?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. VPC security groups</li>
-            <li class="seo-sample-answer">B. AWS Resource Access Manager (RAM)</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Whether the database port is still allowed between the pipeline and database security groups</li>
-            <li class="seo-sample-answer">D. AWS Audit Manager</li>
+            <li class="seo-sample-answer">A. The S3 bucket policy for the job&#39;s scripts</li>
+            <li class="seo-sample-answer">B. The Glue job&#39;s worker type and count</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Whether 5432 is still allowed between the groups</li>
+            <li class="seo-sample-answer">D. The CloudWatch log group retention</li>
         </ul>
         <p class="seo-sample-explain">A removed or changed security group rule can block the database listener port even when routes and credentials are correct. This is the correct answer.</p>
       </details>
@@ -335,10 +335,10 @@
         <summary>A private workload should call supported AWS services without using public internet paths. What should be configured?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS CloudTrail</li>
-            <li class="seo-sample-answer">B. AWS Secrets Manager</li>
-            <li class="seo-sample-answer seo-sample-correct">C. VPC endpoints with appropriate endpoint policies</li>
-            <li class="seo-sample-answer">D. Network ACLs</li>
+            <li class="seo-sample-answer">A. A NAT gateway to the public endpoints</li>
+            <li class="seo-sample-answer">B. An internet gateway on the private subnet</li>
+            <li class="seo-sample-answer seo-sample-correct">C. VPC endpoints with endpoint policies</li>
+            <li class="seo-sample-answer">D. Public IP addresses on the workload</li>
         </ul>
         <p class="seo-sample-explain">VPC endpoints provide private connectivity to supported AWS services, and endpoint policies can limit which service actions are allowed. This is the correct answer.</p>
       </details>
@@ -346,10 +346,10 @@
         <summary>A data processing task should not allow unrestricted outbound access. What security group practice helps?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon EMR</li>
-            <li class="seo-sample-answer">B. AWS CloudTrail Lake</li>
-            <li class="seo-sample-answer">C. AWS CloudTrail</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Restrict egress rules to required destinations and ports</li>
+            <li class="seo-sample-answer">A. Allow all outbound traffic to 0.0.0.0/0</li>
+            <li class="seo-sample-answer">B. Rely on inbound rules to limit outbound flows</li>
+            <li class="seo-sample-answer">C. Remove every rule, inbound and outbound</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Egress only to needed destinations and ports</li>
         </ul>
         <p class="seo-sample-explain">Restricting egress narrows where the workload can send traffic, reducing exposure if the processing task is compromised. This is the correct answer.</p>
       </details>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-data-engineer-associate/">&larr; Back to <span translate="no">DEA-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DEA-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/comptia-network-plus/network-troubleshooting/",
       "image": "https://quizbuffet.com/icons/og/comptia-network-plus-network-troubleshooting.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Troubleshooting"
@@ -210,7 +210,7 @@
           "name": "A user calls the help desk reporting their computer cannot access the internet but can access the internal file server. What CompTIA troubleshooting methodology step comes first and what questions should be asked?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The first step is Identify the Problem, gathering information by questioning the user: When did the problem start?"
+            "text": "Identify the problem: ask the user when it started, what changed, and who else is affected; internal access working while the internet fails points toward the gateway or DNS."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "A network technician installs a 90-meter Cat5e cable run. Users on that run report slow and unreliable connectivity. Testing shows high error rates but the cable tests pass continuity. What physical layer issues could cause this and what is the likely cause?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Several physical layer issues could cause high error rates on a passing-continuity cable: attenuation, at 90 meters (near the 100m Cat5e limit) signal strength is reduced and combined with any connector losses, patch cable lengths, or aging cable quality could push the channel…"
+            "text": "Attenuation near the 100 m channel limit, crosstalk or EMI, or poor termination with untwisted pairs; a continuity tester misses these, so certify the run with a cable certifier."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A help desk ticket describes: My VPN keeps disconnecting every hour. The engineer asks when it started and the user says after the IT update last Tuesday. Which methodology step does determine if anything has changed serve and how does this information narrow the investigation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Determine if anything has changed is part of the Identify the Problem step, gathering information about recent changes is critical because most network problems correlate with recent changes; knowing the IT update happened Tuesday and the VPN disconnections started Tuesday…"
+            "text": "It belongs to Identify the Problem: the onset matching Tuesday's update narrows the search to what that update changed, such as the VPN client, certificates, or session timeout policy."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A network engineer discovers a switch port in err-disabled state. The connected device is an IP camera. What typically causes err-disabled and how is it recovered?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Err-disabled is an automated protection state that Cisco switches enter when a security or operational violation is detected on a port; common triggers include: port security violation (the port received a frame from an unauthorized MAC address exceeding the configured limit),…"
+            "text": "It is a protection shutdown after a violation such as port security, BPDU guard, or UDLD; fix the cause, then shut and no shut the port or configure errdisable recovery."
           }
         }
       ]
@@ -270,9 +270,9 @@
         <summary>A user calls the help desk reporting their computer cannot access the internet but can access the internal file server. What CompTIA troubleshooting methodology step comes first and what questions should be asked?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. The first step is Identify the Problem, gathering information by questioning the user: When did the problem start? What were you doing when it first occurred? Has anything changed recently (new software installed, Windows update, cable moved)? Does anyone else in your area have the same problem? Can you access any internet site or just some? This information narrows the scope, the fact that the file server is accessible but the internet is not suggests the workstation IP configuration, default gateway, or DNS may be the issue rather than the physical connection; approaching systematically with questions before taking action prevents wasted effort chasing the wrong cause</li>
-            <li class="seo-sample-answer">B. The first step is to immediately reboot the user&#39;s computer; rebooting resolves most network issues and should always be the first action before gathering any information</li>
-            <li class="seo-sample-answer">C. The first step is to check all firewall rules; internet access problems are always caused by firewall misconfigurations and the help desk should review the firewall rule set before asking the user any questions</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Identify the problem: ask the user when it started, what changed, and who else is affected; internal access working while the internet fails points toward the gateway or DNS</li>
+            <li class="seo-sample-answer">B. The first step is to reboot the user&#39;s computer right away, since a restart clears most network faults and saves time before any information is gathered</li>
+            <li class="seo-sample-answer">C. The first step is to check the firewall rules, because internet access problems usually come from firewall changes, and to do so before asking the user any questions</li>
             <li class="seo-sample-answer">D. The first step is to escalate immediately to the network team; help desk staff should not troubleshoot network issues and must escalate without gathering any information to avoid causing further problems</li>
         </ul>
         <p class="seo-sample-explain">Identify the Problem is explicitly step one in CompTIA&#39;s troubleshooting methodology; gathering information through user questions provides the data needed to form an intelligent theory; the symptom pattern (internal works, internet fails) already provides diagnostic value before any technical investigation begins. This is the correct answer.</p>
@@ -281,7 +281,7 @@
         <summary>A network technician installs a 90-meter Cat5e cable run. Users on that run report slow and unreliable connectivity. Testing shows high error rates but the cable tests pass continuity. What physical layer issues could cause this and what is the likely cause?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Several physical layer issues could cause high error rates on a passing-continuity cable: attenuation, at 90 meters (near the 100m Cat5e limit) signal strength is reduced and combined with any connector losses, patch cable lengths, or aging cable quality could push the channel over the attenuation limit causing bit errors; crosstalk, if the cable was installed near fluorescent lights, power cables, or other EMI sources interference causes errors that do not show as opens or shorts in continuity testing; improper termination, if pairs were untwisted beyond 13mm at terminations the reduced twist degrades crosstalk performance causing near-end crosstalk (NEXT) errors; the most likely cause at 90m with existing errors is that the total channel length (90m plus patch cables at each end) may exceed 100m or the cable quality and termination combined are insufficient for the attenuation budget; verify with a cable certification tester not just continuity tester</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Attenuation near the 100 m channel limit, crosstalk or EMI, or poor termination with untwisted pairs; a continuity tester misses these, so certify the run with a cable certifier</li>
             <li class="seo-sample-answer">B. Cat5e cannot physically carry data at distances over 50 meters; 90 meters exceeds the absolute maximum for any Ethernet standard; the entire cable run must be replaced with fiber optic</li>
             <li class="seo-sample-answer">C. The errors are caused by incorrect IP addressing; physical cable errors and IP configuration errors produce identical symptoms; change the IP subnet mask before investigating the physical layer</li>
             <li class="seo-sample-answer">D. Cat5e cable runs longer than 50 meters require a signal booster (repeater) every 25 meters; without boosters all Cat5e runs over 50m experience the described errors; install repeaters at 50m intervals</li>
@@ -293,8 +293,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Determine if anything has changed is the final step in the methodology used only after all other approaches have failed; the IT update information should be gathered last not early in the troubleshooting process</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Determine if anything has changed is part of the Identify the Problem step, gathering information about recent changes is critical because most network problems correlate with recent changes; knowing the IT update happened Tuesday and the VPN disconnections started Tuesday immediately narrows the investigation from why does VPN disconnect (broad) to what did the Tuesday update change that affects VPN session persistence (specific); the engineer can review the change log for Tuesday&#39;s update looking for VPN client software updates, certificate changes, firewall rule modifications, or security policy changes affecting session timeout; this dramatically reduces investigation time compared to starting from scratch; the information also helps form an initial theory before any technical diagnostic work begins</li>
-            <li class="seo-sample-answer">C. The information about the IT update is irrelevant because IT updates are always tested before deployment and cannot cause production issues; the engineer should disregard the timing correlation and look for other causes</li>
+            <li class="seo-sample-answer seo-sample-correct">B. It belongs to Identify the Problem: the onset matching Tuesday&#39;s update narrows the search to what that update changed, such as the VPN client, certificates, or session timeout policy</li>
+            <li class="seo-sample-answer">C. The information about the IT update is irrelevant because IT updates are tested before deployment and rarely cause production issues; the engineer should disregard the timing correlation and look for other causes</li>
             <li class="seo-sample-answer">D. Determine if anything has changed is a separate step that occurs after establishing a theory; the timing information gathered from the user would only be used after the engineer has independently identified a suspected cause</li>
         </ul>
         <p class="seo-sample-explain">Change correlation is one of the most powerful troubleshooting shortcuts; when problem onset correlates with a known change the investigation starts at the change rather than at an open-ended search; the methodology explicitly includes Determine if anything has changed as part of information gathering for this reason. This is the correct answer.</p>
@@ -303,7 +303,7 @@
         <summary>A network engineer discovers a switch port in err-disabled state. The connected device is an IP camera. What typically causes err-disabled and how is it recovered?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Err-disabled is an automated protection state that Cisco switches enter when a security or operational violation is detected on a port; common triggers include: port security violation (the port received a frame from an unauthorized MAC address exceeding the configured limit), BPDU guard violation (the port received a spanning tree BPDU on a PortFast-enabled port), a unidirectional link detection failure, or inline power (PoE) budget exceeded; recovery options include: manually clearing the err-disabled state (shutdown then no shutdown on the port interface) after identifying and resolving the root cause, without fixing the root cause the port will immediately re-enter err-disabled; configuring errdisable recovery cause and errdisable recovery interval for automatic recovery after a timeout; the show interfaces status err-disabled command shows which ports are err-disabled and show log typically shows the reason</li>
+            <li class="seo-sample-answer seo-sample-correct">A. It is a protection shutdown after a violation such as port security, BPDU guard, or UDLD; fix the cause, then shut and no shut the port or configure errdisable recovery</li>
             <li class="seo-sample-answer">B. Err-disabled is a normal operational state that all switch ports enter after 24 hours of continuous operation; the port automatically recovers after a 5-minute cooling period; no administrator action is required</li>
             <li class="seo-sample-answer">C. Err-disabled means the connected device has been manually disabled by an administrator; the administrator who disabled the port must re-enable it; there is no way to recover an err-disabled port without administrator action on the connected device</li>
             <li class="seo-sample-answer">D. Err-disabled is exclusive to fiber optic ports; copper ports cannot enter err-disabled state; the IP camera must be using a fiber transceiver which has an incompatible wavelength causing the err-disabled condition</li>
@@ -311,15 +311,15 @@
         <p class="seo-sample-explain">Err-disabled is triggered by specific violations and requires root cause identification before recovery; the common triggers (port security, BPDU guard, PoE budget) with specific diagnostic commands and recovery methods are the complete answer. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/742">
-        <summary>A network engineer deploys 20 IP cameras on a switch with a total PoE budget of 370W. Each camera is rated for 15.4W (802.3af Class 3). The switch also powers 8 VoIP phones at 3.84W each. After adding the 20th camera, the last two cameras do not power up. What is the cause?</summary>
+        <summary>A network engineer deploys 20 IP cameras on a switch with a total PoE budget of 320W. Each camera is rated for 15.4W (802.3af Class 3). The switch also powers 8 VoIP phones at 3.84W each. After adding the 20th camera, the last two cameras do not power up. What is the cause?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The cameras are defective; PoE switches can power unlimited devices as long as each device draws less than the per-port maximum; the total PoE budget is irrelevant when individual devices are within the per-port limit</li>
             <li class="seo-sample-answer">B. The switch spanning tree is blocking the ports connected to cameras 19 and 20; spanning tree port blocking prevents PoE delivery to those ports; disable spanning tree on those ports to restore power</li>
             <li class="seo-sample-answer">C. The cameras use the wrong PoE standard; IP cameras require 802.3at (PoE+) but the switch only supports 802.3af; upgrade the switch to 802.3at to power all cameras simultaneously</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The PoE budget has been exceeded: cameras 20 times 15.4W equals 308W plus phones 8 times 3.84W equals 30.72W totaling 338.72W; however most PoE switches reserve the configured class wattage not the actual drawn wattage; the switch may allocate power reservations that approach the 370W total budget; with 18 cameras (277.2W) plus 8 phones (30.72W) equals 307.92W the switch is within budget; adding cameras 19 and 20 pushes the allocated power over the budget causing the switch to deny PoE to those ports to protect the power supply; the show power inline command reveals current allocation vs budget; resolution involves either reducing the number of PoE devices, adding a second PoE switch, using higher-efficiency PoE devices, or adding a PoE injector for specific devices</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Allocated power exceeds the 320W budget: 18 cameras (277.2W) plus 8 phones (30.72W) use 307.92W, so cameras 19 and 20 at 15.4W each are denied power</li>
         </ul>
-        <p class="seo-sample-explain">PoE budget exceeded is the correct diagnosis; the math confirms the total approaches the 370W budget; PoE switches deny power to additional devices when the budget is reached rather than overloading the power supply; show power inline is the correct diagnostic command. This is the correct answer.</p>
+        <p class="seo-sample-explain">PoE budget exceeded is the correct diagnosis; the math shows cameras 19 and 20 would push the allocation past the 320W budget; PoE switches deny power to additional devices when the budget is reached rather than overloading the power supply; show power inline is the correct diagnostic command. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-troubleshooting/733">
         <summary>A network engineer has identified that intermittent packet loss affects 30 users on VLAN 20. They form two competing theories: (1) a failing switch uplink port, (2) a spanning tree topology change causing brief forwarding interruptions. How does the methodology guide testing both theories and what does divide and conquer mean in this context?</summary>
@@ -327,7 +327,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The engineer should implement both solutions simultaneously; fixing both the switch port and the spanning tree configuration at the same time resolves the issue faster than testing one at a time</li>
             <li class="seo-sample-answer">B. Divide and conquer means dividing the work between two engineers; one engineer tests Theory 1 while another simultaneously tests Theory 2 and implements both fixes; the divide refers to dividing the labor not the diagnostic approach</li>
-            <li class="seo-sample-answer seo-sample-correct">C. CompTIA methodology requires testing each theory independently to confirm or deny it: for Theory 1 (failing port) the engineer checks interface error counters (show interface) looking for incrementing CRC errors, input errors, or output drops on the uplink; if errors are present and correlate with the outage timing the theory is confirmed; for Theory 2 (STP topology changes) the engineer checks show spanning-tree detail for topology change counts and timing correlation; divide and conquer means starting testing at the most likely failure layer rather than always starting at Layer 1 or Layer 7, since both theories point to Layer 2 the engineer tests there directly instead of starting from physical cable inspection; if Theory 1 is confirmed the next step is replacing the port or cable; if not confirmed a new theory is established or escalation occurs; testing one theory at a time prevents confusion about which fix resolved the problem</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Test each theory on its own: check uplink error counters (CRC, input errors) for Theory 1 and STP topology change counts for Theory 2; divide and conquer means starting at Layer 2, where both theories point</li>
             <li class="seo-sample-answer">D. Both theories should be dismissed and the engineer should start fresh with a bottom-to-top OSI approach beginning with physical layer inspection of every cable connected to VLAN 20 regardless of which theories have been formed</li>
         </ul>
         <p class="seo-sample-explain">Testing theories individually with specific diagnostic commands and divide-and-conquer starting at the most likely OSI layer are both correct methodology applications; interface error counters and STP topology change counters are the specific evidence sources for each theory. This is the correct answer.</p>
@@ -337,8 +337,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The link is fine; -18 dBm receive power is above the -20 dBm minimum sensitivity providing 2 dB of margin; no investigation is needed as the link meets specifications</li>
-            <li class="seo-sample-answer">B. The intermittent packet loss is caused by the switches automatically renegotiating speed and duplex; fiber optic links cannot negotiate properly and always require manual speed configuration; set both switches to 1000 full duplex to resolve the intermittent packet loss</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The power budget analysis: TX power +1 dBm minus fiber loss budget 3 dB equals expected receive power of -2 dBm; actual receive power is -18 dBm indicating approximately 16 dB of unaccounted loss; the link barely passes minimum sensitivity (-18 dBm vs -20 dBm minimum) with only 2 dB margin; the margin is dangerously low and intermittent packet loss results when any additional loss occurs such as temperature fluctuations causing connector expansion, micro-bends under varying building stress, or contaminated connector faces that sometimes partially block light; while the link works the 2 dB margin is insufficient for reliable operation (standard design allows 3-6 dB margin); the 16 dB unexplained loss difference indicates: dirty or damaged connectors causing high connector loss, a cracked or excessively bent fiber causing micro-bend loss, or incorrect fiber type (mixing single-mode and multimode); the fix requires cleaning all connectors with proper cleaning tools, inspecting connectors with a fiber microscope, and using an OTDR to locate high-loss points along the link</li>
+            <li class="seo-sample-answer">B. The intermittent packet loss is caused by the switches renegotiating speed and duplex; fiber optic links negotiate poorly and need manual speed configuration, so set both switches to 1000 full duplex to resolve it</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Expected receive power is about -2 dBm, so roughly 16 dB of loss is unexplained and margin is only 2 dB; clean and inspect the connectors and use an OTDR to find bends or breaks</li>
             <li class="seo-sample-answer">D. The -18 dBm receive power indicates the fiber is transmitting in the wrong direction; TX and RX fibers are transposed at one of the connectors; swapping the TX and RX strands resolves the packet loss and brings receive power to the expected level</li>
         </ul>
         <p class="seo-sample-explain">Power budget analysis revealing 16 dB of unexplained loss alongside inadequate margin is the correct diagnostic approach; contaminated connectors are the most common cause of high fiber optic connector loss and are easily remediated with proper cleaning. This is the correct answer.</p>
@@ -350,7 +350,7 @@
             <li class="seo-sample-answer">A. Immediately roll back the routing change without further analysis; any change that correlates with a problem should be automatically reverted without establishing a plan of action</li>
             <li class="seo-sample-answer">B. After confirming the theory immediately escalate to management before taking any action; the engineer should not implement any resolution without explicit management approval for every change regardless of severity or urgency</li>
             <li class="seo-sample-answer">C. The methodology is complete once the theory is confirmed; documentation is optional and only required for major outages; for performance issues the engineer should implement the fix without further planning or documentation</li>
-            <li class="seo-sample-answer seo-sample-correct">D. After confirming the theory the methodology steps are: Establish a Plan of Action, determine whether to roll back the routing change (fastest resolution) or modify the configuration to achieve the intended goal without the performance impact; identify potential effects of each option; Implement the Solution, execute the plan; Verify Full System Functionality, confirm the performance issue is resolved, check that routing behaves as expected, verify no other services were affected; Document Findings, record in the change management system the root cause (routing change caused suboptimal path selection), the symptoms and their timeline, the diagnostic steps taken, the resolution applied, and lessons learned (perhaps improve change testing procedures to catch routing impact before production); documentation ensures the organization learns from the incident</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Establish a plan of action (roll back or adjust the change), implement it, verify full system functionality, then document the cause, timeline, fix, and lessons learned</li>
         </ul>
         <p class="seo-sample-explain">Plan of action, implementation, verification, and documentation are the final four steps of CompTIA&#39;s methodology after theory confirmation; each step serves a specific purpose; documentation is explicitly mandatory throughout the process. This is the correct answer.</p>
       </details>
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/comptia-network-plus/">&larr; Back to <span translate="no">N10-009</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">N10-009</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -259,63 +259,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A steering committee asks for a recommendation for Region and Availability Zone selection after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use AWS Compute Optimizer recommendations only after manual application by every team"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Use a single-AZ deployment to reduce inter-AZ data transfer charges and improve resiliency"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Place customer gateway IP inside the VPC CIDR range"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Select Regions based on latency, compliance, service availability, data residency, and operational support",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Region choice affects user experience, legal constraints, and available AWS services."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A steering committee asks for a recommendation for multiple VPC connectivity options after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?",
+          "text": "A multinational enterprise (current focus: cost and usage monitoring) is designing a platform for multiple business units. That area drives the main requirement. Which architecture decision is most appropriate?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Use AWS Trusted Advisor as a packet-capture utility"
+              "text": "Keep database passwords in plain text inside environment variables for convenience"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use AWS Backup without vault lock to satisfy ransomware-resistant retention"
+              "text": "Choose Elastic Beanstalk to get fine-grained Kubernetes control of stateful services"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use VPC interface endpoints to expose internal services to the public internet"
+              "text": "Move a relational workload with multi-table joins and complex transactions onto DynamoDB"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection",
+            "text": "Use Cost and Usage Reports with tags and Athena for granular analysis",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Transit Gateway reduces peering sprawl and supports route-table segmentation."
+              "text": "CUR provides detailed records for chargeback and optimization."
             }
           }
         },
@@ -323,127 +291,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A financial services company is building a new risk-analysis platform. The architecture team must choose a new-solution pattern for inbound and outbound network flow controls. Which recommendation best fits a professional-level design?",
+          "text": "A media platform (current focus: Region and Availability Zone selection) has an existing AWS environment that must be redesigned for this focus area. What should the solutions architect recommend?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Skip cross-account event notifications and rely on per-account email subscriptions"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Use a custom DNS round-robin script across hardcoded EC2 IPs"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use AWS Backup without vault lock to satisfy ransomware-resistant retention"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Managed security services provide different layers of prevention, detection, and response."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A manufacturing company is modernizing a new plant operations platform. The proposed design creates risk around caching buffering and replicas. Which change should be made before production approval?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use AWS Health Dashboard as a real-time intrusion detection engine"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Use Amazon Cognito identity pools as a replacement for AWS Organizations SCPs"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use Reserved Instances purchased for one Region to cover usage in a different Region"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Performance design should be driven by observed or predicted workload behavior."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A healthcare SaaS provider has passed initial launch and is remediating findings from a Well-Architected review. A post-incident review identifies monitoring and logging solutions as the highest-value improvement area. Which recommendation is most appropriate?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Use a single shared CloudFormation stack across dev, staging, and production"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Skip CloudFormation drift detection and trust manual change tickets"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use AWS Trusted Advisor as a packet-capture utility"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 0,
-            "text": "Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Automation investment should target recurring operational pain with clear success criteria."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A data analytics company is reducing operational toil in a mature AWS environment. A post-incident review identifies usage report analysis for utilization as the highest-value improvement area. Which recommendation is most appropriate?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use IAM password policy as the authoritative identity provider for federated users"
+              "text": "Inspect network packets with AWS Service Catalog acting as a firewall"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Use general-purpose gp2 EBS for a workload requiring sustained 60K IOPS"
+              "text": "Track accounts in emailed spreadsheets of account IDs instead of AWS Organizations"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use Reserved Instances purchased in one OU to cover all OUs without sharing"
+              "text": "Rely on an identity policy in the other account alone, with no bucket policy, for cross-account S3 reads"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance",
+            "text": "Use CloudFront or Global Accelerator to improve access for global users",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Pricing models should match workload predictability and reliability requirements."
+              "text": "Edge services can improve global access without duplicating every component everywhere."
             }
           }
         },
@@ -451,31 +323,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A SaaS vendor is modernizing a monolithic application into independently deployable services. The team must improve the migration and modernization plan around governance controls for modernization initiatives. What should the solutions architect recommend?",
+          "text": "A healthcare analytics provider (current focus: application integration for reliability) is designing a new multi-Region service for regulated data. The media workload has requirements that make this focus area the main design decision. What should the solutions architect recommend?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Allow IAM Access Analyzer external-access findings to remain unreviewed"
+              "text": "Assign an AdministratorAccess permission set to every OU in IAM Identity Center"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Disable AWS Shield Standard during migration to reduce baseline latency"
+              "text": "Leave imported ACM certificates unmonitored and rely on them renewing automatically"
             },
             {
               "@type": "Answer",
-              "position": 2,
-              "text": "Automate an undocumented exception before understanding the failure mode"
+              "position": 3,
+              "text": "Move a relational workload with multi-table joins and complex transactions onto DynamoDB"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
-            "text": "Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency",
+            "position": 2,
+            "text": "Use EventBridge events and SQS buffers to absorb partial failures",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Modernized systems need operational visibility before teams can safely move faster."
+              "text": "Loose coupling prevents one failing component from immediately failing the whole workflow."
             }
           }
         },
@@ -483,31 +355,159 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A global enterprise is moving several data center applications to AWS after a portfolio review. The target AWS architecture must address hybrid connectivity for migration while reducing migration risk. What is the best recommendation?",
+          "text": "A software vendor (current focus: inbound and outbound network flow controls) is building a new SaaS product for enterprise tenants. A design review identifies this focus area as the unresolved architectural decision. Which option is the best recommendation?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Repurchase a custom CRM as Salesforce without evaluating data migration and integration"
+              "text": "Count on RDS Multi-AZ alone as the cross-Region disaster recovery plan"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Use Direct Connect public VIFs to reach private VPC subnets during migration"
+              "text": "Absorb unpredictable traffic spikes by scaling up a single EC2 instance only"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use a custom DNS round-robin script across hardcoded EC2 IPs"
+              "text": "Write every CloudTrail log straight into the management account for central storage"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable",
+            "text": "Automate OS patching with baselines and report compliance status",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "DataSync is built for automated online movement of file data with scheduling, verification, and throughput controls."
+              "text": "Patch strategy requires detection, scheduling, automation, and compliance evidence."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A data analytics company (current focus: secrets management) is reducing operational toil in a mature AWS environment. A post-incident review identifies this focus area as the highest-value improvement area. Which recommendation is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Use manual console clicks for production deployments to retain hands-on control"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Open all security groups to 0.0.0.0/0 to avoid routing work"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Use long-lived IAM access keys baked into AMIs for app authentication"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Protect backups with encryption, cross-account copies, and restore tests",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Secure backup processes must protect recovery points from deletion, compromise, and unusable restoration."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A manufacturing company (current focus: performance rightsizing) is standardizing operational practices across several AWS accounts. A post-incident review identifies this focus area as the highest-value improvement area. Which recommendation is most appropriate?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Treat CloudWatch dashboards as the documented disaster recovery runbook"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use public endpoints for sensitive AWS service calls instead of VPC endpoints"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Take weekly database snapshots to meet a one-hour RPO"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Choose managed alternatives when they better fit scale and operations",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Managed services can improve performance and reduce operational overhead when they match the workload."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A logistics company (current focus: coexistence between migrated and on-premises systems) needs to migrate databases and integrations with minimal downtime. The team must improve the migration and modernization plan around this focus area. What should the solutions architect recommend?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Call every AWS service over public endpoints regardless of how sensitive the data is"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Let a latency-critical Aurora Serverless v2 database pause at 0 ACUs between requests"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Use network ACLs as a stateful firewall that inspects application-layer traffic"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Carve out services by capability and independent data, not by tier",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Service boundaries work best when they align with business capabilities and independent data change patterns."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A logistics company (current focus: modernization outcome measurement) needs to migrate databases and integrations with minimal downtime. A review board asks for a professional-level recommendation for this focus area. Which option best fits the workload?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Disable health checks on Auto Scaling groups so failed instances stay in rotation"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Leave private-subnet instances unpatched since they lack an internet route"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Skip TLS in transit because IPsec already encrypts at layer 3"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Use Organizations guardrails, Config, and tagging policies as services change",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Governance must evolve with modernization so new services do not create unmanaged risk."
             }
           }
         }
@@ -631,7 +631,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Solutions Architect Professional</nav>
       <h1>AWS Solutions Architect Professional Practice Test and Practice Exam Questions (<span translate="no">SAP-C02</span>)</h1>
-      <p class="exam-badges"><span class="exam-badge"><span translate="no">SAP-C02</span><span aria-hidden="true"> · </span>Updated May 2026</span></p>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">SAP-C02</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free AWS Solutions Architect Professional practice test with <strong>600+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">SAP-C02</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Solutions Architect Professional (SAP-C02) validates expertise designing complex AWS solutions across multiple accounts and Regions. It covers organizational complexity (Organizations, Control Tower, multi-account governance, hybrid networking), designing new solutions for reliability, performance, security, and cost, continuously improving existing solutions, and accelerating workload migration and modernization (7Rs, AWS Migration Hub, DMS, Application Migration Service, modernization to serverless and containers).</p>
       <p><em>75 questions (65 scored + 10 unscored) · 180 minutes · Multiple-choice and multiple-response · Pass score 750/1000</em></p>
@@ -653,84 +653,84 @@
       
       <h2 id="sample-questions">SAP-C02 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/35" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/149" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> A steering committee asks for a recommendation for Region and Availability Zone selection after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
+        <p class="seo-cq-text"><strong>1.</strong> A multinational enterprise (current focus: cost and usage monitoring) is designing a platform for multiple business units. That area drives the main requirement. Which architecture decision is most appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use AWS Compute Optimizer recommendations only after manual application by every team</li><li>B. Use a single-AZ deployment to reduce inter-AZ data transfer charges and improve resiliency</li><li>C. Select Regions based on latency, compliance, service availability, data residency, and operational support</li><li>D. Place customer gateway IP inside the VPC CIDR range</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use Cost and Usage Reports with tags and Athena for granular analysis</li><li>B. Keep database passwords in plain text inside environment variables for convenience</li><li>C. Choose Elastic Beanstalk to get fine-grained Kubernetes control of stateful services</li><li>D. Move a relational workload with multi-table joins and complex transactions onto DynamoDB</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Select Regions based on latency, compliance, service availability, data residency, and operational support</strong></p>
-          <p>Region choice affects user experience, legal constraints, and available AWS services.</p>
+          <p><strong>Answer: A. Use Cost and Usage Reports with tags and Athena for granular analysis</strong></p>
+          <p>CUR provides detailed records for chargeback and optimization.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/25" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-solutions-for-organizational-complexity/39" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-solutions-for-organizational-complexity/">1.0 Design Solutions for Organizational Complexity</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A steering committee asks for a recommendation for multiple VPC connectivity options after a failed proof of concept exposed governance and operational risks. Which design should the solutions architect choose?</p>
+        <p class="seo-cq-text"><strong>2.</strong> A media platform (current focus: Region and Availability Zone selection) has an existing AWS environment that must be redesigned for this focus area. What should the solutions architect recommend?</p>
         
-        <ul class="seo-cq-choices"><li>A. Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection</li><li>B. Use AWS Trusted Advisor as a packet-capture utility</li><li>C. Use AWS Backup without vault lock to satisfy ransomware-resistant retention</li><li>D. Use VPC interface endpoints to expose internal services to the public internet</li></ul>
+        <ul class="seo-cq-choices"><li>A. Inspect network packets with AWS Service Catalog acting as a firewall</li><li>B. Track accounts in emailed spreadsheets of account IDs instead of AWS Organizations</li><li>C. Use CloudFront or Global Accelerator to improve access for global users</li><li>D. Rely on an identity policy in the other account alone, with no bucket policy, for cross-account S3 reads</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Select Transit Gateway when many VPCs need hub routing, segmentation, or shared inspection</strong></p>
-          <p>Transit Gateway reduces peering sprawl and supports route-table segmentation.</p>
+          <p><strong>Answer: C. Use CloudFront or Global Accelerator to improve access for global users</strong></p>
+          <p>Edge services can improve global access without duplicating every component everywhere.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/246" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/271" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> A financial services company is building a new risk-analysis platform. The architecture team must choose a new-solution pattern for inbound and outbound network flow controls. Which recommendation best fits a professional-level design?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A healthcare analytics provider (current focus: application integration for reliability) is designing a new multi-Region service for regulated data. The media workload has requirements that make this focus area the main design decision. What should the solutions architect recommend?</p>
         
-        <ul class="seo-cq-choices"><li>A. Skip cross-account event notifications and rely on per-account email subscriptions</li><li>B. Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need</li><li>C. Use a custom DNS round-robin script across hardcoded EC2 IPs</li><li>D. Use AWS Backup without vault lock to satisfy ransomware-resistant retention</li></ul>
+        <ul class="seo-cq-choices"><li>A. Assign an AdministratorAccess permission set to every OU in IAM Identity Center</li><li>B. Leave imported ACM certificates unmonitored and rely on them renewing automatically</li><li>C. Use EventBridge events and SQS buffers to absorb partial failures</li><li>D. Move a relational workload with multi-table joins and complex transactions onto DynamoDB</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Use AWS WAF, Shield Advanced, AWS Network Firewall, GuardDuty, Security Hub, and Inspector according to the attack surface and detection need</strong></p>
-          <p>Managed security services provide different layers of prevention, detection, and response.</p>
+          <p><strong>Answer: C. Use EventBridge events and SQS buffers to absorb partial failures</strong></p>
+          <p>Loose coupling prevents one failing component from immediately failing the whole workflow.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/314" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/design-for-new-solutions/244" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/design-for-new-solutions/">2.0 Design for New Solutions</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A manufacturing company is modernizing a new plant operations platform. The proposed design creates risk around caching buffering and replicas. Which change should be made before production approval?</p>
+        <p class="seo-cq-text"><strong>4.</strong> A software vendor (current focus: inbound and outbound network flow controls) is building a new SaaS product for enterprise tenants. A design review identifies this focus area as the unresolved architectural decision. Which option is the best recommendation?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use AWS Health Dashboard as a real-time intrusion detection engine</li><li>B. Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture</li><li>C. Use Amazon Cognito identity pools as a replacement for AWS Organizations SCPs</li><li>D. Use Reserved Instances purchased for one Region to cover usage in a different Region</li></ul>
+        <ul class="seo-cq-choices"><li>A. Count on RDS Multi-AZ alone as the cross-Region disaster recovery plan</li><li>B. Absorb unpredictable traffic spikes by scaling up a single EC2 instance only</li><li>C. Write every CloudTrail log straight into the management account for central storage</li><li>D. Automate OS patching with baselines and report compliance status</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Use CloudWatch metrics, X-Ray traces, load tests, and service-level KPIs to locate bottlenecks before changing architecture</strong></p>
-          <p>Performance design should be driven by observed or predicted workload behavior.</p>
+          <p><strong>Answer: D. Automate OS patching with baselines and report compliance status</strong></p>
+          <p>Patch strategy requires detection, scheduling, automation, and compliance evidence.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/339" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/368" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> A healthcare SaaS provider has passed initial launch and is remediating findings from a Well-Architected review. A post-incident review identifies monitoring and logging solutions as the highest-value improvement area. Which recommendation is most appropriate?</p>
+        <p class="seo-cq-text"><strong>5.</strong> A data analytics company (current focus: secrets management) is reducing operational toil in a mature AWS environment. A post-incident review identifies this focus area as the highest-value improvement area. Which recommendation is most appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>A. Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions</li><li>B. Use a single shared CloudFormation stack across dev, staging, and production</li><li>C. Skip CloudFormation drift detection and trust manual change tickets</li><li>D. Use AWS Trusted Advisor as a packet-capture utility</li></ul>
+        <ul class="seo-cq-choices"><li>A. Use manual console clicks for production deployments to retain hands-on control</li><li>B. Protect backups with encryption, cross-account copies, and restore tests</li><li>C. Open all security groups to 0.0.0.0/0 to avoid routing work</li><li>D. Use long-lived IAM access keys baked into AMIs for app authentication</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Prioritize automation for frequent, high-risk, and high-toil operational tasks before automating rare or poorly understood exceptions</strong></p>
-          <p>Automation investment should target recurring operational pain with clear success criteria.</p>
+          <p><strong>Answer: B. Protect backups with encryption, cross-account copies, and restore tests</strong></p>
+          <p>Secure backup processes must protect recovery points from deletion, compromise, and unusable restoration.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/469" data-key="2">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/423" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/continuous-improvement-for-existing-solutions/">3.0 Continuous Improvement for Existing Solutions</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> A data analytics company is reducing operational toil in a mature AWS environment. A post-incident review identifies usage report analysis for utilization as the highest-value improvement area. Which recommendation is most appropriate?</p>
+        <p class="seo-cq-text"><strong>6.</strong> A manufacturing company (current focus: performance rightsizing) is standardizing operational practices across several AWS accounts. A post-incident review identifies this focus area as the highest-value improvement area. Which recommendation is most appropriate?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use IAM password policy as the authoritative identity provider for federated users</li><li>B. Use general-purpose gp2 EBS for a workload requiring sustained 60K IOPS</li><li>C. Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance</li><li>D. Use Reserved Instances purchased in one OU to cover all OUs without sharing</li></ul>
+        <ul class="seo-cq-choices"><li>A. Choose managed alternatives when they better fit scale and operations</li><li>B. Treat CloudWatch dashboards as the documented disaster recovery runbook</li><li>C. Use public endpoints for sensitive AWS service calls instead of VPC endpoints</li><li>D. Take weekly database snapshots to meet a one-hour RPO</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Apply Savings Plans, Reserved Instances, or Spot Instances according to steady-state usage, service fit, and interruption tolerance</strong></p>
-          <p>Pricing models should match workload predictability and reliability requirements.</p>
+          <p><strong>Answer: A. Choose managed alternatives when they better fit scale and operations</strong></p>
+          <p>Managed services can improve performance and reduce operational overhead when they match the workload.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/596" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/568" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> A SaaS vendor is modernizing a monolithic application into independently deployable services. The team must improve the migration and modernization plan around governance controls for modernization initiatives. What should the solutions architect recommend?</p>
+        <p class="seo-cq-text"><strong>7.</strong> A logistics company (current focus: coexistence between migrated and on-premises systems) needs to migrate databases and integrations with minimal downtime. The team must improve the migration and modernization plan around this focus area. What should the solutions architect recommend?</p>
         
-        <ul class="seo-cq-choices"><li>A. Allow IAM Access Analyzer external-access findings to remain unreviewed</li><li>B. Disable AWS Shield Standard during migration to reduce baseline latency</li><li>C. Automate an undocumented exception before understanding the failure mode</li><li>D. Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency</li></ul>
+        <ul class="seo-cq-choices"><li>A. Call every AWS service over public endpoints regardless of how sensitive the data is</li><li>B. Let a latency-critical Aurora Serverless v2 database pause at 0 ACUs between requests</li><li>C. Use network ACLs as a stateful firewall that inspects application-layer traffic</li><li>D. Carve out services by capability and independent data, not by tier</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Add observability with logs, metrics, traces, dashboards, SLOs, and operational runbooks before increasing release frequency</strong></p>
-          <p>Modernized systems need operational visibility before teams can safely move faster.</p>
+          <p><strong>Answer: D. Carve out services by capability and independent data, not by tier</strong></p>
+          <p>Service boundaries work best when they align with business capabilities and independent data change patterns.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/520" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/598" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-solutions-architect-professional/accelerate-workload-migration-and-modernization/">4.0 Accelerate Workload Migration and Modernization</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> A global enterprise is moving several data center applications to AWS after a portfolio review. The target AWS architecture must address hybrid connectivity for migration while reducing migration risk. What is the best recommendation?</p>
+        <p class="seo-cq-text"><strong>8.</strong> A logistics company (current focus: modernization outcome measurement) needs to migrate databases and integrations with minimal downtime. A review board asks for a professional-level recommendation for this focus area. Which option best fits the workload?</p>
         
-        <ul class="seo-cq-choices"><li>A. Repurchase a custom CRM as Salesforce without evaluating data migration and integration</li><li>B. Use Direct Connect public VIFs to reach private VPC subnets during migration</li><li>C. Use a custom DNS round-robin script across hardcoded EC2 IPs</li><li>D. Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable</li></ul>
+        <ul class="seo-cq-choices"><li>A. Disable health checks on Auto Scaling groups so failed instances stay in rotation</li><li>B. Use Organizations guardrails, Config, and tagging policies as services change</li><li>C. Leave private-subnet instances unpatched since they lack an internet route</li><li>D. Skip TLS in transit because IPsec already encrypts at layer 3</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Use AWS DataSync for online file transfers to Amazon S3, Amazon EFS, or Amazon FSx when the source file system remains reachable</strong></p>
-          <p>DataSync is built for automated online movement of file data with scheduling, verification, and throughput controls.</p>
+          <p><strong>Answer: B. Use Organizations guardrails, Config, and tagging policies as services change</strong></p>
+          <p>Governance must evolve with modernization so new services do not create unmanaged risk.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/comptia-network-plus/network-security/",
       "image": "https://quizbuffet.com/icons/og/comptia-network-plus-network-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Security"
@@ -210,7 +210,7 @@
           "name": "A company policy requires encryption for all sensitive data. Which scenario describes data in transit and which describes data at rest, and what protocol protects each?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Data in transit is data actively moving across a network, for example credit card numbers sent from a browser to a payment server (protected by TLS/HTTPS) or credentials sent from a branch office to headquarters (protected by IPSec VPN); data at rest is data stored on a device…"
+            "text": "In transit is data moving over a network, such as card numbers sent to a payment server (TLS) or branch traffic (IPSec); at rest is stored data, such as a database (AES) or a laptop drive (BitLocker or FileVault)."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "What is the difference between a certificate signed by a Public Key Infrastructure (PKI) Certificate Authority and a self-signed certificate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A PKI certificate is signed by a trusted Certificate Authority (CA) that vouches for the binding between the certificate's public key and the claimed identity; browsers and operating systems ship with a pre-installed list of trusted root CAs so any certificate signed by those…"
+            "text": "A CA-signed certificate is vouched for by a trusted CA whose root ships in browsers and operating systems, so its identity is trusted; a self-signed one is signed by its own creator, so it encrypts but browsers warn it is unverified."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A healthcare provider encrypts data in transit using TLS 1.3 for all web portals. A HIPAA auditor still flags a finding. The auditor points to PHI (Protected Health Information) stored in plaintext in the database. Why does TLS alone not satisfy HIPAA encryption requirements?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TLS protects PHI only while it travels between the browser and web server; once the data arrives at the server and is written to the database it is stored in plaintext; HIPAA's Security Rule requires encryption of PHI both in transit and at rest; a database compromise,…"
+            "text": "TLS protects PHI only while it travels between browser and server; once written to the database it sits in plaintext, so a breach or stolen backup exposes it; add database or field-level encryption at rest."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "An organization's security policy requires encrypting all sensitive data at rest on laptops and all sensitive data in transit on the corporate WAN. An employee uses a personal cloud storage service (unencrypted) to sync work files from their laptop. What encryption gap does this create?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The employee's action creates two encryption gaps: first, if the cloud storage service does not encrypt data at rest, corporate files stored in the cloud are unencrypted at rest on the provider's servers, outside the organization's control and encryption policy; second, if the…"
+            "text": "Corporate files leave the laptop's disk encryption and sit with an unapproved provider outside company control, possibly unencrypted at rest there or in transit; block it with DLP and offer approved encrypted storage."
           }
         }
       ]
@@ -270,7 +270,7 @@
         <summary>A company policy requires encryption for all sensitive data. Which scenario describes data in transit and which describes data at rest, and what protocol protects each?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Data in transit is data actively moving across a network, for example credit card numbers sent from a browser to a payment server (protected by TLS/HTTPS) or credentials sent from a branch office to headquarters (protected by IPSec VPN); data at rest is data stored on a device or media, for example customer records stored in a database (protected by AES encryption at the tablespace or column level) or an employee laptop&#39;s hard drive (protected by BitLocker or FileVault full disk encryption); both must be protected because an attacker who steals a hard drive bypasses transit encryption and an attacker who intercepts network traffic bypasses at-rest encryption</li>
+            <li class="seo-sample-answer seo-sample-correct">A. In transit is data moving over a network, such as card numbers sent to a payment server (TLS) or branch traffic (IPSec); at rest is stored data, such as a database (AES) or a laptop drive (BitLocker or FileVault)</li>
             <li class="seo-sample-answer">B. Data in transit means data stored on a backup tape; data at rest means data moving through a VPN tunnel; TLS protects backup tapes and IPSec protects VPN tunnels</li>
             <li class="seo-sample-answer">C. Data in transit and data at rest are identical concepts; any data protected by AES-256 is both in transit and at rest simultaneously; the distinction is marketing terminology with no technical significance</li>
             <li class="seo-sample-answer">D. Data in transit only exists in RAM during network transmission; once written to any storage medium it becomes data at rest; TLS protects both states because it encrypts RAM buffers before data is written to disk</li>
@@ -281,12 +281,12 @@
         <summary>What is the difference between a certificate signed by a Public Key Infrastructure (PKI) Certificate Authority and a self-signed certificate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. A PKI certificate is signed by a trusted Certificate Authority (CA) that vouches for the binding between the certificate&#39;s public key and the claimed identity; browsers and operating systems ship with a pre-installed list of trusted root CAs so any certificate signed by those CAs is automatically trusted; a self-signed certificate is signed by the same entity that created it with no third-party vouching for the identity; browsers display security warnings for self-signed certificates because there is no trusted CA in the chain to verify the server&#39;s identity; PKI certificates provide authentication (who are you) in addition to enabling encryption; self-signed certificates enable encryption but not trusted authentication</li>
-            <li class="seo-sample-answer">B. PKI certificates use RSA keys while self-signed certificates use weaker DSA keys; the signing authority determines which cryptographic algorithm is used; CA-signed certificates are always more secure because RSA is stronger than DSA</li>
-            <li class="seo-sample-answer">C. Self-signed certificates are always invalid and cannot be used to establish any TLS connection; only CA-signed certificates enable HTTPS; attempting to use a self-signed certificate results in connection failure not just a warning</li>
-            <li class="seo-sample-answer">D. PKI and self-signed certificates are identical in all security properties; the only difference is cost, CA-signed certificates require payment while self-signed certificates are free; organizations on tight budgets should use self-signed certificates as a full security equivalent</li>
+            <li class="seo-sample-answer seo-sample-correct">A. A CA-signed certificate is vouched for by a trusted CA whose root ships in browsers and operating systems, so its identity is trusted; a self-signed one is signed by its own creator, so it encrypts but browsers warn it is unverified</li>
+            <li class="seo-sample-answer">B. PKI certificates use RSA keys while self-signed certificates use weaker DSA keys; the signing authority determines which cryptographic algorithm is used; CA-signed certificates are inherently more secure because RSA is stronger than DSA</li>
+            <li class="seo-sample-answer">C. Self-signed certificates are invalid in every case and cannot be used to establish any TLS connection; only CA-signed certificates enable HTTPS; attempting to use a self-signed certificate results in connection failure not just a warning</li>
+            <li class="seo-sample-answer">D. PKI and self-signed certificates are identical in all security properties; the only difference is cost: CA-signed certificates require payment while self-signed certificates are free; organizations on tight budgets should use self-signed certificates as a full security equivalent</li>
         </ul>
-        <p class="seo-sample-explain">The chain of trust is the defining difference; CAs verify the identity of certificate requestors before signing; browsers trust CAs; therefore browsers trust CA-signed certificates transitively; self-signed certificates break this chain, there is no trusted party verifying the identity claim. This is the correct answer.</p>
+        <p class="seo-sample-explain">The chain of trust is the defining difference; CAs verify the identity of certificate requestors before signing; browsers trust CAs; therefore browsers trust CA-signed certificates transitively; self-signed certificates break this chain: there is no trusted party verifying the identity claim. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/network-security/633">
         <summary>A healthcare provider encrypts data in transit using TLS 1.3 for all web portals. A HIPAA auditor still flags a finding. The auditor points to PHI (Protected Health Information) stored in plaintext in the database. Why does TLS alone not satisfy HIPAA encryption requirements?</summary>
@@ -294,7 +294,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. TLS 1.3 is not HIPAA-approved; only TLS 1.2 satisfies HIPAA requirements; upgrading to TLS 1.2 resolves the finding and makes database encryption unnecessary</li>
             <li class="seo-sample-answer">B. The finding is incorrect; TLS 1.3 encrypts data end-to-end from browser to database including the database storage layer; the auditor has misunderstood how TLS works; no additional encryption is required</li>
-            <li class="seo-sample-answer seo-sample-correct">C. TLS protects PHI only while it travels between the browser and web server; once the data arrives at the server and is written to the database it is stored in plaintext; HIPAA&#39;s Security Rule requires encryption of PHI both in transit and at rest; a database compromise, unauthorized DBA access, stolen backup tape, or misconfigured cloud storage bucket would expose all PHI without at-rest encryption; the finding requires implementing database-level encryption (transparent data encryption, column-level encryption) or application-level encryption of PHI fields before storage</li>
+            <li class="seo-sample-answer seo-sample-correct">C. TLS protects PHI only while it travels between browser and server; once written to the database it sits in plaintext, so a breach or stolen backup exposes it; add database or field-level encryption at rest</li>
             <li class="seo-sample-answer">D. HIPAA does not require encryption of data at rest; the auditor is applying GDPR requirements to a HIPAA context; at-rest encryption is a GDPR requirement but HIPAA only mandates in-transit encryption through TLS</li>
         </ul>
         <p class="seo-sample-explain">TLS terminates at the web server or load balancer; beyond that point data flows in cleartext to the database and is stored unencrypted; HIPAA&#39;s addressable implementation specification for encryption covers both states; at-rest encryption protects against the significant threat of database server compromise and backup media theft. This is the correct answer.</p>
@@ -306,7 +306,7 @@
             <li class="seo-sample-answer">A. No gap exists; the laptop&#39;s full disk encryption protects all files including those synced to cloud storage; disk encryption follows the data wherever it goes</li>
             <li class="seo-sample-answer">B. The laptop disk encryption extends to cloud-synced files because the sync agent encrypts files before uploading using the same BitLocker key; full disk encryption automatically encrypts all data leaving the device regardless of destination</li>
             <li class="seo-sample-answer">C. The gap is only a compliance issue not a technical security gap; cloud storage providers are subject to their own security standards; as long as the employee signs the provider&#39;s terms of service the data is contractually protected</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The employee&#39;s action creates two encryption gaps: first, if the cloud storage service does not encrypt data at rest, corporate files stored in the cloud are unencrypted at rest on the provider&#39;s servers, outside the organization&#39;s control and encryption policy; second, if the sync occurs over HTTP (or the cloud service uses weak transport security) data is unencrypted in transit during the sync; even if the laptop has full disk encryption the cloud copy is no longer protected by laptop encryption once it leaves the device; additionally the organization loses control over where the data resides (data locality violation) and who can access it; the fix involves prohibiting unauthorized cloud storage via DLP (Data Loss Prevention) policy and providing authorized encrypted cloud storage alternatives</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Corporate files leave the laptop&#39;s disk encryption and sit with an unapproved provider outside company control, possibly unencrypted at rest there or in transit; block it with DLP and offer approved encrypted storage</li>
         </ul>
         <p class="seo-sample-explain">Cloud sync creates uncontrolled copies of data outside the organization&#39;s encryption and access control perimeter; both in-transit (upload) and at-rest (cloud storage) encryption gaps may exist; DLP controls prevent this data exfiltration while authorized corporate cloud storage provides a compliant alternative. This is the correct answer.</p>
       </details>
@@ -316,7 +316,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The contractor&#39;s computer has a newer browser version that does not support the company&#39;s certificate format; downgrading the contractor&#39;s browser to match the employees&#39; version resolves the warnings</li>
             <li class="seo-sample-answer">B. The contractor is seeing warnings because their computer&#39;s clock is wrong; certificate validation checks the current time against the certificate validity period; a clock set to the wrong year causes all certificates to appear expired generating browser warnings</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The company&#39;s internal CA root certificate is installed in the trusted certificate store on all employee computers (via Group Policy or MDM) but has not been installed on the contractor&#39;s computer; browsers trust certificates by tracing the chain back to a root CA in their trusted store; if the internal CA root is not in the contractor&#39;s trusted store the browser cannot verify the certificate chain and displays a warning; the fix is installing the company&#39;s internal CA root certificate in the contractor&#39;s certificate store, either through Group Policy if they are domain-joined, through MDM enrollment, or manually by exporting and installing the root certificate; this is why internal CAs work seamlessly for managed devices but require additional steps for unmanaged or external devices</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The internal root CA certificate was pushed to employee machines by Group Policy or MDM but is missing from the contractor&#39;s trusted store, so the chain cannot be verified; install that root through GPO, MDM or by hand</li>
             <li class="seo-sample-answer">D. The internal CA root certificate expired six months ago when the contractor joined; all certificates signed by an expired root CA generate warnings; the company must purchase a new commercial CA root certificate to resolve warnings for all users including employees</li>
         </ul>
         <p class="seo-sample-explain">Root certificate distribution to managed devices via Group Policy or MDM is how internal CAs work transparently; the contractor&#39;s unmanaged device lacks the internal root CA in its trust store; this is the standard onboarding requirement for contractor devices on networks using internal PKI. This is the correct answer.</p>
@@ -328,7 +328,7 @@
             <li class="seo-sample-answer">A. Permission accumulation is called privilege escalation; it occurs when administrators manually assign excessive permissions; the fix is requiring manager approval for all permission grants with no automatic accumulation possible</li>
             <li class="seo-sample-answer">B. Privilege creep is prevented entirely by LDAP; LDAP directory queries automatically remove permissions when users change departments because the directory updates in real time; no manual access review is needed when LDAP is properly configured</li>
             <li class="seo-sample-answer">C. Privilege creep is intentional and acceptable; experienced employees should retain access to systems they previously used because institutional knowledge justifies the access; removing old permissions reduces productivity when employees need to recall past work</li>
-            <li class="seo-sample-answer seo-sample-correct">D. This is called privilege creep (or access creep); over time users accumulate permissions from role changes, project assignments, and temporary elevations that are never revoked when no longer needed; the transferred employees retain finance department access from their old role plus operations access from their new role, a combination no current role should have; RBAC addresses privilege creep through: role-based assignment where users receive permissions through role membership not individual grants (role changes automatically remove old permissions and add new ones); periodic access reviews (recertification campaigns) where managers certify that each user&#39;s current role assignments are still appropriate; automated role lifecycle management that triggers permission review when HR systems record a department transfer; least privilege limits each role to minimum necessary permissions so even if accumulation occurs the excess permissions are individually limited; user access reviews required by SOC 2, ISO 27001, and PCI DSS specifically target privilege creep</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Privilege creep; RBAC limits it by granting rights through role membership so a transfer swaps roles, plus periodic access reviews and HR-triggered role changes, and least privilege keeps each role&#39;s rights to the minimum needed</li>
         </ul>
         <p class="seo-sample-explain">Privilege creep is a well-documented identity and access management problem; RBAC&#39;s role-based model is specifically designed to prevent it by tying permissions to role membership rather than individual grants; access reviews (recertification) are the procedural control that catches accumulated permissions that slipped through; HR-triggered access reviews on role changes are the systematic fix. This is the correct answer.</p>
       </details>
@@ -337,7 +337,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Role explosion is normal and expected in mature RBAC systems; 500 roles for a large organization is appropriate as each unique job function requires a unique role; no redesign is needed</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Role explosion creates several problems: audit complexity (reviewing 500 roles is impractical making compliance access reviews ineffective); assignment errors (similar-sounding roles are confused during user provisioning granting wrong permissions); maintenance burden (a permission change affecting 50 similar roles requires 50 separate updates creating consistency gaps); unclear accountability (no one knows the intended purpose of roles created years ago); RBAC redesign using role engineering approaches: identify core job functions and create base roles, use role hierarchies where junior roles inherit from senior roles with additive permissions, implement attribute-based conditions (allow if department=Finance AND location=HQ) reducing combinatorial role sprawl, consolidate roles with greater than 80-90% permission overlap into one role with optional permission sets, establish role creation governance requiring business justification and a defined owner for each new role, and conduct annual role rationalization reviews to merge or retire unused roles</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Audits become impractical, similar roles get assigned by mistake and changes must be repeated across many roles; redesign with core base roles, role hierarchies, attribute-based conditions, merged near-duplicates and role governance</li>
             <li class="seo-sample-answer">C. The solution to role explosion is converting all 500 roles to a single universal admin role; reducing to one role eliminates management complexity and ensures all users have consistent access; least privilege can be enforced through other means</li>
             <li class="seo-sample-answer">D. Role explosion only affects performance not security; 500 RBAC role lookups add latency to authentication but do not create security risk; the redesign should focus on caching role assignments to improve authentication speed rather than reducing role count</li>
         </ul>
@@ -348,7 +348,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Key reuse is acceptable and recommended; using the same key reduces management complexity and the same AES-256 strength protects both states equally; the developer&#39;s suggestion should be implemented</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Reusing encryption keys between different contexts (at-rest and in-transit) creates multiple security risks: if the key is compromised through either attack vector both protections fail simultaneously, an attacker who extracts the key from TLS traffic analysis also gains the database decryption key; TLS and AES-256 disk encryption use keys differently (TLS derives session keys from the master key through key derivation functions while disk encryption uses the key directly) making raw key reuse technically problematic; key rotation policies differ, TLS session keys should rotate frequently (per-session) while database encryption keys may rotate annually making a shared key impossible to rotate appropriately for both; cryptographic best practice (key separation) requires different keys for different purposes and different contexts; proper key management with separate keys for each purpose reduces blast radius if either key is compromised</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Key separation: one compromised key would break both protections at once, and the two uses need different rotation (TLS session keys change per session); separate keys per purpose limit the blast radius</li>
             <li class="seo-sample-answer">C. The risk is performance degradation not security; using one key for both operations causes CPU contention when the database and replication system access the same key simultaneously; separate keys eliminate the CPU bottleneck</li>
             <li class="seo-sample-answer">D. AES-256 keys cannot be used for TLS; TLS uses RSA or ECC keys exclusively; AES-256 is a symmetric algorithm incompatible with TLS which requires asymmetric encryption; the developer&#39;s suggestion is technically impossible</li>
         </ul>
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/comptia-network-plus/">&larr; Back to <span translate="no">N10-009</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">N10-009</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

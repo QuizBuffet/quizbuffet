@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/cisco-ccna/network-fundamentals/",
       "image": "https://quizbuffet.com/icons/og/cisco-ccna-network-fundamentals.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Network Fundamentals"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches Routers in CCNA Objective 1.0 Network Fundamentals?",
+          "name": "Which network device forwards packets between different IP networks and, by default, does not pass broadcasts from one interface to another?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.. Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains. This is the correct answer."
+            "text": "A router."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines Layer 2 switches?",
+          "name": "What does a Layer 2 switch use to decide which port should receive an incoming Ethernet frame?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.. Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table. This is the correct answer."
+            "text": "The destination MAC address, looked up in its MAC address table."
           }
         },
         {
           "@type": "Question",
-          "name": "A small network design needs the correct device role for Routers. Which answer best describes how it functions?",
+          "name": "A router receives a packet for 10.20.30.40. Its routing table holds 10.0.0.0/8, 10.20.0.0/16 and 10.20.30.0/24 plus a default route. Which route does it use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Routers is the best match when the scenario requires this behavior: Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.. Routers forward packets between IP networks, choose paths using routing information, and…"
+            "text": "10.20.30.0/24, the longest prefix that matches. Correct. When several routes match, the most specific route (longest prefix) wins; AD and metric only compare routes to the same prefix."
           }
         },
         {
           "@type": "Question",
-          "name": "A small network design needs the correct device role for Layer 2 switches. Which answer best describes how it functions?",
+          "name": "A switch receives a unicast frame whose destination MAC address is not in its MAC address table. What happens to the frame?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Layer 2 switches is the best match when the scenario requires this behavior: Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.. Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC…"
+            "text": "It is flooded out every port in the same VLAN except the one it arrived on."
           }
         }
       ]
@@ -268,92 +268,92 @@
       <p>This domain is part of the <a href="/cisco-ccna/">Cisco CCNA practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/1">
-        <summary>Which description best matches Routers in CCNA Objective 1.0 Network Fundamentals?</summary>
+        <summary>Which network device forwards packets between different IP networks and, by default, does not pass broadcasts from one interface to another?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.</li>
-            <li class="seo-sample-answer">B. Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.</li>
-            <li class="seo-sample-answer">C. Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks.</li>
-            <li class="seo-sample-answer">D. Controllers centralize management, policy, and control for devices such as wireless access points or software-defined network components.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. A router</li>
+            <li class="seo-sample-answer">B. A Layer 2 access switch</li>
+            <li class="seo-sample-answer">C. A wireless access point</li>
+            <li class="seo-sample-answer">D. An Ethernet hub</li>
         </ul>
-        <p class="seo-sample-explain">Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. A router forwards at Layer 3 using its routing table, and each router interface is its own broadcast domain.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/5">
-        <summary>Which option correctly defines Layer 2 switches?</summary>
+        <summary>What does a Layer 2 switch use to decide which port should receive an incoming Ethernet frame?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Access points provide wireless client connectivity and bridge wireless clients into the wired network.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.</li>
-            <li class="seo-sample-answer">C. Power over Ethernet supplies electrical power and data over Ethernet cabling to devices such as access points, phones, and cameras.</li>
-            <li class="seo-sample-answer">D. A two-tier topology commonly uses access and distribution/core layers, reducing design complexity for smaller networks.</li>
+            <li class="seo-sample-answer">A. The destination IP address, looked up in its routing table</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The destination MAC address, looked up in its MAC address table</li>
+            <li class="seo-sample-answer">C. The source MAC address, looked up in its ARP cache</li>
+            <li class="seo-sample-answer">D. The TCP destination port, looked up in an access list</li>
         </ul>
-        <p class="seo-sample-explain">Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. A switch forwards a known unicast frame out the port where that MAC address was learned.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/2">
-        <summary>A small network design needs the correct device role for Routers. Which answer best describes how it functions?</summary>
+        <summary>A router receives a packet for 10.20.30.40. Its routing table holds 10.0.0.0/8, 10.20.0.0/16 and 10.20.30.0/24 plus a default route. Which route does it use?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Spine-leaf topology is the best match when the scenario requires this behavior: A spine-leaf topology connects every leaf switch to every spine switch to provide predictable east-west traffic paths.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Routers is the best match when the scenario requires this behavior: Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.</li>
-            <li class="seo-sample-answer">C. WAN topology is the best match when the scenario requires this behavior: A WAN topology connects networks across geographically separated sites using service provider, VPN, or private connectivity.</li>
-            <li class="seo-sample-answer">D. SOHO topology is the best match when the scenario requires this behavior: A small office/home office topology usually combines routing, switching, wireless, and internet edge functions in a simple design.</li>
+            <li class="seo-sample-answer">A. 10.0.0.0/8, because it is listed first in the table</li>
+            <li class="seo-sample-answer seo-sample-correct">B. 10.20.30.0/24, the longest prefix that matches</li>
+            <li class="seo-sample-answer">C. The default route, since 0.0.0.0/0 matches every destination</li>
+            <li class="seo-sample-answer">D. 10.20.0.0/16, as the middle-length mask among the matches</li>
         </ul>
-        <p class="seo-sample-explain">Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains. This fits the network scenario without confusing the device role, protocol behavior, addressing concept, or physical connection involved. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. When several routes match, the most specific route (longest prefix) wins; AD and metric only compare routes to the same prefix.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/6">
-        <summary>A small network design needs the correct device role for Layer 2 switches. Which answer best describes how it functions?</summary>
+        <summary>A switch receives a unicast frame whose destination MAC address is not in its MAC address table. What happens to the frame?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Ethernet shared media is the best match when the scenario requires this behavior: Ethernet shared media means multiple devices share the same communication medium, increasing contention compared with switched point-to-point links.</li>
-            <li class="seo-sample-answer">B. Point-to-point Ethernet is the best match when the scenario requires this behavior: Point-to-point Ethernet connects two devices directly over a dedicated link.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Layer 2 switches is the best match when the scenario requires this behavior: Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.</li>
-            <li class="seo-sample-answer">D. Interface collisions is the best match when the scenario requires this behavior: Collisions occur when devices contend for a shared medium and indicate legacy half-duplex or shared-media behavior.</li>
+            <li class="seo-sample-answer">A. It is dropped, and the switch sends an ICMP unreachable to the sender</li>
+            <li class="seo-sample-answer">B. It is sent to the default gateway so the router can find the host</li>
+            <li class="seo-sample-answer seo-sample-correct">C. It is flooded out every port in the same VLAN except the one it arrived on</li>
+            <li class="seo-sample-answer">D. It is flooded out every port on the switch across all VLANs</li>
         </ul>
-        <p class="seo-sample-explain">Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table. This fits the network scenario without confusing the device role, protocol behavior, addressing concept, or physical connection involved. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. An unknown unicast is flooded within the VLAN; the reply then lets the switch learn where the destination is.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/10">
-        <summary>A small network design needs the correct device role for Layer 3 switches. Which answer best describes how it functions?</summary>
+        <summary>On a multilayer switch, which configuration lets hosts in VLAN 10 use the switch as their default gateway?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. UDP is the best match when the scenario requires this behavior: UDP is connectionless, has less overhead than TCP, and does not provide built-in reliability or acknowledgments.</li>
-            <li class="seo-sample-answer">B. IPv4 addressing is the best match when the scenario requires this behavior: IPv4 addressing identifies hosts and networks using 32-bit addresses and subnet masks.</li>
-            <li class="seo-sample-answer">C. IPv4 subnetting is the best match when the scenario requires this behavior: IPv4 subnetting divides a larger network into smaller networks by borrowing host bits for network identification.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Layer 3 switches is the best match when the scenario requires this behavior: Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks.</li>
+            <li class="seo-sample-answer">A. A trunk port carrying VLAN 10 with the native VLAN set to 10</li>
+            <li class="seo-sample-answer">B. A port-security limit of one MAC address on each VLAN 10 access port, with violation mode restrict</li>
+            <li class="seo-sample-answer">C. An access port in VLAN 10 with spanning-tree portfast configured</li>
+            <li class="seo-sample-answer seo-sample-correct">D. An SVI (interface vlan 10) with an address in the VLAN 10 subnet and ip routing enabled</li>
         </ul>
-        <p class="seo-sample-explain">Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks. This fits the network scenario without confusing the device role, protocol behavior, addressing concept, or physical connection involved. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. The switched virtual interface is the VLAN&#39;s Layer 3 gateway; ip routing turns on routing between SVIs.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/3">
-        <summary>A network administrator is interpreting device behavior in a small lab topology. Which scenario best matches Routers?</summary>
+        <summary>Two PCs in different subnets plug into the same Layer 2 switch, and no router or SVI is configured. Each PC reaches hosts in its own subnet only. What is needed for them to talk?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to Duplex mismatch when the network evidence depends on this distinction: A duplex mismatch occurs when one side of a link uses full duplex and the other side uses half duplex, often causing late collisions and poor performance.</li>
-            <li class="seo-sample-answer">B. A scenario points to Speed mismatch when the network evidence depends on this distinction: A speed mismatch occurs when link partners are not operating at compatible speeds, often causing link failure or negotiation problems.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A scenario points to Routers when the network evidence depends on this distinction: Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.</li>
-            <li class="seo-sample-answer">D. A scenario points to TCP when the network evidence depends on this distinction: TCP is connection-oriented, provides sequencing and acknowledgments, and supports reliable delivery.</li>
+            <li class="seo-sample-answer">A. A larger MAC address table on the access switch</li>
+            <li class="seo-sample-answer">B. PoE enabled on the switch ports that connect the two PCs, so both NICs stay powered</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A router or Layer 3 switch acting as each subnet&#39;s gateway</li>
+            <li class="seo-sample-answer">D. The same DNS server address configured on both PCs</li>
         </ul>
-        <p class="seo-sample-explain">Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains. This distinction matters because the wrong concept would lead to the wrong verification step, forwarding expectation, or troubleshooting path. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. Traffic between subnets must be routed, so each host needs a reachable gateway on a Layer 3 device.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/7">
-        <summary>A network administrator is interpreting device behavior in a small lab topology. Which scenario best matches Layer 2 switches?</summary>
+        <summary>Twelve PCs in one VLAN connect to a Layer 2 switch, each on its own port. How many collision domains and broadcast domains does the switch create for them?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to IPv6 addressing when the network evidence depends on this distinction: IPv6 addressing identifies interfaces using 128-bit addresses and prefix lengths.</li>
-            <li class="seo-sample-answer">B. A scenario points to IPv6 global unicast when the network evidence depends on this distinction: IPv6 global unicast addresses are publicly routable IPv6 addresses used for communication across the internet.</li>
-            <li class="seo-sample-answer">C. A scenario points to IPv6 unique local when the network evidence depends on this distinction: IPv6 unique local addresses are private IPv6 addresses intended for internal use within an organization or site.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A scenario points to Layer 2 switches when the network evidence depends on this distinction: Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table.</li>
+            <li class="seo-sample-answer">A. One collision domain and twelve broadcast domains</li>
+            <li class="seo-sample-answer">B. One collision domain and one broadcast domain</li>
+            <li class="seo-sample-answer">C. Twelve collision domains and twelve broadcast domains</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Twelve collision domains and one broadcast domain</li>
         </ul>
-        <p class="seo-sample-explain">Layer 2 switches forward Ethernet frames within a LAN using MAC address learning and a MAC address table. This distinction matters because the wrong concept would lead to the wrong verification step, forwarding expectation, or troubleshooting path. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. Each switch port is its own collision domain, while a single VLAN is one broadcast domain.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="cisco-ccna/network-fundamentals/4">
-        <summary>A Cisco lab design must place the right device or architecture role in the correct part of the network. Which answer applies Routers most accurately?</summary>
+        <summary>A router forwards a packet from one Ethernet segment to another with no NAT configured. Which header values change as the packet leaves the router?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. IPv6 multicast is the correct operational interpretation when the forwarding, addressing, topology, or verification decision depends on this exact meaning: IPv6 multicast sends traffic to a group of interested receivers instead of broadcasting to all hosts.</li>
-            <li class="seo-sample-answer">B. Client IP parameters is the correct operational interpretation when the forwarding, addressing, topology, or verification decision depends on this exact meaning: Client IP parameters include address, subnet mask or prefix, default gateway, DNS servers, and related network settings.</li>
-            <li class="seo-sample-answer">C. Nonoverlapping Wi-Fi channels is the correct operational interpretation when the forwarding, addressing, topology, or verification decision depends on this exact meaning: Nonoverlapping Wi-Fi channels reduce co-channel interference by using channels whose frequencies do not overlap.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Routers is the correct operational interpretation when the forwarding, addressing, topology, or verification decision depends on this exact meaning: Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains.</li>
+            <li class="seo-sample-answer">A. The IP addresses change at each hop, while the MAC addresses stay the same end to end</li>
+            <li class="seo-sample-answer">B. Only the destination IP address changes, to the address of the next-hop router</li>
+            <li class="seo-sample-answer">C. Nothing changes, because routers pass the original frame through unmodified</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The source and destination MAC addresses and the IP TTL change; the IP addresses stay the same</li>
         </ul>
-        <p class="seo-sample-explain">Routers forward packets between IP networks, choose paths using routing information, and separate broadcast domains. This applies the concept at the point where a Cisco administrator must predict network behavior or choose the correct operational interpretation. This is the correct answer.</p>
+        <p class="seo-sample-explain">Correct. The router builds a new Layer 2 frame for the next hop and decrements TTL; source and destination IP are unchanged without NAT.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/cisco-ccna/">&larr; Back to <span translate="no">200-301</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">200-301</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

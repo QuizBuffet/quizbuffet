@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-solutions-architect-associate/design-resilient-architectures/",
       "image": "https://quizbuffet.com/icons/og/aws-solutions-architect-associate-design-resilient-architectures.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Design Resilient Architectures"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches Scalable architecture design in AWS Solutions Architect Associate Domain 2.0 Design Resilient Architectures?",
+          "name": "What does scalable architecture design aim for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.. Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning…"
+            "text": "Components that add or remove capacity as demand changes without a redesign."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines Loosely coupled architecture?",
+          "name": "What does a loosely coupled architecture do?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.. Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one…"
+            "text": "It cuts direct dependencies so one part's failure barely affects others."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must design a scalable or loosely coupled workload using Scalable architecture design. Which answer best describes the design concept?",
+          "name": "A retail site's traffic triples during sales events and the single web server fails under load. Which design scales best?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Scalable architecture design is the best fit when the resilient AWS architecture requires this design behavior: Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.. Scalable…"
+            "text": "Several stateless web instances in an Auto Scaling group behind a load balancer."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must design a scalable or loosely coupled workload using Loosely coupled architecture. Which answer best describes the design concept?",
+          "name": "An order service calls the shipping service directly, and orders fail whenever shipping is down. Which change decouples them?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Loosely coupled architecture is the best fit when the resilient AWS architecture requires this design behavior: Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.. Loosely…"
+            "text": "Send order events to an SQS queue that the shipping service reads."
           }
         }
       ]
@@ -266,92 +266,92 @@
       <p>This domain is part of the <a href="/aws-solutions-architect-associate/">AWS Certified Solutions Architect Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/181">
-        <summary>Which description best matches Scalable architecture design in AWS Solutions Architect Associate Domain 2.0 Design Resilient Architectures?</summary>
+        <summary>What does scalable architecture design aim for?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.</li>
-            <li class="seo-sample-answer">B. Horizontal scaling increases capacity by adding more resource instances or nodes.</li>
-            <li class="seo-sample-answer">C. Vertical scaling increases capacity by using a larger or more powerful resource.</li>
-            <li class="seo-sample-answer">D. Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Components that add or remove capacity as demand changes without a redesign</li>
+            <li class="seo-sample-answer">B. One very large server sized for the highest load the business expects in the next five years</li>
+            <li class="seo-sample-answer">C. A fixed number of instances that the operations team changes by hand at the start of each quarter</li>
+            <li class="seo-sample-answer">D. A design in which every component shares one database connection to keep the data consistent</li>
         </ul>
-        <p class="seo-sample-explain">Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application. This is the correct answer.</p>
+        <p class="seo-sample-explain">A scalable design grows and shrinks with load while the application keeps working the same way.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/185">
-        <summary>Which option correctly defines Loosely coupled architecture?</summary>
+        <summary>What does a loosely coupled architecture do?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Application Load Balancer distributes HTTP and HTTPS traffic at Layer 7 and can route based on host, path, headers, or other request attributes.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.</li>
-            <li class="seo-sample-answer">C. Amazon SQS is a managed message queue that decouples producers and consumers by storing messages until they are processed.</li>
-            <li class="seo-sample-answer">D. Amazon SNS is a managed publish/subscribe messaging service for sending notifications or fan-out messages to subscribers.</li>
+            <li class="seo-sample-answer">A. It puts all components in one deployment so that they run the same version together</li>
+            <li class="seo-sample-answer seo-sample-correct">B. It cuts direct dependencies so one part&#39;s failure barely affects others</li>
+            <li class="seo-sample-answer">C. It makes each component call the next one synchronously and wait for the answer</li>
+            <li class="seo-sample-answer">D. It stores every component&#39;s data in the same database tables to simplify joins</li>
         </ul>
-        <p class="seo-sample-explain">Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others. This is the correct answer.</p>
+        <p class="seo-sample-explain">Loose coupling uses queues, events, and APIs so components can fail, scale, and change independently.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/182">
-        <summary>A solutions architect must design a scalable or loosely coupled workload using Scalable architecture design. Which answer best describes the design concept?</summary>
+        <summary>A retail site&#39;s traffic triples during sales events and the single web server fails under load. Which design scales best?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Step Functions is the best fit when the resilient AWS architecture requires this design behavior: AWS Step Functions coordinates distributed application workflows by orchestrating steps, branching, retries, and service integrations.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Scalable architecture design is the best fit when the resilient AWS architecture requires this design behavior: Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.</li>
-            <li class="seo-sample-answer">C. Amazon API Gateway is the best fit when the resilient AWS architecture requires this design behavior: Amazon API Gateway creates and manages APIs that expose application functions, services, or serverless backends.</li>
-            <li class="seo-sample-answer">D. REST API is the best fit when the resilient AWS architecture requires this design behavior: A REST API exposes resources through standard HTTP methods for communication between clients and services.</li>
+            <li class="seo-sample-answer">A. One larger web server with more vCPUs, upgraded the night before each sale</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Several stateless web instances in an Auto Scaling group behind a load balancer</li>
+            <li class="seo-sample-answer">C. A second web server kept in another account that the team starts by hand during each sale</li>
+            <li class="seo-sample-answer">D. A cron job that restarts the web server every hour during sales to clear its memory</li>
         </ul>
-        <p class="seo-sample-explain">Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application. This matches the resilient architecture scenario without confusing scaling, decoupling, high availability, disaster recovery, observability, or service selection. This is the correct answer.</p>
+        <p class="seo-sample-explain">Stateless instances can be added during sales and removed after, with the load balancer spreading traffic.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/186">
-        <summary>A solutions architect must design a scalable or loosely coupled workload using Loosely coupled architecture. Which answer best describes the design concept?</summary>
+        <summary>An order service calls the shipping service directly, and orders fail whenever shipping is down. Which change decouples them?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Container migration decision is the best fit when the resilient AWS architecture requires this design behavior: Container migration decision determines whether packaging an application as containers will improve portability, scalability, and deployment consistency.</li>
-            <li class="seo-sample-answer">B. CloudFront as edge accelerator is the best fit when the resilient AWS architecture requires this design behavior: Amazon CloudFront caches and delivers content from edge locations to reduce latency and offload origin infrastructure.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Loosely coupled architecture is the best fit when the resilient AWS architecture requires this design behavior: Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.</li>
-            <li class="seo-sample-answer">D. Read replicas for scaling is the best fit when the resilient AWS architecture requires this design behavior: Read replicas improve read scalability by serving read traffic from replicated database copies.</li>
+            <li class="seo-sample-answer">A. Retry the direct call to the shipping service in a loop until it responds again</li>
+            <li class="seo-sample-answer">B. Merge the order and shipping services into one larger application on one server</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Send order events to an SQS queue that the shipping service reads</li>
+            <li class="seo-sample-answer">D. Give the shipping service a bigger instance so it fails less often under load</li>
         </ul>
-        <p class="seo-sample-explain">Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others. This matches the resilient architecture scenario without confusing scaling, decoupling, high availability, disaster recovery, observability, or service selection. This is the correct answer.</p>
+        <p class="seo-sample-explain">The queue holds messages while shipping is down, so orders still succeed.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/190">
-        <summary>A solutions architect must design a scalable or loosely coupled workload using Microservices architecture. Which answer best describes the design concept?</summary>
+        <summary>A monolith must be redeployed for every small change, and one team&#39;s bug takes down the whole app. Which approach helps?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Multi-Region design is the best fit when the resilient AWS architecture requires this design behavior: Multi-Region design uses more than one AWS Region to improve disaster recovery, global availability, or latency for users in different locations.</li>
-            <li class="seo-sample-answer">B. Backup and restore DR is the best fit when the resilient AWS architecture requires this design behavior: Backup and restore DR restores systems and data from backups after a disruption and is usually lower cost with longer recovery time.</li>
-            <li class="seo-sample-answer">C. Pilot light DR is the best fit when the resilient AWS architecture requires this design behavior: Pilot light DR keeps a minimal version of critical systems running so the environment can be expanded during recovery.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Microservices architecture is the best fit when the resilient AWS architecture requires this design behavior: Microservices architecture divides an application into smaller independently deployable services that can scale and evolve separately.</li>
+            <li class="seo-sample-answer">A. Add more instances of the monolith behind a load balancer in two Availability Zones</li>
+            <li class="seo-sample-answer">B. Move the monolith to a larger instance type with more memory and CPU</li>
+            <li class="seo-sample-answer">C. Turn on termination protection for the monolith&#39;s instances to avoid outages</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Split out bounded parts as services with their own deployments and data</li>
         </ul>
-        <p class="seo-sample-explain">Microservices architecture divides an application into smaller independently deployable services that can scale and evolve separately. This matches the resilient architecture scenario without confusing scaling, decoupling, high availability, disaster recovery, observability, or service selection. This is the correct answer.</p>
+        <p class="seo-sample-explain">Independent services limit the blast radius and let teams deploy separately.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/183">
-        <summary>A workload must scale as demand changes while preserving availability and reducing operational burden. Which scenario best matches Scalable architecture design?</summary>
+        <summary>A scaling test shows the web tier scales out well, but response time still climbs at peak. What should the architect check next?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to Highly available architecture when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Highly available architecture keeps a workload accessible by reducing single points of failure and using redundant components.</li>
-            <li class="seo-sample-answer">B. A design points to Fault-tolerant architecture when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Fault-tolerant architecture continues operating through component failures with minimal or no interruption.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A design points to Scalable architecture design when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.</li>
-            <li class="seo-sample-answer">D. A design points to Multi-AZ design when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Multi-AZ design deploys resources across multiple Availability Zones to reduce the impact of an AZ failure.</li>
+            <li class="seo-sample-answer">A. Whether the Auto Scaling group uses enough Availability Zones to spread the instances</li>
+            <li class="seo-sample-answer">B. Whether the instances use the latest AMI from the marketplace with current packages</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Whether a shared tier, such as the database, has become the bottleneck</li>
+            <li class="seo-sample-answer">D. Whether CloudWatch detailed monitoring is turned on for the web instances</li>
         </ul>
-        <p class="seo-sample-explain">Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application. This distinction matters because choosing a nearby concept would lead to the wrong scaling method, coupling model, failover strategy, recovery target, or availability design. This is the correct answer.</p>
+        <p class="seo-sample-explain">Scaling one tier moves the bottleneck to the next tier that cannot scale.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/187">
-        <summary>A resilient architecture decision must choose the correct AWS service or pattern. Which scenario best matches Loosely coupled architecture?</summary>
+        <summary>Which pair of services is commonly used to decouple components in AWS?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to Active-active failover when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Active-active failover runs workloads in multiple locations at the same time so traffic can continue if one location fails.</li>
-            <li class="seo-sample-answer">B. A design points to RPO when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Recovery point objective is the maximum acceptable amount of data loss measured in time.</li>
-            <li class="seo-sample-answer">C. A design points to RTO when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Recovery time objective is the maximum acceptable time to restore service after a disruption.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A design points to Loosely coupled architecture when the scalability, decoupling, availability, or recovery requirement depends on this distinction: Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others.</li>
+            <li class="seo-sample-answer">A. Amazon EBS and AWS Direct Connect, linked through a shared volume</li>
+            <li class="seo-sample-answer">B. AWS IAM and AWS KMS, which share identity and key data between apps</li>
+            <li class="seo-sample-answer">C. Amazon Route 53 and AWS Certificate Manager, which pass requests by DNS</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Amazon SQS and Amazon SNS</li>
         </ul>
-        <p class="seo-sample-explain">Loosely coupled architecture reduces direct dependencies between components so failures, scaling, or changes in one component have less impact on others. This distinction matters because choosing a nearby concept would lead to the wrong scaling method, coupling model, failover strategy, recovery target, or availability design. This is the correct answer.</p>
+        <p class="seo-sample-explain">Queues and publish-subscribe topics let producers and consumers work independently.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-resilient-architectures/184">
-        <summary>A resilient AWS workload must use the correct scaling, compute, container, edge, or service pattern. Which answer applies Scalable architecture design most accurately?</summary>
+        <summary>Which practice makes it easiest for an application to scale horizontally?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Service quotas is the correct architecture choice when the resilient design decision depends on this exact meaning: Service quotas define maximum allowed usage for AWS resources and must be considered when designing standby or scaling environments.</li>
-            <li class="seo-sample-answer">B. Throttling is the correct architecture choice when the resilient design decision depends on this exact meaning: Throttling limits request rates or service usage and can affect workload reliability if retry and scaling designs do not account for it.</li>
-            <li class="seo-sample-answer">C. Amazon RDS Proxy is the correct architecture choice when the resilient design decision depends on this exact meaning: Amazon RDS Proxy pools and manages database connections to improve application scalability and resilience during database failover.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Scalable architecture design is the correct architecture choice when the resilient design decision depends on this exact meaning: Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application.</li>
+            <li class="seo-sample-answer">A. Saving each user&#39;s session on the local disk of the server that handled the login</li>
+            <li class="seo-sample-answer">B. Hard-coding the IP addresses of the other servers into each instance&#39;s configuration</li>
+            <li class="seo-sample-answer">C. Running the database on the same instance as the web server for faster local calls</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Keeping instances stateless and storing state in shared services</li>
         </ul>
-        <p class="seo-sample-explain">Scalable architecture design allows workload components to increase or decrease capacity as demand changes without redesigning the whole application. This applies the concept at the point where a solutions architect must choose a resilient design that meets business requirements for availability, scaling, failure isolation, and recovery. This is the correct answer.</p>
+        <p class="seo-sample-explain">Any instance can then serve any request, so instances can be added or removed freely.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-solutions-architect-associate/">&larr; Back to <span translate="no">SAA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SAA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

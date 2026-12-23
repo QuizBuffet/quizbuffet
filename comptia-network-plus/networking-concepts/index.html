@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/comptia-network-plus/networking-concepts/",
       "image": "https://quizbuffet.com/icons/og/comptia-network-plus-networking-concepts.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Networking Concepts"
@@ -210,7 +210,7 @@
           "name": "What is the primary purpose of the OSI (Open Systems Interconnection) reference model in networking?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The OSI model is a conceptual framework that standardizes how different network systems communicate by dividing the communication process into seven distinct layers, each with specific functions, enabling interoperability between products from different vendors."
+            "text": "The OSI model is a vendor-neutral, seven-layer conceptual framework that lets systems from different vendors interoperate."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "Which of the following best describes the function of Layer 1 (Physical) of the OSI model?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Layer 1 is responsible for the transmission and reception of raw bit streams over a physical medium, defining electrical signals, light pulses, or radio frequencies, as well as connector types, cable specifications, and signaling standards."
+            "text": "Layer 1 transmits raw bits over the medium as electrical, light, or radio signals and defines connectors and cabling."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A network technician confirms that physical cables are intact and NICs are functional, but two devices on the same network segment still cannot communicate. Using a bottom-to-top OSI troubleshooting approach, which layer should the technician investigate next?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Layer 2. Data Link, because physical connectivity at Layer 1 is confirmed and the next layer up handles MAC addressing and frame delivery on the same network segment."
+            "text": "Layer 2 (Data Link), because Layer 1 is confirmed and the next layer up handles MAC addressing and local frame delivery."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "Which of the following correctly matches each OSI layer with its associated Protocol Data Unit (PDU)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Layer 1 = Bit, Layer 2 = Frame, Layer 3 = Packet, Layer 4 = Segment, Layers 5-7 = Data."
+            "text": "Layer 1 = Bit, Layer 2 = Frame, Layer 3 = Packet, Layer 4 = Segment."
           }
         }
       ]
@@ -271,8 +271,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. The OSI model is a physical cabling standard that defines how network cables must be installed in enterprise environments</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The OSI model is a conceptual framework that standardizes how different network systems communicate by dividing the communication process into seven distinct layers, each with specific functions, enabling interoperability between products from different vendors</li>
-            <li class="seo-sample-answer">C. The OSI model is a proprietary Cisco standard that applies only to equipment running IOS-based operating systems</li>
+            <li class="seo-sample-answer">B. The OSI model is a proprietary Cisco standard that applies only to equipment running IOS-based operating systems</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The OSI model is a vendor-neutral, seven-layer conceptual framework that lets systems from different vendors interoperate</li>
             <li class="seo-sample-answer">D. The OSI model is an outdated framework replaced entirely by the TCP/IP model and no longer relevant to modern networking</li>
         </ul>
         <p class="seo-sample-explain">The OSI model is a vendor-neutral conceptual framework that divides network communication into seven layers (Physical, Data Link, Network, Transport, Session, Presentation, Application), each with defined functions, enabling interoperability between different systems and vendors, and providing a common language for troubleshooting. This is the correct answer.</p>
@@ -282,8 +282,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Layer 1 is responsible for organizing data into frames and providing error detection using MAC addresses</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 1 is responsible for the transmission and reception of raw bit streams over a physical medium, defining electrical signals, light pulses, or radio frequencies, as well as connector types, cable specifications, and signaling standards</li>
-            <li class="seo-sample-answer">C. Layer 1 is responsible for assigning logical IP addresses and determining the best path for data to travel between networks</li>
+            <li class="seo-sample-answer">B. Layer 1 is responsible for assigning logical IP addresses and determining the best path for data to travel between networks</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Layer 1 transmits raw bits over the medium as electrical, light, or radio signals and defines connectors and cabling</li>
             <li class="seo-sample-answer">D. Layer 1 is responsible for establishing, managing, and terminating sessions between communicating applications</li>
         </ul>
         <p class="seo-sample-explain">Layer 1 (Physical) defines the physical and electrical characteristics of the network, including how bits are transmitted as electrical signals over copper, light pulses over fiber, or radio waves over wireless; it also defines connector types (RJ45, LC, SC), cable specifications, and pin layouts. This is the correct answer.</p>
@@ -292,10 +292,10 @@
         <summary>A network technician confirms that physical cables are intact and NICs are functional, but two devices on the same network segment still cannot communicate. Using a bottom-to-top OSI troubleshooting approach, which layer should the technician investigate next?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Layer 7. Application, because the problem is likely a misconfigured application on one of the devices</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 2. Data Link, because physical connectivity at Layer 1 is confirmed and the next layer up handles MAC addressing and frame delivery on the same network segment</li>
-            <li class="seo-sample-answer">C. Layer 4. Transport, because TCP session establishment is the most common cause of same-segment communication failures</li>
-            <li class="seo-sample-answer">D. Layer 3. Network, because IP addressing issues are always the root cause when two devices cannot communicate</li>
+            <li class="seo-sample-answer">A. Layer 7 (Application), because the problem is likely a misconfigured application on one of the devices</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Layer 2 (Data Link), because Layer 1 is confirmed and the next layer up handles MAC addressing and local frame delivery</li>
+            <li class="seo-sample-answer">C. Layer 4 (Transport), because TCP session establishment is the most common cause of same-segment communication failures</li>
+            <li class="seo-sample-answer">D. Layer 3 (Network), because IP addressing errors are the most common root cause when two hosts cannot communicate</li>
         </ul>
         <p class="seo-sample-explain">Using the bottom-to-top OSI troubleshooting methodology, once Layer 1 (Physical) is confirmed operational, the next layer to investigate is Layer 2 (Data Link), which handles MAC addressing, frame delivery, and switching on the same network segment. This is the correct answer.</p>
       </details>
@@ -303,8 +303,8 @@
         <summary>Which of the following correctly matches each OSI layer with its associated Protocol Data Unit (PDU)?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Layer 1 = Frame, Layer 2 = Packet, Layer 3 = Segment, Layer 4 = Bit</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 1 = Bit, Layer 2 = Frame, Layer 3 = Packet, Layer 4 = Segment, Layers 5-7 = Data</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Layer 1 = Bit, Layer 2 = Frame, Layer 3 = Packet, Layer 4 = Segment</li>
+            <li class="seo-sample-answer">B. Layer 1 = Frame, Layer 2 = Packet, Layer 3 = Segment, Layer 4 = Bit</li>
             <li class="seo-sample-answer">C. Layer 1 = Packet, Layer 2 = Segment, Layer 3 = Frame, Layer 4 = Bit</li>
             <li class="seo-sample-answer">D. Layer 1 = Bit, Layer 2 = Segment, Layer 3 = Frame, Layer 4 = Packet</li>
         </ul>
@@ -314,45 +314,45 @@
         <summary>A technician installs a 130-meter copper Ethernet cable run between two buildings and notices that network performance is poor with frequent errors. What Layer 1 phenomenon is most likely causing this issue?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. MAC flooding, an attacker is overwhelming the switch&#39;s CAM table, degrading performance on the cable segment</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Attenuation, the cable exceeds the maximum recommended distance for the cable standard, causing signal strength to degrade to the point where the receiving device cannot reliably interpret the transmitted bits</li>
-            <li class="seo-sample-answer">C. ARP poisoning, a rogue device on the network is intercepting frames between the two buildings</li>
-            <li class="seo-sample-answer">D. MTU mismatch, the maximum transmission unit configured on each end of the cable is inconsistent, causing fragmentation</li>
+            <li class="seo-sample-answer">A. MAC flooding; an attacker is overwhelming the switch&#39;s CAM table, degrading performance on the cable segment</li>
+            <li class="seo-sample-answer">B. ARP poisoning; a rogue device on the network is intercepting frames between the two buildings</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Attenuation: the run exceeds the 100-meter copper Ethernet limit, so the signal weakens before reaching the receiver</li>
+            <li class="seo-sample-answer">D. MTU mismatch; the maximum transmission unit configured on each end of the cable is inconsistent, causing fragmentation</li>
         </ul>
-        <p class="seo-sample-explain">Attenuation is the loss of signal strength over distance. Cat5e/Cat6 copper Ethernet is rated to a maximum of 100 meters; a 130-meter run exceeds this limit, causing the signal to degrade below the threshold needed for reliable bit interpretation at Layer 1. This is the correct answer.</p>
+        <p class="seo-sample-explain">Attenuation is the loss of signal strength over distance; Cat5e/Cat6 copper Ethernet is rated to a maximum of 100 meters; a 130-meter run exceeds this limit, causing the signal to degrade below the threshold needed for reliable bit interpretation at Layer 1. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/22">
         <summary>A user is transferring a large 10 GB file over a network using a protocol that supports session checkpointing. The transfer fails at 7 GB due to a network interruption. After the connection is restored, the transfer resumes from the 7 GB checkpoint rather than restarting from the beginning. Which OSI layer feature enables this behavior?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Layer 4 TCP acknowledgment numbers, TCP tracks exactly which bytes have been received and resumes transmission from the last acknowledged byte after reconnection</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 5 Session layer checkpointing, the Session layer inserts synchronization points into the data stream; when a session is interrupted and re-established, communication can resume from the last checkpoint rather than restarting the entire transfer</li>
-            <li class="seo-sample-answer">C. Layer 3 packet fragmentation and reassembly, the Network layer tracks all fragments and only retransmits missing fragments after the connection is restored</li>
-            <li class="seo-sample-answer">D. Layer 2 CRC error detection, the Data Link layer detects the exact point where data corruption occurred and requests only the corrupted frames to be retransmitted</li>
+            <li class="seo-sample-answer">A. Layer 4 TCP acknowledgment numbers; TCP tracks exactly which bytes have been received and resumes transmission from the last acknowledged byte after reconnection</li>
+            <li class="seo-sample-answer">B. Layer 3 packet fragmentation and reassembly; the Network layer tracks all fragments and only retransmits missing fragments after the connection is restored</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Layer 5 checkpointing: synchronization points in the data stream let an interrupted session resume from the last one</li>
+            <li class="seo-sample-answer">D. Layer 2 CRC error detection; the Data Link layer detects the exact point where data corruption occurred and requests only the corrupted frames to be retransmitted</li>
         </ul>
-        <p class="seo-sample-explain">The Session layer (Layer 5) provides synchronization through checkpoint insertion, these checkpoints mark positions in the data stream so that if a session is interrupted and later re-established, the transfer can resume from the last successfully acknowledged checkpoint rather than retransmitting all data from the beginning. This is the correct answer.</p>
+        <p class="seo-sample-explain">The Session layer (Layer 5) provides synchronization through checkpoint insertion; these checkpoints mark positions in the data stream so that if a session is interrupted and later re-established, the transfer can resume from the last successfully acknowledged checkpoint rather than retransmitting all data from the beginning. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/23">
         <summary>A network engineer is analyzing why a remote desktop session (RDP) disconnects after exactly 30 minutes of idle time, even though the underlying TCP connection and IP routing remain fully functional. At which OSI layer is this behavior configured, and what is the mechanism responsible?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Layer 1, the physical switch port is configured with a 30-minute power timeout that disables the port during idle periods</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 5, the session idle timeout is a Session layer parameter that terminates the application dialogue after a defined period of inactivity; the TCP connection (Layer 4) and IP routing (Layer 3) remain intact, but the Session layer ends the logical session between the client and server applications</li>
-            <li class="seo-sample-answer">C. Layer 4, the TCP keepalive timer is set to 30 minutes and terminates the connection when no keepalive response is received within that window</li>
-            <li class="seo-sample-answer">D. Layer 3, a router ACL is configured to drop all packets from idle connections after 30 minutes to conserve routing table resources</li>
+            <li class="seo-sample-answer">A. Layer 1; the physical switch port is configured with a 30-minute power timeout that disables the port during idle periods</li>
+            <li class="seo-sample-answer">B. Layer 4; the TCP keepalive timer is set to 30 minutes and terminates the connection when no keepalive response is received within that window</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Layer 5: a session idle timeout ends the application dialogue while the TCP connection and IP routing stay up</li>
+            <li class="seo-sample-answer">D. Layer 3; a router ACL is configured to drop all packets from idle connections after 30 minutes to conserve routing table resources</li>
         </ul>
-        <p class="seo-sample-explain">Session idle timeouts operate at Layer 5 (Session), they define how long an application dialogue can remain inactive before the session is terminated; the RDP server&#39;s session timeout policy ends the logical session between client and server applications while the underlying TCP connection (Layer 4) and IP routing (Layer 3) remain fully operational. This is the correct answer.</p>
+        <p class="seo-sample-explain">Session idle timeouts operate at Layer 5 (Session); they define how long an application dialogue can remain inactive before the session is terminated; the RDP server&#39;s session timeout policy ends the logical session between client and server applications while the underlying TCP connection (Layer 4) and IP routing (Layer 3) remain fully operational. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-network-plus/networking-concepts/3">
         <summary>A user reports they can reach a web server at 203.0.113.50 by typing the IP address directly in their browser, but navigating to www.company.com fails with a &#39;server not found&#39; error. Using the OSI model, which layers are involved in diagnosing this issue and what is the most likely root cause?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Only Layer 1 is involved, the problem is a physical cable issue causing intermittent connectivity that affects name resolution but not direct IP access</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Layer 3 and Layer 7 are both involved. Layer 3 confirms IP routing is functional (direct IP access works), while Layer 7 points to a DNS resolution failure since the Application layer service responsible for translating hostnames to IP addresses is not functioning correctly</li>
-            <li class="seo-sample-answer">C. Only Layer 4 is involved, the TCP session to port 80 is being blocked by a firewall when hostnames are used but not when IP addresses are used</li>
-            <li class="seo-sample-answer">D. Only Layer 2 is involved, the MAC address table on the local switch is corrupt and only allows traffic to known IP addresses</li>
+            <li class="seo-sample-answer">A. Only Layer 1 is involved; the problem is a physical cable issue causing intermittent connectivity that affects name resolution but not direct IP access</li>
+            <li class="seo-sample-answer">B. Only Layer 2 is involved; the MAC address table on the local switch is corrupt and only allows traffic to known IP addresses</li>
+            <li class="seo-sample-answer">C. Only Layer 4 is involved; the TCP session to port 80 is being blocked by a firewall when hostnames are used but not when IP addresses are used</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Layers 3 and 7: direct IP access proves routing works, so the failure is DNS name resolution at the Application layer</li>
         </ul>
-        <p class="seo-sample-explain">This scenario requires OSI analysis across multiple layers: Layer 3 (Network) is confirmed functional because the direct IP address routes correctly to the server; Layer 7 (Application) is where DNS operates, the failure to resolve www.company.com to an IP address is a DNS service failure at the Application layer. This is the correct answer.</p>
+        <p class="seo-sample-explain">This scenario requires OSI analysis across multiple layers: Layer 3 (Network) is confirmed functional because the direct IP address routes correctly to the server; Layer 7 (Application) is where DNS operates; the failure to resolve www.company.com to an IP address is a DNS service failure at the Application layer. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/comptia-network-plus/">&larr; Back to <span translate="no">N10-009</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">N10-009</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

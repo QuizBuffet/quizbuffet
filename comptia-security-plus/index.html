@@ -271,31 +271,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A data center requires dual-person integrity (DPI) for all changes to production systems, two authorized personnel must be present for any production modification. This control is BEST categorized as which type and category?",
+          "text": "After detecting ransomware on a system, a security team isolates the infected machine, removes the malware, restores data from clean backups, and patches the vulnerability that was exploited. These response actions are BEST categorized as:",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "Technical preventive, it uses a system to require two approvals"
-            },
-            {
-              "@type": "Answer",
               "position": 1,
-              "text": "Managerial corrective, it is a policy that corrects errors after they occur"
+              "text": "Preventive controls, because isolating the machine prevents the ransomware from spreading further"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Physical detective, it detects when unauthorized persons enter the data center"
+              "text": "Detective controls: they identify what the ransomware did to the system"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Compensating controls, because they substitute for the preventive control that failed to stop the attack"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 3,
-            "text": "Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes",
+            "position": 0,
+            "text": "Corrective controls, because they remediate the incident and restore normal operations",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "DPI as a human-enforced presence requirement is an operational control (relying on people following procedures) and preventive (prevents unauthorized single-person changes before they occur). This is the correct answer."
+              "text": "The incident response actions, isolate, remove, restore, patch, are corrective controls responding to and remediating an active security incident. This is the correct answer."
             }
           }
         },
@@ -303,63 +303,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A user opens a JPEG image attached to an email. The image causes the image viewer application to crash and installs malware. What type of image-based attack occurred?",
+          "text": "A threat actor exfiltrates data slowly over 6 months, averaging 50MB per day rather than a large one-time transfer. How does slow exfiltration complicate detection and what specific controls are needed?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Steganography, malware was hidden in the image pixels"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Watering hole attack, the user visited a compromised website containing the image"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "QR code attack, the image contained a hidden QR code"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer's parsing code, enabling arbitrary code execution that installed malware",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Malformed image files exploiting parser vulnerabilities is a well-documented attack technique. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "An organization's web application has a SQL injection vulnerability. This is an example of which type of vulnerable software attack surface?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Client-based, the vulnerability is in the user's browser"
+              "text": "Slow exfiltration is not a real technique, since attackers prefer to move quickly"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Removable device, the SQL injection comes from a USB drive"
+              "text": "Standard DLP policies block all slow exfiltration regardless of data type"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Client-based, the SQL queries are generated by installed client software"
+              "text": "Slow exfiltration is impossible to detect: organizations should accept this risk"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user's device",
+            "text": "It blends with normal traffic, so cumulative trends, baselines, and data labels matter",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Server-side SQL injection is an agentless vulnerability, attackers exploit it through standard HTTP requests without needing any installed attack tool. This is the correct answer."
+              "text": "Low-and-slow exfiltration defeats point-in-time DLP thresholds, detection requires longitudinal analysis, behavioral baselining, and content-based controls. This is the correct answer."
             }
           }
         },
@@ -367,31 +335,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Which of the following BEST describes the purpose of data classification in an organization?",
+          "text": "A SOC team wants to implement impossible travel detection across their environment. They plan to use authentication log latitude/longitude data from the identity provider. What implementation challenges and false positive sources must they account for?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Data classification is the process of encrypting all organizational data using a single encryption standard regardless of sensitivity"
+              "text": "Impossible travel detection is simple, since IP geolocation is reliably accurate"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Data classification is a process for organizing files into folders on a file system to improve retrieval speed"
+              "text": "Implement impossible travel for executive accounts only: other users create too many false positives"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Data classification is a compliance requirement that applies only to government and military organizations handling classified national security information"
+              "text": "IP geolocation is precise to street level: false positives are negligible"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data",
+            "text": "Geolocation errors, VPNs, cloud and CDN egress, and unsynchronized timestamps",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Data classification assigns sensitivity labels to data so that appropriate protective controls can be applied based on the data's value and risk, enabling proportional security investment. This is the correct answer."
+              "text": "Practical impossible travel detection requires addressing multiple false positive sources, VPN, geolocation accuracy, cloud authentication, and CDN proxying all require specific handling. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is the 3-2-1 backup rule and how does it protect against different failure modes?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "The 3-2-1 rule means backing up data three times per day, because backup frequency is the main consideration"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "The 3-2-1 rule specifies three years of retention, two backup software products, and one approved encryption algorithm"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "The 3-2-1 rule is outdated, because modern cloud storage makes keeping multiple separate copies of data unnecessary"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Three copies of data, on two kinds of media, with one copy offsite, so a disk, media, or site loss still leaves a copy",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "The 3-2-1 rule ensures data survival across multiple failure scenarios: hardware failure, media failure, and site-level disaster are all addressed. This is the correct answer."
             }
           }
         },
@@ -404,26 +404,26 @@
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Asset inventory is a financial control for depreciation, it has no security purpose"
+              "text": "Asset inventory is a financial control for depreciation; it has no security purpose"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Asset inventory only matters for physical hardware, software assets are tracked by vendors"
+              "text": "Asset inventory only matters for physical hardware; software assets are tracked by vendors"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Asset inventory only needs to be accurate at the time of audit, real-time accuracy is not required for security"
+              "text": "Asset inventory only needs to be accurate at the time of audit; real-time accuracy is not required for security"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Asset inventory serves critical security functions: you cannot protect what you don't know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals",
+            "text": "You cannot protect what you do not know: it drives patch coverage, breach scoping, and rogue device detection",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control, all critical security functions. This is the correct answer."
+              "text": "Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control; all critical security functions. Asset inventory serves critical security functions: you cannot protect what you don't know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals. This is the correct answer."
             }
           }
         },
@@ -436,26 +436,26 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "This rule detects SQL injection, authentication failures indicate database query errors"
+              "text": "This rule detects SQL injection: authentication failures indicate database query errors"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "This rule has no evasion vulnerabilities, it detects all brute force attacks comprehensively"
+              "text": "This rule has no evasion vulnerabilities; it detects all brute force attacks comprehensively"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "This rule detects DDoS attacks, high authentication failure rates indicate volumetric attacks"
+              "text": "This rule detects DDoS attacks: high authentication failure rates indicate volumetric attacks"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines",
+            "text": "Single-IP brute force; it is evaded by distributed, slow, or spraying attacks",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques, user-centric and behavioral detection addresses these gaps. This is the correct answer."
+              "text": "The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques; user-centric and behavioral detection addresses these gaps. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying; improvements include user-centric alerting and UEBA behavioral baselines. This is the correct answer."
             }
           }
         },
@@ -463,31 +463,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "What is Single Loss Expectancy (SLE) and how is it calculated?",
+          "text": "What is the role of a security committee in organizational governance and how does it differ from the board's cybersecurity oversight role?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "SLE is the total annual cost of a specific risk, it represents the expected annual financial impact of a risk"
+              "text": "Security committees are redundant with board oversight; organizations should choose one or the other"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Only large organizations need security committees; smaller organizations can manage security through the CISO alone"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "SLE includes all costs associated with a risk, it represents the worst-case maximum possible loss"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "SLE is always identical to asset value, exposure factors are used only for partial loss scenarios"
+              "text": "Security committees make operational security decisions; they manage day-to-day security operations"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output",
+            "position": 3,
+            "text": "A cross-functional management body that approves policies and risk acceptance and meets more often than the board",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "SLE = Asset Value × Exposure Factor, representing the expected monetary loss from a single occurrence of a specific risk event based on what portion of the asset's value would be lost. This is the correct answer."
+              "text": "Security committees provide cross-functional decision making, policy approval, exception and risk acceptance, security investment prioritization, incident review, and more frequent governance between board meetings; distinct from but complementary to board-level strategic oversight. This is the correct answer."
             }
           }
         },
@@ -495,31 +495,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An information security policy is issued by the CEO and signed by the CISO. One year later the CISO leaves. An employee who violates the policy argues it is no longer valid because the signing CISO is gone. How should information security policies be structured to ensure perpetual organizational authority?",
+          "text": "What is supply chain analysis in the context of third-party risk management and why has it become increasingly important?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
+              "position": 0,
+              "text": "Supply chain analysis only applies to physical goods supply chains; software and service providers are not part of supply chain risk analysis"
+            },
+            {
+              "@type": "Answer",
               "position": 1,
-              "text": "Policies signed by a specific individual are invalidated when that individual leaves, update all policies when key signatories change"
+              "text": "Supply chain risk only applies to hardware components; software supply chain is not a meaningful risk category"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Replace all policies whenever key signatories change, current signatures ensure policy validity"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Only the board can issue valid security policies, management-level policies have no organizational authority"
+              "text": "Supply chain analysis is a procurement function; security teams are not involved in supply chain assessment"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 0,
-            "text": "Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: 'This policy is issued by the Chief Information Security Officer on behalf of the organization' rather than 'signed by Jane Smith, CISO'; when a new CISO is appointed they inherit the role's authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes",
+            "position": 3,
+            "text": "Assessing risks across vendors, their suppliers, and software dependencies, now vital after major supply chain attacks",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Role-based rather than individual-based authority, board or executive committee adoption for highest-level policies, a policy management framework delegating authority to the CISO role, annual reaffirmation, and organizational document ownership ensure perpetual policy authority. This is the correct answer."
+              "text": "Supply chain analysis identifies security risks from the extended vendor ecosystem including direct vendors, their vendors, software dependencies, and cloud service interdependencies; increasingly important due to high-profile supply chain attacks exploiting trusted vendor relationships, modern software dependency complexity, and regulatory requirements. This is the correct answer."
             }
           }
         }
@@ -705,84 +705,84 @@
       
       <h2 id="sample-questions">SY0-701 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/general-security-concepts/12" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/general-security-concepts/30" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/general-security-concepts/">1.0 General Security Concepts</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> A data center requires dual-person integrity (DPI) for all changes to production systems, two authorized personnel must be present for any production modification. This control is BEST categorized as which type and category?</p>
+        <p class="seo-cq-text"><strong>1.</strong> After detecting ransomware on a system, a security team isolates the infected machine, removes the malware, restores data from clean backups, and patches the vulnerability that was exploited. These response actions are BEST categorized as:</p>
         
-        <ul class="seo-cq-choices"><li>A. Technical preventive, it uses a system to require two approvals</li><li>B. Managerial corrective, it is a policy that corrects errors after they occur</li><li>C. Physical detective, it detects when unauthorized persons enter the data center</li><li>D. Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes</li></ul>
+        <ul class="seo-cq-choices"><li>A. Corrective controls, because they remediate the incident and restore normal operations</li><li>B. Preventive controls, because isolating the machine prevents the ransomware from spreading further</li><li>C. Detective controls: they identify what the ransomware did to the system</li><li>D. Compensating controls, because they substitute for the preventive control that failed to stop the attack</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Operational preventive, it is a human-enforced procedure requiring two people to prevent unauthorized or erroneous changes</strong></p>
-          <p>DPI as a human-enforced presence requirement is an operational control (relying on people following procedures) and preventive (prevents unauthorized single-person changes before they occur). This is the correct answer.</p>
+          <p><strong>Answer: A. Corrective controls, because they remediate the incident and restore normal operations</strong></p>
+          <p>The incident response actions, isolate, remove, restore, patch, are corrective controls responding to and remediating an active security incident. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/246" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/204" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/threats-vulnerabilities-and-mitigations/">2.0 Threats, Vulnerabilities, and Mitigations</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A user opens a JPEG image attached to an email. The image causes the image viewer application to crash and installs malware. What type of image-based attack occurred?</p>
+        <p class="seo-cq-text"><strong>2.</strong> A threat actor exfiltrates data slowly over 6 months, averaging 50MB per day rather than a large one-time transfer. How does slow exfiltration complicate detection and what specific controls are needed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Steganography, malware was hidden in the image pixels</li><li>B. Watering hole attack, the user visited a compromised website containing the image</li><li>C. Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer&#39;s parsing code, enabling arbitrary code execution that installed malware</li><li>D. QR code attack, the image contained a hidden QR code</li></ul>
+        <ul class="seo-cq-choices"><li>A. Slow exfiltration is not a real technique, since attackers prefer to move quickly</li><li>B. It blends with normal traffic, so cumulative trends, baselines, and data labels matter</li><li>C. Standard DLP policies block all slow exfiltration regardless of data type</li><li>D. Slow exfiltration is impossible to detect: organizations should accept this risk</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Image parsing vulnerability exploitation, the malformed JPEG triggered a buffer overflow or memory corruption in the image viewer&#39;s parsing code, enabling arbitrary code execution that installed malware</strong></p>
-          <p>Malformed image files exploiting parser vulnerabilities is a well-documented attack technique. This is the correct answer.</p>
+          <p><strong>Answer: B. It blends with normal traffic, so cumulative trends, baselines, and data labels matter</strong></p>
+          <p>Low-and-slow exfiltration defeats point-in-time DLP thresholds, detection requires longitudinal analysis, behavioral baselining, and content-based controls. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/262" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/threats-vulnerabilities-and-mitigations/532" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/threats-vulnerabilities-and-mitigations/">2.0 Threats, Vulnerabilities, and Mitigations</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> An organization&#39;s web application has a SQL injection vulnerability. This is an example of which type of vulnerable software attack surface?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A SOC team wants to implement impossible travel detection across their environment. They plan to use authentication log latitude/longitude data from the identity provider. What implementation challenges and false positive sources must they account for?</p>
         
-        <ul class="seo-cq-choices"><li>A. Client-based, the vulnerability is in the user&#39;s browser</li><li>B. Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user&#39;s device</li><li>C. Removable device, the SQL injection comes from a USB drive</li><li>D. Client-based, the SQL queries are generated by installed client software</li></ul>
+        <ul class="seo-cq-choices"><li>A. Impossible travel detection is simple, since IP geolocation is reliably accurate</li><li>B. Implement impossible travel for executive accounts only: other users create too many false positives</li><li>C. IP geolocation is precise to street level: false positives are negligible</li><li>D. Geolocation errors, VPNs, cloud and CDN egress, and unsynchronized timestamps</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Agentless, the SQL injection vulnerability exists in the server-side web application code that users access without installing any client software; attackers exploit it directly through HTTP requests without needing software on the user&#39;s device</strong></p>
-          <p>Server-side SQL injection is an agentless vulnerability, attackers exploit it through standard HTTP requests without needing any installed attack tool. This is the correct answer.</p>
+          <p><strong>Answer: D. Geolocation errors, VPNs, cloud and CDN egress, and unsynchronized timestamps</strong></p>
+          <p>Practical impossible travel detection requires addressing multiple false positive sources, VPN, geolocation accuracy, cloud authentication, and CDN proxying all require specific handling. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/security-architecture/1860" data-key="3">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-architecture/762" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/security-architecture/">3.0 Security Architecture</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> Which of the following BEST describes the purpose of data classification in an organization?</p>
+        <p class="seo-cq-text"><strong>4.</strong> What is the 3-2-1 backup rule and how does it protect against different failure modes?</p>
         
-        <ul class="seo-cq-choices"><li>A. Data classification is the process of encrypting all organizational data using a single encryption standard regardless of sensitivity</li><li>B. Data classification is a process for organizing files into folders on a file system to improve retrieval speed</li><li>C. Data classification is a compliance requirement that applies only to government and military organizations handling classified national security information</li><li>D. Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data</li></ul>
+        <ul class="seo-cq-choices"><li>A. Three copies of data, on two kinds of media, with one copy offsite, so a disk, media, or site loss still leaves a copy</li><li>B. The 3-2-1 rule means backing up data three times per day, because backup frequency is the main consideration</li><li>C. The 3-2-1 rule specifies three years of retention, two backup software products, and one approved encryption algorithm</li><li>D. The 3-2-1 rule is outdated, because modern cloud storage makes keeping multiple separate copies of data unnecessary</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Data classification assigns labels to data based on its sensitivity and value, enabling the organization to apply appropriate handling, storage, access, and protection requirements to each category of data</strong></p>
-          <p>Data classification assigns sensitivity labels to data so that appropriate protective controls can be applied based on the data&#39;s value and risk, enabling proportional security investment. This is the correct answer.</p>
+          <p><strong>Answer: A. Three copies of data, on two kinds of media, with one copy offsite, so a disk, media, or site loss still leaves a copy</strong></p>
+          <p>The 3-2-1 rule ensures data survival across multiple failure scenarios: hardware failure, media failure, and site-level disaster are all addressed. This is the correct answer.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="comptia-security-plus/security-operations/867" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/security-operations/">4.0 Security Operations</a></p>
         <p class="seo-cq-text"><strong>5.</strong> What is the security purpose of maintaining a hardware and software asset inventory?</p>
         
-        <ul class="seo-cq-choices"><li>A. Asset inventory serves critical security functions: you cannot protect what you don&#39;t know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals</li><li>B. Asset inventory is a financial control for depreciation, it has no security purpose</li><li>C. Asset inventory only matters for physical hardware, software assets are tracked by vendors</li><li>D. Asset inventory only needs to be accurate at the time of audit, real-time accuracy is not required for security</li></ul>
+        <ul class="seo-cq-choices"><li>A. You cannot protect what you do not know: it drives patch coverage, breach scoping, and rogue device detection</li><li>B. Asset inventory is a financial control for depreciation; it has no security purpose</li><li>C. Asset inventory only matters for physical hardware; software assets are tracked by vendors</li><li>D. Asset inventory only needs to be accurate at the time of audit; real-time accuracy is not required for security</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Asset inventory serves critical security functions: you cannot protect what you don&#39;t know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals</strong></p>
-          <p>Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control, all critical security functions. This is the correct answer.</p>
+          <p><strong>Answer: A. You cannot protect what you do not know: it drives patch coverage, breach scoping, and rogue device detection</strong></p>
+          <p>Asset inventory enables patch management coverage, breach scope assessment, rogue asset detection, and network access control; all critical security functions. Asset inventory serves critical security functions: you cannot protect what you don&#39;t know exists; inventory enables: identifying unmanaged or rogue assets that have bypassed security controls; ensuring all assets are enrolled in patch management so no system is missed; determining breach scope (which systems may be affected by a compromise); supporting vulnerability management by knowing what software versions are deployed; enabling network access control that allows only inventoried devices; and providing the baseline for detecting unauthorized asset additions or removals. This is the correct answer.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="comptia-security-plus/security-operations/938" data-key="2">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/security-operations/">4.0 Security Operations</a></p>
         <p class="seo-cq-text"><strong>6.</strong> A SIEM receives application logs from a web application. An analyst writes a correlation rule: alert when a single IP address has more than 20 authentication failures within 5 minutes followed by a successful authentication. What attack does this detect and what evasion technique defeats it?</p>
         
-        <ul class="seo-cq-choices"><li>A. This rule detects SQL injection, authentication failures indicate database query errors</li><li>B. This rule has no evasion vulnerabilities, it detects all brute force attacks comprehensively</li><li>C. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines</li><li>D. This rule detects DDoS attacks, high authentication failure rates indicate volumetric attacks</li></ul>
+        <ul class="seo-cq-choices"><li>A. This rule detects SQL injection: authentication failures indicate database query errors</li><li>B. This rule has no evasion vulnerabilities; it detects all brute force attacks comprehensively</li><li>C. Single-IP brute force; it is evaded by distributed, slow, or spraying attacks</li><li>D. This rule detects DDoS attacks: high authentication failure rates indicate volumetric attacks</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying, improvements include user-centric alerting and UEBA behavioral baselines</strong></p>
-          <p>The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques, user-centric and behavioral detection addresses these gaps. This is the correct answer.</p>
+          <p><strong>Answer: C. Single-IP brute force; it is evaded by distributed, slow, or spraying attacks</strong></p>
+          <p>The per-IP time-window rule detects single-IP brute force but is evaded by distributed, slow, and spraying techniques; user-centric and behavioral detection addresses these gaps. This detects credential brute force with successful compromise; evasion includes distributed brute force across many IPs, slow brute force spacing attempts, and password spraying; improvements include user-centric alerting and UEBA behavioral baselines. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1517" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1480" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/security-program-management-and-oversight/">5.0 Security Program Management and Oversight</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> What is Single Loss Expectancy (SLE) and how is it calculated?</p>
+        <p class="seo-cq-text"><strong>7.</strong> What is the role of a security committee in organizational governance and how does it differ from the board&#39;s cybersecurity oversight role?</p>
         
-        <ul class="seo-cq-choices"><li>A. SLE is the total annual cost of a specific risk, it represents the expected annual financial impact of a risk</li><li>B. Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output</li><li>C. SLE includes all costs associated with a risk, it represents the worst-case maximum possible loss</li><li>D. SLE is always identical to asset value, exposure factors are used only for partial loss scenarios</li></ul>
+        <ul class="seo-cq-choices"><li>A. Security committees are redundant with board oversight; organizations should choose one or the other</li><li>B. Only large organizations need security committees; smaller organizations can manage security through the CISO alone</li><li>C. Security committees make operational security decisions; they manage day-to-day security operations</li><li>D. A cross-functional management body that approves policies and risk acceptance and meets more often than the board</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Single Loss Expectancy (SLE) is the expected monetary loss from a single occurrence of a specific risk event. It represents what the organization would lose if a particular threat were to materialize on one occasion. Calculation: SLE = Asset Value (AV) × Exposure Factor (EF). Asset Value (AV): the monetary value of the asset at risk; this may include: hardware replacement cost, data reconstruction cost, revenue loss during downtime, regulatory fine exposure, reputational loss estimate; for a customer database the asset value might include the cost of the data, the business impact of its loss, and associated regulatory costs. Exposure Factor (EF): the percentage of the asset value that would be lost if the risk materialized; expressed as a decimal (0-1.0); an EF of 0.30 means 30% of the asset value would be lost in a single occurrence; for a ransomware attack against a file server: if 30% of files would typically be encrypted and unrecoverable the EF is 0.30. Example: Asset Value = $1,000,000; Exposure Factor = 0.25; SLE = $1,000,000 × 0.25 = $250,000. SLE vs. ALE distinction: SLE represents the cost of a single occurrence; ALE (Annualized Loss Expectancy) multiplies SLE by the Annualized Rate of Occurrence (ARO) to calculate the expected annual loss; SLE is the building block; ALE is the decision-making output</strong></p>
-          <p>SLE = Asset Value × Exposure Factor, representing the expected monetary loss from a single occurrence of a specific risk event based on what portion of the asset&#39;s value would be lost. This is the correct answer.</p>
+          <p><strong>Answer: D. A cross-functional management body that approves policies and risk acceptance and meets more often than the board</strong></p>
+          <p>Security committees provide cross-functional decision making, policy approval, exception and risk acceptance, security investment prioritization, incident review, and more frequent governance between board meetings; distinct from but complementary to board-level strategic oversight. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1420" data-key="0">
+      <div class="seo-cq" data-qb-q="comptia-security-plus/security-program-management-and-oversight/1615" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-security-plus/security-program-management-and-oversight/">5.0 Security Program Management and Oversight</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> An information security policy is issued by the CEO and signed by the CISO. One year later the CISO leaves. An employee who violates the policy argues it is no longer valid because the signing CISO is gone. How should information security policies be structured to ensure perpetual organizational authority?</p>
+        <p class="seo-cq-text"><strong>8.</strong> What is supply chain analysis in the context of third-party risk management and why has it become increasingly important?</p>
         
-        <ul class="seo-cq-choices"><li>A. Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: &#39;This policy is issued by the Chief Information Security Officer on behalf of the organization&#39; rather than &#39;signed by Jane Smith, CISO&#39;; when a new CISO is appointed they inherit the role&#39;s authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes</li><li>B. Policies signed by a specific individual are invalidated when that individual leaves, update all policies when key signatories change</li><li>C. Replace all policies whenever key signatories change, current signatures ensure policy validity</li><li>D. Only the board can issue valid security policies, management-level policies have no organizational authority</li></ul>
+        <ul class="seo-cq-choices"><li>A. Supply chain analysis only applies to physical goods supply chains; software and service providers are not part of supply chain risk analysis</li><li>B. Supply chain risk only applies to hardware components; software supply chain is not a meaningful risk category</li><li>C. Supply chain analysis is a procurement function; security teams are not involved in supply chain assessment</li><li>D. Assessing risks across vendors, their suppliers, and software dependencies, now vital after major supply chain attacks</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Structuring policies for perpetual organizational authority: Structural elements: (1) Role-based authority not individual-based, policies should be issued by the role: &#39;This policy is issued by the Chief Information Security Officer on behalf of the organization&#39; rather than &#39;signed by Jane Smith, CISO&#39;; when a new CISO is appointed they inherit the role&#39;s authority; (2) Board or executive committee adoption, for highest authority have the board or executive committee formally adopt the information security policy program; board resolutions are organizational acts that do not expire with individual officers; (3) Policy management framework, a security policy explicitly delegating policy authority to the CISO role ensures any CISO can issue, update, and enforce policies within the defined scope; the enabling document is the source of authority; (4) Annual reaffirmation cycle, annual policy review and reaffirmation by the current role-holder demonstrates ongoing organizational commitment and eliminates staleness arguments; (5) Organizational document ownership, policies maintained in a document management system with organizational rather than individual ownership ensure continuation regardless of personnel changes</strong></p>
-          <p>Role-based rather than individual-based authority, board or executive committee adoption for highest-level policies, a policy management framework delegating authority to the CISO role, annual reaffirmation, and organizational document ownership ensure perpetual policy authority. This is the correct answer.</p>
+          <p><strong>Answer: D. Assessing risks across vendors, their suppliers, and software dependencies, now vital after major supply chain attacks</strong></p>
+          <p>Supply chain analysis identifies security risks from the extended vendor ecosystem including direct vendors, their vendors, software dependencies, and cloud service interdependencies; increasingly important due to high-profile supply chain attacks exploiting trusted vendor relationships, modern software dependency complexity, and regulatory requirements. This is the correct answer.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>

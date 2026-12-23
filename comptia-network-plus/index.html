@@ -156,7 +156,7 @@
       "description": "Network+ certifies professionals who can deploy wired and wireless networks, configure network services, implement security hardening, and troubleshoot performance and availability issues. It covers networking concepts, IP addressing, routing, switching, wireless, cloud connectivity, and network troubleshooting. Recommended for professionals with 9-12 months of networking experience.",
       "url": "https://quizbuffet.com/comptia-network-plus/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "CompTIA Network+",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -271,6 +271,38 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
+          "text": "A network administrator reviews a firewall log and sees that internal hosts are connecting to external servers on port 8080 and port 8443. What are these ports most commonly used for?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Port 8080 is used for FTP data transfer and port 8443 is used for SFTP"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Port 8080 and port 8443 are reserved for internal VLAN tagging"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Port 8080 is the SNMP management port used by network monitoring systems and port 8443 is the RADIUS authentication port used for 802.1X supplicant communication"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Alternate HTTP (8080) and HTTPS (8443) ports, often used by proxies, application servers, and development web servers",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Port 8080 is the most common alternate HTTP port; used by web proxies (Squid defaults to 8080), Java application servers (Tomcat), and development web servers; port 8443 is the common alternate HTTPS port used similarly; non-privileged users on Linux cannot bind to ports below 1024 without elevated permissions, making 8080/8443 common for development and proxy services. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
           "text": "Which of the following is an example of a function performed specifically at the Presentation layer (Layer 6) of the OSI model?",
           "suggestedAnswer": [
             {
@@ -280,86 +312,22 @@
             },
             {
               "@type": "Answer",
+              "position": 1,
+              "text": "Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins"
+            },
+            {
+              "@type": "Answer",
               "position": 2,
               "text": "Assigning port numbers to differentiate between multiple simultaneous application sessions on the same host"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network",
+            "position": 3,
+            "text": "Compressing image data with JPEG compression to reduce how much data crosses the network",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function, the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Convert the subnet mask 255.255.252.0 to CIDR prefix notation and determine the number of usable host addresses in a network using this mask.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "255.255.252.0 = /20; a /20 network provides 2^12 - 2 = 4,094 usable host addresses"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "255.255.252.0 = /24; a /24 network provides 2^8 - 2 = 254 usable host addresses"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "255.255.252.0 = /18; a /18 network provides 2^14 - 2 = 16,382 usable host addresses"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 0,
-            "text": "255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Converting 255.255.252.0: 255=11111111 (8 ones), 255=11111111 (8 ones), 252=11111100 (6 ones), 0=00000000 (0 ones); total ones = 8+8+6+0 = 22 bits = /22; host bits = 32-22 = 10; usable hosts = 2^10 - 2 = 1024 - 2 = 1022. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "An SVI for VLAN 100 on a Layer 3 switch shows line protocol is down even though VLAN 100 exists in the VLAN database. What conditions must be met for the SVI to come up?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "The SVI requires a physical loopback cable connected to a VLAN 100 port; Layer 3 switches need a physical link to validate SVI configuration"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "IP routing must be enabled before the SVI shows line protocol up; enabling ip routing activates all SVIs simultaneously"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "SVIs come up automatically when the first device connects to any switch port; the SVI monitors DHCP requests and activates when a valid device joins the VLAN"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "SVI state depends on physical Layer 2 activity in the associated VLAN; the SVI represents the Layer 3 gateway for a Layer 2 VLAN; if no ports are up carrying VLAN 100 there is no active Layer 2 segment so the SVI line protocol remains down. This is the correct answer."
+              "text": "Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function; the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer."
             }
           }
         },
@@ -377,7 +345,7 @@
             {
               "@type": "Answer",
               "position": 2,
-              "text": "802.1Q adds a 2-byte VLAN number to the IP header between source and destination address fields; routers read this field to make VLAN-aware routing decisions"
+              "text": "802.1Q adds a 2-byte VLAN number to the IP header between the source and destination address fields; routers read this field to make VLAN-aware routing decisions for each packet"
             },
             {
               "@type": "Answer",
@@ -388,7 +356,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN",
+            "text": "A 4-byte tag holding a 12-bit VLAN ID and a 3-bit priority field, so one trunk link can carry frames from many VLANs and the far switch knows each frame's VLAN",
             "answerExplanation": {
               "@type": "Comment",
               "text": "The 802.1Q tag is a 4-byte insertion between the source MAC address and EtherType fields; it contains the Tag Protocol Identifier 0x8100, 3-bit Priority Code Point, 1-bit Drop Eligible Indicator, and 12-bit VLAN ID; trunk ports tag frames allowing multiple VLANs to share one physical link. This is the correct answer."
@@ -399,31 +367,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "What is a DNS CNAME record and what problem does it solve?",
+          "text": "A security auditor flags that the native VLAN is VLAN 1 (the default) on all trunk ports. What specific security risk does this create and what is the recommended remediation?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
+              "position": 0,
+              "text": "VLAN 1 as native VLAN creates a performance risk; untagged management traffic on VLAN 1 competes with user data traffic; the fix is increasing trunk port speed to 10 Gbps"
+            },
+            {
+              "@type": "Answer",
               "position": 1,
-              "text": "A CNAME record maps an IP address to a hostname providing reverse DNS lookup functionality; it is the complement to the A record just as subtraction is the complement of addition"
+              "text": "VLAN 1 as native VLAN prevents trunk negotiation; DTP cannot negotiate trunk mode when native VLAN is VLAN 1"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "A CNAME record is used to balance traffic between multiple servers; it contains a list of server names and round-robin DNS selects one for each query; CNAME is the standard DNS load balancing mechanism"
+              "text": "VLAN 1 native VLAN creates a broadcast storm; STP BPDUs on VLAN 1 loop indefinitely because Spanning Tree cannot operate on the native VLAN of a trunk link"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "It enables VLAN hopping by double tagging, where an outer VLAN 1 tag is stripped and the inner tag reaches the target VLAN; set the native VLAN to an unused one",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Double-tagging VLAN hopping is the specific attack enabled by matching native VLANs; by using an unused native VLAN that attackers cannot access the double-tagging attack is mitigated. This is the correct answer."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What is a DHCP lease time and what happens when a lease expires?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Lease time is the physical cable length limit for DHCP; cables longer than the lease time value in meters cause DHCP to fail"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Lease time is the maximum uptime allowed for a client device; when the lease expires the DHCP server remotely powers off the device requiring the user to manually power it back on"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "A CNAME record stores email routing information specifying where to deliver mail for a domain; it is an alternative to MX records that provides more flexible mail routing options"
+              "text": "Lease time is fixed at 24 hours on every DHCP server; the duration cannot be modified and is defined in the DHCP RFC standard"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP",
+            "text": "How long a client may use its assigned address; the client tries to renew with its server at 50% (T1), with any server at 87.5% (T2), and must start over when the lease runs out",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "CNAMEs provide hostname aliasing reducing maintenance overhead; www.example.com CNAME webserver.example.com means changing the IP on webserver.example.com automatically applies to www.example.com; common uses include aliasing www to the canonical name, creating service names that point to infrastructure hostnames, and CDN integration where a hostname CNAMEs to the CDN's hostname. This is the correct answer."
+              "text": "DHCP lease time governs address validity and renewal behavior; the T1/T2 renewal timers ensure clients proactively renew before expiration; short lease times (minutes to hours) are used in high-density environments like conference venues; long lease times (days to weeks) reduce DHCP traffic on stable networks. This is the correct answer."
             }
           }
         },
@@ -452,7 +452,7 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against",
+            "text": "DoS comes from one source; DDoS uses many sources at once, often a botnet, so blocking one IP does nothing and the combined traffic is far larger",
             "answerExplanation": {
               "@type": "Comment",
               "text": "Single-source vs. distributed-source is the defining difference; DDoS's distributed nature defeats IP-based blocking and amplifies attack volume; botnets enable DDoS at scales that no single attacker system could achieve. This is the correct answer."
@@ -463,31 +463,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "What does show power inline display on a Cisco PoE switch and what troubleshooting information does it provide?",
+          "text": "show power inline shows GigabitEthernet0/7 in err state. The connected device is a PTZ IP camera. What conditions cause PoE err state and how is each diagnosed?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "show power inline displays the AC power consumption of the switch itself showing watts drawn from the wall"
+              "position": 1,
+              "text": "PoE err state means the connected device does not support PoE; replace the camera with a non-PoE model"
             },
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "show power inline only shows total power; individual port information requires an external PoE monitoring system"
+              "position": 2,
+              "text": "err state means the cable is too long and must be shortened"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "show power inline is only available on PoE+ switches; standard PoE switches do not support it"
+              "text": "Run no shutdown then shutdown on the interface to clear err state; this restores normal operation in every case"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 2,
-            "text": "show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port",
+            "position": 0,
+            "text": "An overcurrent from the PTZ motor, a bad PoE signature, budget limits, or a bad port; read the fault and try another port",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Total budget, used, remaining, per-port status, wattage, class, and troubleshooting uses are all correct. This is the correct answer."
+              "text": "Overcurrent, invalid signature, budget exhaustion, and port hardware fault as causes with specific diagnosis and resolution for each are all correct. This is the correct answer."
             }
           }
         },
@@ -495,31 +495,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A router show ip route output shows: S* 0.0.0.0/0 [1/0] via 203.0.113.1. What does the asterisk indicate?",
+          "text": "An engineer needs to capture DNS traffic on a Linux server to diagnose name resolution issues. Write the tcpdump command and explain each option. They also need to capture only the first 100 packets to avoid filling the disk.",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 0,
-              "text": "An asterisk indicates the route is corrupted and should be deleted immediately"
+              "position": 1,
+              "text": "tcpdump dns captures all DNS traffic with no additional options required"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "The asterisk indicates the route is currently forwarding an active packet; it disappears when no traffic matches"
+              "text": "tcpdump -capture dns -limit 100 -output /tmp/dns.txt"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "The asterisk marks a route manually verified by an administrator; routes without asterisks are unverified"
+              "text": "tcpdump cannot filter by protocol type; it only captures by IP address; use Wireshark for protocol-specific filtering"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
-            "position": 1,
-            "text": "The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected",
+            "position": 0,
+            "text": "tcpdump -i eth0 -n -c 100 -w dns.pcap port 53: interface, no name lookups, stop at 100, save to file, DNS only",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Asterisk as candidate default, gateway of last resort confirmation, significance, and troubleshooting are all correct. This is the correct answer."
+              "text": "Complete command with all required elements (-i for interface, -n for no resolution, -c for count limit, -w for file output, port 53 BPF filter), explanation of each flag, disk space concern addressed by -c 100, and variations for specific use cases are all correct. This is the correct answer."
             }
           }
         }
@@ -584,7 +584,7 @@
       "description": "Free CompTIA Network+ practice test online: 1119 exam-style questions across 5 domains with instant feedback and explanations. No signup. Covers",
       "url": "https://quizbuffet.com/comptia-network-plus/",
       "datePublished": "2026-04-28",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/comptia-network-plus.png",
       "author": {
@@ -657,84 +657,84 @@
       <p class="cert-subnet">Free practice tool: <a href="/subnetting/">Subnetting, binary and ports drills</a></p>
       <h2 id="sample-questions">N10-009 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/28" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/150" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/networking-concepts/">1.0 Networking Concepts</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> Which of the following is an example of a function performed specifically at the Presentation layer (Layer 6) of the OSI model?</p>
+        <p class="seo-cq-text"><strong>1.</strong> A network administrator reviews a firewall log and sees that internal hosts are connecting to external servers on port 8080 and port 8443. What are these ports most commonly used for?</p>
         
-        <ul class="seo-cq-choices"><li>A. Determining the best route for a packet to travel between two routers in different autonomous systems</li><li>B. Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network</li><li>C. Assigning port numbers to differentiate between multiple simultaneous application sessions on the same host</li><li>D. Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins</li></ul>
+        <ul class="seo-cq-choices"><li>A. Port 8080 is used for FTP data transfer and port 8443 is used for SFTP</li><li>B. Port 8080 and port 8443 are reserved for internal VLAN tagging</li><li>C. Port 8080 is the SNMP management port used by network monitoring systems and port 8443 is the RADIUS authentication port used for 802.1X supplicant communication</li><li>D. Alternate HTTP (8080) and HTTPS (8443) ports, often used by proxies, application servers, and development web servers</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Compressing image data using JPEG compression before transmission to reduce the amount of data that must be sent across the network</strong></p>
-          <p>Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function, the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer.</p>
+          <p><strong>Answer: D. Alternate HTTP (8080) and HTTPS (8443) ports, often used by proxies, application servers, and development web servers</strong></p>
+          <p>Port 8080 is the most common alternate HTTP port; used by web proxies (Squid defaults to 8080), Java application servers (Tomcat), and development web servers; port 8443 is the common alternate HTTPS port used similarly; non-privileged users on Linux cannot bind to ports below 1024 without elevated permissions, making 8080/8443 common for development and proxy services. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/276" data-key="0">
+      <div class="seo-cq" data-qb-q="comptia-network-plus/networking-concepts/28" data-key="3">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/networking-concepts/">1.0 Networking Concepts</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> Convert the subnet mask 255.255.252.0 to CIDR prefix notation and determine the number of usable host addresses in a network using this mask.</p>
+        <p class="seo-cq-text"><strong>2.</strong> Which of the following is an example of a function performed specifically at the Presentation layer (Layer 6) of the OSI model?</p>
         
-        <ul class="seo-cq-choices"><li>A. 255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses</li><li>B. 255.255.252.0 = /20; a /20 network provides 2^12 - 2 = 4,094 usable host addresses</li><li>C. 255.255.252.0 = /24; a /24 network provides 2^8 - 2 = 254 usable host addresses</li><li>D. 255.255.252.0 = /18; a /18 network provides 2^14 - 2 = 16,382 usable host addresses</li></ul>
+        <ul class="seo-cq-choices"><li>A. Determining the best route for a packet to travel between two routers in different autonomous systems</li><li>B. Performing a three-way handshake to establish a reliable connection between two hosts before data transfer begins</li><li>C. Assigning port numbers to differentiate between multiple simultaneous application sessions on the same host</li><li>D. Compressing image data with JPEG compression to reduce how much data crosses the network</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. 255.255.252.0 = /22; a /22 network provides 2^10 - 2 = 1,022 usable host addresses</strong></p>
-          <p>Converting 255.255.252.0: 255=11111111 (8 ones), 255=11111111 (8 ones), 252=11111100 (6 ones), 0=00000000 (0 ones); total ones = 8+8+6+0 = 22 bits = /22; host bits = 32-22 = 10; usable hosts = 2^10 - 2 = 1024 - 2 = 1022. This is the correct answer.</p>
-        </details>
-      </div>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/network-implementation/353" data-key="2">
-        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-implementation/">2.0 Network Implementation</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> An SVI for VLAN 100 on a Layer 3 switch shows line protocol is down even though VLAN 100 exists in the VLAN database. What conditions must be met for the SVI to come up?</p>
-        
-        <ul class="seo-cq-choices"><li>A. The SVI requires a physical loopback cable connected to a VLAN 100 port; Layer 3 switches need a physical link to validate SVI configuration</li><li>B. IP routing must be enabled before the SVI shows line protocol up; enabling ip routing activates all SVIs simultaneously</li><li>C. The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down</li><li>D. SVIs come up automatically when the first device connects to any switch port; the SVI monitors DHCP requests and activates when a valid device joins the VLAN</li></ul>
-        <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. The VLAN must exist in the VLAN database and at least one physical access port assigned to that VLAN must be up/up OR at least one trunk port carrying that VLAN must be up/up and the SVI must not be administratively shut down; if no active ports carry VLAN 100 traffic the SVI remains line protocol down</strong></p>
-          <p>SVI state depends on physical Layer 2 activity in the associated VLAN; the SVI represents the Layer 3 gateway for a Layer 2 VLAN; if no ports are up carrying VLAN 100 there is no active Layer 2 segment so the SVI line protocol remains down. This is the correct answer.</p>
+          <p><strong>Answer: D. Compressing image data with JPEG compression to reduce how much data crosses the network</strong></p>
+          <p>Data compression (such as JPEG image compression) is a Layer 6 (Presentation) function; the Presentation layer transforms data to reduce its size before transmission; this is one of three core Presentation layer functions alongside encryption/decryption and data format translation. This is the correct answer.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="comptia-network-plus/network-implementation/358" data-key="1">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/network-implementation/">2.0 Network Implementation</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> What does 802.1Q VLAN tagging add to an Ethernet frame and why is it used on trunk ports?</p>
+        <p class="seo-cq-text"><strong>3.</strong> What does 802.1Q VLAN tagging add to an Ethernet frame and why is it used on trunk ports?</p>
         
-        <ul class="seo-cq-choices"><li>A. 802.1Q adds a 64-byte encryption header to Ethernet frames protecting VLAN membership information from unauthorized switches</li><li>B. 802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN</li><li>C. 802.1Q adds a 2-byte VLAN number to the IP header between source and destination address fields; routers read this field to make VLAN-aware routing decisions</li><li>D. 802.1Q adds a sequence number to Ethernet frames to prevent out-of-order delivery on trunk ports</li></ul>
+        <ul class="seo-cq-choices"><li>A. 802.1Q adds a 64-byte encryption header to Ethernet frames protecting VLAN membership information from unauthorized switches</li><li>B. A 4-byte tag holding a 12-bit VLAN ID and a 3-bit priority field, so one trunk link can carry frames from many VLANs and the far switch knows each frame&#39;s VLAN</li><li>C. 802.1Q adds a 2-byte VLAN number to the IP header between the source and destination address fields; routers read this field to make VLAN-aware routing decisions for each packet</li><li>D. 802.1Q adds a sequence number to Ethernet frames to prevent out-of-order delivery on trunk ports</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. 802.1Q inserts a 4-byte tag into the Ethernet frame header containing a 12-bit VLAN ID supporting up to 4094 VLANs and a 3-bit priority field for QoS; trunk ports use 802.1Q tagging so a single physical link can carry frames from multiple VLANs; each frame is tagged with its source VLAN ID allowing the receiving switch to place it in the correct VLAN</strong></p>
+          <p><strong>Answer: B. A 4-byte tag holding a 12-bit VLAN ID and a 3-bit priority field, so one trunk link can carry frames from many VLANs and the far switch knows each frame&#39;s VLAN</strong></p>
           <p>The 802.1Q tag is a 4-byte insertion between the source MAC address and EtherType fields; it contains the Tag Protocol Identifier 0x8100, 3-bit Priority Code Point, 1-bit Drop Eligible Indicator, and 12-bit VLAN ID; trunk ports tag frames allowing multiple VLANs to share one physical link. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/network-operations/585" data-key="0">
-        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-operations/">3.0 Network Operations</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> What is a DNS CNAME record and what problem does it solve?</p>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-implementation/357" data-key="3">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-implementation/">2.0 Network Implementation</a></p>
+        <p class="seo-cq-text"><strong>4.</strong> A security auditor flags that the native VLAN is VLAN 1 (the default) on all trunk ports. What specific security risk does this create and what is the recommended remediation?</p>
         
-        <ul class="seo-cq-choices"><li>A. A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP</li><li>B. A CNAME record maps an IP address to a hostname providing reverse DNS lookup functionality; it is the complement to the A record just as subtraction is the complement of addition</li><li>C. A CNAME record is used to balance traffic between multiple servers; it contains a list of server names and round-robin DNS selects one for each query; CNAME is the standard DNS load balancing mechanism</li><li>D. A CNAME record stores email routing information specifying where to deliver mail for a domain; it is an alternative to MX records that provides more flexible mail routing options</li></ul>
+        <ul class="seo-cq-choices"><li>A. VLAN 1 as native VLAN creates a performance risk; untagged management traffic on VLAN 1 competes with user data traffic; the fix is increasing trunk port speed to 10 Gbps</li><li>B. VLAN 1 as native VLAN prevents trunk negotiation; DTP cannot negotiate trunk mode when native VLAN is VLAN 1</li><li>C. VLAN 1 native VLAN creates a broadcast storm; STP BPDUs on VLAN 1 loop indefinitely because Spanning Tree cannot operate on the native VLAN of a trunk link</li><li>D. It enables VLAN hopping by double tagging, where an outer VLAN 1 tag is stripped and the inner tag reaches the target VLAN; set the native VLAN to an unused one</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. A CNAME (Canonical Name) record creates an alias from one hostname to another; instead of pointing to an IP address it points to another hostname which may itself be an A record or another CNAME; it solves the problem of maintaining multiple hostnames that all need to point to the same server, when the server IP changes only the A record for the canonical name needs updating while all CNAME aliases automatically resolve to the new IP</strong></p>
-          <p>CNAMEs provide hostname aliasing reducing maintenance overhead; www.example.com CNAME webserver.example.com means changing the IP on webserver.example.com automatically applies to www.example.com; common uses include aliasing www to the canonical name, creating service names that point to infrastructure hostnames, and CDN integration where a hostname CNAMEs to the CDN&#39;s hostname. This is the correct answer.</p>
+          <p><strong>Answer: D. It enables VLAN hopping by double tagging, where an outer VLAN 1 tag is stripped and the inner tag reaches the target VLAN; set the native VLAN to an unused one</strong></p>
+          <p>Double-tagging VLAN hopping is the specific attack enabled by matching native VLANs; by using an unused native VLAN that attackers cannot access the double-tagging attack is mitigated. This is the correct answer.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-operations/575" data-key="0">
+        <p class="seo-cq-dom"><a href="/comptia-network-plus/network-operations/">3.0 Network Operations</a></p>
+        <p class="seo-cq-text"><strong>5.</strong> What is a DHCP lease time and what happens when a lease expires?</p>
+        
+        <ul class="seo-cq-choices"><li>A. How long a client may use its assigned address; the client tries to renew with its server at 50% (T1), with any server at 87.5% (T2), and must start over when the lease runs out</li><li>B. Lease time is the physical cable length limit for DHCP; cables longer than the lease time value in meters cause DHCP to fail</li><li>C. Lease time is the maximum uptime allowed for a client device; when the lease expires the DHCP server remotely powers off the device requiring the user to manually power it back on</li><li>D. Lease time is fixed at 24 hours on every DHCP server; the duration cannot be modified and is defined in the DHCP RFC standard</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: A. How long a client may use its assigned address; the client tries to renew with its server at 50% (T1), with any server at 87.5% (T2), and must start over when the lease runs out</strong></p>
+          <p>DHCP lease time governs address validity and renewal behavior; the T1/T2 renewal timers ensure clients proactively renew before expiration; short lease times (minutes to hours) are used in high-density environments like conference venues; long lease times (days to weeks) reduce DHCP traffic on stable networks. This is the correct answer.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="comptia-network-plus/network-security/672" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/network-security/">4.0 Network Security</a></p>
         <p class="seo-cq-text"><strong>6.</strong> What is the difference between a DoS (Denial of Service) and a DDoS (Distributed Denial of Service) attack?</p>
         
-        <ul class="seo-cq-choices"><li>A. A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against</li><li>B. DoS attacks target servers while DDoS attacks target network infrastructure; the target type determines whether an attack is DoS or DDoS</li><li>C. DoS attacks use software exploits to crash target systems while DDoS attacks use only volumetric flooding; DoS requires vulnerability knowledge while DDoS requires only bandwidth</li><li>D. DoS and DDoS are identical attacks with different names; the D in DDoS stands for Delayed not Distributed; DDoS attacks have a built-in delay timer that DoS attacks lack</li></ul>
+        <ul class="seo-cq-choices"><li>A. DoS comes from one source; DDoS uses many sources at once, often a botnet, so blocking one IP does nothing and the combined traffic is far larger</li><li>B. DoS attacks target servers while DDoS attacks target network infrastructure; the target type determines whether an attack is DoS or DDoS</li><li>C. DoS attacks use software exploits to crash target systems while DDoS attacks use only volumetric flooding; DoS requires vulnerability knowledge while DDoS requires only bandwidth</li><li>D. DoS and DDoS are identical attacks with different names; the D in DDoS stands for Delayed not Distributed; DDoS attacks have a built-in delay timer that DoS attacks lack</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. A DoS attack originates from a single source attempting to overwhelm a target system or network with traffic or requests until legitimate users cannot access it; a DDoS attack coordinates attack traffic from many sources simultaneously (often thousands of compromised devices forming a botnet) making it much harder to mitigate because blocking a single source IP has no effect when traffic comes from millions of IPs; DDoS attacks also have much higher aggregate bandwidth capability; both attacks aim to deny availability but DDoS is far more difficult to defend against</strong></p>
+          <p><strong>Answer: A. DoS comes from one source; DDoS uses many sources at once, often a botnet, so blocking one IP does nothing and the combined traffic is far larger</strong></p>
           <p>Single-source vs. distributed-source is the defining difference; DDoS&#39;s distributed nature defeats IP-based blocking and amplifies attack volume; botnets enable DDoS at scales that no single attacker system could achieve. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1110" data-key="2">
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1112" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/network-troubleshooting/">5.0 Network Troubleshooting</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> What does show power inline display on a Cisco PoE switch and what troubleshooting information does it provide?</p>
+        <p class="seo-cq-text"><strong>7.</strong> show power inline shows GigabitEthernet0/7 in err state. The connected device is a PTZ IP camera. What conditions cause PoE err state and how is each diagnosed?</p>
         
-        <ul class="seo-cq-choices"><li>A. show power inline displays the AC power consumption of the switch itself showing watts drawn from the wall</li><li>B. show power inline only shows total power; individual port information requires an external PoE monitoring system</li><li>C. show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port</li><li>D. show power inline is only available on PoE+ switches; standard PoE switches do not support it</li></ul>
+        <ul class="seo-cq-choices"><li>A. An overcurrent from the PTZ motor, a bad PoE signature, budget limits, or a bad port; read the fault and try another port</li><li>B. PoE err state means the connected device does not support PoE; replace the camera with a non-PoE model</li><li>C. err state means the cable is too long and must be shortened</li><li>D. Run no shutdown then shutdown on the interface to clear err state; this restores normal operation in every case</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. show power inline displays PoE status and allocation for all switch ports: total PoE power budget in watts; used power (watts allocated to powered devices); remaining power; per-port status (on, off, error, or searching); power drawn per port in watts; device class (0-8) negotiated with the device; troubleshooting uses: identifying which ports consume PoE; verifying a PoE device is receiving power (status on with non-zero watts); diagnosing PoE budget exceeded (remaining near zero with searching or denied on new ports); identifying PoE errors (error status on a port); detecting class mismatches; comparing allocated power to actual drawn to find inefficient class reservations; show power inline [interface] shows detail for a specific port</strong></p>
-          <p>Total budget, used, remaining, per-port status, wattage, class, and troubleshooting uses are all correct. This is the correct answer.</p>
+          <p><strong>Answer: A. An overcurrent from the PTZ motor, a bad PoE signature, budget limits, or a bad port; read the fault and try another port</strong></p>
+          <p>Overcurrent, invalid signature, budget exhaustion, and port hardware fault as causes with specific diagnosis and resolution for each are all correct. This is the correct answer.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1097" data-key="1">
+      <div class="seo-cq" data-qb-q="comptia-network-plus/network-troubleshooting/1040" data-key="0">
         <p class="seo-cq-dom"><a href="/comptia-network-plus/network-troubleshooting/">5.0 Network Troubleshooting</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> A router show ip route output shows: S* 0.0.0.0/0 [1/0] via 203.0.113.1. What does the asterisk indicate?</p>
+        <p class="seo-cq-text"><strong>8.</strong> An engineer needs to capture DNS traffic on a Linux server to diagnose name resolution issues. Write the tcpdump command and explain each option. They also need to capture only the first 100 packets to avoid filling the disk.</p>
         
-        <ul class="seo-cq-choices"><li>A. An asterisk indicates the route is corrupted and should be deleted immediately</li><li>B. The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected</li><li>C. The asterisk indicates the route is currently forwarding an active packet; it disappears when no traffic matches</li><li>D. The asterisk marks a route manually verified by an administrator; routes without asterisks are unverified</li></ul>
+        <ul class="seo-cq-choices"><li>A. tcpdump -i eth0 -n -c 100 -w dns.pcap port 53: interface, no name lookups, stop at 100, save to file, DNS only</li><li>B. tcpdump dns captures all DNS traffic with no additional options required</li><li>C. tcpdump -capture dns -limit 100 -output /tmp/dns.txt</li><li>D. tcpdump cannot filter by protocol type; it only captures by IP address; use Wireshark for protocol-specific filtering</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. The asterisk marks this as the candidate default route (gateway of last resort); S indicates a static route; 0.0.0.0/0 matches any destination with no more specific match; [1/0] is AD (1 for static) and metric (0); via 203.0.113.1 is the next-hop; the first line of show ip route also shows Gateway of last resort is 203.0.113.1 confirming this as the default; significance: this route handles all traffic with no more specific match; if missing the router drops all unmatched packets; troubleshooting: verify the next-hop is correct; ping 203.0.113.1 to verify reachability; if missing check whether a dynamic default from OSPF or BGP was expected</strong></p>
-          <p>Asterisk as candidate default, gateway of last resort confirmation, significance, and troubleshooting are all correct. This is the correct answer.</p>
+          <p><strong>Answer: A. tcpdump -i eth0 -n -c 100 -w dns.pcap port 53: interface, no name lookups, stop at 100, save to file, DNS only</strong></p>
+          <p>Complete command with all required elements (-i for interface, -n for no resolution, -c for count limit, -w for file output, port 53 BPF filter), explanation of each flag, disk space concern addressed by -c 100, and variations for specific use cases are all correct. This is the correct answer.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -870,7 +870,7 @@
       <p>QuizBuffet's CompTIA Network+ practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">N10-009</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -962,7 +962,7 @@
       <p class="cert-acro-link"><a href="/comptia-network-plus/acronyms/">All 185 N10-009 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-04-28">Published: April 28, 2026</time> · <time datetime="2026-12-19">Updated: December 19, 2026</time>
+        <time datetime="2026-04-28">Published: April 28, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

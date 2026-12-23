@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/isc2-cissp/asset-security/",
       "image": "https://quizbuffet.com/icons/og/isc2-cissp-asset-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Asset Security"
@@ -275,7 +275,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Define classification levels based on business value, sensitivity, legal obligations, and potential impact of disclosure or alteration</li>
             <li class="seo-sample-answer">B. Apply classification labels to the database name, not the data inside</li>
-            <li class="seo-sample-answer">C. Skip classification on backups and reports because the source store is labeled</li>
+            <li class="seo-sample-answer">C. Skip classification on backups and reports because the source database already carries a label that covers every copy made from it</li>
             <li class="seo-sample-answer">D. Strip classification banners from documents because users find them distracting</li>
         </ul>
         <p class="seo-sample-explain">Classification should reflect the value and risk of the information or asset to the organization. This is the correct answer.</p>
@@ -285,7 +285,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Review classification periodically and when business use, regulation, or data sensitivity changes</li>
-            <li class="seo-sample-answer">B. Ignore backups and report extracts because the master record is already labeled</li>
+            <li class="seo-sample-answer">B. Ignore backups and report extracts, because the master record is already labeled and the copies add no new exposure</li>
             <li class="seo-sample-answer">C. Remove classification headers and footers because they&#39;re an aesthetic concern</li>
             <li class="seo-sample-answer">D. Default everything to public so the access control problem disappears</li>
         </ul>
@@ -295,7 +295,7 @@
         <summary>A pharmaceutical contract manufacturer is reviewing how it labels regulated batch records. A risk review finds a gap related to information and asset classification. Which response is most appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Have DBAs unilaterally assign classification with no business-owner involvement</li>
+            <li class="seo-sample-answer">A. Have DBAs assign classification on their own, since they administer the tables and know where every record is stored</li>
             <li class="seo-sample-answer seo-sample-correct">B. Assign an accountable data owner to determine classification and approve handling requirements</li>
             <li class="seo-sample-answer">C. Use storage location as the only attribute that determines data classification</li>
             <li class="seo-sample-answer">D. Treat downstream copies as inheriting classification with no re-evaluation</li>
@@ -308,7 +308,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Skip data-level classification and use database-of-residence instead</li>
             <li class="seo-sample-answer seo-sample-correct">B. Include physical assets, information assets, software, services, and removable media in the asset inventory</li>
-            <li class="seo-sample-answer">C. Skip labeling and access controls on derived reports built from classified data</li>
+            <li class="seo-sample-answer">C. Skip labeling and access controls on derived reports built from classified data, since reports summarize rather than copy records</li>
             <li class="seo-sample-answer">D. Disable visual classification labels because users complain they&#39;re noisy</li>
         </ul>
         <p class="seo-sample-explain">Asset security requires knowing what exists before applying protection. This is the correct answer.</p>
@@ -317,8 +317,8 @@
         <summary>A research university is reconciling federal grant data protection obligations across labs. The security team must make an asset security decision involving information and asset classification. What is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Skip handling controls on data warehouses derived from classified sources</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Tie classification categories to control baselines such as encryption, access review, retention, and disposal requirements</li>
+            <li class="seo-sample-answer">A. Skip handling controls on data warehouses derived from classified sources, because warehouse users are already vetted analysts</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Tie classification categories to control baselines for encryption, access review, retention, and disposal</li>
             <li class="seo-sample-answer">C. Suppress classification banners to keep PDF reports tidy</li>
             <li class="seo-sample-answer">D. Mark all information as public to avoid having to manage tiered access</li>
         </ul>
@@ -329,7 +329,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Mark every dataset &#39;public&#39; to streamline information sharing</li>
-            <li class="seo-sample-answer">B. Let infrastructure teams declare classification levels without business input</li>
+            <li class="seo-sample-answer">B. Let infrastructure teams declare classification levels without business input, since they run the systems that store the data</li>
             <li class="seo-sample-answer seo-sample-correct">C. Classify information consistently across structured data, unstructured data, backups, reports, and derived datasets</li>
             <li class="seo-sample-answer">D. Treat &#39;lives in DB-X&#39; as the entire classification rule for the contents</li>
         </ul>
@@ -340,8 +340,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Allow storage operators to assign classification with no consultation</li>
-            <li class="seo-sample-answer">B. Inherit classification from the database object rather than the data semantics</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Identify asset custodians separately from asset owners when operational responsibility differs from business responsibility</li>
+            <li class="seo-sample-answer">B. Inherit classification from the database object the data sits in rather than from what the data means to the business</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Identify asset custodians separately from owners when operational and business responsibilities differ</li>
             <li class="seo-sample-answer">D. Treat backup copies as classification-irrelevant because the source is labeled</li>
         </ul>
         <p class="seo-sample-explain">Owners decide value and requirements, while custodians operate or maintain assets. This is the correct answer.</p>
@@ -352,7 +352,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Hide classification markings to make documents look &#39;cleaner&#39;</li>
             <li class="seo-sample-answer">B. Apply &#39;public&#39; as the universal classification to make sharing easy</li>
-            <li class="seo-sample-answer">C. Treat DBAs as data owners and skip business engagement in classification</li>
+            <li class="seo-sample-answer">C. Treat DBAs as the data owners and skip business engagement, because they already control who can query each table</li>
             <li class="seo-sample-answer seo-sample-correct">D. Use labels or metadata so users and systems can recognize the classification and apply handling rules</li>
         </ul>
         <p class="seo-sample-explain">Classification must be visible or machine-readable to support consistent protection. This is the correct answer.</p>
@@ -388,7 +388,7 @@
       </ul>
       <p><a href="/isc2-cissp/">&larr; Back to <span translate="no">CISSP</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-data-analytics/data-manipulation/",
       "image": "https://quizbuffet.com/icons/og/its-data-analytics-data-manipulation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Manipulation"
@@ -207,26 +207,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does ETL stand for in data work?",
+          "name": "In Excel, which feature is built to import, clean, and reshape data from many sources with repeatable steps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Extract, transform, load: pull data, reshape it, then store it in a target."
+            "text": "Power Query."
           }
         },
         {
           "@type": "Question",
-          "name": "Which character separates the values in a standard CSV file?",
+          "name": "Why do analysts often save cleaned data as CSV when sharing it with other teams?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A comma."
+            "text": "Most tools can read it."
           }
         },
         {
           "@type": "Question",
-          "name": "A CSV field contains a comma, as in Smith, Jr. How should the field be written so the file still parses correctly?",
+          "name": "In pandas, which method writes a DataFrame to an Excel workbook?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wrap the field in double quotes: \"Smith, Jr.\". Quoting a field tells the parser that commas inside it are part of the value."
+            "text": "df.to_excel('report.xlsx'). to_excel saves the DataFrame as a sheet in an Excel file."
           }
         },
         {
@@ -266,38 +266,38 @@
       <p><strong>120 exam-style questions</strong> covering <strong>24% of the <span translate="no">ITS Data Analytics</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-data-analytics/">IT Specialist Data Analytics practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/81">
-        <summary>What does ETL stand for in data work?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/84">
+        <summary>In Excel, which feature is built to import, clean, and reshape data from many sources with repeatable steps?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Edit, test, launch</li>
-            <li class="seo-sample-answer">B. Encrypt, transfer, log: secure the data, move it, then record every step taken</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Extract, transform, load: pull data, reshape it, then store it in a target</li>
-            <li class="seo-sample-answer">D. Export, tabulate, list</li>
+            <li class="seo-sample-answer">A. Conditional formatting</li>
+            <li class="seo-sample-answer">B. Freeze Panes</li>
+            <li class="seo-sample-answer">C. Undo</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Power Query</li>
         </ul>
-        <p class="seo-sample-explain">ETL pulls data from sources, cleans and reshapes it, and then writes it to a destination.</p>
+        <p class="seo-sample-explain">Power Query records each import and cleaning step so the process can be refreshed.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/82">
-        <summary>Which character separates the values in a standard CSV file?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/103">
+        <summary>Why do analysts often save cleaned data as CSV when sharing it with other teams?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A tab character between each value</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A comma</li>
-            <li class="seo-sample-answer">C. A pipe symbol placed at line ends</li>
-            <li class="seo-sample-answer">D. A semicolon inside each quoted value</li>
+            <li class="seo-sample-answer">A. CSV keeps every formula and chart from the workbook intact</li>
+            <li class="seo-sample-answer">B. CSV files are encrypted by default for safe sharing</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Most tools can read it</li>
+            <li class="seo-sample-answer">D. CSV stores images of each table</li>
         </ul>
-        <p class="seo-sample-explain">CSV stands for comma-separated values.</p>
+        <p class="seo-sample-explain">CSV is plain text that almost every spreadsheet, database, and language can open.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/86">
-        <summary>A CSV field contains a comma, as in Smith, Jr. How should the field be written so the file still parses correctly?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/105">
+        <summary>In pandas, which method writes a DataFrame to an Excel workbook?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Wrap the field in double quotes: &quot;Smith, Jr.&quot;</li>
-            <li class="seo-sample-answer">B. Delete every comma from the whole file before saving it again</li>
-            <li class="seo-sample-answer">C. Add a second header row</li>
-            <li class="seo-sample-answer">D. Change the extension to .txt</li>
+            <li class="seo-sample-answer">A. pd.read_excel(&#39;report.xlsx&#39;, sheet_name=&#39;Sheet1&#39;)</li>
+            <li class="seo-sample-answer">B. df.save_xlsx()</li>
+            <li class="seo-sample-answer">C. df.print()</li>
+            <li class="seo-sample-answer seo-sample-correct">D. df.to_excel(&#39;report.xlsx&#39;)</li>
         </ul>
-        <p class="seo-sample-explain">Quoting a field tells the parser that commas inside it are part of the value.</p>
+        <p class="seo-sample-explain">to_excel saves the DataFrame as a sheet in an Excel file.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/87">
         <summary>Which SQL statement reads rows from a table so they can be pulled into an analysis?</summary>
@@ -321,6 +321,17 @@
         </ul>
         <p class="seo-sample-explain">read_csv parses a delimited file and returns a DataFrame.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/107">
+        <summary>A Power Query import from a folder combines 12 monthly CSV files. Next month a 13th file is added to the same folder. What happens on refresh?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The query fails until it is rebuilt from scratch by hand</li>
+            <li class="seo-sample-answer">B. Only the newest file is loaded and the rest are dropped</li>
+            <li class="seo-sample-answer seo-sample-correct">C. It is included automatically</li>
+            <li class="seo-sample-answer">D. The 13th file replaces the first file in the results</li>
+        </ul>
+        <p class="seo-sample-explain">A folder query reads every matching file in the folder each time it refreshes.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/91">
         <summary>A TSV export is opened as if it were a CSV, and every row lands in a single column. What happened?</summary>
         
@@ -332,27 +343,16 @@
         </ul>
         <p class="seo-sample-explain">With no commas to split on, each whole line was read as one value.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/92">
-        <summary>This JSON order record is flattened into a table with one row per item. How many rows does it produce?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/98">
+        <summary>A pipeline extracts customer data, converts all dates to ISO format, removes test accounts, and loads the result into a warehouse. Which part is the transform step?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. 1 row, since there is one order</li>
-            <li class="seo-sample-answer seo-sample-correct">B. 2 rows, one for each item</li>
-            <li class="seo-sample-answer">C. 3 rows, one per top-level key</li>
-            <li class="seo-sample-answer">D. 4 rows, one per field</li>
+            <li class="seo-sample-answer">A. Pulling records from the source</li>
+            <li class="seo-sample-answer">B. Writing the rows to the warehouse</li>
+            <li class="seo-sample-answer">C. Scheduling the job at night</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Converting dates to ISO format and removing test accounts before the load</li>
         </ul>
-        <p class="seo-sample-explain">The items array has two objects, so flattening at the item level gives two rows.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-manipulation/96">
-        <summary>A parser reads this CSV file using standard quoting rules. What value does it store in the note field for id 1?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. said &quot;hello&quot;</li>
-            <li class="seo-sample-answer">B. said &quot;&quot;hello&quot;&quot;</li>
-            <li class="seo-sample-answer">C. &quot;said &quot;&quot;hello&quot;&quot;&quot;</li>
-            <li class="seo-sample-answer">D. An error, since quotes cannot appear inside a field</li>
-        </ul>
-        <p class="seo-sample-explain">Inside a quoted field, two double quotes stand for one literal quote, so the value is said &quot;hello&quot;.</p>
+        <p class="seo-sample-explain">Changing formats and filtering out rows between extract and load is the transform step.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -377,7 +377,7 @@
       </ul>
       <p><a href="/its-data-analytics/">&larr; Back to <span translate="no">ITS Data Analytics</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Data Analytics</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-data-engineer-associate/data-operations-and-support/",
       "image": "https://quizbuffet.com/icons/og/aws-data-engineer-associate-data-operations-and-support.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-05-06",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Operations and Support"
@@ -218,7 +218,7 @@
           "name": "An MWAA DAG stays queued and never starts after a deployment. What should be checked first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "DAG syntax, scheduler health, worker capacity, and environment logs."
+            "text": "DAG syntax, scheduler and worker capacity."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A team already maintains Airflow DAGs for dependent data jobs and wants AWS to operate the Airflow environment. Which service should they use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)."
+            "text": "Amazon MWAA (managed Apache Airflow)."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A Step Functions execution fails on a Glue job task and retries do not occur. What should the engineer inspect?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "State machine error handling, Retry configuration, and task error names."
+            "text": "The Retry rules and the task's error names."
           }
         }
       ]
@@ -270,9 +270,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. AWS Step Functions</li>
-            <li class="seo-sample-answer">B. Amazon DynamoDB</li>
-            <li class="seo-sample-answer">C. Amazon MemoryDB for Redis</li>
-            <li class="seo-sample-answer">D. Amazon SNS</li>
+            <li class="seo-sample-answer">B. Amazon SQS queue between the steps</li>
+            <li class="seo-sample-answer">C. A cron job on one Amazon EC2 instance</li>
+            <li class="seo-sample-answer">D. Amazon SNS topic for each step</li>
         </ul>
         <p class="seo-sample-explain">Step Functions provides durable workflow state, retries, branching, and execution history for multi-step ETL orchestration. This is the correct answer.</p>
       </details>
@@ -280,10 +280,10 @@
         <summary>An MWAA DAG stays queued and never starts after a deployment. What should be checked first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. DAG syntax, scheduler health, worker capacity, and environment logs</li>
-            <li class="seo-sample-answer">B. Amazon CloudWatch Logs</li>
-            <li class="seo-sample-answer">C. Amazon SageMaker AI</li>
-            <li class="seo-sample-answer">D. Amazon EMR</li>
+            <li class="seo-sample-answer seo-sample-correct">A. DAG syntax, scheduler and worker capacity</li>
+            <li class="seo-sample-answer">B. The MWAA environment&#39;s maintenance window</li>
+            <li class="seo-sample-answer">C. The S3 storage class of the DAG bucket</li>
+            <li class="seo-sample-answer">D. The VPC flow logs of the database</li>
         </ul>
         <p class="seo-sample-explain">Queued Airflow tasks can result from parse errors, scheduler issues, insufficient workers, or execution failures that are visible in MWAA logs. This is the correct answer.</p>
       </details>
@@ -291,10 +291,10 @@
         <summary>A team already maintains Airflow DAGs for dependent data jobs and wants AWS to operate the Airflow environment. Which service should they use?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Aurora</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Amazon Managed Workflows for Apache Airflow (Amazon MWAA)</li>
-            <li class="seo-sample-answer">C. Amazon SageMaker Unified Studio</li>
-            <li class="seo-sample-answer">D. Amazon RDS</li>
+            <li class="seo-sample-answer">A. AWS Glue workflows rebuilt from the DAGs</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Amazon MWAA (managed Apache Airflow)</li>
+            <li class="seo-sample-answer">C. Apache Airflow self-managed on Amazon EKS</li>
+            <li class="seo-sample-answer">D. AWS Step Functions reading the DAG files</li>
         </ul>
         <p class="seo-sample-explain">Amazon MWAA runs managed Apache Airflow so existing DAG-based pipeline dependencies and schedules can be operated without self-managing Airflow infrastructure. This is the correct answer.</p>
       </details>
@@ -302,10 +302,10 @@
         <summary>A Step Functions execution fails on a Glue job task and retries do not occur. What should the engineer inspect?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon DynamoDB Streams</li>
-            <li class="seo-sample-answer seo-sample-correct">B. State machine error handling, Retry configuration, and task error names</li>
-            <li class="seo-sample-answer">C. Amazon SageMaker Unified Studio</li>
-            <li class="seo-sample-answer">D. Amazon Kinesis Data Firehose</li>
+            <li class="seo-sample-answer">A. The Glue job&#39;s worker type and count</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The Retry rules and the task&#39;s error names</li>
+            <li class="seo-sample-answer">C. The Glue Data Catalog table schema</li>
+            <li class="seo-sample-answer">D. The execution history retention period</li>
         </ul>
         <p class="seo-sample-explain">Step Functions retries only when configured errors match the task failure, so the state definition and failure name must be reviewed. This is the correct answer.</p>
       </details>
@@ -313,10 +313,10 @@
         <summary>A Lambda function needs to write items to DynamoDB after cleaning records. Which coding approach is appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS DMS</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use the AWS SDK to call DynamoDB PutItem or BatchWriteItem</li>
-            <li class="seo-sample-answer">C. Amazon CloudWatch Logs</li>
-            <li class="seo-sample-answer">D. Amazon S3</li>
+            <li class="seo-sample-answer">A. An S3 PutObject call to the table name</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The AWS SDK&#39;s PutItem or BatchWriteItem</li>
+            <li class="seo-sample-answer">C. A JDBC INSERT into the DynamoDB table</li>
+            <li class="seo-sample-answer">D. A CloudWatch Logs PutLogEvents call</li>
         </ul>
         <p class="seo-sample-explain">The AWS SDK provides DynamoDB APIs that Lambda code can call to write transformed records into the table. This is the correct answer.</p>
       </details>
@@ -324,10 +324,10 @@
         <summary>Several AWS Glue jobs and crawlers must run as a single dependent workflow. Which feature is most direct?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Step Functions</li>
-            <li class="seo-sample-answer">B. Amazon SageMaker Unified Studio</li>
+            <li class="seo-sample-answer">A. Amazon EventBridge rules for each job</li>
+            <li class="seo-sample-answer">B. AWS Glue job bookmarks</li>
             <li class="seo-sample-answer seo-sample-correct">C. AWS Glue workflows</li>
-            <li class="seo-sample-answer">D. Amazon Managed Service for Apache Flink</li>
+            <li class="seo-sample-answer">D. Amazon MWAA with a new Airflow DAG</li>
         </ul>
         <p class="seo-sample-explain">AWS Glue workflows coordinate Glue jobs and crawlers with triggers, dependencies, and run visibility inside the Glue service. This is the correct answer.</p>
       </details>
@@ -335,10 +335,10 @@
         <summary>An Airflow task fails because it cannot assume the role used for an AWS operation. What area should be reviewed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Redshift materialized views</li>
-            <li class="seo-sample-answer">B. AWS Config</li>
-            <li class="seo-sample-answer seo-sample-correct">C. MWAA execution role permissions and trust configuration</li>
-            <li class="seo-sample-answer">D. Amazon CloudWatch Logs</li>
+            <li class="seo-sample-answer">A. The Airflow DAG&#39;s schedule interval</li>
+            <li class="seo-sample-answer">B. The S3 bucket&#39;s lifecycle rules</li>
+            <li class="seo-sample-answer seo-sample-correct">C. The MWAA execution role and its trust policy</li>
+            <li class="seo-sample-answer">D. The Airflow web server&#39;s user list</li>
         </ul>
         <p class="seo-sample-explain">MWAA tasks use AWS permissions assigned to the environment or task integration, so the execution role must allow the attempted operation. This is the correct answer.</p>
       </details>
@@ -346,10 +346,10 @@
         <summary>A simple serverless pipeline needs to start when an event arrives and then call AWS services in sequence. Which orchestration pattern fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Lambda</li>
-            <li class="seo-sample-answer">B. Amazon Keyspaces</li>
-            <li class="seo-sample-answer">C. AWS Glue Data Catalog</li>
-            <li class="seo-sample-answer seo-sample-correct">D. EventBridge starting a Step Functions state machine</li>
+            <li class="seo-sample-answer">A. One Lambda that calls every service in turn</li>
+            <li class="seo-sample-answer">B. An SQS queue polled by an EC2 worker</li>
+            <li class="seo-sample-answer">C. A Glue crawler triggered by the event</li>
+            <li class="seo-sample-answer seo-sample-correct">D. EventBridge starting a state machine</li>
         </ul>
         <p class="seo-sample-explain">EventBridge can route the event to Step Functions, and the state machine can coordinate the serverless data processing steps. This is the correct answer.</p>
       </details>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-data-engineer-associate/">&larr; Back to <span translate="no">DEA-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DEA-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-05-06">Last updated: May 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

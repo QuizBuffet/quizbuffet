@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-developer-associate/troubleshooting-and-optimization/",
       "image": "https://quizbuffet.com/icons/og/aws-developer-associate-troubleshooting-and-optimization.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Troubleshooting and Optimization"
@@ -234,7 +234,7 @@
           "name": "A Lambda function's error count rises after deployment. Which data should be compared?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CloudWatch metrics and recent application logs for the function version."
+            "text": "CloudWatch metrics and recent logs for the new function version."
           }
         }
       ]
@@ -270,7 +270,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Retry and idempotency logic around the write operation</li>
-            <li class="seo-sample-answer">B. API Gateway custom domain mapping</li>
+            <li class="seo-sample-answer">B. API Gateway custom domain mapping and its base path configuration</li>
             <li class="seo-sample-answer">C. CloudFront compression settings</li>
             <li class="seo-sample-answer">D. Cognito password policy length</li>
         </ul>
@@ -281,9 +281,9 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Trace with correlated application logs and latency metrics</li>
-            <li class="seo-sample-answer">B. Only the deployment package size</li>
+            <li class="seo-sample-answer">B. Only the deployment package size of each function in the path</li>
             <li class="seo-sample-answer">C. Only the API documentation page</li>
-            <li class="seo-sample-answer">D. Only the Cognito hosted UI theme</li>
+            <li class="seo-sample-answer">D. Only the Cognito user pool settings</li>
         </ul>
         <p class="seo-sample-explain">A trace shows the service path, logs provide request-level context, and metrics reveal where latency increased. This is the correct answer.</p>
       </details>
@@ -291,7 +291,7 @@
         <summary>A unit test fails because a parser treats the string &quot;0&quot; as missing input. What is the likely defect?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. DynamoDB provisioned throughput</li>
+            <li class="seo-sample-answer">A. DynamoDB provisioned throughput on the table the parser writes to</li>
             <li class="seo-sample-answer seo-sample-correct">B. Truthy or falsy validation that rejects valid zero-like values</li>
             <li class="seo-sample-answer">C. API Gateway stage cache</li>
             <li class="seo-sample-answer">D. Lambda reserved concurrency</li>
@@ -303,8 +303,8 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. S3 Lifecycle transition history</li>
-            <li class="seo-sample-answer seo-sample-correct">B. CloudWatch metrics and recent application logs for the function version</li>
-            <li class="seo-sample-answer">C. Route 53 domain registration contact</li>
+            <li class="seo-sample-answer seo-sample-correct">B. CloudWatch metrics and recent logs for the new function version</li>
+            <li class="seo-sample-answer">C. Route 53 health check history for the API&#39;s custom domain record</li>
             <li class="seo-sample-answer">D. DynamoDB table creation date only</li>
         </ul>
         <p class="seo-sample-explain">Metrics identify the increase, and logs for the deployed version show the exceptions or failed inputs behind it. This is the correct answer.</p>
@@ -315,7 +315,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Search only for the word Lambda</li>
             <li class="seo-sample-answer seo-sample-correct">B. Filter level=&quot;ERROR&quot; and route, then sort by latencyMs descending</li>
-            <li class="seo-sample-answer">C. Group by deployment artifact hash only</li>
+            <li class="seo-sample-answer">C. Group by deployment artifact hash only and count the matching events</li>
             <li class="seo-sample-answer">D. Query CloudTrail for GetObject only</li>
         </ul>
         <p class="seo-sample-explain">Filtering by fields narrows the failures and sorting latency identifies the slowest error events. This is the correct answer.</p>
@@ -324,7 +324,7 @@
         <summary>A Lambda handler catches every exception and still returns HTTP 200. What should be changed?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Increase memory for every function</li>
+            <li class="seo-sample-answer">A. Increase memory for every function so exceptions resolve faster</li>
             <li class="seo-sample-answer">B. Add an unused Lambda layer</li>
             <li class="seo-sample-answer seo-sample-correct">C. Return failure status codes for failed business operations</li>
             <li class="seo-sample-answer">D. Rename the CloudWatch log group</li>
@@ -335,7 +335,7 @@
         <summary>An X-Ray trace shows most time spent in a DynamoDB subsegment. What does this indicate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The API authorizer always failed</li>
+            <li class="seo-sample-answer">A. The API authorizer failed on every request in the trace</li>
             <li class="seo-sample-answer">B. The log retention period is too short</li>
             <li class="seo-sample-answer seo-sample-correct">C. The DynamoDB call is a likely latency contributor</li>
             <li class="seo-sample-answer">D. The Lambda handler name is misspelled</li>
@@ -347,7 +347,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. A larger API Gateway usage quota</li>
-            <li class="seo-sample-answer">B. An SQS dead-letter queue for all requests</li>
+            <li class="seo-sample-answer">B. An SQS dead-letter queue placed in front of all incoming requests</li>
             <li class="seo-sample-answer">C. A Route 53 health check only</li>
             <li class="seo-sample-answer seo-sample-correct">D. Null-safe handling and tests for missing optional fields</li>
         </ul>
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-developer-associate/">&larr; Back to <span translate="no">DVA-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DVA-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

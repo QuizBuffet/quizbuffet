@@ -156,7 +156,7 @@
       "description": "CCNA (Cisco Certified Network Associate, exam 200-301 v1.1) certifies professionals who can install, configure, operate, and troubleshoot small- to medium-sized networks. It covers network fundamentals, network access, IP connectivity (routing, OSPF), IP services (NAT, NTP, DHCP, QoS), security fundamentals, and automation and programmability, including AI/ML in network operations and REST APIs. Cisco releases CCNA v2.0 on February 3, 2027; you can take v1.1 until February 2, 2027.",
       "url": "https://quizbuffet.com/cisco-ccna/",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "Cisco CCNA",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -283,31 +283,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is Layer 3 switches best understood in a network fundamentals context?",
+          "text": "What does a rising CRC error count on an interface usually point to?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "On-premises and cloud topology connects locally hosted infrastructure with cloud-hosted services or workloads."
+              "text": "Frames dropped because of an ACL"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Single-mode fiber uses a narrow core and supports long-distance optical links."
+              "text": "A routing loop between two routers"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Multimode fiber uses a wider core and is commonly used for shorter-distance optical links."
+              "text": "A DHCP server running out of addresses in the scope for that VLAN"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks.",
+            "text": "Damaged frames from bad cabling, noise or a duplex mismatch",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks. This is the correct answer."
+              "text": "Correct. CRC errors mean a frame's checksum did not match what was received."
             }
           }
         },
@@ -315,63 +315,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Which option correctly defines SSID?",
+          "text": "Which light source is normally paired with single-mode fiber?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "A speed mismatch occurs when link partners are not operating at compatible speeds, often causing link failure or negotiation problems."
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "TCP is connection-oriented, provides sequencing and acknowledgments, and supports reliable delivery."
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "UDP is connectionless, has less overhead than TCP, and does not provide built-in reliability or acknowledgments."
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "An SSID is the wireless network name that clients use to identify and join a WLAN.",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "An SSID is the wireless network name that clients use to identify and join a WLAN. This is the correct answer."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "How is Cisco wireless architecture best understood in a network access context?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Loop guard helps prevent loops caused by a unidirectional link or missing BPDUs on a non-designated port."
+              "text": "An LED, which spreads light across a wide core"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "BPDU filter suppresses sending or receiving BPDUs on a port, depending on configuration scope."
+              "text": "An electrical pulse, which travels over copper pairs"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "BPDU guard err-disables a PortFast-enabled port if it receives a BPDU."
+              "text": "An infrared beam, which crosses open air between buildings"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity.",
+            "text": "A laser, which produces a narrow beam suited to the small core",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity. This is the correct answer."
+              "text": "Correct. Single-mode optics use lasers; multimode optics often use LEDs or VCSELs."
             }
           }
         },
@@ -379,31 +347,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Which option correctly defines Administrative distance?",
+          "text": "A small office has three APs and no controller. Which AP type fits?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation."
+              "text": "Lightweight APs with no WLC"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "OSPF route verification checks that OSPF-learned routes appear in the routing table and are used for forwarding."
+              "text": "CAPWAP-only APs"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "An OSPF area mismatch prevents neighbors from forming because both ends of the link must agree on the area."
+              "text": "FlexConnect APs with no WLC"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 1,
-            "text": "Administrative distance ranks the trustworthiness of route sources when the same prefix is learned from multiple sources.",
+            "text": "Autonomous APs",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Administrative distance ranks the trustworthiness of route sources when the same prefix is learned from multiple sources. This is the correct answer."
+              "text": "Small sites can run APs without a controller."
             }
           }
         },
@@ -411,31 +379,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Which description best matches OSPF adjacency verification in CCNA Objective 3.0 IP Connectivity?",
+          "text": "Which values in Hello packets must match for two routers to become OSPF neighbors?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "An OSPF router ID uniquely identifies an OSPF router in the OSPF domain."
+              "text": "Router ID and process ID, which must be the same on both routers"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "OSPF router ID selection uses a manually configured router ID first, then the highest loopback IP, then the highest active physical interface IP."
+              "text": "Interface priority and OSPF cost on the shared link"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "An OSPF point-to-point network type connects two routers without DR or BDR election."
+              "text": "The number of routes each router has in its table"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation.",
+            "text": "Area ID, Hello and Dead intervals, subnet, and authentication",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation. This is the correct answer."
+              "text": "Mismatches in these stop the adjacency."
             }
           }
         },
@@ -443,31 +411,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is DHCP best understood in an IP services context?",
+          "text": "A static route to 10.0.0.0/8 sends traffic for 10.200.0.0/16 to the wrong site. What is the best fix?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Static NAT creates a one-to-one translation between an inside local address and an inside global address."
+              "text": "Lower the AD of the 10.0.0.0/8 route"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "A dynamic NAT pool provides a set of inside global addresses that inside hosts can use for translation."
+              "text": "Remove all connected routes"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Port Address Translation allows many inside hosts to share one or more inside global addresses by translating transport-layer port numbers."
+              "text": "Change the mask of 10.0.0.0/8 to /4"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Dynamic Host Configuration Protocol automatically assigns IP addressing parameters such as address, mask, default gateway, and DNS server.",
+            "text": "Add a 10.200.0.0/16 route to the correct next hop",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Dynamic Host Configuration Protocol automatically assigns IP addressing parameters such as address, mask, default gateway, and DNS server. This is the correct answer."
+              "text": "Longest match will choose the new route."
             }
           }
         },
@@ -475,31 +443,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Select the description that best identifies Authorization.",
+          "text": "An NMS polls switches with SNMP, but one switch never answers. Ping works. Which issue is most likely?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Multifactor authentication requires more than one authentication factor before granting access."
+              "text": "The switch is sending traps to UDP 161 instead of 162"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Certificates use public key infrastructure to support identity validation, encryption, and trust."
+              "text": "SNMP uses TCP 161, and the switch only allows UDP"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Biometrics authenticate users based on physical or behavioral traits such as fingerprints, face, or voice."
+              "text": "The switch needs a DHCP address to answer SNMP"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Authorization determines what an authenticated user, device, or process is allowed to do.",
+            "text": "Mismatched community or v3 credentials, or an ACL on UDP 161",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Authorization determines what an authenticated user, device, or process is allowed to do. This is the correct answer."
+              "text": "A reachable device that ignores polls usually has a credential or filter problem."
             }
           }
         },
@@ -507,31 +475,63 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "How is Southbound APIs best understood in an automation and programmability context?",
+          "text": "Which configuration requires a password on the console line of a Cisco switch?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "A fabric architecture uses coordinated underlay, overlay, policy, and control functions to provide scalable network connectivity and segmentation."
+              "text": "interface console 0, then shutdown"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Automation changes network management by making configuration, monitoring, deployment, and troubleshooting more repeatable, scalable, and less manual."
+              "text": "line vty 0 4, then password Cisc0Con, then login"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Traditional network management configures and monitors devices individually, often through CLI-based or device-by-device workflows."
+              "text": "enable secret Cisc0Con"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 2,
-            "text": "Southbound APIs allow a controller to communicate with and program network devices.",
+            "text": "line console 0, then password Cisc0Con, then login",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Southbound APIs allow a controller to communicate with and program network devices. This is the correct answer."
+              "text": "Correct. The password is set in line mode, and login makes the line ask for it."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "What does the HTTP GET method do in a REST API?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Creates a new resource on the server"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Removes a resource from the server"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Replaces a resource with the data in the request body"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 0,
+            "text": "Retrieves a resource without changing it",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "GET is a read operation."
             }
           }
         }
@@ -604,7 +604,7 @@
       "description": "Free Cisco CCNA practice test online: 800 exam-style questions across 6 domains with instant feedback and explanations. No signup. Covers the 200-301 exam.",
       "url": "https://quizbuffet.com/cisco-ccna/",
       "datePublished": "2026-05-03",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/cisco-ccna.png",
       "author": {
@@ -677,84 +677,84 @@
       <p class="cert-subnet">Free practice tool: <a href="/subnetting/">Subnetting, binary and ports drills</a></p>
       <h2 id="sample-questions">200-301 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="cisco-ccna/network-fundamentals/9" data-key="2">
+      <div class="seo-cq" data-qb-q="cisco-ccna/network-fundamentals/89" data-key="2">
         <p class="seo-cq-dom"><a href="/cisco-ccna/network-fundamentals/">1.0 Network Fundamentals</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> How is Layer 3 switches best understood in a network fundamentals context?</p>
+        <p class="seo-cq-text"><strong>1.</strong> What does a rising CRC error count on an interface usually point to?</p>
         
-        <ul class="seo-cq-choices"><li>A. On-premises and cloud topology connects locally hosted infrastructure with cloud-hosted services or workloads.</li><li>B. Single-mode fiber uses a narrow core and supports long-distance optical links.</li><li>C. Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks.</li><li>D. Multimode fiber uses a wider core and is commonly used for shorter-distance optical links.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Frames dropped because of an ACL</li><li>B. A routing loop between two routers</li><li>C. Damaged frames from bad cabling, noise or a duplex mismatch</li><li>D. A DHCP server running out of addresses in the scope for that VLAN</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks.</strong></p>
-          <p>Layer 3 switches combine switching with routing functions so they can route between VLANs or IP networks. This is the correct answer.</p>
+          <p><strong>Answer: C. Damaged frames from bad cabling, noise or a duplex mismatch</strong></p>
+          <p>Correct. CRC errors mean a frame&#39;s checksum did not match what was received.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/network-fundamentals/149" data-key="1">
+      <div class="seo-cq" data-qb-q="cisco-ccna/network-fundamentals/67" data-key="2">
         <p class="seo-cq-dom"><a href="/cisco-ccna/network-fundamentals/">1.0 Network Fundamentals</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> Which option correctly defines SSID?</p>
+        <p class="seo-cq-text"><strong>2.</strong> Which light source is normally paired with single-mode fiber?</p>
         
-        <ul class="seo-cq-choices"><li>A. A speed mismatch occurs when link partners are not operating at compatible speeds, often causing link failure or negotiation problems.</li><li>B. An SSID is the wireless network name that clients use to identify and join a WLAN.</li><li>C. TCP is connection-oriented, provides sequencing and acknowledgments, and supports reliable delivery.</li><li>D. UDP is connectionless, has less overhead than TCP, and does not provide built-in reliability or acknowledgments.</li></ul>
+        <ul class="seo-cq-choices"><li>A. An LED, which spreads light across a wide core</li><li>B. An electrical pulse, which travels over copper pairs</li><li>C. A laser, which produces a narrow beam suited to the small core</li><li>D. An infrared beam, which crosses open air between buildings</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. An SSID is the wireless network name that clients use to identify and join a WLAN.</strong></p>
-          <p>An SSID is the wireless network name that clients use to identify and join a WLAN. This is the correct answer.</p>
+          <p><strong>Answer: C. A laser, which produces a narrow beam suited to the small core</strong></p>
+          <p>Correct. Single-mode optics use lasers; multimode optics often use LEDs or VCSELs.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/network-access/265" data-key="2">
+      <div class="seo-cq" data-qb-q="cisco-ccna/network-access/271" data-key="1">
         <p class="seo-cq-dom"><a href="/cisco-ccna/network-access/">2.0 Network Access</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> How is Cisco wireless architecture best understood in a network access context?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A small office has three APs and no controller. Which AP type fits?</p>
         
-        <ul class="seo-cq-choices"><li>A. Loop guard helps prevent loops caused by a unidirectional link or missing BPDUs on a non-designated port.</li><li>B. BPDU filter suppresses sending or receiving BPDUs on a port, depending on configuration scope.</li><li>C. Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity.</li><li>D. BPDU guard err-disables a PortFast-enabled port if it receives a BPDU.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Lightweight APs with no WLC</li><li>B. Autonomous APs</li><li>C. CAPWAP-only APs</li><li>D. FlexConnect APs with no WLC</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity.</strong></p>
-          <p>Cisco wireless architecture describes how access points, controllers, clients, and management systems support WLAN connectivity. This is the correct answer.</p>
+          <p><strong>Answer: B. Autonomous APs</strong></p>
+          <p>Small sites can run APs without a controller.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/ip-connectivity/341" data-key="1">
+      <div class="seo-cq" data-qb-q="cisco-ccna/ip-connectivity/424" data-key="0">
         <p class="seo-cq-dom"><a href="/cisco-ccna/ip-connectivity/">3.0 IP Connectivity</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> Which option correctly defines Administrative distance?</p>
+        <p class="seo-cq-text"><strong>4.</strong> Which values in Hello packets must match for two routers to become OSPF neighbors?</p>
         
-        <ul class="seo-cq-choices"><li>A. OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation.</li><li>B. Administrative distance ranks the trustworthiness of route sources when the same prefix is learned from multiple sources.</li><li>C. OSPF route verification checks that OSPF-learned routes appear in the routing table and are used for forwarding.</li><li>D. An OSPF area mismatch prevents neighbors from forming because both ends of the link must agree on the area.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Area ID, Hello and Dead intervals, subnet, and authentication</li><li>B. Router ID and process ID, which must be the same on both routers</li><li>C. Interface priority and OSPF cost on the shared link</li><li>D. The number of routes each router has in its table</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Administrative distance ranks the trustworthiness of route sources when the same prefix is learned from multiple sources.</strong></p>
-          <p>Administrative distance ranks the trustworthiness of route sources when the same prefix is learned from multiple sources. This is the correct answer.</p>
+          <p><strong>Answer: A. Area ID, Hello and Dead intervals, subnet, and authentication</strong></p>
+          <p>Mismatches in these stop the adjacency.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/ip-connectivity/465" data-key="0">
+      <div class="seo-cq" data-qb-q="cisco-ccna/ip-connectivity/410" data-key="2">
         <p class="seo-cq-dom"><a href="/cisco-ccna/ip-connectivity/">3.0 IP Connectivity</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> Which description best matches OSPF adjacency verification in CCNA Objective 3.0 IP Connectivity?</p>
+        <p class="seo-cq-text"><strong>5.</strong> A static route to 10.0.0.0/8 sends traffic for 10.200.0.0/16 to the wrong site. What is the best fix?</p>
         
-        <ul class="seo-cq-choices"><li>A. OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation.</li><li>B. An OSPF router ID uniquely identifies an OSPF router in the OSPF domain.</li><li>C. OSPF router ID selection uses a manually configured router ID first, then the highest loopback IP, then the highest active physical interface IP.</li><li>D. An OSPF point-to-point network type connects two routers without DR or BDR election.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Lower the AD of the 10.0.0.0/8 route</li><li>B. Remove all connected routes</li><li>C. Add a 10.200.0.0/16 route to the correct next hop</li><li>D. Change the mask of 10.0.0.0/8 to /4</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation.</strong></p>
-          <p>OSPF adjacency verification checks neighbor state, interface participation, area, timers, and reachability to confirm OSPF operation. This is the correct answer.</p>
+          <p><strong>Answer: C. Add a 10.200.0.0/16 route to the correct next hop</strong></p>
+          <p>Longest match will choose the new route.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/ip-services/545" data-key="2">
+      <div class="seo-cq" data-qb-q="cisco-ccna/ip-services/556" data-key="3">
         <p class="seo-cq-dom"><a href="/cisco-ccna/ip-services/">4.0 IP Services</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> How is DHCP best understood in an IP services context?</p>
+        <p class="seo-cq-text"><strong>6.</strong> An NMS polls switches with SNMP, but one switch never answers. Ping works. Which issue is most likely?</p>
         
-        <ul class="seo-cq-choices"><li>A. Static NAT creates a one-to-one translation between an inside local address and an inside global address.</li><li>B. A dynamic NAT pool provides a set of inside global addresses that inside hosts can use for translation.</li><li>C. Dynamic Host Configuration Protocol automatically assigns IP addressing parameters such as address, mask, default gateway, and DNS server.</li><li>D. Port Address Translation allows many inside hosts to share one or more inside global addresses by translating transport-layer port numbers.</li></ul>
+        <ul class="seo-cq-choices"><li>A. The switch is sending traps to UDP 161 instead of 162</li><li>B. SNMP uses TCP 161, and the switch only allows UDP</li><li>C. The switch needs a DHCP address to answer SNMP</li><li>D. Mismatched community or v3 credentials, or an ACL on UDP 161</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Dynamic Host Configuration Protocol automatically assigns IP addressing parameters such as address, mask, default gateway, and DNS server.</strong></p>
-          <p>Dynamic Host Configuration Protocol automatically assigns IP addressing parameters such as address, mask, default gateway, and DNS server. This is the correct answer.</p>
+          <p><strong>Answer: D. Mismatched community or v3 credentials, or an ACL on UDP 161</strong></p>
+          <p>A reachable device that ignores polls usually has a credential or filter problem.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/security-fundamentals/709" data-key="3">
+      <div class="seo-cq" data-qb-q="cisco-ccna/security-fundamentals/638" data-key="2">
         <p class="seo-cq-dom"><a href="/cisco-ccna/security-fundamentals/">5.0 Security Fundamentals</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> Select the description that best identifies Authorization.</p>
+        <p class="seo-cq-text"><strong>7.</strong> Which configuration requires a password on the console line of a Cisco switch?</p>
         
-        <ul class="seo-cq-choices"><li>A. Multifactor authentication requires more than one authentication factor before granting access.</li><li>B. Certificates use public key infrastructure to support identity validation, encryption, and trust.</li><li>C. Biometrics authenticate users based on physical or behavioral traits such as fingerprints, face, or voice.</li><li>D. Authorization determines what an authenticated user, device, or process is allowed to do.</li></ul>
+        <ul class="seo-cq-choices"><li>A. interface console 0, then shutdown</li><li>B. line vty 0 4, then password Cisc0Con, then login</li><li>C. line console 0, then password Cisc0Con, then login</li><li>D. enable secret Cisc0Con</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Authorization determines what an authenticated user, device, or process is allowed to do.</strong></p>
-          <p>Authorization determines what an authenticated user, device, or process is allowed to do. This is the correct answer.</p>
+          <p><strong>Answer: C. line console 0, then password Cisc0Con, then login</strong></p>
+          <p>Correct. The password is set in line mode, and login makes the line ask for it.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="cisco-ccna/automation-and-programmability/745" data-key="2">
+      <div class="seo-cq" data-qb-q="cisco-ccna/automation-and-programmability/777" data-key="0">
         <p class="seo-cq-dom"><a href="/cisco-ccna/automation-and-programmability/">6.0 Automation and Programmability</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> How is Southbound APIs best understood in an automation and programmability context?</p>
+        <p class="seo-cq-text"><strong>8.</strong> What does the HTTP GET method do in a REST API?</p>
         
-        <ul class="seo-cq-choices"><li>A. A fabric architecture uses coordinated underlay, overlay, policy, and control functions to provide scalable network connectivity and segmentation.</li><li>B. Automation changes network management by making configuration, monitoring, deployment, and troubleshooting more repeatable, scalable, and less manual.</li><li>C. Southbound APIs allow a controller to communicate with and program network devices.</li><li>D. Traditional network management configures and monitors devices individually, often through CLI-based or device-by-device workflows.</li></ul>
+        <ul class="seo-cq-choices"><li>A. Retrieves a resource without changing it</li><li>B. Creates a new resource on the server</li><li>C. Removes a resource from the server</li><li>D. Replaces a resource with the data in the request body</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Southbound APIs allow a controller to communicate with and program network devices.</strong></p>
-          <p>Southbound APIs allow a controller to communicate with and program network devices. This is the correct answer.</p>
+          <p><strong>Answer: A. Retrieves a resource without changing it</strong></p>
+          <p>GET is a read operation.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -890,7 +890,7 @@
       <p>QuizBuffet's Cisco CCNA practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">200-301</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-20">Last updated: December 20, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -986,7 +986,7 @@
       <p class="cert-acro-link"><a href="/cisco-ccna/acronyms/">All 71 200-301 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-03">Published: May 3, 2026</time> · <time datetime="2026-12-20">Updated: December 20, 2026</time>
+        <time datetime="2026-05-03">Published: May 3, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

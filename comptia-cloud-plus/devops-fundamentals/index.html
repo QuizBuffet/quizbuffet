@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/comptia-cloud-plus/devops-fundamentals/",
       "image": "https://quizbuffet.com/icons/og/comptia-cloud-plus-devops-fundamentals.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "DevOps Fundamentals"
@@ -210,7 +210,7 @@
           "name": "What is version management in the context of cloud DevOps source control?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tracking all changes to code, configuration, and infrastructure over time using a version control system, enabling teams to see the full history of changes, who made them, why they were made, and the ability to revert to any previous state."
+            "text": "Tracking code and config changes over time in a version control system."
           }
         },
         {
@@ -218,7 +218,7 @@
           "name": "What is the purpose of code review in cloud DevOps workflows?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "To have one or more peers examine code changes before they are merged, catching bugs, security vulnerabilities, design issues, and policy violations that the author may have missed, while also spreading knowledge across the team."
+            "text": "Peers examine changes before merge to catch bugs, security flaws, and design issues."
           }
         },
         {
@@ -226,7 +226,7 @@
           "name": "A team deploys a new application version that breaks production. They need to quickly revert to the previous working state. How does version management in Git enable this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Git's complete history of all commits allows the team to identify the last known-good commit, use `git revert` to create a new commit undoing the breaking changes, or `git checkout` to roll back to a previous state, enabling rapid, controlled rollback without losing the change…"
+            "text": "The team finds the last good commit and runs `git revert`, keeping the history intact."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "During a code review, a reviewer notices that a developer is storing database connection strings directly in the application source code. What is the reviewer's responsibility and appropriate action?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Block the pull request, document the security finding, require the developer to move the connection string to a secrets manager or environment variable, and verify the corrected approach before approval, code review is a critical security gate that must prevent hardcoded…"
+            "text": "Block the PR until the string moves to a secrets manager or environment variable."
           }
         }
       ]
@@ -271,56 +271,56 @@
         <summary>What is version management in the context of cloud DevOps source control?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Managing the version numbers displayed in application user interfaces</li>
+            <li class="seo-sample-answer">A. Managing the version numbers displayed in an application&#39;s user interface and about page</li>
             <li class="seo-sample-answer">B. Controlling which version of the cloud provider&#39;s API the application uses</li>
             <li class="seo-sample-answer">C. Managing software license versions for cloud-deployed applications</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Tracking all changes to code, configuration, and infrastructure over time using a version control system, enabling teams to see the full history of changes, who made them, why they were made, and the ability to revert to any previous state</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Tracking code and config changes over time in a version control system</li>
         </ul>
-        <p class="seo-sample-explain">Version management through systems like Git maintains a complete, auditable history of all code and configuration changes, who changed what, when, and with what justification, enabling rollback, parallel development, and change tracking. This is the correct answer.</p>
+        <p class="seo-sample-explain">Version management through systems like Git maintains a complete, auditable history of all code and configuration changes; who changed what, when, and with what justification; enabling rollback, parallel development, and change tracking. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/993">
         <summary>What is the purpose of code review in cloud DevOps workflows?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. To measure how fast developers write code for performance evaluations</li>
+            <li class="seo-sample-answer">A. To measure how fast developers write code so managers can use it in performance evaluations</li>
             <li class="seo-sample-answer">B. To compile and run code to verify it executes without errors</li>
             <li class="seo-sample-answer">C. To format code according to style guidelines automatically</li>
-            <li class="seo-sample-answer seo-sample-correct">D. To have one or more peers examine code changes before they are merged, catching bugs, security vulnerabilities, design issues, and policy violations that the author may have missed, while also spreading knowledge across the team</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Peers examine changes before merge to catch bugs, security flaws, and design issues</li>
         </ul>
-        <p class="seo-sample-explain">Code review is a peer quality gate, reviewers catch logic errors, security vulnerabilities (hardcoded credentials, SQL injection, insecure API calls), architectural issues, and policy violations before code reaches production, while simultaneously distributing knowledge of the codebase across the team. This is the correct answer.</p>
+        <p class="seo-sample-explain">Code review is a peer quality gate; reviewers catch logic errors, security vulnerabilities (hardcoded credentials, SQL injection, insecure API calls), architectural issues, and policy violations before code reaches production, while simultaneously distributing knowledge of the codebase across the team. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/990">
         <summary>A team deploys a new application version that breaks production. They need to quickly revert to the previous working state. How does version management in Git enable this?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Git automatically reverts failed deployments without human intervention</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Git&#39;s complete history of all commits allows the team to identify the last known-good commit, use `git revert` to create a new commit undoing the breaking changes, or `git checkout` to roll back to a previous state, enabling rapid, controlled rollback without losing the change history of what was attempted</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The team finds the last good commit and runs `git revert`, keeping the history intact</li>
             <li class="seo-sample-answer">C. Version management only tracks files, it cannot help with production rollback</li>
             <li class="seo-sample-answer">D. The team must contact the cloud provider to restore the previous application version</li>
         </ul>
-        <p class="seo-sample-explain">Git&#39;s immutable commit history makes rollback straightforward: identify the last stable commit, use revert (adds a new commit undoing changes, preserving history) or reset (moves HEAD pointer back, potentially losing history), then redeploy, enabling rapid recovery from broken deployments. This is the correct answer.</p>
+        <p class="seo-sample-explain">Git&#39;s immutable commit history makes rollback straightforward: identify the last stable commit, use revert (adds a new commit undoing changes, preserving history) or reset (moves HEAD pointer back, potentially losing history), then redeploy; enabling rapid recovery from broken deployments. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/994">
         <summary>During a code review, a reviewer notices that a developer is storing database connection strings directly in the application source code. What is the reviewer&#39;s responsibility and appropriate action?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Approve the pull request since the connection string is needed for the application to work</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Block the pull request, document the security finding, require the developer to move the connection string to a secrets manager or environment variable, and verify the corrected approach before approval, code review is a critical security gate that must prevent hardcoded credentials from reaching the codebase</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Block the PR until the string moves to a secrets manager or environment variable</li>
             <li class="seo-sample-answer">C. Ask the developer to encrypt the connection string before hardcoding it</li>
             <li class="seo-sample-answer">D. Leave a comment but approve since fixing secrets is the security team&#39;s job</li>
         </ul>
-        <p class="seo-sample-explain">Code reviewers are responsible for blocking security vulnerabilities, hardcoded credentials are a critical security finding that must be rejected. The reviewer blocks the PR, documents the issue, requires remediation using secrets management, and verifies the fix before approving. This is the correct answer.</p>
+        <p class="seo-sample-explain">Code reviewers are responsible for blocking security vulnerabilities; hardcoded credentials are a critical security finding that must be rejected. The reviewer blocks the PR, documents the issue, requires remediation using secrets management, and verifies the fix before approving. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/998">
         <summary>A cloud team requires all pull requests to pass automated checks before merging. Which set of automated PR checks provides the MOST comprehensive quality gate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Automated unit and integration tests, static code analysis (linting, SAST), security scanning for credentials and known vulnerabilities, code coverage thresholds, IaC validation (terraform plan/validate), and container image scanning for base image CVEs, collectively ensuring functional correctness, security, and compliance before any human review</li>
-            <li class="seo-sample-answer">B. Only spell-checking commit messages</li>
-            <li class="seo-sample-answer">C. Only checking that the PR has a description</li>
-            <li class="seo-sample-answer">D. Only verifying the branch name follows naming conventions</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Unit and integration tests, SAST, secret and CVE scanning, coverage, and IaC validation</li>
+            <li class="seo-sample-answer">B. Only spell-checking commit messages and confirming each one references a ticket number</li>
+            <li class="seo-sample-answer">C. Only checking that the PR has a description, a linked issue, and an assigned reviewer</li>
+            <li class="seo-sample-answer">D. Only verifying that the branch name and the commit author follow the team&#39;s naming and email conventions</li>
         </ul>
-        <p class="seo-sample-explain">Comprehensive PR automation validates multiple dimensions: functional correctness (tests), code quality (linting), security (SAST, credential scanning), coverage (regression detection), infrastructure validity (IaC validation), and container security (image scanning), all automated before human review focuses on logic and design. This is the correct answer.</p>
+        <p class="seo-sample-explain">Comprehensive PR automation validates multiple dimensions: functional correctness (tests), code quality (linting), security (SAST, credential scanning), coverage (regression detection), infrastructure validity (IaC validation), and container security (image scanning); all automated before human review focuses on logic and design. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/991">
         <summary>A team uses semantic versioning (SemVer) for their cloud application, format MAJOR.MINOR.PATCH. Which version change is appropriate when adding a new feature that is backward-compatible with the existing API?</summary>
@@ -329,31 +329,31 @@
             <li class="seo-sample-answer">A. Increment MAJOR (e.g., 2.0.0) to signal the new feature&#39;s importance</li>
             <li class="seo-sample-answer">B. The version number does not change for new features, only for bug fixes</li>
             <li class="seo-sample-answer">C. Increment PATCH (e.g., 1.3.0 → 1.3.1) since no existing behavior changed</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Increment MINOR (e.g., 1.3.0 → 1.4.0), new backward-compatible features increment the MINOR version. MAJOR increments for breaking changes, MINOR for backward-compatible features, and PATCH for backward-compatible bug fixes</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Increment MINOR (e.g., 1.3.0 → 1.4.0) for a backward-compatible feature</li>
         </ul>
-        <p class="seo-sample-explain">SemVer convention: MAJOR.MINOR.PATCH, MAJOR for breaking changes, MINOR for backward-compatible new features, PATCH for backward-compatible bug fixes. A new backward-compatible feature increments MINOR. This is the correct answer.</p>
+        <p class="seo-sample-explain">SemVer convention: MAJOR.MINOR.PATCH; MAJOR for breaking changes, MINOR for backward-compatible new features, PATCH for backward-compatible bug fixes. A new backward-compatible feature increments MINOR. This is the correct answer.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/995">
         <summary>A team implements mandatory code review for all changes but finds reviews are rubber-stamped, reviewers approve within seconds without meaningful examination. Which practices MOST effectively improve code review quality?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Reduce the number of required reviewers to speed up the process</li>
-            <li class="seo-sample-answer">B. Have only one senior engineer review all code to ensure quality</li>
+            <li class="seo-sample-answer">A. Reduce the number of required reviewers so each pull request gets approved more quickly</li>
+            <li class="seo-sample-answer">B. Have one senior engineer review every change so a single expert sets the quality bar</li>
             <li class="seo-sample-answer">C. Remove code review requirements since they are not adding value</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Implement review quality measures: require reviewers to leave at least one substantive comment, set minimum review time thresholds, rotate reviewer assignments to prevent approval collusion, use automated pre-review checks (linting, security scanning, test coverage) to surface issues before human review, and include review quality in team health metrics</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Require real comments, rotate reviewers, and automate checks before human review</li>
         </ul>
         <p class="seo-sample-explain">Rubber-stamp reviews require systemic fixes: substantive comment requirements, time thresholds (reviewers who approve in &lt;60 seconds have not read the code), rotation to prevent buddy-approval patterns, automated pre-checks to focus human attention on logic rather than formatting, and accountability through quality metrics. This is the correct answer.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/992">
-        <summary>A cloud team manages IaC templates in Git alongside application code. An infrastructure change breaks production. Version management shows the IaC change was made directly to the main branch without a pull request 3 hours ago. What governance failure does this reveal?</summary>
+      <details class="seo-sample-q" data-qb-q="comptia-cloud-plus/devops-fundamentals/1015">
+        <summary>A team enforces that feature branches must be deleted after merging to prevent repository clutter. A post-merge bug requires examining the original feature branch commits. How does this impact investigation and what practice balances cleanup with history preservation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Git version management cannot be used for IaC templates, only for application code</li>
-            <li class="seo-sample-answer">B. IaC changes should be applied directly to main since they are configuration, not code</li>
-            <li class="seo-sample-answer">C. The version history accurately recorded the change, no governance failure occurred</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Direct commits to the main branch bypassed the code review process. IaC changes must follow the same pull request, review, and approval workflow as application code. Branch protection rules should prevent direct commits to main, requiring all changes to go through pull requests with required reviewers</li>
+            <li class="seo-sample-answer">A. Deleted branches permanently lose their commit history, so the investigation is now impossible to do</li>
+            <li class="seo-sample-answer">B. Branches should be kept permanently since future investigation may need them</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Merged commits stay in main&#39;s history; good PR titles and descriptions keep context findable</li>
+            <li class="seo-sample-answer">D. Deleted branch commits are purged from the repository after 30 days by Git</li>
         </ul>
-        <p class="seo-sample-explain">Direct commits to main branches bypass the peer review safety net that catches errors before production impact. Branch protection rules with required pull requests and reviewer approvals prevent this, the same governance applied to application code must apply to IaC changes that directly affect production infrastructure. This is the correct answer.</p>
+        <p class="seo-sample-explain">Git&#39;s object model preserves all merged commits permanently; branch deletion only removes the named reference, not the commit history. Meaningful merge commit messages and PR references enable navigation of the history. This balances repo cleanliness with investigation capability. This is the correct answer.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/comptia-cloud-plus/">&larr; Back to <span translate="no">CV0-004</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CV0-004</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

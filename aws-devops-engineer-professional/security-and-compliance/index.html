@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-devops-engineer-professional/security-and-compliance/",
       "image": "https://quizbuffet.com/icons/og/aws-devops-engineer-professional-security-and-compliance.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Security and Compliance"
@@ -234,7 +234,7 @@
           "name": "A DevOps engineer is reviewing access for humans, applications, and AWS services. Which principle correctly separates IAM entity usage?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use federated roles for humans, service roles for AWS services, and instance or task roles for workloads."
+            "text": "Federated roles for humans, service roles for AWS services, and instance or task roles for workloads."
           }
         }
       ]
@@ -272,7 +272,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. An IAM role assumed by the pipeline with scoped deployment permissions</li>
-            <li class="seo-sample-answer">B. A shared root user access key stored as a pipeline secret</li>
+            <li class="seo-sample-answer">B. A shared root user access key stored as a pipeline secret and rotated by the platform team each quarter</li>
             <li class="seo-sample-answer">C. A human IAM user reused by every pipeline</li>
             <li class="seo-sample-answer">D. A resource tag that contains the access key</li>
         </ul>
@@ -283,7 +283,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Cross-account IAM role with an external ID and least-privilege permissions</li>
-            <li class="seo-sample-answer">B. An administrator access key emailed to the SaaS provider</li>
+            <li class="seo-sample-answer">B. An administrator access key emailed to the SaaS provider and rotated whenever the contract is renewed</li>
             <li class="seo-sample-answer">C. A public CloudWatch dashboard that includes all account data</li>
             <li class="seo-sample-answer">D. A shared root password stored in the SaaS configuration</li>
         </ul>
@@ -293,7 +293,7 @@
         <summary>A developer needs console access to troubleshoot staging but should not have permanent production permissions. Which IAM entity model is appropriate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Permanent access keys assigned directly to the developer for production</li>
+            <li class="seo-sample-answer">A. Permanent access keys assigned directly to the developer for production, so troubleshooting is not blocked</li>
             <li class="seo-sample-answer seo-sample-correct">B. Federated human access to roles with time-bound or approval-based production elevation</li>
             <li class="seo-sample-answer">C. An EC2 instance profile attached to the developer&#39;s laptop</li>
             <li class="seo-sample-answer">D. A bucket policy granting the developer all AWS actions</li>
@@ -304,8 +304,8 @@
         <summary>A DevOps engineer is reviewing access for humans, applications, and AWS services. Which principle correctly separates IAM entity usage?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Use IAM users with long-term keys for every workload and every employee</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Use federated roles for humans, service roles for AWS services, and instance or task roles for workloads</li>
+            <li class="seo-sample-answer">A. Use IAM users with long-term keys for every workload and every employee, with keys rotated on a fixed calendar</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Federated roles for humans, service roles for AWS services, and instance or task roles for workloads</li>
             <li class="seo-sample-answer">C. Use security groups as the primary human identity store</li>
             <li class="seo-sample-answer">D. Use S3 bucket ACLs to represent every machine identity</li>
         </ul>
@@ -337,7 +337,7 @@
         <summary>A company uses an external identity provider and wants employees to access AWS accounts without creating IAM users in each account. Which solution fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Separate IAM users created manually in every account</li>
+            <li class="seo-sample-answer">A. Separate IAM users created manually in every account and disabled by hand when people leave</li>
             <li class="seo-sample-answer">B. Shared administrator credentials for each team</li>
             <li class="seo-sample-answer seo-sample-correct">C. AWS IAM Identity Center integrated with the identity provider</li>
             <li class="seo-sample-answer">D. S3 bucket policies as the workforce login system</li>
@@ -350,7 +350,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. An IAM group assigned to the Lambda function</li>
             <li class="seo-sample-answer">B. A console password embedded in the function package</li>
-            <li class="seo-sample-answer">C. An unrestricted administrator user created for the function</li>
+            <li class="seo-sample-answer">C. An unrestricted administrator user created for the function, with its keys stored in environment variables</li>
             <li class="seo-sample-answer seo-sample-correct">D. The Lambda execution role with only the required S3 and DynamoDB actions</li>
         </ul>
         <p class="seo-sample-explain">The execution role is the machine identity for Lambda and should grant only the calls the function needs. This is the correct answer.</p>
@@ -384,7 +384,7 @@
       </ul>
       <p><a href="/aws-devops-engineer-professional/">&larr; Back to <span translate="no">DOP-C02</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DOP-C02</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

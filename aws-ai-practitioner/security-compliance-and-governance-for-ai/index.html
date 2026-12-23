@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-ai-practitioner/security-compliance-and-governance-for-ai/",
       "image": "https://quizbuffet.com/icons/og/aws-ai-practitioner-security-compliance-and-governance-for-ai.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Security, Compliance, and Governance for AI Solutions"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches IAM roles for AI systems in AWS Certified AI Practitioner Domain 5.0 Security, Compliance, and Governance for AI Solutions?",
+          "name": "What is the main purpose of an IAM role for an AI application on AWS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.. IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without…"
+            "text": "To give the application temporary credentials to call services such as Bedrock without long-term keys.. Roles provide short-lived credentials."
           }
         },
         {
           "@type": "Question",
-          "name": "Which description best matches IAM policies for AI systems in AWS Certified AI Practitioner Domain 5.0 Security, Compliance, and Governance for AI Solutions?",
+          "name": "What does an IAM policy define for AI workloads?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM policies define allowed or denied actions for AI workloads, users, services, and resources.. IAM policies define allowed or denied actions for AI workloads, users, services, and resources. This is the correct answer."
+            "text": "Which actions are allowed or denied on which resources, and under what conditions.. Policies express permissions."
           }
         },
         {
           "@type": "Question",
-          "name": "A team needs to secure an AI system using IAM roles for AI systems. Which answer best describes the security concept?",
+          "name": "A Lambda function needs to invoke a Bedrock model. What is the recommended way to grant access?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM roles for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.. IAM…"
+            "text": "Attach an execution role to the function with permission to invoke that model.. Execution roles are the standard pattern."
           }
         },
         {
           "@type": "Question",
-          "name": "A team needs to secure an AI system using IAM policies for AI systems. Which answer best describes the security concept?",
+          "name": "A team wants a user group to invoke only one approved Bedrock model. Which policy approach fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "IAM policies for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: IAM policies define allowed or denied actions for AI workloads, users, services, and resources.. IAM policies define allowed or denied actions for AI…"
+            "text": "Allow bedrock:InvokeModel only on that model's ARN.. Resource-level scope limits model use."
           }
         }
       ]
@@ -267,92 +267,92 @@
       <p>This domain is part of the <a href="/aws-ai-practitioner/">AWS Certified AI Practitioner practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/431">
-        <summary>Which description best matches IAM roles for AI systems in AWS Certified AI Practitioner Domain 5.0 Security, Compliance, and Governance for AI Solutions?</summary>
+        <summary>What is the main purpose of an IAM role for an AI application on AWS?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.</li>
-            <li class="seo-sample-answer">B. IAM policies define allowed or denied actions for AI workloads, users, services, and resources.</li>
-            <li class="seo-sample-answer">C. Encryption protects AI-related data at rest and in transit, including datasets, prompts, model artifacts, logs, and outputs.</li>
-            <li class="seo-sample-answer">D. Amazon Macie helps discover and protect sensitive data in Amazon S3 that may be used by AI systems.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. To give the application temporary credentials to call services such as Bedrock without long-term keys.</li>
+            <li class="seo-sample-answer">B. To store the model&#39;s weights in a protected location.</li>
+            <li class="seo-sample-answer">C. To create a permanent access key that is embedded in the application&#39;s source code for every call it makes.</li>
+            <li class="seo-sample-answer">D. To set the monthly budget for AI services.</li>
         </ul>
-        <p class="seo-sample-explain">IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials. This is the correct answer.</p>
+        <p class="seo-sample-explain">Roles provide short-lived credentials.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/435">
-        <summary>Which description best matches IAM policies for AI systems in AWS Certified AI Practitioner Domain 5.0 Security, Compliance, and Governance for AI Solutions?</summary>
+        <summary>What does an IAM policy define for AI workloads?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Audit trails for AI interactions record prompts, responses, users, tools, and actions to support monitoring, investigation, and compliance.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. IAM policies define allowed or denied actions for AI workloads, users, services, and resources.</li>
-            <li class="seo-sample-answer">C. RAG grounding connects AI responses to retrieved trusted knowledge sources to improve accuracy and reduce unsupported outputs.</li>
-            <li class="seo-sample-answer">D. AWS Config records and evaluates AWS resource configurations to help support governance and compliance monitoring for AI-related resources.</li>
+            <li class="seo-sample-answer">A. The model temperature and the maximum output tokens for each request sent to Bedrock.</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Which actions are allowed or denied on which resources, and under what conditions.</li>
+            <li class="seo-sample-answer">C. The Region where the model is trained.</li>
+            <li class="seo-sample-answer">D. The price per token for each model.</li>
         </ul>
-        <p class="seo-sample-explain">IAM policies define allowed or denied actions for AI workloads, users, services, and resources. This is the correct answer.</p>
+        <p class="seo-sample-explain">Policies express permissions.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/432">
-        <summary>A team needs to secure an AI system using IAM roles for AI systems. Which answer best describes the security concept?</summary>
+        <summary>A Lambda function needs to invoke a Bedrock model. What is the recommended way to grant access?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Audit Manager for AI compliance is the best match when an AI security, compliance, or governance scenario requires this meaning: AWS Audit Manager helps automate evidence collection for audits and compliance assessments involving AI systems and supporting AWS resources.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. IAM roles for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.</li>
-            <li class="seo-sample-answer">C. AWS Artifact for compliance reports is the best match when an AI security, compliance, or governance scenario requires this meaning: AWS Artifact provides on-demand access to AWS compliance reports and certain agreements that can support AI governance reviews.</li>
-            <li class="seo-sample-answer">D. AWS CloudTrail for AI governance is the best match when an AI security, compliance, or governance scenario requires this meaning: AWS CloudTrail records AWS account activity and API calls that can support auditing and governance for AI systems.</li>
+            <li class="seo-sample-answer">A. Paste an administrator&#39;s access keys into the function&#39;s environment variables.</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Attach an execution role to the function with permission to invoke that model.</li>
+            <li class="seo-sample-answer">C. Make the Bedrock model public so any caller can invoke it.</li>
+            <li class="seo-sample-answer">D. Use the AWS account root user credentials inside the function, since root can call every service without extra setup.</li>
         </ul>
-        <p class="seo-sample-explain">IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials. This matches the AI security and governance scenario without confusing IAM, encryption, private connectivity, guardrails, privacy, logging, grounding, governance tools, or compliance processes. This is the correct answer.</p>
+        <p class="seo-sample-explain">Execution roles are the standard pattern.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/436">
-        <summary>A team needs to secure an AI system using IAM policies for AI systems. Which answer best describes the security concept?</summary>
+        <summary>A team wants a user group to invoke only one approved Bedrock model. Which policy approach fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Encryption for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: Encryption protects AI-related data at rest and in transit, including datasets, prompts, model artifacts, logs, and outputs.</li>
-            <li class="seo-sample-answer">B. Amazon Macie for AI data is the best match when an AI security, compliance, or governance scenario requires this meaning: Amazon Macie helps discover and protect sensitive data in Amazon S3 that may be used by AI systems.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. IAM policies for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: IAM policies define allowed or denied actions for AI workloads, users, services, and resources.</li>
-            <li class="seo-sample-answer">D. AWS PrivateLink for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: AWS PrivateLink provides private connectivity to supported services without exposing traffic to the public internet.</li>
+            <li class="seo-sample-answer">A. Allow bedrock:* on all resources, then ask users to pick the approved model.</li>
+            <li class="seo-sample-answer">B. Deny all Bedrock actions so users must request every call by email from an administrator.</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Allow bedrock:InvokeModel only on that model&#39;s ARN.</li>
+            <li class="seo-sample-answer">D. Use a security group rule to allow the model.</li>
         </ul>
-        <p class="seo-sample-explain">IAM policies define allowed or denied actions for AI workloads, users, services, and resources. This matches the AI security and governance scenario without confusing IAM, encryption, private connectivity, guardrails, privacy, logging, grounding, governance tools, or compliance processes. This is the correct answer.</p>
+        <p class="seo-sample-explain">Resource-level scope limits model use.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/440">
-        <summary>A team needs to secure an AI system using Encryption for AI systems. Which answer best describes the security concept?</summary>
+        <summary>A team wants control over the keys that encrypt its fine-tuning data and custom models in Bedrock. Which option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. RAG grounding is the best match when an AI security, compliance, or governance scenario requires this meaning: RAG grounding connects AI responses to retrieved trusted knowledge sources to improve accuracy and reduce unsupported outputs.</li>
-            <li class="seo-sample-answer">B. AWS Config for AI governance is the best match when an AI security, compliance, or governance scenario requires this meaning: AWS Config records and evaluates AWS resource configurations to help support governance and compliance monitoring for AI-related resources.</li>
-            <li class="seo-sample-answer">C. Amazon Inspector for AI workloads is the best match when an AI security, compliance, or governance scenario requires this meaning: Amazon Inspector helps identify software vulnerabilities and unintended network exposure in supported workloads that may support AI systems.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Encryption for AI systems is the best match when an AI security, compliance, or governance scenario requires this meaning: Encryption protects AI-related data at rest and in transit, including datasets, prompts, model artifacts, logs, and outputs.</li>
+            <li class="seo-sample-answer">A. Storing keys in a text file in the same S3 bucket as the data so the training job can find them easily.</li>
+            <li class="seo-sample-answer">B. Turning off encryption to improve speed.</li>
+            <li class="seo-sample-answer">C. Using the root user&#39;s password as the key.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Customer managed keys in AWS KMS.</li>
         </ul>
-        <p class="seo-sample-explain">Encryption protects AI-related data at rest and in transit, including datasets, prompts, model artifacts, logs, and outputs. This matches the AI security and governance scenario without confusing IAM, encryption, private connectivity, guardrails, privacy, logging, grounding, governance tools, or compliance processes. This is the correct answer.</p>
+        <p class="seo-sample-explain">Customer managed keys give control over key policy and rotation.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/433">
-        <summary>An AI solution must control permissions, private access, encryption, prompt abuse, output accuracy, or model safeguards. Which scenario best matches IAM roles for AI systems?</summary>
+        <summary>A SageMaker training job must read data from one S3 bucket only. How should its role be scoped?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to Prompt injection security when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: Prompt injection security addresses attempts to manipulate AI systems into ignoring instructions, revealing data, or taking unintended actions.</li>
-            <li class="seo-sample-answer">B. A scenario points to Data leakage prevention when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: Data leakage prevention reduces the risk that sensitive data will be exposed through prompts, training data, logs, outputs, or integrations.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A scenario points to IAM roles for AI systems when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.</li>
-            <li class="seo-sample-answer">D. A scenario points to Audit trails for AI interactions when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: Audit trails for AI interactions record prompts, responses, users, tools, and actions to support monitoring, investigation, and compliance.</li>
+            <li class="seo-sample-answer">A. Grant full S3 access to every bucket in the account.</li>
+            <li class="seo-sample-answer">B. Grant no permissions, since SageMaker reads S3 data without any IAM permission at all.</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Allow read access to that bucket and nothing more that the job does not need.</li>
+            <li class="seo-sample-answer">D. Give it the AdministratorAccess policy for simplicity.</li>
         </ul>
-        <p class="seo-sample-explain">IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials. This distinction matters because choosing a nearby concept would lead to the wrong access control, privacy protection, audit evidence, hallucination-control method, data governance rule, or compliance action. This is the correct answer.</p>
+        <p class="seo-sample-explain">Least privilege limits damage.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/437">
-        <summary>An AI solution must control permissions, private access, encryption, prompt abuse, output accuracy, or model safeguards. Which scenario best matches IAM policies for AI systems?</summary>
+        <summary>Which policy feature can restrict AI API calls so they only come from the company&#39;s VPC endpoint?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A scenario points to AWS Artifact for compliance reports when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: AWS Artifact provides on-demand access to AWS compliance reports and certain agreements that can support AI governance reviews.</li>
-            <li class="seo-sample-answer">B. A scenario points to AWS CloudTrail for AI governance when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: AWS CloudTrail records AWS account activity and API calls that can support auditing and governance for AI systems.</li>
-            <li class="seo-sample-answer">C. A scenario points to Data residency when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: Data residency is the requirement or practice of storing and processing data in specific geographic locations.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A scenario points to IAM policies for AI systems when AI access control, privacy, grounding, logging, compliance, or governance depends on this distinction: IAM policies define allowed or denied actions for AI workloads, users, services, and resources.</li>
+            <li class="seo-sample-answer">A. A tag on the model that says private.</li>
+            <li class="seo-sample-answer">B. A higher temperature in the request so that only internal callers receive useful answers from the model.</li>
+            <li class="seo-sample-answer">C. A longer password for the IAM user.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. A condition such as aws:SourceVpce in the policy.</li>
         </ul>
-        <p class="seo-sample-explain">IAM policies define allowed or denied actions for AI workloads, users, services, and resources. This distinction matters because choosing a nearby concept would lead to the wrong access control, privacy protection, audit evidence, hallucination-control method, data governance rule, or compliance action. This is the correct answer.</p>
+        <p class="seo-sample-explain">Conditions narrow when a permission applies.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-ai-practitioner/security-compliance-and-governance-for-ai/434">
-        <summary>An AI system must be secured without exposing data, prompts, outputs, tools, or AWS resources unnecessarily. Which answer applies IAM roles for AI systems most accurately?</summary>
+        <summary>An agent assumes one role that can both read customer data and issue refunds. What is the better design?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Governance review cadence is the correct AI security and governance interpretation when the access, data protection, audit, retention, or compliance decision depends on this exact meaning: Governance review cadence defines how often AI systems, policies, risks, controls, and compliance requirements are reviewed.</li>
-            <li class="seo-sample-answer">B. IAM policies for AI systems is the correct AI security and governance interpretation when the access, data protection, audit, retention, or compliance decision depends on this exact meaning: IAM policies define allowed or denied actions for AI workloads, users, services, and resources.</li>
-            <li class="seo-sample-answer">C. Encryption for AI systems is the correct AI security and governance interpretation when the access, data protection, audit, retention, or compliance decision depends on this exact meaning: Encryption protects AI-related data at rest and in transit, including datasets, prompts, model artifacts, logs, and outputs.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. IAM roles for AI systems is the correct AI security and governance interpretation when the access, data protection, audit, retention, or compliance decision depends on this exact meaning: IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials.</li>
+            <li class="seo-sample-answer">A. Keep one role but add more permissions so the agent does not fail any task.</li>
+            <li class="seo-sample-answer">B. Remove the role and let the agent use a shared user&#39;s password stored in its prompt.</li>
+            <li class="seo-sample-answer">C. Give the role to every developer as well, so they can debug faster.</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Split duties into separate, narrowly scoped roles and require approval for refund actions.</li>
         </ul>
-        <p class="seo-sample-explain">IAM roles provide temporary permissions for AI applications, services, or workloads to access AWS resources securely without long-term credentials. This applies the concept at the point where an AI Practitioner must identify the security, compliance, or governance control that best fits the AI solution. This is the correct answer.</p>
+        <p class="seo-sample-explain">Separation of duties reduces blast radius.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/aws-ai-practitioner/">&larr; Back to <span translate="no">AIF-C01</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">AIF-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

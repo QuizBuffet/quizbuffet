@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-cloud-computing/developing-cloud-architecture/",
       "image": "https://quizbuffet.com/icons/og/its-cloud-computing-developing-cloud-architecture.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Developing Cloud Architecture"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description fits a public cloud deployment?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A provider's shared services that many organizations rent over the internet."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "What makes a cloud deployment private?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,18 +215,26 @@
         },
         {
           "@type": "Question",
-          "name": "A company wants its office network to reach its cloud network privately without buying a dedicated line. Which option fits?",
+          "name": "A company keeps its core systems in its own data center and links them to public cloud services. What model is this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A site-to-site VPN over the internet."
+            "text": "A hybrid cloud deployment."
           }
         },
         {
           "@type": "Question",
-          "name": "A company runs normal workloads in its private cloud and sends overflow to a public cloud during peaks. What is this called?",
+          "name": "What is a main drawback of running a private cloud on company-owned hardware?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cloud bursting."
+            "text": "The company pays up front and is limited by the hardware it owns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A company wants its office network to reach its cloud network privately without buying a dedicated line. Which option fits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A site-to-site VPN over the internet."
           }
         }
       ]
@@ -266,17 +266,6 @@
       <p><strong>115 exam-style questions</strong> covering <strong>23% of the <span translate="no">ITS Cloud</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cloud-computing/">IT Specialist Cloud Computing practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/166">
-        <summary>Which description fits a public cloud deployment?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Servers owned by one company and used only by that company in its own building</li>
-            <li class="seo-sample-answer">B. A mix of company-owned servers linked to a provider&#39;s services</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A provider&#39;s shared services that many organizations rent over the internet</li>
-            <li class="seo-sample-answer">D. A network of personal laptops sharing files with each other</li>
-        </ul>
-        <p class="seo-sample-explain">Public clouds serve many tenants on provider-owned hardware.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/167">
         <summary>What makes a cloud deployment private?</summary>
         
@@ -287,6 +276,28 @@
             <li class="seo-sample-answer">D. It stores no data of any kind for its users</li>
         </ul>
         <p class="seo-sample-explain">A private cloud serves one organization, wherever it is hosted.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/168">
+        <summary>A company keeps its core systems in its own data center and links them to public cloud services. What model is this?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Public cloud only, since the internet connects both sides</li>
+            <li class="seo-sample-answer">B. Private cloud only, since the company owns some servers</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A hybrid cloud deployment</li>
+            <li class="seo-sample-answer">D. Community cloud, since two parties are involved</li>
+        </ul>
+        <p class="seo-sample-explain">Hybrid combines private or on-premises resources with public cloud.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/173">
+        <summary>What is a main drawback of running a private cloud on company-owned hardware?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Private clouds cannot store any sensitive or regulated information safely</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The company pays up front and is limited by the hardware it owns</li>
+            <li class="seo-sample-answer">C. Private clouds must be shared with competitors</li>
+            <li class="seo-sample-answer">D. Private clouds cannot run virtual machines</li>
+        </ul>
+        <p class="seo-sample-explain">Capacity and cost are fixed by what was bought.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/171">
         <summary>A company wants its office network to reach its cloud network privately without buying a dedicated line. Which option fits?</summary>
@@ -310,38 +321,27 @@
         </ul>
         <p class="seo-sample-explain">Bursting uses public capacity only when private capacity runs out.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/173">
-        <summary>What is a main drawback of running a private cloud on company-owned hardware?</summary>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/177">
+        <summary>A team cannot launch more than 32 vCPUs in a new public cloud account, even though the region has spare capacity. What is the likely cause?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Private clouds cannot store any sensitive or regulated information safely</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The company pays up front and is limited by the hardware it owns</li>
-            <li class="seo-sample-answer">C. Private clouds must be shared with competitors</li>
-            <li class="seo-sample-answer">D. Private clouds cannot run virtual machines</li>
+            <li class="seo-sample-answer">A. A physical shortage of servers worldwide</li>
+            <li class="seo-sample-answer">B. A rule that only private clouds can run more than 32 vCPUs</li>
+            <li class="seo-sample-answer seo-sample-correct">C. An account service quota that must be raised by request</li>
+            <li class="seo-sample-answer">D. A firewall blocking new virtual machines from starting</li>
         </ul>
-        <p class="seo-sample-explain">Capacity and cost are fixed by what was bought.</p>
+        <p class="seo-sample-explain">Providers set default limits per account.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/175">
-        <summary>A regulator requires customer records to stay in the company&#39;s own data center, but the public website must scale for seasonal spikes. Which model fits?</summary>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/178">
+        <summary>A company wants its servers to reach a public cloud storage service without the traffic crossing the internet. Which networking option fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Public cloud for everything, including the regulated records and backups</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Hybrid: records stay on-premises while the website runs in public cloud</li>
-            <li class="seo-sample-answer">C. Private cloud for everything, sized for the yearly peak</li>
-            <li class="seo-sample-answer">D. No cloud at all, with the website on a single office server</li>
+            <li class="seo-sample-answer seo-sample-correct">A. A private endpoint that maps the service into the company&#39;s virtual network</li>
+            <li class="seo-sample-answer">B. A public IP address on the storage service with no restrictions or firewall rules</li>
+            <li class="seo-sample-answer">C. A larger storage account with more capacity</li>
+            <li class="seo-sample-answer">D. A content delivery network in front of the storage</li>
         </ul>
-        <p class="seo-sample-explain">Each part goes where its requirements are met.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/176">
-        <summary>An app on shared public cloud hosts shows uneven disk performance at random times. Which tenancy limit could explain this, and what helps?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The app has too many users; deleting accounts will fix it</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Busy neighbors on shared hardware; dedicated hosts can help</li>
-            <li class="seo-sample-answer">C. The region is closed at night; switching time zones will fix it</li>
-            <li class="seo-sample-answer">D. The disks are encrypted; turning off encryption will fix it</li>
-        </ul>
-        <p class="seo-sample-explain">Shared resources can vary when neighbors are busy.</p>
+        <p class="seo-sample-explain">Private endpoints keep traffic on the provider&#39;s network.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/developing-cloud-architecture/179">
         <summary>A software license is tied to physical processor cores, and the vendor requires proof of the physical hardware used. Which public cloud option fits?</summary>
@@ -378,7 +378,7 @@
       </ul>
       <p><a href="/its-cloud-computing/">&larr; Back to <span translate="no">ITS Cloud</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Cloud</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

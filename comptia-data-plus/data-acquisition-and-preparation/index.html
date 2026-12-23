@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/comptia-data-plus/data-acquisition-and-preparation/",
       "image": "https://quizbuffet.com/icons/og/comptia-data-plus-data-acquisition-and-preparation.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Acquisition and Preparation"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does Data integration mean in Data+ Objective 2.0 Data Acquisition and Preparation?",
+          "name": "A company keeps customer records in a CRM, orders in an ERP system, and web clicks in a log store. What is the goal of data integration in this setting?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.. Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing. This…"
+            "text": "Combining data from the separate sources into one consistent view for analysis."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines Join?",
+          "name": "An analyst needs each order row to show the matching customer's name from a separate customers table. Which SQL operation does this?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A join combines rows from two or more tables based on related columns or matching keys.. A join combines rows from two or more tables based on related columns or matching keys. This is the correct answer."
+            "text": "A join that matches orders to customers on the shared customer key column."
           }
         },
         {
           "@type": "Question",
-          "name": "A data analyst is working with Data integration. Which answer best describes its purpose or behavior?",
+          "name": "An analyst finds that \"customer_id\" is a number in one system and text with leading zeros in another. Which data integration task must be handled before the two sources can be matched?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In this scenario, Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.. Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or…"
+            "text": "Mapping and converting the key fields so both sources use one compatible format."
           }
         },
         {
           "@type": "Question",
-          "name": "While preparing or acquiring data, which statement about Join is correct?",
+          "name": "A report must list every customer, including customers who have never placed an order. Which join keeps all customers when the customers table is on the left?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In this scenario, A join combines rows from two or more tables based on related columns or matching keys.. A join combines rows from two or more tables based on related columns or matching keys. Identifying it correctly determines which technique or pipeline step to apply. This…"
+            "text": "A LEFT JOIN from customers to orders, which keeps unmatched customers with null order fields."
           }
         }
       ]
@@ -267,92 +267,92 @@
       <p>This domain is part of the <a href="/comptia-data-plus/">CompTIA Data+ practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/393">
-        <summary>What does Data integration mean in Data+ Objective 2.0 Data Acquisition and Preparation?</summary>
+        <summary>A company keeps customer records in a CRM, orders in an ERP system, and web clicks in a log store. What is the goal of data integration in this setting?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.</li>
-            <li class="seo-sample-answer">B. A join combines rows from two or more tables based on related columns or matching keys.</li>
-            <li class="seo-sample-answer">C. Concatenate combines text values, fields, or datasets end-to-end depending on the context.</li>
-            <li class="seo-sample-answer">D. A filter limits data to rows or records that meet specified conditions.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Combining data from the separate sources into one consistent view for analysis</li>
+            <li class="seo-sample-answer">B. Encrypting each source separately so that the three systems cannot share any of their records</li>
+            <li class="seo-sample-answer">C. Deleting the older source systems once a single new application replaces all three of them</li>
+            <li class="seo-sample-answer">D. Compressing each system&#39;s tables so the storage costs on every server go down over time</li>
         </ul>
-        <p class="seo-sample-explain">Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing. This is the correct answer.</p>
+        <p class="seo-sample-explain">Data integration brings data from different systems together into a unified view or target environment, so the CRM, ERP, and log data can be analyzed together.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/397">
-        <summary>Which option correctly defines Join?</summary>
+        <summary>An analyst needs each order row to show the matching customer&#39;s name from a separate customers table. Which SQL operation does this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Indexing creates a data structure that helps a database find rows more quickly without scanning every record.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A join combines rows from two or more tables based on related columns or matching keys.</li>
-            <li class="seo-sample-answer">C. Parameterization uses placeholders for query values to improve reuse, safety, and manageability.</li>
-            <li class="seo-sample-answer">D. Subsets reduce the amount of data processed by selecting only relevant rows, columns, or samples.</li>
+            <li class="seo-sample-answer">A. A union that stacks the customers table under the orders table as extra rows</li>
+            <li class="seo-sample-answer seo-sample-correct">B. A join that matches orders to customers on the shared customer key column</li>
+            <li class="seo-sample-answer">C. A GROUP BY on the orders table that totals the order amounts per customer key</li>
+            <li class="seo-sample-answer">D. An index on the orders table that speeds up lookups of order dates by month</li>
         </ul>
-        <p class="seo-sample-explain">A join combines rows from two or more tables based on related columns or matching keys. This is the correct answer.</p>
+        <p class="seo-sample-explain">A join combines rows from two tables based on a related column, so each order can pick up the customer name through the shared key.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/394">
-        <summary>A data analyst is working with Data integration. Which answer best describes its purpose or behavior?</summary>
+        <summary>An analyst finds that &quot;customer_id&quot; is a number in one system and text with leading zeros in another. Which data integration task must be handled before the two sources can be matched?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. In this scenario, Extract, transform, load moves data by extracting it from sources, transforming it before loading, and then loading it into a target system.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. In this scenario, Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.</li>
-            <li class="seo-sample-answer">C. In this scenario, Extract, load, transform moves data by extracting it, loading it into a target platform, and transforming it after loading.</li>
-            <li class="seo-sample-answer">D. In this scenario, Surveying collects data by asking respondents structured or semi-structured questions.</li>
+            <li class="seo-sample-answer">A. Building a dashboard first and fixing the key mismatch later in the visual layer</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Mapping and converting the key fields so both sources use one compatible format</li>
+            <li class="seo-sample-answer">C. Dropping the customer_id column from both sources to avoid any type conflicts</li>
+            <li class="seo-sample-answer">D. Sorting each source by customer_id so the mismatched values move to the bottom</li>
         </ul>
-        <p class="seo-sample-explain">Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing. Identifying it correctly determines which technique or pipeline step to apply. This is the correct answer.</p>
+        <p class="seo-sample-explain">Integration often requires mapping fields and converting types so keys from different sources line up; otherwise matches fail on format differences.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/398">
-        <summary>While preparing or acquiring data, which statement about Join is correct?</summary>
+        <summary>A report must list every customer, including customers who have never placed an order. Which join keeps all customers when the customers table is on the left?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. In this scenario, A union combines compatible result sets by stacking rows from one query or dataset with rows from another.</li>
-            <li class="seo-sample-answer">B. In this scenario, Grouping organizes records by shared values so calculations or summaries can be performed per group.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. In this scenario, A join combines rows from two or more tables based on related columns or matching keys.</li>
-            <li class="seo-sample-answer">D. In this scenario, An aggregate summarizes multiple values into a result such as count, sum, average, minimum, or maximum.</li>
+            <li class="seo-sample-answer">A. An INNER JOIN between customers and orders, which returns rows only where keys match</li>
+            <li class="seo-sample-answer">B. A CROSS JOIN between the tables, which pairs each customer with every order on file</li>
+            <li class="seo-sample-answer seo-sample-correct">C. A LEFT JOIN from customers to orders, which keeps unmatched customers with null order fields</li>
+            <li class="seo-sample-answer">D. A RIGHT JOIN from customers to orders, which keeps every order but drops unmatched customers</li>
         </ul>
-        <p class="seo-sample-explain">A join combines rows from two or more tables based on related columns or matching keys. Identifying it correctly determines which technique or pipeline step to apply. This is the correct answer.</p>
+        <p class="seo-sample-explain">A left join returns every row from the left table and matching rows from the right; customers with no orders appear with nulls in the order columns.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/402">
-        <summary>When you encounter Concatenate during a data preparation task, which definition applies?</summary>
+        <summary>In many SQL dialects, concatenating &quot;Smith&quot; with a NULL middle name returns NULL instead of &quot;Smith&quot;. How can an analyst avoid losing the whole value?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. In this scenario, Temporary tables store intermediate query results for reuse during a session, procedure, or complex analysis.</li>
-            <li class="seo-sample-answer">B. In this scenario, Extract, transform, load moves data by extracting it from sources, transforming it before loading, and then loading it into a target system.</li>
-            <li class="seo-sample-answer">C. In this scenario, Extract, load, transform moves data by extracting it, loading it into a target platform, and transforming it after loading.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. In this scenario, Concatenate combines text values, fields, or datasets end-to-end depending on the context.</li>
+            <li class="seo-sample-answer">A. Sort the table by middle name so that the rows with null values are processed at the very end</li>
+            <li class="seo-sample-answer">B. Add an index on the middle name column so the database can skip the empty values</li>
+            <li class="seo-sample-answer">C. Convert the last name column to an integer type before running the concatenation</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Replace nulls (for example with COALESCE or CONCAT_WS) as part of the concatenation</li>
         </ul>
-        <p class="seo-sample-explain">Concatenate combines text values, fields, or datasets end-to-end depending on the context. Identifying it correctly determines which technique or pipeline step to apply. This is the correct answer.</p>
+        <p class="seo-sample-explain">In standard SQL, combining text with NULL yields NULL. COALESCE or a null-skipping function such as CONCAT_WS keeps the non-null parts.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/395">
-        <summary>A pipeline note mentions Data integration along with nearby data preparation concepts. Which statement matches the actual concept?</summary>
+        <summary>A team must decide between physically copying source data into a warehouse and querying the sources in place through a virtual layer. Which statement about these two data integration approaches is accurate?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The most accurate interpretation is that Indexing creates a data structure that helps a database find rows more quickly without scanning every record.</li>
-            <li class="seo-sample-answer">B. The most accurate interpretation is that Parameterization uses placeholders for query values to improve reuse, safety, and manageability.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The most accurate interpretation is that Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.</li>
-            <li class="seo-sample-answer">D. The most accurate interpretation is that Subsets reduce the amount of data processed by selecting only relevant rows, columns, or samples.</li>
+            <li class="seo-sample-answer">A. Only the warehouse copy counts as integration, because virtual layers cannot combine sources</li>
+            <li class="seo-sample-answer">B. Virtualization stores a second full copy of every source, so it uses more disk than a warehouse</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Both can integrate data; virtualization queries sources live, while a warehouse stores a copy</li>
+            <li class="seo-sample-answer">D. A warehouse load leaves the data in the source systems, so no transfer of records takes place</li>
         </ul>
-        <p class="seo-sample-explain">Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing. Recognizing it among similar terms prevents confusion in pipeline design and documentation. This is the correct answer.</p>
+        <p class="seo-sample-explain">Physical consolidation (such as ETL into a warehouse) stores integrated copies, while data virtualization presents a unified view by querying sources where they live.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/399">
-        <summary>A ticket references Join but lists three similar terms as distractors. Which one is actually Join?</summary>
+        <summary>After joining orders to a shipments table, the row count jumps from 10,000 orders to 14,500 rows. What is the most likely cause?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The most accurate interpretation is that Sampling selects a subset of a population or dataset to estimate patterns, reduce cost, or support analysis.</li>
-            <li class="seo-sample-answer">B. The most accurate interpretation is that Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.</li>
-            <li class="seo-sample-answer">C. The most accurate interpretation is that Concatenate combines text values, fields, or datasets end-to-end depending on the context.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. The most accurate interpretation is that A join combines rows from two or more tables based on related columns or matching keys.</li>
+            <li class="seo-sample-answer">A. The join removed the orders that had no shipments, which raises the total row count</li>
+            <li class="seo-sample-answer">B. An inner join converts null keys into new rows, which creates extra records in the output</li>
+            <li class="seo-sample-answer">C. The database added an index during the join, and the index rows appear in the result</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Some orders have several shipment rows, so the join repeats those orders once per match</li>
         </ul>
-        <p class="seo-sample-explain">A join combines rows from two or more tables based on related columns or matching keys. Recognizing it among similar terms prevents confusion in pipeline design and documentation. This is the correct answer.</p>
+        <p class="seo-sample-explain">A one-to-many relationship duplicates rows on the &quot;one&quot; side for each matching row on the &quot;many&quot; side, which increases the row count.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="comptia-data-plus/data-acquisition-and-preparation/396">
-        <summary>In a real data preparation workflow, choosing the wrong concept could lead to dirty data or a broken pipeline. Which statement correctly applies Data integration?</summary>
+        <summary>After integrating sales from two regional systems, the combined revenue total is higher than the sum both regions reported. What is the most likely integration problem to check first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Operationally, A union combines compatible result sets by stacking rows from one query or dataset with rows from another.</li>
-            <li class="seo-sample-answer">B. Operationally, Grouping organizes records by shared values so calculations or summaries can be performed per group.</li>
-            <li class="seo-sample-answer">C. Operationally, An aggregate summarizes multiple values into a result such as count, sum, average, minimum, or maximum.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Operationally, Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing.</li>
+            <li class="seo-sample-answer">A. The integrated view rounds revenue down, which makes totals appear higher than expected</li>
+            <li class="seo-sample-answer">B. The visualization tool applied a filter that removed some of the regional transactions</li>
+            <li class="seo-sample-answer">C. The regional systems store currency in the same unit, which inflates the merged values</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Overlapping records from both systems were counted twice when the sources were combined</li>
         </ul>
-        <p class="seo-sample-explain">Data integration combines data from different sources into a unified view or target environment for analysis, reporting, or processing. Misidentifying it can lead to applying the wrong data technique. This is the correct answer.</p>
+        <p class="seo-sample-explain">When sources overlap (for example, shared customers or orders), integration can double count records unless duplicates are matched and resolved.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -382,7 +382,7 @@
       </ul>
       <p><a href="/comptia-data-plus/">&larr; Back to <span translate="no">DA0-002</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">DA0-002</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

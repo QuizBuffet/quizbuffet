@@ -156,7 +156,7 @@
       "description": "AWS Certified Advanced Networking Specialty (ANS-C01) validates expertise designing and operating complex AWS networking solutions. It covers edge services and global traffic management (CloudFront, Global Accelerator, Route 53), hybrid connectivity with Direct Connect and Site-to-Site VPN, BGP routing, multi-VPC and multi-account designs (Transit Gateway, PrivateLink, VPC peering, RAM), DNS architectures including DNSSEC, network monitoring (VPC Flow Logs, Traffic Mirroring, Reachability Analyzer, Transit Gateway Network Manager), and network security with WAF, Shield, Network Firewall, and Firewall Manager.",
       "url": "https://quizbuffet.com/aws-advanced-networking-specialty/",
       "inLanguage": "en-US",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-23",
       "educationalCredentialAwarded": "AWS Certified Advanced Networking Specialty",
       "learningResourceType": "Practice Test",
       "isAccessibleForFree": true,
@@ -252,63 +252,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "A proposed architecture for multi-VPC connectivity service selection causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use an ACM public certificate to sign internal mTLS traffic between EC2 instances"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Use VPC sharing to share security groups across non-shared subnets"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Disable VPC route propagation and manage every prefix manually at scale"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 3,
-            "text": "VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements is appropriate for multi-VPC connectivity service selection. It addresses the stated availability and operational constraints directly."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A hybrid and cloud networking team is choosing a pattern for network visibility logging. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?",
+          "text": "An ALB target group has targets of different sizes, and some requests take much longer than others. Which routing algorithm can help?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Skip TLS in transit because IPsec already encrypts at layer 3"
+              "text": "Round robin, which matches request cost to target size"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use an Application Load Balancer for ultra-low latency UDP gaming traffic"
+              "text": "Flow hash, which pins slow requests to the largest target"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use a default route to the Internet Gateway in private subnets that need NAT"
+              "text": "Sticky sessions turned on for all clients by default"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs",
+            "text": "Least outstanding requests on the target group",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It keeps the data path aligned with the required scope and failure model."
+              "text": "This algorithm sends new requests to the target with the fewest open requests, which suits uneven request times."
             }
           }
         },
@@ -316,95 +284,31 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "An application migration depends on network visibility logging. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?",
+          "text": "An internal service must be reached by clients in another VPC across accounts, and only that service should be exposed. Which design uses an NLB?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Use VPC Flow Logs as a substitute for application access logs"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Place all NAT gateways in a single AZ for the entire Region"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use ALB access logs as the primary source for VPC-internal east-west traffic analysis"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It reduces unnecessary exposure while preserving the required connectivity behavior."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "A sandbox account receives production-grade inspection appliances by default.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use AWS Trusted Advisor as a packet-capture utility"
-            },
-            {
-              "@type": "Answer",
-              "position": 2,
-              "text": "Treat VPC Traffic Mirroring as a real-time alarm engine without a monitoring appliance"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Use a centralized egress VPC without route tables that point to the inspection appliance"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 1,
-            "text": "Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Environment-aware deployment balances cost with required security."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "Network baseline templates change often.",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use AWS PrivateLink to share full IP-level connectivity between two VPCs"
+              "text": "VPC peering between the two VPCs with a route to the NLB's subnet only"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Use a single route table for all subnets in a multi-tier VPC"
+              "text": "An internet-facing NLB with the consumer VPC's NAT gateway IP allowlisted"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use an ALB host-based routing rule to load balance non-HTTP TCP services"
+              "text": "An ALB published as an endpoint service, which consumer VPCs in other accounts reach by adding a gateway endpoint to route tables"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 3,
-            "text": "Use version control and promote changes through environments",
+            "text": "An NLB fronting the service, published as a VPC endpoint service and reached by consumers through an interface endpoint",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Controlled promotion gives teams rollback, history, and validation evidence."
+              "text": "PrivateLink endpoint services use an NLB (or GWLB) and expose only that service to consumer VPCs."
             }
           }
         },
@@ -412,31 +316,159 @@
           "@type": "Question",
           "eduQuestionType": "Multiple choice",
           "learningResourceType": "Practice problem",
-          "text": "Spokes must reach shared services but not other spokes.",
+          "text": "A team must find every path by which resources could be reached from the internet across several VPCs. Which tool is designed for this?",
           "suggestedAnswer": [
             {
               "@type": "Answer",
-              "position": 1,
-              "text": "Use only CloudFront cache settings to control private VPC routing"
+              "position": 0,
+              "text": "Reachability Analyzer run once for each pair of resources"
             },
             {
               "@type": "Answer",
               "position": 2,
-              "text": "Use a single hosted zone for both internet and split-horizon private records without separation"
+              "text": "AWS Config conformance packs that list security groups in use"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Disable VPC route propagation and manage every prefix manually at scale"
+              "text": "GuardDuty findings filtered for port scans"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Network Access Analyzer with a scope for internet-reachable paths",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Network Access Analyzer finds network paths that match scopes, such as unintended internet access."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Overlapping DNS authority between AWS and on-premises gives inconsistent answers for the same names. What should be done?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Lower TTLs so clients refresh the conflicting answers more often"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Add more resolver endpoint IPs so queries reach a correct answer"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Turn on query logging so the wrong answers are recorded"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 2,
+            "text": "Define authoritative suffix ownership and conditional forwarding boundaries",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Clear boundaries prevent ambiguous answers and resolver loops."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Security wants to detect workloads looking up known malware domains. What should be used?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Analyze CloudFront access logs for requests to the malware domains"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Analyze ALB access logs for host names that match malware domains"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "Analyze VPC Flow Logs for UDP 53 traffic to known malware domain names"
             }
           ],
           "acceptedAnswer": {
             "@type": "Answer",
             "position": 0,
-            "text": "Use separate Transit Gateway route tables with controlled propagation",
+            "text": "Analyze Resolver query logs with security tooling",
             "answerExplanation": {
               "@type": "Comment",
-              "text": "Route table segmentation enforces the hub-and-spoke reachability model."
+              "text": "DNS query logs can reveal suspicious domains requested by workloads."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "Traffic is migrated from VPN to Direct Connect. How should success be confirmed?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "Check only that the Direct Connect port and virtual interface show as available and BGP shows as up in the console"
+            },
+            {
+              "@type": "Answer",
+              "position": 1,
+              "text": "Check that the VPN tunnels show as down after the change"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "Check that the monthly bill shows Direct Connect port hours"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 3,
+            "text": "Check route preference, path traces, throughput, latency, and application success over Direct Connect",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Migration validation should prove traffic uses the intended path and meets performance expectations."
+            }
+          }
+        },
+        {
+          "@type": "Question",
+          "eduQuestionType": "Multiple choice",
+          "learningResourceType": "Practice problem",
+          "text": "A Transit Gateway attachment starts dropping packets. What should trigger an alarm?",
+          "suggestedAnswer": [
+            {
+              "@type": "Answer",
+              "position": 0,
+              "text": "An alarm on the internet gateway traffic of every attached VPC, compared against last week's baseline"
+            },
+            {
+              "@type": "Answer",
+              "position": 2,
+              "text": "An alarm on the transit gateway's monthly charges"
+            },
+            {
+              "@type": "Answer",
+              "position": 3,
+              "text": "An alarm on EC2 CPU use in the attached VPCs"
+            }
+          ],
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "position": 1,
+            "text": "Transit Gateway attachment drop or flow-related metrics and log-derived indicators",
+            "answerExplanation": {
+              "@type": "Comment",
+              "text": "Transit telemetry can reveal impaired attachments before application teams report widespread failures."
             }
           }
         },
@@ -449,17 +481,17 @@
             {
               "@type": "Answer",
               "position": 0,
-              "text": "Manually copy certificates between servers with no inventory"
+              "text": "Keep using the certificate until it expires, while watching the server's logs for misuse"
             },
             {
               "@type": "Answer",
               "position": 1,
-              "text": "Ignore revocation after suspected key compromise"
+              "text": "Change only the server's password"
             },
             {
               "@type": "Answer",
               "position": 3,
-              "text": "Use DNS TTL as the certificate authority"
+              "text": "Delete the logs that show the compromise"
             }
           ],
           "acceptedAnswer": {
@@ -469,38 +501,6 @@
             "answerExplanation": {
               "@type": "Comment",
               "text": "Compromised key material requires removing trust in that key and replacing it safely."
-            }
-          }
-        },
-        {
-          "@type": "Question",
-          "eduQuestionType": "Multiple choice",
-          "learningResourceType": "Practice problem",
-          "text": "An IP address appears in multiple accounts' logs. What improves correlation?",
-          "suggestedAnswer": [
-            {
-              "@type": "Answer",
-              "position": 0,
-              "text": "Use only DNS TTL values as the timeline"
-            },
-            {
-              "@type": "Answer",
-              "position": 1,
-              "text": "Collect logs only from the application server"
-            },
-            {
-              "@type": "Answer",
-              "position": 3,
-              "text": "Replace log correlation with a network diagram"
-            }
-          ],
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "position": 2,
-            "text": "Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps",
-            "answerExplanation": {
-              "@type": "Comment",
-              "text": "Consistent fields and timestamps make cross-account log correlation reliable."
             }
           }
         }
@@ -573,7 +573,7 @@
       "description": "Free AWS Advanced Networking Specialty practice test online: 480 exam-style questions across 4 domains with instant feedback and explanations. No signup",
       "url": "https://quizbuffet.com/aws-advanced-networking-specialty/",
       "datePublished": "2026-05-06",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-23",
       "inLanguage": "en-US",
       "image": "https://quizbuffet.com/icons/og/aws-advanced-networking-specialty.png",
       "author": {
@@ -624,7 +624,7 @@
     <section id="seo-static">
       <nav aria-label="Breadcrumb"><a href="/">Home</a> &rsaquo; AWS Certified Advanced Networking Specialty</nav>
       <h1>AWS Advanced Networking Specialty Practice Test and Practice Exam Questions (<span translate="no">ANS-C01</span>)</h1>
-      <p class="exam-badges"><span class="exam-badge"><span translate="no">ANS-C01</span><span aria-hidden="true"> · </span>Updated May 2026</span></p>
+      <p class="exam-badges"><span class="exam-badge"><span translate="no">ANS-C01</span><span aria-hidden="true"> · </span>Updated Dec 2026</span></p>
       <p>Free AWS Advanced Networking Specialty practice test with <strong>480+ exam-style questions</strong> across 4 domains, organized like the real <span translate="no">ANS-C01</span> exam. Use it as a practice exam, a mock test, or a quick quiz. Instant feedback, no account.</p>
       <p>AWS Certified Advanced Networking Specialty (ANS-C01) validates expertise designing and operating complex AWS networking solutions. It covers edge services and global traffic management (CloudFront, Global Accelerator, Route 53), hybrid connectivity with Direct Connect and Site-to-Site VPN, BGP routing, multi-VPC and multi-account designs (Transit Gateway, PrivateLink, VPC peering, RAM), DNS architectures including DNSSEC, network monitoring (VPC Flow Logs, Traffic Mirroring, Reachability Analyzer, Transit Gateway Network Manager), and network security with WAF, Shield, Network Firewall, and Firewall Manager.</p>
       <p><em>65 questions (50 scored + 15 unscored) · 170 minutes · Multiple-response and matching · Pass score 750/1000</em></p>
@@ -646,84 +646,84 @@
       <p class="cert-subnet">Free practice tool: <a href="/subnetting/">Subnetting, binary and ports drills</a></p>
       <h2 id="sample-questions">ANS-C01 Sample Questions</h2>
       <p>Try 8 questions drawn from across the exam domains. Pick your answer, then open Show answer to check it.</p>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/152" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/81" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
-        <p class="seo-cq-text"><strong>1.</strong> A proposed architecture for multi-VPC connectivity service selection causes overly broad network reachability between unrelated environments. Which change best aligns with the requirement?</p>
+        <p class="seo-cq-text"><strong>1.</strong> An ALB target group has targets of different sizes, and some requests take much longer than others. Which routing algorithm can help?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use an ACM public certificate to sign internal mTLS traffic between EC2 instances</li><li>B. Use VPC sharing to share security groups across non-shared subnets</li><li>C. Disable VPC route propagation and manage every prefix manually at scale</li><li>D. VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements</li></ul>
+        <ul class="seo-cq-choices"><li>A. Least outstanding requests on the target group</li><li>B. Round robin, which matches request cost to target size</li><li>C. Flow hash, which pins slow requests to the largest target</li><li>D. Sticky sessions turned on for all clients by default</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements</strong></p>
-          <p>VPC peering, Transit Gateway, or PrivateLink selected according to scale, transitivity, service-only access, segmentation, and overlap requirements is appropriate for multi-VPC connectivity service selection. It addresses the stated availability and operational constraints directly.</p>
+          <p><strong>Answer: A. Least outstanding requests on the target group</strong></p>
+          <p>This algorithm sends new requests to the target with the fewest open requests, which suits uneven request times.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/113" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/76" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
-        <p class="seo-cq-text"><strong>2.</strong> A hybrid and cloud networking team is choosing a pattern for network visibility logging. The constraint is overly broad network reachability between unrelated environments. Which recommendation is most appropriate?</p>
+        <p class="seo-cq-text"><strong>2.</strong> An internal service must be reached by clients in another VPC across accounts, and only that service should be exposed. Which design uses an NLB?</p>
         
-        <ul class="seo-cq-choices"><li>A. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</li><li>B. Skip TLS in transit because IPsec already encrypts at layer 3</li><li>C. Use an Application Load Balancer for ultra-low latency UDP gaming traffic</li><li>D. Use a default route to the Internet Gateway in private subnets that need NAT</li></ul>
+        <ul class="seo-cq-choices"><li>A. VPC peering between the two VPCs with a route to the NLB&#39;s subnet only</li><li>B. An internet-facing NLB with the consumer VPC&#39;s NAT gateway IP allowlisted</li><li>C. An ALB published as an endpoint service, which consumer VPCs in other accounts reach by adding a gateway endpoint to route tables</li><li>D. An NLB fronting the service, published as a VPC endpoint service and reached by consumers through an interface endpoint</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</strong></p>
-          <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It keeps the data path aligned with the required scope and failure model.</p>
+          <p><strong>Answer: D. An NLB fronting the service, published as a VPC endpoint service and reached by consumers through an interface endpoint</strong></p>
+          <p>PrivateLink endpoint services use an NLB (or GWLB) and expose only that service to consumer VPCs.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-design/114" data-key="1">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-design/">1.0 Network Design</a></p>
-        <p class="seo-cq-text"><strong>3.</strong> An application migration depends on network visibility logging. The target architecture requires controlled failover and predictable traffic paths during impairment. Which design decision is correct?</p>
+        <p class="seo-cq-text"><strong>3.</strong> A team must find every path by which resources could be reached from the internet across several VPCs. Which tool is designed for this?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use VPC Flow Logs as a substitute for application access logs</li><li>B. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</li><li>C. Place all NAT gateways in a single AZ for the entire Region</li><li>D. Use ALB access logs as the primary source for VPC-internal east-west traffic analysis</li></ul>
+        <ul class="seo-cq-choices"><li>A. Reachability Analyzer run once for each pair of resources</li><li>B. Network Access Analyzer with a scope for internet-reachable paths</li><li>C. AWS Config conformance packs that list security groups in use</li><li>D. GuardDuty findings filtered for port scans</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs</strong></p>
-          <p>VPC Flow Logs, Transit Gateway flow logs, VPC Traffic Mirroring, ALB access logs, CloudFront logs, and AWS WAF logs is appropriate for network visibility logging. It reduces unnecessary exposure while preserving the required connectivity behavior.</p>
+          <p><strong>Answer: B. Network Access Analyzer with a scope for internet-reachable paths</strong></p>
+          <p>Network Access Analyzer finds network paths that match scopes, such as unintended internet access.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/330" data-key="1">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/251" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
-        <p class="seo-cq-text"><strong>4.</strong> A sandbox account receives production-grade inspection appliances by default.</p>
+        <p class="seo-cq-text"><strong>4.</strong> Overlapping DNS authority between AWS and on-premises gives inconsistent answers for the same names. What should be done?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use AWS Trusted Advisor as a packet-capture utility</li><li>B. Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls</li><li>C. Treat VPC Traffic Mirroring as a real-time alarm engine without a monitoring appliance</li><li>D. Use a centralized egress VPC without route tables that point to the inspection appliance</li></ul>
+        <ul class="seo-cq-choices"><li>A. Lower TTLs so clients refresh the conflicting answers more often</li><li>B. Add more resolver endpoint IPs so queries reach a correct answer</li><li>C. Define authoritative suffix ownership and conditional forwarding boundaries</li><li>D. Turn on query logging so the wrong answers are recorded</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: B. Use risk-based IaC conditions that preserve mandatory baselines and avoid unnecessary controls</strong></p>
-          <p>Environment-aware deployment balances cost with required security.</p>
+          <p><strong>Answer: C. Define authoritative suffix ownership and conditional forwarding boundaries</strong></p>
+          <p>Clear boundaries prevent ambiguous answers and resolver loops.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/312" data-key="3">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/305" data-key="0">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
-        <p class="seo-cq-text"><strong>5.</strong> Network baseline templates change often.</p>
+        <p class="seo-cq-text"><strong>5.</strong> Security wants to detect workloads looking up known malware domains. What should be used?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use AWS PrivateLink to share full IP-level connectivity between two VPCs</li><li>B. Use a single route table for all subnets in a multi-tier VPC</li><li>C. Use an ALB host-based routing rule to load balance non-HTTP TCP services</li><li>D. Use version control and promote changes through environments</li></ul>
+        <ul class="seo-cq-choices"><li>A. Analyze Resolver query logs with security tooling</li><li>B. Analyze CloudFront access logs for requests to the malware domains</li><li>C. Analyze ALB access logs for host names that match malware domains</li><li>D. Analyze VPC Flow Logs for UDP 53 traffic to known malware domain names</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: D. Use version control and promote changes through environments</strong></p>
-          <p>Controlled promotion gives teams rollback, history, and validation evidence.</p>
+          <p><strong>Answer: A. Analyze Resolver query logs with security tooling</strong></p>
+          <p>DNS query logs can reveal suspicious domains requested by workloads.</p>
         </details>
       </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/241" data-key="0">
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-implementation/228" data-key="3">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-implementation/">2.0 Network Implementation</a></p>
-        <p class="seo-cq-text"><strong>6.</strong> Spokes must reach shared services but not other spokes.</p>
+        <p class="seo-cq-text"><strong>6.</strong> Traffic is migrated from VPN to Direct Connect. How should success be confirmed?</p>
         
-        <ul class="seo-cq-choices"><li>A. Use separate Transit Gateway route tables with controlled propagation</li><li>B. Use only CloudFront cache settings to control private VPC routing</li><li>C. Use a single hosted zone for both internet and split-horizon private records without separation</li><li>D. Disable VPC route propagation and manage every prefix manually at scale</li></ul>
+        <ul class="seo-cq-choices"><li>A. Check only that the Direct Connect port and virtual interface show as available and BGP shows as up in the console</li><li>B. Check that the VPN tunnels show as down after the change</li><li>C. Check that the monthly bill shows Direct Connect port hours</li><li>D. Check route preference, path traces, throughput, latency, and application success over Direct Connect</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: A. Use separate Transit Gateway route tables with controlled propagation</strong></p>
-          <p>Route table segmentation enforces the hub-and-spoke reachability model.</p>
+          <p><strong>Answer: D. Check route preference, path traces, throughput, latency, and application success over Direct Connect</strong></p>
+          <p>Migration validation should prove traffic uses the intended path and meets performance expectations.</p>
+        </details>
+      </div>
+      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/534" data-key="1">
+        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
+        <p class="seo-cq-text"><strong>7.</strong> A Transit Gateway attachment starts dropping packets. What should trigger an alarm?</p>
+        
+        <ul class="seo-cq-choices"><li>A. An alarm on the internet gateway traffic of every attached VPC, compared against last week&#39;s baseline</li><li>B. Transit Gateway attachment drop or flow-related metrics and log-derived indicators</li><li>C. An alarm on the transit gateway&#39;s monthly charges</li><li>D. An alarm on EC2 CPU use in the attached VPCs</li></ul>
+        <details class="seo-cq-ans"><summary>Show answer</summary>
+          <p><strong>Answer: B. Transit Gateway attachment drop or flow-related metrics and log-derived indicators</strong></p>
+          <p>Transit telemetry can reveal impaired attachments before application teams report widespread failures.</p>
         </details>
       </div>
       <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/591" data-key="2">
         <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
-        <p class="seo-cq-text"><strong>7.</strong> A compromised private key is suspected. What should be done?</p>
+        <p class="seo-cq-text"><strong>8.</strong> A compromised private key is suspected. What should be done?</p>
         
-        <ul class="seo-cq-choices"><li>A. Manually copy certificates between servers with no inventory</li><li>B. Ignore revocation after suspected key compromise</li><li>C. Revoke or replace the certificate, rotate the key, and investigate affected services</li><li>D. Use DNS TTL as the certificate authority</li></ul>
+        <ul class="seo-cq-choices"><li>A. Keep using the certificate until it expires, while watching the server&#39;s logs for misuse</li><li>B. Change only the server&#39;s password</li><li>C. Revoke or replace the certificate, rotate the key, and investigate affected services</li><li>D. Delete the logs that show the compromise</li></ul>
         <details class="seo-cq-ans"><summary>Show answer</summary>
           <p><strong>Answer: C. Revoke or replace the certificate, rotate the key, and investigate affected services</strong></p>
           <p>Compromised key material requires removing trust in that key and replacing it safely.</p>
-        </details>
-      </div>
-      <div class="seo-cq" data-qb-q="aws-advanced-networking-specialty/network-security-compliance-and-governance/551" data-key="2">
-        <p class="seo-cq-dom"><a href="/aws-advanced-networking-specialty/network-security-compliance-and-governance/">4.0 Network Security, Compliance, and Governance</a></p>
-        <p class="seo-cq-text"><strong>8.</strong> An IP address appears in multiple accounts&#39; logs. What improves correlation?</p>
-        
-        <ul class="seo-cq-choices"><li>A. Use only DNS TTL values as the timeline</li><li>B. Collect logs only from the application server</li><li>C. Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps</li><li>D. Replace log correlation with a network diagram</li></ul>
-        <details class="seo-cq-ans"><summary>Show answer</summary>
-          <p><strong>Answer: C. Centralized log storage with account ID, VPC ID, resource ID, and normalized timestamps</strong></p>
-          <p>Consistent fields and timestamps make cross-account log correlation reliable.</p>
         </details>
       </div>
       <h2>Exam Domains</h2>
@@ -884,7 +884,7 @@
       <p>QuizBuffet's AWS Certified Advanced Networking Specialty practice test is built for exam preparation. Every question is tagged by exam objective and difficulty (easy, medium, medium-hard, hard) so you can drill the areas you need most. Sessions are short by default (pick 10, 25, 50, or all questions per domain), so you can study in any spare moment.</p>
       <p>Wrong answers come with a contrastive explanation showing why your choice was wrong and what the correct concept actually is. Your progress is saved locally in your browser; nothing is uploaded and there's no signup.</p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ANS-C01</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-09-06">Last updated: September 6, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
     <article class="cert-guide-content">
       
@@ -980,7 +980,7 @@
       <p class="cert-acro-link"><a href="/aws-advanced-networking-specialty/acronyms/">All 71 ANS-C01 acronyms</a></p>
       
       <p class="cert-byline cert-guide-byline">
-        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-09-06">Updated: September 6, 2026</time>
+        <time datetime="2026-05-06">Published: May 6, 2026</time> · <time datetime="2026-12-23">Updated: December 23, 2026</time>
         · By <span>QuizBuffet Editorial</span>
       </p>
     </article>

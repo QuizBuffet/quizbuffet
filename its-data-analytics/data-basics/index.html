@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-data-analytics/data-basics/",
       "image": "https://quizbuffet.com/icons/og/its-data-analytics-data-basics.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Data Basics"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "A new analyst is asked to explain data science to a manager in one sentence. Which description is most accurate?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It combines statistics, programming, and subject knowledge to turn data into useful insight."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "Which three areas of skill overlap to form data science in most common descriptions?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,10 +215,10 @@
         },
         {
           "@type": "Question",
-          "name": "A retailer collects five years of sales data, but no one has asked a question of it yet. Which data science step is missing before analysis can be useful?",
+          "name": "In a typical data science lifecycle, which step usually comes first?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A clear question to answer."
+            "text": "Defining the question or business problem."
           }
         },
         {
@@ -235,6 +227,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Data preparation, also called cleaning or wrangling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A hospital team builds a model that predicts readmissions, but clinicians ignore it. Which lifecycle step was most likely done poorly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Communicating results in terms clinicians trust."
           }
         }
       ]
@@ -266,17 +266,6 @@
       <p><strong>80 exam-style questions</strong> covering <strong>16% of the <span translate="no">ITS Data Analytics</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-data-analytics/">IT Specialist Data Analytics practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/1">
-        <summary>A new analyst is asked to explain data science to a manager in one sentence. Which description is most accurate?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. It is the study of how computer hardware stores bits on disk</li>
-            <li class="seo-sample-answer">B. It means building websites that display numbers</li>
-            <li class="seo-sample-answer">C. It is another name for typing data into spreadsheets</li>
-            <li class="seo-sample-answer seo-sample-correct">D. It combines statistics, programming, and subject knowledge to turn data into useful insight</li>
-        </ul>
-        <p class="seo-sample-explain">Data science blends statistical methods, computing, and knowledge of the field to draw conclusions from data.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/2">
         <summary>Which three areas of skill overlap to form data science in most common descriptions?</summary>
         
@@ -288,16 +277,16 @@
         </ul>
         <p class="seo-sample-explain">The usual description of data science is the overlap of math and statistics, programming, and subject expertise.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/6">
-        <summary>A retailer collects five years of sales data, but no one has asked a question of it yet. Which data science step is missing before analysis can be useful?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/4">
+        <summary>In a typical data science lifecycle, which step usually comes first?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A larger hard drive to hold more years of records</li>
-            <li class="seo-sample-answer seo-sample-correct">B. A clear question to answer</li>
-            <li class="seo-sample-answer">C. A new logo for the sales dashboard that leadership will see</li>
-            <li class="seo-sample-answer">D. Deleting the oldest years so the file opens faster</li>
+            <li class="seo-sample-answer">A. Deploying the final model to production servers</li>
+            <li class="seo-sample-answer">B. Presenting the findings to leadership in a slide deck</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Defining the question or business problem</li>
+            <li class="seo-sample-answer">D. Tuning the model</li>
         </ul>
-        <p class="seo-sample-explain">Without a defined question, the team cannot decide what data, methods, or results matter.</p>
+        <p class="seo-sample-explain">Every later step, from collecting data to modeling, depends on knowing what question is being answered.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/7">
         <summary>During a project, an analyst finds missing values and mixed date formats in the source files. Which lifecycle phase is the analyst working in?</summary>
@@ -310,6 +299,17 @@
         </ul>
         <p class="seo-sample-explain">Fixing missing values and inconsistent formats is the core of data preparation.</p>
       </details>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/10">
+        <summary>A hospital team builds a model that predicts readmissions, but clinicians ignore it. Which lifecycle step was most likely done poorly?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Buying faster servers so the model runs in under a second</li>
+            <li class="seo-sample-answer">B. Collecting more years of billing data from the finance team</li>
+            <li class="seo-sample-answer">C. Removing all charts from the final report to keep it short</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Communicating results in terms clinicians trust</li>
+        </ul>
+        <p class="seo-sample-explain">A model only creates value if its users understand and trust its output, so the communication step failed.</p>
+      </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/8">
         <summary>Why is data science usually described as an iterative process rather than a straight line?</summary>
         
@@ -317,27 +317,27 @@
             <li class="seo-sample-answer seo-sample-correct">A. Findings at later steps often send the team back to refine the question, data, or model</li>
             <li class="seo-sample-answer">B. Every project must repeat each step exactly three times</li>
             <li class="seo-sample-answer">C. Iteration is required by law for any statistical work</li>
-            <li class="seo-sample-answer">D. The final report is always written before any data is gathered</li>
+            <li class="seo-sample-answer">D. The final report is written before any data is gathered</li>
         </ul>
         <p class="seo-sample-explain">Exploring or modeling often reveals gaps that require returning to earlier steps.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/11">
-        <summary>A model scores well on the records it was built from but poorly on new records. Which lifecycle activity should catch this before deployment?</summary>
+      <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/14">
+        <summary>A team deploys a sales forecasting model. Six months later its accuracy drops as buying habits change. Which lifecycle step addresses this?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Collecting the original data a second time from the same source</li>
-            <li class="seo-sample-answer">B. Formatting the final slides</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Evaluating the model on held-out data it has not seen</li>
-            <li class="seo-sample-answer">D. Evaluating the model only on the training records again</li>
+            <li class="seo-sample-answer">A. Redefining the original business question from scratch</li>
+            <li class="seo-sample-answer">B. Removing the model and returning to manual guesses forever</li>
+            <li class="seo-sample-answer">C. Collecting metadata about the original project kickoff meeting</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Ongoing monitoring and retraining</li>
         </ul>
-        <p class="seo-sample-explain">Testing on data kept aside during building shows how the model will do on new records.</p>
+        <p class="seo-sample-explain">Deployed models must be watched and updated as the data they see drifts away from the data they learned from.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-data-analytics/data-basics/12">
         <summary>A city wants to know why bus ridership fell. An analyst with strong coding skills but no transit experience proposes looking only at fare prices. What does this most show?</summary>
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Without domain input, important factors such as routes, schedules, or remote work may be missed</li>
-            <li class="seo-sample-answer">B. Coding skills alone are always enough for a complete analysis</li>
+            <li class="seo-sample-answer">B. Coding skills alone are enough for a complete analysis</li>
             <li class="seo-sample-answer">C. Fare prices are the only factor that can ever affect ridership</li>
             <li class="seo-sample-answer">D. Transit data cannot be analyzed with code</li>
         </ul>
@@ -361,6 +361,7 @@
           <li><strong>Data Science:</strong> Turning data into answers with statistics, programming, and domain knowledge</li>
           <li><strong>Data Categories:</strong> Qualitative, quantitative, structured, unstructured, metadata, and big data</li>
           <li><strong>Types of Analysis:</strong> Descriptive, diagnostic, predictive, prescriptive, hypothesis testing, PCA, clustering, and association</li>
+          <li><strong>Interpreting Results:</strong> Trends, expected values, p-values, t-tests, and regression</li>
       </ul>
       <section class="seo-share">
         <h2>Link to this quiz</h2>
@@ -377,7 +378,7 @@
       </ul>
       <p><a href="/its-data-analytics/">&larr; Back to <span translate="no">ITS Data Analytics</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Data Analytics</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

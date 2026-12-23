@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/aws-solutions-architect-associate/design-high-performing-architectures/",
       "image": "https://quizbuffet.com/icons/og/aws-solutions-architect-associate-design-high-performing-architectures.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Design High-Performing Architectures"
@@ -207,34 +207,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Which description best matches Object storage with Amazon S3 in AWS Solutions Architect Associate Domain 3.0 Design High-Performing Architectures?",
+          "name": "Which description best matches object storage with Amazon S3?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.. Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data. This is the correct answer."
+            "text": "Data stored as objects in buckets, scaling to huge amounts of unstructured data."
           }
         },
         {
           "@type": "Question",
-          "name": "Which option correctly defines Block storage with Amazon EBS?",
+          "name": "What does Amazon EBS provide?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.. Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access. This is the correct answer."
+            "text": "Persistent block volumes that attach to EC2 instances for low-latency disk access."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must select high-performing storage involving Object storage with Amazon S3. Which answer best describes the design concept?",
+          "name": "An application writes thousands of small objects per second to S3 under one key prefix and sees 503 Slow Down errors. Which change improves throughput?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Object storage with Amazon S3 is the best fit when the high-performing AWS architecture requires this design behavior: Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.. Object storage with Amazon S3 stores data as…"
+            "text": "Spread the objects across several key prefixes, such as by date or hash."
           }
         },
         {
           "@type": "Question",
-          "name": "A solutions architect must select high-performing storage involving Block storage with Amazon EBS. Which answer best describes the design concept?",
+          "name": "A transactional database on EC2 needs 40,000 consistent IOPS with sub-millisecond latency. Which EBS volume type fits?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Block storage with Amazon EBS is the best fit when the high-performing AWS architecture requires this design behavior: Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.. Block storage with Amazon EBS provides…"
+            "text": "Provisioned IOPS SSD (io2) sized for the 40,000 IOPS."
           }
         }
       ]
@@ -266,92 +266,92 @@
       <p>This domain is part of the <a href="/aws-solutions-architect-associate/">AWS Certified Solutions Architect Associate practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/337">
-        <summary>Which description best matches Object storage with Amazon S3 in AWS Solutions Architect Associate Domain 3.0 Design High-Performing Architectures?</summary>
+        <summary>Which description best matches object storage with Amazon S3?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.</li>
-            <li class="seo-sample-answer">B. Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.</li>
-            <li class="seo-sample-answer">C. File storage with Amazon EFS provides scalable shared file storage for Linux-based workloads across multiple compute resources.</li>
-            <li class="seo-sample-answer">D. Amazon FSx provides managed file systems for specialized file workloads such as Windows file shares, Lustre, NetApp ONTAP, or OpenZFS.</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Data stored as objects in buckets, scaling to huge amounts of unstructured data</li>
+            <li class="seo-sample-answer">B. Data stored as fixed-size blocks on a volume that one EC2 instance formats with a file system</li>
+            <li class="seo-sample-answer">C. Data stored in a shared POSIX directory tree that many Linux servers mount over NFS at once</li>
+            <li class="seo-sample-answer">D. Data stored as rows in tables that are joined with SQL queries inside a managed database engine</li>
         </ul>
-        <p class="seo-sample-explain">Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data. This is the correct answer.</p>
+        <p class="seo-sample-explain">S3 stores objects with keys and metadata in buckets and scales storage and request rates without capacity planning.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/341">
-        <summary>Which option correctly defines Block storage with Amazon EBS?</summary>
+        <summary>What does Amazon EBS provide?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Memory optimized instances are suited for workloads that process large data sets in memory.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.</li>
-            <li class="seo-sample-answer">C. Amazon EC2 Auto Scaling automatically adjusts the number of EC2 instances based on demand or health conditions.</li>
-            <li class="seo-sample-answer">D. AWS Auto Scaling helps coordinate scaling for multiple AWS resources based on defined policies and demand.</li>
+            <li class="seo-sample-answer">A. A shared NFS file system that hundreds of Linux instances in several AZs can mount together</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Persistent block volumes that attach to EC2 instances for low-latency disk access</li>
+            <li class="seo-sample-answer">C. An object store reachable from anywhere over HTTPS for files of any size and type</li>
+            <li class="seo-sample-answer">D. A temporary disk that is physically attached to the host and erased when the instance stops</li>
         </ul>
-        <p class="seo-sample-explain">Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access. This is the correct answer.</p>
+        <p class="seo-sample-explain">EBS volumes keep data independent of the instance lifecycle and are used for boot disks, databases, and other block workloads.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/338">
-        <summary>A solutions architect must select high-performing storage involving Object storage with Amazon S3. Which answer best describes the design concept?</summary>
+        <summary>An application writes thousands of small objects per second to S3 under one key prefix and sees 503 Slow Down errors. Which change improves throughput?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. AWS Fargate compute is the best fit when the high-performing AWS architecture requires this design behavior: AWS Fargate provides serverless compute for containers without requiring management of underlying servers.</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Object storage with Amazon S3 is the best fit when the high-performing AWS architecture requires this design behavior: Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.</li>
-            <li class="seo-sample-answer">C. Amazon ECS orchestration is the best fit when the high-performing AWS architecture requires this design behavior: Amazon ECS orchestrates containers using clusters, services, and tasks for scalable container workloads.</li>
-            <li class="seo-sample-answer">D. Amazon EKS orchestration is the best fit when the high-performing AWS architecture requires this design behavior: Amazon EKS provides managed Kubernetes control plane capabilities for running scalable Kubernetes workloads on AWS.</li>
+            <li class="seo-sample-answer">A. Move every object under one longer prefix so S3 can index the keys faster and accept more writes</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Spread the objects across several key prefixes, such as by date or hash</li>
+            <li class="seo-sample-answer">C. Turn on S3 Versioning so that each new write is stored as a separate version of the object</li>
+            <li class="seo-sample-answer">D. Switch the bucket to S3 One Zone-IA so writes only need to land in a single Availability Zone</li>
         </ul>
-        <p class="seo-sample-explain">Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data. This matches the high-performing architecture scenario without confusing storage, compute, database, network, ingestion, or analytics choices. This is the correct answer.</p>
+        <p class="seo-sample-explain">S3 supports at least 3,500 writes and 5,500 reads per second per prefix, so more prefixes raise total request capacity.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/342">
-        <summary>A solutions architect must select high-performing storage involving Block storage with Amazon EBS. Which answer best describes the design concept?</summary>
+        <summary>A transactional database on EC2 needs 40,000 consistent IOPS with sub-millisecond latency. Which EBS volume type fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Aurora performance is the best fit when the high-performing AWS architecture requires this design behavior: Amazon Aurora is a relational database engine designed for high performance, availability, and compatibility with MySQL or PostgreSQL.</li>
-            <li class="seo-sample-answer">B. Amazon DynamoDB performance is the best fit when the high-performing AWS architecture requires this design behavior: Amazon DynamoDB provides managed NoSQL key-value and document database performance at scale.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Block storage with Amazon EBS is the best fit when the high-performing AWS architecture requires this design behavior: Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.</li>
-            <li class="seo-sample-answer">D. Amazon ElastiCache performance is the best fit when the high-performing AWS architecture requires this design behavior: Amazon ElastiCache improves performance by caching frequently accessed data in memory.</li>
+            <li class="seo-sample-answer">A. General Purpose SSD (gp3) left at its baseline of 3,000 IOPS and 125 MiB/s of throughput</li>
+            <li class="seo-sample-answer">B. Throughput Optimized HDD (st1), striped in a RAID 0 array across several volumes</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Provisioned IOPS SSD (io2) sized for the 40,000 IOPS</li>
+            <li class="seo-sample-answer">D. Cold HDD (sc1), which is the lowest-cost EBS option for large volumes of data</li>
         </ul>
-        <p class="seo-sample-explain">Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access. This matches the high-performing architecture scenario without confusing storage, compute, database, network, ingestion, or analytics choices. This is the correct answer.</p>
+        <p class="seo-sample-explain">io2 delivers consistent provisioned IOPS for latency-sensitive databases beyond what gp3&#39;s 16,000 IOPS maximum allows.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/346">
-        <summary>A solutions architect must select high-performing storage involving File storage with Amazon EFS. Which answer best describes the design concept?</summary>
+        <summary>A fleet of Linux web servers across three AZs must read and write the same uploaded files. Which storage fits?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon CloudFront performance is the best fit when the high-performing AWS architecture requires this design behavior: Amazon CloudFront improves performance by caching and delivering content from edge locations closer to users.</li>
-            <li class="seo-sample-answer">B. AWS Global Accelerator is the best fit when the high-performing AWS architecture requires this design behavior: AWS Global Accelerator improves availability and performance by routing user traffic through the AWS global network to healthy endpoints.</li>
-            <li class="seo-sample-answer">C. Application Load Balancer selection is the best fit when the high-performing AWS architecture requires this design behavior: Application Load Balancer is selected for Layer 7 HTTP or HTTPS routing based on content such as host or path.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. File storage with Amazon EFS is the best fit when the high-performing AWS architecture requires this design behavior: File storage with Amazon EFS provides scalable shared file storage for Linux-based workloads across multiple compute resources.</li>
+            <li class="seo-sample-answer">A. A separate gp3 EBS volume attached to each server and synchronized with a cron job</li>
+            <li class="seo-sample-answer">B. An io2 volume with Multi-Attach shared across all three Availability Zones</li>
+            <li class="seo-sample-answer">C. Instance store volumes on each server, copied to the others after every upload</li>
+            <li class="seo-sample-answer seo-sample-correct">D. One Amazon EFS file system mounted on every web server</li>
         </ul>
-        <p class="seo-sample-explain">File storage with Amazon EFS provides scalable shared file storage for Linux-based workloads across multiple compute resources. This matches the high-performing architecture scenario without confusing storage, compute, database, network, ingestion, or analytics choices. This is the correct answer.</p>
+        <p class="seo-sample-explain">EFS provides a shared POSIX file system that instances in multiple AZs can use at the same time.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/339">
-        <summary>A workload has specific IOPS, throughput, shared file, object, block, or hybrid storage requirements. Which scenario best matches Object storage with Amazon S3?</summary>
+        <summary>Users upload 8 GB video files to S3 over unreliable links, and failed uploads must restart from zero. Which approach improves upload performance and reliability?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to Write-intensive database design when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Write-intensive database design selects database capacity, partitioning, or services that can handle high write volume.</li>
-            <li class="seo-sample-answer">B. A design points to RDS Proxy performance when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Amazon RDS Proxy improves application scalability by pooling and managing database connections.</li>
-            <li class="seo-sample-answer seo-sample-correct">C. A design points to Object storage with Amazon S3 when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.</li>
-            <li class="seo-sample-answer">D. A design points to Provisioned IOPS when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Provisioned IOPS provides predictable storage performance for workloads that require consistent database or block storage I/O.</li>
+            <li class="seo-sample-answer">A. One single PUT request per file with a longer client timeout so the large upload has time to finish</li>
+            <li class="seo-sample-answer">B. Compress each video into a ZIP file on the client and then upload it with a single PUT call</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Multipart upload, sending parts in parallel and retrying only failed parts</li>
+            <li class="seo-sample-answer">D. Upload each file to an EBS volume first, then copy it from the instance into the S3 bucket</li>
         </ul>
-        <p class="seo-sample-explain">Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data. This distinction matters because choosing a nearby concept would lead to the wrong storage type, compute model, database design, network path, or data-processing service. This is the correct answer.</p>
+        <p class="seo-sample-explain">Multipart upload is required above 5 GB in a single PUT and lets parts upload in parallel and retry individually.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/343">
-        <summary>A workload has specific IOPS, throughput, shared file, object, block, or hybrid storage requirements. Which scenario best matches Block storage with Amazon EBS?</summary>
+        <summary>An instance type supports far more throughput than its attached EBS volumes are reaching. Which instance-side factor should the architect check?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. A design points to AWS Direct Connect performance when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: AWS Direct Connect provides dedicated network connectivity that can improve bandwidth consistency for hybrid workloads.</li>
-            <li class="seo-sample-answer">B. A design points to AWS PrivateLink performance when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: AWS PrivateLink provides private service connectivity through private IP addresses without exposing traffic to the public internet.</li>
-            <li class="seo-sample-answer">C. A design points to Amazon Kinesis streaming when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Amazon Kinesis ingests and processes streaming data for real-time or near-real-time analytics workloads.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. A design points to Block storage with Amazon EBS when the performance, scalability, throughput, latency, or data-processing requirement depends on this distinction: Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.</li>
+            <li class="seo-sample-answer">A. Whether the instance has a public IPv4 address assigned to its primary network interface</li>
+            <li class="seo-sample-answer">B. Whether the instance&#39;s security group allows inbound traffic on the NFS port 2049</li>
+            <li class="seo-sample-answer">C. Whether the instance profile has an IAM policy that allows the ec2:AttachVolume action</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Whether the instance is EBS-optimized and its type has enough dedicated EBS bandwidth</li>
         </ul>
-        <p class="seo-sample-explain">Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access. This distinction matters because choosing a nearby concept would lead to the wrong storage type, compute model, database design, network path, or data-processing service. This is the correct answer.</p>
+        <p class="seo-sample-explain">Each instance type has a maximum EBS bandwidth; EBS-optimized instances give storage traffic its own capacity.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="aws-solutions-architect-associate/design-high-performing-architectures/340">
-        <summary>A storage design must meet performance and scalability requirements without choosing the wrong storage type. Which answer applies Object storage with Amazon S3 most accurately?</summary>
+        <summary>Clients on several continents upload large files to one S3 bucket in us-east-1 and see slow transfers. Which feature helps without changing the bucket&#39;s Region?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Amazon Athena analytics is the correct architecture choice when the high-performance design decision depends on this exact meaning: Amazon Athena queries data in Amazon S3 using SQL without requiring managed servers.</li>
-            <li class="seo-sample-answer">B. Amazon Redshift analytics is the correct architecture choice when the high-performance design decision depends on this exact meaning: Amazon Redshift is a data warehouse service for high-performance analytics on structured and semi-structured data.</li>
-            <li class="seo-sample-answer">C. Block storage with Amazon EBS is the correct architecture choice when the high-performance design decision depends on this exact meaning: Block storage with Amazon EBS provides persistent block volumes for EC2 instances that need low-latency disk access.</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Object storage with Amazon S3 is the correct architecture choice when the high-performance design decision depends on this exact meaning: Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data.</li>
+            <li class="seo-sample-answer">A. S3 Cross-Region Replication rules that copy each object from us-east-1 to other Regions</li>
+            <li class="seo-sample-answer">B. S3 Intelligent-Tiering, which moves objects between access tiers based on how often they are read</li>
+            <li class="seo-sample-answer">C. S3 Object Lock in compliance mode, so uploads are protected while they are written to the bucket</li>
+            <li class="seo-sample-answer seo-sample-correct">D. S3 Transfer Acceleration on the existing bucket</li>
         </ul>
-        <p class="seo-sample-explain">Object storage with Amazon S3 stores data as objects in buckets and scales for large amounts of unstructured data. This applies the concept at the point where a solutions architect must choose a performance design that meets throughput, latency, scalability, and workload requirements. This is the correct answer.</p>
+        <p class="seo-sample-explain">It routes uploads through CloudFront edge locations and the AWS backbone to the bucket, speeding long-distance transfers.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -380,7 +380,7 @@
       </ul>
       <p><a href="/aws-solutions-architect-associate/">&larr; Back to <span translate="no">SAA-C03</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">SAA-C03</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

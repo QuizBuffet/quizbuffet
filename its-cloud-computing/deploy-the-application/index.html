@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-cloud-computing/deploy-the-application/",
       "image": "https://quizbuffet.com/icons/og/its-cloud-computing-deploy-the-application.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Deploy the Application"
@@ -207,14 +207,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What does usage-based pricing mean for cloud services?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "You pay for what you use, such as compute hours or gigabytes stored."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "How can a team find out early that cloud spending is running ahead of plan?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -223,18 +215,26 @@
         },
         {
           "@type": "Question",
-          "name": "After a project ends, which leftover items commonly keep adding to the bill?",
+          "name": "An internal app is barely used at night. Which change lowers its cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Unattached disks, unused IP addresses, and old snapshots."
+            "text": "Scale it down or stop extra instances during off hours."
           }
         },
         {
           "@type": "Question",
-          "name": "A provider's advisor tool says several VMs are oversized. What is the sensible response?",
+          "name": "Half of a company's servers run all year at steady load, and the other half spike only in December. How should commitments be used?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Review their usage data and move them to smaller sizes where safe."
+            "text": "Commit for the steady half and keep the December spike on demand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A batch job runs 7 minutes. Why does per-second billing matter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The job is charged for about 7 minutes instead of a full hour."
           }
         }
       ]
@@ -266,17 +266,6 @@
       <p><strong>60 exam-style questions</strong> covering <strong>12% of the <span translate="no">ITS Cloud</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-cloud-computing/">IT Specialist Cloud Computing practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/371">
-        <summary>What does usage-based pricing mean for cloud services?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. You pay one fixed monthly fee no matter how much or how little you use</li>
-            <li class="seo-sample-answer">B. You pay only when the service has an outage</li>
-            <li class="seo-sample-answer">C. You pay based on the number of offices you have</li>
-            <li class="seo-sample-answer seo-sample-correct">D. You pay for what you use, such as compute hours or gigabytes stored</li>
-        </ul>
-        <p class="seo-sample-explain">Bills track actual consumption.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/372">
         <summary>How can a team find out early that cloud spending is running ahead of plan?</summary>
         
@@ -287,6 +276,39 @@
             <li class="seo-sample-answer">D. Check the provider&#39;s stock price every week for clues</li>
         </ul>
         <p class="seo-sample-explain">Alerts warn before the month&#39;s bill arrives.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/373">
+        <summary>An internal app is barely used at night. Which change lowers its cost?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Scale it up at night so it is warmed up and ready for mornings</li>
+            <li class="seo-sample-answer">B. Add more storage every night</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Scale it down or stop extra instances during off hours</li>
+            <li class="seo-sample-answer">D. Move it to a more expensive region every night at closing</li>
+        </ul>
+        <p class="seo-sample-explain">Paying only for needed capacity cuts waste.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/378">
+        <summary>Half of a company&#39;s servers run all year at steady load, and the other half spike only in December. How should commitments be used?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. Commit for all servers at December&#39;s peak level for the entire year</li>
+            <li class="seo-sample-answer">B. Avoid commitments entirely, even for steady servers</li>
+            <li class="seo-sample-answer seo-sample-correct">C. Commit for the steady half and keep the December spike on demand</li>
+            <li class="seo-sample-answer">D. Commit only for the December servers</li>
+        </ul>
+        <p class="seo-sample-explain">Commitments fit steady use; flexible pricing fits short peaks.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/377">
+        <summary>A batch job runs 7 minutes. Why does per-second billing matter?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The job is charged for a full day</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The job is charged for about 7 minutes instead of a full hour</li>
+            <li class="seo-sample-answer">C. The job is free, since anything under an hour is not billed</li>
+            <li class="seo-sample-answer">D. The job must run exactly 60 minutes</li>
+        </ul>
+        <p class="seo-sample-explain">Finer billing cuts cost for short jobs.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/375">
         <summary>After a project ends, which leftover items commonly keep adding to the bill?</summary>
@@ -299,39 +321,6 @@
         </ul>
         <p class="seo-sample-explain">Orphaned resources bill until deleted.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/376">
-        <summary>A provider&#39;s advisor tool says several VMs are oversized. What is the sensible response?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Review their usage data and move them to smaller sizes where safe</li>
-            <li class="seo-sample-answer">B. Ignore the advice, since advisor tools are always wrong about usage</li>
-            <li class="seo-sample-answer">C. Double the size of the VMs to be safe</li>
-            <li class="seo-sample-answer">D. Delete the VMs without checking what they run</li>
-        </ul>
-        <p class="seo-sample-explain">Rightsizing trims waste while keeping performance.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/377">
-        <summary>A batch job runs 7 minutes. Why does per-second billing matter?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The job is charged for a full day</li>
-            <li class="seo-sample-answer seo-sample-correct">B. The job is charged for about 7 minutes instead of a full hour</li>
-            <li class="seo-sample-answer">C. The job is free, since anything under an hour is never billed at all</li>
-            <li class="seo-sample-answer">D. The job must run exactly 60 minutes</li>
-        </ul>
-        <p class="seo-sample-explain">Finer billing cuts cost for short jobs.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/379">
-        <summary>Autoscaling keeps a minimum of 10 instances, but nights only need 2. What change cuts cost without hurting users?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Lower the minimum and let rules add capacity as needed</li>
-            <li class="seo-sample-answer">B. Raise the minimum to 20 instances for extra safety at night</li>
-            <li class="seo-sample-answer">C. Turn off autoscaling and keep 10 running</li>
-            <li class="seo-sample-answer">D. Remove the maximum limit</li>
-        </ul>
-        <p class="seo-sample-explain">A high minimum pays for unused capacity.</p>
-      </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/380">
         <summary>Large downloads from the origin servers drive high outbound transfer charges. Which change often lowers them?</summary>
         
@@ -342,6 +331,17 @@
             <li class="seo-sample-answer seo-sample-correct">D. Serve the files through a CDN with caching</li>
         </ul>
         <p class="seo-sample-explain">Cached delivery often costs less and offloads the origin.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/382">
+        <summary>A reporting API is idle most of the day and busy for one hour each morning. Which model often costs least?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer seo-sample-correct">A. Serverless, billed per request</li>
+            <li class="seo-sample-answer">B. A large VM running all day at full size</li>
+            <li class="seo-sample-answer">C. Two VMs running around the clock in different regions</li>
+            <li class="seo-sample-answer">D. A reserved three-year commitment for peak size</li>
+        </ul>
+        <p class="seo-sample-explain">Idle time costs nothing under per-request pricing.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-cloud-computing/deploy-the-application/383">
         <summary>A web tier runs 10 instances at $0.10 per hour. If it drops to 4 instances for 12 hours each night, about how much is saved in a 30-day month?</summary>
@@ -379,7 +379,7 @@
       </ul>
       <p><a href="/its-cloud-computing/">&larr; Back to <span translate="no">ITS Cloud</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS Cloud</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-09">Last updated: December 9, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

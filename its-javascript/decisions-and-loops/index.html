@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/its-javascript/decisions-and-loops/",
       "image": "https://quizbuffet.com/icons/og/its-javascript-decisions-and-loops.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Decisions and Loops"
@@ -207,26 +207,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "An eligibility check runs `console.log(5 > 3 && 2 > 4);`. What is logged?",
+          "name": "A form compares text to a number: `console.log(\"5\" == 5);`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "`false`."
+            "text": "It logs `true`."
           }
         },
         {
           "@type": "Question",
-          "name": "A discount rule runs `console.log(5 > 3 || 2 > 4);`. What is logged?",
+          "name": "A toggle runs `console.log(!(4 >= 4));`. What is logged?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Logs `true`."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Types are compared strictly: `console.log(\"5\" === 5, \"5\" !== 5);`. What is logged?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Logs `false true`."
+            "text": "`false` is logged."
           }
         },
         {
@@ -235,6 +227,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "`true false` is logged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A guard expression runs `console.log(0 && \"yes\");`. What is logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Console shows `0`."
           }
         }
       ]
@@ -266,38 +266,27 @@
       <p><strong>75 exam-style questions</strong> covering <strong>15% of the <span translate="no">ITS JavaScript</span> exam</strong>. Instant feedback on every answer, progress tracking, no signup required.</p>
       <p>This domain is part of the <a href="/its-javascript/">IT Specialist JavaScript practice test</a>. Each question is tagged by exam objective and difficulty so you can drill exactly the areas you need.</p>
       <h2>Sample Questions</h2>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/226">
-        <summary>An eligibility check runs `console.log(5 &gt; 3 &amp;&amp; 2 &gt; 4);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/231">
+        <summary>A form compares text to a number: `console.log(&quot;5&quot; == 5);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. `false`</li>
-            <li class="seo-sample-answer">B. `true`</li>
-            <li class="seo-sample-answer">C. `2`</li>
-            <li class="seo-sample-answer">D. `undefined`</li>
+            <li class="seo-sample-answer">A. A TypeError</li>
+            <li class="seo-sample-answer">B. It logs `&quot;5&quot;`</li>
+            <li class="seo-sample-answer">C. It logs `false`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. It logs `true`</li>
         </ul>
-        <p class="seo-sample-explain">&amp;&amp; needs both sides true, and 2 &gt; 4 is false.</p>
+        <p class="seo-sample-explain">== converts the string to a number before comparing.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/227">
-        <summary>A discount rule runs `console.log(5 &gt; 3 || 2 &gt; 4);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/228">
+        <summary>A toggle runs `console.log(!(4 &gt;= 4));`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Logs `false`</li>
-            <li class="seo-sample-answer">B. Logs `5`</li>
-            <li class="seo-sample-answer">C. Logs `null`</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Logs `true`</li>
+            <li class="seo-sample-answer">A. `true` is logged</li>
+            <li class="seo-sample-answer">B. `4` is logged</li>
+            <li class="seo-sample-answer seo-sample-correct">C. `false` is logged</li>
+            <li class="seo-sample-answer">D. A SyntaxError</li>
         </ul>
-        <p class="seo-sample-explain">|| needs at least one true side, and 5 &gt; 3 is true.</p>
-      </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/232">
-        <summary>Types are compared strictly: `console.log(&quot;5&quot; === 5, &quot;5&quot; !== 5);`. What is logged?</summary>
-        
-        <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Logs `true true`</li>
-            <li class="seo-sample-answer">B. Logs `false false`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. Logs `false true`</li>
-            <li class="seo-sample-answer">D. Logs `true false`</li>
-        </ul>
-        <p class="seo-sample-explain">=== and !== do not convert types, so a string never equals a number.</p>
+        <p class="seo-sample-explain">4 &gt;= 4 is true, and ! flips it.</p>
       </details>
       <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/233">
         <summary>A data check runs `console.log(null == undefined, null === undefined);`. What is logged?</summary>
@@ -310,49 +299,60 @@
         </ul>
         <p class="seo-sample-explain">Loose equality treats null and undefined as equal; strict equality does not.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/234">
-        <summary>A flag is coerced: `console.log(!!&quot;0&quot;, !!0);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/238">
+        <summary>A guard expression runs `console.log(0 &amp;&amp; &quot;yes&quot;);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Output: `true false`</li>
-            <li class="seo-sample-answer">B. Output: `0 0`</li>
-            <li class="seo-sample-answer">C. Output: `false false`</li>
-            <li class="seo-sample-answer">D. Output: `true true`</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Console shows `0`</li>
+            <li class="seo-sample-answer">B. Console shows `yes`</li>
+            <li class="seo-sample-answer">C. Console shows `false`</li>
+            <li class="seo-sample-answer">D. Console shows `true`</li>
         </ul>
-        <p class="seo-sample-explain">Any non-empty string is truthy, even 0 in quotes, while the number 0 is falsy.</p>
+        <p class="seo-sample-explain">&amp;&amp; returns the first falsy operand, so it stops at 0.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/239">
-        <summary>Precedence matters in `console.log(false &amp;&amp; true || true);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/235">
+        <summary>An alphabetical check runs `console.log(&quot;Zebra&quot; &lt; &quot;apple&quot;);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Logged: `false`</li>
-            <li class="seo-sample-answer">B. Logged: `undefined`</li>
-            <li class="seo-sample-answer">C. A SyntaxError from mixing &amp;&amp; and ||</li>
-            <li class="seo-sample-answer seo-sample-correct">D. Logged: `true`</li>
+            <li class="seo-sample-answer">A. A TypeError for comparing strings</li>
+            <li class="seo-sample-answer">B. The output is `false`</li>
+            <li class="seo-sample-answer">C. The output is `NaN`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. The output is `true`</li>
         </ul>
-        <p class="seo-sample-explain">&amp;&amp; runs first, giving false, and false || true is true.</p>
+        <p class="seo-sample-explain">Strings compare by character code, and uppercase Z (90) is below lowercase a (97).</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/240">
-        <summary>A validation step runs `console.log(NaN == NaN, NaN != NaN);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/242">
+        <summary>Side effects may be skipped: `let n = 0; false &amp;&amp; n++; true || n++; console.log(n);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. The output is `true false`</li>
-            <li class="seo-sample-answer">B. The output is `false false`</li>
-            <li class="seo-sample-answer seo-sample-correct">C. The output is `false true`</li>
-            <li class="seo-sample-answer">D. The output is `NaN NaN`</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Logs `0`</li>
+            <li class="seo-sample-answer">B. Logs `1`</li>
+            <li class="seo-sample-answer">C. Logs `NaN`</li>
+            <li class="seo-sample-answer">D. Logs `2`</li>
         </ul>
-        <p class="seo-sample-explain">NaN is never equal to anything, including itself.</p>
+        <p class="seo-sample-explain">Both right sides are skipped: &amp;&amp; stops at false and || stops at true.</p>
       </details>
-      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/245">
-        <summary>Edge cases appear in `console.log(null &gt;= 0, null == 0);`. What is logged?</summary>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/243">
+        <summary>A check runs `console.log(!&quot;&quot; &amp;&amp; !null);`. What is logged?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. `true true` in the console</li>
-            <li class="seo-sample-answer seo-sample-correct">B. `true false` in the console</li>
-            <li class="seo-sample-answer">C. `false true` in the console</li>
-            <li class="seo-sample-answer">D. `false false` in the console</li>
+            <li class="seo-sample-answer">A. Result: `null`</li>
+            <li class="seo-sample-answer">B. An empty line in the console</li>
+            <li class="seo-sample-answer">C. Result: `false`</li>
+            <li class="seo-sample-answer seo-sample-correct">D. Result: `true`</li>
         </ul>
-        <p class="seo-sample-explain">&gt;= converts null to 0, but == only pairs null with undefined.</p>
+        <p class="seo-sample-explain">Both an empty string and null are falsy, so each ! gives true.</p>
+      </details>
+      <details class="seo-sample-q" data-qb-q="its-javascript/decisions-and-loops/249">
+        <summary>Operand values come back in `console.log(1 &amp;&amp; 2 &amp;&amp; 3, 0 || null);`. What is logged?</summary>
+        
+        <ul class="seo-sample-answers">
+            <li class="seo-sample-answer">A. The code logs `3 0`</li>
+            <li class="seo-sample-answer seo-sample-correct">B. The code logs `3 null`</li>
+            <li class="seo-sample-answer">C. The code logs `true false`</li>
+            <li class="seo-sample-answer">D. The code logs `1 0`</li>
+        </ul>
+        <p class="seo-sample-explain">&amp;&amp; returns the last operand when all are truthy; || returns the last operand when all are falsy.</p>
       </details>
       <h2>Key Terms in This Domain</h2>
       <ul class="seo-key-terms">
@@ -377,7 +377,7 @@
       </ul>
       <p><a href="/its-javascript/">&larr; Back to <span translate="no">ITS JavaScript</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">ITS JavaScript</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-08">Last updated: December 8, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

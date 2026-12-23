@@ -176,7 +176,7 @@
       "url": "https://quizbuffet.com/isc2-cissp/software-development-security/",
       "image": "https://quizbuffet.com/icons/og/isc2-cissp-software-development-security.png",
       "inLanguage": "en-US",
-      "dateModified": "2026-12-19",
+      "dateModified": "2026-12-23",
       "about": {
         "@type": "Thing",
         "name": "Software Development Security"
@@ -210,7 +210,7 @@
           "name": "A national bank's mobile app team is integrating security into its monthly release train. The security team must make a software development security decision involving security in the Software Development Life Cycle. What is the best recommendation?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Define security requirements during planning and requirements phases before architecture and implementation decisions are fixed."
+            "text": "Define security requirements during planning, before architecture and implementation decisions are fixed."
           }
         },
         {
@@ -234,7 +234,7 @@
           "name": "A consumer fintech is rebuilding its mobile authentication module after a fraud spike. Executives need a risk-based explanation for security in the Software Development Life Cycle. Which response best aligns with secure software practice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Include security acceptance criteria in user stories or requirements so teams know how security will be validated."
+            "text": "Include security acceptance criteria in user stories so teams know how security will be validated."
           }
         }
       ]
@@ -273,10 +273,10 @@
         <summary>A national bank&#39;s mobile app team is integrating security into its monthly release train. The security team must make a software development security decision involving security in the Software Development Life Cycle. What is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer seo-sample-correct">A. Define security requirements during planning and requirements phases before architecture and implementation decisions are fixed</li>
+            <li class="seo-sample-answer seo-sample-correct">A. Define security requirements during planning, before architecture and implementation decisions are fixed</li>
             <li class="seo-sample-answer">B. Strip security review from high-impact pipelines to improve delivery velocity</li>
             <li class="seo-sample-answer">C. Treat application retirement as out of scope for the SDLC</li>
-            <li class="seo-sample-answer">D. Define security requirements only after the application is in production</li>
+            <li class="seo-sample-answer">D. Define security requirements only after the application is in production, when real usage patterns are finally known</li>
         </ul>
         <p class="seo-sample-explain">Security requirements are most effective when they guide design choices early in the SDLC. This is the correct answer.</p>
       </details>
@@ -286,7 +286,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer seo-sample-correct">A. Require remediation tracking and risk acceptance for unresolved findings before production release</li>
             <li class="seo-sample-answer">B. Treat decommissioning of an application as outside engineering&#39;s responsibility</li>
-            <li class="seo-sample-answer">C. Postpone security requirements until after the first prod release</li>
+            <li class="seo-sample-answer">C. Postpone security requirements until after the first prod release so the team can learn which features customers actually use</li>
             <li class="seo-sample-answer">D. Run SAST on every PR and call the SDLC security &#39;covered&#39;</li>
         </ul>
         <p class="seo-sample-explain">Release decisions need evidence, ownership, and explicit treatment of residual risk. This is the correct answer.</p>
@@ -306,8 +306,8 @@
         <summary>A consumer fintech is rebuilding its mobile authentication module after a fraud spike. Executives need a risk-based explanation for security in the Software Development Life Cycle. Which response best aligns with secure software practice?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Skip security checks on high-impact services so delivery teams can move faster</li>
-            <li class="seo-sample-answer seo-sample-correct">B. Include security acceptance criteria in user stories or requirements so teams know how security will be validated</li>
+            <li class="seo-sample-answer">A. Skip security checks on high-impact services so delivery teams can move faster during the fraud-response sprint</li>
+            <li class="seo-sample-answer seo-sample-correct">B. Include security acceptance criteria in user stories so teams know how security will be validated</li>
             <li class="seo-sample-answer">C. Drop the retirement phase from the SDLC stages</li>
             <li class="seo-sample-answer">D. Skip security requirements during design and add them post-launch</li>
         </ul>
@@ -319,7 +319,7 @@
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Skip secure-decommissioning steps in the formal lifecycle</li>
             <li class="seo-sample-answer seo-sample-correct">B. Use security champions to extend application security guidance into development teams</li>
-            <li class="seo-sample-answer">C. Define security requirements only after the system is operational</li>
+            <li class="seo-sample-answer">C. Define security requirements only after the system is operational and checkout traffic reveals the real threats</li>
             <li class="seo-sample-answer">D. Treat code scanners as a one-stop shop for application security</li>
         </ul>
         <p class="seo-sample-explain">Champions help sustain secure practices within teams that make daily design and implementation choices. This is the correct answer.</p>
@@ -329,7 +329,7 @@
         
         <ul class="seo-sample-answers">
             <li class="seo-sample-answer">A. Treat SAST scanning as the sole security activity in the SDLC</li>
-            <li class="seo-sample-answer">B. Permit engineers to close out residual risks without product-owner concurrence</li>
+            <li class="seo-sample-answer">B. Permit engineers to close out residual risks without product-owner concurrence, since they best understand the code&#39;s weaknesses</li>
             <li class="seo-sample-answer seo-sample-correct">C. Include secure design reviews before approving architecture for sensitive or high-impact applications</li>
             <li class="seo-sample-answer">D. Remove SDL gates from high-risk apps to avoid slowing the release train</li>
         </ul>
@@ -339,8 +339,8 @@
         <summary>A pediatric hospital is securing a clinical data exchange written by an external vendor. The security team must make a software development security decision involving security in the Software Development Life Cycle. What is the best recommendation?</summary>
         
         <ul class="seo-sample-answers">
-            <li class="seo-sample-answer">A. Let dev teams self-accept residual business risk with no product or risk-owner sign-off</li>
-            <li class="seo-sample-answer">B. Drop secure-design reviews on critical applications to reduce time-to-market</li>
+            <li class="seo-sample-answer">A. Let dev teams self-accept residual business risk with no product or risk-owner sign-off when the vendor contract covers liability</li>
+            <li class="seo-sample-answer">B. Drop secure-design reviews on critical applications to reduce time-to-market, since the vendor already performs its own testing</li>
             <li class="seo-sample-answer seo-sample-correct">C. Perform privacy and data protection reviews when software collects, processes, or shares personal information</li>
             <li class="seo-sample-answer">D. Treat application end-of-life as a separate concern from the SDLC</li>
         </ul>
@@ -388,7 +388,7 @@
       </ul>
       <p><a href="/isc2-cissp/">&larr; Back to <span translate="no">CISSP</span> practice test overview</a></p>
       <p class="cert-trust">Questions are written against the published <span translate="no">CISSP</span> objectives and checked for accuracy and balance before they go live. <a href="/about/">How QuizBuffet writes and reviews its questions</a>.</p>
-      <p class="cert-byline"><time datetime="2026-12-19">Last updated: December 19, 2026</time></p>
+      <p class="cert-byline"><time datetime="2026-12-23">Last updated: December 23, 2026</time></p>
     </section>
   </main>
   <div id="footer" role="contentinfo"></div>

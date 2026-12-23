@@ -20,7 +20,7 @@ export const cert = {
     { q: 'Is Solutions Architect Professional the hardest AWS exam?',
       a: 'It is widely considered one of the two hardest, alongside DevOps Engineer Professional. The questions are long, multi-part scenarios involving multi-account organizations, hybrid networking, and migration strategy, with several defensible-looking answers. Most candidates study for 2 to 4 months.' },
     { q: 'How long is Solutions Architect Professional valid?',
-      a: '3 years, renewed by retaking the exam or passing a higher-level AWS exam.' },
+      a: '3 years. To renew it, pass the latest version of the exam; there is no higher-level AWS exam that renews it.' },
     { q: 'Is this Solutions Architect Professional practice test free?',
       a: 'Yes. Every SAP-C02 practice question on QuizBuffet is free, with instant feedback and an explanation for each answer, no signup required.' },
   ],

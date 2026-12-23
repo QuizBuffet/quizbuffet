@@ -22,7 +22,7 @@ export const certFull = {
   "exam": {
     "questions": 152,
     "passing": "75%",
-    "cost": "$121 (PSI testing fee)",
+    "cost": "$175 (PSI examination fee, not refundable)",
     "delivery": "PSI test centers",
     "validity": "License renews per GREC schedule",
     "prerequisites": "75-hour GREC-approved prelicense course",

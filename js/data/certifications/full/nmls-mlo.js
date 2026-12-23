@@ -27,7 +27,7 @@ export const certFull = {
     "delivery": "Prometric",
     "validity": "License renews annually with 8 hours continuing education",
     "prerequisites": "20-hour NMLS-approved pre-license education",
-    "retake": "30-day wait after each of the first 3 attempts; 180 days after the 4th+",
+    "retake": "30-day wait after a failed attempt; 180 days after every third failed attempt",
     "source": "https://mortgage.nationwidelicensingsystem.org/Pages/default.aspx"
   }
 };

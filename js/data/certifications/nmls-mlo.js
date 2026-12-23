@@ -9,7 +9,7 @@ export const cert = {
   tagline: 'Federal SAFE Act licensing exam for mortgage loan originators',
   about: 'The SAFE MLO National Test with Uniform State Content is required by the federal SAFE Act for any individual originating residential mortgage loans. The test consists of 120 multiple-choice items (115 scored, 5 unscored) across five content areas: Federal Mortgage-Related Laws (24%), Uniform State Content (11%), General Mortgage Knowledge (20%), Mortgage Loan Origination Activities (27%), and Ethics (18%). Federal coverage is anchored on 12 CFR Parts 1024, 1002, 1026, 1003, 1022, 1016, 1014, and 1008, RESPA (Reg X), ECOA (Reg B), TILA (Reg Z), HMDA (Reg C), FCRA (Reg V), Privacy (Reg P), MAP advertising (Reg N), and SAFE Act compliance (Reg H).',
   details: 'NMLS-administered · 120 multiple-choice items (115 scored + 5 unscored) · 75% passing score · 20-hour pre-license education · 8-hour annual continuing education · CFPB / HUD oversight',
-  exam: { questions: '120 (115 scored + 5 unscored)', minutes: 190, passing: '75%', cost: { on: '2027-03-01', old: ['$110'], now: '$110 (rises to $120 on March 1, 2027)', then: '$120' }, delivery: 'Prometric', validity: 'License renews annually with 8 hours continuing education', prerequisites: '20-hour NMLS-approved pre-license education', retake: '30-day wait after each of the first 3 attempts; 180 days after the 4th+', source: 'https://mortgage.nationwidelicensingsystem.org/Pages/default.aspx' },
+  exam: { questions: '120 (115 scored + 5 unscored)', minutes: 190, passing: '75%', cost: { on: '2027-03-01', old: ['$110'], now: '$110 (rises to $120 on March 1, 2027)', then: '$120' }, delivery: 'Prometric', validity: 'License renews annually with 8 hours continuing education', prerequisites: '20-hour NMLS-approved pre-license education', retake: '30-day wait after a failed attempt; 180 days after every third failed attempt', source: 'https://mortgage.nationwidelicensingsystem.org/Pages/default.aspx' },
   faq: [
     { q: 'What is on the SAFE MLO national test?',
       a: '120 multiple-choice items (115 scored, 5 unscored) in 190 minutes, covering Federal Mortgage-Related Laws, Uniform State Content, General Mortgage Knowledge, Mortgage Loan Origination Activities, and Ethics.' },
@@ -21,7 +21,7 @@ export const cert = {
         now: 'The SAFE MLO test fee is $110, paid in NMLS when you create your test enrollment window. NMLS says the fee becomes $120 on March 1, 2027.',
         then: 'The SAFE MLO test fee is $120, paid in NMLS when you create your test enrollment window.' } },
     { q: 'How many times can you take the SAFE test?',
-      a: 'You can retake it, but NMLS enforces waiting periods: 30 days after each of your first 3 attempts, then 180 days after a 4th or any later failed attempt.' },
+      a: 'You can retake it, but NMLS enforces waiting periods: 30 days after a failed attempt, and 180 days after every third failed attempt.' },
     { q: 'Is there a free NMLS practice test?',
       a: 'Yes, QuizBuffet’s SAFE MLO practice test is 300+ free questions organized by the same five content areas as the real exam, no signup required.' },
     { q: 'What is the UST (Uniform State Content)?',
@@ -29,7 +29,7 @@ export const cert = {
     { q: 'How hard is the SAFE MLO exam?',
       a: 'It has a reputation as a tough exam because of the dense federal regulation coverage (RESPA, TILA, ECOA, HMDA, and more) packed into 190 minutes. Most candidates spend several weeks studying and drilling practice questions by content area.' },
     { q: 'How long do I have to wait to retake the SAFE test?',
-      a: '30 days after each of your first 3 failed attempts. After a 4th consecutive failure, the wait becomes 180 days before you can try again.' },
+      a: '30 calendar days after a failed attempt. After every third failed attempt, the wait becomes 180 calendar days before you can try again.' },
   ],
   affiliates: [
     { provider: 'amazon', label: 'Shop SAFE MLO Study Guides on Amazon', url: 'https://www.amazon.com/s?k=safe+mlo+exam+prep&tag=0003aa-20' },

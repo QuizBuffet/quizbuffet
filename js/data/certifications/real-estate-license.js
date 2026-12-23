@@ -10,7 +10,7 @@ export const cert = {
   tagline: 'Georgia license to represent real estate buyers and sellers',
   about: 'The Georgia Real Estate Salesperson Examination is administered by PSI (which acquired the former AMP testing program) for the Georgia Real Estate Commission (GREC). The full exam is 152 multiple-choice items combining the National Real Estate portion (100 items across seven content areas: agency relationships and contracts, real property ownership and interest, finance, real property and valuation, marketing regulations, property management, and real estate calculations) with the Georgia Salesperson Supplement (52 items covering state laws and rules, real estate practice in Georgia, and finance and closing). Candidates must complete a 75-hour Georgia-approved prelicense course, pass the exam at 75%, secure a sponsoring broker for active licensure, and complete a 25-hour postlicense course in their first year.',
   details: '152 multiple-choice items · National + Georgia Supplement · 75-hour prelicense + 25-hour postlicense · Pass score 75% · Administered by PSI',
-  exam: { questions: 152, passing: '75%', cost: '$121 (PSI testing fee)', delivery: 'PSI test centers', validity: 'License renews per GREC schedule', prerequisites: '75-hour GREC-approved prelicense course', retake: 'Re-register with PSI/GREC and pay the testing fee again; no long mandatory wait', source: 'https://grec.state.ga.us/' },
+  exam: { questions: 152, passing: '75%', cost: '$175 (PSI examination fee, not refundable)', delivery: 'PSI test centers', validity: 'License renews per GREC schedule', prerequisites: '75-hour GREC-approved prelicense course', retake: 'Re-register with PSI/GREC and pay the testing fee again; no long mandatory wait', source: 'https://grec.state.ga.us/' },
   faq: [
     { q: 'Who administers the Georgia real estate exam?',
       a: 'PSI administers the exam for the Georgia Real Estate Commission (GREC). PSI acquired the AMP testing program, so older materials may still reference AMP, but exams are now scheduled and delivered through PSI test centers.' },
@@ -19,7 +19,7 @@ export const cert = {
     { q: 'What is the passing score for the Georgia real estate exam?',
       a: 'You need 75% correct.' },
     { q: 'How much does the Georgia real estate exam cost?',
-      a: 'PSI charges a testing fee of about $121 per attempt, paid when you schedule; check the current PSI Georgia candidate bulletin because the fee changes. That is separate from your prelicense course cost and the $170 GREC license application fee.' },
+      a: 'PSI charges an examination fee of $175 per attempt (candidate bulletin of July 1, 2026), paid when you schedule; check the current PSI Georgia candidate bulletin because the fee changes. That is separate from your prelicense course cost and the $170 GREC license application fee.' },
     { q: 'Is the Georgia real estate exam hard?',
       a: 'It covers a lot of ground across national real estate principles and Georgia-specific law in one sitting, and the calculations section trips up many candidates. Most people who complete the full 75-hour prelicense course and drill practice questions pass on the first attempt.' },
     { q: 'What happens if you fail the Georgia real estate exam?',

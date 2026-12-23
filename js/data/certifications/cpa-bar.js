@@ -15,7 +15,7 @@ export const cert = {
     { q: 'How do I choose between BAR, ISC, and TCP?',
       a: 'You only need to pass 1 of the 3 Discipline sections alongside the 3 required Core sections. BAR fits audit, advisory, and not-for-profit/government career tracks; ISC fits IT audit and cybersecurity; TCP fits tax compliance and planning. Your choice does not restrict what you can practice as a CPA afterward.' },
     { q: 'Is BAR harder than the other Discipline sections?',
-      a: 'Pass rates across the 3 Discipline sections have been fairly close. BAR draws heavily on FAR-style technical accounting plus business analysis, so it tends to suit candidates who found FAR manageable rather than a struggle.' },
+      a: 'BAR has had the lowest pass rate of the 3 Discipline sections. AICPA reports 2025 cumulative pass rates of 41.94% for BAR, 67.79% for ISC and 77.65% for TCP. BAR draws heavily on FAR-style technical accounting plus business analysis, so it tends to suit candidates who found FAR manageable rather than a struggle.' },
     { q: 'How long do I have to pass all 4 CPA sections?',
       a: 'A rolling 30-month window from the date you pass your first section, or your earliest passing score expires and you retake that section.' },
     { q: 'Is this BAR practice test free?',

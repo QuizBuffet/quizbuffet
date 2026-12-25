@@ -85,7 +85,10 @@
     // not starting with "Mozilla/5.0 ("; GA4 shows these as an empty browser name). Uses GA's official per-property opt-out.
     try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\/5\.0 \(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C"></script>
+  <script>
+    // Owner switch: ?owner-gradi-7429 stores qb_owner=1 in this browser and ?owner-gradi-7429=off removes it; with the flag GA4 (gtag.js) is never loaded. See CLAUDE.md "Owner switch".
+    (function(){var o=false;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}p.delete('owner-gradi-7429');var s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}o=localStorage.getItem('qb_owner')==='1';}catch(e){}if(o){window['ga-disable-G-YRKFB3WT9C']=true;return;}var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C';document.head.appendChild(g);})();
+  </script>
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });

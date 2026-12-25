@@ -268,7 +268,12 @@ const EEA_UK_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'F
 // Google AdSense (publisher ca-pub-5405093928791492, added 2026-12-22 at the owner's request).
 // Loaded after the Consent Mode defaults above, so AdSense reads the same region split.
 // Left off embed pages (iframes on other people's sites). Keep the hand pages in step.
-const ADSENSE_TAG = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492" crossorigin="anonymous"></script>';
+// ownerGateJs is the one inline loader for gtag.js and AdSense (CLAUDE.md "Owner switch (GA4)"); the hand pages carry a copy of its output.
+const OWNER_GATE_LIVE = /^(www\.)?quizbuffet\.com$/;
+function ownerGateJs({ ads = true } = {}) {
+  const adsJs = ads ? "if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);" : '';
+  return "(function(){var o=false,h=" + OWNER_GATE_LIVE + ".test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}p.delete('owner-gradi-7429');var s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');" + adsJs + "})();";
+}
 
 function buildConsentGtagBlock({ ads = true } = {}) {
   return `<!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
@@ -309,13 +314,14 @@ function buildConsentGtagBlock({ ads = true } = {}) {
     try{var u=navigator.userAgent||'';if(navigator.webdriver||!/^Mozilla\\/5\\.0 \\(/.test(u)||/HeadlessChrome|Lighthouse|bot|crawl|spider|slurp|PhantomJS/i.test(u)){window['ga-disable-G-YRKFB3WT9C']=true;}}catch(e){}
   </script>
   <script>
-    // Owner switch: ?owner-gradi-7429 stores qb_owner=1 in this browser and ?owner-gradi-7429=off removes it; with the flag GA4 (gtag.js) is never loaded. See CLAUDE.md "Owner switch".
-    (function(){var o=false;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}p.delete('owner-gradi-7429');var s=p.toString();history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash);}o=localStorage.getItem('qb_owner')==='1';}catch(e){}if(o){window['ga-disable-G-YRKFB3WT9C']=true;return;}var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C';document.head.appendChild(g);})();
+    // Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): ?owner-gradi-7429 stores qb_owner=1 in this browser, ?owner-gradi-7429=off removes it.
+    // gtag.js (and AdSense) are added only when the flag is absent and the host is quizbuffet.com or www; localStorage ga-local=1 lets a local test load GA4 (never AdSense).
+    ${ownerGateJs({ ads })}
   </script>
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
-  </script>${ads ? `\n  ${ADSENSE_TAG}` : ''}`;
+  </script>`;
 }
 
 function loadDomainQuestions(certSlug, domainSlug) {

@@ -534,6 +534,7 @@ How to use the dictionaries:
 - The user prefers craigslist-simple UI — no decorative additions.
 - When validating, run checks programmatically (Python or Node), not by hand.
 - **Never expose the contact email as visible text.** Use a `mailto:` link labeled "Contact us" / "Contact Us →" (the address may live in the `href`, never in the rendered text). Applies to new pages, the footer, and any generated/static template.
+- **Contact address: `hello@quizbuffet.com`** (owner 2026-12-25; replaced the old ArtivicoLab Gmail address everywhere: footer, about, privacy, the 404 broken-link report, the quiz "report missing" link, coming-soon notify pages, career roads, college, and the hand pages `notary-exam/`, `insurance-license/`). Every `mailto:` uses it. The old address must not appear anywhere (`grep -rlE "artivicolab[@]gmail" .` prints nothing). Coming-soon pages show the fallback as a "Contact us" link (`footer.linkContact`), and `seo.soon.statusFail|statusNetwork` point to that link instead of printing an address.
 
 ### Bot check (`bot_score`, `bot_flags`, `real_input`)
 

@@ -13,7 +13,7 @@ import { t } from '../js/i18n/t.js';
 import { roadName, loadCareers } from './build-careers.mjs';
 import { loadRoadmaps } from './build-roadmaps.mjs';
 
-const CONTACT = 'mailto:artivicolab@gmail.com?subject=QuizBuffet%20College';
+const CONTACT = 'mailto:hello@quizbuffet.com?subject=QuizBuffet%20College';
 
 export function loadCollege(ROOT) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'college.json'), 'utf8'));

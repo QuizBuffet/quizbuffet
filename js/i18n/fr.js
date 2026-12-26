@@ -1217,8 +1217,8 @@ export default {
   'seo.soon.mailBody': 'Merci de me prévenir au lancement.\n\nE-mail\u202f: {email}\nCertification\u202f: {slug}',
   'seo.soon.statusMail': 'Votre messagerie va s’ouvrir. Envoyez le message et nous vous ajouterons à la liste.',
   'seo.soon.statusThanks': '✓ Merci, nous vous écrirons au lancement.',
-  'seo.soon.statusFail': 'L’envoi a échoué. Écrivez-nous directement à {email}.',
-  'seo.soon.statusNetwork': 'Erreur réseau. Écrivez-nous directement à {email}.',
+  'seo.soon.statusFail': "L’envoi a échoué. Utilisez le lien e-mail ci-dessous.",
+  'seo.soon.statusNetwork': "Erreur réseau. Utilisez le lien e-mail ci-dessous.",
 
   // Build: text drawn on the Open Graph images
   'og.certLine': 'Test d’entraînement gratuit',

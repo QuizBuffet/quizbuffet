@@ -1178,8 +1178,8 @@ export default {
   'seo.soon.mailBody': 'Bitte benachrichtigen Sie mich, wenn dies startet.\n\nE-Mail: {email}\nZertifizierung: {slug}',
   'seo.soon.statusMail': 'Ihr E-Mail-Programm wird geöffnet. Senden Sie die Nachricht, und wir setzen Sie auf die Liste.',
   'seo.soon.statusThanks': '✓ Danke, wir schreiben Ihnen, sobald es startet.',
-  'seo.soon.statusFail': 'Senden nicht möglich. Schreiben Sie uns direkt an {email}.',
-  'seo.soon.statusNetwork': 'Netzwerkfehler. Schreiben Sie uns direkt an {email}.',
+  'seo.soon.statusFail': "Senden nicht möglich. Nutzen Sie den E-Mail-Link unten.",
+  'seo.soon.statusNetwork': "Netzwerkfehler. Nutzen Sie den E-Mail-Link unten.",
 
   'og.certLine': 'Kostenloser Übungstest',
   'og.certSub': 'Quiz Bereich für Bereich · Kein Konto nötig',

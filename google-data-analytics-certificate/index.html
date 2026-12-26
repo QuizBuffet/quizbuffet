@@ -199,7 +199,7 @@
         <input type="email" name="email" id="cs-notify-email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
         <button type="submit" class="cs-notify-btn">Notify me <span aria-hidden="true">→</span></button>
       </form>
-      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:artivicolab@gmail.com?subject=Notify%20me%3A%20Google%20Data%20Analytics%20Professional%20Certificate%20(Google%20Data%20Analytics)">artivicolab@gmail.com</a></p>
+      <p class="cs-notify-fallback">Or email us directly: <a href="mailto:hello@quizbuffet.com?subject=Notify%20me%3A%20Google%20Data%20Analytics%20Professional%20Certificate%20(Google%20Data%20Analytics)">Contact us &rarr;</a></p>
       <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
     </section>
 
@@ -265,7 +265,7 @@
             if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
               e.preventDefault();
               var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + encodeURIComponent('Notify me: ' + "Google Data Analytics Professional Certificate" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
+              window.location.href = 'mailto:hello@quizbuffet.com?subject=' + encodeURIComponent('Notify me: ' + "Google Data Analytics Professional Certificate" + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\n\nEmail: ' + email + '\nCert: ' + slug);
               if (status) status.textContent = 'Opening your email app. Send the message and we\'ll add you to the list.';
               return;
             }
@@ -278,11 +278,11 @@
                   if (status) status.textContent = '✓ Thanks, we\'ll email you when this launches.';
                   form.reset();
                 } else {
-                  if (status) status.textContent = 'Couldn\'t submit. Email us directly at artivicolab@gmail.com.';
+                  if (status) status.textContent = 'Couldn\'t submit. Use the email link below.';
                 }
               })
               .catch(function () {
-                if (status) status.textContent = 'Network error. Email us directly at artivicolab@gmail.com.';
+                if (status) status.textContent = 'Network error. Use the email link below.';
               });
           });
         }

@@ -1216,8 +1216,8 @@ export default {
   'seo.soon.mailBody': 'Por favor, avísenme cuando se publique.\n\nCorreo: {email}\nExamen: {slug}',
   'seo.soon.statusMail': 'Abriendo su aplicación de correo. Envíe el mensaje y lo agregaremos a la lista.',
   'seo.soon.statusThanks': '✓ Gracias, le escribiremos cuando se publique.',
-  'seo.soon.statusFail': 'No se pudo enviar. Escríbanos directamente a {email}.',
-  'seo.soon.statusNetwork': 'Error de red. Escríbanos directamente a {email}.',
+  'seo.soon.statusFail': "No se pudo enviar. Use el enlace de correo de abajo.",
+  'seo.soon.statusNetwork': "Error de red. Use el enlace de correo de abajo.",
 
   // Build: text drawn on the Open Graph images
   'og.certLine': 'Examen de práctica gratis',

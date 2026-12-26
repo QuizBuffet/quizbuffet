@@ -1176,8 +1176,8 @@ export default {
   'seo.soon.mailBody': 'Tafadhali nijulishe likizinduliwa.\n\nBarua pepe: {email}\nCheti: {slug}',
   'seo.soon.statusMail': 'Inafungua programu yako ya barua pepe. Tuma ujumbe na tutakuongeza kwenye orodha.',
   'seo.soon.statusThanks': '✓ Asante, tutakutumia barua pepe likizinduliwa.',
-  'seo.soon.statusFail': 'Imeshindwa kutuma. Tutumie barua pepe moja kwa moja kwa {email}.',
-  'seo.soon.statusNetwork': 'Hitilafu ya mtandao. Tutumie barua pepe moja kwa moja kwa {email}.',
+  'seo.soon.statusFail': "Imeshindwa kutuma. Tumia kiungo cha barua pepe hapa chini.",
+  'seo.soon.statusNetwork': "Hitilafu ya mtandao. Tumia kiungo cha barua pepe hapa chini.",
 
   'og.certLine': 'Jaribio la Mazoezi la Bure',
   'og.certSub': 'Majaribio nyanja kwa nyanja · Hakuna akaunti inayohitajika',

@@ -203,7 +203,7 @@ export async function init() {
     const body    = encodeURIComponent(t('quiz.reportMissingBody', { cert: certSlug, domain: domainSlug }));
     document.getElementById('question').innerHTML =
       `<p style="padding:12px 0">${t('quiz.noQuestionsYet')}</p>
-       <p style="padding:4px 0;font-size:15px"><a href="${backLink}">${t('common.back')}</a> &nbsp;·&nbsp; <a href="mailto:artivicolab@gmail.com?subject=${subject}&body=${body}">${t('quiz.reportMissing')}</a></p>`;
+       <p style="padding:4px 0;font-size:15px"><a href="${backLink}">${t('common.back')}</a> &nbsp;·&nbsp; <a href="mailto:hello@quizbuffet.com?subject=${subject}&body=${body}">${t('quiz.reportMissing')}</a></p>`;
     return;
   }
 

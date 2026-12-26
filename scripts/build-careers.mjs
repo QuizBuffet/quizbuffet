@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { t } from '../js/i18n/t.js';
 
-const CONTACT = 'mailto:artivicolab@gmail.com?subject=QuizBuffet%20career%20roads';
+const CONTACT = 'mailto:hello@quizbuffet.com?subject=QuizBuffet%20career%20roads';
 
 export function loadCareers(ROOT) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'careers.json'), 'utf8'));

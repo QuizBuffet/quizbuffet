@@ -1220,8 +1220,8 @@ export default {
   'seo.soon.mailBody': 'Please notify me when this launches.\n\nEmail: {email}\nCert: {slug}',
   'seo.soon.statusMail': "Opening your email app. Send the message and we'll add you to the list.",
   'seo.soon.statusThanks': "✓ Thanks, we'll email you when this launches.",
-  'seo.soon.statusFail': "Couldn't submit. Email us directly at {email}.",
-  'seo.soon.statusNetwork': 'Network error. Email us directly at {email}.',
+  'seo.soon.statusFail': "Couldn't submit. Use the email link below.",
+  'seo.soon.statusNetwork': "Network error. Use the email link below.",
 
   // Build: text drawn on the Open Graph images
   'og.certLine': 'Free Practice Test',

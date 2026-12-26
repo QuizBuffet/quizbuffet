@@ -1789,7 +1789,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         : T('seo.soon.resUdemy', { code: cert.code });
       const vendorSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(cert.vendor + ' ' + cert.code + ' official exam guide')}`;
       const escSubj = encodeURIComponent(T('seo.soon.mailSubject', { name: cert.name, code: cert.code }));
-      const escMail = `mailto:artivicolab@gmail.com?subject=${escSubj}`;
+      const escMail = `mailto:hello@quizbuffet.com?subject=${escSubj}`;
 
       return `
     <nav class="cs-breadcrumb" aria-label="${T('seo.breadcrumbAria')}"><a href="/">${T('common.home')}</a> <span aria-hidden="true">›</span> ${htmlEscape(cert.name)}</nav>
@@ -1811,7 +1811,7 @@ ${JSON.stringify(jsonLd, null, 2)}
         <input type="email" name="email" id="cs-notify-email" required placeholder="${T('seo.soon.emailPlaceholder')}" aria-label="${T('seo.soon.emailAria')}" autocomplete="email">
         <button type="submit" class="cs-notify-btn">${T('seo.soon.notifyBtn')} <span aria-hidden="true">→</span></button>
       </form>
-      <p class="cs-notify-fallback">${T('seo.soon.notifyFallback')} <a href="${escMail}">artivicolab@gmail.com</a></p>
+      <p class="cs-notify-fallback">${T('seo.soon.notifyFallback')} <a href="${escMail}">${T('footer.linkContact')}</a></p>
       <p class="cs-notify-status" id="cs-notify-status" role="status" aria-live="polite"></p>
     </section>
 
@@ -1867,7 +1867,7 @@ ${JSON.stringify(jsonLd, null, 2)}
             if (form.action.indexOf('REPLACE_WITH_FORMSPREE_ID') !== -1) {
               e.preventDefault();
               var email = document.getElementById('cs-notify-email').value;
-              window.location.href = 'mailto:artivicolab@gmail.com?subject=' + ${isEnCert(cert)
+              window.location.href = 'mailto:hello@quizbuffet.com?subject=' + ${isEnCert(cert)
                 ? `encodeURIComponent('Notify me: ' + ${JSON.stringify(cert.name)} + ' (' + code + ')') + '&body=' + encodeURIComponent('Please notify me when this launches.\\n\\nEmail: ' + email + '\\nCert: ' + slug);`
                 : `encodeURIComponent(${jsStr(T('seo.soon.mailSubject', { name: cert.name, code: cert.code }))}) + '&body=' + encodeURIComponent(${jsStr(T('seo.soon.mailBody', { slug: cert.slug })).replace('{email}', "' + email + '")});`}
               if (status) status.textContent = ${jsStr(T('seo.soon.statusMail'))};
@@ -1882,11 +1882,11 @@ ${JSON.stringify(jsonLd, null, 2)}
                   if (status) status.textContent = ${jsStr(T('seo.soon.statusThanks'))};
                   form.reset();
                 } else {
-                  if (status) status.textContent = ${jsStr(T('seo.soon.statusFail', { email: 'artivicolab@gmail.com' }))};
+                  if (status) status.textContent = ${jsStr(T('seo.soon.statusFail'))};
                 }
               })
               .catch(function () {
-                if (status) status.textContent = ${jsStr(T('seo.soon.statusNetwork', { email: 'artivicolab@gmail.com' }))};
+                if (status) status.textContent = ${jsStr(T('seo.soon.statusNetwork'))};
               });
           });
         }

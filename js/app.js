@@ -207,7 +207,7 @@ async function route() {
           <h1 class="not-found-title">${t('shell.notFoundTitle')}</h1>
           <p class="not-found-body">${t('shell.notFoundBody')}</p>
           <a href="/" class="not-found-btn">${t('shell.notFoundHome')}</a>
-          <a href="mailto:artivicolab@gmail.com?subject=QuizBuffet%20-%20Broken%20link: ${encodeURIComponent(location.pathname + location.search)}" class="not-found-report">${t('shell.notFoundReport')}</a>
+          <a href="mailto:hello@quizbuffet.com?subject=QuizBuffet%20-%20Broken%20link: ${encodeURIComponent(location.pathname + location.search)}" class="not-found-report">${t('shell.notFoundReport')}</a>
         </div>
       </main>`;
   }

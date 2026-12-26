@@ -50,6 +50,7 @@ export async function renderFooter() {
           <a href="/privacy/">${t('footer.linkPrivacy')}</a>
           <a href="/feed.xml">${t('footer.rss')}</a>
           <a href="mailto:hello@quizbuffet.com?subject=QuizBuffet" class="footer-link-primary">${t('footer.linkContact')}</a>
+          <a href="mailto:hello@quizbuffet.com" translate="no">hello@quizbuffet.com</a>
         </div>
         <p class="footer-note">
           ${getLang() === 'en' ? PRIVACY_NOTE_EN : t('footer.privacyNote')}

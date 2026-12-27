@@ -22,10 +22,12 @@ import { buildSignImages } from './build-signs.mjs';
 import { pickCertSamples, certSamplesHtml, certSamplesLd, certTermsHtml, staticSignHtml } from './lib/certStatic.mjs';
 import { buildTeachersPages } from './build-teachers.mjs';
 import { buildSubnettingPage, subnetLinkHtml } from './build-subnetting.mjs';
+import { buildTypingPage, typingLastmod } from './build-typing.mjs';
 import { sisterLinks, SISTER_UTM } from '../js/data/sisterLinks.js';
 import { buildCollegePage } from './build-college.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
+import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
 import { jumbotronHtml } from '../js/components/jumbotron/jumbotronHtml.js';
@@ -2310,6 +2312,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/daily/`, priority: '0.7', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-daily.mjs') });
   urls.push({ loc: `${SITE}/teachers/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-teachers.mjs') });
   urls.push({ loc: `${SITE}/subnetting/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-subnetting.mjs'), lastCommitDate('js/data/ports.js'), lastCommitDate('js/data/subnetting.js')].sort().pop() });
+  urls.push({ loc: `${SITE}/typing/`, priority: '0.7', changefreq: 'monthly', lastmod: typingLastmod(lastCommitDate) });
   urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
   for (const a of ACRONYM_URLS) urls.push({ loc: a.loc, priority: '0.5', changefreq: 'monthly', lastmod: a.lastmod });
@@ -2432,6 +2435,8 @@ function updateHomeIndex(certs) {
   // inline script that reveals the dated slides before first paint. Empty between the markers
   // when js/data/homeSlides.js lists no slide.
   html = html.replace(/(<!-- BEGIN home-banner -->)[\s\S]*?(<!-- END home-banner -->)/, (m, a, b) => `${a}${homeBannerHtml({ inlineScript: true })}\n        ${b}`);
+  // Module preload hints for the home page's static import graph (see scripts/lib/modulePreloads.mjs).
+  html = html.replace(/(<!-- BEGIN home-preloads -->)[\s\S]*?(<!-- END home-preloads -->)/, (m, a, b) => `${a}\n${modulePreloadsHtml(ROOT, ['js/app.js', 'js/pages/home/initHome.js'])}\n  ${b}`);
   // Home jumbotron (the ways-to-study screen under the hero): same markup as the in-app home shell
   // (js/components/jumbotron/), with this build's counts in its ticker.
   html = html.replace(/(<!-- BEGIN home-jumbo -->)[\s\S]*?(<!-- END home-jumbo -->)/, (m, a, b) => `${a}${jumbotronHtml({ total: grandTotal, tests: n })}\n        ${b}`);
@@ -2545,7 +2550,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2609,6 +2614,8 @@ const perCertCountsLive = perCertCounts;
   buildTeachersPages({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, buildSpaShellHtml, writeClean });
   buildSubnettingPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
   console.log('  ✓ subnetting/ (subnetting, binary and ports drills)');
+  const typing = buildTypingPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
+  console.log(`  ✓ typing/ (${typing.books} books and the key lessons)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');
   buildCollegePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon });
   console.log('  ✓ college/ (College section, coming soon)');
@@ -2627,7 +2634,7 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ embed/ (${embed.pages} noindex embed widget pages, ${embed.total} pool questions) + data/embed/ + js/data/embedStrings.js`);
   // Router bypass list for hand-built and generated static pages (imported by js/app.js).
   fs.writeFileSync(path.join(ROOT, 'js', 'data', 'staticPages.js'),
-    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', 'subnetting', 'college', 'site-map', VS_DIR])};\n`);
+    `// GENERATED by scripts/build-seo.mjs. First URL segments that are real static pages, not SPA routes.\nexport const STATIC_PAGES = ${JSON.stringify(['about', 'privacy', 'cpa', 'practice-tests', 'guides', 'toefl', 'roadmap', 'daily', 'embed', 'teachers', 'subnetting', 'typing', 'college', 'site-map', VS_DIR])};\n`);
 }
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemap(comingSoon));
 console.log(`  ✓ sitemap.xml`);

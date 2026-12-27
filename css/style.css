@@ -6973,7 +6973,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
    scrolled for 6 s (counted from load too) and come back in full on the next scroll. Opacity only, never pointer-events, so they stay clickable and
    focusable; hover, keyboard focus and an open drawer always show them in full. The 0.3 s opacity
    transition is in roadmapTabCss.js/savedTabCss.js/promoTabCss.js (off with reduced motion there). */
-html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, html.side-dim #saved-tab:not(.svt-open, :hover, :focus-within) .svt-slide, html.side-dim #promo-tab:not(.promo-open, :hover, :focus-within) .promo-slide { opacity: 0.15; }
+html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, html.side-dim #saved-tab:not(.svt-open, :hover, :focus-within) .svt-slide, html.side-dim #promo-tab:not(.promo-open, :hover, :focus-within) .promo-slide, html.side-dim #typing-tab:not(.typt-open, :hover, :focus-within) .typt-slide { opacity: 0.15; }
 @media (prefers-reduced-motion: reduce) { .jb-ticker { overflow-x: auto; scrollbar-width: none; } .jb-tick-list[aria-hidden] { display: none; } }
 
 /* ── College (coming soon): nav "Soon" tag and the /college/ page (scripts/build-college.mjs) ── */

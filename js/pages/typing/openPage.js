@@ -15,6 +15,7 @@ export async function openPage(ctx) {
     const text = await loadBookPage(book.slug, st.p);
     ctx.run = newRun('page', text, { title: t('typ.runPage', { title: book.title, page: fmtNum(st.p + 1), pages: fmtNum(book.pages) }), lang: book.lang || '' });
     ctx.view = 'run';
+    ctx.jump = true;
     renderTyp(ctx);
   } catch (_) {
     ctx.err = true;

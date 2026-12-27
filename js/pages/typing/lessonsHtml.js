@@ -1,25 +1,30 @@
-// The key lessons list for the keyboard in use (with the keyboard choice above it): one button per lesson with its number, name and best passing result
-// ("Not done yet" until passed; a passed lesson also carries a check mark).
+// The key lessons for the keyboard in use: the keyboard choice, how many are done with a bar
+// and the lesson that comes next, then the four groups (TYPING.GROUPS). `openGroup` is the
+// group open on phones (the one holding the next lesson unless the visitor opened another).
+// Drawn by the build (QWERTY, empty store) and again by the browser.
 import { t } from '../../i18n/t.js';
-import { fmtPct } from '../../i18n/fmtPct.js';
-import { lessonsFor } from './lessonsFor.js';
-import { kbOf } from './kbOf.js';
-import { kbPickHtml } from './kbPickHtml.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
+import { TYPING } from '../../data/typing.js';
 import { typEsc } from './typEsc.js';
+import { kbOf } from './kbOf.js';
+import { lessonsFor } from './lessonsFor.js';
 import { lessonName } from './lessonName.js';
-import { TYP_CHECK } from './typIcons.js';
+import { kbPickHtml } from './kbPickHtml.js';
+import { lessonGroupHtml } from './lessonGroupHtml.js';
 
 export function lessonsHtml(ctx) {
-  return `<p class="typ-lead">${t('typ.lessonsLead')}</p>
-    ${kbPickHtml(ctx)}
-    <ol class="typ-lessons">${lessonsFor(kbOf(ctx)).map((lesson, i) => {
-    const best = ctx.store.lessons[lesson.id];
-    return `
-      <li><button type="button" class="typ-lesson${best ? ' typ-lesson-done' : ''}" data-lesson="${i}">
-        <span class="typ-lesson-n">${t('typ.lessonN', { n: i + 1 })}</span>
-        <span class="typ-lesson-name" translate="no">${typEsc(lessonName(lesson))}</span>
-        <span class="typ-lesson-best">${best ? `${TYP_CHECK}${t('typ.lessonBest', { wpm: best[0], acc: fmtPct(best[1]) })}` : t('typ.lessonNew')}</span>
-      </button></li>`;
-  }).join('')}
-    </ol>`;
+  const lessons = lessonsFor(kbOf(ctx));
+  const store = ctx.store;
+  const done = lessons.filter(l => store.lessons[l.id]).length;
+  const next = lessons.findIndex(l => !store.lessons[l.id]);
+  const nextGroup = TYPING.GROUPS.find(g => next >= g.from && next < g.to);
+  const open = ctx.group === undefined ? (nextGroup || TYPING.GROUPS[0]).id : ctx.group;
+  return `${kbPickHtml(ctx)}
+    <div class="typ-lp">
+      <strong>${t('typ.lessonsDone', { done: fmtNum(done), n: fmtNum(lessons.length) })}</strong>
+      <span class="typ-lp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${lessons.length}" aria-valuenow="${done}" aria-label="${t('typ.lessonsTitle')}"><span style="width:${(done / lessons.length * 100).toFixed(1)}%"></span></span>
+      <span class="typ-lp-next" translate="no">${next < 0 ? t('typ.lessonsAllDone') : typEsc(t('typ.lessonsNext', { n: next + 1, name: lessonName(lessons[next]) }))}</span>
+    </div>
+    <div class="typ-lgs">${TYPING.GROUPS.map(g => lessonGroupHtml(g, lessons, store, next, g.id === open)).join('')}
+    </div>`;
 }

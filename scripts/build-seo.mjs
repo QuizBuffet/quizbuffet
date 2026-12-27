@@ -2072,7 +2072,7 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
-function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '', htmlLang = 'en', skipText = 'Skip to main content', navAria = 'Main navigation', headExtra = '' }) {
+function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '', htmlLang = 'en', skipText = 'Skip to main content', navAria = 'Main navigation', headExtra = '', heroHtml = '' }) {
   return `<!DOCTYPE html>
 <html lang="${htmlLang}" data-coming-soon="1">
 <head>
@@ -2130,10 +2130,10 @@ ${JSON.stringify(jsonLd, null, 2)}
   <main id="main-content">
     <section id="seo-static" class="container container-cs${containerClass ? ` ${containerClass}` : ''}">
     ${breadcrumbHtml}
-    <section class="cs-hero">
+    ${heroHtml || `<section class="cs-hero">
       <h1 class="cs-hero-title">${htmlEscape(h1)}</h1>
       ${tagline ? `<p class="cs-hero-tagline">${htmlEscape(tagline)}</p>` : ''}
-    </section>
+    </section>`}
     ${bodyHtml}
     </section>
   </main>

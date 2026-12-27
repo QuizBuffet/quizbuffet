@@ -11,8 +11,8 @@ export function openLesson(ctx, i) {
   const kb = kbOf(ctx);
   const lesson = lessonsFor(kb)[i];
   if (!lesson) return;
-  ctx.tab = 'lessons';
   ctx.run = newRun('lesson', makeLesson(i, kb), { lesson: i, title: t('typ.runLesson', { n: i + 1, name: lessonName(lesson) }) });
   ctx.view = 'run';
+  ctx.jump = true;
   renderTyp(ctx);
 }

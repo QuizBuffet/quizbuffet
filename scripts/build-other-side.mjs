@@ -1,8 +1,9 @@
 // The Other Side hub, called from build-seo.mjs with its helpers (see "The Other Side" in CLAUDE.md).
-// Writes skills/index.html, an indexable static page (owner design v2 2026-12-28, navy and gold,
-// with the owner's paintings): a navy hero (kicker, title, Play and See all buttons, counts, the
-// desk painting), "Ready to play" (the newest live games), a one-minute mental math warm-up, "All
-// N skills" (one grid, a subject filter), the passport of stamps, questions and the way back.
+// Writes skills/index.html, an indexable static page (owner design v3 2026-12-28, a dark navy page
+// with gold frames and the owner's paintings): a hero over the desk painting (kicker, title, Play
+// and See all buttons, counts), "Ready to play" (the newest live games), a one-minute mental math
+// warm-up, "All N skills" (a subject filter, then one "room" per subject), the passport of
+// stamps, questions and the way back.
 // Live games link to their page; the others say "Coming soon" and are not linked. Games and
 // groups are data in js/data/otherSide.js; every visible string is an i18n key (os.*); each game
 // needs its painting icons/skills/<id>-400.webp and -800.webp (the build throws without one).
@@ -23,30 +24,35 @@ const FONTS = `
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@700&display=swap">`;
 
-const READY = 2; // live games in the "Ready to play" spotlight (os.readySub's plural assumes 2)
+const READY = 2; // live games in the "Ready to play" spotlight
 const IMG = '/icons/skills';
 const arrow = '<span aria-hidden="true">&#8594;</span>';
+// How far each painting is zoomed inside its frame (the objects sit small in the middle of a dark
+// canvas; owner build notes: about 1.5, about 1.1 when the object already fills it).
+const ZOOM = { clouds: 1.12, maps: 1.25, anatomy: 1.3, 'sign-language': 1.3, typing: 1.35, piano: 1.35, detective: 1.35, languages: 1.4, knots: 1.45 };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
-// A game's painting (decorative: the name is in the text beside it), lazy and sized so nothing
-// moves when it arrives; sizes is the width it is drawn at.
+// A game's painting in its gold frame (decorative: the name is in the text under it), lazy and
+// sized so nothing moves when it arrives; sizes is the width it is drawn at.
 function picHtml(id, sizes) {
-  return `<span class="os-pic"><img src="${IMG}/${id}-800.webp" srcset="${IMG}/${id}-400.webp 400w, ${IMG}/${id}-800.webp 800w" sizes="${sizes}" width="800" height="533" alt="" loading="lazy" decoding="async"></span>`;
+  return `<span class="os-frame"><span class="os-pic" style="--z:${ZOOM[id] || 1.5}"><img src="${IMG}/${id}-800.webp" srcset="${IMG}/${id}-400.webp 400w, ${IMG}/${id}-800.webp 800w" sizes="${sizes}" width="800" height="533" alt="" loading="lazy" decoding="async"></span></span>`;
 }
 
-// One card of the "All skills" grid. Live: the whole card is a link with Play now. Coming soon:
-// no link, a dashed chip.
+// One card of a room. Live: the whole card is a link with Play now. Coming soon: no link, a
+// dashed chip.
 function cardHtml(g, esc) {
-  const txt = `<span class="os-kick">${esc(t(`os.group.${g.group}`))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p>`;
-  const pic = picHtml(g.id, '(max-width: 699px) 34vw, 300px');
+  const txt = `<h4 class="os-name">${esc(t(`os.game.${g.id}`))}</h4><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p>`;
+  const pic = picHtml(g.id, '(max-width: 899px) 46vw, 380px');
   return g.href
     ? `
-          <li class="os-g-${g.group}" data-group="${g.group}"><a class="os-card os-live" href="${g.href}">${pic}<div class="os-txt">${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`
+            <li><a class="os-card os-live" href="${g.href}">${pic}<span class="os-txt">${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`
     : `
-          <li class="os-g-${g.group}" data-group="${g.group}"><div class="os-card">${pic}<div class="os-txt">${txt}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
+            <li><div class="os-card">${pic}<div class="os-txt">${txt}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
 }
 
-function headHtml(id, title, esc, count = '') {
-  return `<div class="os-sh"><h2 id="${id}">${esc(title)}</h2>${count ? `<span class="os-count">${esc(count)}</span>` : ''}<span class="os-line" aria-hidden="true"></span></div>`;
+// A centred section head: gold kicker, serif title, the gold rule with a diamond, a sub line.
+function headHtml(kicker, id, title, esc, sub = '') {
+  return `<div class="os-sh"><p class="os-kicker">${esc(kicker)}</p><h2 id="${id}">${esc(title)}</h2><div class="os-rule" aria-hidden="true"><span></span><i></i><span></span></div>${sub ? `<p class="os-count">${esc(sub)}</p>` : ''}</div>`;
 }
 
 export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, certifications }) {
@@ -60,10 +66,15 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
   const live = games.filter(g => g.href);
   const newest = [...live].sort((a, b) => b.added.localeCompare(a.added));
   const ready = newest.slice(0, READY);
-  const ordered = [...newest, ...games.filter(g => !g.href)];
   const faq = [1, 2, 3].map(i => [t(`os.faq${i}q`), t(`os.faq${i}a`)]);
   const groups = OTHER_SIDE.GROUPS;
   const total = games.length;
+  // rooms in subject order, live games first inside each; the passport numbers follow them
+  const rooms = groups.map(gr => {
+    const list = games.filter(g => g.group === gr);
+    return { gr, list: [...list.filter(g => g.href), ...list.filter(g => !g.href)] };
+  });
+  const ordered = rooms.flatMap(r => r.list);
   const stats = [
     [fmtNum(total), t('os.statPlan', { count: total })],
     [fmtNum(live.length), t('os.statLive', { count: live.length })],
@@ -73,6 +84,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
   const first = ready[0];
   const hero = `
     <header class="os-hero">
+      <picture class="os-art"><img src="${IMG}/other-side-800.webp" srcset="${IMG}/other-side-800.webp 800w, ${IMG}/other-side-1200.webp 1200w" sizes="(max-width: 899px) 100vw, 64vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async"></picture>
       <div class="os-hero-main">
         <p class="os-kicker">${esc(t('os.kicker'))}</p>
         <h1 class="os-title">${esc(t('os.h1'))}</h1>
@@ -84,7 +96,6 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
           <li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('')}
         </ul>
       </div>
-      <picture class="os-art"><source media="(min-width: 1100px)" srcset="${IMG}/other-side-800.webp 800w, ${IMG}/other-side-1200.webp 1200w" sizes="520px"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1200" height="800" alt=""></picture>
     </header>`;
   const warm = { qs: warmSet(1), i: 0, right: 0, pick: null };
   const stamps = ordered.map((g, i) => {
@@ -92,12 +103,24 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
     const off = t('os.passEmpty', { game: name });
     return `<li class="os-g-${g.group}" data-game="${g.id}" data-on="${esc(t('os.passStamped', { game: name }))}" data-off="${esc(off)}"><span aria-hidden="true">${i + 1}</span><span class="os-sr">${esc(off)}</span></li>`;
   }).join('');
+  const roomsHtml = rooms.map((r, i) => {
+    const n = r.list.length; const nLive = r.list.filter(g => g.href).length;
+    const kick = nLive
+      ? t('os.roomLive', { count: n, num: ROMAN[i], n: fmtNum(n), live: fmtNum(nLive) })
+      : t('os.roomSoon', { count: n, num: ROMAN[i], n: fmtNum(n) });
+    return `
+        <section class="os-room" data-group="${r.gr}" style="--s:${Math.min(n, 3)}" aria-labelledby="os-room-${r.gr}">
+          <div class="os-room-h"><p class="os-kicker">${esc(kick)}</p><h3 id="os-room-${r.gr}">${esc(t(`os.group.${r.gr}`))}</h3></div>
+          <ul class="os-room-list">${r.list.map(g => cardHtml(g, esc)).join('')}
+          </ul>
+        </section>`;
+  }).join('');
   const body = `
     <div class="os-body">
       <section class="os-ready" aria-labelledby="os-ready-h">
-        ${headHtml('os-ready-h', t('os.ready'), esc, t('os.readySub', { count: ready.length }))}
+        ${headHtml(t('os.readyKicker'), 'os-ready-h', t('os.ready'), esc)}
         <ul class="os-spots">${ready.map(g => `
-          <li class="os-g-${g.group}"><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 699px) 92vw, 260px')}<div class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`).join('')}
+          <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
         </ul>
       </section>
       <section class="os-warm" id="os-warm" aria-labelledby="os-warm-h">
@@ -111,11 +134,11 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
         <p class="os-sr os-warm-live" role="status"></p>
       </section>
       <section class="os-all" id="all-skills" aria-labelledby="os-all-h">
-        ${headHtml('os-all-h', t('os.allTitle', { count: total, n: fmtNum(total) }), esc, t('os.countLive', { count: total, n: fmtNum(total), live: fmtNum(live.length) }))}
+        ${headHtml(t('os.allKicker'), 'os-all-h', t('os.allTitle', { count: total, n: fmtNum(total) }), esc, t('os.countLive', { count: total, n: fmtNum(total), live: fmtNum(live.length) }))}
         <div class="os-filter" role="group" aria-label="${esc(t('os.filterAria'))}"><button type="button" data-group="all" aria-pressed="true" disabled>${esc(t('os.filterAll'))}</button>${groups.map(gr => `<button type="button" data-group="${gr}" aria-pressed="false" disabled>${esc(t(`os.group.${gr}`))}</button>`).join('')}</div>
         <p class="os-sr os-filter-live" role="status"></p>
-        <ul class="os-all-list">${ordered.map(g => cardHtml(g, esc)).join('')}
-        </ul>
+        <div class="os-rooms">${roomsHtml}
+        </div>
         <p class="os-note"><b>${esc(t('os.note'))}</b> ${esc(t('os.note2'))}</p>
       </section>
       <section class="os-pass" id="os-pass" aria-labelledby="os-pass-h">
@@ -128,7 +151,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
         <ul class="os-stamps">${stamps}</ul>
       </section>
       <section class="os-faq" aria-labelledby="os-faq-h">
-        ${headHtml('os-faq-h', t('os.faqTitle'), esc)}
+        ${headHtml(t('os.faqKicker'), 'os-faq-h', t('os.faqTitle'), esc)}
         <ul class="os-faq-list">${faq.map(([q, a]) => `
           <li><h3>${esc(q)}</h3><p>${esc(a)}</p></li>`).join('')}
         </ul>

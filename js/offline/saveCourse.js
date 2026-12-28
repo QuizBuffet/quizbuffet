@@ -6,7 +6,6 @@
 import { fetchOfflineMeta } from './fetchOfflineMeta.js';
 import { readSavedMeta } from './readSavedMeta.js';
 import { syncCache } from './syncCache.js';
-import { cacheFonts } from './cacheFonts.js';
 import { offlineCacheName } from './offlineCacheName.js';
 
 export async function saveCourse(slug, onProgress = () => {}) {
@@ -18,7 +17,6 @@ export async function saveCourse(slug, onProgress = () => {}) {
   navigator.storage?.persist?.().catch(() => {});
   try {
     if (coreTodo) await syncCache('core', core, d => onProgress(d / total));
-    await cacheFonts();
     await syncCache(slug, course, d => onProgress((coreTodo + d) / total));
   } catch (err) {
     if (!wasSaved) await caches.delete(offlineCacheName(slug));

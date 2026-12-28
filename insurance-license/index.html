@@ -82,19 +82,17 @@
   <script>
     // Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): ?owner-gradi-7429 stores qb_owner=1 in this browser, ?owner-gradi-7429=off removes it.
     // gtag.js (and AdSense) are added only when the flag is absent and the host is quizbuffet.com or www; localStorage ga-local=1 lets a local test load GA4 (never AdSense).
-    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);})();
+    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}function go(){add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);}function idle(){(window.requestIdleCallback||function(f){setTimeout(f,200);})(go,{timeout:3000});}if(document.readyState==='complete')idle();else addEventListener('load',idle);})();
   </script>
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
   <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-400i-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-600-latin.woff2">
   <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
        (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
        home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
@@ -106,10 +104,9 @@
        that section-title appears on these page types; if you can find a real occurrence,
        re-revert with the file/line, but re-verify against the actual generated HTML this
        specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=aacb9528" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=aacb9528"></noscript>
+  <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=49863bbc" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=49863bbc"></noscript>
   <style>
     #app{min-height:100vh}
     #nav{min-height:88px}

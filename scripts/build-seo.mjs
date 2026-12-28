@@ -85,9 +85,15 @@ const TODAY = new Date().toISOString().slice(0, 10);
 // under it rewrapped (CLS 0.02 to 0.07, measured 2026-12-21). Declared here, the faces exist from
 // the first layout and font-display optional either uses a file at once or never for that page
 // view. Copied from the css2 URL the other pages load (Chrome user agent, 2026-12-21); when Google
-// rotates the files, refresh this and the woff2 preloads together. cacheFonts.js reads these
-// url()s for offline saving.
-const FONT_FACES = "<style>@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:optional;src:url(https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXt_A-X-uE0qEE5Do.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDZbtPK-F2qC0usEw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>";
+// rotates the files, refresh this and the woff2 preloads together.
+// Since 2026-12-28 (owner "make it light" notes) the files are self-hosted in /fonts/ (latin only,
+// SIL Open Font License, see fonts/LICENSE.md): no connection to Google before the text can show.
+// Every generated page uses this one string; the offline core lists /fonts/*.woff2.
+const FONT_FACES = "<style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>";
+// Slow connections (owner "make it light" notes 2026-12-28): with Save-Data on, or a 2g connection,
+// <html class="low-data"> before paint: lazy paintings are not shown (so never fetched) and the home
+// banner does not auto-advance. Browsers without navigator.connection (Safari, Firefox) are unaffected.
+const LOW_DATA_JS = "var nc=navigator.connection;if(nc&&(nc.saveData||/2g/.test(nc.effectiveType)))document.documentElement.classList.add('low-data');";
 const THEME_HEAD_JS = "var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}";
 // Roadmaps (scripts/build-roadmaps.mjs): cert slug -> path slugs, for the link on each cert page.
 const ROADMAP_PATHS_BY_CERT = pathsByCert(loadRoadmaps(ROOT));
@@ -275,9 +281,11 @@ const EEA_UK_REGIONS = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'F
 // Left off embed pages (iframes on other people's sites). Keep the hand pages in step.
 // ownerGateJs is the one inline loader for gtag.js and AdSense (CLAUDE.md "Owner switch (GA4)"); the hand pages carry a copy of its output.
 const OWNER_GATE_LIVE = /^(www\.)?quizbuffet\.com$/;
+// The tags load after the page's load event, when the browser is idle (owner "make it light" notes 2026-12-28): 400 KB of
+// gtag.js + AdSense no longer compete with the page on slow phones. gtag() calls before that queue in dataLayer.
 function ownerGateJs({ ads = true } = {}) {
   const adsJs = ads ? "if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);" : '';
-  return "(function(){var o=false,h=" + OWNER_GATE_LIVE + ".test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');" + adsJs + "})();";
+  return "(function(){var o=false,h=" + OWNER_GATE_LIVE + ".test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}function go(){add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');" + adsJs + "}function idle(){(window.requestIdleCallback||function(f){setTimeout(f,200);})(go,{timeout:3000});}if(document.readyState==='complete')idle();else addEventListener('load',idle);})();";
 }
 
 function buildConsentGtagBlock({ ads = true } = {}) {
@@ -917,16 +925,14 @@ function buildCertHtml(cert, { acronyms = [], services = [] } = {}) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${LOW_DATA_JS}${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
   <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
-  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-400i-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-600-latin.woff2">
   <!-- IM Fell English SC: the SPA cert shell injects <h2 class="section-title" id="domains-label">Exam Domains</h2>
        at runtime (js/app.js SHELLS.cert), and [data-color="buffet"] .section-title / .domain-weight style it, so
        cert pages keep the family (declared in FONT_FACES; a face is only downloaded when text uses it).
@@ -1301,16 +1307,14 @@ async function buildDomainHtml(cert, domain, questions) {
        content in favor of a blank gap while the SPA's JS boots. The page's init script adds
        the 'js' class itself, right after its first real content write to #app, so the
        handoff from static to interactive happens in one step with nothing hidden early. -->
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${LOW_DATA_JS}${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
   <!-- No Google Fonts stylesheet here: the faces are declared inline (FONT_FACES), see the comment on it. -->
-  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-400i-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-600-latin.woff2">
   <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
        (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
        home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
@@ -1448,14 +1452,11 @@ function buildSpaShellHtml({ cert = null, url, canonical, title, desc, ogImage, 
   <link rel="manifest" href="/manifest.json">
   <meta name="apple-mobile-web-app-title" content="QuizBuffet">
   <meta name="theme-color" content="#333333">
-  <script>try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>try{${LOW_DATA_JS}${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  ${FONT_FACES}
   <link rel="stylesheet" href="/css/style.min.css">
   <style>
     #app{min-height:100vh}
@@ -1731,16 +1732,13 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{${LOW_DATA_JS}${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
 
   ${buildConsentGtagBlock()}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Preload the woff2 files we use above the fold so they're ready before paint and don't cause font-swap CLS. -->
-  <!-- URLs come from Google Fonts; they rotate occasionally: update with: curl -A "<chrome UA>" "<the css2 url>" -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-400i-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-600-latin.woff2">
   <!-- IM Fell English SC is styled ONLY by .section-title and .featured-label::after
        (css/style.css, [data-color="buffet"] rules), both classes that exist ONLY on the
        home page. Verified 2026-09-06: a repo-wide search for class="section-title" across
@@ -1752,8 +1750,7 @@ function buildComingSoonHtml(cert, priority, allLiveCerts = []) {
        that section-title appears on these page types; if you can find a real occurrence,
        re-revert with the file/line, but re-verify against the actual generated HTML this
        specific way first, not just the class's existence somewhere in css/style.css. -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  ${FONT_FACES}
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>
@@ -2115,14 +2112,11 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}${SIDE_HEAD_JS}</script>
+  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${LOW_DATA_JS}${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}${SIDE_HEAD_JS}</script>
 
   ${buildConsentGtagBlock()}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
+  ${FONT_FACES}
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>

@@ -1523,17 +1523,9 @@ html { font-variant-numeric: lining-nums; }
    Georgia's figures are old-style and it has no lnum, so 0 to 9 come from a local serif with lining
    figures; once Playfair is there it draws them itself. */
 @font-face { font-family: 'QB Lining'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Noto Serif'), local('Liberation Serif'), local('DejaVu Serif'); unicode-range: U+0030-0039; font-display: swap; }
-/* White theme: a faint dot grid on the page itself (owner 2026-12-21), CSS gradient only, painted
-   by body so it scrolls with the page (no fixed or composited layer, see "Phone rendering glitches").
-   Cards are --c-card (white), so they lift slightly. Darkest pixel: indigo at 9% over --bg. */
-[data-color="white"] body {
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-indigo) 9%, var(--bg)) 0.9px, transparent 1.3px);
-  background-size: 16px 16px;
-}
+/* White theme: plain page. The faint dot grid (owner 2026-12-21) was removed 2026-12-28 (owner
+   "make it light" notes: no dotted background; it was a full-page gradient painted on every scroll). */
 [data-color="white"] #main-content { background: transparent; }
-[data-color="white"][data-theme="dark"] body {
-  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 7%, var(--bg)) 0.9px, transparent 1.3px);
-}
 /* The fixed body::before/::after backdrops (bg-dots.css, inlined in every page head, and the theme
    layers above) sit at z-index -1 under body's own opaque background, so they never showed, but
    being fixed and animated they made the browser composite the whole page (15,000px tall on a
@@ -2179,12 +2171,8 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 .cert-list-heading .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
 /* Status indicators — always green / amber regardless of theme. These signal
    "live/active" and "coming soon" universally, so the color is semantic. */
-.cert-list-heading .dot-live { background: #2e9b4a; box-shadow: 0 0 0 3px rgba(46, 155, 74, 0.18); animation: dot-live-pulse 2.4s ease-out infinite; }
+.cert-list-heading .dot-live { background: #2e9b4a; box-shadow: 0 0 0 3px rgba(46, 155, 74, 0.18); }
 .cert-list-heading .dot-soon { background: #c9920c; box-shadow: 0 0 0 3px rgba(201, 146, 12, 0.18); }
-@keyframes dot-live-pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(46, 155, 74, 0.18), 0 0 0 0   rgba(46, 155, 74, 0.55); }
-  60%      { box-shadow: 0 0 0 3px rgba(46, 155, 74, 0.18), 0 0 0 8px rgba(46, 155, 74, 0.00); }
-}
 @media (prefers-reduced-motion: reduce) {
   .cert-list-heading .dot-live { animation: none; }
 }
@@ -2320,7 +2308,6 @@ a.seo-domain-pill:hover { text-decoration: underline; }
   background: linear-gradient(135deg, var(--accent-soft), rgba(60, 200, 100, 0.04) 60%, var(--accent-soft-2));
   overflow: hidden;
   isolation: isolate;
-  animation: total-badge-glow 3.6s ease-in-out infinite;
 }
 .total-badge-content {
   position: relative; z-index: 2;
@@ -2369,16 +2356,7 @@ a.seo-domain-pill:hover { text-decoration: underline; }
     rgba(255,255,255,0.28) 50%,
     transparent 65%, transparent 100%);
   background-size: 220% 220%;
-  animation: total-badge-shine 4.2s ease-in-out infinite;
-}
-@keyframes total-badge-glow {
-  0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft), 0 4px 18px var(--accent-soft); }
-  50%      { box-shadow: 0 0 0 6px var(--accent-soft-2), 0 6px 24px var(--accent-soft); }
-}
-@keyframes total-badge-shine {
-  0%   { background-position: 220% 0; }
-  60%  { background-position: -120% 0; }
-  100% { background-position: -120% 0; }
+  display: none; /* still since 2026-12-28 (owner: only the top banner moves by itself) */
 }
 @media (prefers-reduced-motion: reduce) {
   .total-badge { animation: none; }
@@ -2584,17 +2562,14 @@ a.seo-domain-pill:hover { text-decoration: underline; }
 
 .cs-marquee { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0; margin: 0 0 18px; background: linear-gradient(90deg, rgba(201,146,12,0.06), rgba(201,146,12,0.02)); border-top: 1px solid var(--border-sub); border-bottom: 1px solid var(--border-sub); overflow: hidden; }
 .cs-marquee-label { flex-shrink: 0; padding-left: 14px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #8a5f08; white-space: nowrap; }
-.cs-marquee-track { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); }
-.cs-marquee-row { display: inline-flex; gap: 10px; padding-left: 10px; animation: cs-scroll 60s linear infinite; }
-.cs-marquee:hover .cs-marquee-row { animation-play-state: paused; }
+.cs-marquee-track { flex: 1; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); mask-image: linear-gradient(90deg, transparent, #000 60px, #000 calc(100% - 60px), transparent); }
+.cs-marquee-row { display: inline-flex; gap: 10px; padding: 0 10px; }
 .cs-marquee-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border-sub); border-radius: 999px; font-size: 13px; color: var(--text); text-decoration: none !important; background: var(--surface, var(--bg)); white-space: nowrap; transition: border-color 0.15s, background 0.15s; }
 .cs-marquee-item:hover { border-color: #c9920c; background: rgba(201, 146, 12, 0.08); }
 .cs-marquee-rank { font-size: 10px; font-weight: 700; color: #6b4906; background: rgba(201, 146, 12, 0.22); padding: 1px 6px; border-radius: 6px; }
 .cs-marquee-name { font-weight: 600; }
 .cs-marquee-code { color: var(--text-muted); font-size: 12px; }
-@keyframes cs-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .cs-marquee-row { animation: none; overflow-x: auto; }
   .featured-slide { animation: none; }
 }
 
@@ -5754,6 +5729,8 @@ html, body {
 /* Home: hold room for blocks JS fills after load, so the hero and lists do not jump on first paint.
    Each value sits at or under the block's real height, so the settled layout is unchanged. */
 #cs-marquee { min-height: 56px; }
+/* index.html caps the nav and this strip in its inline style until this file loads; lift the caps. */
+#nav, #cs-marquee { max-height: none; overflow: visible; }
 #cs-marquee.is-empty { min-height: 0; }
 .container-home #featured { min-height: 300px; }
 
@@ -6787,7 +6764,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
 [data-color="neon"] #home-jumbo .jb-alt:is(:hover, :focus-visible) { color: var(--jb-text) !important; text-shadow: none; }
 [data-color="neon"] #home-jumbo .jb-pick:is(:hover, :focus-visible) { color: var(--jb-cyan) !important; text-shadow: none; }
 .jb-arrow { font-size: 18px; }
-.jb-ticker { flex: none; height: 40px; display: flex; align-items: center; overflow: hidden; border-top: 1px solid var(--jb-line); background: #000; }
+.jb-ticker { flex: none; height: 40px; display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--jb-line); background: #000; }
 .jb-tick-run { display: flex; width: max-content; }
 .jb-tick-list { display: flex; margin: 0; padding: 0; list-style: none; }
 .jb-tick-list li { position: relative; margin: 0; padding: 0 22px; color: var(--jb-amber); font: 700 13px/40px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 10px rgba(255, 197, 77, 0.5); }
@@ -6910,7 +6887,6 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jb.is-live .jb-slide:not([hidden]) .jb-line { animation-delay: 0.1s; }
   .jb.is-live .jb-slide:not([hidden]) .jb-go { animation-delay: 0.15s; }
   .jb.is-live .jb-slide:not([hidden]) .jb-demo { animation-name: jb-in-demo; animation-delay: 0.08s; }
-  .jb-tick-run { animation: jb-tick 38s linear infinite; }
   .jbp-a.ok { animation: jb-pick 4s ease-in-out infinite; }
   .jbp-a.ok b { animation: jb-pick-b 4s ease-in-out infinite; }
   .jbp-bar i { animation: jb-grow 4s ease-in-out infinite; }
@@ -6936,13 +6912,12 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
   .jbt-kid { animation: jb-join 5s ease-out infinite; animation-delay: calc(var(--i) * 0.35s); }
   .jbt-link { animation: jb-glow-link 2.5s ease-in-out infinite alternate; }
   .jb.is-stopped .jb-timer { animation: none; }
-  .jb:is(.is-paused, .is-away) .jb-demo *, .jb:is(.is-paused, .is-away) .jb-demo *::before, .jb:is(.is-paused, .is-away) .jb-demo *::after, .jb:is(.is-paused, .is-away) *:is(.jb-tick-run, .jb-led, .jb-timer) { animation-play-state: paused !important; }
+  .jb:is(.is-paused, .is-away) .jb-demo *, .jb:is(.is-paused, .is-away) .jb-demo *::before, .jb:is(.is-paused, .is-away) .jb-demo *::after, .jb:is(.is-paused, .is-away) *:is(.jb-led, .jb-timer) { animation-play-state: paused !important; }
 }
 @keyframes jb-blink { 50% { opacity: 0.25; } }
 @keyframes jb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes jb-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes jb-in-demo { from { opacity: 0; transform: scale(0.96); } }
-@keyframes jb-tick { to { transform: translateX(-50%); } }
 @keyframes jb-pick { 0%, 30% { border-color: #333d50; background: transparent; } 40%, 90% { border-color: var(--jb-green); background: rgba(94, 234, 143, 0.14); } 100% { border-color: #333d50; background: transparent; } }
 @keyframes jb-pick-b { 0%, 30%, 100% { color: var(--jb-mid); } 40%, 90% { color: var(--jb-green); } }
 @keyframes jb-grow { 0%, 35% { width: 30%; } 55%, 90% { width: 70%; } 100% { width: 30%; } }
@@ -6974,7 +6949,7 @@ body[data-mode="daily"], #daily-app { --dl-link: color-mix(in srgb, var(--link) 
    focusable; hover, keyboard focus and an open drawer always show them in full. The 0.3 s opacity
    transition is in roadmapTabCss.js/savedTabCss.js/promoTabCss.js (off with reduced motion there). */
 html.side-dim #roadmap-tab:not(.rmt-open, :hover, :focus-within) .rmt-slide, html.side-dim #saved-tab:not(.svt-open, :hover, :focus-within) .svt-slide, html.side-dim #promo-tab:not(.promo-open, :hover, :focus-within) .promo-slide, html.side-dim #typing-tab:not(.typt-open, :hover, :focus-within) .typt-slide { opacity: 0.15; }
-@media (prefers-reduced-motion: reduce) { .jb-ticker { overflow-x: auto; scrollbar-width: none; } .jb-tick-list[aria-hidden] { display: none; } }
+.jb-tick-list[aria-hidden] { display: none; } /* still text since 2026-12-28 (owner: only the top banner moves by itself) */
 
 /* ── College (coming soon): nav "Soon" tag and the /college/ page (scripts/build-college.mjs) ── */
 .nav-soon { display: inline-block; margin-left: 5px; padding: 0 5px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.6em; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; vertical-align: 0.2em; }
@@ -8319,3 +8294,104 @@ html:not(.js) #seo-static .os-filter { display: none; }
   .container-home .hero-stat-label { font-size: 10.5px; letter-spacing: 0.04em; }
 }
 @media (min-width: 721px) { .container-home .hero-stats { flex-wrap: nowrap; gap: clamp(28px, 4.5vw, 56px); } }
+
+/* ===== Home wide screen (owner build notes "QuizBuffet home wide screen", 2026-12-28) =====
+   Not a redesign: same sections, order, columns, links and labels. From 1200px up every home section
+   shares one centred width (1600px with 64px sides, the nav row too), text is bigger (nothing under
+   16px) and cards are stacked inside (name, code and vendor, pay, then questions and price on one
+   row) without the category tag, which the heading above already says. The default white light theme
+   also gets a plain white page and darker text (#14182B, #3A4063, links #1F2B5C); other themes keep
+   their own colours. Phones and tablets are unchanged. */
+/* Readability fixes found while measuring (all widths, home page): the grey text tokens were under
+   4.5:1 in navy and pink light, terminal and amber dark; the Coming soon label (#c9920c) was 2.76:1 on
+   white; pay and "free here" 3.38:1 in buffet light. Each is mixed toward the text colour. */
+body { --qb-mid-root: var(--text-mid); --qb-muted-root: var(--text-muted); }
+.container.container-home { --text-mid: color-mix(in srgb, var(--qb-mid-root) 70%, var(--text)); --text-muted: color-mix(in srgb, var(--qb-muted-root) 45%, var(--text)); }
+.container-home .home-cert-links a { color: color-mix(in srgb, var(--link) 75%, var(--text)); }
+#cert-list *:is(.cert-card-salary-mid, .cert-card-price-us) { color: color-mix(in srgb, var(--accent-text, var(--link)) 65%, var(--text)); }
+#cert-list .cert-coming-soon .cert-card-footer { color: color-mix(in srgb, #c9920c 35%, var(--text)); }
+#featured *:is(.fc-meta, .fc-facts, .fc-kicker, .fc-side-title, .fc-more) { color: color-mix(in srgb, var(--text-mid) 55%, var(--text)); }
+[data-color="amber"]:not([data-theme="dark"]) #cert-list .cert-card-name { color: color-mix(in srgb, var(--accent-text, var(--text)) 60%, var(--text)); }
+.container-home .cert-category { content-visibility: auto; contain-intrinsic-size: auto calc(var(--n, 4) * 132px + 56px); }
+.container-home .cert-category.hcat-closed { contain-intrinsic-size: auto 56px; }
+/* Room between the Ways to study panel and Featured (owner 2026-12-28: "missing padding"); phones keep 22px. */
+@media (min-width: 720px) { .container-home .jb { margin-bottom: 32px; } }
+@media (min-width: 1200px) {
+  .container.container-home { max-width: 1600px; padding-left: 64px; padding-right: 64px; padding-bottom: 96px; box-sizing: border-box; }
+  body:has(.container-home) #nav *:is(.nav, .nav-stats) { padding-left: max(64px, calc((100% - 1600px) / 2 + 64px)); padding-right: max(64px, calc((100% - 1600px) / 2 + 64px)); }
+  .container-home *:is(.hb, .jb, .home-faq) { max-width: none; }
+  .container-home .hero-inner { max-width: 1200px; }
+  .container-home .hero-headline { font-size: 76px; line-height: 1.08; }
+  .container-home .hero-sub { max-width: 900px; margin-left: auto; margin-right: auto; font-size: 23px; line-height: 1.5; }
+  .container-home .hero-search { max-width: none; justify-content: center; }
+  .container-home .hero-search-input { flex: 0 1 760px; min-height: 64px; font-size: 20px; }
+  .container-home .hero-random { min-height: 64px; font-size: 20px; }
+  .container-home .hero-search-hint { font-size: 16px; }
+  .container-home .hero-stat-num { font-size: 64px; }
+  .container-home .hero-stat-label { font-size: 17px; }
+  .container-home .section-title { font-size: 44px; }
+  .container-home .cert-list-heading { font-size: 32px; }
+  .container-home .cert-categories { gap: 32px; }
+  .container-home .cert-category-heading, .container-home .hcat-toggle { font-size: 17px; letter-spacing: 0.1em; }
+  .container-home .cert-category-heading { border-bottom: 2px solid var(--home-line, currentColor); }
+  .container-home .cert-list-count { font-size: 17px; }
+  .container-home .hcat-tools *:is(a, button) { min-height: 48px; font-size: 18px; }
+  .container.container-home .cert-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "meta meta" "pay pay" "foot price"; column-gap: 12px; row-gap: 6px; align-items: baseline; padding: 18px 20px; }
+  .container.container-home .cert-card .cert-card-col { display: contents; }
+  .container.container-home .cert-card .cert-card-cat { display: none; }
+  .container.container-home .cert-card-name { grid-area: name; font-size: 21px; line-height: 1.25; }
+  .container.container-home .cert-card-meta { grid-area: meta; font-size: 17px; }
+  .container.container-home .cert-card-salary { grid-area: pay; justify-self: start; margin-top: 4px; font-size: 16px; }
+  .container.container-home .cert-card-salary-mid { font-size: 16px; }
+  .container.container-home .cert-card-footer { grid-area: foot; margin-top: 6px; font-size: 17px; text-align: left; }
+  .container.container-home .cert-card-price { grid-area: price; display: flex; gap: 0; margin-top: 6px; font-size: 17px; white-space: nowrap; }
+  .container.container-home .cert-card-price-us { order: 1; font-size: 17px; }
+  .container.container-home .cert-card-price-other { order: 2; font-size: 17px; }
+  .container.container-home .cert-card-price-other::before { content: "\00a0\00b7\00a0"; }
+  .container.container-home .cert-card { background-image: none; }
+  #cert-list .cert-card .cert-card-price { flex-direction: row; align-items: baseline; }
+  #cert-list .cert-card .cert-card-price > span { display: inline; }
+  .container.container-home .cert-card-domains { font-size: 17px; }
+  .container.container-home .cert-card.cert-coming-soon .cert-card-name { font-size: 21px; }
+  .container.container-home .cert-card.cert-coming-soon .cert-card-meta { font-size: 17px; }
+  .container.container-home .cert-card.cert-coming-soon .cert-card-footer { font-size: 16px; }
+  #cert-list .cert-card .cert-card-priority { font-size: 16px; }
+  .container-home *:is(.hcat-arrange, .hcat-fold) { min-height: 48px; font-size: 18px; }
+  .container-home .total-badge-sub { font-size: 18px; }
+  .container-home *:is(.hb-kicker, .hb-note) { font-size: 16px; }
+  #home-os .osp-kicker { font-size: 16px; }
+  #home-os .osp-line { font-size: 19px; }
+  #home-os .osp-has { font-size: 18px; }
+  #home-os .osp-cta { min-height: 48px; font-size: 18px; }
+  #home-os .osp-title { font-size: 32px; }
+  #home-jumbo .jb-tick-list li { font-size: 16px; }
+  #cert-list .cert-card-footer strong { font-size: 17px; }
+  #home-jumbo .jb-h { font-size: 16px; }
+  #home-jumbo *:is(.jb-tab, .jb-pause-txt) { font-size: 18px; }
+  .container-home *:is(.fc-kicker, .fc-side-title, .fc-more) { font-size: 16px; }
+  .container-home *:is(.fc-meta, .fc-facts, .fc-row-name, .fc-row-pct) { font-size: 18px; }
+  .container-home .fc-cta { min-height: 48px; font-size: 19px; }
+  .container-home .home-cert-links li { padding: 0; border-bottom: 1px solid var(--border-sub); font-size: 20px; }
+  .container-home .home-cert-links a { display: flex; align-items: center; min-height: 48px; }
+  .container-home .home-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); grid-auto-flow: column; gap: 12px 32px; align-items: start; }
+  .container-home .home-faq > .section-title { grid-column: 1 / -1; grid-row: 1; }
+  .container-home .home-faq-item { margin: 0; }
+  .container-home .home-faq-item summary { min-height: 68px; box-sizing: border-box; display: flex; align-items: center; font-size: 20px; font-weight: 700; }
+  .container-home .home-faq-item p { font-size: 19px; line-height: 1.5; }
+  .container-home .cs-marquee-label { font-size: 16px; }
+  .container-home .cs-marquee-item { font-size: 16px; }
+  .container-home *:is(.cs-marquee-rank, .cs-marquee-code) { font-size: 16px; }
+  body:has(.container-home) .qs-form { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 6px 22px rgba(10, 17, 48, 0.2); }
+  [data-color="white"]:not([data-theme="dark"]) body:has(.container-home) {
+    --bg: #ffffff; --c-card: #ffffff; --surface: #ffffff; --text: #14182B; --text-mid: #3A4063; --text-muted: #3A4063; --link: #1F2B5C; --home-line: #1F2B5C;
+    background: #ffffff; background-image: none;
+  }
+  [data-color="white"]:not([data-theme="dark"]) .container-home *:is(.cert-card-name, .cert-card-salary-mid, .cert-card-price-us, .hcat-toggle, .cert-category-heading) { color: #1F2B5C; }
+  [data-color="white"]:not([data-theme="dark"]) .container-home .cert-card-salary { background: #EEF2FF; }
+}
+
+/* Light pages (owner "make it light" notes 2026-12-28). A navy box behind every painting, so a slow
+   picture shows a calm block instead of a gap. On a Save-Data or 2g connection (html.low-data, set
+   by the head script) the lazy paintings are not shown, so the browser never fetches them. */
+#seo-static .os-pic, #home-os .osp-art { background-color: #0A1130; }
+html.low-data #seo-static .os-pic img, html.low-data #home-os .osp-art img, html.low-data .hb-rs img { display: none; }

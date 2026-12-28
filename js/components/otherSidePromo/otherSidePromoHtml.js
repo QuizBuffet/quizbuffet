@@ -21,7 +21,7 @@ export function otherSidePromoHtml() {
   const more = soon.length - named.length;
   return `<section class="osp" id="home-os" aria-labelledby="osp-h">
           <a class="osp-link" href="${OTHER_SIDE.HUB}" data-side-to="other">
-            <span class="osp-art"><img src="/icons/skills/other-side-800.webp" srcset="/icons/skills/other-side-800.webp 800w, /icons/skills/other-side-1200.webp 1200w" sizes="(max-width: 719px) 100vw, 560px" width="800" height="533" alt="" loading="lazy" decoding="async"></span>
+            <span class="osp-art"><img src="/icons/skills/other-side-sq240.webp" srcset="/icons/skills/other-side-sq120.webp 120w, /icons/skills/other-side-sq240.webp 240w" sizes="(max-width: 719px) 72px, 112px" width="240" height="240" alt="" loading="lazy" decoding="async"></span>
             <span class="osp-copy">
               <span class="osp-kicker">${esc(t('osPromo.kicker'))}</span>
               <h2 class="osp-title" id="osp-h">${esc(t('osPromo.title'))}</h2>

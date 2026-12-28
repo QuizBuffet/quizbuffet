@@ -4,7 +4,9 @@
 // (is-away) all hold it with animation-play-state, and its animationend moves to the next slide.
 // Pause holds every motion (rotation, ticker, demos); picking a tab, an arrow key or a swipe only
 // stops the rotation. Either way the button then reads Play, which starts everything again.
-// With prefers-reduced-motion nothing rotates or moves and the Pause button is not shown.
+// With prefers-reduced-motion nothing rotates or moves and the Pause button is not shown. Since
+// 2026-12-28 it opens paused (owner's wide screen build notes: only the top banner moves by
+// itself), so the button first reads Play and nothing moves until it is pressed.
 import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
@@ -67,7 +69,7 @@ export function initJumbotron() {
   let lastW = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== lastW && root.isConnected) { lastW = innerWidth; fit(); } });
   if (still) pause.hidden = true;
-  else setPaused(false);
+  else setPaused(true);
 
   pause.addEventListener('click', () => setPaused(!root.classList.contains('is-stopped')));
   list.addEventListener('click', e => {

@@ -22,7 +22,8 @@ export function initHomeBanner() {
   const track = root.querySelector('.hb-track');
   const dots = root.querySelector('.hb-dots');
   const slides = [...track.children].filter(s => !s.hidden);
-  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  // low-data: Save-Data or a 2g connection (head script), so no auto-advance either.
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('low-data');
   let current = 0;
   let waiting = false;
   let settle = null;

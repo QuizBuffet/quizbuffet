@@ -1,11 +1,11 @@
 // Inner markup of the US Road Signs Practice Test slide of the home banner, in highway guide-sign
 // green with a white inset border. The art (aria-hidden decoration) is two of our own sign drawings
-// from icons/signs/ (STOP and a curve warning); css/style.css places them and sways them a little.
+// from icons/signs/small/ (200px copies of the same owner photos, 8 to 10 KB; STOP and a curve warning); css/style.css places them and sways them a little.
 // questions and signs come from the slide's entry in js/data/homeSlides.js (real bank numbers).
 import { t } from '../../i18n/t.js';
 
 const sign = (id, cls) =>
-  `<img class="${cls}" src="/icons/signs/${id}.svg" alt="" width="100" height="100" loading="lazy" decoding="async">`;
+  `<img class="${cls}" src="/icons/signs/small/${id}.svg" alt="" width="100" height="100" loading="lazy" decoding="async">`;
 
 export function roadSignsSlideHtml(slide = {}) {
   return `

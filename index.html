@@ -37,7 +37,7 @@
   <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}</script>
+  <script>try{var nc=navigator.connection;if(nc&&(nc.saveData||/2g/.test(nc.effectiveType)))document.documentElement.classList.add('low-data');var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}</script>
   <script>(function(){var p=sessionStorage.getItem('gh_spa_path');if(p){sessionStorage.removeItem('gh_spa_path');history.replaceState(null,null,p);}}());</script>
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics denied everywhere until Accept. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -79,21 +79,17 @@
   <script>
     // Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): ?owner-gradi-7429 stores qb_owner=1 in this browser, ?owner-gradi-7429=off removes it.
     // gtag.js (and AdSense) are added only when the flag is absent and the host is quizbuffet.com or www; localStorage ga-local=1 lets a local test load GA4 (never AdSense).
-    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);})();
+    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}function go(){add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);}function idle(){(window.requestIdleCallback||function(f){setTimeout(f,200);})(go,{timeout:3000});}if(document.readyState==='complete')idle();else addEventListener('load',idle);})();
   </script>
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFRD-vYSZviVYUb_rj3ij__anPXDTnCjmHKM4nYO7KN_qiTXtHA-X-uE0qEEw.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v40/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKebunDXbtPK-F2qC0s.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/imfellenglishsc/v16/a8IENpD3CDX-4zrWfr1VY879qFF05pZ7PIIPoUgxzQ.woff2">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=IM+Fell+English+SC&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=aacb9528" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=aacb9528"></noscript>
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-400i-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/playfair-600-latin.woff2">
+  <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=49863bbc" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=49863bbc"></noscript>
   <!-- Every module the home page imports statically (app.js and the home init), so they load together
        and not one import level per round trip. The list is GENERATED by build:seo
        (scripts/lib/modulePreloads.mjs). It sits in a <template> (inert, the preload scanner skips it)
@@ -282,13 +278,20 @@
   <link rel="modulepreload" href="/js/components/homeCats/arrangePanelHtml.js">
   <!-- END home-preloads -->
   </template>
-  <script>(function(){var t=document.getElementById('home-preloads'),c=document.querySelector('link[href^="/css/style.min.css?v=aacb9528"]'),d=0;function go(){if(d||!t)return;d=1;document.head.appendChild(t.content);}if(!c||c.rel==='stylesheet'){go();return;}c.addEventListener('load',go,{once:true});c.addEventListener('error',go,{once:true});setTimeout(go,3000);}());</script>
+  <script>(function(){var t=document.getElementById('home-preloads'),c=document.querySelector('link[href^="/css/style.min.css?v=49863bbc"]'),d=0;function go(){if(d||!t)return;d=1;document.head.appendChild(t.content);}if(!c||c.rel==='stylesheet'){go();return;}c.addEventListener('load',go,{once:true});c.addEventListener('error',go,{once:true});setTimeout(go,3000);}());</script>
   <style>html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}
     /* Reserve space for SPA mounts so injected content doesn't shift everything below (CLS). */
     #app{min-height:100vh}
     #nav{min-height:88px}
     #cs-marquee{min-height:62px}
     #hero{min-height:360px}
+    /* Until style.min.css lands (async): the body's default margin, the visually hidden H1 and the
+       script-drawn nav and Coming soon strip are held to their styled size, so nothing jumps when the
+       stylesheet arrives (home CLS 0.234 before, 2026-12-28). Zero specificity; style.css lifts the caps. */
+    :where(body){margin:0}
+    :where(.seo-h1){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+    :where(#nav){max-height:99px;overflow:hidden}
+    :where(#cs-marquee){max-height:62px;overflow:hidden}
     /* Home banner slot: its box, one slide wide, before style.min.css arrives (no flash, no shift).
        :where() keeps these at zero specificity, so the stylesheet wins whichever loads last. */
     :where(.hb){position:relative;max-width:980px;height:256px;margin:20px auto 0;border-radius:14px;overflow:hidden;background:#101f52}
@@ -1695,7 +1698,7 @@
             <span class="hb-cta tf-cta">Take the TOEFL practice test <span class="hb-arrow" aria-hidden="true">→</span></span>
           </a>
           <a class="hb-slide hb-rs" href="/us-road-signs-practice-test/">
-            <span class="hb-art rs-art" aria-hidden="true"><img class="rs-stop" src="/icons/signs/r1-1.svg" alt="" width="100" height="100" loading="lazy" decoding="async"><img class="rs-warn" src="/icons/signs/w1-2.svg" alt="" width="100" height="100" loading="lazy" decoding="async"></span>
+            <span class="hb-art rs-art" aria-hidden="true"><img class="rs-stop" src="/icons/signs/small/r1-1.svg" alt="" width="100" height="100" loading="lazy" decoding="async"><img class="rs-warn" src="/icons/signs/small/w1-2.svg" alt="" width="100" height="100" loading="lazy" decoding="async"></span>
             <span class="hb-kicker rs-kicker">New: our first test with pictures</span>
             <strong class="hb-title rs-title">US Road Signs Practice Test</strong>
             <span class="hb-sub rs-note">473 questions, each showing one of 360 signs drawn from the federal sign manual.</span>
@@ -1772,7 +1775,7 @@
         </div>
         <!-- BEGIN home-os --><section class="osp" id="home-os" aria-labelledby="osp-h">
           <a class="osp-link" href="/skills/" data-side-to="other">
-            <span class="osp-art"><img src="/icons/skills/other-side-800.webp" srcset="/icons/skills/other-side-800.webp 800w, /icons/skills/other-side-1200.webp 1200w" sizes="(max-width: 719px) 100vw, 560px" width="800" height="533" alt="" loading="lazy" decoding="async"></span>
+            <span class="osp-art"><img src="/icons/skills/other-side-sq240.webp" srcset="/icons/skills/other-side-sq120.webp 120w, /icons/skills/other-side-sq240.webp 240w" sizes="(max-width: 719px) 72px, 112px" width="240" height="240" alt="" loading="lazy" decoding="async"></span>
             <span class="osp-copy">
               <span class="osp-kicker">New · The Other Side</span>
               <h2 class="osp-title" id="osp-h">Take a break from the tests</h2>

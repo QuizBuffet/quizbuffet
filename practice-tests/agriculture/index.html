@@ -32,7 +32,7 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{var nc=navigator.connection;if(nc&&(nc.saveData||/2g/.test(nc.effectiveType)))document.documentElement.classList.add('low-data');var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}</script>
 
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics and ad consent denied in the EEA/UK until Accept, granted by default elsewhere. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -74,19 +74,16 @@
   <script>
     // Owner switch and live-host gate (CLAUDE.md "Owner switch (GA4)"): ?owner-gradi-7429 stores qb_owner=1 in this browser, ?owner-gradi-7429=off removes it.
     // gtag.js (and AdSense) are added only when the flag is absent and the host is quizbuffet.com or www; localStorage ga-local=1 lets a local test load GA4 (never AdSense).
-    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);})();
+    (function(){var o=false,h=/^(www\.)?quizbuffet\.com$/.test(location.hostname),l=h;try{var p=new URLSearchParams(location.search);if(p.has('owner-gradi-7429')){if(p.get('owner-gradi-7429')==='off'){localStorage.removeItem('qb_owner');}else{localStorage.setItem('qb_owner','1');}}o=localStorage.getItem('qb_owner')==='1';if(!h&&localStorage.getItem('ga-local')==='1')l=true;}catch(e){}if(o||!l){window['ga-disable-G-YRKFB3WT9C']=true;return;}function add(u,c){var g=document.createElement('script');g.async=true;if(c)g.crossOrigin='anonymous';g.src=u;document.head.appendChild(g);}function go(){add('https://www.googletagmanager.com/gtag/js?id=G-YRKFB3WT9C');if(h)add('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5405093928791492',1);}function idle(){(window.requestIdleCallback||function(f){setTimeout(f,200);})(go,{timeout:3000});}if(document.readyState==='complete')idle();else addEventListener('load',idle);})();
   </script>
   <script>
     gtag('js', new Date());
     gtag('config', 'G-YRKFB3WT9C', { send_page_view: false });
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
-  <link rel="preload" as="style" href="/css/style.min.css?v=aacb9528" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=aacb9528"></noscript>
+  <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
+  <link rel="preload" as="style" href="/css/style.min.css?v=49863bbc" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=49863bbc"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">

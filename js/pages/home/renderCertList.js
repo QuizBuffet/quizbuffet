@@ -85,7 +85,6 @@ function fillSalaries(rootEl) {
         <span class="cert-card-salary-mid">${mid} median</span>
         <span class="cert-card-salary-collar" title="${collar.label}">${collar.icon}</span>`;
     });
-    scheduleCollarShakes();
   });
 }
 
@@ -99,33 +98,6 @@ function fillPricing(rootEl) {
         <span class="cert-card-price-us">free here</span>`;
     });
   });
-}
-
-// Pick a random visible collar icon every few seconds and shake it briefly.
-// Sparse: only one at a time, with random gaps between 1.8s and 5s.
-let shakeScheduled = false;
-function scheduleCollarShakes() {
-  if (shakeScheduled) return;
-  shakeScheduled = true;
-  const tick = () => {
-    if (document.hidden) {
-      setTimeout(tick, 4000);
-      return;
-    }
-    const icons = document.querySelectorAll('.cert-card-salary-collar, .salary-collar-icon');
-    if (icons.length) {
-      const pick = icons[Math.floor(Math.random() * icons.length)];
-      // Restart the CSS animation without a synchronous layout flush
-      pick.classList.remove('shake');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        pick.classList.add('shake');
-        pick.addEventListener('animationend', () => pick.classList.remove('shake'), { once: true });
-      }));
-    }
-    const delay = icons.length ? (500 + Math.random() * 1300) : 800;
-    setTimeout(tick, delay);
-  };
-  setTimeout(tick, 400);
 }
 
 // Pick column count from viewport so JS packing matches the CSS grid breakpoints.

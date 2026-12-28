@@ -160,9 +160,13 @@ export function buildOffline(root, certs, today) {
   // Country flags shown before some cert names (js/components/flag/flagHTML.js): a few KB.
   const flags = fs.readdirSync(path.join(root, 'icons', 'flags')).filter(f => f.endsWith('.svg')).map(f => `/icons/flags/${f}`);
 
+  // Site fonts, self-hosted since 2026-12-28 (FONT_FACES in build-seo.mjs); the hub's Inter and
+  // Libre Baskerville are not offline pages, so they are left out.
+  const fonts = ['nunito-latin', 'playfair-600-latin', 'playfair-400i-latin', 'imfell-latin'].map(f => `/fonts/${f}.woff2`);
+
   const coreUrls = [
     '/', '/progress/', '/daily/', '/offline.html', '/manifest.json', '/css/style.min.css',
-    ...icons, ...flags, ...dataUrls, ...modules.map(m => '/' + m),
+    ...icons, ...flags, ...fonts, ...dataUrls, ...modules.map(m => '/' + m),
   ];
   const core = describe(root, coreUrls);
   write(outDir, 'core', { slug: 'core', ...core }, today);

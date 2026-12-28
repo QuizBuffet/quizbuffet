@@ -5,7 +5,6 @@ import { listSavedCourses } from './listSavedCourses.js';
 import { readSavedMeta } from './readSavedMeta.js';
 import { fetchOfflineMeta } from './fetchOfflineMeta.js';
 import { syncCache } from './syncCache.js';
-import { cacheFonts } from './cacheFonts.js';
 
 const EVERY_MS = 6 * 3600 * 1000;
 let running = false;
@@ -23,7 +22,6 @@ export async function refreshSavedCourses(force = false) {
       // The shared shell is restored even if it went missing; a course only if still saved.
       if ((mine || slug === 'core') && live.version !== mine?.version) await syncCache(slug, live);
     }
-    await cacheFonts();
     localStorage.setItem('qb_offline_checked', String(Date.now()));
   } catch (_) {
     // Offline again or a file failed: the old copy stays whole; the next check retries.

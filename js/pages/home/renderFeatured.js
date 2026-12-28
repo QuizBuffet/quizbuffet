@@ -1,11 +1,10 @@
 // Featured carousel: a random sample of live certs each visit so every cert gets airtime over time.
 // Slides are all rendered up front and cross-faded by class, so nothing below the card ever shifts.
+// It changes only when a dot or arrow is pressed (owner 2026-12-28: only the top banner moves by itself).
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { featuredSlideHtml } from './featuredSlideHtml.js';
 
 const FEATURED_COUNT = 8;
-const ROTATE_MS = 6000;
-let timer = null;
 
 export function renderFeatured(_legacy, allCerts) {
   const el = document.getElementById('featured');
@@ -32,23 +31,15 @@ export function renderFeatured(_legacy, allCerts) {
     slides.forEach((s, n) => s.classList.toggle('is-on', n === idx));
     dots.forEach((d, n) => d.classList.toggle('is-on', n === idx));
   };
-  const stop = () => { if (timer) clearInterval(timer); timer = null; };
-  const start = () => { stop(); timer = setInterval(() => show(idx + 1), ROTATE_MS); };
 
   el.querySelector('.fc-bar').addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     show(b.dataset.go !== undefined ? +b.dataset.go : idx + +b.dataset.step);
-    start();
   });
-  el.onmouseenter = stop;
-  el.onmouseleave = start;
-  el.addEventListener('focusin', stop);
-  el.addEventListener('focusout', start);
 
   loadCounts().then(c => {
     const per = (c && c.perCert) || {};
     el.querySelectorAll('[data-count]').forEach(s => { s.textContent = (per[s.dataset.count] || 0).toLocaleString(); });
   });
-  start();
 }

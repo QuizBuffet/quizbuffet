@@ -3,8 +3,10 @@ import { reducedMotion } from '../../utils/reducedMotion.js';
 import { onOtherSide } from './onOtherSide.js';
 import { setSide } from './setSide.js';
 import { swallow } from './swallow.js';
+import { swallowIris } from './swallowIris.js';
+import { swallowDrain } from './swallowDrain.js';
+import { transitionStyle } from './transitionStyle.js';
 import { unswallow } from './unswallow.js';
-import { emerge } from './emerge.js';
 
 let started = false;
 
@@ -15,11 +17,10 @@ export function initSideSwitch() {
   if (started) return;
   started = true;
   if (onOtherSide()) setSide('other');
+  transitionStyle();
   addEventListener('pageshow', unswallow);
-  try {
-    if (sessionStorage.getItem('qb_side_flip') && !reducedMotion()) requestAnimationFrame(emerge);
-    sessionStorage.removeItem('qb_side_flip');
-  } catch {}
+  // Arriving is started by the page head (emerge.js); a flag it never consumed is dropped here.
+  try { if (!window.__qbEmerged) sessionStorage.removeItem('qb_side_flip'); } catch {}
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-side-to]');
     if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -30,6 +31,12 @@ export function initSideSwitch() {
     e.preventDefault();
     e.stopPropagation();
     try { sessionStorage.setItem('qb_side_flip', '1'); } catch {}
-    swallow().then(() => location.assign(a.href));
+    const pre = document.createElement('link');
+    pre.rel = 'prefetch';
+    pre.href = a.href;
+    document.head.appendChild(pre);
+    const style = transitionStyle();
+    const leave = style === 'iris' ? swallowIris() : style === 'drain' ? swallowDrain(a) : swallow();
+    leave.then(() => location.assign(a.href));
   }, true);
 }

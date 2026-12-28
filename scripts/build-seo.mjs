@@ -2075,7 +2075,7 @@ ${items}
 // ---------------------------------------------------------------------------
 // Arriving after a side switch (see "The Other Side" in CLAUDE.md): hide the body before the first
 // paint, so js/components/sideSwitch/emerge.js can build the page out of the black hole.
-const SIDE_HEAD_JS = "try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000)}}catch(e){}";
+const SIDE_HEAD_JS = "try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}";
 
 function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '', htmlLang = 'en', skipText = 'Skip to main content', navAria = 'Main navigation', headExtra = '', heroHtml = '' }) {
   return `<!DOCTYPE html>

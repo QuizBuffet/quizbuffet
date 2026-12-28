@@ -37,7 +37,7 @@
   <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
   <meta name="msapplication-config" content="/browserconfig.xml">
   <meta name="theme-color" content="#333333">
-  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000)}}catch(e){}</script>
+  <script>try{var t=localStorage.getItem('qb_theme');if(t==='dark'||!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches){var h=document.documentElement;h.dataset.theme='dark';h.style.colorScheme='dark';h.style.backgroundColor={white:'#14213f',buffet:'#131a2d',navy:'#0c1f48',terminal:'#0f2818',amber:'#0c0918',classic:'#000',pink:'#2a1024',neon:'#03000c'}[localStorage.getItem('qb_color')||'white']||'#181818'}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000);import('/js/components/sideSwitch/emerge.js').then(function(m){m.emerge()})}}catch(e){}</script>
   <script>(function(){var p=sessionStorage.getItem('gh_spa_path');if(p){sessionStorage.removeItem('gh_spa_path');history.replaceState(null,null,p);}}());</script>
   <!-- Google tag (gtag.js) with Consent Mode v2, ad consent region-split (EEA/UK denied until Accept, granted by default elsewhere); analytics denied everywhere until Accept. Do not revert to a bare config: see CLAUDE.md "Analytics consent". -->
   <script>
@@ -192,8 +192,10 @@
   <link rel="modulepreload" href="/js/utils/reducedMotion.js">
   <link rel="modulepreload" href="/js/components/sideSwitch/setSide.js">
   <link rel="modulepreload" href="/js/components/sideSwitch/swallow.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/swallowIris.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/swallowDrain.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/transitionStyle.js">
   <link rel="modulepreload" href="/js/components/sideSwitch/unswallow.js">
-  <link rel="modulepreload" href="/js/components/sideSwitch/emerge.js">
   <link rel="modulepreload" href="/js/i18n/getLocale.js">
   <link rel="modulepreload" href="/js/data/certifications/extraExams.js">
   <link rel="modulepreload" href="/js/utils/search/rankCerts.js">
@@ -209,14 +211,18 @@
   <link rel="modulepreload" href="/js/data/modes.js">
   <link rel="modulepreload" href="/js/state/clearQuizSession.js">
   <link rel="modulepreload" href="/js/utils/modeLaunchUrl.js">
-  <link rel="modulepreload" href="/js/components/sideSwitch/pickPieces.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/stripStyles.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/piecesToward.js">
   <link rel="modulepreload" href="/js/components/sideSwitch/blackHoleEl.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/darkEl.js">
   <link rel="modulepreload" href="/js/components/sideSwitch/spiralFrames.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/irisEl.js">
   <link rel="modulepreload" href="/js/utils/search/certScore.js">
   <link rel="modulepreload" href="/js/utils/isStandalone.js">
   <link rel="modulepreload" href="/js/utils/isIosDevice.js">
   <link rel="modulepreload" href="/js/storage/getInstallOff.js">
   <link rel="modulepreload" href="/js/i18n/intlLocale.js">
+  <link rel="modulepreload" href="/js/components/sideSwitch/pickPieces.js">
   <link rel="modulepreload" href="/js/utils/search/searchTokens.js">
   <link rel="modulepreload" href="/js/utils/search/certSearchIndex.js">
   <link rel="modulepreload" href="/js/utils/search/editDistance.js">

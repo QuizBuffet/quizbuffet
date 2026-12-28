@@ -46,7 +46,7 @@ export async function renderFooter() {
           <a href="/guides/">${t('footer.linkGuides')}</a>
           <a href="/daily/">${t('footer.linkDaily')}</a>
           <a href="/teachers/">${t('footer.linkTeachers')}</a>
-          <a href="/skill/typing/">${t('footer.linkTyping')}</a>
+          <a href="/skills/typing/">${t('footer.linkTyping')}</a>
           <a href="/about/">${t('footer.linkAbout')}</a>
           <a href="/privacy/">${t('footer.linkPrivacy')}</a>
           <a href="/feed.xml">${t('footer.rss')}</a>

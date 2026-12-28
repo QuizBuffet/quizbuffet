@@ -1,6 +1,6 @@
 // Styles for the Typing tab, injected once by renderTypingTab. Same family as the "More from us"
 // tab it sits under on the right edge: a fixed, clipped strip, only .typt-slide moves. Colours
-// are theme tokens only: the label is the teal fill with its own "on" colour, the drawer --bg
+// are theme tokens only: the label is the gold (butter) fill with its own "on" colour, the Other Side accent, the drawer --bg
 // and --text. With both tabs shown (html.typt-on, set by placeRightStack) each label (not its drawer, which
 // stays centred so it is never cut off) is moved up or down by --promo-dy / --typt-dy, and both take pointer events only on the label and the
 // panel, so the empty part of one slide never covers the other tab's label.
@@ -22,12 +22,12 @@ html.typt-on .promo-label{transform:translateY(var(--promo-dy,0px)) rotate(180de
 .typt-label{position:relative;flex:none;display:flex;align-items:center;gap:6px;writing-mode:vertical-rl;
   transform:translateY(var(--typt-dy,0px)) rotate(180deg);margin:0;padding:14px 8px 12px;border-radius:0 12px 12px 0;cursor:pointer;
   font:800 13px/1 Nunito,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;
-  color:var(--c-teal-on,#fff);background:var(--c-teal-fill,#2f6f62);
-  border:1px solid color-mix(in srgb,var(--c-teal-fill,#2f6f62) 80%,black);border-left:0;
+  color:var(--c-butter-on,#14213f);background:var(--c-butter-fill,#f1dc72);
+  border:1px solid color-mix(in srgb,var(--c-butter-fill,#f1dc72) 80%,black);border-left:0;
   box-shadow:4px -6px 16px -6px rgba(0,0,0,.4);transition:filter .15s ease}
 .typt-label::after{content:"";position:absolute;top:0;bottom:0;left:0;right:-13px}
 .typt-label:hover,.typt-label:focus-visible{filter:brightness(.92)}
-.typt-label:focus-visible{outline:2px solid var(--c-teal-on,#fff);outline-offset:-4px}
+.typt-label:focus-visible{outline:2px solid var(--c-butter-on,#14213f);outline-offset:-4px}
 .typt-close:focus-visible,.typt-link:focus-visible{outline:2px solid var(--text,#333);outline-offset:2px}
 .typt-chev{transform:rotate(180deg);transition:transform .3s ease}
 .typt-open .typt-chev{transform:rotate(0deg)}

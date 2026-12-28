@@ -1,5 +1,5 @@
 // The Other Side hub, called from build-seo.mjs with its helpers (see "The Other Side" in CLAUDE.md).
-// Writes skill/index.html, an indexable static page: a "Newest" row of the latest live games,
+// Writes skills/index.html, an indexable static page: a "Newest" row of the latest live games,
 // then one tile group per type (Numbers, Music, Words and codes, World, Body and science, Hands-on
 // skills). Live games link to their page; the others say "Coming soon" and are not linked. Games
 // and groups are data in js/data/otherSide.js; every visible string is an i18n key (os.*).
@@ -24,7 +24,7 @@ function tileHtml(g, esc) {
 }
 
 export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, certifications }) {
-  if (certifications.some(c => c.slug === 'skill')) throw new Error('a cert slug may never be "skill" (it is the Other Side hub)');
+  if (certifications.some(c => c.slug === 'skills')) throw new Error('a cert slug may never be "skills" (it is the Other Side hub)');
   const url = `${SITE}${OTHER_SIDE.HUB}`;
   const games = OTHER_SIDE.GAMES;
   for (const g of games) if (!OTHER_SIDE.GROUPS.includes(g.group)) throw new Error(`otherSide.js: ${g.id} has unknown group ${g.group}`);
@@ -58,8 +58,8 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
     { '@type': 'ItemList', 'name': t('os.newestTitle'), 'itemListElement': live.map((g, i) => ({ '@type': 'ListItem', 'position': i + 1, 'name': t(`os.game.${g.id}`), 'url': `${SITE}${g.href}` })) },
     { '@type': 'FAQPage', 'mainEntity': faq.map(([q, a]) => ({ '@type': 'Question', 'name': q, 'acceptedAnswer': { '@type': 'Answer', 'text': a } })) },
   ] };
-  fs.mkdirSync(path.join(ROOT, 'skill'), { recursive: true });
-  writeClean(path.join(ROOT, 'skill', 'index.html'), buildStaticPageHtml({
+  fs.mkdirSync(path.join(ROOT, 'skills'), { recursive: true });
+  writeClean(path.join(ROOT, 'skills', 'index.html'), buildStaticPageHtml({
     url, title: t('os.pageTitle'), desc: t('os.pageDesc'), jsonLd,
     h1: t('os.h1'), tagline: t('os.tagline'), bodyHtml: body, containerClass: 'container-os',
     breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> ${esc(t('os.breadcrumb'))}</nav>`,

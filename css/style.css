@@ -8088,22 +8088,23 @@ html:not(.js) #seo-static .typ-home { display: none; }
 @keyframes typ-cf-in { from { opacity: 0; translate: 0 -28px; } }
 [data-color="neon"] #seo-static .typ-dn-h { text-shadow: none; animation: none; }
 
-/* The Other Side (hub /skill/ and the side switch; prefix os-, see "The Other Side" in CLAUDE.md).
-   Accent: the teal hue. Tokens only; #seo-static weight. */
+/* The Other Side (hub /skills/ and the side switch; prefix os-, see "The Other Side" in CLAUDE.md).
+   Accent: navy and gold (owner 2026-12-28: official, not green): gold bars, navy tags. Tokens only;
+   #seo-static weight. */
 #seo-static .os-page { color: var(--text); }
 @media (max-width: 759px) { #seo-static .os-page { margin-left: 18px; margin-right: 18px; } }
 #seo-static .os-intro { font-size: 1.08rem; max-width: 46em; }
-#seo-static .os-h { margin: 1.9rem 0 0.75rem; padding-left: 10px; border-left: 4px solid var(--c-teal-fill); color: var(--text); }
+#seo-static .os-h { margin: 1.9rem 0 0.75rem; padding-left: 10px; border-left: 4px solid var(--c-butter-fill); color: var(--text); }
 #seo-static .os-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
 #seo-static .os-tile { display: flex; flex-direction: column; gap: 6px; box-sizing: border-box; min-height: 100%; padding: 14px 16px 16px; background: var(--c-card); border: 1px solid var(--border-mid); border-top: 4px solid color-mix(in srgb, var(--border-mid) 60%, var(--bg)); border-radius: 12px; }
-#seo-static .os-tile.os-live { padding: 0; border-top-color: var(--c-teal-fill); }
+#seo-static .os-tile.os-live { padding: 0; border-top-color: var(--c-butter-fill); }
 #seo-static .os-tile.os-live > a { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 14px 16px 16px; color: var(--text); text-decoration: none; border-radius: 0 0 11px 11px; }
 #seo-static .os-tile.os-live > a:is(:hover, :focus-visible) { background: var(--subtle); color: var(--text); text-decoration: none; text-shadow: none; }
 #seo-static .os-name { margin: 0; font-size: 1.08rem; color: var(--text); }
 #seo-static .os-what { margin: 0; flex: 1; font-size: 0.94rem; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
 #seo-static .os-tag { align-self: flex-start; margin-top: 4px; padding: 2px 10px; border: 1px dashed var(--border-mid); border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
-#seo-static .os-tag-live { border: 1px solid var(--c-teal-fill); background: var(--c-teal-fill); color: var(--c-teal-on); }
+#seo-static .os-tag-live { border: 1px solid var(--c-indigo-fill); background: var(--c-indigo-fill); color: var(--c-indigo-on); }
 #seo-static .os-note { margin-top: 1.6rem; font-size: 0.94rem; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); }
 [data-color="neon"] #seo-static .os-name { text-shadow: none; animation: none; color: var(--text) !important; }
-/* The black hole is styled inline by js/components/sideSwitch/blackHoleEl.js (it must still draw
-   after swallow.js switches the stylesheets off); only the arrival hide lives in the page head. */
+/* The side switch transitions are styled inline by js/components/sideSwitch/*; only the arrival
+   hide lives in the page head. */

@@ -3,16 +3,16 @@
 // A game with href is live and linked; without href it is shown as coming soon, unlinked.
 // added is the day a live game launched (the hub's "Newest" row).
 export const OTHER_SIDE = {
-  HUB: '/skill/',
+  HUB: '/skills/',
   // Pages that belong to the Other Side (the nav switch reads "Back to tests" there).
-  PATHS: ['/skill/'],
+  PATHS: ['/skills/'],
   NEWEST: 3,
   GROUPS: ['numbers', 'music', 'words', 'world', 'science', 'hands'],
   GAMES: [
     { id: 'mental-math', group: 'numbers' },
     { id: 'subnetting', group: 'numbers', href: '/subnetting/', added: '2026-12-22' },
     { id: 'piano', group: 'music' },
-    { id: 'typing', group: 'words', href: '/skill/typing/', added: '2026-12-27' },
+    { id: 'typing', group: 'words', href: '/skills/typing/', added: '2026-12-27' },
     { id: 'shorthand', group: 'words' },
     { id: 'sign-language', group: 'words' },
     { id: 'morse', group: 'words' },

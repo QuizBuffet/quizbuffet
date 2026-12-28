@@ -38,7 +38,7 @@ export function typingLastmod(lastCommitDate) {
 }
 
 export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml }) {
-  const url = `${SITE}/skill/typing/`;
+  const url = `${SITE}/skills/typing/`;
   const books = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'books', 'index.json'), 'utf8'));
   for (const b of books) {
     if (!fs.existsSync(path.join(ROOT, 'data', 'books', b.slug, `${Math.floor((b.pages - 1) / TYPING.CHUNK)}.json`))) throw new Error(`typing: data/books/${b.slug} is missing pages (run scripts/import-books.mjs)`);
@@ -154,21 +154,21 @@ export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticP
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', 'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': `${SITE}/` },
-      { '@type': 'ListItem', 'position': 2, 'name': t('os.breadcrumb'), 'item': `${SITE}/skill/` },
+      { '@type': 'ListItem', 'position': 2, 'name': t('os.breadcrumb'), 'item': `${SITE}/skills/` },
       { '@type': 'ListItem', 'position': 3, 'name': t('typ.breadcrumb'), 'item': url }] },
     { '@type': 'WebPage', 'name': t('typ.pageTitle'), 'description': t('typ.pageDesc'), 'url': url, 'publisher': ORG,
       'datePublished': published, 'dateModified': modified,
       'isPartOf': { '@type': 'WebSite', 'name': 'QuizBuffet', 'url': `${SITE}/` } },
     { '@type': 'FAQPage', 'mainEntity': faq.map(([q, a]) => ({ '@type': 'Question', 'name': q, 'acceptedAnswer': { '@type': 'Answer', 'text': a } })) },
   ] };
-  fs.mkdirSync(path.join(ROOT, 'skill', 'typing'), { recursive: true });
-  writeClean(path.join(ROOT, 'skill', 'typing', 'index.html'), buildStaticPageHtml({
+  fs.mkdirSync(path.join(ROOT, 'skills', 'typing'), { recursive: true });
+  writeClean(path.join(ROOT, 'skills', 'typing', 'index.html'), buildStaticPageHtml({
     url, title: t('typ.pageTitle'), desc: t('typ.pageDesc'), jsonLd,
     h1: t('typ.h1'), heroHtml: hero, bodyHtml: body, containerClass: 'container-typ',
     afterScripts: '<script type="module" src="/js/pages/typing/initTyping.js"></script>',
-    breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/skill/">${esc(t('os.breadcrumb'))}</a> <span aria-hidden="true">›</span> ${esc(t('typ.breadcrumb'))}</nav>`,
+    breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/skills/">${esc(t('os.breadcrumb'))}</a> <span aria-hidden="true">›</span> ${esc(t('typ.breadcrumb'))}</nav>`,
   }));
-  // The page moved from /typing/ to /skill/typing/ (owner 2026-12-28). GitHub Pages cannot send a
+  // The page moved from /typing/ to /skills/typing/ (owner 2026-12-28). GitHub Pages cannot send a
   // 301, so the old address keeps a tiny noindex page that moves the visitor on at once (hash and
   // query kept) and names the new address as canonical, which search engines treat as a redirect.
   fs.mkdirSync(path.join(ROOT, 'typing'), { recursive: true });
@@ -179,10 +179,10 @@ export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticP
   <title>${esc(t('typ.pageTitle'))}</title>
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="${url}">
-  <meta http-equiv="refresh" content="0; url=/skill/typing/">
-  <script>location.replace('/skill/typing/' + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0; url=/skills/typing/">
+  <script>location.replace('/skills/typing/' + location.search + location.hash)</script>
 </head>
-<body><p><a href="/skill/typing/">${esc(t('typ.pageTitle'))}</a></p></body>
+<body><p><a href="/skills/typing/">${esc(t('typ.pageTitle'))}</a></p></body>
 </html>
 `);
   return { url, lastmod: modified, books: books.length };

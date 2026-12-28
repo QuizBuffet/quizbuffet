@@ -1,10 +1,10 @@
 // Inner markup of the Typing tab: the label button, then the drawer with the day streak (only
-// when there is one) and three links into /skill/typing/ (data-link names each for the click event).
+// when there is one) and three links into /skills/typing/ (data-link names each for the click event).
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 
 const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 5l-1.4 1.4 4.6 4.6H4v2h12.2l-4.6 4.6L13 19l7-7z"/></svg>';
-const LINKS = [['start', '/skill/typing/', 'typTab.start'], ['books', '/skill/typing/#books', 'typTab.books'], ['lessons', '/skill/typing/#lessons', 'typTab.lessons']];
+const LINKS = [['start', '/skills/typing/', 'typTab.start'], ['books', '/skills/typing/#books', 'typTab.books'], ['lessons', '/skills/typing/#lessons', 'typTab.lessons']];
 
 export function typingTabHtml(open, streak) {
   const days = streak > 0 ? `<p class="typt-streak">${t('typTab.streak', { count: streak, n: fmtNum(streak) })}</p>` : '';

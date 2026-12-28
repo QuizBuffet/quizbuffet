@@ -1,12 +1,11 @@
-import { behindOf } from './behindOf.js';
-import { BLACK, CLEAR } from './darkenBehind.js';
+import { backdrop, restoreBackdrop } from './backdrop.js';
 
-// The reverse of darkenBehind on arrival: the backdrop starts black and the wrappers see-through,
-// and both fade to the page's own colours while the sections build out, so nothing flashes white.
+// The reverse of darkenBehind on arrival: the backdrop starts black and fades to the page's own
+// colours while the sections build out, so nothing flashes white; then the page gets its own
+// backgrounds back.
 export function lightenBehind(pieces, duration) {
-  const html = document.documentElement;
-  for (const el of behindOf(pieces)) {
-    const from = el === html ? { backgroundColor: BLACK, backgroundImage: 'none' } : CLEAR;
-    el.animate([from, {}], { duration, easing: 'ease-in' }).id = 'bh';
-  }
+  const layer = backdrop(pieces, false);
+  const a = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration, fill: 'forwards', easing: 'ease-in' });
+  a.id = 'bh';
+  a.finished.then(restoreBackdrop, restoreBackdrop);
 }

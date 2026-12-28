@@ -2123,7 +2123,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
-  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a}html.side-bh-in body{opacity:0}</style>
+  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
 ${JSON.stringify(jsonLd, null, 2)}

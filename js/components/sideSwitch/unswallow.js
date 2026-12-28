@@ -1,3 +1,5 @@
+import { restoreBackdrop } from './backdrop.js';
+
 // Undoes the black hole (Back from the next page restores this one from the bfcache): page
 // unlocked, animations cancelled, the hole and the dark layer removed.
 export function unswallow() {
@@ -8,4 +10,5 @@ export function unswallow() {
   document.body.style.pointerEvents = '';
   document.getAnimations().forEach(a => { if (a.id === 'bh') a.cancel(); });
   document.querySelectorAll('.bh-hole, .bh-dark').forEach(el => el.remove());
+  restoreBackdrop();
 }

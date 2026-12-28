@@ -4,6 +4,7 @@ import { certifications } from '../../data/certifications/index.js';
 import { loadCounts } from '../../data/counts/loadCounts.js';
 import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
 import { rankCerts } from '../../utils/search/rankCerts.js';
+import { OTHER_SIDE } from '../../data/otherSide.js';
 
 export function renderHero(comingSoon, onSearch) {
   const el = document.getElementById('hero');
@@ -37,7 +38,8 @@ export function renderHero(comingSoon, onSearch) {
 
           <div class="hero-stats" id="hero-stats">
             <div class="hero-stat"><span class="hero-stat-num" data-stat="questions">${cachedTotal}</span><span class="hero-stat-label">questions</span></div>
-            <div class="hero-stat"><span class="hero-stat-num" data-stat="certs">${cachedCerts}</span><span class="hero-stat-label">certifications</span></div>
+            <div class="hero-stat"><span class="hero-stat-num" data-stat="certs">${cachedCerts}</span><span class="hero-stat-label">tests</span></div>
+            <div class="hero-stat"><span class="hero-stat-num" data-stat="skills">${OTHER_SIDE.GAMES.filter(g => g.href).length}</span><span class="hero-stat-label">skills</span></div>
             <div class="hero-stat"><span class="hero-stat-num">$0</span><span class="hero-stat-label">to use, forever</span></div>
           </div>
         </div>

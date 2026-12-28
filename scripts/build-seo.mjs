@@ -32,6 +32,8 @@ import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
 import { jumbotronHtml } from '../js/components/jumbotron/jumbotronHtml.js';
+import { otherSidePromoHtml } from '../js/components/otherSidePromo/otherSidePromoHtml.js';
+import { OTHER_SIDE } from '../js/data/otherSide.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
 import { t } from '../js/i18n/t.js';
 import { loadLang } from '../js/i18n/loadLang.js';
@@ -2384,6 +2386,10 @@ function updateHomeIndex(certs) {
     /(data-stat="certs">)\d+(<\/span>)/,
     `$1${n}$2`
   );
+  html = html.replace(
+    /(data-stat="skills">)\d+(<\/span>)/,
+    `$1${OTHER_SIDE.GAMES.filter(g => g.href).length}$2`
+  );
 
   // 2. Patch the JSON-LD block by parsing it, updating the drift-prone nodes, and re-stringifying
   const ldRegex = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/;
@@ -2445,6 +2451,7 @@ function updateHomeIndex(certs) {
   html = html.replace(/(<!-- BEGIN home-preloads -->)[\s\S]*?(<!-- END home-preloads -->)/, (m, a, b) => `${a}\n${modulePreloadsHtml(ROOT, ['js/app.js', 'js/pages/home/initHome.js'])}\n  ${b}`);
   // Home jumbotron (the ways-to-study screen under the hero): same markup as the in-app home shell
   // (js/components/jumbotron/), with this build's counts in its ticker.
+  html = html.replace(/(<!-- BEGIN home-os -->)[\s\S]*?(<!-- END home-os -->)/, (m, a, b) => `${a}${otherSidePromoHtml()}\n        ${b}`);
   html = html.replace(/(<!-- BEGIN home-jumbo -->)[\s\S]*?(<!-- END home-jumbo -->)/, (m, a, b) => `${a}${jumbotronHtml({ total: grandTotal, tests: n })}\n        ${b}`);
 
   // 3. Static, crawlable cert grid inside #cert-list (S2/E1). The SPA replaces it with the
@@ -2622,7 +2629,7 @@ const perCertCountsLive = perCertCounts;
   console.log('  ✓ subnetting/ (subnetting, binary and ports drills)');
   const typing = buildTypingPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
   console.log(`  ✓ typing/ (${typing.books} books and the key lessons)`);
-  const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications });
+  const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');
   buildCollegePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, comingSoon });

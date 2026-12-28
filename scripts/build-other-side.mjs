@@ -55,7 +55,12 @@ function headHtml(kicker, id, title, esc, sub = '') {
   return `<div class="os-sh"><p class="os-kicker">${esc(kicker)}</p><h2 id="${id}">${esc(title)}</h2><div class="os-rule" aria-hidden="true"><span></span><i></i><span></span></div>${sub ? `<p class="os-count">${esc(sub)}</p>` : ''}</div>`;
 }
 
-export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, certifications }) {
+// What the tests side holds, for the card at the end of the hub (owner: each side has to say what
+// is on the other one). The counts are this build's own totals (build-seo.mjs passes them).
+const HOME_SIDE = ['practice', 'flash', 'daily', 'social', 'roadmap'];
+
+export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, certifications, totals }) {
+  const testsN = totals.tests, questionsN = totals.questions;
   if (certifications.some(c => c.slug === 'skills')) throw new Error('a cert slug may never be "skills" (it is the Other Side hub)');
   const url = `${SITE}${OTHER_SIDE.HUB}`;
   const games = OTHER_SIDE.GAMES;
@@ -117,6 +122,17 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
   }).join('');
   const body = `
     <div class="os-body">
+      <section class="os-home" aria-labelledby="os-home-h">
+        <div class="os-home-intro">
+          <p class="os-kicker">${esc(t('osHome.kicker'))}</p>
+          <h2 id="os-home-h">${esc(t('osHome.title', { tests: fmtNum(testsN) }))}</h2>
+          <p class="os-home-lead">${esc(t('osHome.lead', { questions: fmtNum(questionsN) }))}</p>
+          <p class="os-home-go"><a href="/" data-side-to="tests">${esc(t('osHome.cta'))}<span aria-hidden="true"> &#8594;</span></a></p>
+        </div>
+        <ul class="os-home-list">${HOME_SIDE.map(k => `
+          <li><b>${esc(t(`osHome.${k}`))}</b> <span>${esc(t(`osHome.${k}What`))}</span></li>`).join('')}
+        </ul>
+      </section>
       <section class="os-ready" aria-labelledby="os-ready-h">
         ${headHtml(t('os.readyKicker'), 'os-ready-h', t('os.ready'), esc)}
         <ul class="os-spots">${ready.map(g => `

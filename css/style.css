@@ -8261,3 +8261,61 @@ html:not(.js) #seo-static .os-filter { display: none; }
 }
 /* The side switch transitions are styled inline by js/components/sideSwitch/*; only the arrival
    hide lives in the page head. */
+
+/* ===== Other Side card (home, 2026-12-28) =====
+   Announces the Other Side above the "ways to study" board (otherSidePromoHtml.js). Theme tokens,
+   like the site's other cards (owner: the fixed navy and gold card "looks out of place like an ad",
+   and "make it horizontal"): butter left stripe, a square thumbnail of the hub painting, the text
+   beside it. Measured 4.64:1 or better in all 16 variants (grey line on a hovered card, terminal light). */
+#home-os { margin: 22px 0 18px; }
+#home-os .osp-link { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border: 1px solid var(--border); border-left: 4px solid var(--c-butter-fill); border-radius: 12px; background: var(--c-card); color: var(--text); text-decoration: none; }
+#home-os .osp-art { display: block; overflow: hidden; border-radius: 8px; aspect-ratio: 1; }
+#home-os .osp-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
+#home-os .osp-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+#home-os .osp-kicker { color: color-mix(in srgb, var(--c-butter) 55%, var(--text)); font: 800 12px/1.3 Nunito, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+#home-os .osp-title { margin: 0; padding: 0; border: 0; color: var(--text); font: 700 clamp(18px, 2.2vw, 24px)/1.2 'Playfair Display', 'QB Lining', Georgia, serif; }
+#home-os .osp-line { display: none; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); font: 400 15px/1.45 Nunito, system-ui, sans-serif; }
+#home-os .osp-has { color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); font: 400 14px/1.4 Nunito, system-ui, sans-serif; }
+#home-os .osp-has b { margin-right: 4px; color: var(--text); font-weight: 800; }
+#home-os .osp-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; color: color-mix(in srgb, var(--link) 80%, var(--text)); font: 800 15px/1 Nunito, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+#home-os .osp-link:hover { background: var(--subtle); }
+#home-os .osp-link:hover, #home-os .osp-link:hover * { text-shadow: none !important; }
+#home-os .osp-link:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (max-width: 759px) { #home-os { margin-left: 18px; margin-right: 18px; } }
+@media (max-width: 479px) {
+  #home-os .osp-link { grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 12px; align-items: start; }
+  #home-os .osp-has { font-size: 13.5px; }
+}
+@media (min-width: 900px) { #home-os .osp-line { display: block; } }
+
+/* Tests-side banner on the Other Side hub (2026-12-28): the mirror of the home card, under the
+   hero; says what is on the tests side. Hub colours (fixed). Horizontal (owner: "too tall"): the five
+   ways sit two to a row beside the intro on wide screens and become name pills on phones. */
+#seo-static .os-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 40px; align-items: center; margin: 8px 8px 0; padding: 32px 36px; border: 2px solid var(--os-gold); border-radius: 6px; background: var(--os-panel); box-shadow: 0 0 0 1px var(--os-bg), 0 0 0 2px rgba(217, 177, 74, 0.45); }
+#seo-static .os-home h2 { margin: 0 0 10px; color: #fff; font: 700 clamp(26px, 3.2vw, 36px)/1.15 'Libre Baskerville', Georgia, serif; }
+#seo-static .os-home-lead { margin: 0 0 18px; color: var(--os-text2); font-size: 16px; line-height: 1.55; }
+#seo-static .os-home-go { margin: 0; }
+#seo-static .os-home-go a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--os-gold-l); color: var(--os-ink); font-weight: 800; text-decoration: none; }
+#seo-static .os-home-go a:hover { background: #fff1c2; color: var(--os-ink); text-shadow: none; }
+#seo-static .os-home-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+#seo-static .os-home-list li { margin: 0; padding: 12px 16px; border-left: 3px solid var(--os-gold); background: rgba(10, 17, 48, 0.55); color: var(--os-text2); font-size: 15px; line-height: 1.45; }
+#seo-static .os-home-list b { display: block; color: #fff; font-size: 16px; }
+@media (min-width: 900px) { #seo-static .os-home-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } #seo-static .os-home-list li { padding: 10px 14px; font-size: 14px; } }
+@media (max-width: 899px) {
+  #seo-static .os-home { grid-template-columns: 1fr; gap: 14px; padding: 20px 16px; margin: 4px 0 0; }
+  #seo-static .os-home h2 { margin-bottom: 6px; }
+  #seo-static .os-home-lead { margin-bottom: 14px; font-size: 15px; }
+  #seo-static .os-home-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  #seo-static .os-home-list li { padding: 8px 12px; }
+  #seo-static .os-home-list li span { display: none; }
+  #seo-static .os-home-list b { font-size: 14.5px; }
+}
+
+/* Home hero with four stats (skills added 2026-12-28, "certifications" relabelled "tests"): one row
+   everywhere; on phones the questions column is wider and the type a little smaller. */
+@media (max-width: 720px) {
+  .container-home .hero-stats { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .container-home .hero-stat-num { font-size: clamp(20px, 6.4vw, 34px); }
+  .container-home .hero-stat-label { font-size: 10.5px; letter-spacing: 0.04em; }
+}
+@media (min-width: 721px) { .container-home .hero-stats { flex-wrap: nowrap; gap: clamp(28px, 4.5vw, 56px); } }

@@ -1,9 +1,9 @@
 // Pull-out Typing tab on the RIGHT edge, stacked under the "More from us" tab
 // (placeRightStack.js): a vertical label that opens a drawer with links into Typing practice
-// (/typing/, its library and its key lessons) and, when there is one, the typing day streak on
+// (/skill/typing/, its library and its key lessons) and, when there is one, the typing day streak on
 // this device. Same mechanics as the other side tabs: hover, tap, click or keyboard focus opens
 // it; a tap outside, Escape, the close button, or the pointer or focus leaving tucks it back;
-// no automatic peek. Hidden on /typing/ and by the shared side-UI rule. Event: typing_tab_click.
+// no automatic peek. Hidden on /skill/typing/ and by the shared side-UI rule. Event: typing_tab_click.
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { flashDay } from '../../pages/quiz/flash/flashDay.js';
 import { getTyping } from '../../pages/typing/getTyping.js';

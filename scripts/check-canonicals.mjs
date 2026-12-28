@@ -92,8 +92,9 @@ const SHELL_RE = /<html\b[^>]*\bdata-shell="1"/i;
 const NOINDEX_RE = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*noindex/i;
 
 // Where a shell's canonical must point: the page one level up, except progress (itself) and
-// the top-level shells listed here with their parent.
-const TOP_SHELL_PARENT = { party: `${SITE}/`, class: `${SITE}/teachers/` };
+// the top-level shells listed here with their parent (typing: the redirect left at the old
+// /typing/ address, canonical to /skill/typing/).
+const TOP_SHELL_PARENT = { party: `${SITE}/`, class: `${SITE}/teachers/`, typing: `${SITE}/skill/typing/` };
 function shellParentUrl(relPath) {
   const segments = relPath.split(sep);
   if (segments.length === 2 && TOP_SHELL_PARENT[segments[0]]) return TOP_SHELL_PARENT[segments[0]];

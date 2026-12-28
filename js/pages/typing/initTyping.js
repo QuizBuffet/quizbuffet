@@ -1,4 +1,4 @@
-// Entry for the static /typing/ page (scripts/build-typing.mjs). The build already drew every
+// Entry for the static /skill/typing/ page (scripts/build-typing.mjs). The build already drew every
 // section for a new visitor; this fills them from qb_typing: the typing box (#typ-app, opening
 // on the sample page), the home cards, the library (data/books/index.json), the key lessons
 // and the badges. See "Typing practice" in CLAUDE.md.

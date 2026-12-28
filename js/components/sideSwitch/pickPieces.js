@@ -19,7 +19,8 @@ export function pickPieces() {
       if (out.length >= MAX || child.tagName === 'SCRIPT' || child.tagName === 'STYLE' || !seen(child)) continue;
       const r = child.getBoundingClientRect();
       if (depth < DEPTH && r.height > vh * 0.5 && child.children.length) walk(child, depth + 1);
-      else out.push(child);
+      // A drawer tucked off the side (side tabs) stays out: moving it would slide it into view.
+      else if (Math.min(r.right, vw) - Math.max(r.left, 0) >= r.width * 0.5) out.push(child);
     }
   };
   walk(document.body, 0);

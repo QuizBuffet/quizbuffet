@@ -1,4 +1,4 @@
-// Settings of the typing section (/typing/, js/pages/typing/*, scripts/import-books.mjs).
+// Settings of the typing section (/skill/typing/, js/pages/typing/*, scripts/import-books.mjs).
 // See "Typing practice" in CLAUDE.md.
 export const TYPING = {
   PAGE: 560,          // a book page is about this many characters (cut on a sentence end)

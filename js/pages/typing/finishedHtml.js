@@ -9,7 +9,7 @@ import { fmtDur } from './fmtDur.js';
 import { bookAverages } from './bookAverages.js';
 import { TYP_CHECK } from './typIcons.js';
 
-const SHARE_URL = 'https://quizbuffet.com/typing/?utm_source=typing&utm_medium=whatsapp&utm_campaign=book_finished';
+const SHARE_URL = 'https://quizbuffet.com/skill/typing/?utm_source=typing&utm_medium=whatsapp&utm_campaign=book_finished';
 
 export function finishedHtml(book, st) {
   const { wpm, acc } = bookAverages(st);

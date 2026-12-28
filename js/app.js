@@ -17,6 +17,7 @@ import { STATIC_PAGES as STATIC_PAGE_SEGMENTS } from './data/staticPages.js';
 import { sendPageView } from './analytics/sendPageView.js';
 import { certifications } from './data/certifications/index.js';
 import { t } from './i18n/t.js';
+import { homeFirstNow } from './components/homeFirst/homeFirstNow.js';
 import { homeBannerHtml } from './components/homeBanner/homeBannerHtml.js';
 import { jumbotronHtml } from './components/jumbotron/jumbotronHtml.js';
 import { otherSidePromoHtml } from './components/otherSidePromo/otherSidePromoHtml.js';
@@ -32,12 +33,14 @@ initCopyCredit();
 
 // Built at render time so the strings follow the current language (see js/i18n).
 const SHELLS = () => ({
+  // Home: the first screen (search and Popular tests) and the numbers row in #hero, then the Coming
+  // soon strip and the banner (owner notes "new first screen", 2026-12-28).
   home: `
-    <div id="cs-marquee"></div>
-    <main class="container container-home">${homeBannerHtml()}
-      <div id="hero"></div>${otherSidePromoHtml()}${jumbotronHtml()}
+    <main class="container container-home">
+      <div id="hero">${homeFirstNow()}</div>
+      <div id="cs-marquee"></div>${homeBannerHtml()}${otherSidePromoHtml()}${jumbotronHtml()}
       <div id="featured"></div>
-      <h2 class="section-title">${t('shell.allCertifications')}</h2>
+      <h2 class="section-title" id="all-certs">${t('shell.allCertifications')}</h2>
       <div id="total-badge"></div>
       <div id="cert-list"></div>
     </main>`,

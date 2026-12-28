@@ -32,6 +32,7 @@ import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
 import { starsAndStripesOgSvg } from './og-stars-and-stripes.mjs';
 import { homeBannerHtml } from '../js/components/homeBanner/homeBannerHtml.js';
 import { jumbotronHtml } from '../js/components/jumbotron/jumbotronHtml.js';
+import { homeFirstHtml } from '../js/components/homeFirst/homeFirstHtml.js';
 import { otherSidePromoHtml } from '../js/components/otherSidePromo/otherSidePromoHtml.js';
 import { OTHER_SIDE } from '../js/data/otherSide.js';
 import { EXTRA_EXAMS } from '../js/data/certifications/extraExams.js';
@@ -2369,6 +2370,15 @@ function updateHomeIndex(certs) {
   // nothing to sync there.
   html = html.replace(/Free practice tests for \d+ certifications:/g, `Free practice tests for ${n} certifications:`);
 
+  // 1a. Home first screen (search, Popular tests, numbers row): same markup as the in-app home shell
+  // (js/components/homeFirst/), with this build's counts.
+  html = html.replace(/(<!-- BEGIN home-first -->)[\s\S]*?(<!-- END home-first -->)/, (m, a, b) => `${a}${homeFirstHtml({ questions: grandTotal, tests: n, skills: OTHER_SIDE.GAMES.filter(g => g.href).length })}\n        ${b}`);
+  // The first screen's rules, copied from the marked block of css/style.css, so it is styled in the
+  // first paint (style.min.css loads async; without this it drew unstyled and jumped, CLS 0.27).
+  const firstCss = fs.readFileSync(path.join(ROOT, 'css', 'style.css'), 'utf8').match(/\/\* BEGIN home-first-css[^*]*\*\/([\s\S]*?)\/\* END home-first-css \*\//);
+  if (!firstCss) throw new Error('css/style.css has no home-first-css block');
+  const firstMin = firstCss[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace(/\s*([{};:,>])\s*/g, '$1').trim();
+  html = html.replace(/(<!-- BEGIN home-first-css -->)[\s\S]*?(<!-- END home-first-css -->)/, (m, a, b) => `${a}<style>${firstMin}</style>${b}`);
   // 1b. Pre-rendered hero stats (LCP optimization: see <div id="app"> in index.html).
   // Keep the static numbers in sync with the live count so they don't bounce when
   // counts.json arrives at runtime.

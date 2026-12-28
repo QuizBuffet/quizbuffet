@@ -2073,6 +2073,10 @@ ${items}
 // They render like coming-soon pages (data-coming-soon="1" keeps #seo-static visible
 // and bypasses the SPA router); the nav and footer still hydrate from app.js.
 // ---------------------------------------------------------------------------
+// Arriving after a side switch (see "The Other Side" in CLAUDE.md): hide the body before the first
+// paint, so js/components/sideSwitch/emerge.js can build the page out of the black hole.
+const SIDE_HEAD_JS = "try{if(sessionStorage.getItem('qb_side_flip')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var sd=document.documentElement;sd.classList.add('side-bh-in');setTimeout(function(){sd.classList.remove('side-bh-in')},3000)}}catch(e){}";
+
 function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tagline, bodyHtml, robots = 'index, follow, max-image-preview:large, max-snippet:-1', afterScripts = '', eagerJs = true, ogImage = `${SITE}/icons/og/site.png`, ogImageAlt = '', containerClass = '', htmlLang = 'en', skipText = 'Skip to main content', navAria = 'Main navigation', headExtra = '', heroHtml = '' }) {
   return `<!DOCTYPE html>
 <html lang="${htmlLang}" data-coming-soon="1">
@@ -2109,7 +2113,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#333333">
 
-  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}</script>
+  <script>${eagerJs ? "document.documentElement.classList.add('js');" : ''}try{${THEME_HEAD_JS}var c=localStorage.getItem('qb_color')||'white';document.documentElement.dataset.color=c;var cur=localStorage.getItem('qb_cursor')||'pencil';document.documentElement.dataset.cursor=cur;}catch(e){}${SIDE_HEAD_JS}</script>
 
   ${buildConsentGtagBlock()}
 
@@ -2119,7 +2123,7 @@ function buildStaticPageHtml({ url, title, desc, jsonLd, breadcrumbHtml, h1, tag
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=optional"></noscript>
   <link rel="preload" as="style" href="/css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.min.css"></noscript>
-  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}</style>
+  <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a}html.side-bh-in body{opacity:0}</style>
 
   <script type="application/ld+json" id="json-ld">
 ${JSON.stringify(jsonLd, null, 2)}

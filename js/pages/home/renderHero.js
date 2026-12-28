@@ -6,6 +6,7 @@ import { loadCounts } from '../../data/counts/loadCounts.js';
 import { EXTRA_EXAMS } from '../../data/certifications/extraExams.js';
 import { rankCerts } from '../../utils/search/rankCerts.js';
 import { POPULAR_TESTS } from '../../data/popularTests.js';
+import { bindBarAside } from '../../components/homeFirst/bindBarAside.js';
 import { popularTilesHtml } from '../../components/homeFirst/popularTilesHtml.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
@@ -18,6 +19,7 @@ export function renderHero(comingSoon, onSearch) {
 
   const input = document.getElementById('domain-search');
   const form = document.getElementById('hero-search-form');
+  bindBarAside();
   const tiles = document.getElementById('hf-tiles');
   const head = document.getElementById('hf-h');
   const none = document.getElementById('hf-none');

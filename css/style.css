@@ -6338,6 +6338,11 @@ html, body {
 .qs-slot { flex: 0 0 48px; width: 48px; height: 48px; display: flex; }
 .qs-dock:not(.qs-off) .back-to-top { position: static; margin: 0; }
 .qs-off .qs-form { display: none; }
+/* Home: the first screen has its own search box, so the pill steps aside while that box is on
+   screen (js/components/homeFirst/bindBarAside.js); it covered the last Popular tiles on phones. */
+html.hf-on .qs-form { opacity: 0; visibility: hidden; transform: translateY(16px); }
+.qs-form { transition: opacity .2s, transform .2s, visibility .2s; }
+@media (prefers-reduced-motion: reduce) { .qs-form { transition: none; } }
 .qs-form {
   position: relative; flex: 0 1 560px; min-width: 0; height: 48px;
   display: flex; align-items: center; gap: 8px; padding: 0 18px;

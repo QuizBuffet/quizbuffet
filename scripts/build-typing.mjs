@@ -154,7 +154,8 @@ export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticP
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', 'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': `${SITE}/` },
-      { '@type': 'ListItem', 'position': 2, 'name': t('typ.breadcrumb'), 'item': url }] },
+      { '@type': 'ListItem', 'position': 2, 'name': t('os.breadcrumb'), 'item': `${SITE}/other-side/` },
+      { '@type': 'ListItem', 'position': 3, 'name': t('typ.breadcrumb'), 'item': url }] },
     { '@type': 'WebPage', 'name': t('typ.pageTitle'), 'description': t('typ.pageDesc'), 'url': url, 'publisher': ORG,
       'datePublished': published, 'dateModified': modified,
       'isPartOf': { '@type': 'WebSite', 'name': 'QuizBuffet', 'url': `${SITE}/` } },
@@ -165,7 +166,7 @@ export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticP
     url, title: t('typ.pageTitle'), desc: t('typ.pageDesc'), jsonLd,
     h1: t('typ.h1'), heroHtml: hero, bodyHtml: body, containerClass: 'container-typ',
     afterScripts: '<script type="module" src="/js/pages/typing/initTyping.js"></script>',
-    breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> ${esc(t('typ.breadcrumb'))}</nav>`,
+    breadcrumbHtml: `<nav class="cs-breadcrumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/other-side/">${esc(t('os.breadcrumb'))}</a> <span aria-hidden="true">›</span> ${esc(t('typ.breadcrumb'))}</nav>`,
   }));
   return { url, lastmod: modified, books: books.length };
 }

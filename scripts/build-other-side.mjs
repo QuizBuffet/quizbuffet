@@ -1,16 +1,21 @@
 // The Other Side hub, called from build-seo.mjs with its helpers (see "The Other Side" in CLAUDE.md).
-// Writes skills/index.html, an indexable static page (owner design 2026-12-28, navy and gold): a navy
-// hero with counts and subject jump links, a "Ready to play" spotlight of the newest live games,
-// then one section per subject (Numbers, Music, Words and codes, World, Body and science, Hands-on
-// skills). Live games link to their page; the others say "Coming soon" and are not linked. Games
-// and groups are data in js/data/otherSide.js; every visible string is an i18n key (os.*).
+// Writes skills/index.html, an indexable static page (owner design v2 2026-12-28, navy and gold,
+// with the owner's paintings): a navy hero (kicker, title, Play and See all buttons, counts, the
+// desk painting), "Ready to play" (the newest live games), a one-minute mental math warm-up, "All
+// N skills" (one grid, a subject filter), the passport of stamps, questions and the way back.
+// Live games link to their page; the others say "Coming soon" and are not linked. Games and
+// groups are data in js/data/otherSide.js; every visible string is an i18n key (os.*); each game
+// needs its painting icons/skills/<id>-400.webp and -800.webp (the build throws without one).
+// js/pages/otherSide/initOtherSide.js makes the warm-up, filter and passport work.
 import fs from 'node:fs';
 import path from 'node:path';
 import { t } from '../js/i18n/t.js';
 import { fmtDate } from '../js/i18n/fmtDate.js';
 import { fmtNum } from '../js/i18n/fmtNum.js';
 import { OTHER_SIDE } from '../js/data/otherSide.js';
-import { osIcon } from './lib/osIcons.mjs';
+import { warmSet } from '../js/pages/otherSide/warmSet.js';
+import { warmPanelHtml } from '../js/pages/otherSide/warmPanelHtml.js';
+import { warmScoreHtml } from '../js/pages/otherSide/warmScoreHtml.js';
 
 // The hub's own type (owner design 2026-12-28): Libre Baskerville headings, Inter text.
 const FONTS = `
@@ -19,96 +24,111 @@ const FONTS = `
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:wght@700&display=swap">`;
 
 const READY = 2; // live games in the "Ready to play" spotlight (os.readySub's plural assumes 2)
+const IMG = '/icons/skills';
 const arrow = '<span aria-hidden="true">&#8594;</span>';
 
-// One catalogue card. Live: the whole card is a link with a Play now button. Coming soon: no link.
+// A game's painting (decorative: the name is in the text beside it), lazy and sized so nothing
+// moves when it arrives; sizes is the width it is drawn at.
+function picHtml(id, sizes) {
+  return `<span class="os-pic"><img src="${IMG}/${id}-800.webp" srcset="${IMG}/${id}-400.webp 400w, ${IMG}/${id}-800.webp 800w" sizes="${sizes}" width="800" height="533" alt="" loading="lazy" decoding="async"></span>`;
+}
+
+// One card of the "All skills" grid. Live: the whole card is a link with Play now. Coming soon:
+// no link, a dashed chip.
 function cardHtml(g, esc) {
-  const head = `<span class="os-em">${osIcon(g.id)}</span><div class="os-txt"><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p>`;
+  const txt = `<span class="os-kick">${esc(t(`os.group.${g.group}`))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p>`;
+  const pic = picHtml(g.id, '(max-width: 699px) 34vw, 300px');
   return g.href
     ? `
-          <li><a class="os-card os-live" href="${g.href}">${head}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`
+          <li class="os-g-${g.group}" data-group="${g.group}"><a class="os-card os-live" href="${g.href}">${pic}<div class="os-txt">${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`
     : `
-          <li><div class="os-card">${head}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
+          <li class="os-g-${g.group}" data-group="${g.group}"><div class="os-card">${pic}<div class="os-txt">${txt}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
 }
 
-function countText(list) {
-  const live = list.filter(g => g.href).length;
-  return live
-    ? t('os.countLive', { count: list.length, n: fmtNum(list.length), live: fmtNum(live) })
-    : t('os.countSoon', { count: list.length, n: fmtNum(list.length) });
-}
-
-// A subject section: heading with its count and a gold line, then its cards (and the "more on
-// the way" tile when asked).
-function groupHtml(gr, list, esc, tileHtml = '') {
-  const cols = list.length === 5 ? 5 : Math.min(3, list.length + (tileHtml ? 1 : 0));
-  return `
-      <section class="os-group os-g-${gr}" id="${gr}" aria-labelledby="os-h-${gr}">
-        <div class="os-sh"><h2 id="os-h-${gr}">${esc(t(`os.group.${gr}`))}</h2><span class="os-count">${esc(countText(list))}</span><span class="os-line" aria-hidden="true"></span></div>
-        <ul class="os-cards os-cols-${cols}">${list.map(g => cardHtml(g, esc)).join('')}${tileHtml}
-        </ul>
-      </section>`;
+function headHtml(id, title, esc, count = '') {
+  return `<div class="os-sh"><h2 id="${id}">${esc(title)}</h2>${count ? `<span class="os-count">${esc(count)}</span>` : ''}<span class="os-line" aria-hidden="true"></span></div>`;
 }
 
 export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, certifications }) {
   if (certifications.some(c => c.slug === 'skills')) throw new Error('a cert slug may never be "skills" (it is the Other Side hub)');
   const url = `${SITE}${OTHER_SIDE.HUB}`;
   const games = OTHER_SIDE.GAMES;
-  for (const g of games) if (!OTHER_SIDE.GROUPS.includes(g.group)) throw new Error(`otherSide.js: ${g.id} has unknown group ${g.group}`);
+  for (const g of games) {
+    if (!OTHER_SIDE.GROUPS.includes(g.group)) throw new Error(`otherSide.js: ${g.id} has unknown group ${g.group}`);
+    for (const w of [400, 800]) if (!fs.existsSync(path.join(ROOT, `icons/skills/${g.id}-${w}.webp`))) throw new Error(`Other Side: no painting icons/skills/${g.id}-${w}.webp`);
+  }
   const live = games.filter(g => g.href);
-  const ready = [...live].sort((a, b) => b.added.localeCompare(a.added)).slice(0, READY);
+  const newest = [...live].sort((a, b) => b.added.localeCompare(a.added));
+  const ready = newest.slice(0, READY);
+  const ordered = [...newest, ...games.filter(g => !g.href)];
   const faq = [1, 2, 3].map(i => [t(`os.faq${i}q`), t(`os.faq${i}a`)]);
-  const soon = games.length - live.length;
-  const groups = OTHER_SIDE.GROUPS.map(gr => [gr, games.filter(g => g.group === gr)]);
+  const groups = OTHER_SIDE.GROUPS;
+  const total = games.length;
   const stats = [
-    [fmtNum(games.length), t('os.statPlan', { count: games.length })],
+    [fmtNum(total), t('os.statPlan', { count: total })],
     [fmtNum(live.length), t('os.statLive', { count: live.length })],
     [fmtNum(groups.length), t('os.statSubjects', { count: groups.length })],
     [t('os.statFree'), t('os.statFreeSub')],
   ];
-  const more = `
-          <li class="os-more-li"><div class="os-more"><p class="os-more-h">${esc(t('os.more', { count: soon, n: fmtNum(soon) }))}</p><p>${esc(t('os.note'))}</p></div></li>`;
-  // Wide screens: two small subjects in a row share it, with the "more on the way" tile filling
-  // the last place (Numbers 2 + Music 1 + tile); the other subjects get a row each.
-  let catalogue = ''; let tileUsed = false;
-  for (let i = 0; i < groups.length; i++) {
-    const [gr, list] = groups[i]; const next = groups[i + 1];
-    if (next && list.length <= 2 && next[1].length <= 2 && list.length + next[1].length <= 3) {
-      const tile = tileUsed ? '' : more; tileUsed = true;
-      catalogue += `
-      <div class="os-duo">${groupHtml(gr, list, esc)}${groupHtml(next[0], next[1], esc, tile)}
-      </div>`;
-      i++;
-    } else catalogue += groupHtml(gr, list, esc);
-  }
+  const first = ready[0];
   const hero = `
     <header class="os-hero">
       <div class="os-hero-main">
-        <nav class="os-crumb" aria-label="Breadcrumb"><a href="/">${esc(t('common.home'))}</a> <span aria-hidden="true">›</span> ${esc(t('os.breadcrumb'))}</nav>
+        <p class="os-kicker">${esc(t('os.kicker'))}</p>
         <h1 class="os-title">${esc(t('os.h1'))}</h1>
         <div class="os-rule" aria-hidden="true"><span></span><i></i><span></span></div>
         <p class="os-tagline">${esc(t('os.tagline'))}</p>
         <p class="os-lead">${esc(t('os.intro'))}</p>
+        <p class="os-ctas"><a class="os-cta" href="${first.href}">${esc(t('os.playFirst', { game: t(`os.game.${first.id}`) }))} ${arrow}</a><a class="os-cta2" href="#all-skills">${esc(t('os.seeAll', { count: total, n: fmtNum(total) }))}</a></p>
+        <ul class="os-stats">${stats.map(([n, l]) => `
+          <li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('')}
+        </ul>
       </div>
-      <ul class="os-stats">${stats.map(([n, l]) => `
-        <li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('')}
-      </ul>
-      <nav class="os-jump" aria-labelledby="os-jump-h">
-        <p class="os-jump-h" id="os-jump-h">${esc(t('os.jump'))}</p>
-        <ul>${groups.map(([gr]) => `<li><a href="#${gr}">${esc(t(`os.group.${gr}`))}</a></li>`).join('')}</ul>
-      </nav>
+      <picture class="os-art"><source media="(min-width: 1100px)" srcset="${IMG}/other-side-800.webp 800w, ${IMG}/other-side-1200.webp 1200w" sizes="520px"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1200" height="800" alt=""></picture>
     </header>`;
+  const warm = { qs: warmSet(1), i: 0, right: 0, pick: null };
+  const stamps = ordered.map((g, i) => {
+    const name = t(`os.game.${g.id}`);
+    const off = t('os.passEmpty', { game: name });
+    return `<li class="os-g-${g.group}" data-game="${g.id}" data-on="${esc(t('os.passStamped', { game: name }))}" data-off="${esc(off)}"><span aria-hidden="true">${i + 1}</span><span class="os-sr">${esc(off)}</span></li>`;
+  }).join('');
   const body = `
     <div class="os-body">
       <section class="os-ready" aria-labelledby="os-ready-h">
-        <div class="os-sh"><h2 id="os-ready-h">${esc(t('os.ready'))}</h2><span class="os-count">${esc(t('os.readySub', { count: ready.length }))}</span><span class="os-line" aria-hidden="true"></span></div>
-        <ul class="os-spots">${ready.map((g, i) => `
-          <li><a class="os-spot os-spot-${i + 1}" href="${g.href}"><span class="os-em">${osIcon(g.id)}</span><div class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`).join('')}
+        ${headHtml('os-ready-h', t('os.ready'), esc, t('os.readySub', { count: ready.length }))}
+        <ul class="os-spots">${ready.map(g => `
+          <li class="os-g-${g.group}"><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 699px) 92vw, 260px')}<div class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><p class="os-what">${esc(t(`os.game.${g.id}.what`))}</p><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></div></a></li>`).join('')}
         </ul>
-      </section>${catalogue}
-      <p class="os-note">${esc(t('os.note'))}</p>
+      </section>
+      <section class="os-warm" id="os-warm" aria-labelledby="os-warm-h">
+        <div class="os-warm-intro">
+          <p class="os-kicker">${esc(t('os.warmKicker'))}</p>
+          <h2 id="os-warm-h">${esc(t('os.warmTitle'))}</h2>
+          <p class="os-warm-lead">${esc(t('os.warmLead'))}</p>
+          <p class="os-warm-score">${warmScoreHtml(warm)}</p>
+        </div>
+        <div class="os-warm-panel">${warmPanelHtml(warm, true)}</div>
+        <p class="os-sr os-warm-live" role="status"></p>
+      </section>
+      <section class="os-all" id="all-skills" aria-labelledby="os-all-h">
+        ${headHtml('os-all-h', t('os.allTitle', { count: total, n: fmtNum(total) }), esc, t('os.countLive', { count: total, n: fmtNum(total), live: fmtNum(live.length) }))}
+        <div class="os-filter" role="group" aria-label="${esc(t('os.filterAria'))}"><button type="button" data-group="all" aria-pressed="true" disabled>${esc(t('os.filterAll'))}</button>${groups.map(gr => `<button type="button" data-group="${gr}" aria-pressed="false" disabled>${esc(t(`os.group.${gr}`))}</button>`).join('')}</div>
+        <p class="os-sr os-filter-live" role="status"></p>
+        <ul class="os-all-list">${ordered.map(g => cardHtml(g, esc)).join('')}
+        </ul>
+        <p class="os-note"><b>${esc(t('os.note'))}</b> ${esc(t('os.note2'))}</p>
+      </section>
+      <section class="os-pass" id="os-pass" aria-labelledby="os-pass-h">
+        <div class="os-pass-intro">
+          <p class="os-kicker">${esc(t('os.passKicker'))}</p>
+          <h2 id="os-pass-h">${esc(t('os.passTitle'))}</h2>
+          <p class="os-pass-lead">${esc(t('os.passLead'))}</p>
+          <p class="os-pass-count"><b class="os-pass-n">0</b> <span>${esc(t('os.passCount', { count: total, total: fmtNum(total) }))}</span></p>
+        </div>
+        <ul class="os-stamps">${stamps}</ul>
+      </section>
       <section class="os-faq" aria-labelledby="os-faq-h">
-        <div class="os-sh"><h2 id="os-faq-h">${esc(t('os.faqTitle'))}</h2><span class="os-line" aria-hidden="true"></span></div>
+        ${headHtml('os-faq-h', t('os.faqTitle'), esc)}
         <ul class="os-faq-list">${faq.map(([q, a]) => `
           <li><h3>${esc(q)}</h3><p>${esc(a)}</p></li>`).join('')}
         </ul>
@@ -128,7 +148,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
   writeClean(path.join(ROOT, 'skills', 'index.html'), buildStaticPageHtml({
     url, title: t('os.pageTitle'), desc: t('os.pageDesc'), jsonLd,
     h1: t('os.h1'), tagline: t('os.tagline'), bodyHtml: body, containerClass: 'container-os os-hub', heroHtml: hero, breadcrumbHtml: '',
-    headExtra: FONTS,
+    headExtra: FONTS, afterScripts: '<script type="module" src="/js/pages/otherSide/initOtherSide.js"></script>',
   }));
   return { url, live: live.length, soon: games.length - live.length };
 }

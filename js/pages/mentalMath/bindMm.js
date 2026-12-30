@@ -73,4 +73,11 @@ export function bindMm(ctx) {
   root.addEventListener('keydown', e => {
     if (e.key === 'Enter' && ctx.view === 'run' && ctx.run?.last && ctx.run.kind !== 'challenge' && e.target.id !== 'mm-next' && !e.target.closest('.rq')) { e.preventDefault(); nextInSet(ctx); }
   });
+  // in a challenge round Enter after an answer is Next, wherever focus is (the gold key is focused
+  // after an answer, so this catches a click elsewhere that moved focus away)
+  root.ownerDocument.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || ctx.view !== 'run' || ctx.run?.kind !== 'challenge' || !ctx.run.last) return;
+    if (e.target.closest?.('button, a, .rq')) return;
+    e.preventDefault(); nextChallenge(ctx);
+  });
 }

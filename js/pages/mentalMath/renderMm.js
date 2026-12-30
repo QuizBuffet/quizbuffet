@@ -7,6 +7,7 @@ import { homeState } from './homeState.js';
 import { learnHtml } from './learnHtml.js';
 import { runHtml } from './runHtml.js';
 import { cardHtml } from './cardHtml.js';
+import { roundOverHtml } from './roundOverHtml.js';
 import { setDoneHtml } from './setDoneHtml.js';
 import { keepRound } from './keepRound.js';
 
@@ -18,16 +19,19 @@ export function renderMm(ctx, focus = 'top') {
   const v = ctx.view;
   const html = v === 'learn' ? (ctx.lessons ? learnHtml(ctx.lessons, ctx.store) : errHtml())
     : v === 'run' ? runHtml(ctx.run)
-      : v === 'card' ? cardHtml(ctx.result)
+      : v === 'card' ? (ctx.result?.endless ? roundOverHtml(ctx.result) : cardHtml(ctx.result))
         : v === 'done' ? setDoneHtml(ctx.result)
           : v === 'err' ? errHtml()
             : homeHtml(homeState(ctx.store, true));
-  // a round and its scorecard play full screen (owner 2026-12-30), with an X to leave
+  // a round and its scorecard play full screen (owner 2026-12-30), with an X to leave; a challenge
+  // round and the endless score screen draw their own top bar with its X (the game look)
   const full = v === 'run' || v === 'card' || v === 'done';
-  ctx.root.innerHTML = full ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mm.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
+  const game = (v === 'run' && ctx.run?.kind === 'challenge') || (v === 'card' && !!ctx.result?.endless);
+  ctx.root.innerHTML = full && !game ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mm.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
   ctx.root.dataset.view = v;
   keepRound(ctx);
   ctx.root.classList.toggle('mm-full', full);
+  ctx.root.classList.toggle('mg-on', game);
   document.documentElement.classList.toggle('mm-lock', full);
   if (full) ctx.root.scrollTop = focus === 'top' ? 0 : ctx.root.scrollTop;
   if (navigator.share) for (const b of ctx.root.querySelectorAll('.mm-more')) b.hidden = false;

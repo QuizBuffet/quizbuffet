@@ -22,7 +22,7 @@ export const OTHER_SIDE = {
     { id: 'languages', group: 'words' },
     { id: 'maps', group: 'world', href: '/skills/maps/', added: '2026-12-30' },
     { id: 'flags', group: 'world' },
-    { id: 'constellations', group: 'world' },
+    { id: 'constellations', group: 'world', href: '/skills/constellations/', added: '2026-12-30' },
     { id: 'anatomy', group: 'science' },
     { id: 'periodic-table', group: 'science', href: '/skills/periodic-table/', added: '2026-12-30' },
     { id: 'clouds', group: 'science' },

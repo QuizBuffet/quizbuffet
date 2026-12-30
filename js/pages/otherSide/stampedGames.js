@@ -3,7 +3,7 @@
 // typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a set,
 // challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano), Morse once a
 // round was finished (qb_morse), maps once a round was finished (qb_maps), detective once a case was answered (qb_detective), Is this rude? once a round was played (qb_manners), shorthand once a round was finished (qb_sh), famous words once a
-// round was finished (qb_words). A game added
+// round was finished (qb_words), constellations once a round was finished (qb_sky). A game added
 // later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -31,5 +31,7 @@ export function stampedGames() {
   if (sh && sh.plays > 0) done.add('shorthand');
   const fw = read('qb_words');
   if (fw && fw.plays > 0) done.add('famous-words');
+  const sky = read('qb_sky');
+  if (sky && sky.plays > 0) done.add('constellations');
   return done;
 }

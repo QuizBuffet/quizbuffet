@@ -18,7 +18,7 @@ export const OTHER_SIDE = {
     { id: 'morse', group: 'words' },
     { id: 'famous-words', group: 'words' },
     { id: 'languages', group: 'words' },
-    { id: 'maps', group: 'world' },
+    { id: 'maps', group: 'world', href: '/skills/maps/', added: '2026-12-30' },
     { id: 'flags', group: 'world' },
     { id: 'constellations', group: 'world' },
     { id: 'anatomy', group: 'science' },

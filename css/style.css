@@ -8674,3 +8674,64 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 @media (max-height: 700px) { #seo-static .mm-full .mm-hint { display: none; } }
 #seo-static .mm-typed { margin: 0 0 4px; color: var(--os-text2); font-weight: 700; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
+
+/* Map games (/skills/maps/, scripts/build-maps.mjs and js/pages/maps/*; prefix mp-, see "Map games"
+   in CLAUDE.md). The page carries mm-hub and reuses the Mental math blocks (big buttons, X, scorecard,
+   samples, FAQ) and the Army test review list; these are its own pieces, in the hub's fixed colours. */
+#seo-static .mp-stat, #seo-static .mp-lead { min-height: 1.5em; margin: 0 0 12px; text-align: center; color: var(--os-text2); font-size: 15px; }
+#seo-static .mp-h { margin: 24px 0 4px; font-size: 26px; text-align: center; }
+#seo-static .mp-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; }
+#seo-static .mp-regions .mm-bigbtn { min-height: 92px; }
+#seo-static .mp-regions .mm-bigt { font-size: 22px; }
+#seo-static .mp-regions .mm-bigs { font-size: 14px; text-align: center; }
+#seo-static .mp-one { grid-template-columns: 1fr; }
+@media (min-width: 600px) { #seo-static .mp-regions:not(.mp-one) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* a round, full screen */
+#seo-static #mp-app.mp-full { position: fixed; inset: 0; z-index: 400; margin: 0; background: #0a1130; padding: calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+#seo-static #mp-app.mp-full[data-view="result"] { overflow-y: auto; overscroll-behavior: contain; display: block; }
+#seo-static .mp-run { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 1100px; margin: 0 auto; }
+#seo-static .mp-hud { min-height: 44px; align-items: center; padding-right: 54px; flex-wrap: wrap; }
+#seo-static .mp-ask { margin: 4px 0 8px; text-align: center; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(20px, 5.5vw, 28px); line-height: 1.25; color: #fff; }
+#seo-static .mp-ask b { color: var(--os-gold-l); }
+#seo-static .mp-stage { position: relative; flex: 1 1 auto; min-height: 0; border-radius: 14px; border: 1px solid #2c3a76; background: #0d1845; overflow: hidden; }
+#seo-static .mp-map { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+#seo-static .mp-shapes path { stroke: #d9b14a; stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#seo-static .mp-shapes .mp-a { fill: #2f3f86; }
+#seo-static .mp-shapes .mp-o { fill: #18224c; stroke: #59639a; }
+#seo-static .mp-shapes .mp-ok { fill: #3fae5c; stroke: #fff; stroke-width: 1.5px; }
+#seo-static .mp-shapes .mp-no { fill: #e0705a; stroke: #fff; stroke-width: 1.5px; }
+#seo-static .mp-shapes .mp-t { fill: #f0d588; stroke: #fff; stroke-width: 1.5px; }
+@media (hover: hover) { #seo-static .mp-shapes .mp-a:hover { fill: #4458c4; } }
+#seo-static .mp-ring { fill: rgba(240, 213, 136, 0.14); stroke: #f0d588; stroke-width: 1.5px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+#seo-static .mp-ring-ok { fill: rgba(63, 174, 92, 0.55); stroke: #8fe3a1; stroke-dasharray: none; }
+#seo-static .mp-ring-no { fill: rgba(224, 112, 90, 0.55); stroke: #ffad9c; stroke-dasharray: none; }
+#seo-static .mp-ring-t { fill: none; stroke-width: 3px; stroke-dasharray: none; pointer-events: none; }
+#seo-static .mp-zoom { position: absolute; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 6px; }
+#seo-static .mp-zb { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--os-gold-l); background: #151f4a; color: #fff; font: inherit; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+#seo-static .mp-zb:hover, #seo-static .mp-zb:focus-visible { background: var(--os-gold-l); color: var(--os-ink); }
+#seo-static .mp-panel { flex: 0 0 auto; padding: 10px 0 0; text-align: center; }
+#seo-static .mp-hint { margin: 0; font-size: 15px; color: var(--os-text2); }
+#seo-static .mp-note { min-height: 1.4em; margin: 4px 0 0; font-size: 15px; font-weight: 700; color: #ffd9a0; }
+#seo-static .mp-verdict { margin: 6px 0 8px; font-size: 18px; font-weight: 700; }
+#seo-static .mp-next { min-width: 200px; }
+#seo-static .mp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#seo-static .mp-c { min-height: 58px; flex-direction: row; flex-wrap: wrap; gap: 4px 8px; padding: 8px 10px; font-size: 17px; font-weight: 700; }
+#seo-static .mp-c:disabled { opacity: 1; }
+#seo-static .mp-cn { overflow-wrap: anywhere; }
+#seo-static .mp-key { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--os-gold); color: var(--os-gold-l); font-size: 13px; }
+@media (pointer: coarse) { #seo-static .mp-key { display: none; } }
+#seo-static .mp-c-ok { background: #1d4a2c; border-color: #8fe3a1; }
+#seo-static .mp-c-no { background: #5a2318; border-color: #ffad9c; }
+#seo-static .mp-tag { flex-basis: 100%; font-size: 14px; font-weight: 700; color: #fff; }
+#seo-static .mp-result { max-width: 760px; margin: 44px auto 0; }
+#seo-static .mp-rq { margin: 2px 0; color: #fff; font-weight: 700; }
+#seo-static .mp-rq b { color: var(--os-gold-l); }
+@media (max-height: 640px) { #seo-static .mp-hint { display: none; } #seo-static .mp-ask { margin: 0 0 4px; } }
+/* the static samples and lists */
+#seo-static .mp-sample-svg { display: block; width: 100%; max-width: 240px; height: 150px; margin: 0 auto 8px; }
+#seo-static .mp-sample-svg path { fill: #2f3f86; stroke: #f0d588; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#seo-static .mp-samples { grid-template-columns: 1fr; }
+@media (min-width: 600px) { #seo-static .mp-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#seo-static .mp-list { margin: 8px 0; padding: 4px 14px; border-radius: 12px; background: var(--os-panel); }
+#seo-static .mp-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; color: var(--os-gold-l); }
+#seo-static .mp-list p { margin: 0 0 10px; }

@@ -84,8 +84,8 @@
   </script>
 
   <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
-  <link rel="preload" as="style" href="/css/style.min.css?v=53d699ff" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=53d699ff"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=2bc7caa9" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=2bc7caa9"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -207,6 +207,11 @@
       <div id="mm-app" class="mm-app" data-view="home">
       <div class="mm-big">
         <button type="button" class="mm-bigbtn mm-go" data-act="play" disabled><span class="mm-bigt">Start</span><span class="mm-bigs">Questions that never stop. Play as long as you like.</span></button>
+        <div class="mm-lvpick" role="group" aria-labelledby="mm-lvh">
+          <p class="mm-lab" id="mm-lvh">Or pick the level to start at</p>
+          <div class="mm-lvrow"><button type="button" class="mm-lvbtn" data-act="lv" data-lv="1" aria-pressed="false" disabled>Level 1</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="2" aria-pressed="false" disabled>Level 2</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="3" aria-pressed="false" disabled>Level 3</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="4" aria-pressed="false" disabled>Level 4</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="5" aria-pressed="false" disabled>Level 5</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="6" aria-pressed="false" disabled>Level 6</button></div>
+          <p class="mm-sub">Level 1 is the easiest. Each level is harder, and levels 5 and 6 add negative numbers.</p>
+        </div>
         <div class="mm-big2">
           <button type="button" class="mm-bigbtn mm-chal" data-act="go" disabled><span class="mm-bigt">1-minute challenge</span><span class="mm-bigs">60 seconds, harder as you go</span></button>
         <button type="button" class="mm-bigbtn mm-learn" data-act="learn" disabled><span class="mm-bigt">Learn it</span><span class="mm-bigs">881 problems in 17 lessons, from the 1877 book</span></button>

@@ -26,7 +26,7 @@ function hudHtml(run) {
   if (run.kind === 'challenge') {
     const x = comboX(run.combo);
     return `<div class="mm-hud mm-hud-c">
-          <span class="mm-clock"><span class="mm-lab">${esc(t('mm.time'))}</span><b id="mm-clock">${Math.max(0, Math.ceil((run.deadline - Date.now()) / 1000))}</b></span>
+          ${run.endless ? `<span><span class="mm-lab">${esc(t('mm.right'))}</span><b>${fmtNum(run.right)}</b></span>` : `<span class="mm-clock"><span class="mm-lab">${esc(t('mm.time'))}</span><b id="mm-clock">${Math.max(0, Math.ceil((run.deadline - Date.now()) / 1000))}</b></span>`}
           <span><span class="mm-lab">${esc(t('mm.score'))}</span><b id="mm-score">${fmtNum(run.score)}</b></span>
           <span class="mm-combo${x > 1 ? ' mm-hot' : ''}"><span class="mm-lab">${esc(t('mm.combo'))}</span><b>${fmtNum(run.combo)}</b>${x > 1 ? `<i>${esc(t('mm.comboX', { x }))}</i>` : ''}</span>
           <span><span class="mm-lab">${esc(t('mm.levelLabel'))}</span><b>${run.lv}</b></span>
@@ -42,12 +42,13 @@ function afterHtml(run) {
   if (!l) return '';
   const unit = l.p.u ? ` ${esc(l.p.u)}` : '';
   const head = l.ok
-    ? `<p class="mm-verdict mm-ok"><span aria-hidden="true">&#10003;</span> ${esc(t('mm.right'))}${l.pts ? ` <b>+${fmtNum(l.pts)}</b>` : ''}</p>`
+    ? `<p class="mm-verdict mm-ok"><span aria-hidden="true">&#10003;</span> ${esc(t('mm.right'))}: ${fmtNum(l.p.a)}${l.p.u ? ` ${esc(l.p.u)}` : ''}${l.pts ? ` <b>+${fmtNum(l.pts)}</b>` : ''}</p>`
     : `<p class="mm-verdict mm-no"><span aria-hidden="true">&#10007;</span> ${esc(l.skip ? t('mm.skipped') : t('mm.wrong'))} ${esc(t('mm.answerIs', { a: fmtNum(l.p.a) }))}${unit}</p>`;
+  const typed = run.kind === 'challenge' && !l.skip && l.got != null ? `<p class="mm-typed">${esc(t('mm.youTyped', { a: fmtNum(l.got) }))}</p>` : '';
   const next = run.kind === 'challenge' ? '' : `<button type="button" class="mm-btn mm-btn-gold" data-act="next" id="mm-next">${esc(t(run.i + 1 >= run.list.length ? 'mm.finish' : 'mm.next'))}</button>`;
   const tr = !l.ok && run.kind !== 'challenge' ? trickFor(l.p.x) : null;
   const trick = tr ? `<div class="mm-trick"><p class="mm-lab">${esc(t(`mm.trick.${tr.key}`))}</p><ol>${tr.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>` : '';
-  return `${head}<p class="mm-work"><span class="mm-lab">${esc(t('mm.worked'))}</span> ${esc(exprText(l.p.x))}${unit}</p>${trick}${next}${run.kind === 'challenge' ? '' : reportHtml(run)}`;
+  return `${typed}${head}<p class="mm-work"><span class="mm-lab">${esc(t('mm.worked'))}</span> ${esc(exprText(l.p.x))}${unit}</p>${trick}${next}${run.kind === 'challenge' ? '' : reportHtml(run)}`;
 }
 
 export function runHtml(run) {
@@ -59,13 +60,14 @@ export function runHtml(run) {
         <p class="mm-q" id="mm-q">${esc(p.q)}</p>
         <form class="mm-form" data-form="answer" autocomplete="off">
           <label class="mm-sr" for="mm-in">${esc(t('mm.answer'))}</label>
-          <input id="mm-in" class="mm-in" type="text" inputmode="numeric" pattern="[0-9,]*" maxlength="7" enterkeyhint="go"${shown ? ' disabled' : ''} aria-describedby="mm-after">
+          <input id="mm-in" class="mm-in" type="text" inputmode="numeric" pattern="-?[0-9,]*" maxlength="8" enterkeyhint="go"${shown ? ' disabled' : ''} aria-describedby="mm-after">
           <button type="submit" class="mm-btn mm-btn-gold"${shown ? ' disabled' : ''}>${esc(t('mm.check'))}</button>
           ${run.kind === 'challenge' ? `<button type="button" class="mm-btn" data-act="skip">${esc(t('mm.skip'))}</button>` : ''}
         </form>
-        ${shown ? '' : keypadHtml(false)}
+        ${shown ? '' : keypadHtml(false, !!run.endless)}
         <div class="mm-after" id="mm-after" aria-live="polite">${afterHtml(run)}</div>
-        ${run.kind === 'challenge' ? `<p class="mm-hint">${esc(t('mm.goHint', { at: MM.COMBO_AT, x: MM.COMBO_X }))}</p>` : ''}
+        ${run.endless ? `<button type="button" class="mm-btn mm-btn-gold mm-done" data-act="done">${esc(t('mm.done'))}</button>` : ''}
+        ${run.kind === 'challenge' ? `<p class="mm-hint">${esc(t(run.endless ? 'mm.playHint' : 'mm.goHint', { at: MM.COMBO_AT, x: MM.COMBO_X }))}</p>` : ''}
         <button type="button" class="mm-link" data-act="home">${esc(t('mm.quit'))}</button>
       </div>`;
 }

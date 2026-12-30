@@ -31,6 +31,19 @@ export function genProblem(lv, rand) {
       () => { const [pl] = pick(NOUNS), c = int(2, 9), n = int(3, 12); return { q: `At ${c} cents each, how many ${pl} can you buy for ${c * n} cents?`, x: `${c * n}/${c}`, u: pl }; },
       () => { const a = int(3, 9), b = int(3, 9), c = int(2, 19); return { q: `How many are ${a} times ${b}, and ${c} more?`, x: `${a}*${b}+${c}` }; },
     ],
+    // levels 5 and 6 are only reached on an endless Start round: negative answers (owner
+    // 2026-12-30: zero and up early like the book, negatives at the hard levels of Start)
+    5: [
+      () => { const a = int(1, 20), b = a + int(1, 20); return { q: `${a} \u2212 ${b} = ?`, x: `${a}-${b}` }; },
+      () => { const a = int(2, 30), b = int(1, 30); return { q: `\u2212${a} + ${b} = ?`, x: `-${a}+${b}` }; },
+      () => { const a = int(2, 15), b = int(2, 15); return { q: `\u2212${a} \u2212 ${b} = ?`, x: `-${a}-${b}` }; },
+    ],
+    6: [
+      () => { const a = int(2, 9), b = int(2, 9); return { q: `(\u2212${a}) \u00d7 ${b} = ?`, x: `(-${a})*${b}` }; },
+      () => { const a = int(10, 40), b = int(10, 40), c = int(5, 30); return { q: `${a} \u2212 ${b} \u2212 ${c} = ?`, x: `${a}-${b}-${c}`, ok: a - b - c < 0 }; },
+      () => { const b = int(2, 9), n = int(2, 9); return { q: `\u2212${b * n} \u00f7 ${b} = ?`, x: `-${b * n}/${b}` }; },
+      () => { const a = int(2, 9), b = int(2, 9), c = int(10, 60); return { q: `${a} \u00d7 ${b} \u2212 ${c} = ?`, x: `${a}*${b}-${c}`, ok: a * b - c < 0 }; },
+    ],
   };
   for (;;) {
     const p = pick(kinds[lv])();

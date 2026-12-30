@@ -1,11 +1,12 @@
-// The one set of listeners for #mm-app: buttons (data-act), the answer form, the challenge's
-// check-as-you-type (a right number moves on at once), and the share buttons.
+// The one set of listeners for #mm-app: buttons (data-act), the answer form (an answer counts
+// only on Check or Enter, owner 2026-12-30: "I should be seeing what I entered"), and the share buttons.
 import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { renderMm } from './renderMm.js';
 import { startChallenge } from './startChallenge.js';
 import { startLesson, startDaily } from './startSet.js';
 import { readAnswer } from './readAnswer.js';
+import { endChallenge } from './endChallenge.js';
 import { answerChallenge } from './answerChallenge.js';
 import { answerSet } from './answerSet.js';
 import { nextInSet } from './nextInSet.js';
@@ -24,13 +25,13 @@ function share(btn, act) {
   if (act === 'more') navigator.share?.({ text }).catch(() => {});
 }
 
-// A number pad key: a digit or delete changes the answer box (and fires input, so the challenge
-// checks as you go); Check submits.
+// A number pad key: a digit or delete changes the answer box; Check submits.
 function pressKey(root, key) {
   const box = root.querySelector('#mm-in');
   if (!box || box.disabled) return;
   if (key === 'ok') { box.form.requestSubmit(); return; }
-  box.value = key === 'del' ? box.value.slice(0, -1) : (box.value + key).slice(0, 7);
+  if (key === 'neg') box.value = box.value.startsWith('-') ? box.value.slice(1) : `-${box.value}`;
+  else box.value = key === 'del' ? box.value.slice(0, -1) : (box.value + key).slice(0, 8);
   box.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
@@ -45,6 +46,8 @@ export function bindMm(ctx) {
     if (act === 'copy' || act === 'more' || act === 'wa') { share(b, act); return; }
     if (act !== 'skip') clearInterval(ctx.tick);
     if (act === 'go') startChallenge(ctx);
+    else if (act === 'play') startChallenge(ctx, true);
+    else if (act === 'done') endChallenge(ctx);
     else if (act === 'learn') needLessons(ctx, () => { ctx.view = 'learn'; renderMm(ctx); });
     else if (act === 'lesson') needLessons(ctx, () => startLesson(ctx, Number(b.dataset.lesson)));
     else if (act === 'daily') startDaily(ctx);
@@ -61,9 +64,8 @@ export function bindMm(ctx) {
     if (v === null) { box.setAttribute('aria-invalid', 'true'); box.placeholder = t('mm.badInput'); box.value = ''; return; }
     if (ctx.run.kind === 'challenge') answerChallenge(ctx, v); else answerSet(ctx, v);
   });
-  root.addEventListener('input', e => {
-    if (e.target.id !== 'mm-in' || ctx.run?.kind !== 'challenge') return;
-    if (readAnswer(e.target.value) === ctx.run.cur.a) answerChallenge(ctx, ctx.run.cur.a);
+  root.ownerDocument.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && root.classList.contains('mm-full') && !e.target.closest?.('.rq')) { clearInterval(ctx.tick); ctx.run = null; ctx.view = 'home'; renderMm(ctx); }
   });
   root.addEventListener('keydown', e => {
     if (e.key === 'Enter' && ctx.view === 'run' && ctx.run?.last && ctx.run.kind !== 'challenge' && e.target.id !== 'mm-next' && !e.target.closest('.rq')) { e.preventDefault(); nextInSet(ctx); }

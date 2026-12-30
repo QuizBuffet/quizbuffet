@@ -139,6 +139,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
           <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
         </ul>
       </section>
+      <p class="os-also"><span class="os-also-k">${esc(t('os.alsoKicker'))}</span> <a href="/iq-test/">${esc(t('os.alsoArmy'))}</a> <span class="os-also-s">${esc(t('os.alsoArmySub'))}</span></p>
       <section class="os-warm" id="os-warm" aria-labelledby="os-warm-h">
         <div class="os-warm-intro">
           <p class="os-kicker">${esc(t('os.warmKicker'))}</p>

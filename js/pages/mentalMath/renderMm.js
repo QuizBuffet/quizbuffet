@@ -21,8 +21,13 @@ export function renderMm(ctx, focus = 'top') {
         : v === 'done' ? setDoneHtml(ctx.result)
           : v === 'err' ? errHtml()
             : homeHtml(homeState(ctx.store, true));
-  ctx.root.innerHTML = html;
+  // a round and its scorecard play full screen (owner 2026-12-30), with an X to leave
+  const full = v === 'run' || v === 'card';
+  ctx.root.innerHTML = full ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mm.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
   ctx.root.dataset.view = v;
+  ctx.root.classList.toggle('mm-full', full);
+  document.documentElement.classList.toggle('mm-lock', full);
+  if (full) ctx.root.scrollTop = focus === 'top' ? 0 : ctx.root.scrollTop;
   if (navigator.share) for (const b of ctx.root.querySelectorAll('.mm-more')) b.hidden = false;
   const coarse = matchMedia('(pointer: coarse)').matches;
   for (const box of ctx.root.querySelectorAll('#mm-in')) if (coarse) box.setAttribute('inputmode', 'none');
@@ -33,7 +38,7 @@ export function renderMm(ctx, focus = 'top') {
     next?.focus({ preventScroll: true });
     next?.scrollIntoView({ block: 'nearest' });
   }
-  if (focus === 'top') {
+  if (focus === 'top' && !full) {
     // a problem starts with the game box at the top of the screen, so the whole pad fits on a phone
     const r = ctx.root.getBoundingClientRect();
     if (r.top < 0 || r.top > (v === 'run' ? 8 : innerHeight * 0.6)) ctx.root.scrollIntoView({ block: 'start' });

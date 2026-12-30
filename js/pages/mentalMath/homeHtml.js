@@ -1,6 +1,7 @@
 // The top of the mental math box (also drawn by the build with an empty store, buttons disabled,
-// so the script's first draw moves nothing): the two big buttons Learn it and 1-minute challenge
-// (owner 2026-12-30), then the player's card (rank, best score, day streak, badges) and the Daily 10.
+// so the script's first draw moves nothing): one big Start (endless play, no clock) over the
+// 1-minute challenge and Learn it
+// (owner 2026-12-30: "where is start?"), then the player's card (rank, best score, day streak, badges) and the Daily 10.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { MM } from '../../data/mentalMath.js';
@@ -9,6 +10,7 @@ import { rankOf } from './rankOf.js';
 import { dailyCardHtml } from './dailyCardHtml.js';
 import { badgesHtml } from './badgesHtml.js';
 import { flame } from './flame.js';
+import { learnLine } from './learnLine.js';
 
 
 export function homeHtml(s) {
@@ -21,8 +23,11 @@ export function homeHtml(s) {
   const streakSub = st.n ? t(st.today ? 'mm.streakToday' : 'mm.streakKeep') : '';
   return `
       <div class="mm-big">
-        <button type="button" class="mm-bigbtn mm-learn" data-act="learn"${off}><span class="mm-bigt">${esc(t('mm.learn'))}</span><span class="mm-bigs">${esc(t('mm.learnSub'))}</span></button>
-        <button type="button" class="mm-bigbtn mm-go" data-act="go"${off}><span class="mm-bigt">${esc(t('mm.go'))}</span><span class="mm-bigs">${esc(t('mm.goSub', { n: MM.SECONDS }))}</span></button>
+        <button type="button" class="mm-bigbtn mm-go" data-act="play"${off}><span class="mm-bigt">${esc(t('mm.start'))}</span><span class="mm-bigs">${esc(t('mm.startSub'))}</span></button>
+        <div class="mm-big2">
+          <button type="button" class="mm-bigbtn mm-chal" data-act="go"${off}><span class="mm-bigt">${esc(t('mm.go'))}</span><span class="mm-bigs">${esc(t('mm.goSub', { n: MM.SECONDS }))}</span></button>
+        <button type="button" class="mm-bigbtn mm-learn" data-act="learn"${off}><span class="mm-bigt">${esc(t('mm.learn'))}</span><span class="mm-bigs">${esc(learnLine(s.lessons))}</span></button>
+        </div>
       </div>
       <div class="mm-me">
         <div class="mm-tile mm-rank"><span class="mm-lab">${esc(t('mm.rankLabel'))}</span><b>${esc(rankName)}</b><span class="mm-bar" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span><span class="mm-sub">${esc(toNext)}</span></div>

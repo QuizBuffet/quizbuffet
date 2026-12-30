@@ -8462,8 +8462,11 @@ html.low-data #seo-static .os-pic img, html.low-data #home-os .osp-art img, html
 #seo-static .mm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 #seo-static .mm-app { min-height: 520px; }
 #seo-static .mm-big { display: grid; gap: 12px; margin: 8px 0 16px; }
+#seo-static .mm-big2 { display: grid; gap: 12px; }
+#seo-static .mm-done { display: block; width: 100%; margin: 12px 0 4px; min-height: 52px; }
 #seo-static .mm-bigbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 92px; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--os-gold); background: var(--os-panel); color: #fff; cursor: pointer; font: inherit; }
-#seo-static .mm-bigbtn.mm-go { background: var(--os-gold-l); border-color: var(--os-gold-l); color: var(--os-ink); }
+#seo-static .mm-bigbtn.mm-go { background: var(--os-gold-l); border-color: var(--os-gold-l); color: var(--os-ink); min-height: 112px; }
+#seo-static .mm-go .mm-bigt { font-size: 36px; }
 #seo-static .mm-bigt { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; }
 #seo-static .mm-bigs { font-size: 15px; font-weight: 600; color: var(--os-text2); }
 #seo-static .mm-go .mm-bigs { color: var(--os-ink); }
@@ -8585,7 +8588,7 @@ html.low-data #seo-static .os-pic img, html.low-data #home-os .osp-art img, html
 #seo-static .mm-other { margin: 32px 0 0; text-align: center; color: var(--os-text2); }
 #seo-static .os-warm-msg a { color: var(--os-gold-l); }
 @media (min-width: 600px) {
-  #seo-static .mm-big { grid-template-columns: 1fr 1fr; }
+  #seo-static .mm-big2 { grid-template-columns: 1fr 1fr; }
   #seo-static .mm-bigbtn { min-height: 120px; }
   #seo-static .mm-badges ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #seo-static .mm-run { padding: 20px 24px; }
@@ -8607,3 +8610,67 @@ html.low-data #seo-static .os-pic img, html.low-data #home-os .osp-art img, html
 #seo-static .mm-run .rq-note, #seo-static .mm-run .rq-done { color: var(--os-text2); }
 #seo-static .mm-credit { margin: 12px 0 0; font-size: 15px; text-align: center; color: var(--os-text2); }
 #seo-static .mm-credit a { color: var(--os-gold-l); }
+
+/* The 1917 Army test (/iq-test/, scripts/build-army-test.mjs and js/pages/armyTest/*; prefix at-,
+   see "1917 Army test" in CLAUDE.md). The page carries mm-hub too and reuses the Mental math
+   blocks (buttons, game box, number pad, scorecard, samples, FAQ); these are its own pieces. */
+#seo-static .at-fun { margin: 8px 0 14px; padding: 12px 14px; border-radius: 12px; border: 2px dashed var(--os-gold); color: var(--os-text2); font-size: 16px; }
+#seo-static .at-fun b { color: #fff; }
+#seo-static .at-parts { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+#seo-static .at-parts li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 14px; border-radius: 12px; background: var(--os-panel); border: 1px solid #2c3a76; }
+#seo-static .at-parts li span, #seo-static .at-meta, #seo-static .at-best { color: var(--os-text2); font-size: 15px; }
+#seo-static .at-meta, #seo-static .at-best { margin: 6px 0 12px; text-align: center; }
+#seo-static .at-best { color: var(--os-gold-l); font-weight: 700; }
+#seo-static .at-h { text-align: center; }
+#seo-static .at-dir { margin: 0 0 12px; text-align: center; color: #fff; font-size: 17px; }
+#seo-static .at-ex { padding: 12px; border-radius: 12px; border: 1px dashed var(--os-gold); text-align: center; }
+#seo-static .at-ex .mm-q { margin: 6px 0; min-height: 0; }
+#seo-static .at-ex-a { margin: 0; color: var(--os-gold-l); font-weight: 700; }
+#seo-static .at-hud { flex-wrap: wrap; }
+#seo-static .at-clock b { font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; color: var(--os-gold-l); }
+#seo-static .at-row, #seo-static .at-tiles, #seo-static .at-pair { flex-wrap: wrap; gap: 8px 12px; }
+#seo-static .at-row span:not(.mm-sr), #seo-static .at-gap { min-width: 2.2em; padding: 4px 8px; border-radius: 8px; background: #0a1130; border: 1px solid #3a4a8c; }
+#seo-static .at-gap { border: 2px dashed var(--os-gold-l); color: var(--os-gold-l); }
+#seo-static .at-tiles span { padding: 4px 10px; border-radius: 8px; background: #f6efdf; color: #1c2947; font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 700; }
+#seo-static .at-dot { color: var(--os-gold-l); }
+#seo-static .at-picks { display: grid; gap: 10px; }
+#seo-static .at-two { grid-template-columns: 1fr 1fr; }
+#seo-static .at-four { grid-template-columns: 1fr 1fr; }
+#seo-static .at-pick { min-height: 64px; flex-direction: row; gap: 10px; font-size: 20px; font-weight: 700; }
+#seo-static .at-key { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--os-gold); color: var(--os-gold-l); font-size: 14px; }
+@media (pointer: coarse) { #seo-static .at-key { display: none; } }
+#seo-static .at-card-parts { display: grid; gap: 4px; margin: 12px 0 6px; text-align: left; }
+#seo-static .at-card-parts div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(10, 17, 48, 0.6); }
+#seo-static .at-card-parts dt { color: var(--os-text2); font-weight: 700; }
+#seo-static .at-card-parts dd { margin: 0; color: #fff; font-weight: 800; }
+#seo-static .at-rev { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: var(--os-panel); text-align: left; }
+#seo-static .at-rev summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; color: var(--os-gold-l); }
+#seo-static .at-rev ol { margin: 0; padding-left: 22px; }
+#seo-static .at-rev li { padding: 8px 0; border-top: 1px solid #2c3a76; }
+#seo-static .at-rev .mm-q { margin: 4px 0; min-height: 0; justify-content: flex-start; text-align: left; font-size: 18px; }
+#seo-static .at-yours { margin: 2px 0; font-weight: 700; }
+#seo-static .at-ok .at-yours { color: #8fe3a1; }
+#seo-static .at-no .at-yours { color: #ffad9c; }
+#seo-static .at-right { margin: 2px 0; color: #fff; }
+#seo-static .at-rev .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .at-rev .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .at-rev .rq-pick { color: #fff; }
+#seo-static .at-rev .rq-reason, #seo-static .at-rev .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .at-rev .rq-reason:hover, #seo-static .at-rev .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .at-rev .rq-note, #seo-static .at-rev .rq-done { color: var(--os-text2); }
+#seo-static .os-also { margin: 28px auto 0; max-width: 760px; padding: 14px 18px; border-radius: 12px; border: 2px solid var(--os-gold); background: var(--os-panel); text-align: center; color: var(--os-text2); font-size: 16px; }
+#seo-static .os-also-k { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--os-gold-l); }
+#seo-static .os-also a { color: #fff; font-family: 'Libre Baskerville', Georgia, serif; font-size: 20px; font-weight: 700; }
+#seo-static .os-also-s { display: block; margin-top: 4px; }
+
+/* Mental math full screen (owner 2026-12-30: a round opens full screen with an X; Phone: the
+   number pad pinned at the bottom on phones) */
+html.mm-lock, html.mm-lock body { overflow: hidden; }
+#seo-static #mm-app.mm-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; }
+#seo-static #mm-app.mm-full > .mm-run, #seo-static #mm-app.mm-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; }
+#seo-static .mm-full .mm-pad { order: 10; margin-top: auto; padding-top: 10px; position: sticky; bottom: 0; background: var(--os-panel); }
+#seo-static .mm-x { position: fixed; top: calc(env(safe-area-inset-top) + 10px); right: 12px; z-index: 401; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--os-gold-l); background: #151f4a; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#seo-static .mm-x:hover, #seo-static .mm-x:focus-visible { background: var(--os-gold-l); color: var(--os-ink); }
+@media (max-height: 700px) { #seo-static .mm-full .mm-hint { display: none; } }
+#seo-static .mm-typed { margin: 0 0 4px; color: var(--os-text2); font-weight: 700; }
+#seo-static .mm-key-wide { grid-column: 1 / -1; }

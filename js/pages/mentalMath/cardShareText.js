@@ -5,5 +5,5 @@ import { shareUrl } from './shareUrl.js';
 
 export function cardShareText(r, rankName) {
   const streak = r.streak > 1 ? ` ${t('mm.shareStreak', { count: r.streak, n: fmtNum(r.streak) })}` : '';
-  return `${t('mm.shareText', { points: fmtNum(r.score), combo: fmtNum(r.bestCombo), right: fmtNum(r.right), rank: rankName })}${streak}\n${shareUrl('challenge')}`;
+  return `${t(r.endless ? 'mm.sharePlay' : 'mm.shareText', { points: fmtNum(r.score), combo: fmtNum(r.bestCombo), right: fmtNum(r.right), rank: rankName })}${streak}\n${shareUrl('challenge')}`;
 }

@@ -1,12 +1,13 @@
 // One answer (or Skip) in the challenge. Right: points = the problem's level points times the
 // combo multiplier, the combo grows, and every MM.STEP right answers raise the level. Wrong or
 // skipped: the combo resets, the level drops one, and the fix stays until Next (a right answer
-// holds for MM.RIGHT_MS, then the next problem comes by itself). Problems keep coming until the clock runs out.
+// holds for MM.RIGHT_MS, then the next problem comes by itself, or at once on Next). Problems keep coming until the clock runs out.
 import { MM } from '../../data/mentalMath.js';
 import { comboX } from './comboX.js';
 import { freshProblem } from './startChallenge.js';
 import { renderMm } from './renderMm.js';
 import { keepPlay } from './keepPlay.js';
+import { topLevel } from './topLevel.js';
 
 export function answerChallenge(ctx, value, skip = false) {
   const run = ctx.run;
@@ -19,9 +20,9 @@ export function answerChallenge(ctx, value, skip = false) {
     const pts = MM.POINTS[p.lv - 1] * comboX(run.combo);
     run.score += pts;
     run.last = { ok, p, pts, got: value };
-    if (run.up >= MM.STEP && run.lv < (run.endless ? MM.POINTS.length : 4)) { run.lv += 1; run.up = 0; }
+    if (run.up >= MM.STEP && run.lv < topLevel(run)) { run.lv += 1; run.up = 0; }
     keepPlay(ctx);
-    hold(ctx, run, value, MM.RIGHT_MS);
+    hold(ctx, run, MM.RIGHT_MS);
     return;
   }
   run.combo = 0; run.wrong += 1; run.up = 0;
@@ -31,12 +32,7 @@ export function answerChallenge(ctx, value, skip = false) {
   // a miss stays on screen with the fix until the player presses Next (owner 2026-12-30: it went
   // by too fast); in the 1-minute challenge the clock keeps running meanwhile
   run.lock = true;
-  renderMm(ctx, 'none');
-  const box = ctx.root.querySelector('#mm-in');
-  if (box) { box.disabled = true; box.value = skip ? '' : String(value ?? ''); }
-  const next = ctx.root.querySelector('#mm-next');
-  next?.focus({ preventScroll: true });
-  next?.scrollIntoView({ block: 'nearest' });
+  renderMm(ctx, 'next');
 }
 
 export function nextChallenge(ctx) {
@@ -49,14 +45,14 @@ export function nextChallenge(ctx) {
 }
 
 // The answered problem stays on screen with what was typed and how it scored (owner 2026-12-30:
-// "you see what you typed and how it scored"), then the next problem comes.
-function hold(ctx, run, value, ms) {
+// "you see what you typed and how it scored"), then the next problem comes. The gold key is Next
+// meanwhile, so the player can go on at once; then the timer finds another problem and does nothing.
+function hold(ctx, run, ms) {
+  const held = run.cur;
   run.lock = true;
-  renderMm(ctx, 'none');
-  const box = ctx.root.querySelector('#mm-in');
-  if (box) { box.disabled = true; box.value = String(value ?? ''); }
+  renderMm(ctx, 'next');
   setTimeout(() => {
-    if (ctx.run !== run || Date.now() >= run.deadline) return;
+    if (ctx.run !== run || run.cur !== held || !run.lock || Date.now() >= run.deadline) return;
     run.lock = false;
     run.last = null;
     run.cur = freshProblem(run.lv, run.used);

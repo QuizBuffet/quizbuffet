@@ -1,0 +1,55 @@
+// A challenge round (endless Start and the 1-minute challenge) drawn as a game (owner build notes
+// 2026-12-30): the top bar, the level bar, three raised counters, the question in a gold-framed
+// card with the answer in a big slot, the number pad with one gold Check/Next key, Skip, I'm done
+// (endless) and Stop and go back. From 900px wide the pad and its buttons sit in a right column.
+// Same rules and scoring as before: only the look and the controls changed.
+import { t } from '../../i18n/t.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
+import { MM } from '../../data/mentalMath.js';
+import { esc } from './esc.js';
+import { gameBarHtml } from './gameBarHtml.js';
+import { levelBarHtml } from './levelBarHtml.js';
+import { gameTilesHtml } from './gameTilesHtml.js';
+import { gamePadHtml } from './gamePadHtml.js';
+import { gameAfterHtml } from './gameAfterHtml.js';
+import { confettiHtml } from './confettiHtml.js';
+
+function slotHtml(run) {
+  const l = run.last;
+  if (!l) {
+    return `<label class="mm-sr" for="mm-in">${esc(t('mm.answer'))}</label>
+            <input id="mm-in" class="mg-slot" type="text" inputmode="numeric" pattern="-?[0-9,]*" maxlength="8" enterkeyhint="go" placeholder="?" aria-describedby="mm-after">`;
+  }
+  const got = l.skip || l.got == null ? '?' : fmtNum(l.got);
+  const shown = l.ok || l.skip ? esc(got) : `<s>${esc(got)}</s>`;
+  return `<p class="mg-slot mg-filled"><span class="mm-sr">${esc(t('mm.answer'))}:</span> ${shown}</p>`;
+}
+
+export function gameHtml(run) {
+  const l = run.last;
+  const n = run.right + run.wrong + (l ? 0 : 1);
+  const state = l ? (l.ok ? ' mg-ok' : ' mg-miss') : '';
+  return `
+      <div class="mg${run.endless ? ' mg-endless' : ''}">
+        ${gameBarHtml(run.lv)}
+        <div class="mg-main">
+          ${levelBarHtml(run)}
+          ${gameTilesHtml(run)}
+          <div class="mg-card${state}">
+            ${l?.ok ? confettiHtml() : ''}
+            <p class="mg-kick">${esc(t('mm.g.qn', { n: fmtNum(n) }))}</p>
+            <p class="mg-q" id="mm-q">${esc(run.cur.q)}</p>
+            <form class="mg-form" data-form="answer" autocomplete="off">${slotHtml(run)}</form>
+            <div class="mg-after" id="mm-after" aria-live="polite">${l ? gameAfterHtml(run) : `<p class="mg-tip">${esc(t('mm.g.tap'))}</p><p class="mg-pays">${esc(t('mm.g.pays', { at: MM.COMBO_AT, x: MM.COMBO_X }))}</p>`}</div>
+          </div>
+        </div>
+        <div class="mg-side">
+          ${gamePadHtml(!!l, !!run.endless)}
+          <div class="mg-acts">
+            <button type="button" class="mg-btn" data-act="skip"${l ? ' disabled' : ''}>${esc(t('mm.skip'))}</button>
+            ${run.endless ? `<button type="button" class="mg-btn mg-btn-done" data-act="done">${esc(t('mm.done'))}</button>` : ''}
+          </div>
+          <button type="button" class="mg-stop" data-act="home">${esc(t('mm.quit'))}</button>
+        </div>
+      </div>`;
+}

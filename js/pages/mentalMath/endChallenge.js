@@ -27,7 +27,7 @@ export function endChallenge(ctx) {
   const rank = rankOf(store.best).i;
   trackEvent(run.endless ? 'mental_math_play' : 'mental_math_challenge', { score: run.score, right: run.right, combo: run.bestCombo, level: run.lv });
   const streak = mmStreak(store, flashDay()).n;
-  ctx.result = { endless: !!run.endless, date: fmtDate(new Date()), streak, score: run.score, right: run.right, bestCombo: run.bestCombo, lv: run.lv, best: store.best, newBest: newBest && run.score > 0, rank, newRank: rank > before, badges };
+  ctx.result = { endless: !!run.endless, date: fmtDate(new Date()), streak, score: run.score, right: run.right, total: run.right + run.wrong, bestCombo: run.bestCombo, lv: run.lv, best: store.best, newBest: newBest && run.score > 0, rank, newRank: rank > before, badges };
   ctx.view = 'card';
   renderMm(ctx, 'top');
 }

@@ -1,0 +1,23 @@
+// The three raised counters of a challenge round: Score, Right (Time in the 1-minute challenge,
+// #mm-clock, which the ticker updates) and Combo, drawn as MM.COMBO_AT dots that fill one by one,
+// then the x2 badge lights up gold. The combo has its own words for screen readers.
+import { t } from '../../i18n/t.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
+import { MM } from '../../data/mentalMath.js';
+import { esc } from './esc.js';
+import { comboX } from './comboX.js';
+
+export function gameTilesHtml(run) {
+  const x = comboX(run.combo);
+  const lit = Math.min(run.combo, MM.COMBO_AT);
+  const dots = Array.from({ length: MM.COMBO_AT }, (_, i) => `<span class="${i < lit ? 'mg-on' : ''}"></span>`).join('');
+  const sr = x > 1 ? t('mm.g.comboSrHot', { count: run.combo, n: fmtNum(run.combo), x }) : t('mm.g.comboSr', { count: run.combo, n: fmtNum(run.combo) });
+  const mid = run.endless
+    ? `<div class="mg-tile"><span class="mg-lab">${esc(t('mm.right'))}</span><b>${fmtNum(run.right)}</b></div>`
+    : `<div class="mg-tile mg-time"><span class="mg-lab">${esc(t('mm.time'))}</span><b id="mm-clock">${Math.max(0, Math.ceil((run.deadline - Date.now()) / 1000))}</b></div>`;
+  return `<div class="mg-tiles">
+          <div class="mg-tile"><span class="mg-lab">${esc(t('mm.score'))}</span><b id="mm-score">${fmtNum(run.score)}</b></div>
+          ${mid}
+          <div class="mg-tile mg-combo${x > 1 ? ' mg-hot' : ''}"><span class="mg-lab">${esc(t('mm.combo'))}</span><span class="mm-sr">${esc(sr)}</span><span class="mg-dots" aria-hidden="true">${dots}<i>x${MM.COMBO_X}</i></span></div>
+        </div>`;
+}

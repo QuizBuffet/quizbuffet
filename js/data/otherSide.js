@@ -25,7 +25,7 @@ export const OTHER_SIDE = {
     { id: 'periodic-table', group: 'science' },
     { id: 'clouds', group: 'science' },
     { id: 'drawing', group: 'hands' },
-    { id: 'knots', group: 'hands' },
+    { id: 'knots', group: 'hands', href: '/skills/knots/', added: '2026-12-30' },
     { id: 'chess', group: 'hands' },
     { id: 'manners', group: 'hands' },
     { id: 'detective', group: 'hands' },

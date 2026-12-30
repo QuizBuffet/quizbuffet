@@ -9504,3 +9504,80 @@ html.dr-lock, html.dr-lock body { overflow: hidden; }
 @media (max-height: 700px) { #seo-static .ch-goal { display: none; } #seo-static .ch-stage { width: min(100%, calc(100dvh - 290px)); } }
 #seo-static .ch-d.ch-last:not(.ch-sel) > .ch-rk, #seo-static .ch-d.ch-last:not(.ch-sel) > .ch-fl { color: #2a1d0c; }
 #seo-static #ch-app.mm-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; }
+/* Flag quiz (/skills/flags/, scripts/build-flags.mjs and js/pages/flags/*; prefix fq-, see "Flag
+   quiz" in CLAUDE.md). The page carries mm-hub and reuses the Mental math blocks (big Start, game
+   box, top line, verdict, scorecard, samples, FAQ) and its full screen (html.mm-lock, .mm-x); these
+   are its own pieces. Flags sit on a light plate so dark and light flags both read. */
+#seo-static .fq-h { margin: 18px 0 8px; font-family: Inter, system-ui, sans-serif; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--os-gold-l); }
+#seo-static .fq-opts { display: grid; gap: 8px; }
+#seo-static .fq-modes { grid-template-columns: 1fr 1fr; }
+#seo-static .fq-regs { grid-template-columns: 1fr 1fr; }
+#seo-static .fq-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 10px 12px; border-radius: 12px; border: 2px solid #3a4a8c; background: var(--os-panel); color: #fff; font: inherit; text-align: left; cursor: pointer; }
+#seo-static .fq-opt b { font-size: 17px; }
+#seo-static .fq-opt span { font-size: 14px; color: var(--os-text2); }
+#seo-static .fq-opt[aria-pressed="true"] { border-color: var(--os-gold-l); box-shadow: 0 0 0 2px var(--os-gold-l); }
+#seo-static .fq-opt[aria-pressed="true"] b::before { content: "\2713  "; color: var(--os-gold-l); }
+#seo-static .fq-opt:disabled { cursor: default; }
+#seo-static .fq-plays { margin: 12px 0 0; text-align: center; color: var(--os-text2); font-size: 15px; }
+#seo-static .fq-flag { display: flex; justify-content: center; margin: 10px 0 4px; }
+#seo-static .fq-img, #seo-static .fq-cimg, #seo-static .fq-rimg, #seo-static .fq-simg { display: block; object-fit: contain; background: #ecebe5; border-radius: 6px; }
+#seo-static .fq-img { width: min(100%, 360px); height: clamp(120px, 26vh, 220px); padding: 6px; }
+#seo-static .fq-ask { margin: 8px 0; text-align: center; color: var(--os-text2); font-weight: 700; font-size: 16px; }
+#seo-static .fq-name { min-height: 2.2em; margin: 4px 0 10px; }
+#seo-static .fq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#seo-static .fq-choice { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 60px; padding: 10px 8px; border-radius: 12px; border: 2px solid var(--os-gold); background: #24306a; color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+#seo-static .fq-find .fq-choice { padding: 8px; }
+#seo-static .fq-cimg { width: 100%; height: clamp(64px, 13vh, 120px); padding: 4px; }
+#seo-static .fq-choice .at-key { position: absolute; top: 6px; left: 6px; background: #151f4a; }
+#seo-static .fq-cname { overflow-wrap: anywhere; text-align: center; }
+#seo-static .fq-choice:disabled { cursor: default; }
+#seo-static .fq-choice.fq-ok { border-color: #8fe3a1; background: #1d4a32; }
+#seo-static .fq-choice.fq-no { border-color: #ffad9c; border-style: dashed; background: #4a2430; }
+#seo-static .fq-choice.fq-dim { border-color: #3a4a8c; color: var(--os-text2); }
+#seo-static .fq-tag { font-size: 14px; font-weight: 800; }
+#seo-static .fq-tag-ok { color: #8fe3a1; }
+#seo-static .fq-tag-no { color: #ffad9c; }
+@media (hover: hover) { #seo-static .fq-choice:not(:disabled):hover, #seo-static .fq-opt:not(:disabled):hover { box-shadow: 0 0 0 3px var(--os-gold-l); } }
+#seo-static .fq-mean { margin: 10px auto 0; padding: 10px 14px; max-width: 560px; border-radius: 10px; border: 1px dashed var(--os-gold); text-align: left; }
+#seo-static .fq-mean p { margin: 0 0 4px; color: #fff; font-size: 16px; }
+#seo-static .fq-mean .mm-lab { color: var(--os-gold-l); font-size: 14px; }
+#seo-static .fq-mean a, #seo-static .fq-srcs a { color: var(--os-gold-l); }
+#seo-static .fq-src { font-size: 14px; }
+#seo-static .fq-src, #seo-static .fq-src a { color: var(--os-text2); }
+#seo-static .fq-src a { color: var(--os-gold-l); }
+#seo-static .fq-next { display: flex; width: 100%; margin: 12px 0 0; min-height: 52px; }
+#seo-static .fq-run .rq { margin-top: 10px; }
+#seo-static .fq-run .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .fq-run .rq-toggle:hover, #seo-static .fq-run .rq-toggle[aria-expanded="true"] { color: #fff; }
+#seo-static .fq-run .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .fq-run .rq-pick { color: #fff; }
+#seo-static .fq-run .rq-reason, #seo-static .fq-run .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .fq-run .rq-reason:hover, #seo-static .fq-run .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .fq-run .rq-note, #seo-static .fq-run .rq-done { color: var(--os-text2); }
+#seo-static .fq-revh { text-align: center; margin-top: 18px; }
+#seo-static .fq-rev, #seo-static .fq-means { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; text-align: left; }
+#seo-static .fq-rev li, #seo-static .fq-means li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--os-panel); }
+#seo-static .fq-rev li > span { display: flex; flex-direction: column; }
+#seo-static .fq-rimg { flex: 0 0 auto; width: 72px; height: 48px; padding: 2px; }
+#seo-static .fq-means h3 { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 18px; }
+#seo-static .fq-means .fq-mean { margin: 6px 0 0; max-width: none; }
+#seo-static .fq-simg { width: 180px; height: 120px; padding: 4px; margin: 0 0 8px; }
+#seo-static .fq-sch { color: var(--os-text2) !important; }
+#seo-static .fq-srcs { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: var(--os-panel); }
+#seo-static .fq-srcs summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; color: var(--os-gold-l); }
+#seo-static .fq-srcs ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+#seo-static .fq-srcs li { margin: 2px 0; overflow-wrap: anywhere; }
+/* full screen: the game box fills the screen; on phones the choices and Next sit at the bottom */
+#seo-static #fq-app.fq-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; }
+#seo-static #fq-app.fq-full > .mm-run, #seo-static #fq-app.fq-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; }
+#seo-static .fq-full .fq-run .fq-choices { margin-top: auto; }
+@media (max-width: 599px) {
+  #seo-static .fq-full .fq-run { padding: 10px; }
+  #seo-static .fq-full .fq-choices { order: 10; position: sticky; bottom: 0; padding-top: 8px; background: var(--os-panel); }
+  #seo-static .fq-full .fq-after { order: 11; }
+  /* once answered, the marked choices stay in place and the verdict and Next follow them */
+  #seo-static .fq-full .fq-done .fq-choices { position: static; }
+  #seo-static .fq-full .fq-done .fq-img { height: clamp(90px, 16vh, 140px); }
+  #seo-static .fq-full .fq-done .fq-cimg { height: clamp(52px, 9vh, 90px); }
+}
+@media (min-width: 600px) { #seo-static .fq-regs { grid-template-columns: repeat(3, 1fr); } }

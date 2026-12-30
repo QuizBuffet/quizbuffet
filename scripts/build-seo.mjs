@@ -39,6 +39,7 @@ import { buildShorthandPage } from './build-shorthand.mjs';
 import { buildSkyPage } from './build-sky.mjs';
 import { buildDrawingPage } from './build-drawing.mjs';
 import { buildChessPage } from './build-chess.mjs';
+import { buildFlagsPage, flagsLastmod } from './build-flags.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2343,6 +2344,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/skills/manners/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-manners.mjs'), lastCommitDate('data/manners/scenarios.json'), lastCommitDate('js/data/manners.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/constellations/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-sky.mjs'), lastCommitDate('data/sky/src'), lastCommitDate('js/data/sky.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/chess/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-chess.mjs'), lastCommitDate('js/data/chess.js'), lastCommitDate('js/pages/chess')].sort().pop() });
+  urls.push({ loc: `${SITE}/skills/flags/`, priority: '0.7', changefreq: 'monthly', lastmod: flagsLastmod(lastCommitDate) });
   urls.push({ loc: `${SITE}/skills/typing/`, priority: '0.7', changefreq: 'monthly', lastmod: typingLastmod(lastCommitDate) });
   urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
@@ -2595,7 +2597,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', 'shorthand', 'constellations', 'drawing', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', 'shorthand', 'constellations', 'drawing', 'flags', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2687,6 +2689,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/drawing/ (${drw.count} Spencerian strokes and letters checked)`);
   const chess = buildChessPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/chess/ (${chess.count} lessons from Capablanca's Chess Fundamentals, engine perft checked)`);
+  const fq = buildFlagsPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
+  console.log(`  ✓ skills/flags/ (${fq.count} flags, ${fq.meanings} official meanings)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

@@ -51,7 +51,7 @@ export function buildPeriodicTablePage({ ROOT, SITE, ORG, htmlEscape: esc, build
   const store = { step: 1, plays: 0, best: {} };
   const hero = `
     <header class="mm-hero">
-      <p class="mm-kicker">${esc(t('pt.kicker'))}</p>
+      <p class="mm-kicker">${esc(t('pt.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
       <h1 class="mm-title">${esc(t('pt.h1'))}</h1>
       <p class="mm-tagline">${esc(t('pt.tagline'))}</p>
     </header>`;

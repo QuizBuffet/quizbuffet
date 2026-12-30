@@ -431,7 +431,7 @@ QuizBuffet has two sides: tests and exam prep, and the learn-and-play "Other Sid
 
 ## Mental math (`/mental-math/`, owner voice call 2026-12-30)
 
-Mental math and the 1917 Army test launched as Beta (owner 2026-12-30: "just put beta"): an `.os-beta` tag (key `career.beta`) after the kicker; drop it when the owner says so.
+Every skill game launched from 2026-12-30 on (Mental math, the 1917 Army test, Piano, Periodic table, Morse and the ones after) launches as Beta (owner 2026-12-30: "just put beta"): an `.os-beta` tag (key `career.beta`) after the page kicker in its build script; drop it when the owner says so.
 
 The first Numbers game of the Other Side: a 1-minute challenge, a Daily 10 and the lessons of Ray's New Intellectual Arithmetic (Joseph Ray, 1877, US public domain). **Own top-level URL on purpose** (owner: "quizbuffet.com/mental-math, its own page, the skills page links to it"), an exception to the `/skills/<game>/` rule; it is in `OTHER_SIDE.PATHS` so the nav switch treats it as the Other Side, and its breadcrumb reads Home > Skills > Mental math (`mm.crumbSkills`, owner).
 

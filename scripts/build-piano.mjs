@@ -27,7 +27,7 @@ export function buildPianoPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPa
   const faq = [1, 2, 3, 4].map(i => [t(`pn.faq${i}q`), t(`pn.faq${i}a`)]);
   const hero = `
     <header class="mm-hero">
-      <p class="mm-kicker">${esc(t('pn.kicker'))}</p>
+      <p class="mm-kicker">${esc(t('pn.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
       <h1 class="mm-title">${esc(t('pn.h1'))}</h1>
       <p class="mm-tagline">${esc(t('pn.tagline'))}</p>
     </header>`;

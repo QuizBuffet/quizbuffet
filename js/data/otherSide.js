@@ -19,7 +19,7 @@ export const OTHER_SIDE = {
     { id: 'famous-words', group: 'words' },
     { id: 'languages', group: 'words' },
     { id: 'maps', group: 'world' },
-    { id: 'flags', group: 'world' },
+    { id: 'flags', group: 'world', href: '/skills/flags/', added: '2026-12-30' },
     { id: 'constellations', group: 'world' },
     { id: 'anatomy', group: 'science' },
     { id: 'periodic-table', group: 'science' },

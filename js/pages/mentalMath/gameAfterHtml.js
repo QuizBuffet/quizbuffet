@@ -7,18 +7,20 @@ import { MM } from '../../data/mentalMath.js';
 import { esc } from './esc.js';
 import { exprText } from './exprText.js';
 import { trickFor } from './trickFor.js';
+import { comboX } from './comboX.js';
 
 export function gameAfterHtml(run) {
   const l = run.last;
   if (!l) return '';
   const unit = l.p.u ? ` ${esc(l.p.u)}` : '';
   if (l.ok) {
-    const left = MM.COMBO_AT - run.combo;
-    const combo = left > 0
-      ? t('mm.g.near', { count: left, n: fmtNum(left), x: MM.COMBO_X })
-      : t('mm.g.hot', { n: fmtNum(run.combo), x: MM.COMBO_X });
+    // how far the next step of the climbing multiplier is (x2 at 3 in a row, x3 at 6, no cap)
+    const x = comboX(run.combo);
+    const left = MM.COMBO_AT - (run.combo % MM.COMBO_AT);
+    const near = t('mm.g.near', { count: left, n: fmtNum(left), x: x + 1 });
+    const combo = x > 1 ? `${t('mm.g.hot', { n: fmtNum(run.combo), x })} ${near}` : near;
     return `<p class="mg-yes"><span>${esc(t('mm.g.correct'))}</span> <b class="mg-chip">+${fmtNum(l.pts)}</b></p>
-          <p class="mg-near${left > 0 ? '' : ' mg-hotline'}">${esc(combo)}</p>`;
+          <p class="mg-near${x > 1 ? ' mg-hotline' : ''}">${esc(combo)}</p>`;
   }
   const tr = trickFor(l.p.x);
   const trick = tr ? `<div class="mg-trick"><p class="mg-lab">${esc(t(`mm.trick.${tr.key}`))}</p><ol>${tr.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>` : '';

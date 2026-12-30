@@ -8,7 +8,6 @@ export const MM = {
   SET: 10,              // problems in a lesson set and in the Daily 10
   RIGHT_MS: 900,       // how long a right answer stays on screen in the challenge (a miss waits for Next)
   COMBO_AT: 3,          // the 3rd right answer in a row and every one after it pays double
-  COMBO_X: 2,
   POINTS: [10, 20, 30, 40, 50, 60], // per right answer, by level; 5 and 6 (negatives) only on an endless Start round
   STEP: 3,              // right answers that raise the challenge one level (a miss lowers it)
   QUICK_LEN: 60,        // longest problem text the challenge and the Daily 10 use

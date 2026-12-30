@@ -40,7 +40,7 @@ export function gameHtml(run) {
             <p class="mg-kick">${esc(t('mm.g.qn', { n: fmtNum(n) }))}</p>
             <p class="mg-q" id="mm-q">${esc(run.cur.q)}</p>
             <form class="mg-form" data-form="answer" autocomplete="off">${slotHtml(run)}</form>
-            <div class="mg-after" id="mm-after" aria-live="polite">${l ? gameAfterHtml(run) : `<p class="mg-tip">${esc(t('mm.g.tap'))}</p><p class="mg-pays">${esc(t('mm.g.pays', { at: MM.COMBO_AT, x: MM.COMBO_X }))}</p>`}</div>
+            <div class="mg-after" id="mm-after" aria-live="polite">${l ? gameAfterHtml(run) : `<p class="mg-tip">${esc(t('mm.g.tap'))}</p><p class="mg-pays">${esc(t('mm.g.pays', { at: MM.COMBO_AT, at2: MM.COMBO_AT * 2 }))}</p>`}</div>
           </div>
         </div>
         <div class="mg-side">

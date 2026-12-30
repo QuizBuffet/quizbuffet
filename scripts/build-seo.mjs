@@ -29,6 +29,7 @@ import { buildOtherSidePage } from './build-other-side.mjs';
 import { buildMentalMathPage } from './build-mental-math.mjs';
 import { buildArmyTestPage } from './build-army-test.mjs';
 import { buildPianoPage } from './build-piano.mjs';
+import { buildPeriodicTablePage } from './build-periodic-table.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2322,6 +2323,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/skills/`, priority: '0.7', changefreq: 'weekly', lastmod: maxDate(lastCommitDate('scripts/build-other-side.mjs'), lastCommitDate('js/data/otherSide.js')) });
   urls.push({ loc: `${SITE}/iq-test/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-army-test.mjs'), lastCommitDate('data/army-test/src'), lastCommitDate('js/data/armyTest.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/piano/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-piano.mjs'), lastCommitDate('js/data/piano.js'), lastCommitDate('js/pages/piano')].sort().pop() });
+  urls.push({ loc: `${SITE}/skills/periodic-table/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-periodic-table.mjs'), lastCommitDate('js/data/elements.js'), lastCommitDate('js/data/periodicTable.js')].sort().pop() });
   urls.push({ loc: `${SITE}/mental-math/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-mental-math.mjs'), lastCommitDate('data/mental-math/ray.json'), lastCommitDate('js/data/mentalMath.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/typing/`, priority: '0.7', changefreq: 'monthly', lastmod: typingLastmod(lastCommitDate) });
   urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
@@ -2575,7 +2577,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2647,6 +2649,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ iq-test/ (${at.count} questions in the 1917 Army test bank)`);
   const pn = buildPianoPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/piano/ (piano note reading, ${pn.steps} steps in Beyer's order)`);
+  const pt = buildPeriodicTablePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
+  console.log(`  ✓ skills/periodic-table/ (${pt.count} elements)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

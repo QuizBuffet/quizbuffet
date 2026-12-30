@@ -16,8 +16,6 @@ export const OTHER_SIDE = {
     { id: 'shorthand', group: 'words', href: '/skills/shorthand/', added: '2026-12-30' },
     { id: 'sign-language', group: 'words' },
     { id: 'morse', group: 'words', href: '/skills/morse/', added: '2026-12-30' },
-    { id: 'famous-words', group: 'words' },
-    { id: 'morse', group: 'words' },
     { id: 'famous-words', group: 'words', href: '/skills/famous-words/', added: '2026-12-30' },
     { id: 'languages', group: 'words' },
     { id: 'maps', group: 'world', href: '/skills/maps/', added: '2026-12-30' },
@@ -29,9 +27,7 @@ export const OTHER_SIDE = {
     { id: 'drawing', group: 'hands', href: '/skills/drawing/', added: '2026-12-30' },
     { id: 'knots', group: 'hands' },
     { id: 'chess', group: 'hands' },
-    { id: 'manners', group: 'hands' },
     { id: 'detective', group: 'hands', href: '/skills/detective/', added: '2026-12-30' },
     { id: 'manners', group: 'hands', href: '/skills/manners/', added: '2026-12-30' },
-    { id: 'detective', group: 'hands' },
   ],
 };

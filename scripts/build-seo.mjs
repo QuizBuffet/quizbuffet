@@ -38,6 +38,7 @@ import { buildFamousWordsPage, famousWordsLastmod } from './build-famous-words.m
 import { buildShorthandPage } from './build-shorthand.mjs';
 import { buildSkyPage } from './build-sky.mjs';
 import { buildDrawingPage } from './build-drawing.mjs';
+import { buildChessPage } from './build-chess.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2341,6 +2342,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/skills/maps/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-maps.mjs'), lastCommitDate('data/maps'), lastCommitDate('js/data/maps.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/manners/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-manners.mjs'), lastCommitDate('data/manners/scenarios.json'), lastCommitDate('js/data/manners.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/constellations/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-sky.mjs'), lastCommitDate('data/sky/src'), lastCommitDate('js/data/sky.js')].sort().pop() });
+  urls.push({ loc: `${SITE}/skills/chess/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-chess.mjs'), lastCommitDate('js/data/chess.js'), lastCommitDate('js/pages/chess')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/typing/`, priority: '0.7', changefreq: 'monthly', lastmod: typingLastmod(lastCommitDate) });
   urls.push({ loc: `${SITE}/college/`, priority: '0.6', changefreq: 'monthly', lastmod: maxDate(lastCommitDate('scripts/build-college.mjs'), lastCommitDate('data/college.json')) });
   for (const b of BOOKING_URLS) urls.push({ loc: b.loc, priority: '0.6', changefreq: 'monthly', lastmod: b.lastmod });
@@ -2683,6 +2685,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/constellations/ (${sky.figs} star patterns, ${sky.stars} stars from the Bright Star Catalogue)`);
   const drw = buildDrawingPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
   console.log(`  ✓ skills/drawing/ (${drw.count} Spencerian strokes and letters checked)`);
+  const chess = buildChessPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
+  console.log(`  ✓ skills/chess/ (${chess.count} lessons from Capablanca's Chess Fundamentals, engine perft checked)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

@@ -1,0 +1,22 @@
+// A tap (or Enter) on a square: picks one of the player's pieces, moves the picked piece there
+// when it is a legal target, or drops the pick. A pawn reaching the last rank asks which piece.
+import { legalMoves } from './legalMoves.js';
+import { playerMove } from './playerMove.js';
+import { renderChess } from './renderChess.js';
+
+export function tapSquare(ctx, sq) {
+  const g = ctx.g;
+  if (!g || g.over || g.busy || g.promo || g.pos.turn !== g.player) return;
+  g.focus = sq;
+  const moves = legalMoves(g.pos);
+  if (g.sel >= 0 && g.targets.includes(sq)) {
+    const options = moves.filter(m => m.from === g.sel && m.to === sq);
+    if (options.length > 1) { g.promo = { from: g.sel, to: sq }; renderChess(ctx, 'promo'); return; }
+    playerMove(ctx, options[0]);
+    return;
+  }
+  const mine = moves.filter(m => m.from === sq);
+  if (mine.length && sq !== g.sel) { g.sel = sq; g.targets = [...new Set(mine.map(m => m.to))]; }
+  else { g.sel = -1; g.targets = []; }
+  renderChess(ctx, 'board');
+}

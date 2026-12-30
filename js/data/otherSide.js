@@ -26,8 +26,8 @@ export const OTHER_SIDE = {
     { id: 'clouds', group: 'science' },
     { id: 'drawing', group: 'hands', href: '/skills/drawing/', added: '2026-12-30' },
     { id: 'knots', group: 'hands' },
-    { id: 'chess', group: 'hands' },
     { id: 'detective', group: 'hands', href: '/skills/detective/', added: '2026-12-30' },
     { id: 'manners', group: 'hands', href: '/skills/manners/', added: '2026-12-30' },
+    { id: 'chess', group: 'hands', href: '/skills/chess/', added: '2026-12-30' },
   ],
 };

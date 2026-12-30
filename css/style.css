@@ -9424,3 +9424,83 @@ html.dr-lock, html.dr-lock body { overflow: hidden; }
   #seo-static .dr-score b { font-size: 32px; }
   #seo-static .dr-res { max-height: 30vh; }
 }
+/* Chess lessons (/skills/chess/, scripts/build-chess.mjs and js/pages/chess/*; prefix ch-, see
+   "Chess lessons" in CLAUDE.md). The page carries mm-hub too and reuses the Mental math blocks
+   (buttons, full screen, X, samples, FAQ); these are its own pieces. The board's square and
+   piece colours are fixed like the rest of the hub. */
+#seo-static .ch-progress { margin: 0 0 6px; text-align: center; color: var(--os-text2); font-size: 15px; }
+#seo-static .ch-lh { margin: 18px 0 8px; font-size: 24px; }
+#seo-static .ch-lessons { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
+#seo-static .ch-lessons li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--os-panel); border: 1px solid #2c3a76; }
+#seo-static .ch-lessons li > :not(button) { grid-column: 1; }
+#seo-static .ch-lessons li > button { grid-column: 2; grid-row: 1 / span 4; }
+#seo-static .ch-lessons li.ch-got { border-color: var(--os-gold); }
+#seo-static .ch-ln { font-size: 14px; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .ch-lessons b { font-size: 17px; }
+#seo-static .ch-lg { font-size: 15px; color: var(--os-text2); }
+#seo-static .ch-done { justify-self: start; margin-top: 4px; padding: 1px 10px; border-radius: 999px; background: #3fae5c; color: #0a1130; font-size: 14px; font-weight: 800; }
+/* the board */
+#seo-static .ch-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; border: 3px solid var(--os-gold); border-radius: 6px; overflow: hidden; user-select: none; -webkit-user-select: none; background: #7d6243; }
+#seo-static .ch-sq { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seo-static span.ch-sq { cursor: default; }
+#seo-static .ch-l { background: #eadfc4; }
+#seo-static .ch-d { background: #7d6243; }
+#seo-static .ch-last { box-shadow: inset 0 0 0 100px rgba(240, 213, 136, 0.5); }
+#seo-static .ch-sel { box-shadow: inset 0 0 0 4px #1f5fbf, inset 0 0 0 100px rgba(31, 95, 191, 0.25); }
+#seo-static .ch-chk { background-image: radial-gradient(circle, #ff6b5a 0, #c8321e 55%, transparent 72%); }
+#seo-static .ch-tg::after { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(10, 17, 48, 0.6); }
+#seo-static .ch-tc::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid rgba(10, 17, 48, 0.6); }
+#seo-static .ch-sq:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 6px #0a1130; z-index: 1; }
+#seo-static .ch-rk, #seo-static .ch-fl { position: absolute; font-size: clamp(10px, 2.6vw, 13px); font-weight: 800; line-height: 1; pointer-events: none; }
+#seo-static .ch-rk { top: 3px; left: 3px; }
+#seo-static .ch-fl { bottom: 2px; right: 3px; }
+#seo-static .ch-l > .ch-rk, #seo-static .ch-l > .ch-fl { color: #4a3519; }
+#seo-static .ch-d > .ch-rk, #seo-static .ch-d > .ch-fl { color: #fbf6ea; }
+#seo-static .ch-pc { width: 86%; height: 86%; pointer-events: none; }
+#seo-static .ch-pc g { stroke-width: 1.6; stroke-linejoin: round; }
+#seo-static .ch-pw g { fill: #fdfaf2; stroke: #141a33; }
+#seo-static .ch-pb g { fill: #141a33; stroke: #f0d588; }
+#seo-static .ch-pw .ch-eye { fill: #141a33; stroke: none; }
+#seo-static .ch-pb .ch-eye { fill: #f0d588; stroke: none; }
+#seo-static .ch-cut { fill: none; stroke-width: 1.8; }
+/* a lesson in play (full screen, see "Mental math full screen") */
+#seo-static .ch-play { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 600px; margin: 0 auto; }
+#seo-static .ch-head { text-align: center; padding: 0 44px; }
+#seo-static .ch-kick { margin: 0; font-size: 14px; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .ch-title { margin: 2px 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.2; }
+#seo-static .ch-goal { margin: 0 0 8px; font-size: 15px; color: var(--os-text2); }
+#seo-static .ch-stage { position: relative; width: min(100%, calc(100dvh - 290px)); min-width: 260px; margin: 0 auto; }
+#seo-static .ch-play:has(.ch-end) .ch-stage { width: min(100%, calc(100dvh - 400px)); min-width: 220px; }
+#seo-static .ch-status { min-height: 1.4em; margin: 8px 0 0; text-align: center; font-size: 16px; font-weight: 700; color: #fff; }
+#seo-static .ch-foot { margin-top: auto; padding-top: 8px; position: sticky; bottom: 0; background: #0a1130; text-align: center; }
+#seo-static .ch-foot .mm-row { margin: 6px 0 0; }
+#seo-static .ch-tip { margin: 0 auto; max-width: 520px; text-align: left; }
+#seo-static .ch-tip summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .ch-tip p, #seo-static .ch-best { margin: 0 0 6px; font-size: 15px; color: var(--os-text2); }
+#seo-static .ch-promo { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(10, 17, 48, 0.94); }
+#seo-static .ch-promo p { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
+#seo-static .ch-pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#seo-static .ch-pro { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 104px; min-height: 84px; padding: 6px; border-radius: 12px; border: 2px solid var(--os-gold); background: var(--os-panel); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+#seo-static .ch-pro .ch-pc { width: 48px; height: 48px; }
+#seo-static .ch-pro:hover, #seo-static .ch-pro:focus-visible { background: #24306a; outline: 2px solid var(--os-gold-l); }
+#seo-static .ch-end { padding: 4px 0 2px; }
+#seo-static .ch-verdict { margin: 0; font-size: 22px; font-weight: 800; }
+#seo-static .ch-ok .ch-verdict { color: #8fe3a1; }
+#seo-static .ch-no .ch-verdict { color: #ffad9c; }
+#seo-static .ch-why { margin: 4px 0; font-size: 16px; color: #fff; }
+#seo-static .ch-end .rq { margin-top: 4px; text-align: center; }
+#seo-static .ch-end .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .ch-end .rq-toggle:hover, #seo-static .ch-end .rq-toggle[aria-expanded="true"] { color: #fff; }
+#seo-static .ch-end .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .ch-end .rq-pick { color: #fff; }
+#seo-static .ch-end .rq-reason, #seo-static .ch-end .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .ch-end .rq-reason:hover, #seo-static .ch-end .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .ch-end .rq-note, #seo-static .ch-end .rq-done { color: var(--os-text2); }
+/* the positions on the static page */
+#seo-static .ch-samples h3 { margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 18px; }
+#seo-static .ch-samples .ch-board { max-width: 300px; margin: 6px auto 10px; }
+#seo-static .ch-samples p { color: var(--os-text2); }
+#seo-static .ch-samples .ch-line { color: #fff; font-weight: 700; }
+@media (max-height: 700px) { #seo-static .ch-goal { display: none; } #seo-static .ch-stage { width: min(100%, calc(100dvh - 290px)); } }
+#seo-static .ch-d.ch-last:not(.ch-sel) > .ch-rk, #seo-static .ch-d.ch-last:not(.ch-sel) > .ch-fl { color: #2a1d0c; }
+#seo-static #ch-app.mm-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; }

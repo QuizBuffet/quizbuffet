@@ -1,12 +1,9 @@
 // Which Other Side skills this browser has stamped in the hub's passport, read from what the
 // games already save (nothing new is stored): typing once a lesson was passed or a counted page
-// typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a set,
-// challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano), Morse once a
-// round was finished (qb_morse), maps once a round was finished (qb_maps), detective once a case was answered (qb_detective), Is this rude? once a round was played (qb_manners), shorthand once a round was finished (qb_sh), famous words once a
-// round was finished (qb_words), constellations once a round was finished (qb_sky). A game added
-// challenge or Daily 10 was finished (qb_mm), drawing once a letter or exercise was checked or a
-// paper exercise marked drawn (qb_draw). A game added
-// later gets its own line here.
+// typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a
+// set, challenge or Daily 10 was finished (qb_mm), and every newer game once a round, case or
+// exercise was finished in its own key (qb_piano, qb_morse, qb_maps, qb_detective, qb_manners,
+// qb_sh, qb_words, qb_sky, qb_draw). A game added later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
 }

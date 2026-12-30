@@ -76,7 +76,7 @@ export function buildArmyTestPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStati
   const total = AT.PARTS.reduce((s, p) => s + p.n, 0);
   const hero = `
     <header class="mm-hero">
-      <p class="mm-kicker">${esc(t('at.kicker'))}</p>
+      <p class="mm-kicker">${esc(t('at.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
       <h1 class="mm-title">${esc(t('at.h1'))}</h1>
       <p class="mm-tagline">${esc(t('at.tagline'))}</p>
     </header>`;

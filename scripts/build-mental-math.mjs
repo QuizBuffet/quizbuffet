@@ -44,7 +44,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
   const home = homeHtml({ ready: false, lessons: {}, best: 0, bestRight: 0, bd: {}, streak: { n: 0, today: false }, daily: null, dateText: '' });
   const hero = `
     <header class="mm-hero">
-      <p class="mm-kicker">${esc(t('mm.kicker'))}</p>
+      <p class="mm-kicker">${esc(t('mm.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
       <h1 class="mm-title">${esc(t('mm.h1'))}</h1>
       <p class="mm-tagline">${esc(t('mm.tagline'))}</p>
     </header>`;

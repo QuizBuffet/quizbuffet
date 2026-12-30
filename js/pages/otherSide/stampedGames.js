@@ -3,7 +3,7 @@
 // typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a
 // set, challenge or Daily 10 was finished (qb_mm), and every newer game once a round, case or
 // exercise was finished in its own key (qb_piano, qb_morse, qb_maps, qb_detective, qb_manners,
-// qb_sh, qb_words, qb_sky, qb_draw, qb_chess, qb_wflags, qb_anatomy, qb_knots). A game added later gets its own line here.
+// qb_sh, qb_words, qb_sky, qb_draw, qb_chess, qb_wflags, qb_anatomy). A game added later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
 }
@@ -38,8 +38,6 @@ export function stampedGames() {
   if (ch && ch.plays > 0) done.add('chess');
   const an = read('qb_anatomy');
   if (an && an.plays > 0) done.add('anatomy');
-  const kn = read('qb_knots');
-  if (kn && (kn.plays > 0 || Object.keys(kn.done || {}).length)) done.add('knots');
   const fq = read('qb_wflags');
   if (fq && fq.plays > 0) done.add('flags');
   return done;

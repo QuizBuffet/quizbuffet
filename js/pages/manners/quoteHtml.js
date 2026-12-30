@@ -1,0 +1,13 @@
+// What the 1922 book said (its chapter and a short exact quote) and, when manners changed, the
+// line about today; a situation the book does not cover says it is our own question.
+import { t } from '../../i18n/t.js';
+import { MN } from '../../data/manners.js';
+import { esc } from '../mentalMath/esc.js';
+
+export function quoteHtml(item) {
+  const book = item.ch
+    ? `<figure class="mn-quote"><figcaption>${esc(t('mn.bookSaid', { ch: item.ch, title: MN.CHAPTERS[item.ch] }))}</figcaption><blockquote lang="en">${esc(item.q)}</blockquote></figure>`
+    : `<p class="mn-own">${esc(t('mn.own'))}</p>`;
+  const today = item.today ? `<p class="mn-today"><b>${esc(t('mn.today'))}</b> ${esc(item.today)}</p>` : '';
+  return book + today;
+}

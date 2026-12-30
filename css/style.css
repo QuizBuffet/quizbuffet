@@ -9064,3 +9064,59 @@ html.pt-lock, html.pt-lock body { overflow: hidden; }
 #seo-static .dt-choices li { color: #fff; }
 #seo-static .dt-sample-box summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--os-gold-l); font-weight: 700; }
 #seo-static .dt-sample-box details p { color: #fff; }
+/* Is this rude? (/skills/manners/, scripts/build-manners.mjs and js/pages/manners/*; prefix mn-,
+   see "Is this rude?" in CLAUDE.md). The page carries mm-hub and reuses the Mental math pieces
+   (hero, big Start, game box, scorecard, samples, FAQ, the X); these are its own. A round plays
+   full screen (#mn-app.mn-full, html.mm-lock) with the three answers pinned at the bottom. */
+#seo-static .mn-howline { margin: 0 0 8px; text-align: center; color: var(--os-text2); font-size: 16px; }
+#seo-static .mn-best { margin: 6px 0 12px; text-align: center; color: var(--os-gold-l); font-weight: 700; font-size: 15px; }
+#seo-static .mn-s { margin: 16px 0 8px; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(20px, 5vw, 26px); line-height: 1.4; color: #fff; }
+#seo-static .mn-ask { margin: 0 0 8px; color: var(--os-gold-l); font-weight: 700; font-size: 16px; }
+#seo-static .mn-after { margin: 8px 0 12px; }
+#seo-static .mn-verdict { margin: 0 0 8px; font-size: 20px; font-weight: 800; }
+#seo-static .mn-verdict span { display: block; font-size: 16px; font-weight: 700; color: #fff; }
+#seo-static .mn-why { margin: 0 0 10px; font-size: 17px; line-height: 1.5; color: #fff; }
+#seo-static .mn-quote { margin: 10px 0; padding: 10px 14px; border-left: 4px solid var(--os-gold); border-radius: 0 10px 10px 0; background: #0a1130; }
+#seo-static .mn-quote figcaption { font-size: 14px; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .mn-quote blockquote { margin: 6px 0 0; font-family: 'Libre Baskerville', Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.5; color: #fff; }
+#seo-static .mn-own { margin: 10px 0; font-size: 15px; color: var(--os-text2); font-style: italic; }
+#seo-static .mn-today { margin: 8px 0; font-size: 16px; color: var(--os-text2); }
+#seo-static .mn-today b { color: var(--os-gold-l); }
+#seo-static .mn-foot { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 10px; }
+#seo-static .mn-ans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#seo-static .mn-a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 64px; padding: 8px 4px; border-radius: 14px; border: 2px solid var(--os-gold); background: #24306a; color: #fff; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seo-static .mn-a:not(:disabled):hover, #seo-static .mn-a:focus-visible { background: var(--os-gold-l); border-color: var(--os-gold-l); color: var(--os-ink); }
+#seo-static .mn-a:disabled { cursor: default; }
+#seo-static .mn-a.mn-is-ours { background: #e3f3e6; border-color: #2e7d43; color: #1d5a2c; }
+#seo-static .mn-a.mn-is-miss { background: #fbe6e0; border-color: #b03a22; color: #8a2a16; border-style: dashed; }
+#seo-static .mn-a.mn-is-off { background: transparent; border-color: #3a4a8c; color: var(--os-text2); }
+#seo-static .mn-al { display: inline-flex; align-items: center; gap: 4px; }
+#seo-static .mn-tag { font-size: 13px; font-weight: 700; }
+#seo-static .mn-key { position: absolute; top: 4px; left: 8px; font-size: 13px; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .mn-a:not(:disabled):hover .mn-key, #seo-static .mn-a:focus-visible .mn-key, #seo-static .mn-a:disabled .mn-key { display: none; }
+#seo-static .mn-keys { margin: 0; text-align: center; font-size: 14px; color: var(--os-text2); }
+@media (pointer: coarse) { #seo-static .mn-key, #seo-static .mn-keys { display: none; } }
+#seo-static .mn-next { width: 100%; min-height: 52px; font-size: 18px; }
+#seo-static .mn-band { margin: 8px 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; color: #fff; }
+#seo-static .mn-review { margin: 0; padding: 0; list-style: none; text-align: left; }
+#seo-static .mn-review li { margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: var(--os-panel); }
+#seo-static .mn-rs { margin: 0 0 4px; color: #fff; font-size: 16px; }
+#seo-static .mn-review .at-yours { margin: 2px 0; font-weight: 700; }
+#seo-static .mn-review .at-ok .at-yours, #seo-static .mn-review li.at-ok .at-yours { color: #8fe3a1; }
+#seo-static .mn-review li.at-no .at-yours { color: #ffad9c; }
+#seo-static .mn-review .at-right { margin: 2px 0; color: #fff; }
+#seo-static .mm-samples .mn-s { margin: 0 0 6px; font-size: 18px; }
+#seo-static .mm-samples .mn-quote blockquote, #seo-static .mm-samples .mn-own { color: #fff; }
+#seo-static .mn-run .rq { margin-top: 10px; }
+#seo-static .mn-run .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .mn-run .rq-toggle:hover, #seo-static .mn-run .rq-toggle[aria-expanded="true"] { color: #fff; }
+#seo-static .mn-run .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .mn-run .rq-pick { color: #fff; }
+#seo-static .mn-run .rq-reason, #seo-static .mn-run .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .mn-run .rq-reason:hover, #seo-static .mn-run .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .mn-run .rq-note, #seo-static .mn-run .rq-done { color: var(--os-text2); }
+#seo-static #mn-app.mn-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; }
+#seo-static #mn-app.mn-full > .mn-run, #seo-static #mn-app.mn-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; }
+#seo-static .mn-full .mn-foot { position: sticky; bottom: calc(-12px - env(safe-area-inset-bottom)); margin: auto -14px -14px; padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--os-panel); border-top: 1px solid #3a4a8c; border-radius: 0 0 14px 14px; }
+@media (min-width: 600px) { #seo-static .mn-full .mn-foot { margin: auto -24px -20px; padding: 12px 24px 20px; } }
+#seo-static .mn-run:focus { outline: none; }

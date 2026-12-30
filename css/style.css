@@ -8676,3 +8676,76 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
 /* Beta tag on new Other Side pages (owner 2026-12-30: "just put beta") */
 #seo-static .os-beta { display: inline-block; margin-left: 8px; padding: 1px 10px; border: 1px solid var(--os-gold-l); border-radius: 999px; font: 800 14px/1.5 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--os-gold-l); vertical-align: middle; }
+
+/* Piano note reading (/skills/piano/, scripts/build-piano.mjs and js/pages/piano/*; prefix pn-,
+   see "Piano note reading" in CLAUDE.md). The page carries mm-hub too and reuses the Mental math
+   blocks (big Start, buttons, game box, scorecard, samples, FAQ); these are its own pieces: the
+   staff on a cream sheet, the one-octave keyboard, the step list, and the full screen round. */
+#seo-static .pn-meta, #seo-static .pn-rule { margin: 6px 0; text-align: center; color: var(--os-text2); font-size: 15px; }
+#seo-static .pn-meta { color: var(--os-gold-l); font-weight: 700; }
+#seo-static .pn-h { margin-top: 18px; text-align: center; }
+#seo-static .pn-steps { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+#seo-static .pn-step { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--os-panel); border: 1px solid #2c3a76; }
+#seo-static .pn-sn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 2px dashed #8e98c8; color: #fff; font-weight: 800; }
+#seo-static .pn-done .pn-sn { border: 2px solid var(--os-gold); background: #4458c4; }
+#seo-static .pn-open .pn-sn { border: 2px solid var(--os-gold-l); color: var(--os-gold-l); }
+#seo-static .pn-done { border-color: var(--os-gold); }
+#seo-static .pn-st { display: flex; flex-direction: column; min-width: 0; }
+#seo-static .pn-st b { font-size: 16px; color: #fff; }
+#seo-static .pn-st span { font-size: 14px; color: var(--os-text2); }
+#seo-static .pn-lock .pn-st b { color: var(--os-text2); }
+#seo-static .pn-sbest { color: var(--os-gold-l) !important; }
+#seo-static .pn-step .mm-btn { min-height: 44px; padding: 8px 14px; font-size: 15px; }
+/* the staff: a cream sheet with navy ink, drawn in code */
+#seo-static .pn-paper { padding: 4px 8px; border-radius: 14px; background: #f6efdf; color: #1c2947; box-shadow: 0 0 0 2px var(--os-gold) inset; }
+#seo-static .pn-staff { display: block; width: 100%; height: auto; max-height: 36vh; margin: 0 auto; }
+#seo-static .pn-samples .pn-paper { max-width: 380px; margin-bottom: 6px; }
+#seo-static .pn-samples details p { color: var(--os-text2); }
+#seo-static .pn-samples details b { color: #fff; }
+#seo-static .pn-order { padding-left: 22px; }
+#seo-static .pn-order li { margin: 4px 0; }
+#seo-static .pn-order b { color: #fff; }
+#seo-static .pn-order span { color: var(--os-text2); font-size: 14px; }
+/* a round */
+#seo-static .pn-run { display: flex; flex-direction: column; gap: 8px; }
+#seo-static .pn-hud { flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+#seo-static .pn-hstep { color: var(--os-gold-l); }
+#seo-static .pn-snd { margin-left: auto; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid #8e98c8; background: transparent; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+#seo-static .pn-snd[aria-pressed="true"] { border-color: var(--os-gold-l); color: var(--os-gold-l); }
+#seo-static .pn-title { margin: 0; text-align: center; font-size: 15px; color: var(--os-text2); }
+#seo-static .pn-after { min-height: 104px; text-align: center; }
+#seo-static .pn-ask { margin: 10px 0 0; font-size: 18px; font-weight: 700; color: #fff; }
+#seo-static .pn-pos { margin: 4px 0 6px; font-size: 16px; color: var(--os-text2); }
+#seo-static .pn-after .mm-flag { margin: 4px 0; }
+#seo-static .pn-after .rq { margin-top: 6px; }
+#seo-static .pn-after .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .pn-after .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .pn-after .rq-pick { color: #fff; }
+#seo-static .pn-after .rq-reason, #seo-static .pn-after .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .pn-after .rq-reason:hover, #seo-static .pn-after .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .pn-after .rq-note, #seo-static .pn-after .rq-done { color: var(--os-text2); }
+#seo-static .pn-not { margin: 8px 0; font-weight: 700; color: #ffad9c; }
+/* the keyboard: one octave, C to B */
+#seo-static .pn-kbwrap { margin-top: auto; padding-top: 8px; }
+#seo-static .pn-kb { position: relative; display: flex; width: 100%; max-width: 560px; height: 150px; margin: 0 auto; user-select: none; }
+#seo-static .pn-k { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 0 10px; font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#seo-static .pn-w { flex: 1 1 0; min-width: 0; border: 2px solid #0a1130; border-radius: 0 0 10px 10px; background: #fbf8ef; color: #1c2947; font-size: 17px; }
+#seo-static .pn-b { position: absolute; top: 0; z-index: 1; width: 13%; height: 60%; border: 2px solid #0a1130; border-top: 0; border-radius: 0 0 7px 7px; background: #141a33; color: #fff; font-size: 12px; padding-bottom: 8px; }
+#seo-static .pn-kb-both .pn-b .pn-kl { font-size: 11px; line-height: 1.15; text-align: center; white-space: normal; }
+#seo-static .pn-k:disabled { cursor: default; opacity: 1; }
+#seo-static .pn-k:focus-visible { outline: 3px solid var(--os-gold-l); outline-offset: -5px; }
+@media (hover: hover) { #seo-static .pn-w:not(:disabled):hover { background: #efe6cf; } #seo-static .pn-b:not(:disabled):hover { background: #2c3a76; } }
+#seo-static .pn-w:active { background: #efe6cf; }
+#seo-static .pn-k-right, #seo-static .pn-b.pn-k-right { background: #f0d588; color: #141a33; box-shadow: 0 0 0 3px #d9b14a inset; }
+#seo-static .pn-w.pn-k-wrong { background: #fbe6e0; color: #8a2a16; }
+#seo-static .pn-b.pn-k-wrong { background: #b03a22; color: #fff; }
+#seo-static .pn-mark { width: 20px; height: 20px; }
+#seo-static .pn-b .pn-mark { width: 16px; height: 16px; }
+@media (pointer: coarse) { #seo-static .pn-keys { display: none; } }
+@media (min-width: 700px) { #seo-static .pn-kb { height: 180px; } #seo-static .pn-w { font-size: 19px; } #seo-static .pn-b { font-size: 13px; } }
+/* full screen (owner rule 2026-12-30: play opens full screen with an X; the keys pinned at the bottom) */
+html.pn-lock, html.pn-lock body { overflow: hidden; }
+#seo-static #pn-app.pn-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; }
+#seo-static #pn-app.pn-full > .pn-run, #seo-static #pn-app.pn-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; }
+#seo-static .pn-full .pn-kbwrap { position: sticky; bottom: 0; background: #0a1130; }
+@media (max-height: 700px) { #seo-static .pn-full .pn-title { display: none; } #seo-static .pn-staff { max-height: 30vh; } #seo-static .pn-kb { height: 130px; } }

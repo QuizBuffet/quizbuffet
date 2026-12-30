@@ -11,7 +11,7 @@ export const OTHER_SIDE = {
   GAMES: [
     { id: 'mental-math', group: 'numbers', href: '/mental-math/', added: '2026-12-30' },
     { id: 'subnetting', group: 'numbers', href: '/subnetting/', added: '2026-12-22' },
-    { id: 'piano', group: 'music' },
+    { id: 'piano', group: 'music', href: '/skills/piano/', added: '2026-12-30' },
     { id: 'typing', group: 'words', href: '/skills/typing/', added: '2026-12-27' },
     { id: 'shorthand', group: 'words' },
     { id: 'sign-language', group: 'words' },

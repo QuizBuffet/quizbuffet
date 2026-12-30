@@ -5,7 +5,7 @@
 // exercise was finished in its own key (qb_piano, qb_morse, qb_maps, qb_detective, qb_manners,
 // qb_sh, qb_words, qb_sky, qb_draw, qb_chess). A game added later gets its own line here.
 // typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a set,
-// challenge or Daily 10 was finished (qb_mm), anatomy once a round was finished (qb_anatomy). A game added
+// challenge or Daily 10 was finished (qb_mm), anatomy once a round was finished (qb_anatomy), knots once a lesson was done or the quiz played (qb_knots). A game added
 // later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -41,5 +41,7 @@ export function stampedGames() {
   if (ch && ch.plays > 0) done.add('chess');
   const an = read('qb_anatomy');
   if (an && an.plays > 0) done.add('anatomy');
+  const kn = read('qb_knots');
+  if (kn && (kn.plays > 0 || Object.keys(kn.done || {}).length)) done.add('knots');
   return done;
 }

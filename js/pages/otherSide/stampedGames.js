@@ -1,7 +1,8 @@
 // Which Other Side skills this browser has stamped in the hub's passport, read from what the
 // games already save (nothing new is stored): typing once a lesson was passed or a counted page
 // typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a set,
-// challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano). A game added
+// challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano), Morse once a
+// round was finished (qb_morse). A game added
 // later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -17,5 +18,7 @@ export function stampedGames() {
   if (mm && (mm.plays > 0 || Object.keys(mm.dl || {}).length)) done.add('mental-math');
   const pn = read('qb_piano');
   if (pn && pn.plays > 0) done.add('piano');
+  const mc = read('qb_morse');
+  if (mc && mc.plays > 0) done.add('morse');
   return done;
 }

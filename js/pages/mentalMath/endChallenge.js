@@ -20,6 +20,7 @@ export function endChallenge(ctx) {
   if (newBest) { store.best = run.score; store.bestRight = run.right; }
   store.cb = Math.max(store.cb || 0, run.bestCombo);
   store.plays = (store.plays || 0) + 1;
+  if (run.endless) delete store.play;
   recordDay(store);
   const badges = awardBadges(store, ctx.lessons, { combo: run.bestCombo, score: run.endless ? 0 : run.score });
   saveMm(store);

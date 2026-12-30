@@ -8252,6 +8252,7 @@ html:not(.js) #seo-static .os-filter { display: none; }
 #home-os .osp-art { display: block; overflow: hidden; border-radius: 8px; aspect-ratio: 1; }
 #home-os .osp-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; }
 #home-os .osp-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+#home-os .osp-beta { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.9em; letter-spacing: 0.06em; }
 #home-os .osp-kicker { color: color-mix(in srgb, var(--c-butter) 55%, var(--text)); font: 800 12px/1.3 Nunito, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
 #home-os .osp-title { margin: 0; padding: 0; border: 0; color: var(--text); font: 700 clamp(18px, 2.2vw, 24px)/1.2 'Playfair Display', 'QB Lining', Georgia, serif; }
 #home-os .osp-line { display: none; color: color-mix(in srgb, var(--text-mid) 75%, var(--text)); font: 400 15px/1.45 Nunito, system-ui, sans-serif; }
@@ -8361,6 +8362,8 @@ body { --qb-mid-root: var(--text-mid); --qb-muted-root: var(--text-muted); }
   .container.container-home .cert-card.cert-coming-soon .cert-card-meta { font-size: 17px; }
   .container.container-home .cert-card.cert-coming-soon .cert-card-footer { font-size: 16px; }
   #cert-list .cert-card .cert-card-priority { font-size: 16px; }
+  #cert-list .cert-card.cert-coming-soon { padding-top: 42px; }
+  #cert-list .cert-card.cert-coming-soon .cert-card-priority { top: 14px; left: 20px; }
   .container-home *:is(.hcat-arrange, .hcat-fold) { min-height: 48px; font-size: 18px; }
   .container-home .total-badge-sub { font-size: 18px; }
   .container-home *:is(.hb-kicker, .hb-note) { font-size: 16px; }
@@ -8463,6 +8466,12 @@ html.low-data #seo-static .os-pic img, html.low-data #home-os .osp-art img, html
 #seo-static .mm-app { min-height: 520px; }
 #seo-static .mm-big { display: grid; gap: 12px; margin: 8px 0 16px; }
 #seo-static .mm-big2 { display: grid; gap: 12px; }
+#seo-static .mm-lvpick { display: grid; gap: 6px; justify-items: center; text-align: center; }
+#seo-static .mm-lvrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#seo-static .mm-lvbtn { min-height: 44px; min-width: 88px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--os-gold); background: var(--os-panel); color: #fff; font: 700 15px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+#seo-static .mm-lvbtn:hover, #seo-static .mm-lvbtn:focus-visible { background: #1f2b5e; }
+#seo-static .mm-lvbtn[aria-pressed="true"] { background: var(--os-gold-l); color: #141a33; border-color: var(--os-gold-l); }
+#seo-static .mm-lvbtn:disabled { opacity: 0.6; cursor: default; }
 #seo-static .mm-done { display: block; width: 100%; margin: 12px 0 4px; min-height: 52px; }
 #seo-static .mm-bigbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 92px; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--os-gold); background: var(--os-panel); color: #fff; cursor: pointer; font: inherit; }
 #seo-static .mm-bigbtn.mm-go { background: var(--os-gold-l); border-color: var(--os-gold-l); color: var(--os-ink); min-height: 112px; }
@@ -8676,6 +8685,11 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
 /* Beta tag on new Other Side pages (owner 2026-12-30: "just put beta") */
 #seo-static .os-beta { display: inline-block; margin-left: 8px; padding: 1px 10px; border: 1px solid var(--os-gold-l); border-radius: 999px; font: 800 14px/1.5 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--os-gold-l); vertical-align: middle; }
+#seo-static .os-beta-card { margin: 0 0 6px; align-self: center; font-size: 14px; }
+/* Beta on Other Side games outside the hub colours (typing, subnetting): theme tokens, the pill takes the text colour */
+#seo-static .qb-beta { display: inline-block; margin-left: 8px; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 0.85em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: middle; }
+#seo-static .snt-beta { margin: 0 0 8px; color: var(--text); }
+#seo-static .snt-beta .qb-beta { margin-left: 0; }
 
 /* Piano note reading (/skills/piano/, scripts/build-piano.mjs and js/pages/piano/*; prefix pn-,
    see "Piano note reading" in CLAUDE.md). The page carries mm-hub too and reuses the Mental math
@@ -9665,3 +9679,12 @@ html.an-lock, html.an-lock body { overflow: hidden; }
 #seo-static .an-review .an-no > span:first-child { color: #ffad9c; }
 #seo-static .an-lt { color: var(--os-text2); font-size: 14px; }
 @media (max-height: 640px) { #seo-static .an-full .an-hint { display: none; } #seo-static .an-q { margin: 4px 0; } }
+
+/* Coming soon cards: the build number sits in its own band above the name at every width
+   (owner 2026-12-30: it was drawn on top of the text) */
+#cert-list .cert-card.cert-coming-soon { padding-top: 32px; }
+#cert-list .cert-card.cert-coming-soon .cert-card-priority { top: 10px; line-height: 1.2; }
+@media (min-width: 1200px) {
+  #cert-list .cert-card.cert-coming-soon { padding-top: 42px; }
+  #cert-list .cert-card.cert-coming-soon .cert-card-priority { top: 14px; }
+}

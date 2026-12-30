@@ -4,6 +4,7 @@
 // (owner 2026-12-30: "where is start?"), then the player's card (rank, best score, day streak, badges) and the Daily 10.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
+import { levelPickHtml } from './levelPickHtml.js';
 import { MM } from '../../data/mentalMath.js';
 import { esc } from './esc.js';
 import { rankOf } from './rankOf.js';
@@ -23,7 +24,8 @@ export function homeHtml(s) {
   const streakSub = st.n ? t(st.today ? 'mm.streakToday' : 'mm.streakKeep') : '';
   return `
       <div class="mm-big">
-        <button type="button" class="mm-bigbtn mm-go" data-act="play"${off}><span class="mm-bigt">${esc(t('mm.start'))}</span><span class="mm-bigs">${esc(t('mm.startSub'))}</span></button>
+        <button type="button" class="mm-bigbtn mm-go" data-act="play"${off}><span class="mm-bigt">${esc(t(s.play ? 'mm.cont' : 'mm.start'))}</span><span class="mm-bigs">${esc(s.play ? t('mm.contSub', { score: fmtNum(s.play.score), lv: s.play.lv }) : t('mm.startSub'))}</span></button>
+        ${levelPickHtml(s)}
         <div class="mm-big2">
           <button type="button" class="mm-bigbtn mm-chal" data-act="go"${off}><span class="mm-bigt">${esc(t('mm.go'))}</span><span class="mm-bigs">${esc(t('mm.goSub', { n: MM.SECONDS }))}</span></button>
         <button type="button" class="mm-bigbtn mm-learn" data-act="learn"${off}><span class="mm-bigt">${esc(t('mm.learn'))}</span><span class="mm-bigs">${esc(learnLine(s.lessons))}</span></button>

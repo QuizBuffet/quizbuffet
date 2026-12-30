@@ -75,7 +75,7 @@ export function buildTypingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticP
   ];
   const hero = `<section class="typ-hero">
       <div class="typ-hero-a">
-        <p class="typ-kick">${esc(t('typ.h1'))}</p>
+        <p class="typ-kick">${esc(t('typ.h1'))} <span class="qb-beta">${esc(t('career.beta'))}</span></p>
         <h1 class="typ-h1">${esc(t('typ.heroTitle'))}</h1>
         <p class="typ-hero-p">${esc(t('typ.heroText'))}</p>
         <p class="typ-hero-btns"><a class="typ-btn" href="#books">${esc(t('typ.pickBook'))}</a><a class="typ-btn2" href="#lessons">${esc(t('typ.heroLessons'))}</a></p>

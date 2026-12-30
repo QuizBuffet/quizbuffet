@@ -23,7 +23,7 @@ export function otherSidePromoHtml() {
           <a class="osp-link" href="${OTHER_SIDE.HUB}" data-side-to="other">
             <span class="osp-art"><img src="/icons/skills/other-side-sq240.webp" srcset="/icons/skills/other-side-sq120.webp 120w, /icons/skills/other-side-sq240.webp 240w" sizes="(max-width: 719px) 72px, 112px" width="240" height="240" alt="" loading="lazy" decoding="async"></span>
             <span class="osp-copy">
-              <span class="osp-kicker">${esc(t('osPromo.kicker'))}</span>
+              <span class="osp-kicker">${esc(t('osPromo.kicker'))} <span class="osp-beta">${esc(t('career.beta'))}</span></span>
               <h2 class="osp-title" id="osp-h">${esc(t('osPromo.title'))}</h2>
               <span class="osp-line">${esc(t('osPromo.line'))}</span>
               <span class="osp-has"><b>${esc(t('osPromo.openLabel'))}</b> ${live.map(name).join(' · ')}</span>

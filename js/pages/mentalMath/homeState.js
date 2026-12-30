@@ -8,7 +8,7 @@ import { untilEt } from './untilEt.js';
 export function homeState(store, ready) {
   const day = etDay();
   return {
-    ready, lessons: store.lessons, best: store.best || 0, bestRight: store.bestRight || 0, bd: store.bd,
+    ready, play: store.play || null, lessons: store.lessons, best: store.best || 0, bestRight: store.bestRight || 0, bd: store.bd,
     streak: mmStreak(store, flashDay()),
     daily: store.dd && store.dd.d === day ? store.dd : null,
     dateText: fmtDate(`${day}T12:00:00Z`, 'long', undefined, { timeZone: 'UTC' }),

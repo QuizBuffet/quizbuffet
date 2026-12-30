@@ -17,9 +17,14 @@ export function freshProblem(lv, used) {
   return { ...p, a: evalExpr(p.x) };
 }
 
-export function startChallenge(ctx, endless = false) {
+export function startChallenge(ctx, endless = false, lv = 0) {
   const used = new Set();
-  ctx.run = { kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, score: 0, combo: 0, bestCombo: 0, lv: 1, up: 0, right: 0, wrong: 0, used, cur: freshProblem(1, used), last: null, lock: false };
+  // an endless round left without I'm done goes on where it stopped, also on a later visit
+  // (owner 2026-12-30: "it should keep going for returning users"); kept in qb_mm.play
+  // a level picked on the home view starts over at that level
+  const kept = endless && !lv && ctx.store.play ? ctx.store.play : null;
+  const base = kept || { score: 0, combo: 0, bestCombo: 0, lv: lv || 1, up: 0, right: 0, wrong: 0 };
+  ctx.run = { kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used), last: null, lock: false };
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: endless ? 'play' : 'challenge' });
   renderMm(ctx, 'top');

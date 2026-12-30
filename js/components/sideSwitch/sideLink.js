@@ -8,5 +8,5 @@ import { getSide } from './getSide.js';
 export function sideLink() {
   if (onOtherSide()) return { id: 'side', href: '/', label: t('nav.sideTests'), to: 'tests' };
   const back = getSide() === 'other';
-  return { id: 'side', href: OTHER_SIDE.HUB, label: t(back ? 'nav.sideBack' : 'nav.sideOther'), to: 'other' };
+  return { id: 'side', href: OTHER_SIDE.HUB, label: `${t(back ? 'nav.sideBack' : 'nav.sideOther')} <span class="nav-soon">${t('career.beta')}</span>`, to: 'other' };
 }

@@ -3,6 +3,7 @@
 import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { renderMm } from './renderMm.js';
+import { keepPlay } from './keepPlay.js';
 import { startChallenge } from './startChallenge.js';
 import { startLesson, startDaily } from './startSet.js';
 import { readAnswer } from './readAnswer.js';
@@ -47,6 +48,7 @@ export function bindMm(ctx) {
     if (act !== 'skip' && act !== 'cnext') clearInterval(ctx.tick);
     if (act === 'go') startChallenge(ctx);
     else if (act === 'play') startChallenge(ctx, true);
+    else if (act === 'lv') { startChallenge(ctx, true, Number(b.dataset.lv) || 1); keepPlay(ctx); }
     else if (act === 'done') endChallenge(ctx);
     else if (act === 'learn') needLessons(ctx, () => { ctx.view = 'learn'; renderMm(ctx); });
     else if (act === 'lesson') needLessons(ctx, () => startLesson(ctx, Number(b.dataset.lesson)));

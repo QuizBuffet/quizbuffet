@@ -11,5 +11,7 @@ export function answerSet(ctx, value) {
   run.res.push(ok ? 1 : 0);
   run.last = { ok, p: run.cur };
   if (run.kind === 'daily') { ctx.store.dd.res = run.res.slice(); saveMm(ctx.store); }
+  // a lesson set keeps its answers too, so a later visit goes on in the same set
+  if (run.kind === 'lesson') { ctx.store.lessons[run.lesson].cur = run.res.slice(); saveMm(ctx.store); }
   renderMm(ctx, 'next');
 }

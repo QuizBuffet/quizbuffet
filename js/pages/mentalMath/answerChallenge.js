@@ -6,6 +6,7 @@ import { MM } from '../../data/mentalMath.js';
 import { comboX } from './comboX.js';
 import { freshProblem } from './startChallenge.js';
 import { renderMm } from './renderMm.js';
+import { keepPlay } from './keepPlay.js';
 
 export function answerChallenge(ctx, value, skip = false) {
   const run = ctx.run;
@@ -19,12 +20,14 @@ export function answerChallenge(ctx, value, skip = false) {
     run.score += pts;
     run.last = { ok, p, pts, got: value };
     if (run.up >= MM.STEP && run.lv < (run.endless ? MM.POINTS.length : 4)) { run.lv += 1; run.up = 0; }
+    keepPlay(ctx);
     hold(ctx, run, value, MM.RIGHT_MS);
     return;
   }
   run.combo = 0; run.wrong += 1; run.up = 0;
   run.lv = Math.max(1, run.lv - 1);
   run.last = { ok: false, skip, p, got: value };
+  keepPlay(ctx);
   // a miss stays on screen with the fix until the player presses Next (owner 2026-12-30: it went
   // by too fast); in the 1-minute challenge the clock keeps running meanwhile
   run.lock = true;

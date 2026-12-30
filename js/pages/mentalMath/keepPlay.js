@@ -1,0 +1,10 @@
+// Saves an endless Start round's score, combo, level and counts in qb_mm.play after every answer,
+// so leaving (the X, closing the tab) and coming back later continues it. I'm done clears it.
+import { saveMm } from './saveMm.js';
+
+export function keepPlay(ctx) {
+  const r = ctx.run;
+  if (!r || !r.endless) return;
+  ctx.store.play = { score: r.score, combo: r.combo, bestCombo: r.bestCombo, lv: r.lv, up: r.up, right: r.right, wrong: r.wrong };
+  saveMm(ctx.store);
+}

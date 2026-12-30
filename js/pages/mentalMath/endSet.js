@@ -16,6 +16,7 @@ export function endSet(ctx) {
     const ls = ctx.lessons.find(x => x.l === run.lesson);
     const st = store.lessons[run.lesson];
     st.p = Math.min(ls.p.length, (st.p || 0) + MM.SET);
+    delete st.cur;
     if (st.p >= ls.p.length) st.done = true;
     more = st.p < ls.p.length;
     trackEvent('mental_math_lesson', { lesson: run.lesson, right, total: run.res.length });

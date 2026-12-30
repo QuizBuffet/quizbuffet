@@ -45,7 +45,7 @@ function cardHtml(g, esc) {
   const pic = picHtml(g.id, '(max-width: 899px) 46vw, 380px');
   return g.href
     ? `
-            <li><a class="os-card os-live" href="${g.href}">${pic}<span class="os-txt">${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`
+            <li><a class="os-card os-live" href="${g.href}">${pic}<span class="os-txt"><span class="os-beta os-beta-card">${esc(t('career.beta'))}</span>${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`
     : `
             <li><div class="os-card">${pic}<div class="os-txt">${txt}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
 }
@@ -91,7 +91,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
     <header class="os-hero">
       <picture class="os-art"><img src="${IMG}/other-side-800.webp" srcset="${IMG}/other-side-800.webp 800w, ${IMG}/other-side-1200.webp 1200w" sizes="(max-width: 899px) 100vw, 64vw" width="1200" height="800" alt="" fetchpriority="high" decoding="async"></picture>
       <div class="os-hero-main">
-        <p class="os-kicker">${esc(t('os.kicker'))}</p>
+        <p class="os-kicker">${esc(t('os.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
         <h1 class="os-title">${esc(t('os.h1'))}</h1>
         <div class="os-rule" aria-hidden="true"><span></span><i></i><span></span></div>
         <p class="os-tagline">${esc(t('os.tagline'))}</p>
@@ -136,7 +136,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
       <section class="os-ready" aria-labelledby="os-ready-h">
         ${headHtml(t('os.readyKicker'), 'os-ready-h', t('os.ready'), esc)}
         <ul class="os-spots">${ready.map(g => `
-          <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt"><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
+          <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt"><span class="os-beta os-beta-card">${esc(t('career.beta'))}</span><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
         </ul>
       </section>
       <p class="os-also"><span class="os-also-k">${esc(t('os.alsoKicker'))}</span> <a href="/iq-test/">${esc(t('os.alsoArmy'))}</a> <span class="os-also-s">${esc(t('os.alsoArmySub'))}</span></p>

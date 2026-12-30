@@ -33,7 +33,9 @@ function hudHtml(run) {
         </div>`;
   }
   const where = run.kind === 'daily' ? t('mm.dailyTitle') : `${t('mm.lessonName', { n: roman(run.lesson) })} · ${t(`mm.topic.${run.topic}`)}`;
-  return `<div class="mm-hud"><span>${esc(where)}</span><span>${esc(t('mm.of', { n: run.i + 1, total: run.list.length }))}</span></div>
+  // every Daily 10 problem says its level; a lesson's level is its place in the book
+  const lvl = run.kind === 'daily' && run.cur.lv ? `<span>${esc(t('mm.levelLabel'))} ${run.cur.lv}</span>` : '';
+  return `<div class="mm-hud"><span>${esc(where)}</span>${lvl}<span>${esc(t('mm.of', { n: run.i + 1, total: run.list.length }))}</span></div>
         <p class="mm-squares mm-dots" aria-hidden="true">${run.list.map((_, i) => `<span class="${i < run.res.length ? (run.res[i] ? 'mm-sq-r' : 'mm-sq-w') : i === run.i ? 'mm-sq-now' : ''}"></span>`).join('')}</p>`;
 }
 

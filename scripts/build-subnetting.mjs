@@ -50,6 +50,7 @@ export function buildSubnettingPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
   const published = firstPublishDate('subnetting', 'scripts/build-subnetting.mjs');
   const body = `
     <section class="cs-about snt-page">
+      <p class="snt-beta"><span class="qb-beta">${esc(t('career.beta'))}</span></p>
       <p class="cert-byline">${bylineHtml(modified, published)}</p>
       <p>${esc(t('snt.intro'))}</p>
       <h2 id="drills">${esc(t('snt.drillsTitle'))}</h2>

@@ -8,6 +8,7 @@ import { learnHtml } from './learnHtml.js';
 import { runHtml } from './runHtml.js';
 import { cardHtml } from './cardHtml.js';
 import { setDoneHtml } from './setDoneHtml.js';
+import { keepRound } from './keepRound.js';
 
 function errHtml() {
   return `<div class="mm-err"><p>${esc(t('mm.loadErr'))}</p><button type="button" class="mm-btn mm-btn-gold" data-act="retry">${esc(t('mm.retry'))}</button> <button type="button" class="mm-link" data-act="home">${esc(t('mm.home'))}</button></div>`;
@@ -22,9 +23,10 @@ export function renderMm(ctx, focus = 'top') {
           : v === 'err' ? errHtml()
             : homeHtml(homeState(ctx.store, true));
   // a round and its scorecard play full screen (owner 2026-12-30), with an X to leave
-  const full = v === 'run' || v === 'card';
+  const full = v === 'run' || v === 'card' || v === 'done';
   ctx.root.innerHTML = full ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mm.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
   ctx.root.dataset.view = v;
+  keepRound(ctx);
   ctx.root.classList.toggle('mm-full', full);
   document.documentElement.classList.toggle('mm-lock', full);
   if (full) ctx.root.scrollTop = focus === 'top' ? 0 : ctx.root.scrollTop;

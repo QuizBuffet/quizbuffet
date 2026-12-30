@@ -6,7 +6,7 @@ export const MM = {
   SOURCE: 'https://archive.org/details/raysnewintellect00rayjrich',
   SECONDS: 60,          // the challenge clock
   SET: 10,              // problems in a lesson set and in the Daily 10
-  WRONG_MS: 1100, RIGHT_MS: 900,       // how long a wrong answer shows its fix in the challenge
+  RIGHT_MS: 900,       // how long a right answer stays on screen in the challenge (a miss waits for Next)
   COMBO_AT: 3,          // the 3rd right answer in a row and every one after it pays double
   COMBO_X: 2,
   POINTS: [10, 20, 30, 40, 50, 60], // per right answer, by level; 5 and 6 (negatives) only on an endless Start round

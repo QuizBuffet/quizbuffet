@@ -45,8 +45,8 @@ function afterHtml(run) {
     ? `<p class="mm-verdict mm-ok"><span aria-hidden="true">&#10003;</span> ${esc(t('mm.right'))}: ${fmtNum(l.p.a)}${l.p.u ? ` ${esc(l.p.u)}` : ''}${l.pts ? ` <b>+${fmtNum(l.pts)}</b>` : ''}</p>`
     : `<p class="mm-verdict mm-no"><span aria-hidden="true">&#10007;</span> ${esc(l.skip ? t('mm.skipped') : t('mm.wrong'))} ${esc(t('mm.answerIs', { a: fmtNum(l.p.a) }))}${unit}</p>`;
   const typed = run.kind === 'challenge' && !l.skip && l.got != null ? `<p class="mm-typed">${esc(t('mm.youTyped', { a: fmtNum(l.got) }))}</p>` : '';
-  const next = run.kind === 'challenge' ? '' : `<button type="button" class="mm-btn mm-btn-gold" data-act="next" id="mm-next">${esc(t(run.i + 1 >= run.list.length ? 'mm.finish' : 'mm.next'))}</button>`;
-  const tr = !l.ok && run.kind !== 'challenge' ? trickFor(l.p.x) : null;
+  const next = run.kind === 'challenge' ? (l.ok ? '' : `<button type="button" class="mm-btn mm-btn-gold" data-act="cnext" id="mm-next">${esc(t('mm.next'))}</button>`) : `<button type="button" class="mm-btn mm-btn-gold" data-act="next" id="mm-next">${esc(t(run.i + 1 >= run.list.length ? 'mm.finish' : 'mm.next'))}</button>`;
+  const tr = !l.ok ? trickFor(l.p.x) : null;
   const trick = tr ? `<div class="mm-trick"><p class="mm-lab">${esc(t(`mm.trick.${tr.key}`))}</p><ol>${tr.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>` : '';
   return `${typed}${head}<p class="mm-work"><span class="mm-lab">${esc(t('mm.worked'))}</span> ${esc(exprText(l.p.x))}${unit}</p>${trick}${next}${run.kind === 'challenge' ? '' : reportHtml(run)}`;
 }

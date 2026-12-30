@@ -7,7 +7,7 @@ import { startChallenge } from './startChallenge.js';
 import { startLesson, startDaily } from './startSet.js';
 import { readAnswer } from './readAnswer.js';
 import { endChallenge } from './endChallenge.js';
-import { answerChallenge } from './answerChallenge.js';
+import { answerChallenge, nextChallenge } from './answerChallenge.js';
 import { answerSet } from './answerSet.js';
 import { nextInSet } from './nextInSet.js';
 import { loadRay } from './loadRay.js';
@@ -44,7 +44,7 @@ export function bindMm(ctx) {
     if (!b || !root.contains(b)) return;
     const act = b.dataset.act;
     if (act === 'copy' || act === 'more' || act === 'wa') { share(b, act); return; }
-    if (act !== 'skip') clearInterval(ctx.tick);
+    if (act !== 'skip' && act !== 'cnext') clearInterval(ctx.tick);
     if (act === 'go') startChallenge(ctx);
     else if (act === 'play') startChallenge(ctx, true);
     else if (act === 'done') endChallenge(ctx);
@@ -53,6 +53,7 @@ export function bindMm(ctx) {
     else if (act === 'daily') startDaily(ctx);
     else if (act === 'next') nextInSet(ctx);
     else if (act === 'skip') answerChallenge(ctx, null, true);
+    else if (act === 'cnext') nextChallenge(ctx);
     else if (act === 'retry') ctx.retry?.();
     else if (act === 'home') { ctx.run = null; ctx.view = 'home'; renderMm(ctx); }
   });

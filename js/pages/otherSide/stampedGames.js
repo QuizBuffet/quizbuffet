@@ -4,6 +4,8 @@
 // challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano), Morse once a
 // round was finished (qb_morse), maps once a round was finished (qb_maps), detective once a case was answered (qb_detective), Is this rude? once a round was played (qb_manners), shorthand once a round was finished (qb_sh), famous words once a
 // round was finished (qb_words), constellations once a round was finished (qb_sky). A game added
+// challenge or Daily 10 was finished (qb_mm), drawing once a letter or exercise was checked or a
+// paper exercise marked drawn (qb_draw). A game added
 // later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -33,5 +35,7 @@ export function stampedGames() {
   if (fw && fw.plays > 0) done.add('famous-words');
   const sky = read('qb_sky');
   if (sky && sky.plays > 0) done.add('constellations');
+  const dr = read('qb_draw');
+  if (dr && [dr.c, dr.d, dr.p].some(o => o && Object.keys(o).length)) done.add('drawing');
   return done;
 }

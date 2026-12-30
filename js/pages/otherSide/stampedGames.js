@@ -2,7 +2,7 @@
 // games already save (nothing new is stored): typing once a lesson was passed or a counted page
 // typed (qb_typing), subnetting once a drill had a right answer (qb_subnet_best), mental math once a set,
 // challenge or Daily 10 was finished (qb_mm), piano once a round was finished (qb_piano), Morse once a
-// round was finished (qb_morse), maps once a round was finished (qb_maps), detective once a case was answered (qb_detective), Is this rude? once a round was played (qb_manners). A game added
+// round was finished (qb_morse), maps once a round was finished (qb_maps), detective once a case was answered (qb_detective), Is this rude? once a round was played (qb_manners), shorthand once a round was finished (qb_sh). A game added
 // later gets its own line here.
 function read(key) {
   try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
@@ -26,5 +26,7 @@ export function stampedGames() {
   if (dt && Object.keys(dt.c || {}).length) done.add('detective');
   const mn = read('qb_manners');
   if (mn && mn.plays > 0) done.add('manners');
+  const sh = read('qb_sh');
+  if (sh && sh.plays > 0) done.add('shorthand');
   return done;
 }

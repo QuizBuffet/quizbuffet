@@ -35,6 +35,7 @@ import { buildMapsPage } from './build-maps.mjs';
 import { buildDetectivePage } from './build-detective.mjs';
 import { buildMannersPage } from './build-manners.mjs';
 import { buildFamousWordsPage, famousWordsLastmod } from './build-famous-words.mjs';
+import { buildShorthandPage } from './build-shorthand.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2331,6 +2332,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/skills/piano/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-piano.mjs'), lastCommitDate('js/data/piano.js'), lastCommitDate('js/pages/piano')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/periodic-table/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-periodic-table.mjs'), lastCommitDate('js/data/elements.js'), lastCommitDate('js/data/periodicTable.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/famous-words/`, priority: '0.7', changefreq: 'monthly', lastmod: famousWordsLastmod(lastCommitDate) });
+  urls.push({ loc: `${SITE}/skills/shorthand/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-shorthand.mjs'), lastCommitDate('js/data/shorthand.js'), lastCommitDate('js/pages/shorthand')].sort().pop() });
   urls.push({ loc: `${SITE}/mental-math/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-mental-math.mjs'), lastCommitDate('data/mental-math/ray.json'), lastCommitDate('js/data/mentalMath.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/morse/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-morse.mjs'), lastCommitDate('js/data/morse.js'), lastCommitDate('js/pages/morse')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/maps/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-maps.mjs'), lastCommitDate('data/maps'), lastCommitDate('js/data/maps.js')].sort().pop() });
@@ -2587,7 +2589,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', 'shorthand', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2671,6 +2673,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/manners/ (${mn.count} situations, ${mn.quoted} with a 1922 quote)`);
   const fw = buildFamousWordsPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/famous-words/ (${fw.lines} lines from ${fw.docs} documents, each checked against its official transcript)`);
+  const sh = buildShorthandPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
+  console.log(`  ✓ skills/shorthand/ (${sh.forms} shorthand forms, checked against the 1916 plates)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

@@ -20,7 +20,7 @@ import { warmScoreHtml } from '../js/pages/otherSide/warmScoreHtml.js';
 
 // The hub's own type (owner design 2026-12-28): Libre Baskerville headings, Inter text.
 // Self-hosted in /fonts/ since 2026-12-28 (owner "make it light" notes), latin only, OFL (fonts/LICENSE.md).
-const FONTS = `
+export const FONTS = `
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/libre-baskerville-700-latin.woff2">
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style>`;
 

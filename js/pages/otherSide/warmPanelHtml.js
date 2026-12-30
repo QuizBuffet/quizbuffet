@@ -16,7 +16,7 @@ export function warmPanelHtml(state, off = false) {
   const dis = off ? ' disabled' : '';
   if (i >= qs.length) {
     return `<p class="os-warm-stem">${esc(t('os.warmDone', { n: right, total: qs.length }))}</p>
-          <p class="os-warm-msg">${esc(t('os.warmSoon'))}</p>
+          <p class="os-warm-msg">${esc(t('os.warmMore'))} <a href="/mental-math/">${esc(t('os.warmMoreLink'))}</a></p>
           <div class="os-warm-foot"><button type="button" class="os-warm-next" data-warm="again"${dis}>${esc(t('os.warmAgain', { count: qs.length, n: qs.length }))} ${ARROW}</button></div>`;
   }
   const q = qs[i];

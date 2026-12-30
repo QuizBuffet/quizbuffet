@@ -5,11 +5,11 @@
 export const OTHER_SIDE = {
   HUB: '/skills/',
   // Pages that belong to the Other Side (the nav switch reads "Back to tests" there).
-  PATHS: ['/skills/'],
+  PATHS: ['/skills/', '/mental-math/'],
   NEWEST: 3,
   GROUPS: ['numbers', 'music', 'words', 'world', 'science', 'hands'],
   GAMES: [
-    { id: 'mental-math', group: 'numbers' },
+    { id: 'mental-math', group: 'numbers', href: '/mental-math/', added: '2026-12-30' },
     { id: 'subnetting', group: 'numbers', href: '/subnetting/', added: '2026-12-22' },
     { id: 'piano', group: 'music' },
     { id: 'typing', group: 'words', href: '/skills/typing/', added: '2026-12-27' },

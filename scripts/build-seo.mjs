@@ -32,6 +32,7 @@ import { buildPianoPage } from './build-piano.mjs';
 import { buildPeriodicTablePage } from './build-periodic-table.mjs';
 import { buildMorsePage } from './build-morse.mjs';
 import { buildMapsPage } from './build-maps.mjs';
+import { buildDetectivePage } from './build-detective.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2323,6 +2324,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/teachers/`, priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate('scripts/build-teachers.mjs') });
   urls.push({ loc: `${SITE}/subnetting/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-subnetting.mjs'), lastCommitDate('js/data/ports.js'), lastCommitDate('js/data/subnetting.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/`, priority: '0.7', changefreq: 'weekly', lastmod: maxDate(lastCommitDate('scripts/build-other-side.mjs'), lastCommitDate('js/data/otherSide.js')) });
+  urls.push({ loc: `${SITE}/skills/detective/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-detective.mjs'), lastCommitDate('data/detective/cases.json'), lastCommitDate('scripts/lib/checkDetective.mjs')].sort().pop() });
   urls.push({ loc: `${SITE}/iq-test/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-army-test.mjs'), lastCommitDate('data/army-test/src'), lastCommitDate('js/data/armyTest.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/piano/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-piano.mjs'), lastCommitDate('js/data/piano.js'), lastCommitDate('js/pages/piano')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/periodic-table/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-periodic-table.mjs'), lastCommitDate('js/data/elements.js'), lastCommitDate('js/data/periodicTable.js')].sort().pop() });
@@ -2581,7 +2583,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2659,6 +2661,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/morse/ (Morse code and ciphers, ${mc.count} characters)`);
   const mp = buildMapsPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/maps/ (map game: ${mp.states} states, ${mp.countries} countries)`);
+  const dt = buildDetectivePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
+  console.log(`  ✓ skills/detective/ (${dt.count} detective cases, each checked to have one answer)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

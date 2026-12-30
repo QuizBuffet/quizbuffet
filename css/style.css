@@ -8674,3 +8674,107 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 @media (max-height: 700px) { #seo-static .mm-full .mm-hint { display: none; } }
 #seo-static .mm-typed { margin: 0 0 4px; color: var(--os-text2); font-weight: 700; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
+
+/* Periodic table (/skills/periodic-table/, scripts/build-periodic-table.mjs and
+   js/pages/periodicTable/*; prefix pt-, see "Periodic table" in CLAUDE.md). The page carries
+   mm-hub too and reuses the Mental math blocks (big buttons, game box, scorecard, samples, FAQ);
+   these are its own pieces, in the hub's fixed navy and gold. Cells are coloured by block, always
+   named in words in the legend and the facts. */
+#seo-static.pt-hub { max-width: 1000px; }
+#seo-static .pt-best { margin: 0 0 12px; text-align: center; color: var(--os-gold-l); font-weight: 700; font-size: 15px; }
+#seo-static .pt-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+#seo-static .pt-chip { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 64px; padding: 8px 6px; border-radius: 12px; border: 2px solid #8e98c8; background: var(--os-panel); color: #fff; font: inherit; cursor: pointer; text-align: center; }
+#seo-static .pt-chip b { font-size: 17px; }
+#seo-static .pt-chip span { font-size: 14px; color: var(--os-text2); }
+#seo-static .pt-chip[aria-pressed="true"] { border-color: var(--os-gold-l); background: #24306a; box-shadow: 0 0 0 2px var(--os-gold-l); }
+#seo-static .pt-chip[aria-pressed="true"] b::before { content: "\2713  "; color: var(--os-gold-l); }
+#seo-static .pt-chip:disabled { cursor: default; }
+#seo-static .pt-note { margin: 8px 0 0; font-size: 14px; color: var(--os-text2); text-align: center; }
+#seo-static .pt-h { margin-top: 24px; text-align: center; font-size: 26px; }
+#seo-static .pt-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#seo-static .pt-mode { min-height: 92px; }
+#seo-static .pt-mode .mm-bigt { font-size: 20px; text-align: center; }
+#seo-static .pt-mode .mm-bigs { text-align: center; }
+/* the table */
+#seo-static .pt-scroll { overflow-x: auto; overscroll-behavior-x: contain; margin: 10px 0 0; padding: 4px 2px 8px; border-radius: 12px; -webkit-overflow-scrolling: touch; }
+#seo-static .pt-scroll:focus-visible { outline: 2px solid var(--os-gold-l); }
+#seo-static .pt-grid { display: grid; grid-template-columns: repeat(18, minmax(42px, 1fr)); grid-template-rows: repeat(7, auto) 12px repeat(2, auto); gap: 3px; min-width: 810px; }
+#seo-static .pt-cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 2px 0; border-radius: 6px; border: 1px solid transparent; color: #fff; font: inherit; line-height: 1.1; cursor: pointer; touch-action: manipulation; }
+#seo-static .pt-cell small { font-size: 11px; font-weight: 600; color: #fff; }
+#seo-static .pt-cell b { font-size: 17px; font-weight: 800; }
+#seo-static .pt-cell:disabled { cursor: default; }
+#seo-static .pt-bs, #seo-static .pt-sw.pt-bs { background: #5b3a8c; }
+#seo-static .pt-bp, #seo-static .pt-sw.pt-bp { background: #1e5c6b; }
+#seo-static .pt-bd, #seo-static .pt-sw.pt-bd { background: #2c3a80; }
+#seo-static .pt-bf, #seo-static .pt-sw.pt-bf { background: #6b4420; }
+#seo-static .pt-out { border: 1px dashed #3a4a8c; border-radius: 6px; min-height: 48px; }
+@media (hover: hover) { #seo-static .pt-cell:not(:disabled):hover { border-color: var(--os-gold-l); box-shadow: 0 0 0 2px var(--os-gold-l); } }
+#seo-static .pt-cell:focus-visible { outline: 3px solid var(--os-gold-l); outline-offset: 1px; z-index: 1; }
+#seo-static .pt-cell.pt-sel { border-color: var(--os-gold-l); box-shadow: 0 0 0 3px var(--os-gold-l); z-index: 1; }
+#seo-static .pt-cell.pt-ok { background: #1f7a3a; border: 2px solid #8fe3a1; box-shadow: 0 0 0 3px #8fe3a1; z-index: 1; }
+#seo-static .pt-cell.pt-no { background: #a3301c; border: 2px dashed #ffad9c; z-index: 1; }
+#seo-static .pt-tag { position: absolute; top: -8px; right: -6px; width: 20px; height: 20px; border-radius: 50%; background: #fff; color: #0a1130; font-size: 13px; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+#seo-static .pt-flab { align-self: center; padding-right: 4px; font-size: 13px; font-weight: 700; color: var(--os-text2); text-align: right; line-height: 1.2; }
+#seo-static .pt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin: 8px 0 0; font-size: 14px; color: var(--os-text2); }
+#seo-static .pt-key { display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+#seo-static .pt-sw { display: inline-block; width: 16px; height: 16px; border-radius: 4px; }
+#seo-static .pt-info { margin: 12px 0 0; min-height: 60px; }
+/* facts */
+#seo-static .pt-facts { padding: 12px 14px; border-radius: 12px; background: var(--os-panel); border: 1px solid #2c3a76; text-align: left; }
+#seo-static .pt-fname { margin: 0 0 8px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; color: #fff; }
+#seo-static .pt-fname b { color: var(--os-gold-l); margin-right: 6px; }
+#seo-static .pt-facts dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; margin: 0; }
+#seo-static .pt-facts dt { font-size: 13px; font-weight: 700; color: var(--os-gold-l); }
+#seo-static .pt-facts dd { margin: 0; font-size: 16px; color: #fff; }
+/* a question */
+#seo-static .pt-q { text-align: center; margin: 10px 0 6px; }
+#seo-static .pt-ask { margin: 0; font-size: 17px; color: var(--os-text2); }
+#seo-static .pt-big { margin: 4px 0 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(48px, 14vw, 76px); font-weight: 700; line-height: 1.1; color: var(--os-gold-l); }
+#seo-static .pt-bigname { font-size: clamp(32px, 9vw, 48px); }
+#seo-static .pt-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#seo-static .pt-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; min-height: 60px; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--os-gold); background: #24306a; color: #fff; font: inherit; font-size: 19px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+@media (hover: hover) { #seo-static .pt-pick:not(:disabled):hover { box-shadow: 0 0 0 3px var(--os-gold-l); } }
+#seo-static .pt-pick:disabled { cursor: default; opacity: 1; }
+#seo-static .pt-pick.pt-ok { background: #e3f3e6; border-color: #2e7d43; color: #1d5a2c; }
+#seo-static .pt-pick.pt-no { background: #fbe6e0; border-color: #b03a22; border-style: dashed; color: #8a2a16; }
+#seo-static .pt-k { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--os-gold); color: var(--os-gold-l); font-size: 13px; }
+#seo-static .pt-ok .pt-k, #seo-static .pt-no .pt-k { border-color: currentColor; color: inherit; }
+@media (pointer: coarse) { #seo-static .pt-k { display: none; } }
+#seo-static .pt-ptag { flex-basis: 100%; font-style: normal; font-size: 14px; font-weight: 800; }
+#seo-static .pt-after { margin: 8px 0 0; text-align: center; }
+#seo-static .pt-after .pt-facts { margin: 8px 0 0; }
+#seo-static .pt-yours { margin: 2px 0; font-weight: 700; color: #fff; }
+#seo-static .pt-dock { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+#seo-static .pt-next { width: 100%; min-height: 56px; font-size: 18px; }
+#seo-static .pt-run .rq { margin-top: 10px; }
+#seo-static .pt-run .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .pt-run .rq-toggle:hover, #seo-static .pt-run .rq-toggle[aria-expanded="true"] { color: #fff; }
+#seo-static .pt-run .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .pt-run .rq-pick { color: #fff; }
+#seo-static .pt-run .rq-reason, #seo-static .pt-run .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .pt-run .rq-reason:hover, #seo-static .pt-run .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .pt-run .rq-note, #seo-static .pt-run .rq-done { color: var(--os-text2); }
+/* result */
+#seo-static .pt-review { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; text-align: left; }
+#seo-static .pt-review li { padding: 8px 12px; border-radius: 10px; background: var(--os-panel); }
+#seo-static .pt-rq { margin: 0; color: #fff; font-size: 17px; }
+#seo-static .pt-rq b { color: var(--os-gold-l); }
+#seo-static .pt-rq span { color: var(--os-text2); font-size: 14px; }
+/* the full list */
+#seo-static .pt-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--os-gold-l); font-weight: 700; }
+#seo-static .pt-tscroll { overflow-x: auto; }
+#seo-static .pt-list table { width: 100%; border-collapse: collapse; font-size: 15px; }
+#seo-static .pt-list th, #seo-static .pt-list td { padding: 6px 8px; border-bottom: 1px solid #2c3a76; text-align: left; color: #fff; white-space: nowrap; }
+#seo-static .pt-list th { color: var(--os-gold-l); font-size: 13px; }
+@media (min-width: 600px) { #seo-static .pt-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* full screen while a round is on (owner 2026-12-30): a round X and Escape leave; the choices and
+   Next are pinned at the bottom on phones */
+html.pt-lock, html.pt-lock body { overflow: hidden; }
+#seo-static #pt-app.pt-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; }
+#seo-static #pt-app.pt-full > .pt-run, #seo-static #pt-app.pt-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 980px; margin: 0 auto; }
+#seo-static #pt-app.pt-full > .pt-run:not(.pt-run-find) { max-width: 760px; }
+#seo-static .pt-full .pt-dock { margin-top: auto; padding-top: 10px; position: sticky; bottom: 0; padding-bottom: 4px; background: var(--os-panel); z-index: 2; }
+#seo-static .pt-full .pt-dock:empty { display: none; }
+#seo-static .pt-x { position: fixed; top: calc(env(safe-area-inset-top) + 10px); right: 12px; z-index: 401; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--os-gold-l); background: #151f4a; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#seo-static .pt-x:hover, #seo-static .pt-x:focus-visible { background: var(--os-gold-l); color: var(--os-ink); }
+@media (max-height: 700px) { #seo-static .pt-full .pt-big { font-size: 44px; } #seo-static .pt-full .pt-bigname { font-size: 30px; } }

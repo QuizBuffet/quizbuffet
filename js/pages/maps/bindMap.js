@@ -23,7 +23,7 @@ export function bindMap(svg, run, paint, tap) {
 
   svg.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    svg.setPointerCapture(e.pointerId);
+    try { svg.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { moved = 0; multi = false; }
     if (pts.size === 2) {

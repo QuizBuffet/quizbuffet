@@ -40,6 +40,7 @@ import { buildSkyPage } from './build-sky.mjs';
 import { buildDrawingPage } from './build-drawing.mjs';
 import { buildChessPage } from './build-chess.mjs';
 import { buildFlagsPage, flagsLastmod } from './build-flags.mjs';
+import { buildAnatomyPage } from './build-anatomy.mjs';
 import { buildSiteMapPage } from './build-site-map.mjs';
 import { buildOffline, writeOfflinePage } from './build-offline.mjs';
 import { modulePreloadsHtml } from './lib/modulePreloads.mjs';
@@ -2332,6 +2333,7 @@ function buildSitemap(comingSoon) {
   urls.push({ loc: `${SITE}/subnetting/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-subnetting.mjs'), lastCommitDate('js/data/ports.js'), lastCommitDate('js/data/subnetting.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/`, priority: '0.7', changefreq: 'weekly', lastmod: maxDate(lastCommitDate('scripts/build-other-side.mjs'), lastCommitDate('js/data/otherSide.js')) });
   urls.push({ loc: `${SITE}/skills/detective/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-detective.mjs'), lastCommitDate('data/detective/cases.json'), lastCommitDate('scripts/lib/checkDetective.mjs')].sort().pop() });
+  urls.push({ loc: `${SITE}/skills/anatomy/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-anatomy.mjs'), lastCommitDate('js/data/anatomy.js'), lastCommitDate('icons/anatomy')].sort().pop() });
   urls.push({ loc: `${SITE}/iq-test/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-army-test.mjs'), lastCommitDate('data/army-test/src'), lastCommitDate('js/data/armyTest.js')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/piano/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-piano.mjs'), lastCommitDate('js/data/piano.js'), lastCommitDate('js/pages/piano')].sort().pop() });
   urls.push({ loc: `${SITE}/skills/periodic-table/`, priority: '0.7', changefreq: 'monthly', lastmod: [lastCommitDate('scripts/build-periodic-table.mjs'), lastCommitDate('js/data/elements.js'), lastCommitDate('js/data/periodicTable.js')].sort().pop() });
@@ -2597,7 +2599,7 @@ for (const cert of certifications) {
     writeTitled(path.join(domDir, 'quiz', 'index.html'), `/${cert.slug}/${dom.slug}/quiz/`, buildDomainQuizShellHtml(cert, dom, qs.length));
     shellGenerated++;
   }
-  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', 'shorthand', 'constellations', 'drawing', 'flags', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
+  if (['party', 'progress', 'daily', 'embed', 'class', 'teachers', 'subnetting', 'typing', 'skills', 'mental-math', 'iq-test', 'periodic-table', 'morse', 'detective', 'shorthand', 'constellations', 'drawing', 'flags', 'anatomy', VS_DIR, ACRO_PAGE.SLUG].includes(cert.slug)) throw new Error(`${cert.slug}: this slug collides with an SPA route`);
   if (cert.domains.some(d => d.slug === 'mix')) throw new Error(`${cert.slug}: a domain slug "mix" collides with the mixed-quiz route`);
   fs.mkdirSync(path.join(dir, 'mix'), { recursive: true });
   writeTitled(path.join(dir, 'mix', 'index.html'), `/${cert.slug}/mix/`, buildMixQuizShellHtml(cert));
@@ -2691,6 +2693,8 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/chess/ (${chess.count} lessons from Capablanca's Chess Fundamentals, engine perft checked)`);
   const fq = buildFlagsPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
   console.log(`  ✓ skills/flags/ (${fq.count} flags, ${fq.meanings} official meanings)`);
+  const an = buildAnatomyPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
+  console.log(`  ✓ skills/anatomy/ (${an.plates} Gray's Anatomy drawings, ${an.parts} parts)`);
   const os = buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, certifications, totals: { tests: certifications.length, questions: grandTotal } });
   console.log(`  ✓ skills/ (The Other Side hub: ${os.live} live, ${os.soon} coming soon)`);
   console.log('  ✓ teachers/ + class/ (noindex class quiz shell)');

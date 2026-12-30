@@ -28,6 +28,6 @@ export const OTHER_SIDE = {
     { id: 'knots', group: 'hands' },
     { id: 'chess', group: 'hands' },
     { id: 'manners', group: 'hands' },
-    { id: 'detective', group: 'hands' },
+    { id: 'detective', group: 'hands', href: '/skills/detective/', added: '2026-12-30' },
   ],
 };

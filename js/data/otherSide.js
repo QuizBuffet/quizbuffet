@@ -21,7 +21,7 @@ export const OTHER_SIDE = {
     { id: 'maps', group: 'world' },
     { id: 'flags', group: 'world' },
     { id: 'constellations', group: 'world' },
-    { id: 'anatomy', group: 'science' },
+    { id: 'anatomy', group: 'science', href: '/skills/anatomy/', added: '2026-12-30' },
     { id: 'periodic-table', group: 'science' },
     { id: 'clouds', group: 'science' },
     { id: 'drawing', group: 'hands' },

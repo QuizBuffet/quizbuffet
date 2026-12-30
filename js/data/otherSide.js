@@ -16,7 +16,7 @@ export const OTHER_SIDE = {
     { id: 'shorthand', group: 'words' },
     { id: 'sign-language', group: 'words' },
     { id: 'morse', group: 'words' },
-    { id: 'famous-words', group: 'words' },
+    { id: 'famous-words', group: 'words', href: '/skills/famous-words/', added: '2026-12-30' },
     { id: 'languages', group: 'words' },
     { id: 'maps', group: 'world' },
     { id: 'flags', group: 'world' },

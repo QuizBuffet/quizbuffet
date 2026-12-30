@@ -18,7 +18,7 @@
   <meta property="og:image:type"   content="image/png">
   <meta property="og:url"         content="https://quizbuffet.com/mental-math/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/libre-baskerville-700-latin.woff2">
-  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style>
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style><style>.mh-if-play{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-play{display:inline}</style><script>try{var q=JSON.parse(localStorage.getItem('qb_mm')||'null'),d=document.documentElement;if(q&&typeof q==='object'){if(q.best||q.plays||q.dd||(q.lessons&&Object.keys(q.lessons).length)||(q.bd&&Object.keys(q.bd).length)||(q.dl&&Object.keys(q.dl).length))d.classList.add('mm-ret');var p=q.play;if(p&&typeof p==='object'){var v=Math.min(6,Math.max(1,Math.round(+p.lv)||1));d.classList.add('mm-has-play','mm-play-lv'+v);d.style.setProperty('--mh-score',JSON.stringify(Number(p.score||0).toLocaleString(d.lang||'en')));d.style.setProperty('--mh-lv',JSON.stringify(String(v)));}}}catch(e){}</script>
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Mental Math Practice: Free 1-Minute Challenge and Daily 10">
@@ -84,8 +84,8 @@
   </script>
 
   <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
-  <link rel="preload" as="style" href="/css/style.min.css?v=f327b68b" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=f327b68b"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=5161429b" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=5161429b"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -194,7 +194,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div id="nav" role="navigation" aria-label="Main navigation"></div>
   <main id="main-content">
-    <section id="seo-static" class="container container-cs container-mm os-hub mm-hub">
+    <section id="seo-static" class="container container-cs container-mm os-hub mm-hub mh-home">
     <nav class="cs-breadcrumb mm-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/skills/">Skills</a> <span aria-hidden="true">›</span> Mental math</nav>
     
     <header class="mm-hero">
@@ -205,50 +205,80 @@
     
     <div class="mm-page">
       <div id="mm-app" class="mm-app" data-view="home">
-      <div class="mm-big">
-        <button type="button" class="mm-bigbtn mm-go" data-act="play" disabled><span class="mm-bigt">Start</span><span class="mm-bigs">Questions that never stop. Play as long as you like.</span></button>
-        <div class="mm-lvpick" role="group" aria-labelledby="mm-lvh">
-          <p class="mm-lab" id="mm-lvh">Or pick the level to start at</p>
-          <div class="mm-lvrow"><button type="button" class="mm-lvbtn" data-act="lv" data-lv="1" aria-pressed="false" disabled>Level 1</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="2" aria-pressed="false" disabled>Level 2</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="3" aria-pressed="false" disabled>Level 3</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="4" aria-pressed="false" disabled>Level 4</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="5" aria-pressed="false" disabled>Level 5</button><button type="button" class="mm-lvbtn" data-act="lv" data-lv="6" aria-pressed="false" disabled>Level 6</button></div>
-          <p class="mm-sub">Level 1 is the easiest. Each level is harder, and levels 5 and 6 add negative numbers.</p>
+      <section class="mh-me" aria-label="Your progress">
+        <div class="mh-rank">
+          <span class="mh-medallion"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="currentColor" d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg></span>
+          <div class="mh-rank-t">
+            <p class="mh-lab">Rank</p>
+            <p class="mh-rankname">Beginner</p>
+            <span class="mh-bar" aria-hidden="true"><i style="width:0%"></i></span>
+            <p class="mh-sub">150 more points for Counter</p>
+          </div>
         </div>
-        <div class="mm-big2">
-          <button type="button" class="mm-bigbtn mm-chal" data-act="go" disabled><span class="mm-bigt">1-minute challenge</span><span class="mm-bigs">60 seconds, harder as you go</span></button>
-        <button type="button" class="mm-bigbtn mm-learn" data-act="learn" disabled><span class="mm-bigt">Learn it</span><span class="mm-bigs">881 problems in 17 lessons, from the 1877 book</span></button>
+        <div class="mh-tiles">
+          <p class="mh-tile"><b>0</b><span class="mh-lab">Best score</span><span class="mh-sub">Play the challenge to set one</span></p>
+          <p class="mh-tile"><b>0</b><span class="mh-lab">Day streak</span><span class="mh-sub">Play today to start a streak.</span></p>
+        </div>
+      </section>
+      <div class="mh-start">
+        <button type="button" class="mh-go" data-act="play" disabled><span class="mh-pair mh-if-new"><span class="mh-got">Start</span><span class="mh-gos">Questions that never stop. Play as long as you like.</span></span><span class="mh-pair mh-if-play"><span class="mh-got">Continue</span><span class="mh-gos">Score <span class="mh-ph-score"></span>, level <span class="mh-ph-lv"></span>. Pick up where you stopped.</span></span></button>
+        <div class="mh-lvpick" role="group" aria-labelledby="mm-lvh">
+          <p class="mh-lvh" id="mm-lvh"><span class="mh-if-new">Or pick the level to start at</span><span class="mh-if-play">Start over at a level you pick</span></p>
+          <div class="mh-lvrow"><button type="button" class="mh-lv" data-act="lv" data-lv="1" aria-pressed="false" aria-label="Level 1" disabled><span>Level</span> <b>1</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="2" aria-pressed="false" aria-label="Level 2" disabled><span>Level</span> <b>2</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="3" aria-pressed="false" aria-label="Level 3" disabled><span>Level</span> <b>3</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="4" aria-pressed="false" aria-label="Level 4" disabled><span>Level</span> <b>4</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="5" aria-pressed="false" aria-label="Level 5" disabled><span>Level</span> <b>5</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="6" aria-pressed="false" aria-label="Level 6" disabled><span>Level</span> <b>6</b></button></div>
+          <p class="mh-sub">Level 1 is the easiest. Each level is harder, and levels 5 and 6 add negative numbers.</p>
         </div>
       </div>
-      <div class="mm-me">
-        <div class="mm-tile mm-rank"><span class="mm-lab">Rank</span><b>Beginner</b><span class="mm-bar" aria-hidden="true"><i style="width:0%"></i></span><span class="mm-sub">150 more points for Counter</span></div>
-        <div class="mm-tile"><span class="mm-lab">Best score</span><b>0</b><span class="mm-sub">Play the challenge to set one</span></div>
-        <div class="mm-tile mm-streak"><span class="mm-lab">Day streak</span><b><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5 5 6 5 11a5 5 0 0 1-10 0c0-2.4 1.3-4.1 2.5-5.3.2 1.6.9 2.8 2 3.3C11 8 11.3 4.7 12 2z"/></svg>0</b><span class="mm-sub">Play today to start a streak.</span></div>
-      </div>
-      <section class="mm-daily" aria-label="Daily 10"><p class="mm-kick">Daily 10 <span></span></p>
-        <p class="mm-dlead">The same 10 problems for everyone today. One try, then post your score.</p>
-        <button type="button" class="mm-btn mm-btn-gold" data-act="daily" disabled>Play today's 10</button>
+      <section class="mh-ways" aria-labelledby="mh-ways-h">
+        <h2 id="mh-ways-h">Three more ways to play</h2>
+        <div class="mh-cards">
+          <div class="mh-card">
+            <span class="mh-ring" aria-hidden="true">60</span>
+            <h3>1-minute challenge</h3>
+            <p class="mh-cardsub">60 seconds, harder as you go</p>
+            <button type="button" class="mh-btn mh-gold" data-act="go" disabled>Play the challenge</button>
+          </div>
+          <div class="mh-card mh-daily">
+            <p class="mh-squares" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></p>
+            <h3>Daily 10</h3>
+            <p class="mh-cardsub"><b class="mh-date"></b> The same 10 problems for everyone today. One try, then post your score.</p>
+            <button type="button" class="mh-btn mh-gold" data-act="daily" disabled>Play today's 10</button>
+          </div>
+          <div class="mh-card">
+            <p class="mh-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></p>
+            <h3>Learn it</h3>
+            <p class="mh-cardsub">881 problems in 17 lessons, from the 1877 book</p>
+            <button type="button" class="mh-btn mh-line" data-act="learn" disabled>Open the lessons</button>
+          </div>
+        </div>
       </section>
-      <section class="mm-badges" aria-labelledby="mm-badges-h">
-        <h3 id="mm-badges-h" class="mm-kick">Badges <span>0 of 16</span></h3>
-        <ul><li class=""><b>First set</b><span>Finish a lesson set.</span></li><li class=""><b>Perfect set</b><span>Get all 10 right in a lesson set.</span></li><li class=""><b>Topic done</b><span>Finish every lesson of one topic.</span></li><li class=""><b>Whole book</b><span>Finish every lesson of the book.</span></li><li class=""><b>Daily player</b><span>Finish a Daily 10.</span></li><li class=""><b>Combo 5</b><span>Get 5 right in a row in the challenge.</span></li><li class=""><b>Combo 10</b><span>Get 10 right in a row in the challenge.</span></li><li class=""><b>Combo 20</b><span>Get 20 right in a row in the challenge.</span></li><li class=""><b>250 club</b><span>Score 250 points in the challenge.</span></li><li class=""><b>500 club</b><span>Score 500 points in the challenge.</span></li><li class=""><b>1,000 club</b><span>Score 1,000 points in the challenge.</span></li><li class=""><b>10 rounds</b><span>Play 10 challenges.</span></li><li class=""><b>50 rounds</b><span>Play 50 challenges.</span></li><li class=""><b>3-day streak</b><span>Play 3 days in a row.</span></li><li class=""><b>7-day streak</b><span>Play 7 days in a row.</span></li><li class=""><b>30-day streak</b><span>Play 30 days in a row.</span></li></ul>
+      <section class="mh-badges" aria-labelledby="mm-badges-h">
+        <div class="mh-bhead">
+          <h2 id="mm-badges-h">Badges <span>0 of 16</span></h2>
+          <p class="mh-legend"><i class="mh-lg-off" aria-hidden="true"></i>Locked <i class="mh-lg-on" aria-hidden="true"></i>Earned</p>
+        </div>
+        <ul class="mh-medals"><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-first"><span class="mh-coin" aria-hidden="true">1</span><span class="mh-bname">First set</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-first">Finish a lesson set.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-perfect"><span class="mh-coin" aria-hidden="true">10/10</span><span class="mh-bname">Perfect set</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-perfect">Get all 10 right in a lesson set.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-topic"><span class="mh-coin" aria-hidden="true">1T</span><span class="mh-bname">Topic done</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-topic">Finish every lesson of one topic.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-book"><span class="mh-coin" aria-hidden="true">17</span><span class="mh-bname">Whole book</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-book">Finish every lesson of the book.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-daily"><span class="mh-coin" aria-hidden="true">D10</span><span class="mh-bname">Daily player</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-daily">Finish a Daily 10.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-combo5"><span class="mh-coin" aria-hidden="true">x5</span><span class="mh-bname">Combo 5</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-combo5">Get 5 right in a row in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-combo10"><span class="mh-coin" aria-hidden="true">x10</span><span class="mh-bname">Combo 10</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-combo10">Get 10 right in a row in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-combo20"><span class="mh-coin" aria-hidden="true">x20</span><span class="mh-bname">Combo 20</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-combo20">Get 20 right in a row in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-score250"><span class="mh-coin" aria-hidden="true">250</span><span class="mh-bname">250 club</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-score250">Score 250 points in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-score500"><span class="mh-coin" aria-hidden="true">500</span><span class="mh-bname">500 club</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-score500">Score 500 points in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-score1000"><span class="mh-coin" aria-hidden="true">1K</span><span class="mh-bname">1,000 club</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-score1000">Score 1,000 points in the challenge.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-plays10"><span class="mh-coin" aria-hidden="true">10</span><span class="mh-bname">10 rounds</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-plays10">Play 10 challenges.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-plays50"><span class="mh-coin" aria-hidden="true">50</span><span class="mh-bname">50 rounds</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-plays50">Play 50 challenges.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-streak3"><span class="mh-coin" aria-hidden="true">3d</span><span class="mh-bname">3-day streak</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-streak3">Play 3 days in a row.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-streak7"><span class="mh-coin" aria-hidden="true">7d</span><span class="mh-bname">7-day streak</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-streak7">Play 7 days in a row.</span></li><li class=""><button type="button" class="mh-medal" aria-expanded="false" aria-controls="mh-bd-streak30"><span class="mh-coin" aria-hidden="true">30d</span><span class="mh-bname">30-day streak</span><span class="mm-sr">Locked</span></button><span class="mh-bdesc" id="mh-bd-streak30">Play 30 days in a row.</span></li></ul>
+        <p class="mh-tap">Tap a badge to see how to earn it.</p>
       </section>
-      <p class="mm-note">Your scores stay on this device. Nothing about your answers is sent anywhere.</p>
+      <p class="mh-note">Your scores stay on this device. Nothing about your answers is sent anywhere.</p>
         <noscript><p class="mm-note">Turn on JavaScript to play. The sample problems below work without it.</p></noscript>
       </div>
       <p class="mm-credit">Problems from Ray&#39;s New Intellectual Arithmetic by Joseph Ray (1877), public domain. <a href="https://archive.org/details/raysnewintellect00rayjrich" rel="noopener">See the book</a></p>
       <section class="mm-sec" aria-labelledby="mm-how-h">
         <h2 id="mm-how-h">How the 1-minute challenge works</h2>
-        <ol class="mm-how"><li>You get 60 seconds. Type each answer; a right one moves on by itself.</li><li>Easy problems earn 10 points and the hardest 40. Every 3 right answers raise the level, and a miss lowers it, so nobody coasts.</li><li>Get 3 right in a row and every answer after that pays double, until you miss.</li><li>Your best score sets your rank, from Beginner to Mental wizard. Post your scorecard and let your friends try to beat it.</li></ol>
+        <ol class="mh-how"><li><span class="mh-num" aria-hidden="true">1</span><span>You get 60 seconds. Type each answer; a right one moves on by itself.</span></li><li><span class="mh-num" aria-hidden="true">2</span><span>Easy problems earn 10 points and the hardest 40. Every 3 right answers raise the level, and a miss lowers it, so nobody coasts.</span></li><li><span class="mh-num" aria-hidden="true">3</span><span>Get 3 right in a row and every answer after that pays double, until you miss.</span></li><li><span class="mh-num" aria-hidden="true">4</span><span>Your best score sets your rank, from Beginner to Mental wizard. Post your scorecard and let your friends try to beat it.</span></li></ol>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">Sample problems from the book</h2>
         <p>Five problems from the lessons, with the answers worked out.</p>
-        <ol class="mm-samples">
-          <li><p class="mm-lab">Lesson I</p><p>Thomas had 4 cents, and his mother gave him 1 cent more: how much had Thomas altogether?</p><details><summary>Show answer</summary><p><b>5 cents</b> (4 + 1 = 5)</p></details></li>
-          <li><p class="mm-lab">Lesson IX</p><p>On Christmas day, William had 36 cents given him; he spent 6 cents for apples, 9 cents for cakes, and 10 cents for candy: how many had he left?</p><details><summary>Show answer</summary><p><b>11 cents</b> (36 − 6 − 9 − 10 = 11)</p></details></li>
-          <li><p class="mm-lab">Lesson XII</p><p>A boy gave 2 cents for one lemon, and 2 cents for another: how many cents did he give for both?</p><details><summary>Show answer</summary><p><b>4 cents</b> (2 + 2 = 4)</p></details></li>
-          <li><p class="mm-lab">Lesson XIV</p><p>On a chess-board are 8 rows of squares, and 8 squares in each row: how many squares on the board?</p><details><summary>Show answer</summary><p><b>64 squares</b> (8 × 8 = 64)</p></details></li>
-          <li><p class="mm-lab">Lesson XVI</p><p>A boy has 16 marbles, and wishes to divide them into piles of 2 each: how many piles must there be?</p><details><summary>Show answer</summary><p><b>8 piles</b> (16 ÷ 2 = 8)</p></details></li>
+        <ol class="mh-samples">
+          <li><p class="mh-lab">Lesson I</p><p class="mh-sq">Thomas had 4 cents, and his mother gave him 1 cent more: how much had Thomas altogether?</p><details><summary>Show answer</summary><div class="mh-slot"><b>5 cents</b><p>Worked out: 4 + 1 = 5</p></div></details></li>
+          <li><p class="mh-lab">Lesson IX</p><p class="mh-sq">On Christmas day, William had 36 cents given him; he spent 6 cents for apples, 9 cents for cakes, and 10 cents for candy: how many had he left?</p><details><summary>Show answer</summary><div class="mh-slot"><b>11 cents</b><p>Worked out: 36 − 6 − 9 − 10 = 11</p></div></details></li>
+          <li><p class="mh-lab">Lesson XII</p><p class="mh-sq">A boy gave 2 cents for one lemon, and 2 cents for another: how many cents did he give for both?</p><details><summary>Show answer</summary><div class="mh-slot"><b>4 cents</b><p>Worked out: 2 + 2 = 4</p></div></details></li>
+          <li><p class="mh-lab">Lesson XIV</p><p class="mh-sq">On a chess-board are 8 rows of squares, and 8 squares in each row: how many squares on the board?</p><details><summary>Show answer</summary><div class="mh-slot"><b>64 squares</b><p>Worked out: 8 × 8 = 64</p></div></details></li>
+          <li><p class="mh-lab">Lesson XVI</p><p class="mh-sq">A boy has 16 marbles, and wishes to divide them into piles of 2 each: how many piles must there be?</p><details><summary>Show answer</summary><div class="mh-slot"><b>8 piles</b><p>Worked out: 16 ÷ 2 = 8</p></div></details></li>
         </ol>
       </section>
+      <div class="mh-two">
       <section class="mm-sec" aria-labelledby="mm-book-h">
         <h2 id="mm-book-h">Where the problems come from</h2>
         <p class="cert-byline"><time datetime="2026-12-30">Last updated: December 30, 2026</time></p>
@@ -263,6 +293,7 @@
         <div class="mm-faq-item"><h3>How is the challenge score counted?</h3><p>Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row, every answer pays double until you miss. The problems get harder every 3 right answers.</p></div>
         <div class="mm-faq-item"><h3>Why are the problems from 1877?</h3><p>Ray&#39;s arithmetic books taught millions of American children to work sums in their heads, and the method still works. The lessons follow the book in order, from adding to dividing.</p></div>
       </section>
+      </div>
       <p class="mm-other">More learn-and-play skills are on the Other Side. <a href="/skills/">See all skills</a></p>
     </div>
     </section>

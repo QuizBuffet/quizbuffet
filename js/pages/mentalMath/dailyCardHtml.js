@@ -1,26 +1,38 @@
-// The Daily 10 card: same ten problems for everyone today (UTC date), one try; once done, the
-// score, the squares and the share buttons, and when the next one opens.
+// The Daily 10 card of "Three more ways to play": ten squares that fill with today's answers (gold
+// right, salmon hatched missed), the date, and one try a day; once done, the score, the share
+// buttons and when the next one opens. Same ten problems for everyone on the US Eastern date.
 import { t } from '../../i18n/t.js';
 import { esc } from './esc.js';
 import { shareRowHtml } from './shareRowHtml.js';
 import { dailyShareText } from './dailyShareText.js';
+import { MM } from '../../data/mentalMath.js';
+
+function squares(res, label) {
+  const cells = Array.from({ length: MM.SET }, (_, i) => `<span class="${res[i] === undefined ? '' : res[i] ? 'mh-sq-r' : 'mh-sq-w'}"></span>`).join('');
+  return `<p class="mh-squares"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}>${cells}</p>`;
+}
 
 export function dailyCardHtml(s) {
   const d = s.daily;
   const off = s.ready ? '' : ' disabled';
-  const head = `<p class="mm-kick">${esc(t('mm.dailyTitle'))} <span>${esc(s.dateText || '')}</span></p>`;
+  const res = (d && d.res) || [];
+  const date = `<b class="mh-date">${esc(s.dateText || '')}</b>`;
   if (d && d.done) {
-    const n = d.res.filter(Boolean).length;
-    return `<section class="mm-daily mm-daily-done" aria-label="${esc(t('mm.dailyTitle'))}">${head}
-        <p class="mm-dscore"><b>${n}</b> ${esc(t('mm.dailyOf', { n: 10 }))}</p>
-        <p class="mm-squares" aria-label="${esc(t('mm.squaresAria', { right: n, total: d.res.length }))}">${d.res.map(r => `<span class="${r ? 'mm-sq-r' : 'mm-sq-w'}"></span>`).join('')}</p>
-        ${shareRowHtml(dailyShareText(d.res), 'daily')}
-        <p class="mm-sub">${esc(t('mm.dailyNext', { time: s.untilEt || '' }))}</p>
-      </section>`;
+    const n = res.filter(Boolean).length;
+    return `<div class="mh-card mh-daily mh-daily-done">
+            ${squares(res, t('mm.squaresAria', { right: n, total: res.length }))}
+            <h3>${esc(t('mm.dailyTitle'))}</h3>
+            <p class="mh-cardsub">${date} <span class="mh-dscore"><b>${n}</b> ${esc(t('mm.dailyOf', { n: MM.SET }))}</span></p>
+            ${shareRowHtml(dailyShareText(res), 'daily')}
+            <p class="mh-sub">${esc(t('mm.dailyNext', { time: s.untilEt || '' }))}</p>
+          </div>`;
   }
-  const started = d && d.res && d.res.length;
-  return `<section class="mm-daily" aria-label="${esc(t('mm.dailyTitle'))}">${head}
-        <p class="mm-dlead">${esc(t('mm.dailyLead'))}</p>
-        <button type="button" class="mm-btn mm-btn-gold" data-act="daily"${off}>${esc(t(started ? 'mm.dailyCont' : 'mm.dailyPlay'))}</button>
-      </section>`;
+  const started = res.length > 0;
+  const right = res.filter(Boolean).length;
+  return `<div class="mh-card mh-daily">
+            ${squares(res, started ? t('mm.squaresAria', { right, total: res.length }) : '')}
+            <h3>${esc(t('mm.dailyTitle'))}</h3>
+            <p class="mh-cardsub">${date} ${esc(t('mm.dailyLead'))}</p>
+            <button type="button" class="mh-btn mh-gold" data-act="daily"${off}>${esc(t(started ? 'mm.dailyCont' : 'mm.dailyPlay'))}</button>
+          </div>`;
 }

@@ -20,6 +20,13 @@ import { FONTS } from './build-other-side.mjs';
 // Five sample problems shown on the static page: [lesson, index in that lesson].
 const SAMPLES = [[1, 3], [9, 2], [12, 0], [14, 10], [16, 9]];
 
+// Runs in the page head before the first paint: a saved endless round (qb_mm.play) puts
+// mm-has-play and mm-play-lv<n> on <html> and its score and level in --mh-score and --mh-lv, so
+// the build's home view shows Continue at once (the small style keeps the other label hidden while
+// the stylesheet is still loading); any saved progress puts mm-ret, which hides the
+// new-visitor numbers until the script draws the real ones (CSS "Mental math home redesign").
+const PLAY_HEAD_JS = `<style>.mh-if-play{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-play{display:inline}</style><script>try{var q=JSON.parse(localStorage.getItem('qb_mm')||'null'),d=document.documentElement;if(q&&typeof q==='object'){if(q.best||q.plays||q.dd||(q.lessons&&Object.keys(q.lessons).length)||(q.bd&&Object.keys(q.bd).length)||(q.dl&&Object.keys(q.dl).length))d.classList.add('mm-ret');var p=q.play;if(p&&typeof p==='object'){var v=Math.min(6,Math.max(1,Math.round(+p.lv)||1));d.classList.add('mm-has-play','mm-play-lv'+v);d.style.setProperty('--mh-score',JSON.stringify(Number(p.score||0).toLocaleString(d.lang||'en')));d.style.setProperty('--mh-lv',JSON.stringify(String(v)));}}}catch(e){}</script>`;
+
 export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications }) {
   if (certifications.some(c => c.slug === 'mental-math')) throw new Error('a cert slug may never be "mental-math"');
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/mental-math/ray.json'), 'utf8'));
@@ -41,7 +48,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
     if (!p) throw new Error(`mental math sample ${l}.${i} is missing`);
     return { l, q: p[0], x: p[1], u: p[2] };
   });
-  const home = homeHtml({ ready: false, lessons: {}, best: 0, bestRight: 0, bd: {}, streak: { n: 0, today: false }, daily: null, dateText: '' });
+  const home = homeHtml({ pre: true, ready: false, lessons: {}, best: 0, bestRight: 0, bd: {}, streak: { n: 0, today: false }, daily: null, dateText: '' });
   const hero = `
     <header class="mm-hero">
       <p class="mm-kicker">${esc(t('mm.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
@@ -56,15 +63,16 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
       <p class="mm-credit">${esc(t('mm.credit'))} <a href="${MM.SOURCE}" rel="noopener">${esc(t('mm.creditLink'))}</a></p>
       <section class="mm-sec" aria-labelledby="mm-how-h">
         <h2 id="mm-how-h">${esc(t('mm.howTitle'))}</h2>
-        <ol class="mm-how">${[1, 2, 3, 4].map(i => `<li>${esc(t(`mm.how${i}`))}</li>`).join('')}</ol>
+        <ol class="mh-how">${[1, 2, 3, 4].map(i => `<li><span class="mh-num" aria-hidden="true">${i}</span><span>${esc(t(`mm.how${i}`))}</span></li>`).join('')}</ol>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">${esc(t('mm.sampleTitle'))}</h2>
         <p>${esc(t('mm.sampleIntro'))}</p>
-        <ol class="mm-samples">${samples.map(s => `
-          <li><p class="mm-lab">${esc(t('mm.lessonName', { n: roman(s.l) }))}</p><p>${esc(s.q)}</p><details><summary>${esc(t('mm.showAnswer'))}</summary><p><b>${evalExpr(s.x).toLocaleString('en-US')}${s.u ? ` ${esc(s.u)}` : ''}</b> (${esc(exprText(s.x))})</p></details></li>`).join('')}
+        <ol class="mh-samples">${samples.map(s => `
+          <li><p class="mh-lab">${esc(t('mm.lessonName', { n: roman(s.l) }))}</p><p class="mh-sq">${esc(s.q)}</p><details><summary>${esc(t('mm.showAnswer'))}</summary><div class="mh-slot"><b>${evalExpr(s.x).toLocaleString('en-US')}${s.u ? ` ${esc(s.u)}` : ''}</b><p>${esc(t('mm.worked'))} ${esc(exprText(s.x))}</p></div></details></li>`).join('')}
         </ol>
       </section>
+      <div class="mh-two">
       <section class="mm-sec" aria-labelledby="mm-book-h">
         <h2 id="mm-book-h">${esc(t('mm.bookTitle'))}</h2>
         <p class="cert-byline">${bylineHtml(modified, published)}</p>
@@ -76,6 +84,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
         <h2 id="mm-faq-h">${esc(t('mm.faqTitle'))}</h2>${faq.map(([q, a]) => `
         <div class="mm-faq-item"><h3>${esc(q)}</h3><p>${esc(a)}</p></div>`).join('')}
       </section>
+      </div>
       <p class="mm-other">${esc(t('mm.otherLine'))} <a href="/skills/">${esc(t('mm.otherLink'))}</a></p>
     </div>`;
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
@@ -92,7 +101,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
   fs.mkdirSync(path.join(ROOT, 'mental-math'), { recursive: true });
   writeClean(path.join(ROOT, 'mental-math', 'index.html'), buildStaticPageHtml({
     url, title: t('mm.pageTitle'), desc: t('mm.pageDesc'), jsonLd, h1: t('mm.h1'), tagline: t('mm.tagline'),
-    bodyHtml: body, heroHtml: hero, containerClass: 'container-mm os-hub mm-hub', headExtra: FONTS,
+    bodyHtml: body, heroHtml: hero, containerClass: 'container-mm os-hub mm-hub mh-home', headExtra: FONTS + PLAY_HEAD_JS,
     breadcrumbHtml: `<nav class="cs-breadcrumb mm-crumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/skills/">${esc(t('mm.crumbSkills'))}</a> <span aria-hidden="true">›</span> ${esc(t('mm.breadcrumb'))}</nav>`,
     afterScripts: '<script type="module" src="/js/pages/mentalMath/initMentalMath.js"></script>',
   }));

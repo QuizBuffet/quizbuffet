@@ -8676,3 +8676,69 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
 /* Beta tag on new Other Side pages (owner 2026-12-30: "just put beta") */
 #seo-static .os-beta { display: inline-block; margin-left: 8px; padding: 1px 10px; border: 1px solid var(--os-gold-l); border-radius: 999px; font: 800 14px/1.5 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--os-gold-l); vertical-align: middle; }
+
+/* Shorthand (/skills/shorthand/, scripts/build-shorthand.mjs and js/pages/shorthand/*; prefix sh-,
+   see "Shorthand" in CLAUDE.md). The page carries mm-hub and reuses the Mental math blocks
+   (hero, big buttons, game box, scorecard, samples, FAQ) and its full screen pieces (html.mm-lock,
+   .mm-x); these are its own: the stroke drawings, the four answers, the write pad, the lesson
+   cards. Hub fixed colours. */
+#seo-static #sh-app.sh-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 60px) 12px calc(env(safe-area-inset-bottom) + 12px); display: flex; flex-direction: column; }
+#seo-static #sh-app.sh-full > .mm-run, #seo-static #sh-app.sh-full > .mm-card-wrap { flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto; }
+#seo-static .sh-svg { display: block; width: 100%; height: auto; color: #fff; overflow: visible; }
+#seo-static .sh-base { stroke: #3a4a8c; stroke-width: 2; }
+#seo-static .sh-start { fill: var(--os-gold-l); }
+#seo-static .sh-arrow { stroke: var(--os-gold-l); }
+#seo-static .sh-hud { flex-wrap: wrap; }
+#seo-static .sh-title { flex: 1 1 100%; color: var(--os-gold-l); }
+#seo-static .sh-q { margin: 10px 0 6px; text-align: center; font-family: 'Libre Baskerville', Georgia, serif; font-size: clamp(20px, 5.5vw, 26px); line-height: 1.3; color: #fff; }
+#seo-static .sh-show { margin: 0 auto 8px; width: 100%; max-width: 360px; border-radius: 12px; background: #0a1130; border: 1px solid #2c3a76; }
+#seo-static .sh-show .sh-svg { max-height: 30vh; }
+#seo-static .sh-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 8px; }
+#seo-static .sh-pick { position: relative; min-height: 64px; padding: 10px; gap: 4px; }
+#seo-static .sh-pick .at-key { position: absolute; top: 6px; left: 6px; }
+#seo-static .sh-cname { font-size: 20px; font-weight: 700; }
+#seo-static .sh-pick-svg { padding: 6px; background: #0a1130; }
+#seo-static .sh-pick-svg .sh-svg { max-height: 16vh; }
+#seo-static .sh-pick.sh-ok { border-color: #3fae5c; box-shadow: 0 0 0 2px #3fae5c; }
+#seo-static .sh-pick.sh-no { border-color: #e0705a; border-style: dashed; }
+#seo-static .sh-pick.sh-dim { border-color: #3a4a8c; }
+#seo-static .sh-pick:disabled { cursor: default; }
+#seo-static .sh-tag { font-size: 14px; font-weight: 800; }
+#seo-static .sh-ok .sh-tag { color: #8fe3a1; }
+#seo-static .sh-no .sh-tag { color: #ffad9c; }
+#seo-static .sh-padwrap { margin-top: auto; }
+#seo-static .sh-pad { display: block; width: 100%; max-width: 560px; height: 240px; margin: 0 auto; border-radius: 12px; border: 2px solid var(--os-gold); background: #0a1130; touch-action: none; cursor: crosshair; }
+#seo-static .sh-foot { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 10px 0 0; }
+#seo-static .sh-foot .mm-btn { min-width: 112px; }
+#seo-static .sh-foot [aria-pressed="true"] { background: #24306a; }
+#seo-static .sh-foot [aria-pressed="true"]::before { content: '\2713\00a0'; }
+#seo-static .sh-skiprow { margin: 4px 0 0; }
+#seo-static .sh-after .mm-work { margin: 4px 0; }
+#seo-static .sh-learn .sh-h { text-align: center; }
+#seo-static .sh-learn .mm-lab { text-align: center; margin: 0; }
+#seo-static .sh-intro { margin: 0 0 8px; color: #fff; font-size: 17px; }
+#seo-static .sh-how { margin: 0 0 10px; color: var(--os-text2); font-size: 15px; }
+#seo-static .sh-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
+#seo-static .sh-card { padding: 8px 10px 10px; border-radius: 12px; background: #0a1130; border: 1px solid #2c3a76; text-align: center; min-width: 0; }
+#seo-static .sh-page .sh-card { background: var(--os-panel); }
+#seo-static .sh-name { margin: 4px 0 0; font-family: 'Libre Baskerville', Georgia, serif; font-size: 22px; font-weight: 700; color: #fff; }
+#seo-static .sh-look { margin: 2px 0 0; font-size: 14px; color: var(--os-text2); }
+#seo-static .sh-note { margin: 6px 0 0; font-size: 14px; color: var(--os-gold-l); }
+#seo-static .sh-learn .sh-foot { position: sticky; bottom: -12px; margin: 12px 0 0; padding: 10px 0 12px; background: var(--os-panel); border-top: 1px solid #2c3a76; }
+#seo-static .sh-group-h { margin: 20px 0 4px; font-family: Inter, system-ui, sans-serif; font-size: 17px; color: var(--os-gold-l); }
+#seo-static .sh-samples .sh-show { margin: 6px 0; max-width: 280px; }
+#seo-static .sh-missed-h { margin: 16px 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 18px; }
+#seo-static .sh-missed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+#seo-static .sh-missed li { padding: 6px; border-radius: 10px; background: var(--os-panel); border: 1px solid #2c3a76; font-weight: 700; color: #fff; min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  #seo-static .sh-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #seo-static .sh-pick-svg .sh-svg { max-height: 20vh; }
+}
+@media (min-width: 900px) { #seo-static .sh-page .sh-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) {
+  #seo-static .sh-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sh-draw 1.1s ease-in-out 0.25s forwards; }
+  #seo-static .sh-late { opacity: 0; animation: sh-fade 0.3s ease-out 1.35s forwards; }
+  #seo-static .sh-pop { transform-box: fill-box; transform-origin: center; animation: mm-pop 0.4s ease-out 0.25s both; }
+  @keyframes sh-draw { to { stroke-dashoffset: 0; } }
+  @keyframes sh-fade { to { opacity: 1; } }
+}

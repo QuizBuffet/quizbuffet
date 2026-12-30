@@ -13,7 +13,7 @@ export const OTHER_SIDE = {
     { id: 'subnetting', group: 'numbers', href: '/subnetting/', added: '2026-12-22' },
     { id: 'piano', group: 'music' },
     { id: 'typing', group: 'words', href: '/skills/typing/', added: '2026-12-27' },
-    { id: 'shorthand', group: 'words' },
+    { id: 'shorthand', group: 'words', href: '/skills/shorthand/', added: '2026-12-30' },
     { id: 'sign-language', group: 'words' },
     { id: 'morse', group: 'words' },
     { id: 'famous-words', group: 'words' },

@@ -8676,3 +8676,92 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
 #seo-static .mm-key-wide { grid-column: 1 / -1; }
 /* Beta tag on new Other Side pages (owner 2026-12-30: "just put beta") */
 #seo-static .os-beta { display: inline-block; margin-left: 8px; padding: 1px 10px; border: 1px solid var(--os-gold-l); border-radius: 999px; font: 800 14px/1.5 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--os-gold-l); vertical-align: middle; }
+/* Drawing and cursive (prefix dr-): /skills/drawing/, hub fixed colours; the paper is cream with dark ink in every theme */
+#seo-static .dr-track { margin: 22px 0 0; padding: 16px; border: 2px solid var(--os-gold); border-radius: 6px; background: var(--os-panel); }
+#seo-static .dr-th { margin: 0 0 6px; font: 700 22px/1.25 'Libre Baskerville', Georgia, serif; color: #fff; }
+#seo-static .dr-tnote { margin: 0 0 12px; font-size: 15px; color: var(--os-text2); }
+#seo-static .dr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+#seo-static .dr-list li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n b" "s b"; align-items: center; gap: 2px 12px; padding: 8px 10px 8px 12px; border-left: 3px solid #8e98c8; background: #0a1130; }
+#seo-static .dr-list li.dr-ok { border-left-color: #8fe3a1; }
+#seo-static .dr-list .dr-ln { grid-area: n; font-weight: 700; color: #fff; }
+#seo-static .dr-list .mm-sub { grid-area: s; }
+#seo-static .dr-list .mm-btn { grid-area: b; min-height: 44px; padding: 6px 16px; }
+#seo-static .dr-list li.dr-ok .mm-sub::before { content: "\2713\00a0"; color: #8fe3a1; }
+html.dr-lock, html.dr-lock body { overflow: hidden; }
+#seo-static #dr-app.dr-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow: hidden; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; }
+#seo-static .dr-full .dr-play { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+#seo-static .dr-head { padding-right: 56px; }
+#seo-static .dr-head-ex { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+#seo-static .dr-h { margin: 0; font: 700 24px/1.2 'Libre Baskerville', Georgia, serif; color: #fff; outline: none; }
+#seo-static .dr-made { margin: 4px 0 0; font-size: 15px; color: var(--os-text2); }
+#seo-static .dr-made .mm-link { min-height: 44px; }
+#seo-static .dr-copy { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 10px; background: #f7f1e3; border-radius: 4px; }
+#seo-static .dr-copy .mm-lab { color: #5a4210; font-size: 14px; }
+#seo-static .dr-shape path { fill: none; stroke: #16181f; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+#seo-static .dr-letter { font: 700 64px/1 'Libre Baskerville', Georgia, serif; color: #16181f; }
+#seo-static .dr-stage { flex: 1 1 auto; min-height: 140px; display: flex; align-items: center; justify-content: center; }
+#seo-static .dr-paper { position: relative; flex: 0 0 auto; background: #f7f1e3; border-radius: 4px; box-shadow: 0 0 0 2px var(--os-gold); touch-action: none; overflow: hidden; }
+#seo-static .dr-paper canvas, #seo-static .dr-paper svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#seo-static .dr-paper svg { pointer-events: none; }
+#seo-static .dr-paper .dr-live { touch-action: none; cursor: crosshair; }
+#seo-static .dr-paper .dr-top { z-index: 2; }
+#seo-static .dr-rule { stroke: #b9c4dd; stroke-width: 1px; stroke-dasharray: 6 5; }
+#seo-static .dr-base { stroke: #7f8db5; stroke-width: 1.5px; }
+#seo-static .dr-band { fill: none; stroke: #d9d1bd; stroke-linecap: round; stroke-linejoin: round; }
+#seo-static .dr-pen { fill: none; stroke: #9a8f78; stroke-linecap: round; stroke-linejoin: round; }
+#seo-static .dr-model { fill: none; stroke: #a8740f; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+#seo-static .dr-start circle { fill: #1f3a8a; }
+#seo-static .dr-start text { fill: #fff; font-weight: 800; text-anchor: middle; font-family: Inter, system-ui, sans-serif; }
+#seo-static .dr-arrow { fill: #1f3a8a; }
+#seo-static .dr-frame { fill: none; stroke: #7f8db5; stroke-width: 1.5px; }
+#seo-static .dr-div { stroke: #7f8db5; stroke-width: 1px; stroke-dasharray: 5 4; }
+#seo-static .dr-lab { fill: #3b3424; font-weight: 700; font-family: Inter, system-ui, sans-serif; }
+#seo-static .dr-tick { fill: none; stroke: #1f3a8a; stroke-width: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  #seo-static .dr-pen { stroke: #16181f; stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: dr-draw 1.2s ease-in-out forwards, dr-fade 0.6s ease 1.4s forwards; }
+  @keyframes dr-draw { to { stroke-dashoffset: 0; } }
+  @keyframes dr-fade { to { stroke: #9a8f78; } }
+}
+#seo-static .dr-res { flex: 0 0 auto; max-height: 34vh; overflow-y: auto; overscroll-behavior: contain; }
+#seo-static .dr-how { margin: 0; font-size: 15px; color: var(--os-text2); text-align: center; }
+#seo-static .dr-score { margin: 0; display: flex; align-items: baseline; gap: 6px; color: var(--os-text2); }
+#seo-static .dr-score b { font: 700 40px/1 'Libre Baskerville', Georgia, serif; color: var(--os-gold-l); }
+#seo-static .dr-meas { margin: 4px 0 0; font-size: 15px; color: var(--os-text2); }
+#seo-static .dr-tips { margin-top: 8px; }
+#seo-static .dr-tips ul { margin: 4px 0 0; padding-left: 20px; color: #fff; font-size: 15px; }
+#seo-static .dr-tips li + li { margin-top: 3px; }
+#seo-static .dr-res .rq { margin-top: 8px; text-align: left; }
+#seo-static .dr-res .rq-toggle { color: var(--os-gold-l); min-height: 44px; padding-left: 0; }
+#seo-static .dr-res .rq-toggle:hover, #seo-static .dr-res .rq-toggle[aria-expanded="true"] { color: #fff; }
+#seo-static .dr-res .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .dr-res .rq-pick { color: #fff; }
+#seo-static .dr-res .rq-reason, #seo-static .dr-res .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
+#seo-static .dr-res .rq-reason:hover, #seo-static .dr-res .rq-cancel:hover { background: #24306a; color: #fff; }
+#seo-static .dr-res .rq-note, #seo-static .dr-res .rq-done { color: var(--os-text2); }
+#seo-static .dr-ctl { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding-top: 6px; background: #0a1130; }
+#seo-static .dr-ctl .mm-btn { flex: 1 1 0; max-width: 220px; }
+#seo-static .dr-sumlist { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+#seo-static .dr-sumlist li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--os-panel); border-left: 3px solid #8e98c8; color: #fff; }
+#seo-static .dr-sumlist li.dr-ok { border-left-color: #8fe3a1; }
+#seo-static .dr-sumlist b { color: var(--os-text2); font-weight: 700; }
+#seo-static .dr-prompt { margin: 0; padding: 18px; border: 2px solid var(--os-gold); border-radius: 6px; background: var(--os-panel); }
+#seo-static .dr-steps, #seo-static .dr-mats { margin: 10px 0; padding-left: 22px; color: #fff; font-size: 16px; }
+#seo-static .dr-steps li + li, #seo-static .dr-mats li + li { margin-top: 6px; }
+#seo-static .dr-drawn { margin: 0; align-self: center; font-weight: 700; color: #8fe3a1; }
+#seo-static .dr-samples svg { display: block; max-width: 100%; height: auto; background: #f7f1e3; border-radius: 4px; }
+#seo-static .dr-sample-rules line { stroke: #7f8db5; stroke-width: 1px; }
+#seo-static .dr-sample-svg path { fill: none; stroke: #16181f; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 900px) {
+  #seo-static .dr-full .dr-play:not(.dr-sum) { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "h h" "s r" "c c"; }
+  #seo-static .dr-full .dr-head { grid-area: h; }
+  #seo-static .dr-full .dr-stage { grid-area: s; }
+  #seo-static .dr-full .dr-res { grid-area: r; max-height: none; align-self: stretch; }
+  #seo-static .dr-full .dr-ctl { grid-area: c; }
+}
+@media (max-width: 559px) {
+  #seo-static .dr-h { font-size: 20px; }
+  #seo-static .dr-made, #seo-static .dr-meas, #seo-static .dr-tips ul { font-size: 14px; }
+  #seo-static .dr-letter { font-size: 44px; }
+  #seo-static .dr-score b { font-size: 32px; }
+  #seo-static .dr-res { max-height: 30vh; }
+}

@@ -331,6 +331,8 @@ Only after every check passes is the cert deploy-ready.
 
 **Phone rendering glitches (dropped GPU tiles, 2026-12-19).** Clipped text, blank areas and a footer whose dark background stops halfway on a long page are dropped compositor tiles, not layout bugs. Cause: page-tall composited layers. Found and removed: `backdrop-filter` on each `.footer-cat` (about 30 footer-sized layers), the fixed animated `body::before/::after` backdrops (now `display: none`; they were under body's opaque background and never showed), the neon CTA and footer button pulse halos (`vegas-pulse-opacity`, now static), the footer line and nav marquees, and the New Year snow canvas (removed from the page whenever no flake is on screen, `startSnowDrift.js`). Never put `backdrop-filter`, `will-change`, an infinite animation or a fixed animated layer on something repeated down a long page or sitting under the content. Check with CDP `LayerTree` (layers sized near the page height, reason `Overlap`) at 390x844, deviceScaleFactor 3.
 
+**Moved addresses (`404.html`).** An address that never existed but gets visitors (an AI assistant made up `/subject/a-core-1`, seen as a GA4 landing page, 2026-12-29) is sent to the right page by the small `moved` map in `404.html`'s head script (path without the trailing slash to the new path; the query is kept). Every other unknown path goes to the SPA as before. Add a line there, never a new page.
+
 **Local preview pitfalls.**
 
 - `npm start` (`npx serve .`) wants port 3000, but another local project may already hold it, and then the page you open is not QuizBuffet. Check `lsof -iTCP:3000 -sTCP:LISTEN` and what that port actually serves before trusting it; otherwise run `npx serve . -l <free port>`.

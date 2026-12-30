@@ -9688,3 +9688,177 @@ html.an-lock, html.an-lock body { overflow: hidden; }
   #cert-list .cert-card.cert-coming-soon { padding-top: 42px; }
   #cert-list .cert-card.cert-coming-soon .cert-card-priority { top: 14px; }
 }
+
+/* Mental math home redesign (prefix mh-, owner boards "Mental math home · wide" and "phone",
+   2026-12-30; see "Mental math" in CLAUDE.md). Only the /mental-math/ page carries mh-home, so
+   the other mm-hub pages keep their look. Fixed colours like the hub (same in every theme).
+   The home view lives in #mm-app; .mm-page and the home #mm-app are display: contents, so the
+   player card sits beside the title on wide screens (a grid on #seo-static). */
+html:has(#seo-static.mh-home) body { background: #0c1030; }
+html:has(#seo-static.mh-home) #main-content { background: radial-gradient(ellipse 90% 520px at 50% 0, #1c2558, rgba(12, 16, 48, 0) 75%), #0c1030; }
+#seo-static.mh-home { --mh-card: #18204a; --mh-tile: #232d63; --mh-edge: #070a20; --mh-gold: #ebd48e; --mh-gold-e: #a88f3f; --mh-ink: #141a33; --mh-salmon: #f2a593; --mh-soft: #d3daf5;
+  grid-template-columns: minmax(0, 1fr); align-items: start; max-width: 1180px; padding: 0 18px 56px; background: transparent; }
+/* :root and the second class beat html.js[data-coming-soon] #seo-static { display: block } */
+:root #seo-static.mh-home.container-mm { display: grid; }
+#seo-static.mh-home .mm-page, #seo-static.mh-home #mm-app[data-view="home"] { display: contents; }
+#seo-static.mh-home > *, #seo-static.mh-home .mm-page > *, #seo-static.mh-home #mm-app[data-view="home"] > * { grid-column: 1 / -1; min-width: 0; }
+#seo-static.mh-home .mm-crumb { margin: 20px 0 0; color: var(--mh-soft); }
+#seo-static.mh-home .mm-crumb a { color: var(--mh-gold); }
+#seo-static.mh-home .mm-hero { padding: 16px 0 20px; text-align: left; }
+#seo-static.mh-home .mm-kicker { color: var(--mh-gold); }
+#seo-static.mh-home .os-beta { color: var(--mh-gold); border: 2px solid var(--mh-gold); }
+#seo-static.mh-home .mm-title { margin: 4px 0 12px; font-size: clamp(46px, 7.6vw, 104px); line-height: 1.02; }
+#seo-static.mh-home .mm-tagline { margin: 0; max-width: 560px; font-size: 18px; color: var(--mh-soft); }
+#seo-static.mh-home *:is(.mh-lab, .mh-sub) { margin: 0; }
+#seo-static.mh-home .mh-lab { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mh-gold); }
+#seo-static.mh-home .mh-sub { font-size: 15px; line-height: 1.45; color: var(--mh-soft); }
+#seo-static.mh-home *:is(.mh-rankname, .mh-tile b, .mh-got, .mh-lv b, .mh-ring, .mh-coin, .mh-num, .mh-ways h2, .mh-ways h3, .mh-badges h2, .mm-sec h2) { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; }
+/* the player card */
+#seo-static.mh-home .mh-me { margin: 0 0 28px; padding: 20px; border: 3px solid var(--mh-gold); border-radius: 24px; background: var(--mh-card); }
+#seo-static.mh-home .mh-rank { display: flex; align-items: center; gap: 18px; }
+#seo-static.mh-home .mh-medallion { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 76px; height: 76px; border-radius: 50%; background: var(--mh-gold); color: var(--mh-ink); box-shadow: 0 6px 0 var(--mh-gold-e); }
+#seo-static.mh-home .mh-rank-t { flex: 1 1 auto; min-width: 0; }
+#seo-static.mh-home .mh-rankname { margin: 0 0 6px; font-size: 30px; line-height: 1.15; color: #fff; overflow-wrap: anywhere; }
+#seo-static.mh-home .mh-bar { display: block; height: 12px; margin: 0 0 6px; border-radius: 6px; background: var(--mh-edge); border: 1px solid #3a4680; overflow: hidden; }
+#seo-static.mh-home .mh-bar i { display: block; height: 100%; background: var(--mh-gold); }
+#seo-static.mh-home .mh-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 6px; }
+#seo-static.mh-home .mh-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0; padding: 14px 10px; border-radius: 16px; background: var(--mh-tile); box-shadow: 0 6px 0 var(--mh-edge); text-align: center; min-width: 0; }
+#seo-static.mh-home .mh-tile b { font-size: 34px; line-height: 1.1; color: #fff; }
+#seo-static.mh-home .mh-tile .mh-sub { min-height: 2.9em; }
+#seo-static.mh-home .mh-lit b { color: var(--mh-gold); }
+/* Start and the level keys */
+#seo-static.mh-home .mh-start { margin: 0 0 40px; }
+#seo-static.mh-home .mh-go { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 140px; margin: 0 0 7px; padding: 18px 20px; border: 0; border-radius: 26px; background: var(--mh-gold); color: var(--mh-ink); box-shadow: 0 7px 0 var(--mh-gold-e); font: inherit; cursor: pointer; }
+#seo-static.mh-home .mh-got { font-size: 44px; line-height: 1.1; }
+#seo-static.mh-home .mh-pair { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* before the script draws (no .mm-on yet): the build wrote both Start and Continue, and the page
+   head script put mm-has-play on <html> for a saved round, so the first paint is already right */
+#seo-static.mh-home .mh-if-play { display: none; }
+html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-if-new { display: none; }
+html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-pair.mh-if-play { display: flex; }
+html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-lvh .mh-if-play { display: inline; }
+#seo-static.mh-home .mh-ph-score::before { content: var(--mh-score, ""); }
+#seo-static.mh-home .mh-ph-lv::before { content: var(--mh-lv, ""); }
+html.mm-play-lv1 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"],
+html.mm-play-lv2 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"],
+html.mm-play-lv3 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"],
+html.mm-play-lv4 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="4"],
+html.mm-play-lv5 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="5"],
+html.mm-play-lv6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="6"]
+  { border-color: var(--mh-gold); background: #2e3a7a; }
+/* a returning player: the new-visitor numbers stay hidden (same size) until the script draws the real ones */
+html.mm-ret #seo-static.mh-home #mm-app:not(.mm-on) *:is(.mh-me .mh-rank-t, .mh-me .mh-tile, .mh-daily, .mh-dots, .mh-cards .mh-cardsub, .mh-badges h2 span, .mh-coin) { visibility: hidden; }
+#seo-static.mh-home .mh-gos { display: block; min-height: 2.7em; font-size: 17px; font-weight: 700; line-height: 1.35; }
+#seo-static.mh-home .mh-lvpick { margin: 18px 0 0; text-align: center; }
+#seo-static.mh-home .mh-lvh { margin: 0 0 12px; font-size: 17px; font-weight: 700; color: var(--mh-gold); }
+#seo-static.mh-home .mh-lvrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+#seo-static.mh-home .mh-lv { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 72px; margin: 0 0 6px; padding: 8px 4px; border: 2px solid transparent; border-radius: 20px; background: var(--mh-tile); color: #fff; box-shadow: 0 6px 0 var(--mh-edge); font: inherit; cursor: pointer; }
+#seo-static.mh-home .mh-lv span { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mh-gold); }
+#seo-static.mh-home .mh-lv b { font-size: 30px; line-height: 1.1; }
+#seo-static.mh-home .mh-lv[aria-pressed="true"] { border-color: var(--mh-gold); background: #2e3a7a; }
+#seo-static.mh-home .mh-lvpick > .mh-sub { margin: 12px 0 0; }
+/* buttons: gold that presses down, or gold outline */
+#seo-static.mh-home .mh-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 10px 20px; border-radius: 999px; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; text-decoration: none; }
+#seo-static.mh-home .mh-gold { margin-bottom: 5px; border: 0; background: var(--mh-gold); color: var(--mh-ink); box-shadow: 0 5px 0 var(--mh-gold-e); }
+#seo-static.mh-home .mh-line { border: 2px solid var(--mh-gold); background: transparent; color: var(--mh-gold); }
+#seo-static.mh-home *:is(.mh-go, .mh-lv, .mh-btn):disabled { cursor: default; }
+#seo-static.mh-home .mh-go:not(:disabled):active { transform: translateY(7px); box-shadow: 0 0 0 var(--mh-gold-e); }
+#seo-static.mh-home *:is(.mh-lv, .mh-gold):not(:disabled):active { transform: translateY(5px); box-shadow: 0 1px 0 var(--mh-edge); }
+@media (hover: hover) {
+  #seo-static.mh-home *:is(.mh-go, .mh-gold):not(:disabled):hover { background: #f3e1a6; }
+  #seo-static.mh-home .mh-lv:not(:disabled):hover { background: #2e3a7a; }
+  #seo-static.mh-home .mh-line:not(:disabled):hover { background: rgba(235, 212, 142, 0.12); }
+}
+#seo-static.mh-home *:is(button, a, summary):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  #seo-static.mh-home *:is(.mh-go, .mh-lv, .mh-gold, .mh-coin) { transition: transform 0.1s ease-out, box-shadow 0.1s ease-out; }
+}
+/* three more ways to play */
+#seo-static.mh-home .mh-ways { margin: 0 0 40px; }
+#seo-static.mh-home *:is(.mh-ways, .mh-badges) h2, #seo-static.mh-home .mm-sec h2 { margin: 0 0 16px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+#seo-static.mh-home .mh-cards { display: grid; gap: 18px; }
+#seo-static.mh-home .mh-card { display: flex; flex-direction: column; align-items: center; padding: 24px 20px 22px; border: 3px solid var(--mh-gold); border-radius: 24px; background: var(--mh-card); text-align: center; }
+#seo-static.mh-home .mh-card h3 { margin: 12px 0 6px; font-size: 26px; line-height: 1.2; }
+#seo-static.mh-home .mh-cardsub { flex: 1 0 auto; margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: var(--mh-soft); }
+#seo-static.mh-home .mh-cardsub b, #seo-static.mh-home .mh-date { color: #fff; }
+#seo-static.mh-home .mh-ring { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; border: 6px solid var(--mh-gold); color: #fff; font-size: 30px; }
+#seo-static.mh-home .mh-squares { display: grid; grid-template-columns: repeat(5, 28px); gap: 7px; margin: 0; min-height: 84px; align-content: center; }
+#seo-static.mh-home .mh-squares span { width: 28px; height: 28px; border-radius: 7px; border: 2px solid #8e98c8; }
+#seo-static.mh-home .mh-squares .mh-sq-r { background: var(--mh-gold); border-color: var(--mh-gold); }
+#seo-static.mh-home .mh-squares .mh-sq-w { background: repeating-linear-gradient(45deg, var(--mh-salmon) 0 4px, transparent 4px 8px); border-color: var(--mh-salmon); }
+#seo-static.mh-home .mh-dscore { display: block; margin-top: 4px; font-size: 17px; color: var(--mh-soft); }
+#seo-static.mh-home .mh-dscore b { font-family: 'Libre Baskerville', Georgia, serif; font-size: 30px; color: var(--mh-gold); }
+#seo-static.mh-home .mh-daily-done .mm-share { gap: 8px; margin: 0 0 12px; }
+#seo-static.mh-home .mh-daily-done .mm-btn { min-height: 48px; padding: 8px 14px; font-size: 15px; border: 2px solid var(--mh-gold); color: var(--mh-gold); background: transparent; }
+#seo-static.mh-home .mh-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 200px; margin: 0; min-height: 84px; align-content: center; }
+#seo-static.mh-home .mh-dots span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #8e98c8; }
+#seo-static.mh-home .mh-dots .mh-dot-on { background: var(--mh-gold); border-color: var(--mh-gold); }
+/* badges as medals */
+#seo-static.mh-home .mh-badges { margin: 0 0 18px; padding: 24px 18px 20px; border: 3px solid var(--mh-gold); border-radius: 24px; background: var(--mh-card); }
+#seo-static.mh-home .mh-bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; margin: 0 0 14px; }
+#seo-static.mh-home .mh-badges h2 { margin: 0; }
+#seo-static.mh-home .mh-badges h2 span { margin-left: 8px; font-family: Inter, system-ui, sans-serif; font-size: 18px; color: var(--mh-gold); }
+#seo-static.mh-home .mh-legend { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--mh-soft); }
+#seo-static.mh-home .mh-legend i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; }
+#seo-static.mh-home .mh-lg-off { border: 2px dashed #8e98c8; }
+#seo-static.mh-home .mh-lg-on { margin-left: 10px; background: var(--mh-gold); box-shadow: 0 3px 0 var(--mh-gold-e); }
+#seo-static.mh-home .mh-medals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 6px; margin: 0; padding: 0; list-style: none; }
+#seo-static.mh-home .mh-medals li { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+#seo-static.mh-home .mh-medal { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 4px 2px; border: 0; border-radius: 12px; background: transparent; color: #fff; font: inherit; cursor: pointer; }
+#seo-static.mh-home .mh-coin { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; border: 2px dashed #8e98c8; color: var(--mh-soft); font-size: 17px; line-height: 1; }
+#seo-static.mh-home .mh-won .mh-coin { border: 0; background: var(--mh-gold); color: var(--mh-ink); box-shadow: 0 4px 0 var(--mh-gold-e); }
+#seo-static.mh-home .mh-bname { font-size: 15px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+#seo-static.mh-home .mh-bdesc { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--mh-soft); }
+#seo-static.mh-home .mm-on .mh-medal[aria-expanded="false"] + .mh-bdesc { display: none; }
+#seo-static.mh-home .mh-medal[aria-expanded="true"] .mh-coin { outline: 2px solid #fff; outline-offset: 3px; }
+#seo-static.mh-home .mh-tap { margin: 16px 0 0; font-size: 15px; text-align: center; color: var(--mh-soft); }
+#seo-static.mh-home .mh-note { margin: 0; font-size: 15px; text-align: center; color: var(--mh-soft); }
+#seo-static.mh-home .mm-credit { margin: 4px 0 0; font-size: 15px; color: var(--mh-soft); }
+#seo-static.mh-home .mm-credit a, #seo-static.mh-home .mm-sec a, #seo-static.mh-home .mm-other a { color: var(--mh-gold); font-weight: 700; }
+/* how it works, samples, where from, questions */
+#seo-static.mh-home .mm-sec { margin: 48px 0 0; }
+#seo-static.mh-home .mm-sec p { color: var(--mh-soft); }
+#seo-static.mh-home .mh-how { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+#seo-static.mh-home .mh-how li { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 6px; padding: 18px; border-radius: 20px; background: var(--mh-tile); box-shadow: 0 6px 0 var(--mh-edge); color: #fff; font-size: 17px; }
+#seo-static.mh-home .mh-num { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mh-gold); color: var(--mh-ink); font-size: 18px; }
+#seo-static.mh-home .mh-samples { display: grid; gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
+#seo-static.mh-home .mh-samples li { display: flex; flex-direction: column; margin: 0 0 6px; padding: 18px; border-radius: 20px; background: var(--mh-tile); box-shadow: 0 6px 0 var(--mh-edge); }
+#seo-static.mh-home .mh-samples .mh-lab { margin: 0 0 8px; }
+#seo-static.mh-home .mh-samples .mh-sq { flex: 1 0 auto; margin: 0 0 14px; color: #fff; font-size: 17px; }
+#seo-static.mh-home .mh-samples summary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 22px; border: 2px solid var(--mh-gold); border-radius: 999px; color: var(--mh-gold); font-weight: 700; font-size: 16px; cursor: pointer; list-style: none; }
+#seo-static.mh-home .mh-samples summary::-webkit-details-marker { display: none; }
+#seo-static.mh-home .mh-slot { margin: 14px 0 0; padding: 14px 16px; border: 2px solid var(--mh-gold); border-radius: 16px; background: var(--mh-edge); text-align: center; }
+#seo-static.mh-home .mh-slot b { display: block; font-family: 'Libre Baskerville', Georgia, serif; font-size: 28px; color: var(--mh-gold); }
+#seo-static.mh-home .mh-slot p { margin: 4px 0 0; color: var(--mh-soft); font-size: 16px; }
+#seo-static.mh-home .mh-two .mm-sec { margin-top: 48px; }
+#seo-static.mh-home .mm-faq-item { margin: 0 0 14px; padding: 16px 18px; border-top: 3px solid var(--mh-gold); border-radius: 16px; background: var(--mh-card); }
+#seo-static.mh-home .mm-faq-item h3 { margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 18px; }
+#seo-static.mh-home .mm-faq-item p { margin: 0; font-size: 16px; }
+#seo-static.mh-home .mm-other { margin: 40px 0 0; color: var(--mh-soft); }
+#seo-static.mh-home .cert-byline { margin: 0 0 10px; font-size: 14px; color: var(--mh-soft); }
+@media (min-width: 700px) {
+  #seo-static.mh-home { padding: 0 32px 64px; }
+  #seo-static.mh-home .mh-lvrow { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-tap { display: none; }
+  #seo-static.mh-home .mh-gos { min-height: 0; }
+  #seo-static.mh-home .mh-how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-how li { flex-direction: column; }
+  #seo-static.mh-home .mh-samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-badges { padding: 28px 28px 24px; }
+}
+@media (min-width: 1000px) {
+  #seo-static.mh-home { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); column-gap: 56px; padding: 0 48px 72px; }
+  #seo-static.mh-home > .mm-crumb { grid-column: 1; grid-row: 1; }
+  #seo-static.mh-home > .mm-hero { grid-column: 1; grid-row: 2; padding-bottom: 36px; }
+  #seo-static.mh-home #mm-app[data-view="home"] > .mh-me { grid-column: 2; grid-row: 1 / span 2; align-self: start; margin: 24px 0 36px; }
+  #seo-static.mh-home .mh-go { min-height: 168px; }
+  #seo-static.mh-home .mh-got { font-size: 64px; }
+  #seo-static.mh-home .mh-lv { min-height: 96px; }
+  #seo-static.mh-home .mh-lv b { font-size: 38px; }
+  #seo-static.mh-home .mh-medals { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 10px; }
+  #seo-static.mh-home .mh-coin { width: 72px; height: 72px; font-size: 19px; }
+  #seo-static.mh-home .mh-how { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #seo-static.mh-home .mh-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+}

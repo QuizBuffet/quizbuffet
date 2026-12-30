@@ -1,42 +1,39 @@
-// The top of the mental math box (also drawn by the build with an empty store, buttons disabled,
-// so the script's first draw moves nothing): one big Start (endless play, no clock) over the
-// 1-minute challenge and Learn it
-// (owner 2026-12-30: "where is start?"), then the player's card (rank, best score, day streak, badges) and the Daily 10.
+// The mental math home view (owner redesign 2026-12-30, "Mental math home" boards; also drawn by
+// the build with an empty store, buttons disabled, so the script's first draw moves nothing): the
+// player card (beside the title on wide screens, see the "Mental math home redesign" CSS), one
+// huge Start (endless play, or Continue for a saved round) over the six level keys, "Three more
+// ways to play" (1-minute challenge, Daily 10, Learn it), the badges and the storage note.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
-import { levelPickHtml } from './levelPickHtml.js';
-import { MM } from '../../data/mentalMath.js';
 import { esc } from './esc.js';
-import { rankOf } from './rankOf.js';
-import { dailyCardHtml } from './dailyCardHtml.js';
+import { playerCardHtml } from './playerCardHtml.js';
+import { levelPickHtml } from './levelPickHtml.js';
+import { waysHtml } from './waysHtml.js';
 import { badgesHtml } from './badgesHtml.js';
-import { flame } from './flame.js';
-import { learnLine } from './learnLine.js';
 
+const pair = (cls, title, sub) => `<span class="mh-pair${cls}"><span class="mh-got">${esc(title)}</span><span class="mh-gos">${sub}</span></span>`;
+
+// Start, or Continue for a saved round. The build (s.pre) writes both: the page head script
+// (PLAY_HEAD_JS in build-mental-math.mjs) marks a saved round on <html> before the first paint,
+// and the CSS then shows Continue, with the score and level from custom properties, so a reload
+// never flashes Start (owner 2026-12-30).
+function goLabel(s) {
+  if (s.pre) {
+    const sub = esc(t('mm.contSub', { score: '\u0001', lv: '\u0002' })).replace('\u0001', '<span class="mh-ph-score"></span>').replace('\u0002', '<span class="mh-ph-lv"></span>');
+    return pair(' mh-if-new', t('mm.start'), esc(t('mm.startSub'))) + pair(' mh-if-play', t('mm.cont'), sub);
+  }
+  return s.play ? pair('', t('mm.cont'), esc(t('mm.contSub', { score: fmtNum(s.play.score), lv: s.play.lv }))) : pair('', t('mm.start'), esc(t('mm.startSub')));
+}
 
 export function homeHtml(s) {
   const off = s.ready ? '' : ' disabled';
-  const r = rankOf(s.best || 0);
-  const rankName = t(`mm.rank${r.i}`);
-  const toNext = r.next === null ? t('mm.rankTop') : t('mm.rankNext', { n: fmtNum(r.next - (s.best || 0)), rank: t(`mm.rank${r.i + 1}`) });
-  const st = s.streak;
-  const streakLine = st.n ? t('mm.streak', { count: st.n, n: fmtNum(st.n) }) : t('mm.streakNone');
-  const streakSub = st.n ? t(st.today ? 'mm.streakToday' : 'mm.streakKeep') : '';
   return `
-      <div class="mm-big">
-        <button type="button" class="mm-bigbtn mm-go" data-act="play"${off}><span class="mm-bigt">${esc(t(s.play ? 'mm.cont' : 'mm.start'))}</span><span class="mm-bigs">${esc(s.play ? t('mm.contSub', { score: fmtNum(s.play.score), lv: s.play.lv }) : t('mm.startSub'))}</span></button>
+      ${playerCardHtml(s)}
+      <div class="mh-start">
+        <button type="button" class="mh-go" data-act="play"${off}>${goLabel(s)}</button>
         ${levelPickHtml(s)}
-        <div class="mm-big2">
-          <button type="button" class="mm-bigbtn mm-chal" data-act="go"${off}><span class="mm-bigt">${esc(t('mm.go'))}</span><span class="mm-bigs">${esc(t('mm.goSub', { n: MM.SECONDS }))}</span></button>
-        <button type="button" class="mm-bigbtn mm-learn" data-act="learn"${off}><span class="mm-bigt">${esc(t('mm.learn'))}</span><span class="mm-bigs">${esc(learnLine(s.lessons))}</span></button>
-        </div>
       </div>
-      <div class="mm-me">
-        <div class="mm-tile mm-rank"><span class="mm-lab">${esc(t('mm.rankLabel'))}</span><b>${esc(rankName)}</b><span class="mm-bar" aria-hidden="true"><i style="width:${Math.round(r.pct * 100)}%"></i></span><span class="mm-sub">${esc(toNext)}</span></div>
-        <div class="mm-tile"><span class="mm-lab">${esc(t('mm.best'))}</span><b>${s.best ? fmtNum(s.best) : '0'}</b><span class="mm-sub">${esc(s.best ? t('mm.bestRight', { count: s.bestRight || 0, n: fmtNum(s.bestRight || 0) }) : t('mm.bestNone'))}</span></div>
-        <div class="mm-tile mm-streak${st.n ? ' mm-lit' : ''}"><span class="mm-lab">${esc(t('mm.streakLabel'))}</span><b>${flame}${fmtNum(st.n)}</b><span class="mm-sub">${esc(streakLine)}${streakSub ? ` ${esc(streakSub)}` : ''}</span></div>
-      </div>
-      ${dailyCardHtml(s)}
+      ${waysHtml(s, off)}
       ${badgesHtml(s.bd || {})}
-      <p class="mm-note">${esc(t('mm.saved'))}</p>`;
+      <p class="mh-note">${esc(t('mm.saved'))}</p>`;
 }

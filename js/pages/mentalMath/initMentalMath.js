@@ -4,6 +4,7 @@
 import { getMm } from './getMm.js';
 import { renderMm } from './renderMm.js';
 import { bindMm } from './bindMm.js';
+import { bindMedals } from './bindMedals.js';
 import { endChallenge } from './endChallenge.js';
 import { takeRound } from './keepRound.js';
 import { freshProblem } from './startChallenge.js';
@@ -15,6 +16,7 @@ function initMentalMath() {
   const ctx = { root, store: getMm(), view: 'home', run: null, lessons: null, tick: 0 };
   ctx.onTimeUp = () => endChallenge(ctx);
   bindMm(ctx);
+  bindMedals(root);
   root.classList.add('mm-on');
   const kept = takeRound();
   if (!kept) { renderMm(ctx, 'none'); return; }

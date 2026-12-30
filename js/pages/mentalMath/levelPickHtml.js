@@ -1,6 +1,7 @@
-// The level row under Start on the home view (owner 2026-12-30: players can start over and pick
-// the difficulty they fall back to). One button per level of the endless round; the saved
-// round's level is marked. A pick starts a new round at that level (bindMm, act "lv").
+// The level keys under Start on the home view (owner 2026-12-30: players can start over and pick
+// the difficulty they fall back to): six chunky raised keys, "Level" over the number. The saved
+// round's level is marked (aria-pressed; before the script runs, the CSS marks it from the
+// head script's mm-play-lv<n> class, and the build writes both headings). A pick starts a new round at that level (bindMm, act "lv").
 import { t } from '../../i18n/t.js';
 import { MM } from '../../data/mentalMath.js';
 import { esc } from './esc.js';
@@ -8,13 +9,13 @@ import { esc } from './esc.js';
 export function levelPickHtml(s) {
   const off = s.ready ? '' : ' disabled';
   const cur = s.play ? s.play.lv : 0;
-  const btns = MM.POINTS.map((_, i) => {
+  const keys = MM.POINTS.map((_, i) => {
     const n = i + 1;
-    return `<button type="button" class="mm-lvbtn" data-act="lv" data-lv="${n}" aria-pressed="${n === cur}"${off}>${esc(t('mm.lvBtn', { n }))}</button>`;
+    return `<button type="button" class="mh-lv" data-act="lv" data-lv="${n}" aria-pressed="${n === cur}" aria-label="${esc(t('mm.lvBtn', { n }))}"${off}><span>${esc(t('mm.h.level'))}</span> <b>${n}</b></button>`;
   }).join('');
-  return `<div class="mm-lvpick" role="group" aria-labelledby="mm-lvh">
-          <p class="mm-lab" id="mm-lvh">${esc(t(s.play ? 'mm.lvOver' : 'mm.lvPick'))}</p>
-          <div class="mm-lvrow">${btns}</div>
-          <p class="mm-sub">${esc(t('mm.lvNote'))}</p>
+  return `<div class="mh-lvpick" role="group" aria-labelledby="mm-lvh">
+          <p class="mh-lvh" id="mm-lvh">${s.pre ? `<span class="mh-if-new">${esc(t('mm.lvPick'))}</span><span class="mh-if-play">${esc(t('mm.lvOver'))}</span>` : esc(t(s.play ? 'mm.lvOver' : 'mm.lvPick'))}</p>
+          <div class="mh-lvrow">${keys}</div>
+          <p class="mh-sub">${esc(t('mm.lvNote'))}</p>
         </div>`;
 }

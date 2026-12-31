@@ -36,7 +36,8 @@ function loadScenarios(ROOT) {
     seen.add(s.id);
     if (!MN.ANSWERS.includes(s.a)) fail(s, 'answer must be r, f or d');
     if (!s.s || s.s.length < 30 || !s.why || s.why.length < 20) fail(s, 'situation or explanation too short');
-    if (s.ch && (!MN.CHAPTERS[s.ch] || !s.q)) fail(s, 'quote needs one of the ten chapters');
+    if (s.ch && (!MN.CHAPTERS[s.ch] || !s.q)) fail(s, 'quote needs a chapter from MN.CHAPTERS');
+    if (s.old && (!s.ch || !s.today)) fail(s, 'an old rule needs its quote and a today note');
     if (!s.ch && s.q) fail(s, 'quote without a chapter');
     if ([s.s, s.why, s.q, s.today].some(x => x && DASH.test(x))) fail(s, 'dash');
     if ([s.s, s.why, s.today].some(x => x && /Emily|Post\b/.test(x))) fail(s, 'the author is named only in the credit line');
@@ -70,7 +71,7 @@ export async function buildMannersPage({ ROOT, SITE, ORG, htmlEscape: esc, build
   const hero = `
     <div class="mn-top">
       <header class="mn-hero">
-        <p class="mn-kicker">${esc(t('mn.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
+        <p class="mn-kicker">${esc(t('mn.kicker'))}</p>
         <h1 class="mn-title">${esc(t('mn.h1'))}</h1>
         <p class="mn-tagline">${esc(t('mn.tagline'))}</p>
         <p class="mn-three">${MN.ANSWERS.map(a => `<span class="mn-a-${a}">${esc(ansLabel(a))}</span>`).join(' ')}</p>

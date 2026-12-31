@@ -24,7 +24,7 @@ let bad = 0, n = 0;
 for (const s of list) {
   if (!s.q) continue;
   n += 1;
-  if (!MN.CHAPTERS[s.ch]) { console.log(`${s.id}: chapter ${s.ch} is not one of the ten`); bad += 1; continue; }
+  if (!MN.CHAPTERS[s.ch]) { console.log(`${s.id}: chapter ${s.ch} is not in MN.CHAPTERS`); bad += 1; continue; }
   const text = chapters[s.ch] || '';
   let at = 0;
   for (const part of s.q.split(' ... ').map(norm)) {

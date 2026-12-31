@@ -1,5 +1,5 @@
 // "Is this rude?" (/skills/manners/, see "Is this rude?" in CLAUDE.md): pure data for the build and
-// the browser. CHAPTERS are the ten chapters of the 1922 book the quotes may come from (titles as in
+// the browser. CHAPTERS are the chapters of the 1922 book the quotes come from (titles as in
 // its contents); a scenario with no chapter is QuizBuffet's own modern question.
 export const MN = {
   PATH: '/skills/manners/',
@@ -7,14 +7,37 @@ export const MN = {
   CHAPTERS: {
     II: 'Introductions',
     III: 'Greetings',
+    IV: 'Salutations of Courtesy',
     V: 'On the Street and in Public',
     VI: 'At Public Gatherings',
     VII: 'Conversation',
+    VIII: 'Words, Phrases and Pronunciation',
+    IX: "One's Position in the Community",
+    X: 'Cards and Visits',
+    XI: 'Invitations, Acceptances and Regrets',
+    XII: 'The Well-Appointed House',
+    XIII: 'Teas and Other Afternoon Parties',
+    XIV: 'Formal Dinners',
+    XV: 'Dinner Giving With Limited Equipment',
+    XVI: 'Luncheons, Breakfasts and Suppers',
+    XVII: 'Balls and Dances',
+    XX: 'Engagements',
+    XXI: 'First Preparations Before a Wedding',
+    XXII: 'The Day of the Wedding',
+    XXIII: 'Christenings',
+    XXIV: 'Funerals',
+    XXV: 'The Country House and Its Hospitality',
+    XXVI: 'The House Party in Camp',
     XXVII: 'Notes and Shorter Letters',
+    XXVIII: 'Longer Letters',
     XXIX: 'The Fundamentals of Good Behavior',
+    XXX: 'Clubs and Club Etiquette',
     XXXI: 'Games and Sports',
     XXXII: 'Etiquette in Business and Politics',
+    XXXIII: 'Dress',
+    XXXV: 'The Kindergarten of Etiquette',
     XXXVI: 'Every-Day Manners at Home',
+    XXXVII: 'Traveling at Home and Abroad',
   },
   SOURCE: 'https://archive.org/details/etiquette0000emil_a4g8',
 };

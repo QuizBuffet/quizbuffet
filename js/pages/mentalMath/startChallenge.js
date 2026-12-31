@@ -23,7 +23,10 @@ export function startChallenge(ctx, endless = false, lv = 0) {
   // an endless round left without I'm done goes on where it stopped, also on a later visit
   // (owner 2026-12-30: "it should keep going for returning users"); kept in qb_mm.play
   // a level picked on the home view starts over at that level
-  const kept = endless && !lv && ctx.store.play ? ctx.store.play : null;
+  let kept = endless && !lv && ctx.store.play ? ctx.store.play : null;
+  // a round saved after the old level drop on a miss goes back to the highest level it reached
+  // (its peak; rounds saved before peak existed use the highest level ever, store.hl)
+  if (kept) { const top = kept.peak || ctx.store.hl || kept.lv; if (top > kept.lv) kept = { ...kept, lv: top, up: 0 }; }
   const base = kept || { score: 0, combo: 0, bestCombo: 0, lv: lv || (endless && ctx.store.lastLv) || 1, up: 0, right: 0, wrong: 0 };
   // a round saved before lifetime points existed adds its score once when continued
   if (kept && !kept.c) ctx.store.pts = totalPts(ctx.store) + (kept.score || 0);

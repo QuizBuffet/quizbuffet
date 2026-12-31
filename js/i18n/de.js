@@ -2776,7 +2776,7 @@ export default {
   'mm.noscript': "Aktivieren Sie JavaScript, um zu spielen. Die Beispielaufgaben unten funktionieren auch ohne.",
   'mm.howTitle': "So funktioniert die 1-Minuten-Challenge",
   'mm.how1': "Sie haben 60 Sekunden. Geben Sie jede Antwort ein; eine richtige geht von selbst weiter.",
-  'mm.how2': "Leichte Aufgaben bringen 10 Punkte, die schwersten 40, und schnelle Antworten bringen mehr: x2 in 3 Sekunden, x1,5 in 6. 3 richtige Antworten heben die ersten Stufen, jede weitere Stufe verlangt mehr, ein Fehler senkt sie, so ruht sich niemand aus.",
+  'mm.how2': "Leichte Aufgaben bringen 10 Punkte, die schwersten 40, und schnelle Antworten bringen mehr: x2 in 3 Sekunden, x1,5 in 6. 3 richtige Antworten heben die ersten Stufen, jede weitere Stufe verlangt mehr, ein Fehler setzt die Zählung zurück, nimmt aber nie eine Stufe weg.",
   'mm.how3': "Ab 3 richtigen Antworten in Folge zählt jede Antwort doppelt. Ab 6 in Folge zählt sie x3, ab 9 x4, und es steigt weiter, bis Sie einen Fehler machen.",
   'mm.how4': "Jeder Punkt, den Sie in der Herausforderung oder einer Start-Runde holen, zählt für Ihren Rang, vom Anfänger bis zum Rechenkünstler. Die Stufen haben kein Ende, also zeigen Sie Ihre höchste.",
   'mm.bookTitle': "Woher die Aufgaben stammen",

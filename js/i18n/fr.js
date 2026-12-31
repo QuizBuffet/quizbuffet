@@ -2823,7 +2823,7 @@ export default {
   'mm.noscript': "Activez JavaScript pour jouer. Les exemples de problèmes ci-dessous fonctionnent sans.",
   'mm.howTitle': "Comment fonctionne le défi d'une minute",
   'mm.how1': "Vous avez 60 secondes. Tapez chaque réponse ; une bonne réponse passe toute seule à la suivante.",
-  'mm.how2': "Les problèmes faciles rapportent 10 points et les plus durs 40, et les réponses rapides rapportent plus : x2 en 3 secondes, x1,5 en 6. 3 bonnes réponses font monter les premiers niveaux, chaque niveau suivant en demande plus, et une erreur le fait baisser, donc personne ne se repose.",
+  'mm.how2': "Les problèmes faciles rapportent 10 points et les plus durs 40, et les réponses rapides rapportent plus : x2 en 3 secondes, x1,5 en 6. 3 bonnes réponses font monter les premiers niveaux, chaque niveau suivant en demande plus, et une erreur remet ce compte à zéro sans jamais faire perdre un niveau.",
   'mm.how3': "Réussissez 3 réponses d'affilée et chaque réponse rapporte le double. À 6 d'affilée elle rapporte x3, à 9 x4, et cela continue jusqu'à votre prochaine erreur.",
   'mm.how4': "Chaque point gagné, dans le défi ou une partie Commencer, compte pour votre rang, de Débutant à Magicien du calcul. Les niveaux n'ont pas de plafond : vantez-vous du plus haut que vous atteignez.",
   'mm.bookTitle': "D'où viennent les problèmes",

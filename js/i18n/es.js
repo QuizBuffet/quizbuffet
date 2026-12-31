@@ -2822,7 +2822,7 @@ export default {
   'mm.noscript': "Active JavaScript para jugar. Los problemas de muestra de abajo funcionan sin él.",
   'mm.howTitle': "Cómo funciona el reto de 1 minuto",
   'mm.how1': "Tiene 60 segundos. Escriba cada respuesta; si es correcta, avanza sola.",
-  'mm.how2': "Los problemas fáciles dan 10 puntos y los más difíciles 40, y las respuestas rápidas dan más: x2 en 3 segundos, x1,5 en 6. 3 respuestas correctas suben los primeros niveles, cada nivel siguiente pide más, y un fallo lo baja, así que nadie se relaja.",
+  'mm.how2': "Los problemas fáciles dan 10 puntos y los más difíciles 40, y las respuestas rápidas dan más: x2 en 3 segundos, x1,5 en 6. 3 respuestas correctas suben los primeros niveles, cada nivel siguiente pide más, y un fallo reinicia la cuenta pero nunca le quita un nivel.",
   'mm.how3': "Acierte 3 seguidas y cada respuesta vale el doble. Con 6 seguidas vale x3, con 9 x4, y sigue subiendo hasta que falle.",
   'mm.how4': "Cada punto que gana, en el reto o en una ronda de Empezar, suma a su rango, de Principiante a Mago del cálculo. Los niveles no tienen tope, así que presuma del más alto que alcance.",
   'mm.bookTitle': "De dónde vienen los problemas",

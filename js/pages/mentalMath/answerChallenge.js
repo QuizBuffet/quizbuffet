@@ -34,7 +34,7 @@ export function answerChallenge(ctx, value, skip = false) {
     return;
   }
   run.combo = 0; run.wrong += 1; run.up = 0;
-  run.lv = Math.max(1, run.lv - 1);
+  // a miss never takes away a level reached (owner 2026-12-30); it resets the combo and the count
   run.last = { ok: false, skip, p, got: value };
   keepPlay(ctx);
   // a miss stays on screen with the fix until the player presses Next (owner 2026-12-30: it went

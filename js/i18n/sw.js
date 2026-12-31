@@ -2774,7 +2774,7 @@ export default {
   'mm.noscript': "Washa JavaScript ili kucheza. Maswali ya mfano yaliyo hapa chini yanafanya kazi bila hiyo.",
   'mm.howTitle': "Jinsi changamoto ya dakika 1 inavyofanya kazi",
   'mm.how1': "Unapata sekunde 60. Andika kila jibu; jibu sahihi linasonga mbele lenyewe.",
-  'mm.how2': "Maswali rahisi yanapata alama 10 na magumu zaidi alama 40, na majibu ya haraka yanapata zaidi: x2 ndani ya sekunde 3, x1.5 ndani ya 6. Majibu 3 sahihi yanapandisha viwango vya kwanza, kila kiwango kinachofuata kinahitaji zaidi, na kosa linakishusha, kwa hiyo hakuna anayebweteka.",
+  'mm.how2': "Maswali rahisi yanapata alama 10 na magumu zaidi alama 40, na majibu ya haraka yanapata zaidi: x2 ndani ya sekunde 3, x1.5 ndani ya 6. Majibu 3 sahihi yanapandisha viwango vya kwanza, kila kiwango kinachofuata kinahitaji zaidi, na kosa linaanzisha hesabu upya lakini halishushi kiwango.",
   'mm.how3': "Ukipata 3 sahihi mfululizo, kila jibu linalipa mara mbili. Ukipata 6 mfululizo linalipa x3, 9 linalipa x4, na inaendelea kupanda hadi utakapokosea.",
   'mm.how4': "Kila alama unayopata, kwenye changamoto au mzunguko wa Anza, inaongeza cheo chako, kutoka Mwanzilishi hadi Gwiji wa hesabu kichwani. Viwango havina kikomo, kwa hiyo jivunie kiwango cha juu unachofikia.",
   'mm.bookTitle': "Maswali yanatoka wapi",

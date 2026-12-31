@@ -12,6 +12,7 @@ import { t } from '../js/i18n/t.js';
 import { fmtNum } from '../js/i18n/fmtNum.js';
 import { MM } from '../js/data/mentalMath.js';
 import { homeHtml } from '../js/pages/mentalMath/homeHtml.js';
+import { BONUS, LADDER } from '../js/data/mentalMathLadder.js';
 import { evalExpr } from '../js/pages/mentalMath/evalExpr.js';
 import { exprText } from '../js/pages/mentalMath/exprText.js';
 import { roman } from '../js/pages/mentalMath/roman.js';
@@ -19,6 +20,7 @@ import { checkProblem } from './lib/checkRayProblem.mjs';
 import { FONTS } from './build-other-side.mjs';
 
 // Five sample problems shown on the static page: [lesson, index in that lesson].
+const LADDER_OPEN = 12; // levels shown before "See all"
 const SAMPLES = [[1, 3], [9, 2], [12, 0], [14, 10], [16, 9]];
 
 // Runs in the page head before the first paint: a saved endless round (qb_mm.play) puts
@@ -29,6 +31,8 @@ const SAMPLES = [[1, 3], [9, 2], [12, 0], [14, 10], [16, 9]];
 const PLAY_HEAD_JS = `<style>html.mm-resume,html.mm-resume body{background:#0c1030}html.mm-resume body{visibility:hidden}.mh-if-play,.mh-if-last{display:none}html.mm-has-last #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-last #mm-app:not(.mm-on) .mh-pair.mh-if-last{display:flex}html.mm-has-play #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-play{display:inline}</style><script>try{if(sessionStorage.getItem('qbs_mm_round')){document.documentElement.classList.add('mm-resume');setTimeout(function(){document.documentElement.classList.remove('mm-resume')},3000)}}catch(e){}try{var q=JSON.parse(localStorage.getItem('qb_mm')||'null'),d=document.documentElement;if(q&&typeof q==='object'){if(q.best||q.plays||q.dd||(q.lessons&&Object.keys(q.lessons).length)||(q.bd&&Object.keys(q.bd).length)||(q.dl&&Object.keys(q.dl).length))d.classList.add('mm-ret');var hl=Math.max(+q.hl||0,q.play&&+q.play.lv||0);if(hl>1)d.classList.add('mm-hl'+Math.min(7,Math.round(hl)));var nk=Math.max(6,Math.round(Math.max(hl,q.play&&+q.play.peak||0)));if(nk>6)d.classList.add('mm-lvmany');var p=q.play;if(!(p&&typeof p==='object')&&+q.lastLv>1){var u=Math.round(+q.lastLv);d.classList.add('mm-has-last','mm-play-lv'+Math.min(6,u));d.style.setProperty('--mh-lv',JSON.stringify(String(u)));}if(p&&typeof p==='object'){var w=Math.max(1,Math.round(Math.max(+p.lv||0,+p.peak||+q.hl||0))||1),v=Math.min(6,w);d.classList.add('mm-has-play','mm-play-lv'+v);d.style.setProperty('--mh-score',JSON.stringify(Number(p.score||0).toLocaleString(d.lang||'en')));d.style.setProperty('--mh-lv',JSON.stringify(String(w)));}}}catch(e){}</script>`;
 
 export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications }) {
+  const ladderLi = ([id, q, x, n], i) => `
+          <li><b class="mh-num" aria-hidden="true">${i + 1}</b><span><strong><span class="mm-sr">${esc(t('mm.lvBtn', { n: i + 1 }))}: </span>${esc(t(`mm.lvn.${id}`, { n: (n || []).join(', ') }))}</strong><span class="mh-lex">${esc(q)} = ${evalExpr(x).toLocaleString('en-US').replace('-', '\u2212')}</span></span></li>`;
   if (certifications.some(c => c.slug === 'mental-math')) throw new Error('a cert slug may never be "mental-math"');
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/mental-math/ray.json'), 'utf8'));
   let count = 0;
@@ -52,7 +56,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
   const home = homeHtml({ pre: true, ready: false, lessons: {}, best: 0, bestRight: 0, bd: {}, streak: { n: 0, today: false }, daily: null, dateText: '' });
   const hero = `
     <header class="mm-hero">
-      <p class="mm-kicker">${esc(t('mm.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
+      <p class="mm-kicker">${esc(t('mm.kicker'))}</p>
       <h1 class="mm-title">${esc(t('mm.h1'))}</h1>
       <p class="mm-tagline">${esc(t('mm.tagline'))}</p>
       <p class="mm-count">${esc(t('mm.count', { n: fmtNum(MM.PROBLEMS) }))}</p>
@@ -70,10 +74,11 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
       <section class="mm-sec" aria-labelledby="mm-ladder-h">
         <h2 id="mm-ladder-h">${esc(t('mm.ladderTitle'))}</h2>
         <p>${esc(t('mm.ladderIntro'))}</p>
-        <ol class="mh-ladder">${MM.LADDER.map(([q, x], i) => `
-          <li><b class="mh-num" aria-hidden="true">${i + 1}</b><span><strong><span class="mm-sr">${esc(t('mm.lvBtn', { n: i + 1 }))}: </span>${esc(t(`mm.lvn.${i + 1}`))}</strong><span class="mh-lex">${esc(q)} = ${evalExpr(x).toLocaleString('en-US').replace('-', '\u2212')}</span></span></li>`).join('')}
-          <li><b class="mh-num" aria-hidden="true">${MM.LADDER.length + 1}+</b><span><strong>${esc(t(`mm.lvn.${MM.LADDER.length + 1}`))}</strong><span class="mh-lex">${esc(t('mm.ladderEnd'))}</span></span></li>
-        </ol>
+        <ol class="mh-ladder">${LADDER.slice(0, LADDER_OPEN).map(ladderLi).join('')}</ol>
+        <details class="mh-more"><summary>${esc(t('mm.ladderAll'))}</summary>
+        <ol class="mh-ladder" start="${LADDER_OPEN + 1}">${LADDER.slice(LADDER_OPEN).map((r, i) => ladderLi(r, i + LADDER_OPEN)).join('')}
+          <li><b class="mh-num" aria-hidden="true">${LADDER.length + 1}+</b><span><strong>${esc(t('mm.lvn.mixed'))}</strong><span class="mh-lex">${esc(t('mm.ladderEnd'))}</span></span></li></ol></details>
+        <p>${esc(t('mm.bonus'))} ${esc(BONUS.map(b => t(`mm.lvn.${b}`)).join(', '))}.</p>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">${esc(t('mm.sampleTitle'))}</h2>

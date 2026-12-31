@@ -84,8 +84,8 @@
   </script>
 
   <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
-  <link rel="preload" as="style" href="/css/style.min.css?v=19dc1c12" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=19dc1c12"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=411ec8d5" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=411ec8d5"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -165,7 +165,7 @@
           "name": "How many levels are there?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Start has 13 levels that each teach something new: plus, minus, times, divide, fractions, money and measures, percent, negative numbers, square roots and pi. From level 14 everything is mixed, the numbers keep growing, and there is no last level."
+            "text": "The levels never end. The first 71 each teach one small idea: small plus and minus, two digits, one times table at a time, dividing, fractions, money and measures, percent, and then bigger numbers. From level 72 on everything is mixed and the numbers keep growing for as long as you play. Negative numbers, square roots and pi are optional bonus rounds that are not in the book."
           }
         },
         {
@@ -206,7 +206,7 @@
     <nav class="cs-breadcrumb mm-crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/skills/">Skills</a> <span aria-hidden="true">›</span> Mental math</nav>
     
     <header class="mm-hero">
-      <p class="mm-kicker">The Other Side · Numbers <span class="os-beta">Beta</span></p>
+      <p class="mm-kicker">The Other Side · Numbers</p>
       <h1 class="mm-title">Mental math</h1>
       <p class="mm-tagline">Work it out in your head: a 1-minute challenge, a Daily 10, and the lessons of an 1877 schoolbook.</p>
       <p class="mm-count">More than 200,000 different problems, each one worked out for you.</p>
@@ -233,10 +233,12 @@
       <div class="mh-start">
         <button type="button" class="mh-go" data-act="play" disabled><span class="mh-pair mh-if-new"><span class="mh-got">Start</span><span class="mh-gos">Questions that never stop. Play as long as you like.</span></span><span class="mh-pair mh-if-play"><span class="mh-got">Continue</span><span class="mh-gos">Score <span class="mh-ph-score"></span>, level <span class="mh-ph-lv"></span>. Pick up where you stopped.</span></span><span class="mh-pair mh-if-last"><span class="mh-got">Start</span><span class="mh-gos">Start a new round at level <span class="mh-ph-lv"></span>.</span></span></button>
         <div class="mh-lvpick" role="group" aria-labelledby="mm-lvh">
-          <p class="mh-lvh" id="mm-lvh"><span class="mh-if-new">Or pick the level to start at</span><span class="mh-if-play">Start over at a level you pick</span></p>
+          <p class="mh-lvh" id="mm-lvh"><span class="mh-if-new">The levels, one step at a time</span><span class="mh-if-play">Start over at a level you pick</span></p>
           <div class="mh-lvold mh-lvold-pre" aria-hidden="true"></div>
-          <div class="mh-lvrow"><button type="button" class="mh-lv" data-act="lv" data-lv="1" aria-pressed="false" aria-label="Level 1" disabled><span>Level</span> <b>1</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="2" aria-pressed="false" aria-label="Level 2" disabled><span>Level</span> <b>2</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="3" aria-pressed="false" aria-label="Level 3" disabled><span>Level</span> <b>3</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="4" aria-pressed="false" aria-label="Level 4" disabled><span>Level</span> <b>4</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="5" aria-pressed="false" aria-label="Level 5" disabled><span>Level</span> <b>5</b></button><button type="button" class="mh-lv" data-act="lv" data-lv="6" aria-pressed="false" aria-label="Level 6" disabled><span>Level</span> <b>6</b></button></div>
-          <p class="mh-sub">Each level teaches something new, from small plus at level 1 to pi at level 13. From 14 on, everything is mixed and there is no last level.</p>
+          <div class="mh-lvrow"><button type="button" class="mh-lv" data-act="lv" data-lv="1" aria-pressed="false" aria-label="Level 1" disabled><span>Level</span> <b>1</b></button><button type="button" class="mh-lv mh-lv-lock" data-act="lv" data-lv="2" aria-pressed="false" aria-label="Level 2, not reached yet" disabled><span>Level</span> <b>2</b></button><button type="button" class="mh-lv mh-lv-lock" data-act="lv" data-lv="3" aria-pressed="false" aria-label="Level 3, not reached yet" disabled><span>Level</span> <b>3</b></button><button type="button" class="mh-lv mh-lv-lock" data-act="lv" data-lv="4" aria-pressed="false" aria-label="Level 4, not reached yet" disabled><span>Level</span> <b>4</b></button><button type="button" class="mh-lv mh-lv-lock" data-act="lv" data-lv="5" aria-pressed="false" aria-label="Level 5, not reached yet" disabled><span>Level</span> <b>5</b></button><button type="button" class="mh-lv mh-lv-lock" data-act="lv" data-lv="6" aria-pressed="false" aria-label="Level 6, not reached yet" disabled><span>Level</span> <b>6</b></button></div>
+          <p class="mh-sub">One small new idea a level, and a level opens when you reach it. The levels never end: from 72 on everything is mixed and the numbers keep growing.</p>
+          <p class="mh-sub" id="mm-bonush">Bonus rounds, only if you want them:</p>
+          <div class="mh-bonus" role="group" aria-labelledby="mm-bonush"><button type="button" data-act="play" data-bonus="negatives" disabled>Negative numbers</button><button type="button" data-act="play" data-bonus="roots" disabled>Squares and roots</button><button type="button" data-act="play" data-bonus="circles" disabled>Pi and circles</button></div>
         </div>
       </div>
       <section class="mh-ways" aria-labelledby="mh-ways-h">
@@ -277,27 +279,87 @@
       <p class="mm-credit">Problems from Ray&#39;s New Intellectual Arithmetic by Joseph Ray (1877), public domain. <a href="https://archive.org/details/raysnewintellect00rayjrich" rel="noopener">See the book</a></p>
       <section class="mm-sec" aria-labelledby="mm-how-h">
         <h2 id="mm-how-h">How the 1-minute challenge works</h2>
-        <ol class="mh-how"><li><span class="mh-num" aria-hidden="true">1</span><span>You get 60 seconds. Type each answer; a right one moves on by itself.</span></li><li><span class="mh-num" aria-hidden="true">2</span><span>Easy problems earn 10 points and the hardest 40, and quick answers earn more: x2 within 3 seconds, x1.5 within 6. 3 right answers raise the first levels, each level after needs more, and a miss starts that count over but never takes a level away.</span></li><li><span class="mh-num" aria-hidden="true">3</span><span>Get 3 right in a row and every answer pays double. At 6 in a row it pays x3, at 9 x4, and it keeps climbing until you miss.</span></li><li><span class="mh-num" aria-hidden="true">4</span><span>Every point you earn, in the challenge or a Start round, adds to your rank, from Beginner to Mental wizard. Levels have no top, so brag about the highest one you reach.</span></li></ol>
+        <ol class="mh-how"><li><span class="mh-num" aria-hidden="true">1</span><span>You get 60 seconds. Type each answer; a right one moves on by itself.</span></li><li><span class="mh-num" aria-hidden="true">2</span><span>Easy problems earn 10 points and the hardest 40, and quick answers earn more: x2 within 3 seconds, x1.5 within 6. 3 right answers raise the level, and a miss starts that count over but never takes a level away.</span></li><li><span class="mh-num" aria-hidden="true">3</span><span>Get 3 right in a row and every answer pays double. At 6 in a row it pays x3, at 9 x4, and it keeps climbing until you miss.</span></li><li><span class="mh-num" aria-hidden="true">4</span><span>Every point you earn, in the challenge or a Start round, adds to your rank, from Beginner to Mental wizard. Levels have no top, so brag about the highest one you reach.</span></li></ol>
       </section>
       <section class="mm-sec" aria-labelledby="mm-ladder-h">
         <h2 id="mm-ladder-h">The levels, and what each one teaches</h2>
-        <p>Press Start and you climb these one by one. Levels 1 to 10 follow the order of the 1877 book; the last three are ours. Every answer is a whole number, so you can do it all in your head.</p>
+        <p>Press Start and you climb these one by one, one new idea at a time. The order follows the 1877 book: small plus and minus, the times tables, dividing, fractions, measures and percent. Every answer is a whole number, so you can do it all in your head.</p>
         <ol class="mh-ladder">
-          <li><b class="mh-num" aria-hidden="true">1</b><span><strong><span class="mm-sr">Level 1: </span>Small plus</strong><span class="mh-lex">8 + 5 = 13</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">2</b><span><strong><span class="mm-sr">Level 2: </span>Small minus</strong><span class="mh-lex">17 − 9 = 8</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">3</b><span><strong><span class="mm-sr">Level 3: </span>Bigger plus and minus</strong><span class="mh-lex">58 + 27 = 85</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">4</b><span><strong><span class="mm-sr">Level 4: </span>Plus and minus in a row</strong><span class="mh-lex">35 + 7 − 6 = 36</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">5</b><span><strong><span class="mm-sr">Level 5: </span>Times</strong><span class="mh-lex">7 × 8 = 56</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">6</b><span><strong><span class="mm-sr">Level 6: </span>Divide</strong><span class="mh-lex">91 ÷ 7 = 13</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">7</b><span><strong><span class="mm-sr">Level 7: </span>More than one step</strong><span class="mh-lex">6 × 9 + 15 = 69</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">8</b><span><strong><span class="mm-sr">Level 8: </span>Fractions</strong><span class="mh-lex">3/4 × 20 = 15</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">9</b><span><strong><span class="mm-sr">Level 9: </span>Money and measures</strong><span class="mh-lex">3 × 25 + 5 × 10 = 125</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">10</b><span><strong><span class="mm-sr">Level 10: </span>Percent and interest</strong><span class="mh-lex">15% × 80 = 12</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">11</b><span><strong><span class="mm-sr">Level 11: </span>Negative numbers</strong><span class="mh-lex">88 − 116 = −28</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">12</b><span><strong><span class="mm-sr">Level 12: </span>Squares and roots</strong><span class="mh-lex">√196 = 14</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">13</b><span><strong><span class="mm-sr">Level 13: </span>Pi and circles</strong><span class="mh-lex">22/7 × 14 = 44</span></span></li>
-          <li><b class="mh-num" aria-hidden="true">14+</b><span><strong>Everything mixed</strong><span class="mh-lex">No last level: the numbers keep growing.</span></span></li>
-        </ol>
+          <li><b class="mh-num" aria-hidden="true">1</b><span><strong><span class="mm-sr">Level 1: </span>Plus, up to 5</strong><span class="mh-lex">2 + 3 = 5</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">2</b><span><strong><span class="mm-sr">Level 2: </span>Plus, up to 10</strong><span class="mh-lex">4 + 3 = 7</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">3</b><span><strong><span class="mm-sr">Level 3: </span>Doubles</strong><span class="mh-lex">6 + 6 = 12</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">4</b><span><strong><span class="mm-sr">Level 4: </span>Pairs that make 10</strong><span class="mh-lex">10 − 7 = 3</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">5</b><span><strong><span class="mm-sr">Level 5: </span>Plus, up to 20</strong><span class="mh-lex">8 + 5 = 13</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">6</b><span><strong><span class="mm-sr">Level 6: </span>Three small numbers</strong><span class="mh-lex">2 + 4 + 1 = 7</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">7</b><span><strong><span class="mm-sr">Level 7: </span>Minus, up to 10</strong><span class="mh-lex">9 − 4 = 5</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">8</b><span><strong><span class="mm-sr">Level 8: </span>Taking away from 10</strong><span class="mh-lex">10 − 3 = 7</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">9</b><span><strong><span class="mm-sr">Level 9: </span>Minus, up to 20</strong><span class="mh-lex">17 − 9 = 8</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">10</b><span><strong><span class="mm-sr">Level 10: </span>Small plus and minus, mixed</strong><span class="mh-lex">9 + 6 − 4 = 11</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">11</b><span><strong><span class="mm-sr">Level 11: </span>A small number onto a round ten</strong><span class="mh-lex">30 + 7 = 37</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">12</b><span><strong><span class="mm-sr">Level 12: </span>A small number, same ten</strong><span class="mh-lex">23 + 4 = 27</span></span></li></ol>
+        <details class="mh-more"><summary>See more levels</summary>
+        <ol class="mh-ladder" start="13">
+          <li><b class="mh-num" aria-hidden="true">13</b><span><strong><span class="mm-sr">Level 13: </span>A small number, into the next ten</strong><span class="mh-lex">29 + 3 = 32</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">14</b><span><strong><span class="mm-sr">Level 14: </span>Adding and taking away tens</strong><span class="mh-lex">40 + 30 = 70</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">15</b><span><strong><span class="mm-sr">Level 15: </span>Two-digit plus, the easy ones</strong><span class="mh-lex">34 + 25 = 59</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">16</b><span><strong><span class="mm-sr">Level 16: </span>Two-digit plus with carrying</strong><span class="mh-lex">37 + 25 = 62</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">17</b><span><strong><span class="mm-sr">Level 17: </span>Two-digit minus, the easy ones</strong><span class="mh-lex">68 − 25 = 43</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">18</b><span><strong><span class="mm-sr">Level 18: </span>Two-digit minus with borrowing</strong><span class="mh-lex">52 − 28 = 24</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">19</b><span><strong><span class="mm-sr">Level 19: </span>Several in a row</strong><span class="mh-lex">35 + 17 − 6 = 46</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">20</b><span><strong><span class="mm-sr">Level 20: </span>Two digits, mixed</strong><span class="mh-lex">46 + 38 = 84</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">21</b><span><strong><span class="mm-sr">Level 21: </span>Times 2</strong><span class="mh-lex">2 × 7 = 14</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">22</b><span><strong><span class="mm-sr">Level 22: </span>Times 10</strong><span class="mh-lex">10 × 7 = 70</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">23</b><span><strong><span class="mm-sr">Level 23: </span>Times 5</strong><span class="mh-lex">5 × 7 = 35</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">24</b><span><strong><span class="mm-sr">Level 24: </span>Times 11</strong><span class="mh-lex">11 × 7 = 77</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">25</b><span><strong><span class="mm-sr">Level 25: </span>Times 3</strong><span class="mh-lex">3 × 7 = 21</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">26</b><span><strong><span class="mm-sr">Level 26: </span>Times 4</strong><span class="mh-lex">4 × 7 = 28</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">27</b><span><strong><span class="mm-sr">Level 27: </span>Times 9</strong><span class="mh-lex">9 × 7 = 63</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">28</b><span><strong><span class="mm-sr">Level 28: </span>Times 6</strong><span class="mh-lex">6 × 7 = 42</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">29</b><span><strong><span class="mm-sr">Level 29: </span>Times 7</strong><span class="mh-lex">7 × 7 = 49</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">30</b><span><strong><span class="mm-sr">Level 30: </span>Times 8</strong><span class="mh-lex">8 × 7 = 56</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">31</b><span><strong><span class="mm-sr">Level 31: </span>Times 12</strong><span class="mh-lex">12 × 7 = 84</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">32</b><span><strong><span class="mm-sr">Level 32: </span>The whole times table</strong><span class="mh-lex">9 × 8 = 72</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">33</b><span><strong><span class="mm-sr">Level 33: </span>Divide by 2</strong><span class="mh-lex">12 ÷ 2 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">34</b><span><strong><span class="mm-sr">Level 34: </span>Divide by 10</strong><span class="mh-lex">60 ÷ 10 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">35</b><span><strong><span class="mm-sr">Level 35: </span>Divide by 5</strong><span class="mh-lex">30 ÷ 5 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">36</b><span><strong><span class="mm-sr">Level 36: </span>Divide by 3, 11</strong><span class="mh-lex">18 ÷ 3 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">37</b><span><strong><span class="mm-sr">Level 37: </span>Divide by 4</strong><span class="mh-lex">24 ÷ 4 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">38</b><span><strong><span class="mm-sr">Level 38: </span>Divide by 9</strong><span class="mh-lex">54 ÷ 9 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">39</b><span><strong><span class="mm-sr">Level 39: </span>Divide by 6, 7</strong><span class="mh-lex">36 ÷ 6 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">40</b><span><strong><span class="mm-sr">Level 40: </span>Divide by 8, 12</strong><span class="mh-lex">48 ÷ 8 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">41</b><span><strong><span class="mm-sr">Level 41: </span>Dividing, all mixed</strong><span class="mh-lex">63 ÷ 7 = 9</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">42</b><span><strong><span class="mm-sr">Level 42: </span>Times, divide and two steps</strong><span class="mh-lex">6 × 4 + 7 = 31</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">43</b><span><strong><span class="mm-sr">Level 43: </span>Halves</strong><span class="mh-lex">1/2 of 18 = 9</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">44</b><span><strong><span class="mm-sr">Level 44: </span>Quarters</strong><span class="mh-lex">1/4 of 20 = 5</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">45</b><span><strong><span class="mm-sr">Level 45: </span>Thirds</strong><span class="mh-lex">1/3 of 24 = 8</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">46</b><span><strong><span class="mm-sr">Level 46: </span>Fifths and sixths</strong><span class="mh-lex">1/5 of 30 = 6</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">47</b><span><strong><span class="mm-sr">Level 47: </span>Sevenths, eighths and ninths</strong><span class="mh-lex">1/9 of 45 = 5</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">48</b><span><strong><span class="mm-sr">Level 48: </span>Several thirds and quarters</strong><span class="mh-lex">2/3 of 24 = 16</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">49</b><span><strong><span class="mm-sr">Level 49: </span>Several fifths to ninths</strong><span class="mh-lex">5/6 of 42 = 35</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">50</b><span><strong><span class="mm-sr">Level 50: </span>How many parts in whole numbers</strong><span class="mh-lex">9 ÷ 1/3 = 27</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">51</b><span><strong><span class="mm-sr">Level 51: </span>The whole from one part</strong><span class="mh-lex">7 ÷ 1/6 = 42</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">52</b><span><strong><span class="mm-sr">Level 52: </span>The whole from several parts</strong><span class="mh-lex">12 ÷ 2/3 = 18</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">53</b><span><strong><span class="mm-sr">Level 53: </span>A half and another part</strong><span class="mh-lex">1/2 of 24 + 1/4 of 24 = 18</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">54</b><span><strong><span class="mm-sr">Level 54: </span>Fractions, mixed</strong><span class="mh-lex">3/4 of 28 = 21</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">55</b><span><strong><span class="mm-sr">Level 55: </span>Coins and dollars</strong><span class="mh-lex">3 × 10 + 4 = 34</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">56</b><span><strong><span class="mm-sr">Level 56: </span>Making change</strong><span class="mh-lex">100 − 65 = 35</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">57</b><span><strong><span class="mm-sr">Level 57: </span>Length</strong><span class="mh-lex">3 × 12 + 5 = 41</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">58</b><span><strong><span class="mm-sr">Level 58: </span>Weight and liquid</strong><span class="mh-lex">6 × 4 + 3 = 27</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">59</b><span><strong><span class="mm-sr">Level 59: </span>Time</strong><span class="mh-lex">2 × 60 + 15 = 135</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">60</b><span><strong><span class="mm-sr">Level 60: </span>Money and measures, mixed</strong><span class="mh-lex">35 ÷ 7 = 5</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">61</b><span><strong><span class="mm-sr">Level 61: </span>50% and 25%</strong><span class="mh-lex">25% × 80 = 20</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">62</b><span><strong><span class="mm-sr">Level 62: </span>10% and 20%</strong><span class="mh-lex">20% × 60 = 12</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">63</b><span><strong><span class="mm-sr">Level 63: </span>Other percents</strong><span class="mh-lex">15% × 80 = 12</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">64</b><span><strong><span class="mm-sr">Level 64: </span>Gain and money off</strong><span class="mh-lex">60 + 20% × 60 = 72</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">65</b><span><strong><span class="mm-sr">Level 65: </span>Interest</strong><span class="mh-lex">3 × 5% × 200 = 30</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">66</b><span><strong><span class="mm-sr">Level 66: </span>Percent, mixed</strong><span class="mh-lex">40% × 50 = 20</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">67</b><span><strong><span class="mm-sr">Level 67: </span>Three-digit plus</strong><span class="mh-lex">345 + 278 = 623</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">68</b><span><strong><span class="mm-sr">Level 68: </span>Three-digit minus</strong><span class="mh-lex">345 − 278 = 67</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">69</b><span><strong><span class="mm-sr">Level 69: </span>Bigger times</strong><span class="mh-lex">7 × 38 = 266</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">70</b><span><strong><span class="mm-sr">Level 70: </span>Bigger divide</strong><span class="mh-lex">264 ÷ 8 = 33</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">71</b><span><strong><span class="mm-sr">Level 71: </span>Bigger fractions and percents</strong><span class="mh-lex">7/8 × 264 = 231</span></span></li>
+          <li><b class="mh-num" aria-hidden="true">72+</b><span><strong>Everything mixed</strong><span class="mh-lex">No last level: the numbers keep growing.</span></span></li></ol></details>
+        <p>Bonus rounds, only if you want them: Negative numbers, Squares and roots, Pi and circles.</p>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">Sample problems from the book</h2>
@@ -321,7 +383,7 @@
       <section class="mm-sec mm-faq" aria-labelledby="mm-faq-h">
         <h2 id="mm-faq-h">Questions</h2>
         <div class="mm-faq-item"><h3>Is the mental math practice free?</h3><p>Yes. Everything on this page is free, with no account and no signup. Your scores stay on your device.</p></div>
-        <div class="mm-faq-item"><h3>How many levels are there?</h3><p>Start has 13 levels that each teach something new: plus, minus, times, divide, fractions, money and measures, percent, negative numbers, square roots and pi. From level 14 everything is mixed, the numbers keep growing, and there is no last level.</p></div>
+        <div class="mm-faq-item"><h3>How many levels are there?</h3><p>The levels never end. The first 71 each teach one small idea: small plus and minus, two digits, one times table at a time, dividing, fractions, money and measures, percent, and then bigger numbers. From level 72 on everything is mixed and the numbers keep growing for as long as you play. Negative numbers, square roots and pi are optional bonus rounds that are not in the book.</p></div>
         <div class="mm-faq-item"><h3>What is the Daily 10?</h3><p>Ten problems that are the same for everyone on the same date, from easy to hard. You get one try a day, and a new set opens at midnight US Eastern Time. Post your score with the squares and compare with friends.</p></div>
         <div class="mm-faq-item"><h3>How is the challenge score counted?</h3><p>Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row every answer pays double, from the sixth x3, from the ninth x4, and the multiplier keeps climbing until you miss. The problems get harder every 3 right answers.</p></div>
         <div class="mm-faq-item"><h3>Why are the problems from 1877?</h3><p>Ray&#39;s arithmetic books taught millions of American children to work sums in their heads, and the method still works. The lessons follow the book in order, from adding to dividing.</p></div>

@@ -41,7 +41,7 @@ export function gameHtml(run) {
           <div class="mg-card${state}">
             ${l?.ok ? confettiHtml() : ''}
             <p class="mg-secs" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" focusable="false"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 13V9M9 2h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><b id="mg-secs">${fmtSecs(l ? (l.secs || 0) : (Date.now() - (run.cur.t0 || Date.now())) / 1000)}</b> s</p>
-            <p class="mg-kick">${esc(t('mm.g.qn', { n: fmtNum(n) }))}${run.endless ? ` <span class="mg-topic">${esc(levelName(run.cur.lv))}</span>` : ''}</p>
+            <p class="mg-kick">${esc(t('mm.g.qn', { n: fmtNum(n) }))}${run.endless ? ` <span class="mg-topic">${esc(levelName(run.cur.lv, run.bonus))}</span>` : ''}</p>
             <p class="mg-q" id="mm-q">${esc(run.cur.q)}</p>
             <form class="mg-form" data-form="answer" autocomplete="off">${slotHtml(run)}</form>
             <div class="mg-after" id="mm-after" aria-live="polite">${l ? gameAfterHtml(run) : `<p class="mg-tip">${esc(n > 1 ? t('mm.g.fast', { a: MM.SPEED[0][0], x: MM.SPEED[0][1], b: MM.SPEED[1][0], y: fmtNum(MM.SPEED[1][1]) }) : t('mm.g.tap'))}</p><p class="mg-pays">${esc(t('mm.g.pays', { at: MM.COMBO_AT, at2: MM.COMBO_AT * 2 }))}</p>`}</div>

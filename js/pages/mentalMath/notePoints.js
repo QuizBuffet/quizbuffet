@@ -6,7 +6,7 @@ import { totalPts } from './totalPts.js';
 export function notePoints(ctx, pts) {
   const s = ctx.store, run = ctx.run;
   s.pts = totalPts(s) + pts;
-  s.hl = Math.max(s.hl || 0, run.lv);
-  if (run.endless && run.score > (s.pb || 0)) { s.pb = run.score; s.pbr = run.right; }
+  if (!run.bonus) s.hl = Math.max(s.hl || 0, run.lv);
+  if (run.endless && !run.bonus && run.score > (s.pb || 0)) { s.pb = run.score; s.pbr = run.right; }
   saveMm(s);
 }

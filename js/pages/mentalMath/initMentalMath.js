@@ -30,7 +30,7 @@ function resume(ctx, kept) {
   const run = ctx.run;
   if (kept.view === 'run' && run && run.kind === 'challenge') {
     if (run.deadline !== Infinity && Date.now() >= run.deadline) { endChallenge(ctx); return; }
-    if (run.lock) { run.lock = false; run.last = null; run.cur = freshProblem(run.lv, run.used, run.endless); }
+    if (run.lock) { run.lock = false; run.last = null; run.cur = freshProblem(run.lv, run.used, run.endless, run.bonus); }
     else run.cur.t0 = Date.now();
     renderMm(ctx, 'top');
     if (run.deadline !== Infinity) {

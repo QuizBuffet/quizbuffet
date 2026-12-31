@@ -60,7 +60,7 @@ export function bindMm(ctx) {
     }
     if (act !== 'skip' && act !== 'cnext' && act !== 'lvgrp') clearInterval(ctx.tick);
     if (act === 'go') startChallenge(ctx);
-    else if (act === 'play') startChallenge(ctx, true);
+    else if (act === 'play') startChallenge(ctx, true, 0, b.dataset.bonus || '');
     else if (act === 'lv') { startChallenge(ctx, true, Number(b.dataset.lv) || 1); keepPlay(ctx); }
     else if (act === 'lvgrp') {
       // a range of older levels: open its levels under the row, or close it when it is open

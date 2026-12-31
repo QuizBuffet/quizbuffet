@@ -45,7 +45,7 @@ function cardHtml(g, esc) {
   const pic = picHtml(g.id, '(max-width: 899px) 46vw, 380px');
   return g.href
     ? `
-            <li><a class="os-card os-live" href="${g.href}">${pic}<span class="os-txt"><span class="os-beta os-beta-card">${esc(t('career.beta'))}</span>${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`
+            <li><a class="os-card os-live" href="${g.href}">${pic}<span class="os-txt">${g.checked ? '' : `<span class="os-beta os-beta-card">${esc(t('career.beta'))}</span>`}${txt}<span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`
     : `
             <li><div class="os-card">${pic}<div class="os-txt">${txt}<span class="os-chip">${esc(t('os.soon'))}</span></div></div></li>`;
 }
@@ -136,7 +136,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
       <section class="os-ready" aria-labelledby="os-ready-h">
         ${headHtml(t('os.readyKicker'), 'os-ready-h', t('os.ready'), esc)}
         <ul class="os-spots">${ready.map(g => `
-          <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt"><span class="os-beta os-beta-card">${esc(t('career.beta'))}</span><span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
+          <li><a class="os-spot" href="${g.href}">${picHtml(g.id, '(max-width: 899px) 92vw, 560px')}<span class="os-txt">${g.checked ? '' : `<span class="os-beta os-beta-card">${esc(t('career.beta'))}</span>`}<span class="os-new">${esc(t('os.newTag', { date: fmtDate(new Date(`${g.added}T00:00:00Z`), 'long', 'en', { timeZone: 'UTC', month: 'short' }) }))}</span><h3 class="os-name">${esc(t(`os.game.${g.id}`))}</h3><span class="os-what">${esc(t(`os.game.${g.id}.what`))}</span><span class="os-btn">${esc(t('os.play'))} ${arrow}</span></span></a></li>`).join('')}
         </ul>
       </section>
       <p class="os-also"><span class="os-also-k">${esc(t('os.alsoKicker'))}</span> <a href="/iq-test/">${esc(t('os.alsoArmy'))}</a> <span class="os-also-s">${esc(t('os.alsoArmySub'))}</span></p>

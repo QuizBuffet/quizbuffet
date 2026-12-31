@@ -1,6 +1,9 @@
-// What a level of an endless Start round teaches (genLevel.js): "Fractions" for 8, "Everything mixed"
-// from 14 on.
+// What a round teaches now (mentalMathLadder.js): "Times 11" at level 24, "Everything mixed" from 72 on,
+// or the name of a bonus round.
 import { t } from '../../i18n/t.js';
-import { MM } from '../../data/mentalMath.js';
+import { LADDER } from '../../data/mentalMathLadder.js';
 
-export const levelName = lv => t(`mm.lvn.${Math.min(lv, MM.LADDER.length + 1)}`);
+export function levelName(lv, bonus) {
+  const row = LADDER[lv - 1];
+  return bonus ? t(`mm.lvn.${bonus}`) : row ? t(`mm.lvn.${row[0]}`, { n: (row[3] || []).join(', ') }) : t('mm.lvn.mixed');
+}

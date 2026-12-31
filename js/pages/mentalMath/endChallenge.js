@@ -29,14 +29,14 @@ export function endChallenge(ctx) {
   // I'm done shows the scorecard but keeps the round (owner 2026-12-30: nobody wants to start
   // from zero after reaching a high level): Start continues it; a level key begins a fresh one.
   // lastLv stays as a fallback level for Start if the saved round is ever lost.
-  if (run.endless) { keepPlay(ctx); store.lastLv = run.lv; }
+  if (run.endless && !run.bonus) { keepPlay(ctx); store.lastLv = run.lv; }
   recordDay(store);
   const badges = awardBadges(store, ctx.lessons, { combo: run.bestCombo, score: run.endless ? 0 : run.score });
   saveMm(store);
   const rank = rankOf(totalPts(store)).i;
   trackEvent(run.endless ? 'mental_math_play' : 'mental_math_challenge', { score: run.score, right: run.right, combo: run.bestCombo, level: run.lv });
   const streak = mmStreak(store, flashDay()).n;
-  ctx.result = { endless: !!run.endless, date: fmtDate(new Date()), streak, score: run.score, right: run.right, total: run.right + run.wrong, bestCombo: run.bestCombo, lv: run.lv, best: store.best, newBest: newBest && run.score > 0, rank, newRank: rank > before, badges };
+  ctx.result = { endless: !!run.endless, bonus: run.bonus || '', date: fmtDate(new Date()), streak, score: run.score, right: run.right, total: run.right + run.wrong, bestCombo: run.bestCombo, lv: run.lv, best: store.best, newBest: newBest && run.score > 0, rank, newRank: rank > before, badges };
   ctx.view = 'card';
   renderMm(ctx, 'top');
   endSounds(ctx, { timeup: !run.endless, stars: run.endless ? starsOf(run.right, run.right + run.wrong) : 0, badge: badges.length > 0 });

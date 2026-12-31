@@ -1,71 +1,92 @@
-// a + b in the head, negatives too: { key, steps } (owner 2026-12-30: "-5 + 35 is 30, then -4 + 30
-// is 26: I remove the small number that makes the big number divisible by ten").
-//   Opposite signs: turned into big minus small (-9 + 35 = 35 - 9), then down to the ten first
-//   (35 - 5 = 30) and the rest (30 - 4 = 26). A negative answer works it out without the sign, then
-//   puts the sign back (12 - 35 = -23).
-//   Same sign: up to the ten first (58 + 2 = 60, 60 + 5 = 65), both negative the same way.
-//   Two numbers of 10 or more. Minus: count up digit by digit when no digit has to borrow, for
-//   -27 + 15 (15 + 2 = 17, 17 + 10 = 27, 2 + 10 = 12, so -12; owner 2026-12-30), else take the same off both until the second is round
-//   (56 - 38 = 50 - 32 = 48 - 30 = 18). Plus, when the ones pass ten: move a little across so one is
-//   round (58 + 27 = 60 + 25). What is left goes in parts: hundreds, tens, ones.
+// a + b in the head, negatives too: { key, steps }. The owner's way (2026-12-30): get to a ten (or a
+// hundred) in ONE go, then do what is left, in as few lines as possible.
+//   35 - 9: 35 - 5 = 30, 30 - 4 = 26. 58 + 7: 58 + 2 = 60, 60 + 5 = 65.
+//   27 - 15, no digit has to borrow: count up, 15 + 2 = 17, 17 + 10 = 27, so 12.
+//   88 - 116: (88 - 16) - (116 - 16) = 72 - 100; 72 + 28 = 100, so -28.
+//   56 - 38: (56 - 6) - (38 - 6) = 50 - 32, (50 - 2) - (32 - 2) = 48 - 30 = 18.
+//   58 + 27: move 2 across, (58 + 2) + (27 - 2) = 60 + 25. 84 + 38: move 16, 100 + 22.
+//   Hundreds of the second number go first (345 - 278: 345 - 200 = 145, 145 - 78 = 100 - 33).
+//   Opposite signs are turned into big minus small; a negative answer is worked out without the sign,
+//   then the sign goes back (88 - 116 = -28).
 // full: always split; without it a sum within 20 stays one line. plain: always one line.
 import { signed } from './signed.js';
 
 const M = '\u2212';
 
 export function sumSteps(a, b, full, plain) {
-  const same = a * b >= 0, p = Math.abs(a), q = Math.abs(b);
-  const line = `${signed(a)} ${b < 0 ? M : '+'} ${signed(q)} = `;
+  const up = a * b >= 0, p = Math.abs(a), q = Math.abs(b);
+  const last = `${signed(a)} ${b < 0 ? M : '+'} ${signed(q)} = ${signed(a + b)}`;
   const big = Math.max(p, q), small = Math.min(p, q);
-  if (!small || plain || (!full && big <= 20)) return { key: null, steps: [line + signed(a + b)] };
-  const bothNeg = same && a < 0, up = same;
+  if (!small || plain || (!full && big <= 20)) return { key: null, steps: [last] };
+  const s = up && a < 0 ? -1 : 1, op = up && s > 0 ? '+' : M;
+  const pair = (x, y) => `${signed(s * x)} ${op} ${signed(y)}`;
   const steps = [];
-  let cur = big;
-  const go = n => {
-    const next = up ? cur + n : cur - n;
-    steps.push(`${signed(bothNeg ? -cur : cur)} ${up && !bothNeg ? '+' : M} ${signed(n)} = ${signed(bothNeg ? -next : next)}`);
-    cur = next;
-  };
-  let rest = small, shift = null;
-  // no digit of the small one is bigger than the digit above it: count up, ones first
-  const over = [...String(small)].reverse(), under = [...String(big)].reverse();
-  if (!up && small >= 10 && small % 10 && over.every((d, i) => d <= under[i])) {
-    const gaps = [...String(big - small)].reverse().map((d, i) => Number(d) * 10 ** i).filter(Boolean);
-    let v = small;
-    for (const g of gaps) { steps.push(`${signed(v)} + ${signed(g)} = ${signed(v + g)}`); v += g; }
-    if (gaps.length > 1) steps.push(`${gaps.map(signed).join(' + ')} = ${signed(big - small)}`);
-    steps.push(line + signed(a + b));
-    return { key: 'up', steps };
+  // what came off both sides is always shown (owner 2026-12-30), in the problem's own order:
+  // (88 - 16) - (116 - 16) = 72 - 100, or -(56 - 6) + (38 - 6) = -50 + 32
+  const own = !up && a + b < 0 && small < 100;
+  const minus = (x, y) => (!own ? `${x} ${M} ${y}` : a < 0 ? `${M}${x} + ${y}` : `${y} ${M} ${x}`);
+  const off = (x, y, n) => `${minus(`(${signed(x)} ${M} ${n})`, `(${signed(y)} ${M} ${n})`)} = ${minus(signed(x - n), signed(y - n))}`;
+  let cur = big, rest = small, key = null;
+  const go = n => { const next = up ? cur + n : cur - n; steps.push(`${pair(cur, n)} = ${signed(s * next)}`); cur = next; rest -= n; };
+  const done = () => { if (!up && a + b < 0) steps.push(last); else if (!up && a < 0) steps.unshift(`${signed(a)} + ${signed(b)} = ${pair(big, small)}`); return { key, steps }; };
+
+  // two digits, nothing to borrow: count up from the small one, ones first
+  if (!up && big < 100 && small >= 10 && small % 10 && small % 10 <= big % 10) {
+    const ones = (big % 10) - (small % 10), tens = big - small - ones;
+    if (ones) steps.push(`${small} + ${ones} = ${small + ones}`);
+    if (tens) steps.push(`${small + ones} + ${tens} = ${big}`);
+    if (ones && tens) steps.push(`${ones} + ${tens} = ${big - small}`);
+    key = 'up';
+    steps.push(last);
+    return { key, steps };
   }
-  if (small >= 10 && small % 10 && !up) {
-    // the same off both: first what makes the big one round, then what is left of the small one's ones
-    const o = small % 10, first = cur % 10 && cur % 10 < o ? cur % 10 : o;
-    for (const n of first < o ? [first, o - first] : [o]) {
-      steps.push(`${signed(cur)} ${M} ${signed(rest)} = ${signed(cur - n)} ${M} ${signed(rest - n)}`);
-      cur -= n; rest -= n;
+
+  if (rest >= 100) {
+    const h = rest - (rest % 100);
+    key = 'tens';
+    for (const [i, d] of [...String(h)].entries()) if (d !== '0') go(Number(d) * 10 ** (String(h).length - 1 - i));
+  }
+  if (rest >= 10 && !up) {
+    const r = cur % 100, o = cur % 10;
+    if (r && rest > r && cur > 100) {
+      // down to the hundred in one go
+      const c = cur - r, y = rest - r, v = c - y;
+      steps.push(off(cur, rest, r), c === 100 ? `${y} + ${v} = 100` : `${pair(c, y)} = ${signed(v)}`);
+      if (c === 100 && a + b > 0) steps.push(`${pair(big, small)} = ${signed(v)}`);
+      key = 'same';
+      return done();
     }
-    shift = 'same';
-  } else if (small >= 10 && up && (cur % 10) + (small % 10) > 10) {
-    // move across from the number further from a ten to the closer one
-    let to = cur, from = small;
-    if (small % 10 > cur % 10) [to, from] = [small, cur];
-    const n = 10 - (to % 10), s = bothNeg ? -1 : 1, op = bothNeg ? M : '+';
-    steps.push(`${signed(s * big)} ${op} ${signed(small)} = ${signed(s * (to + n))} ${op} ${signed(from - n)}`);
-    cur = Math.max(to + n, from - n); rest = Math.min(to + n, from - n);
-    if (to + n >= from - n && from - n < 100) { go(from - n); rest = 0; }
-    shift = 'move';
+    if (rest % 10 > o) {
+      // both down until the big one is round, then until the small one is
+      const x = cur - o, y = rest - o, z = y % 10;
+      if (o) steps.push(off(cur, rest, o));
+      const v = signed(own ? y - x : x - y);
+      steps.push(z ? `${off(x, y, z)} = ${v}` : `${minus(signed(x), signed(y))} = ${v}`);
+      key = 'same';
+      return done();
+    }
   }
-  const digits = String(rest), parts = [];
-  [...digits].forEach((d, i) => { const v = Number(d) * 10 ** (digits.length - 1 - i); if (v) parts.push(v); });
-  let crossed = false;
-  for (const v of parts) {
+  if (rest >= 10 && up) {
+    const r = cur % 100;
+    let n = 0, to = cur, from = rest;
+    if (r && r + rest >= 100) n = 100 - r;
+    else if ((cur % 10) + (rest % 10) > 10) { if (rest % 10 > cur % 10) [to, from] = [rest, cur]; n = 10 - (to % 10); }
+    if (n) {
+      const x = Math.max(to + n, from - n), y = Math.min(to + n, from - n);
+      // the number that got n sits first when it is the bigger one after the move
+      const got = `(${signed(to)} + ${n})`, gave = `(${signed(from)} ${M} ${n})`, first = to + n >= from - n;
+      const moved = `${s < 0 ? M : ''}${first ? got : gave} ${op} ${first ? gave : got}`;
+      if (y) steps.push(`${moved} = ${pair(x, y)}`, `${pair(x, y)} = ${signed(s * (x + y))}`);
+      else steps.push(`${pair(cur, rest)} = ${signed(s * x)}`);
+      key = y ? 'move' : key;
+      return done();
+    }
+  }
+  if (rest >= 10) { key = rest % 10 ? 'tens' : key; go(rest - (rest % 10)); }
+  if (rest) {
     const gap = up ? 10 - (cur % 10) : cur % 10;
-    if (v < 10 && cur % 10 && v > gap) { crossed = true; go(gap); go(v - gap); } else go(v);
+    if (cur % 10 && rest > gap) { key = key || (up ? 'ten' : 'down'); go(gap); }
+    go(rest);
   }
-  if (!same) {
-    // turn it round first, or put the sign back at the end
-    if (a + b < 0) steps.push(line + signed(a + b));
-    else if (a < 0) steps.unshift(`${line}${signed(big)} ${M} ${signed(small)}`);
-  }
-  return { key: shift || (parts.length > 1 ? 'tens' : crossed ? (up ? 'ten' : 'down') : null), steps };
+  return done();
 }

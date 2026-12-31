@@ -53,7 +53,7 @@ export function runHtml(run) {
         <form class="mm-form" data-form="answer" autocomplete="off">
           <label class="mm-sr" for="mm-in">${esc(t('mm.answer'))}</label>
           <input id="mm-in" class="mm-in" type="text" inputmode="numeric" pattern="-?[0-9,]*" maxlength="8" enterkeyhint="go"${shown ? ' disabled' : ''} aria-describedby="mm-after">
-          <button type="submit" class="mm-btn mm-btn-gold"${shown ? ' disabled' : ''}>${esc(t('mm.check'))}</button>
+          <button type="submit" class="mm-btn mm-btn-gold" data-check disabled>${esc(t('mm.check'))}</button>
         </form>
         ${shown ? '' : keypadHtml(false)}
         <div class="mm-after" id="mm-after" aria-live="polite">${afterHtml(run)}</div>

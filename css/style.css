@@ -10020,3 +10020,27 @@ html.mm-ret #seo-static.mh-home #mm-app:not(.mm-on) *:is(.mh-me .mh-rank-t, .mh-
 }
 /* the player's level above 6 gets its own wide key under the six (owner 2026-12-30: levels have no cap) */
 #seo-static.mh-home .mh-lv.mh-lv-cur { grid-column: 1 / -1; }
+/* level keys below the highest level ever reached are struck out (owner 2026-12-30); still tappable to drop back.
+   The html.mm-hl<n> rules mark them before the script draws, from the head script */
+#seo-static.mh-home .mh-lv.mh-lv-done b { text-decoration: line-through; text-decoration-thickness: 3px; opacity: 0.7; }
+html.mm-hl2 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl3 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl3 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"] b,
+html.mm-hl4 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl4 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"] b,
+html.mm-hl4 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"] b,
+html.mm-hl5 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl5 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"] b,
+html.mm-hl5 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"] b,
+html.mm-hl5 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="4"] b,
+html.mm-hl6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"] b,
+html.mm-hl6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"] b,
+html.mm-hl6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="4"] b,
+html.mm-hl6 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="5"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="1"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="2"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="4"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="5"] b,
+html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="6"] b { text-decoration: line-through; text-decoration-thickness: 3px; opacity: 0.7; }

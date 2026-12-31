@@ -12,7 +12,7 @@ export function gamePadHtml(answered, minus) {
   const neg = `<button type="button" class="mg-key" data-key="neg" aria-label="${esc(t('mm.padNeg'))}"${dis}>&#8722;</button>`;
   const gold = answered
     ? `<button type="button" class="mg-key mg-key-ok" data-act="cnext" id="mm-next">${esc(t('mm.next'))}</button>`
-    : `<button type="button" class="mg-key mg-key-ok" data-key="ok">${esc(t('mm.check'))}</button>`;
+    : `<button type="button" class="mg-key mg-key-ok" data-key="ok" disabled>${esc(t('mm.check'))}</button>`;
   const keys = minus
     ? `${k(1)}${k(2)}${k(3)}${del}${k(4)}${k(5)}${k(6)}${neg}${k(7)}${k(8)}${k(9)}${gold}${k(0)}`
     : `${k(1)}${k(2)}${k(3)}${k(4)}${k(5)}${k(6)}${k(7)}${k(8)}${k(9)}${del}${k(0)}${gold}`;

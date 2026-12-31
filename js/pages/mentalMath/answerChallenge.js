@@ -1,7 +1,8 @@
 // One answer (or Skip) in the challenge. Right: points = the problem's level points times the
-// combo multiplier, the combo grows, and every MM.STEP right answers raise the level. Wrong or
+// combo multiplier, the combo grows, and every stepFor(level) right answers raise the level. Wrong or
 // skipped: the combo resets, the level drops one, and the fix stays until Next (a right answer
 // holds for MM.RIGHT_MS, then the next problem comes by itself, or at once on Next). Problems keep coming until the clock runs out.
+import { stepFor } from './stepFor.js';
 import { MM } from '../../data/mentalMath.js';
 import { comboX } from './comboX.js';
 import { speedX } from './speedX.js';
@@ -26,7 +27,7 @@ export function answerChallenge(ctx, value, skip = false) {
     const pts = Math.round(levelPoints(p.lv) * comboX(run.combo) * sp);
     run.score += pts;
     run.last = { ok, p, pts, got: value, secs, sp };
-    if (run.up >= MM.STEP && run.lv < topLevel(run)) { run.lv += 1; run.up = 0; }
+    if (run.up >= stepFor(run.lv) && run.lv < topLevel(run)) { run.lv += 1; run.up = 0; }
     notePoints(ctx, pts);
     keepPlay(ctx);
     hold(ctx, run, MM.RIGHT_MS);

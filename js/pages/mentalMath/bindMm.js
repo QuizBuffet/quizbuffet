@@ -59,12 +59,19 @@ export function bindMm(ctx) {
     else if (act === 'retry') ctx.retry?.();
     else if (act === 'home') { ctx.run = null; ctx.view = 'home'; renderMm(ctx); }
   });
+  // Check stays off until something is typed (owner 2026-12-30); typing and the pad both fire input
+  root.addEventListener('input', e => {
+    if (e.target.id !== 'mm-in') return;
+    const empty = !e.target.value.trim();
+    for (const b of root.querySelectorAll('[data-key="ok"], [data-check]')) b.disabled = empty;
+  });
   root.addEventListener('submit', e => {
     if (e.target.dataset.form !== 'answer') return;
     e.preventDefault();
     const box = root.querySelector('#mm-in');
+    if (!box.value.trim()) return; // Enter on an empty box does nothing
     const v = readAnswer(box.value);
-    if (v === null) { box.setAttribute('aria-invalid', 'true'); box.placeholder = t('mm.badInput'); box.value = ''; return; }
+    if (v === null) { box.setAttribute('aria-invalid', 'true'); box.placeholder = t('mm.badInput'); box.value = ''; box.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (ctx.run.kind === 'challenge') answerChallenge(ctx, v); else answerSet(ctx, v);
   });
   root.ownerDocument.addEventListener('keydown', e => {

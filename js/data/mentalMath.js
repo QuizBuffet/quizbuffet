@@ -10,7 +10,7 @@ export const MM = {
   SPEED: [[3, 2], [6, 1.5]], // [seconds or less, points multiplier] for a quick challenge answer (owner 2026-12-30), compounded with the combo
   COMBO_AT: 3,          // the 3rd right answer in a row and every one after it pays double
   POINTS: [10, 20, 30, 40, 50, 60], // per right answer, by level; 5 and 6 (negatives) only on an endless Start round
-  STEP: 3,              // right answers that raise the challenge one level (a miss lowers it)
+  STEP: 3,              // right answers that raise level 1 or 2; one more every 2 levels after (stepFor, owner 2026-12-30)
   QUICK_LEN: 60,        // longest problem text the challenge and the Daily 10 use
   // Ray's lessons by topic (lesson numbers, inclusive).
   TOPICS: [['add', 1, 4], ['sub', 5, 8], ['mix', 9, 12], ['mul', 13, 15], ['div', 16, 21]],

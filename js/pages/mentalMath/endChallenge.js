@@ -1,5 +1,7 @@
 // Time is up (or I'm done on an endless round): the best score, best right count and longest combo are kept, the day counts for
 // the streak, badges, the event, and the scorecard.
+import { endSounds } from './endSounds.js';
+import { starsOf } from './starsOf.js';
 import { keepPlay } from './keepPlay.js';
 import { totalPts } from './totalPts.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
@@ -37,4 +39,5 @@ export function endChallenge(ctx) {
   ctx.result = { endless: !!run.endless, date: fmtDate(new Date()), streak, score: run.score, right: run.right, total: run.right + run.wrong, bestCombo: run.bestCombo, lv: run.lv, best: store.best, newBest: newBest && run.score > 0, rank, newRank: rank > before, badges };
   ctx.view = 'card';
   renderMm(ctx, 'top');
+  endSounds(ctx, { timeup: !run.endless, stars: run.endless ? starsOf(run.right, run.right + run.wrong) : 0, badge: badges.length > 0 });
 }

@@ -8692,7 +8692,10 @@ html.mm-lock, html.mm-lock body { overflow: hidden; }
    for the rest. Motion only with prefers-reduced-motion: no-preference. */
 #seo-static #mm-app.mm-full.mg-on { padding: calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px); overflow-x: hidden; background: radial-gradient(120% 42% at 50% 0, #1d2763 0, #0C1030 72%) #0C1030; }
 #seo-static .mg { width: 100%; max-width: 560px; margin: 0 auto; display: grid; gap: 10px; align-content: start; font-family: Inter, system-ui, sans-serif; color: #fff; }
-#seo-static .mg-bar { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 10px; }
+#seo-static .mg-snd { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #3a4680; background: #18204A; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+#seo-static .mg-snd[aria-pressed="false"] { color: #AEB8E0; border-style: dashed; }
+#seo-static .mg-snd:hover, #seo-static .mg-snd:focus-visible { border-color: var(--h, #EBD48E); }
+#seo-static .mg-bar { display: grid; grid-template-columns: 48px 1fr auto auto; align-items: center; gap: 10px; }
 #seo-static .mg-x { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--h, #EBD48E); background: #18204A; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 #seo-static .mg-x:hover, #seo-static .mg-x:focus-visible { background: var(--hg, var(--h, #EBD48E)); color: #141a33; }
 #seo-static .mg-title { margin: 0; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 20px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
@@ -10018,8 +10021,6 @@ html.mm-ret #seo-static.mh-home #mm-app:not(.mm-on) *:is(.mh-me .mh-rank-t, .mh-
   #seo-static.mh-home .mh-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #seo-static.mh-home .mh-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
 }
-/* the player's level above 6 gets its own wide key under the six (owner 2026-12-30: levels have no cap) */
-#seo-static.mh-home .mh-lv.mh-lv-cur { grid-column: 1 / -1; }
 /* level keys below the highest level ever reached are struck out (owner 2026-12-30); still tappable to drop back.
    The html.mm-hl<n> rules mark them before the script draws, from the head script */
 #seo-static.mh-home .mh-lv.mh-lv-done b { text-decoration: line-through; text-decoration-thickness: 3px; opacity: 0.7; }
@@ -10044,3 +10045,33 @@ html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="3"] b,
 html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="4"] b,
 html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="5"] b,
 html.mm-hl7 #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv[data-lv="6"] b { text-decoration: line-through; text-decoration-thickness: 3px; opacity: 0.7; }
+/* older levels: one line above the six big keys that scrolls sideways and never wraps, so the page
+   never grows (owner 2026-12-30). Nearest levels medium, older small, then ranges (levelOldHtml). */
+#seo-static.mh-home .mh-lvold { display: flex; align-items: flex-start; gap: 8px; height: 52px; margin: 0 0 12px; padding: 0 2px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#seo-static.mh-home .mh-lvold::-webkit-scrollbar { display: none; }
+/* the right edge fades, so a cut chip reads as "more this way" (mask only, no layer) */
+#seo-static.mh-home .mh-lvold { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+#seo-static.mh-home .mh-lvc-has { border-color: var(--mh-gold); }
+#seo-static.mh-home .mh-lvold-pre { display: none; }
+html.mm-lvmany #seo-static.mh-home #mm-app:not(.mm-on) .mh-lvold-pre { display: flex; }
+html.mm-lvmany #seo-static.mh-home #mm-app:not(.mm-on) .mh-lv b { visibility: hidden; }
+#seo-static.mh-home .mh-lvc { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; margin: 0; padding: 0 10px; border: 2px solid transparent; border-radius: 12px; background: var(--mh-tile); color: #fff; box-shadow: 0 4px 0 var(--mh-edge); font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 16px; line-height: 1; cursor: pointer; }
+#seo-static.mh-home .mh-lvc-m { min-width: 54px; font-size: 21px; }
+#seo-static.mh-home .mh-lvc-done { color: #d3daf5; text-decoration: line-through; text-decoration-thickness: 2px; }
+#seo-static.mh-home .mh-lvc-grp { color: #d3daf5; font-family: Inter, system-ui, sans-serif; font-size: 15px; }
+#seo-static.mh-home .mh-lvc[aria-pressed="true"], #seo-static.mh-home .mh-lvc[aria-expanded="true"] { border-color: var(--mh-gold); background: #2e3a7a; color: #fff; }
+#seo-static.mh-home .mh-lvc:disabled { cursor: default; }
+#seo-static.mh-home .mh-lvopen { margin: 0 0 12px; text-align: left; }
+#seo-static.mh-home .mh-lvopen > .mh-sub { margin: 0 0 6px; }
+#seo-static.mh-home .mh-lvopen > .mh-lvold { margin: 0; }
+/* a very long round-over score shrinks to fit (owner 2026-12-30: 1,000,000 and up) */
+#seo-static .mg-big.mg-big-l b { font-size: clamp(44px, 13vw, 84px); }
+#seo-static .mg-big.mg-big-xl b { font-size: clamp(32px, 9vw, 64px); }
+/* badges: the section names the site and the game (a screenshot says where a badge is from), and an
+   earned badge has a Download card button under its line (owner 2026-12-30) */
+#seo-static.mh-home .mh-bbrand { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0 0 8px; font-size: 16px; font-weight: 700; color: var(--mh-gold); }
+#seo-static.mh-home .mh-bbrand b { font-family: 'Libre Baskerville', Georgia, serif; font-size: 20px; color: #fff; }
+#seo-static.mh-home .mh-burl { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--mh-soft); }
+#seo-static.mh-home .mh-dl { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; margin: 6px auto 0; padding: 6px 12px; border: 2px solid var(--mh-gold); border-radius: 999px; background: transparent; color: var(--mh-gold); font: 700 14px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
+#seo-static.mh-home .mh-dl:hover, #seo-static.mh-home .mh-dl:focus-visible { background: var(--mh-gold); color: var(--mh-ink); }
+#seo-static.mh-home .mh-dl:disabled { opacity: 0.6; cursor: default; }

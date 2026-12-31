@@ -1,5 +1,9 @@
 // The one set of listeners for #mm-app: buttons (data-act), the answer form (an answer counts
 // only on Check or Enter, owner 2026-12-30: "I should be seeing what I entered"), and the share buttons.
+import { mmSound } from './mmSound.js';
+import { soundBtnHtml } from './soundBtnHtml.js';
+import { toggleSound } from '../../utils/soundPref.js';
+import { redrawLevels } from './redrawLevels.js';
 import { t } from '../../i18n/t.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { renderMm } from './renderMm.js';
@@ -31,6 +35,7 @@ function pressKey(root, key) {
   const box = root.querySelector('#mm-in');
   if (!box || box.disabled) return;
   if (key === 'ok') { box.form.requestSubmit(); return; }
+  mmSound(key === 'del' ? 'delete' : 'tap');
   if (key === 'neg') box.value = box.value.startsWith('-') ? box.value.slice(1) : `-${box.value}`;
   else box.value = key === 'del' ? box.value.slice(0, -1) : (box.value + key).slice(0, 8);
   box.dispatchEvent(new Event('input', { bubbles: true }));
@@ -45,10 +50,25 @@ export function bindMm(ctx) {
     if (!b || !root.contains(b)) return;
     const act = b.dataset.act;
     if (act === 'copy' || act === 'more' || act === 'wa') { share(b, act); return; }
-    if (act !== 'skip' && act !== 'cnext') clearInterval(ctx.tick);
+    if (act === 'sound') {
+      // the sound switch: flips the site sound setting and redraws only itself (the clock keeps running)
+      const on = toggleSound();
+      b.outerHTML = soundBtnHtml();
+      root.querySelector('.mg-snd')?.focus({ preventScroll: true });
+      if (on) mmSound('tap');
+      return;
+    }
+    if (act !== 'skip' && act !== 'cnext' && act !== 'lvgrp') clearInterval(ctx.tick);
     if (act === 'go') startChallenge(ctx);
     else if (act === 'play') startChallenge(ctx, true);
     else if (act === 'lv') { startChallenge(ctx, true, Number(b.dataset.lv) || 1); keepPlay(ctx); }
+    else if (act === 'lvgrp') {
+      // a range of older levels: open its levels under the row, or close it when it is open
+      const a = Number(b.dataset.from), z = Number(b.dataset.to);
+      const same = ctx.lvOpen && ctx.lvOpen.a === a && ctx.lvOpen.b === z;
+      ctx.lvOpen = same || b.getAttribute('aria-expanded') === 'true' ? null : { a, b: z };
+      redrawLevels(ctx, a, z);
+    }
     else if (act === 'done') endChallenge(ctx);
     else if (act === 'learn') needLessons(ctx, () => { ctx.view = 'learn'; renderMm(ctx); });
     else if (act === 'lesson') needLessons(ctx, () => startLesson(ctx, Number(b.dataset.lesson)));

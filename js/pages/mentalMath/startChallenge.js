@@ -1,5 +1,6 @@
 // A new round: score 0, level 1. The 1-minute challenge starts its clock; Start (endless, owner
 // 2026-12-30: "you play until you're done") has no clock and ends with I'm done.
+import { mmSound } from './mmSound.js';
 import { totalPts } from './totalPts.js';
 import { MM } from '../../data/mentalMath.js';
 import { genProblem } from './genProblem.js';
@@ -35,12 +36,15 @@ export function startChallenge(ctx, endless = false, lv = 0) {
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: endless ? 'play' : 'challenge' });
   renderMm(ctx, 'top');
+  mmSound('start');
   clearInterval(ctx.tick);
   if (endless) return;
   ctx.tick = setInterval(() => {
     const left = Math.max(0, Math.ceil((ctx.run.deadline - Date.now()) / 1000));
     const el = document.getElementById('mm-clock');
     if (el) el.textContent = left;
+    // each of the last 5 seconds ticks once
+    if (left > 0 && left <= 5 && left !== ctx.run.tickAt) { ctx.run.tickAt = left; mmSound('tick'); }
     if (left <= 0) { clearInterval(ctx.tick); ctx.onTimeUp(); }
   }, 250);
 }

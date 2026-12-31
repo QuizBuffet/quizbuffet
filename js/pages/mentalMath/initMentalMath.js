@@ -1,6 +1,7 @@
 // Entry for the static /mental-math/ page (scripts/build-mental-math.mjs). The build drew the
 // home view for a new visitor (buttons disabled); this fills it from qb_mm and makes it work.
 // The book's lessons load only when Learn it is opened. See "Mental math" in CLAUDE.md.
+import { mmSound } from './mmSound.js';
 import { getMm } from './getMm.js';
 import { renderMm } from './renderMm.js';
 import { bindMm } from './bindMm.js';
@@ -37,6 +38,7 @@ function resume(ctx, kept) {
         const left = Math.max(0, Math.ceil((run.deadline - Date.now()) / 1000));
         const el = document.getElementById('mm-clock');
         if (el) el.textContent = left;
+        if (left > 0 && left <= 5 && left !== run.tickAt) { run.tickAt = left; mmSound('tick'); }
         if (left <= 0) { clearInterval(ctx.tick); ctx.onTimeUp(); }
       }, 250);
     }

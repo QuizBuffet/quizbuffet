@@ -1,6 +1,7 @@
 // The gold-framed player card of the home view (owner redesign 2026-12-30): the rank on a gold
 // medallion with the bar to the next rank, then Best score and Day streak as raised tiles. Every
 // number is the player's live value (the build draws it for a new visitor).
+import { bigHtml } from './bigHtml.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { esc } from './esc.js';
@@ -29,8 +30,8 @@ export function playerCardHtml(s) {
           </div>
         </div>
         <div class="mh-tiles">
-          <p class="mh-tile"><b>${fmtNum(best)}</b><span class="mh-lab">${esc(t('mm.best'))}</span><span class="mh-sub">${esc(bestSub)}</span></p>
-          <p class="mh-tile${s.hl ? ' mh-lit' : ''}"><b>${fmtNum(s.hl || 0)}</b><span class="mh-lab">${esc(t('mm.h.hl'))}</span><span class="mh-sub">${esc(t(s.hl ? 'mm.h.hlSub' : 'mm.h.hlNone'))}</span></p>
+          <p class="mh-tile">${bigHtml(best)}<span class="mh-lab">${esc(t('mm.best'))}</span><span class="mh-sub">${esc(bestSub)}</span></p>
+          <p class="mh-tile${s.hl ? ' mh-lit' : ''}">${bigHtml(s.hl || 0)}<span class="mh-lab">${esc(t('mm.h.hl'))}</span><span class="mh-sub">${esc(t(s.hl ? 'mm.h.hlSub' : 'mm.h.hlNone'))}</span></p>
           <p class="mh-tile${st.n ? ' mh-lit' : ''}"><b>${fmtNum(st.n)}</b><span class="mh-lab">${esc(t('mm.streakLabel'))}</span><span class="mh-sub">${esc(streakSub)}</span></p>
         </div>
       </section>`;

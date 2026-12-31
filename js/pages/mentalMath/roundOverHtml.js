@@ -26,7 +26,7 @@ export function roundOverHtml(r) {
           <p class="mg-kick">${esc(t('mm.g.over'))}</p>
           <h2 class="mg-head" id="mm-card-h">${esc(t(`mm.g.head${stars}`))}</h2>
           <p class="mg-stars" role="img" aria-label="${esc(t('mm.g.stars', { n: stars }))}">${starRow}</p>
-          <p class="mg-big"><b>${fmtNum(r.score)}</b><span>${esc(t('mm.points', { count: r.score }))}</span></p>
+          <p class="mg-big${String(r.score).length > 9 ? ' mg-big-xl' : String(r.score).length > 6 ? ' mg-big-l' : ''}"><b>${fmtNum(r.score)}</b><span>${esc(t('mm.points', { count: r.score }))}</span></p>
           <dl class="mg-tiles mg-tiles4">
             ${tile(t('mm.right'), t('mm.of', { n: fmtNum(r.right), total: fmtNum(total) }))}
             ${tile(t('mm.g.acc'), fmtPct(acc))}

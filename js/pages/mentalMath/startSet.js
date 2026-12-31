@@ -1,5 +1,6 @@
 // A lesson set (the next MM.SET problems of a lesson from where this device stopped; a finished
 // lesson starts over) or today's Daily 10 (resumed at the first unanswered problem).
+import { mmSound } from './mmSound.js';
 import { MM } from '../../data/mentalMath.js';
 import { etDay } from './etDay.js';
 import { evalExpr } from './evalExpr.js';
@@ -21,6 +22,7 @@ export function startLesson(ctx, l) {
   if (res.length >= list.length) { ctx.run.last = { ok: !!res[i], p: list[i] }; endSet(ctx); return; }
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: 'lesson', lesson: l });
+  mmSound('start');
   renderMm(ctx, 'top');
 }
 
@@ -32,5 +34,6 @@ export function startDaily(ctx) {
   ctx.run = { kind: 'daily', day, list, i: dd.res.length, res: dd.res.slice(), cur: list[dd.res.length], last: null };
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: 'daily' });
+  mmSound('start');
   renderMm(ctx, 'top');
 }

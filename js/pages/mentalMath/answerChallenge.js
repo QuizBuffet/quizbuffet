@@ -2,6 +2,7 @@
 // combo multiplier, the combo grows, and every stepFor(level) right answers raise the level. Wrong or
 // skipped: the combo resets, the level drops one, and the fix stays until Next (a right answer
 // holds for MM.RIGHT_MS, then the next problem comes by itself, or at once on Next). Problems keep coming until the clock runs out.
+import { mmSound } from './mmSound.js';
 import { stepFor } from './stepFor.js';
 import { MM } from '../../data/mentalMath.js';
 import { comboX } from './comboX.js';
@@ -27,13 +28,17 @@ export function answerChallenge(ctx, value, skip = false) {
     const pts = Math.round(levelPoints(p.lv) * comboX(run.combo) * sp);
     run.score += pts;
     run.last = { ok, p, pts, got: value, secs, sp };
+    const lvWas = run.lv;
     if (run.up >= stepFor(run.lv) && run.lv < topLevel(run)) { run.lv += 1; run.up = 0; }
+    // one sound per answer: level up wins, then the combo tune while a multiplier is on
+    mmSound(run.lv > lvWas ? 'levelup' : comboX(run.combo) > 1 ? 'combo' : 'correct');
     notePoints(ctx, pts);
     keepPlay(ctx);
     hold(ctx, run, MM.RIGHT_MS);
     return;
   }
   run.combo = 0; run.wrong += 1; run.up = 0;
+  mmSound(skip ? 'skip' : 'wrong');
   // a miss never takes away a level reached (owner 2026-12-30); it resets the combo and the count
   run.last = { ok: false, skip, p, got: value };
   keepPlay(ctx);

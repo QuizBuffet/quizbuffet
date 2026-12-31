@@ -2799,6 +2799,7 @@ export default {
   'mm.trick.double': "Truco rápido: el doble, y luego el doble otra vez",
   'mm.trick.split': "Truco rápido: separe el número en partes",
   'mm.trick.div': "Truco rápido: piense en la tabla de multiplicar",
+  'mm.trick.divTen': "Truco rápido: empiece por 10 veces, luego sume o quite una vez",
   'mm.trick.steps': "Truco rápido: un paso a la vez",
   'mm.setScore': "de {total} correctas",
   'mm.perfect': "¡Serie perfecta!",

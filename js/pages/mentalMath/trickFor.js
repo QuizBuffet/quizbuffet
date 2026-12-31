@@ -5,7 +5,8 @@
 //   a + b crossing a ten: make the ten first (8 + 2 = 10, 10 + 3 = 13); two two-digit numbers: add
 //   the tens, then the ones. a - b: take away down to the ten first, or the tens then the ones.
 //   a x b: x9 is x10 minus one lot, x5 is half of x10, x4 is double twice, a factor over 10 is
-//   split into tens and ones, 6/7/8 split into 5 and the rest. a / b: think of the times fact.
+//   split into tens and ones, 6/7/8 split into 5 and the rest. a / b: ten lots, then add or take away
+//   one lot at a time (div below).
 //   A chain of + and - without brackets: one step at a time.
 const M = '\u2212', X = '\u00d7', D = '\u00f7';
 const f = n => n.toLocaleString('en-US');
@@ -35,6 +36,28 @@ function mul(a, b) {
   return null;
 }
 
+// a / b (owner 2026-12-30: "8 x 10 is 80, then 80 minus 8 is 72"): start from ten lots of b, or
+// half of that for 5 lots, or tens of lots for a big answer, then add or take away one lot at a
+// time (never more than two) until the number is reached. Small answers (3 or less) keep the
+// times fact.
+function div(a, b) {
+  const q = a / b;
+  if (!Number.isInteger(q) || q < 4) return { key: 'div', steps: [`${f(b)} ${X} ? = ${f(a)}`, `${f(b)} ${X} ${f(q)} = ${f(a)}`] };
+  const m = Math.max(5, Math.round(q / 5) * 5);
+  const steps = [`${f(b)} ${X} 10 = ${f(10 * b)}`];
+  if (m === 5) steps.push(`${f(10 * b)} ${D} 2 = ${f(5 * b)}`);
+  else if (m % 10 === 5) {
+    // 15, 25 ... lots: the tens of lots, half of ten lots, then both together
+    if (m > 15) steps.push(`${f(10 * b)} ${X} ${(m - 5) / 10} = ${f((m - 5) * b)}`);
+    steps.push(`${f(10 * b)} ${D} 2 = ${f(5 * b)}`, `${f((m - 5) * b)} + ${f(5 * b)} = ${f(m * b)}`);
+  }
+  else if (m !== 10) steps.push(`${f(10 * b)} ${X} ${m / 10} = ${f(m * b)}`);
+  let v = m * b;
+  for (let k = m; k !== q; k += q > k ? 1 : -1) { const next = q > k ? v + b : v - b; steps.push(`${f(v)} ${q > k ? '+' : M} ${f(b)} = ${f(next)}`); v = next; }
+  steps.push(`${f(a)} ${D} ${f(b)} = ${f(q)}`);
+  return { key: 'divTen', steps };
+}
+
 export function trickFor(x) {
   const s = String(x).replace(/\s+/g, '');
   let m = /^(\d+)([+\-*/])(\d+)$/.exec(s);
@@ -43,7 +66,7 @@ export function trickFor(x) {
     if (m[2] === '+') return add(a, b);
     if (m[2] === '-') return sub(a, b);
     if (m[2] === '*') return mul(a, b);
-    if (b) return { key: 'div', steps: [`${f(b)} ${X} ? = ${f(a)}`, `${f(b)} ${X} ${f(a / b)} = ${f(a)}`] };
+    if (b) return div(a, b);
     return null;
   }
   if (!/^\d+([+-]\d+){2,}$/.test(s)) return null;

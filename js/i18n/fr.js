@@ -2800,6 +2800,7 @@ export default {
   'mm.trick.double': "Astuce rapide : doublez, puis doublez encore",
   'mm.trick.split': "Astuce rapide : décomposez le nombre",
   'mm.trick.div': "Astuce rapide : pensez à la table de multiplication",
+  'mm.trick.divTen': "Astuce rapide : partez de 10 fois, puis ajoutez ou enlevez une fois",
   'mm.trick.steps': "Astuce rapide : une étape à la fois",
   'mm.setScore': "bonnes réponses sur {total}",
   'mm.perfect': "Série parfaite !",

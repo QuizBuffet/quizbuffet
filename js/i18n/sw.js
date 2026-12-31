@@ -2751,6 +2751,7 @@ export default {
   'mm.trick.double': "Mbinu ya haraka: zidisha mara mbili, kisha mara mbili tena",
   'mm.trick.split': "Mbinu ya haraka: igawanye namba katika sehemu",
   'mm.trick.div': "Mbinu ya haraka: fikiria jedwali la kuzidisha",
+  'mm.trick.divTen': "Mbinu ya haraka: anza na mara 10, kisha ongeza au toa mara moja",
   'mm.trick.steps': "Mbinu ya haraka: hatua moja baada ya nyingine",
   'mm.setScore': "kati ya {total} sahihi",
   'mm.perfect': "Seti kamili!",

@@ -2753,6 +2753,7 @@ export default {
   'mm.trick.double': "Rechentrick: verdoppeln, dann noch einmal verdoppeln",
   'mm.trick.split': "Rechentrick: die Zahl zerlegen",
   'mm.trick.div': "Rechentrick: an die passende Malaufgabe denken",
+  'mm.trick.divTen': "Kurzer Trick: mit 10-mal beginnen, dann einmal dazu oder weg",
   'mm.trick.steps': "Rechentrick: Schritt für Schritt",
   'mm.setScore': "von {total} richtig",
   'mm.perfect': "Perfektes Set!",

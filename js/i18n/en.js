@@ -2803,6 +2803,7 @@ export default {
   'mm.trick.double': "Quick trick: double it, then double again",
   'mm.trick.split': "Quick trick: split the number up",
   'mm.trick.div': "Quick trick: think of the times fact",
+  'mm.trick.divTen': "Quick trick: start from 10 lots, then add or take away one lot",
   'mm.trick.steps': "Quick trick: one step at a time",
   'mm.setScore': "of {total} right",
   'mm.perfect': "Perfect set!",

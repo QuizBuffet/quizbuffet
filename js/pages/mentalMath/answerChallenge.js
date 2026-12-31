@@ -4,6 +4,9 @@
 // holds for MM.RIGHT_MS, then the next problem comes by itself, or at once on Next). Problems keep coming until the clock runs out.
 import { MM } from '../../data/mentalMath.js';
 import { comboX } from './comboX.js';
+import { speedX } from './speedX.js';
+import { levelPoints } from './levelPoints.js';
+import { notePoints } from './notePoints.js';
 import { freshProblem } from './startChallenge.js';
 import { renderMm } from './renderMm.js';
 import { keepPlay } from './keepPlay.js';
@@ -17,10 +20,14 @@ export function answerChallenge(ctx, value, skip = false) {
   if (ok) {
     run.combo += 1; run.right += 1; run.up += 1;
     run.bestCombo = Math.max(run.bestCombo, run.combo);
-    const pts = MM.POINTS[p.lv - 1] * comboX(run.combo);
+    // points compound: the level's points x the combo multiplier x the speed multiplier
+    const secs = (Date.now() - (p.t0 || Date.now())) / 1000;
+    const sp = speedX(secs);
+    const pts = Math.round(levelPoints(p.lv) * comboX(run.combo) * sp);
     run.score += pts;
-    run.last = { ok, p, pts, got: value };
+    run.last = { ok, p, pts, got: value, secs, sp };
     if (run.up >= MM.STEP && run.lv < topLevel(run)) { run.lv += 1; run.up = 0; }
+    notePoints(ctx, pts);
     keepPlay(ctx);
     hold(ctx, run, MM.RIGHT_MS);
     return;

@@ -10,6 +10,7 @@ import { cardHtml } from './cardHtml.js';
 import { roundOverHtml } from './roundOverHtml.js';
 import { setDoneHtml } from './setDoneHtml.js';
 import { keepRound } from './keepRound.js';
+import { tickSecs } from './tickSecs.js';
 
 function errHtml() {
   return `<div class="mm-err"><p>${esc(t('mm.loadErr'))}</p><button type="button" class="mm-btn mm-btn-gold" data-act="retry">${esc(t('mm.retry'))}</button> <button type="button" class="mm-link" data-act="home">${esc(t('mm.home'))}</button></div>`;
@@ -30,6 +31,8 @@ export function renderMm(ctx, focus = 'top') {
   ctx.root.innerHTML = full && !game ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mm.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
   ctx.root.dataset.view = v;
   keepRound(ctx);
+  document.documentElement.classList.remove('mm-resume');
+  tickSecs(ctx);
   ctx.root.classList.toggle('mm-full', full);
   ctx.root.classList.toggle('mg-on', game);
   document.documentElement.classList.toggle('mm-lock', full);

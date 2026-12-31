@@ -18,7 +18,7 @@
   <meta property="og:image:type"   content="image/png">
   <meta property="og:url"         content="https://quizbuffet.com/mental-math/">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/libre-baskerville-700-latin.woff2">
-  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style><style>.mh-if-play{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-play{display:inline}</style><script>try{var q=JSON.parse(localStorage.getItem('qb_mm')||'null'),d=document.documentElement;if(q&&typeof q==='object'){if(q.best||q.plays||q.dd||(q.lessons&&Object.keys(q.lessons).length)||(q.bd&&Object.keys(q.bd).length)||(q.dl&&Object.keys(q.dl).length))d.classList.add('mm-ret');var p=q.play;if(p&&typeof p==='object'){var v=Math.min(6,Math.max(1,Math.round(+p.lv)||1));d.classList.add('mm-has-play','mm-play-lv'+v);d.style.setProperty('--mh-score',JSON.stringify(Number(p.score||0).toLocaleString(d.lang||'en')));d.style.setProperty('--mh-lv',JSON.stringify(String(v)));}}}catch(e){}</script>
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style><style>html.mm-resume,html.mm-resume body{background:#0c1030}html.mm-resume body{visibility:hidden}.mh-if-play{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-new{display:none}html.mm-has-play #mm-app:not(.mm-on) .mh-if-play{display:inline}</style><script>try{if(sessionStorage.getItem('qbs_mm_round')){document.documentElement.classList.add('mm-resume');setTimeout(function(){document.documentElement.classList.remove('mm-resume')},3000)}}catch(e){}try{var q=JSON.parse(localStorage.getItem('qb_mm')||'null'),d=document.documentElement;if(q&&typeof q==='object'){if(q.best||q.plays||q.dd||(q.lessons&&Object.keys(q.lessons).length)||(q.bd&&Object.keys(q.bd).length)||(q.dl&&Object.keys(q.dl).length))d.classList.add('mm-ret');var p=q.play;if(p&&typeof p==='object'){var w=Math.max(1,Math.round(+p.lv)||1),v=Math.min(6,w);d.classList.add('mm-has-play','mm-play-lv'+v);d.style.setProperty('--mh-score',JSON.stringify(Number(p.score||0).toLocaleString(d.lang||'en')));d.style.setProperty('--mh-lv',JSON.stringify(String(w)));}}}catch(e){}</script>
 
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Mental Math Practice: Free 1-Minute Challenge and Daily 10">
@@ -84,8 +84,8 @@
   </script>
 
   <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
-  <link rel="preload" as="style" href="/css/style.min.css?v=5161429b" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=5161429b"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=71c5da2b" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=71c5da2b"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -173,7 +173,7 @@
           "name": "How is the challenge score counted?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row, every answer pays double until you miss. The problems get harder every 3 right answers."
+            "text": "Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row every answer pays double, from the sixth x3, from the ninth x4, and the multiplier keeps climbing until you miss. The problems get harder every 3 right answers."
           }
         },
         {
@@ -212,11 +212,12 @@
             <p class="mh-lab">Rank</p>
             <p class="mh-rankname">Beginner</p>
             <span class="mh-bar" aria-hidden="true"><i style="width:0%"></i></span>
-            <p class="mh-sub">150 more points for Counter</p>
+            <p class="mh-sub">0 points so far. 500 more points for Counter</p>
           </div>
         </div>
         <div class="mh-tiles">
           <p class="mh-tile"><b>0</b><span class="mh-lab">Best score</span><span class="mh-sub">Play the challenge to set one</span></p>
+          <p class="mh-tile"><b>0</b><span class="mh-lab">Highest level</span><span class="mh-sub">Press Start to climb</span></p>
           <p class="mh-tile"><b>0</b><span class="mh-lab">Day streak</span><span class="mh-sub">Play today to start a streak.</span></p>
         </div>
       </section>
@@ -265,7 +266,7 @@
       <p class="mm-credit">Problems from Ray&#39;s New Intellectual Arithmetic by Joseph Ray (1877), public domain. <a href="https://archive.org/details/raysnewintellect00rayjrich" rel="noopener">See the book</a></p>
       <section class="mm-sec" aria-labelledby="mm-how-h">
         <h2 id="mm-how-h">How the 1-minute challenge works</h2>
-        <ol class="mh-how"><li><span class="mh-num" aria-hidden="true">1</span><span>You get 60 seconds. Type each answer; a right one moves on by itself.</span></li><li><span class="mh-num" aria-hidden="true">2</span><span>Easy problems earn 10 points and the hardest 40. Every 3 right answers raise the level, and a miss lowers it, so nobody coasts.</span></li><li><span class="mh-num" aria-hidden="true">3</span><span>Get 3 right in a row and every answer after that pays double, until you miss.</span></li><li><span class="mh-num" aria-hidden="true">4</span><span>Your best score sets your rank, from Beginner to Mental wizard. Post your scorecard and let your friends try to beat it.</span></li></ol>
+        <ol class="mh-how"><li><span class="mh-num" aria-hidden="true">1</span><span>You get 60 seconds. Type each answer; a right one moves on by itself.</span></li><li><span class="mh-num" aria-hidden="true">2</span><span>Easy problems earn 10 points and the hardest 40, and quick answers earn more: x2 within 3 seconds, x1.5 within 6. Every 3 right answers raise the level, and a miss lowers it, so nobody coasts.</span></li><li><span class="mh-num" aria-hidden="true">3</span><span>Get 3 right in a row and every answer pays double. At 6 in a row it pays x3, at 9 x4, and it keeps climbing until you miss.</span></li><li><span class="mh-num" aria-hidden="true">4</span><span>Every point you earn, in the challenge or a Start round, adds to your rank, from Beginner to Mental wizard. Levels have no top, so brag about the highest one you reach.</span></li></ol>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">Sample problems from the book</h2>
@@ -290,7 +291,7 @@
         <h2 id="mm-faq-h">Questions</h2>
         <div class="mm-faq-item"><h3>Is the mental math practice free?</h3><p>Yes. Everything on this page is free, with no account and no signup. Your scores stay on your device.</p></div>
         <div class="mm-faq-item"><h3>What is the Daily 10?</h3><p>Ten problems that are the same for everyone on the same date, from easy to hard. You get one try a day, and a new set opens at midnight US Eastern Time. Post your score with the squares and compare with friends.</p></div>
-        <div class="mm-faq-item"><h3>How is the challenge score counted?</h3><p>Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row, every answer pays double until you miss. The problems get harder every 3 right answers.</p></div>
+        <div class="mm-faq-item"><h3>How is the challenge score counted?</h3><p>Each right answer earns 10 to 40 points by difficulty. From the third right answer in a row every answer pays double, from the sixth x3, from the ninth x4, and the multiplier keeps climbing until you miss. The problems get harder every 3 right answers.</p></div>
         <div class="mm-faq-item"><h3>Why are the problems from 1877?</h3><p>Ray&#39;s arithmetic books taught millions of American children to work sums in their heads, and the method still works. The lessons follow the book in order, from adding to dividing.</p></div>
       </section>
       </div>

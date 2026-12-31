@@ -12,7 +12,7 @@ export function levelPickHtml(s) {
   const keys = MM.POINTS.map((_, i) => {
     const n = i + 1;
     return `<button type="button" class="mh-lv" data-act="lv" data-lv="${n}" aria-pressed="${n === cur}" aria-label="${esc(t('mm.lvBtn', { n }))}"${off}><span>${esc(t('mm.h.level'))}</span> <b>${n}</b></button>`;
-  }).join('');
+  }).join('') + (cur > MM.POINTS.length ? `<button type="button" class="mh-lv mh-lv-cur" data-act="play" aria-pressed="true" aria-label="${esc(t('mm.h.lvNow', { n: cur }))}"${off}><span>${esc(t('mm.h.level'))}</span> <b>${cur}</b></button>` : '');
   return `<div class="mh-lvpick" role="group" aria-labelledby="mm-lvh">
           <p class="mh-lvh" id="mm-lvh">${s.pre ? `<span class="mh-if-new">${esc(t('mm.lvPick'))}</span><span class="mh-if-play">${esc(t('mm.lvOver'))}</span>` : esc(t(s.play ? 'mm.lvOver' : 'mm.lvPick'))}</p>
           <div class="mh-lvrow">${keys}</div>

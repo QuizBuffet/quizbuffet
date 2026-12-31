@@ -30,6 +30,7 @@ function resume(ctx, kept) {
   if (kept.view === 'run' && run && run.kind === 'challenge') {
     if (run.deadline !== Infinity && Date.now() >= run.deadline) { endChallenge(ctx); return; }
     if (run.lock) { run.lock = false; run.last = null; run.cur = freshProblem(run.lv, run.used); }
+    else run.cur.t0 = Date.now();
     renderMm(ctx, 'top');
     if (run.deadline !== Infinity) {
       ctx.tick = setInterval(() => {

@@ -4,11 +4,12 @@ import { flashDay } from '../quiz/flash/flashDay.js';
 import { etDay } from './etDay.js';
 import { mmStreak } from './mmStreak.js';
 import { untilEt } from './untilEt.js';
+import { totalPts } from './totalPts.js';
 
 export function homeState(store, ready) {
   const day = etDay();
   return {
-    ready, play: store.play || null, lessons: store.lessons, best: store.best || 0, bestRight: store.bestRight || 0, bd: store.bd,
+    ready, play: store.play || null, lessons: store.lessons, best: store.best || 0, bestRight: store.bestRight || 0, pts: totalPts(store), pb: store.pb || 0, pbr: store.pbr || 0, hl: Math.max(store.hl || 0, store.play ? store.play.lv : 0), bd: store.bd,
     streak: mmStreak(store, flashDay()),
     daily: store.dd && store.dd.d === day ? store.dd : null,
     dateText: fmtDate(`${day}T12:00:00Z`, 'long', undefined, { timeZone: 'UTC' }),

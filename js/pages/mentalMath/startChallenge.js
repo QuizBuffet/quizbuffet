@@ -1,5 +1,6 @@
 // A new round: score 0, level 1. The 1-minute challenge starts its clock; Start (endless, owner
 // 2026-12-30: "you play until you're done") has no clock and ends with I'm done.
+import { totalPts } from './totalPts.js';
 import { MM } from '../../data/mentalMath.js';
 import { genProblem } from './genProblem.js';
 import { evalExpr } from './evalExpr.js';
@@ -11,10 +12,10 @@ export function freshProblem(lv, used) {
     const p = genProblem(lv, Math.random);
     if (used.has(p.q)) continue;
     used.add(p.q);
-    return { ...p, a: evalExpr(p.x) };
+    return { ...p, a: evalExpr(p.x), t0: Date.now() };
   }
   const p = genProblem(lv, Math.random);
-  return { ...p, a: evalExpr(p.x) };
+  return { ...p, a: evalExpr(p.x), t0: Date.now() };
 }
 
 export function startChallenge(ctx, endless = false, lv = 0) {
@@ -24,7 +25,8 @@ export function startChallenge(ctx, endless = false, lv = 0) {
   // a level picked on the home view starts over at that level
   const kept = endless && !lv && ctx.store.play ? ctx.store.play : null;
   const base = kept || { score: 0, combo: 0, bestCombo: 0, lv: lv || 1, up: 0, right: 0, wrong: 0 };
-  ctx.run = { kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used), last: null, lock: false };
+  ctx.store.hl = Math.max(ctx.store.hl || 0, base.lv);
+  ctx.run = { pts0: totalPts(ctx.store), kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used), last: null, lock: false };
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: endless ? 'play' : 'challenge' });
   renderMm(ctx, 'top');

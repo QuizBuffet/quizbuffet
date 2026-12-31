@@ -1,14 +1,14 @@
 // One problem on screen, for a lesson set and the Daily 10 (a challenge round is drawn by
 // gameHtml): the top line (lesson and place), the problem, the answer box and, once
 // answered, right or not in words with the worked line, and after a miss in a lesson or the Daily
-// 10 the quick trick for that problem (trickFor). Once a lesson or Daily 10 problem is answered
+// 10 the quick trick for that problem (problemTrick). Once a lesson or Daily 10 problem is answered
 // the number pad goes away, so the answer and Next sit where it was on a phone.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { esc } from './esc.js';
 import { roman } from './roman.js';
 import { exprText } from './exprText.js';
-import { trickFor } from './trickFor.js';
+import { problemTrick } from './problemTrick.js';
 import { keypadHtml } from './keypadHtml.js';
 import { gameHtml } from './gameHtml.js';
 import { reportQuestionHtml } from '../../components/reportQuestion/reportQuestionHtml.js';
@@ -37,7 +37,7 @@ function afterHtml(run) {
     ? `<p class="mm-verdict mm-ok"><span aria-hidden="true">&#10003;</span> ${esc(t('mm.right'))}: ${fmtNum(l.p.a)}${l.p.u ? ` ${esc(l.p.u)}` : ''}${l.pts ? ` <b>+${fmtNum(l.pts)}</b>` : ''}</p>`
     : `<p class="mm-verdict mm-no"><span aria-hidden="true">&#10007;</span> ${esc(l.skip ? t('mm.skipped') : t('mm.wrong'))} ${esc(t('mm.answerIs', { a: fmtNum(l.p.a) }))}${unit}</p>`;
   const next = `<button type="button" class="mm-btn mm-btn-gold" data-act="next" id="mm-next">${esc(t(run.i + 1 >= run.list.length ? 'mm.finish' : 'mm.next'))}</button>`;
-  const tr = !l.ok ? trickFor(l.p.x) : null;
+  const tr = !l.ok ? problemTrick(l.p) : null;
   const trick = tr ? `<div class="mm-trick"><p class="mm-lab">${esc(t(`mm.trick.${tr.key}`))}</p><ol>${tr.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>` : '';
   return `${head}<p class="mm-work"><span class="mm-lab">${esc(t('mm.worked'))}</span> ${esc(exprText(l.p.x))}${unit}</p>${trick}${next}${reportHtml(run)}`;
 }

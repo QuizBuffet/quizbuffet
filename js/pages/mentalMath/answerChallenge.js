@@ -53,7 +53,7 @@ export function nextChallenge(ctx) {
   if (!run || run.kind !== 'challenge' || !run.lock || Date.now() >= run.deadline) return;
   run.lock = false;
   run.last = null;
-  run.cur = freshProblem(run.lv, run.used);
+  run.cur = freshProblem(run.lv, run.used, run.endless);
   renderMm(ctx, 'input');
 }
 
@@ -68,7 +68,7 @@ function hold(ctx, run, ms) {
     if (ctx.run !== run || run.cur !== held || !run.lock || Date.now() >= run.deadline) return;
     run.lock = false;
     run.last = null;
-    run.cur = freshProblem(run.lv, run.used);
+    run.cur = freshProblem(run.lv, run.used, run.endless);
     renderMm(ctx, 'input');
   }, ms);
 }

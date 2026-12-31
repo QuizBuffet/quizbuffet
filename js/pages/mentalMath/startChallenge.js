@@ -4,18 +4,21 @@ import { mmSound } from './mmSound.js';
 import { totalPts } from './totalPts.js';
 import { MM } from '../../data/mentalMath.js';
 import { genProblem } from './genProblem.js';
+import { genLevel } from './genLevel.js';
 import { evalExpr } from './evalExpr.js';
 import { renderMm } from './renderMm.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 
-export function freshProblem(lv, used) {
+// an endless Start round climbs the 13 teaching levels and on (genLevel)
+export function freshProblem(lv, used, endless) {
+  const gen = endless ? genLevel : genProblem;
   for (let i = 0; i < 30; i++) {
-    const p = genProblem(lv, Math.random);
+    const p = gen(lv, Math.random);
     if (used.has(p.q)) continue;
     used.add(p.q);
     return { ...p, a: evalExpr(p.x), t0: Date.now() };
   }
-  const p = genProblem(lv, Math.random);
+  const p = gen(lv, Math.random);
   return { ...p, a: evalExpr(p.x), t0: Date.now() };
 }
 
@@ -32,7 +35,7 @@ export function startChallenge(ctx, endless = false, lv = 0) {
   // a round saved before lifetime points existed adds its score once when continued
   if (kept && !kept.c) ctx.store.pts = totalPts(ctx.store) + (kept.score || 0);
   ctx.store.hl = Math.max(ctx.store.hl || 0, base.lv);
-  ctx.run = { pts0: totalPts(ctx.store), kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used), last: null, lock: false };
+  ctx.run = { pts0: totalPts(ctx.store), kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used, endless), last: null, lock: false };
   ctx.view = 'run';
   trackEvent('mental_math_start', { kind: endless ? 'play' : 'challenge' });
   renderMm(ctx, 'top');

@@ -3,7 +3,7 @@
 //   35 - 9: 35 - 5 = 30, 30 - 4 = 26. 58 + 7: 58 + 2 = 60, 60 + 5 = 65.
 //   27 - 15, no digit has to borrow: count up, 15 + 2 = 17, 17 + 10 = 27, so 12.
 //   88 - 116: (88 - 16) - (116 - 16) = 72 - 100; 72 + 28 = 100, so -28.
-//   56 - 38: (56 - 6) - (38 - 6) = 50 - 32, (50 - 2) - (32 - 2) = 48 - 30 = 18.
+//   42 - 27: one shift that makes the number taken away round, (42 - 7) - (27 - 7) = 35 - 20 = 15.
 //   58 + 27: move 2 across, (58 + 2) + (27 - 2) = 60 + 25. 84 + 38: move 16, 100 + 22.
 //   Hundreds of the second number go first (345 - 278: 345 - 200 = 145, 145 - 78 = 100 - 33).
 //   Opposite signs are turned into big minus small; a negative answer is worked out without the sign,
@@ -17,18 +17,22 @@ export function sumSteps(a, b, full, plain) {
   const up = a * b >= 0, p = Math.abs(a), q = Math.abs(b);
   const last = `${signed(a)} ${b < 0 ? M : '+'} ${signed(q)} = ${signed(a + b)}`;
   const big = Math.max(p, q), small = Math.min(p, q);
-  if (!small || plain || (!full && big <= 20)) return { key: null, steps: [last] };
+  if (!small || plain || (!full && big <= 20 && (!up || big + small <= 20))) return { key: null, steps: [last] };
   const s = up && a < 0 ? -1 : 1, op = up && s > 0 ? '+' : M;
   const pair = (x, y) => `${signed(s * x)} ${op} ${signed(y)}`;
   const steps = [];
   // what came off both sides is always shown (owner 2026-12-30), in the problem's own order:
-  // (88 - 16) - (116 - 16) = 72 - 100, or -(56 - 6) + (38 - 6) = -50 + 32
-  const own = !up && a + b < 0 && small < 100;
+  // (88 - 16) - (116 - 16) = 72 - 100, or -(56 - 8) + (38 - 8) = -48 + 30
+  let own = !up && a + b < 0 && small < 100;
   const minus = (x, y) => (!own ? `${x} ${M} ${y}` : a < 0 ? `${M}${x} + ${y}` : `${y} ${M} ${x}`);
   const off = (x, y, n) => `${minus(`(${signed(x)} ${M} ${n})`, `(${signed(y)} ${M} ${n})`)} = ${minus(signed(x - n), signed(y - n))}`;
   let cur = big, rest = small, key = null;
   const go = n => { const next = up ? cur + n : cur - n; steps.push(`${pair(cur, n)} = ${signed(s * next)}`); cur = next; rest -= n; };
-  const done = () => { if (!up && a + b < 0) steps.push(last); else if (!up && a < 0) steps.unshift(`${signed(a)} + ${signed(b)} = ${pair(big, small)}`); return { key, steps }; };
+  const done = () => { if (!up && a + b < 0) steps.push(last); else if (!up && a < 0 && steps.length < 5) steps.unshift(`${signed(a)} + ${signed(b)} = ${pair(big, small)}`); return { key, steps }; };
+
+  if (!up && big === small) return { key: null, steps: [last] };
+  // a few apart, or a round number just above: count up (148 - 149: 148 + 1 = 149, so -1; 40 - 37: 37 + 3 = 40)
+  if (!up && small >= 10 && big - small <= 10 && (small % 10 <= big % 10 || big % 10 === 0)) return { key: 'up', steps: [`${signed(small)} + ${big - small} = ${signed(big)}`, last] };
 
   // two digits, nothing to borrow: count up from the small one, ones first
   if (!up && big < 100 && small >= 10 && small % 10 && small % 10 <= big % 10) {
@@ -57,13 +61,13 @@ export function sumSteps(a, b, full, plain) {
       return done();
     }
     if (rest % 10 > o) {
-      // both down until the big one is round, then until the small one is
-      const x = cur - o, y = rest - o, z = y % 10;
-      if (o) steps.push(off(cur, rest, o));
-      const v = signed(own ? y - x : x - y);
-      steps.push(z ? `${off(x, y, z)} = ${v}` : `${minus(signed(x), signed(y))} = ${v}`);
+      // one clean shift: take the small number's ones off both, so it is round
+      // 29 - 40 is worked out as 40 - 29, then the sign goes back
+      if (a > 0) own = false;
+      const z = rest % 10, x = cur - z, y = rest - z;
+      steps.push(off(cur, rest, z), `${minus(signed(x), signed(y))} = ${signed(own ? y - x : x - y)}`);
       key = 'same';
-      return done();
+      return own ? { key, steps } : done();
     }
   }
   if (rest >= 10 && up) {

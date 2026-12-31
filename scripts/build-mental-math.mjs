@@ -42,7 +42,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
   const url = `${SITE}${MM.PATH}`;
   const modified = [lastCommitDate('scripts/build-mental-math.mjs'), lastCommitDate('data/mental-math/ray.json'), lastCommitDate('js/data/mentalMath.js')].sort().pop();
   const published = firstPublishDate('mental-math', 'scripts/build-mental-math.mjs');
-  const faq = [1, 2, 3, 4].map(i => [t(`mm.faq${i}q`), t(`mm.faq${i}a`)]);
+  const faq = [1, 5, 2, 3, 4].map(i => [t(`mm.faq${i}q`), t(`mm.faq${i}a`)]);
   const samples = SAMPLES.map(([l, i]) => {
     const ls = data.lessons.find(x => x.l === l);
     const p = ls && ls.p[i];
@@ -66,6 +66,14 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
       <section class="mm-sec" aria-labelledby="mm-how-h">
         <h2 id="mm-how-h">${esc(t('mm.howTitle'))}</h2>
         <ol class="mh-how">${[1, 2, 3, 4].map(i => `<li><span class="mh-num" aria-hidden="true">${i}</span><span>${esc(t(`mm.how${i}`))}</span></li>`).join('')}</ol>
+      </section>
+      <section class="mm-sec" aria-labelledby="mm-ladder-h">
+        <h2 id="mm-ladder-h">${esc(t('mm.ladderTitle'))}</h2>
+        <p>${esc(t('mm.ladderIntro'))}</p>
+        <ol class="mh-ladder">${MM.LADDER.map(([q, x], i) => `
+          <li><b class="mh-num" aria-hidden="true">${i + 1}</b><span><strong><span class="mm-sr">${esc(t('mm.lvBtn', { n: i + 1 }))}: </span>${esc(t(`mm.lvn.${i + 1}`))}</strong><span class="mh-lex">${esc(q)} = ${evalExpr(x).toLocaleString('en-US').replace('-', '\u2212')}</span></span></li>`).join('')}
+          <li><b class="mh-num" aria-hidden="true">${MM.LADDER.length + 1}+</b><span><strong>${esc(t(`mm.lvn.${MM.LADDER.length + 1}`))}</strong><span class="mh-lex">${esc(t('mm.ladderEnd'))}</span></span></li>
+        </ol>
       </section>
       <section class="mm-sec" aria-labelledby="mm-samples-h">
         <h2 id="mm-samples-h">${esc(t('mm.sampleTitle'))}</h2>

@@ -1,13 +1,13 @@
 // What a challenge round shows under the question once it is answered. Right: "Correct!" with a
 // gold chip of the real points and how close the x2 combo is. Wrong or skipped: the answer, the
-// worked line and the quick trick for that problem (trickFor), as before the redesign.
+// worked line and the quick trick for that problem (problemTrick), as before the redesign.
 import { fmtBig } from './fmtBig.js';
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { MM } from '../../data/mentalMath.js';
 import { esc } from './esc.js';
 import { exprText } from './exprText.js';
-import { trickFor } from './trickFor.js';
+import { problemTrick } from './problemTrick.js';
 import { comboX } from './comboX.js';
 import { fmtSecs } from './fmtSecs.js';
 
@@ -25,7 +25,7 @@ export function gameAfterHtml(run) {
           <p class="mg-speed">${esc(l.sp > 1 ? t('mm.g.speed', { s: fmtSecs(l.secs), x: fmtNum(l.sp) }) : t('mm.g.secs', { s: fmtSecs(l.secs || 0) }))}</p>
           <p class="mg-near${x > 1 ? ' mg-hotline' : ''}">${esc(combo)}</p>`;
   }
-  const tr = trickFor(l.p.x);
+  const tr = problemTrick(l.p);
   const trick = tr ? `<div class="mg-trick"><p class="mg-lab">${esc(t(`mm.trick.${tr.key}`))}</p><ol>${tr.steps.map(st => `<li>${esc(st)}</li>`).join('')}</ol></div>` : '';
   return `<p class="mg-no">${esc(l.skip ? t('mm.skipped') : t('mm.wrong'))} ${esc(t('mm.answerIs', { a: fmtNum(l.p.a) }))}${unit}</p>
           <p class="mg-work"><span class="mg-lab">${esc(t('mm.worked'))}</span> ${esc(exprText(l.p.x))}${unit}</p>${trick}`;

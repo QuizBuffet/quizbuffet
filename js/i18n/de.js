@@ -2696,6 +2696,7 @@ export default {
   'mm.start': "Starten",
   'mm.cont': "Fortsetzen",
   'mm.contSub': "Punkte {score}, Stufe {lv}. Machen Sie dort weiter, wo Sie aufgehört haben.",
+  'mm.startAt': "Starten Sie eine neue Runde auf Stufe {lv}.",
   'mm.lvBtn': "Stufe {n}",
   'mm.lvPick': "Oder wählen Sie die Startstufe",
   'mm.lvOver': "Neu beginnen auf einer Stufe Ihrer Wahl",

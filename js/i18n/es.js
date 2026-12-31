@@ -2742,6 +2742,7 @@ export default {
   'mm.start': "Empezar",
   'mm.cont': "Continuar",
   'mm.contSub': "Puntos {score}, nivel {lv}. Sigue donde lo dejaste.",
+  'mm.startAt': "Empiece una ronda nueva en el nivel {lv}.",
   'mm.lvBtn': "Nivel {n}",
   'mm.lvPick': "O elige el nivel para empezar",
   'mm.lvOver': "Empieza de nuevo en el nivel que elijas",

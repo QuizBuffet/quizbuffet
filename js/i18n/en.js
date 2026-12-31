@@ -2746,6 +2746,7 @@ export default {
   'mm.start': "Start",
   'mm.cont': "Continue",
   'mm.contSub': "Score {score}, level {lv}. Pick up where you stopped.",
+  'mm.startAt': "Start a new round at level {lv}.",
   'mm.lvBtn': "Level {n}",
   'mm.lvPick': "Or pick the level to start at",
   'mm.lvOver': "Start over at a level you pick",

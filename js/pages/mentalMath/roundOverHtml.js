@@ -33,7 +33,7 @@ export function roundOverHtml(r) {
             ${tile(t('mm.g.bestCombo'), fmtNum(r.bestCombo))}
             ${tile(t('mm.levelLabel'), String(r.lv))}
           </dl>
-          <button type="button" class="mg-btn mg-btn-gold" data-act="play">${esc(t('mm.playAgain'))}</button>
+          <button type="button" class="mg-btn mg-btn-gold" data-act="play">${esc(t('mm.cont'))}</button>
           <a class="mg-btn" href="/skills/">${esc(t('mm.g.toSide'))}</a>
         </article>
         <div class="mg-extra">

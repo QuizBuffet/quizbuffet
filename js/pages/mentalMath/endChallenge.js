@@ -1,5 +1,6 @@
 // Time is up (or I'm done on an endless round): the best score, best right count and longest combo are kept, the day counts for
 // the streak, badges, the event, and the scorecard.
+import { keepPlay } from './keepPlay.js';
 import { totalPts } from './totalPts.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
 import { rankOf } from './rankOf.js';
@@ -15,13 +16,18 @@ export function endChallenge(ctx) {
   const run = ctx.run, store = ctx.store;
   if (!run || run.kind !== 'challenge' || run.ended) return;
   run.ended = true;
-  const before = rankOf(run.pts0 ?? totalPts(store)).i;
+  // a round started before lifetime points existed (no pts0) adds its whole score now
+  if (run.pts0 === undefined) store.pts = totalPts(store) + run.score;
+  const before = rankOf(run.pts0 ?? totalPts(store) - run.score).i;
   // an endless round has no clock, so its score never counts as the 1-minute best or rank
   const newBest = !run.endless && run.score > (store.best || 0);
   if (newBest) { store.best = run.score; store.bestRight = run.right; }
   store.cb = Math.max(store.cb || 0, run.bestCombo);
   store.plays = (store.plays || 0) + 1;
-  if (run.endless) delete store.play;
+  // I'm done shows the scorecard but keeps the round (owner 2026-12-30: nobody wants to start
+  // from zero after reaching a high level): Start continues it; a level key begins a fresh one.
+  // lastLv stays as a fallback level for Start if the saved round is ever lost.
+  if (run.endless) { keepPlay(ctx); store.lastLv = run.lv; }
   recordDay(store);
   const badges = awardBadges(store, ctx.lessons, { combo: run.bestCombo, score: run.endless ? 0 : run.score });
   saveMm(store);

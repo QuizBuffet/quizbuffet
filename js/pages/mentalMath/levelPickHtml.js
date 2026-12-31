@@ -8,7 +8,7 @@ import { esc } from './esc.js';
 
 export function levelPickHtml(s) {
   const off = s.ready ? '' : ' disabled';
-  const cur = s.play ? s.play.lv : 0;
+  const cur = s.play ? s.play.lv : s.lastLv || 0;
   const keys = MM.POINTS.map((_, i) => {
     const n = i + 1;
     return `<button type="button" class="mh-lv" data-act="lv" data-lv="${n}" aria-pressed="${n === cur}" aria-label="${esc(t('mm.lvBtn', { n }))}"${off}><span>${esc(t('mm.h.level'))}</span> <b>${n}</b></button>`;

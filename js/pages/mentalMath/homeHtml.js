@@ -20,9 +20,11 @@ const pair = (cls, title, sub) => `<span class="mh-pair${cls}"><span class="mh-g
 function goLabel(s) {
   if (s.pre) {
     const sub = esc(t('mm.contSub', { score: '\u0001', lv: '\u0002' })).replace('\u0001', '<span class="mh-ph-score"></span>').replace('\u0002', '<span class="mh-ph-lv"></span>');
-    return pair(' mh-if-new', t('mm.start'), esc(t('mm.startSub'))) + pair(' mh-if-play', t('mm.cont'), sub);
+    const at = esc(t('mm.startAt', { lv: '\u0002' })).replace('\u0002', '<span class="mh-ph-lv"></span>');
+    return pair(' mh-if-new', t('mm.start'), esc(t('mm.startSub'))) + pair(' mh-if-play', t('mm.cont'), sub) + pair(' mh-if-last', t('mm.start'), at);
   }
-  return s.play ? pair('', t('mm.cont'), esc(t('mm.contSub', { score: fmtNum(s.play.score), lv: s.play.lv }))) : pair('', t('mm.start'), esc(t('mm.startSub')));
+  if (s.play) return pair('', t('mm.cont'), esc(t('mm.contSub', { score: fmtNum(s.play.score), lv: s.play.lv })));
+  return pair('', t('mm.start'), esc(s.lastLv > 1 ? t('mm.startAt', { lv: s.lastLv }) : t('mm.startSub')));
 }
 
 export function homeHtml(s) {

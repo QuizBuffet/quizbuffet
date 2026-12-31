@@ -9887,7 +9887,9 @@ html:has(#seo-static.mh-home) #main-content { background: radial-gradient(ellips
 #seo-static.mh-home .mh-pair { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 /* before the script draws (no .mm-on yet): the build wrote both Start and Continue, and the page
    head script put mm-has-play on <html> for a saved round, so the first paint is already right */
-#seo-static.mh-home .mh-if-play { display: none; }
+#seo-static.mh-home .mh-if-play, #seo-static.mh-home .mh-if-last { display: none; }
+html.mm-has-last #seo-static.mh-home #mm-app:not(.mm-on) .mh-if-new { display: none; }
+html.mm-has-last #seo-static.mh-home #mm-app:not(.mm-on) .mh-pair.mh-if-last { display: flex; }
 html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-if-new { display: none; }
 html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-pair.mh-if-play { display: flex; }
 html.mm-has-play #seo-static.mh-home #mm-app:not(.mm-on) .mh-lvh .mh-if-play { display: inline; }

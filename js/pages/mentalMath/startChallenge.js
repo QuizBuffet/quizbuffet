@@ -24,7 +24,9 @@ export function startChallenge(ctx, endless = false, lv = 0) {
   // (owner 2026-12-30: "it should keep going for returning users"); kept in qb_mm.play
   // a level picked on the home view starts over at that level
   const kept = endless && !lv && ctx.store.play ? ctx.store.play : null;
-  const base = kept || { score: 0, combo: 0, bestCombo: 0, lv: lv || 1, up: 0, right: 0, wrong: 0 };
+  const base = kept || { score: 0, combo: 0, bestCombo: 0, lv: lv || (endless && ctx.store.lastLv) || 1, up: 0, right: 0, wrong: 0 };
+  // a round saved before lifetime points existed adds its score once when continued
+  if (kept && !kept.c) ctx.store.pts = totalPts(ctx.store) + (kept.score || 0);
   ctx.store.hl = Math.max(ctx.store.hl || 0, base.lv);
   ctx.run = { pts0: totalPts(ctx.store), kind: 'challenge', endless, deadline: endless ? Infinity : Date.now() + MM.SECONDS * 1000, ...base, used, cur: freshProblem(base.lv, used), last: null, lock: false };
   ctx.view = 'run';

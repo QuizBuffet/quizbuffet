@@ -2694,6 +2694,7 @@ export default {
   'mm.start': "Anza",
   'mm.cont': "Endelea",
   'mm.contSub': "Alama {score}, kiwango {lv}. Endelea ulipoachia.",
+  'mm.startAt': "Anza mzunguko mpya kwenye kiwango cha {lv}.",
   'mm.lvBtn': "Kiwango {n}",
   'mm.lvPick': "Au chagua kiwango cha kuanzia",
   'mm.lvOver': "Anza upya kwenye kiwango unachochagua",

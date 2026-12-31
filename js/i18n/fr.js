@@ -2743,6 +2743,7 @@ export default {
   'mm.start': "Commencer",
   'mm.cont': "Continuer",
   'mm.contSub': "Score {score}, niveau {lv}. Reprenez là où vous vous êtes arrêté.",
+  'mm.startAt': "Commencez une nouvelle partie au niveau {lv}.",
   'mm.lvBtn': "Niveau {n}",
   'mm.lvPick': "Ou choisissez le niveau de départ",
   'mm.lvOver': "Recommencez au niveau de votre choix",

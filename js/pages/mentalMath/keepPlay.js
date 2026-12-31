@@ -5,6 +5,6 @@ import { saveMm } from './saveMm.js';
 export function keepPlay(ctx) {
   const r = ctx.run;
   if (!r || !r.endless) return;
-  ctx.store.play = { score: r.score, combo: r.combo, bestCombo: r.bestCombo, lv: r.lv, up: r.up, right: r.right, wrong: r.wrong };
+  ctx.store.play = { score: r.score, combo: r.combo, bestCombo: r.bestCombo, lv: r.lv, up: r.up, right: r.right, wrong: r.wrong, c: 1 }; // c: its points are already in the lifetime total
   saveMm(ctx.store);
 }

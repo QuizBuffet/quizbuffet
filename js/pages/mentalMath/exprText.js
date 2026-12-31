@@ -4,22 +4,10 @@
 // "(−4) × 8 + 30 = −32 + 30 = −2". Built from the problem's own expression, so it covers every book
 // problem and every generated one. Math signs × ÷ −; U+2212 is the minus sign, not a dash.
 import { evalExpr } from './evalExpr.js';
+import { exprTree } from './exprTree.js';
 
 const PREC = { '+': 1, '-': 1, '*': 2, '/': 2 };
 const SIGN = { '+': '+', '-': '\u2212', '*': '\u00d7', '/': '\u00f7' };
-
-function parse(src) {
-  const s = String(src).replace(/\s+/g, '');
-  let i = 0;
-  const atom = () => {
-    if (s[i] === '-') { i += 1; const a = atom(); return a.n !== undefined ? { n: -a.n } : { op: '-', l: { n: 0 }, r: a, neg: true }; }
-    if (s[i] === '(') { i += 1; const v = sum(); i += 1; return v; }
-    const m = /^\d+/.exec(s.slice(i)); i += m[0].length; return { n: Number(m[0]) };
-  };
-  const prod = () => { let v = atom(); while (s[i] === '*' || s[i] === '/') { const op = s[i++]; v = { op, l: v, r: atom() }; } return v; };
-  function sum() { let v = prod(); while (s[i] === '+' || s[i] === '-') { const op = s[i++]; v = { op, l: v, r: prod() }; } return v; }
-  return sum();
-}
 
 const num = (n, first) => (n < 0 ? (first ? `\u2212${Math.abs(n).toLocaleString('en-US')}` : `(\u2212${Math.abs(n).toLocaleString('en-US')})`) : n.toLocaleString('en-US'));
 
@@ -47,9 +35,9 @@ function step(t) {
 }
 
 export function exprText(x) {
-  let t = parse(x);
+  let t = exprTree(x);
   const stages = [show(t)];
   for (let k = 0; k < 20 && t.n === undefined; k += 1) { t = step(t); stages.push(show(t)); }
-  if (t.n === undefined || t.n !== evalExpr(x)) return `${show(parse(x))} = ${num(evalExpr(x), true)}`;
+  if (t.n === undefined || t.n !== evalExpr(x)) return `${show(exprTree(x))} = ${num(evalExpr(x), true)}`;
   return stages.join(' = ');
 }

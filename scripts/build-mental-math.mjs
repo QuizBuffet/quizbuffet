@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { t } from '../js/i18n/t.js';
+import { fmtNum } from '../js/i18n/fmtNum.js';
 import { MM } from '../js/data/mentalMath.js';
 import { homeHtml } from '../js/pages/mentalMath/homeHtml.js';
 import { evalExpr } from '../js/pages/mentalMath/evalExpr.js';
@@ -54,6 +55,7 @@ export function buildMentalMathPage({ ROOT, SITE, ORG, htmlEscape: esc, buildSta
       <p class="mm-kicker">${esc(t('mm.kicker'))} <span class="os-beta">${esc(t('career.beta'))}</span></p>
       <h1 class="mm-title">${esc(t('mm.h1'))}</h1>
       <p class="mm-tagline">${esc(t('mm.tagline'))}</p>
+      <p class="mm-count">${esc(t('mm.count', { n: fmtNum(MM.PROBLEMS) }))}</p>
     </header>`;
   const body = `
     <div class="mm-page">

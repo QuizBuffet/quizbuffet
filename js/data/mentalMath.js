@@ -2,6 +2,9 @@
 // The problems are Ray's New Intellectual Arithmetic (1877, public domain in the US), in
 // data/mental-math/ray.json; every answer is computed from the problem's expression, never typed.
 export const MM = {
+  // different problems genProblem.js can make: levels 1 to 8 alone gave 204,039 distinct ones in a
+  // count on 2026-12-30, and levels have no top. Shown on the page (mm.count); recount before raising it.
+  PROBLEMS: 200000,
   PATH: '/mental-math/',
   SOURCE: 'https://archive.org/details/raysnewintellect00rayjrich',
   SECONDS: 60,          // the challenge clock

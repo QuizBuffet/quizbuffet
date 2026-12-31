@@ -1,6 +1,6 @@
 # Fonts
 
-These WOFF2 files are the unchanged latin files Google Fonts serves (downloaded 2026-12-28), self-hosted so pages need no connection to Google. Each family is under the SIL Open Font License 1.1 (full text below).
+These WOFF2 files are the unchanged latin files Google Fonts serves (downloaded 2026-12-28; Libre Baskerville italic 2026-12-30), self-hosted so pages need no connection to Google. Each family is under the SIL Open Font License 1.1 (full text below).
 
 - Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
 - Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"

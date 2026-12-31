@@ -3,7 +3,6 @@
 // its contents); a scenario with no chapter is QuizBuffet's own modern question.
 export const MN = {
   PATH: '/skills/manners/',
-  ROUND: 10,
   ANSWERS: ['r', 'f', 'd'],
   CHAPTERS: {
     II: 'Introductions',

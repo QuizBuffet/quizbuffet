@@ -1,13 +1,17 @@
-// The start view: one big Start first (owner: "where is start?"), a line on how it plays, and this
-// browser's best round. The build draws it too, with Start disabled until the script runs.
+// The start view: one huge gold Start (owner: "where is start?"), which reads Continue with the next
+// situation's number for a browser that has seen some, a line on how it plays, and Start over. The
+// build draws it too, with Start disabled until the script runs. A finished lap reads Start again.
 import { t } from '../../i18n/t.js';
-import { MN } from '../../data/manners.js';
 import { esc } from '../mentalMath/esc.js';
+import { lapStats } from './lapStats.js';
 
-export function homeHtml(store, ready) {
-  const best = store.plays ? `<p class="mn-best">${esc(t('mn.best', { score: store.best, total: MN.ROUND }))}</p>` : '';
+export function homeHtml(store, ready, total) {
+  const s = lapStats(store, total);
+  const going = s.seen > 0 && s.left > 0;
+  const sub = going ? t('mn.contSub', { n: s.seen + 1, total, right: s.right })
+    : s.seen > 0 ? t('mn.lapDone', { total, right: s.right }) : t('mn.startSub', { n: total });
   return `
-      <div class="mm-big mn-start"><button type="button" class="mm-bigbtn mm-go" data-act="start"${ready ? '' : ' disabled'}><span class="mm-bigt">${esc(t('mn.start'))}</span><span class="mm-bigs">${esc(t('mn.startSub', { n: MN.ROUND }))}</span></button></div>
+      <button type="button" class="mn-gold mn-go" data-act="start"${ready ? '' : ' disabled'}><span class="mn-got">${esc(t(going ? 'mn.cont' : s.seen > 0 ? 'mn.again' : 'mn.start'))}</span><span class="mn-gos">${esc(sub)}</span></button>
       <p class="mn-howline">${esc(t('mn.howLine'))}</p>
-      ${best}`;
+      ${going ? `<p class="mn-overrow"><button type="button" class="mn-link" data-act="over">${esc(t('mn.over'))}</button></p>` : ''}`;
 }

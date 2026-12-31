@@ -1,44 +1,49 @@
-// One situation: where we are, the situation, then Rude / Fine / It depends pinned at the bottom.
-// A tap counts as the answer; then the buttons stay with "Your answer" and "Our answer" marked, the
-// verdict, why, the 1922 quote (or our own question), today's note, Report and Next.
+// One situation (owner design 2026-12-30): the top bar, the dots, the situation on a white calling
+// card, then Rude / Fine / It depends. A tap counts as the answer; then the stamp lands on the card
+// with the verdict, why, the 1922 quote (or our own question), today's note and Report, and Next
+// takes the place kept for it under the buttons, so the buttons never move. Before an answer that
+// place has "I'm done, show my score" once this sitting has an answer.
 import { t } from '../../i18n/t.js';
 import { MN } from '../../data/manners.js';
 import { esc } from '../mentalMath/esc.js';
 import { reportQuestionHtml } from '../../components/reportQuestion/reportQuestionHtml.js';
+import { rightIn } from './rightIn.js';
 import { ansLabel } from './ansLabel.js';
+import { ansBtnHtml } from './ansBtnHtml.js';
+import { barHtml } from './barHtml.js';
+import { dotsHtml } from './dotsHtml.js';
 import { quoteHtml } from './quoteHtml.js';
-
-function btn(a, i, item, got) {
-  const done = got != null;
-  const tags = [];
-  if (done && a === got) tags.push(t('mn.yours'));
-  if (done && a === item.a) tags.push(t('mn.ours'));
-  const cls = !done ? '' : a === item.a ? ' mn-is-ours' : a === got ? ' mn-is-miss' : ' mn-is-off';
-  const mark = !done ? '' : a === item.a ? '<span class="mn-ic" aria-hidden="true">&#10003;</span>' : a === got ? '<span class="mn-ic" aria-hidden="true">&#10005;</span>' : '';
-  return `<button type="button" class="mn-a${cls}" data-ans="${a}"${done ? ' disabled' : ''}><span class="mn-key" aria-hidden="true">${i + 1}</span><span class="mn-al">${mark}${esc(ansLabel(a))}</span>${tags.length ? `<span class="mn-tag">${esc(tags.join(' · '))}</span>` : ''}</button>`;
-}
+import { stampHtml } from './stampHtml.js';
 
 export function runHtml(run, item) {
   const got = run.got[run.i];
   const done = got != null;
-  const right = run.got.filter((g, k) => g != null && g === run.items[k].a).length;
+  const right = rightIn(run.items, run.got);
   const last = run.i + 1 >= run.items.length;
   const after = done ? `
-        <div class="mn-after" role="status">
-          <p class="mn-verdict ${got === item.a ? 'mm-ok' : 'mm-no'}">${esc(t(got === item.a ? 'mn.right' : 'mn.wrong'))} <span>${esc(t('mn.yourAnswer', { answer: ansLabel(got) }))}</span> <span>${esc(t('mn.ourAnswer', { answer: ansLabel(item.a) }))}</span></p>
-          <p class="mn-why">${esc(item.why)}</p>
-          ${quoteHtml(item)}
-          ${reportQuestionHtml({ _storageKey: 'skills--manners', id: item.id })}
-        </div>` : '';
+            <div class="mn-after" role="status">
+              <p class="mn-verdict ${got === item.a ? 'mn-ok' : 'mn-no'}">${esc(t(got === item.a ? 'mn.right' : 'mn.wrong'))}</p>
+              <p class="mn-said">${esc(t('mn.yourAnswer', { answer: ansLabel(got) }))} · ${esc(t('mn.ourAnswer', { answer: ansLabel(item.a) }))}</p>
+              <p class="mn-why" lang="en">${esc(item.why)}</p>
+              ${quoteHtml(item)}
+            </div>
+            ${reportQuestionHtml({ _storageKey: 'skills--manners', id: item.id })}` : `
+            <p class="mn-ask">${esc(t('mn.ask'))}</p>`;
   return `
-      <div class="mm-run mn-run" tabindex="-1">
-        <div class="mm-hud"><span>${esc(t('mn.of', { n: run.i + 1, total: run.items.length }))}</span><span>${esc(t('mn.score', { n: right }))}</span></div>
-        <p class="mn-s" lang="en">${esc(item.s)}</p>
-        ${done ? '' : `<p class="mn-ask">${esc(t('mn.ask'))}</p>`}
-        ${after}
+      <div class="mn-run" tabindex="-1">
+        ${barHtml(right)}
+        <div class="mn-where">${dotsHtml(run)}<span>${esc(t('mn.of', { n: run.i + 1, total: run.items.length }))}</span></div>
+        <div class="mn-card">
+          ${done ? stampHtml(item.a) : ''}
+          <div class="mn-scroll" tabindex="0" role="group" aria-label="${esc(t('mn.situation'))}">
+            <p class="mn-lab">${esc(t('mn.situation'))}</p>
+            <p class="mn-s" lang="en">${esc(item.s)}</p>${after}
+          </div>
+        </div>
         <div class="mn-foot">
-          <div class="mn-ans" role="group" aria-label="${esc(t('mn.ask'))}">${MN.ANSWERS.map((a, i) => btn(a, i, item, got)).join('')}</div>
-          ${done ? `<button type="button" class="mm-btn mm-btn-gold mn-next" id="mn-next" data-act="next">${esc(t(last ? 'mn.seeScore' : 'mn.next'))}</button>` : `<p class="mn-keys">${esc(t('mn.keys'))}</p>`}
+          <div class="mn-ans" role="group" aria-label="${esc(t('mn.ask'))}">${MN.ANSWERS.map((a, i) => ansBtnHtml(a, i, item.a, got)).join('')}</div>
+          <div class="mn-slot">${done ? `<button type="button" class="mn-gold mn-next" id="mn-next" data-act="next">${esc(t(last ? 'mn.seeScore' : 'mn.next'))}</button>` : run.i > run.from ? `<button type="button" class="mn-link" data-act="done">${esc(t('mn.imDone'))}</button>` : ''}</div>
+          <p class="mn-keys">${esc(t('mn.keys'))}</p>
         </div>
       </div>`;
 }

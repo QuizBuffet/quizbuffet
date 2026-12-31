@@ -1,22 +1,19 @@
-// The end of a round: the score, the best kept on this device, the end event, the score card.
-import { trackEvent } from '../../analytics/trackEvent.js';
-import { fmtDate } from '../../i18n/fmtDate.js';
-import { flashDay } from '../quiz/flash/flashDay.js';
+// "I'm done, show my score", or the last situation answered: the score of this sitting, and how far
+// the lap is. The lap itself was saved with every answer.
+import { rightIn } from './rightIn.js';
 import { saveMn } from './saveMn.js';
+import { sendEnd } from './sendEnd.js';
 import { renderMn } from './renderMn.js';
 
 export function endMn(ctx) {
-  const { items, got } = ctx.run;
-  const store = ctx.store;
-  const score = items.filter((it, k) => got[k] === it.a).length;
-  const total = items.length;
-  const newBest = !store.plays || score > store.best;
-  store.best = Math.max(store.best || 0, score);
-  store.plays = (store.plays || 0) + 1;
-  store.last = { d: flashDay(), score };
-  saveMn(store);
-  trackEvent('manners_end', { right: score, total });
-  ctx.result = { items, got, score, total, best: store.best, newBest, dateText: fmtDate(new Date(), 'long') };
+  const run = ctx.run;
+  const items = run.items.slice(run.from, run.got.length);
+  const got = run.got.slice(run.from);
+  if (!items.length) return;
+  ctx.store.plays += 1;
+  saveMn(ctx.store);
+  sendEnd(run);
+  ctx.result = { items, got, score: rightIn(items, got), total: items.length, from: run.from, seen: run.got.length, all: run.items.length };
   ctx.run = null;
   ctx.view = 'done';
   renderMn(ctx);

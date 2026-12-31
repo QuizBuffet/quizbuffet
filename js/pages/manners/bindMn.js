@@ -6,6 +6,8 @@ import { trackEvent } from '../../analytics/trackEvent.js';
 import { startMn } from './startMn.js';
 import { answerMn } from './answerMn.js';
 import { nextMn } from './nextMn.js';
+import { endMn } from './endMn.js';
+import { overMn } from './overMn.js';
 import { leaveMn } from './leaveMn.js';
 
 const LETTER = { r: 'r', f: 'f', d: 'd' };
@@ -28,6 +30,9 @@ export function bindMn(ctx) {
     if (act === 'copy' || act === 'more' || act === 'wa') share(b, act);
     else if (act === 'start') startMn(ctx);
     else if (act === 'next') nextMn(ctx);
+    else if (act === 'over') overMn(ctx, b);
+    // the button stands where Next was: the second tap of a double tap must not end the sitting
+    else if (act === 'done') { if (Date.now() - ctx.nextAt > 700) endMn(ctx); }
     else if (act === 'home') leaveMn(ctx);
   });
   root.ownerDocument.addEventListener('keydown', e => {

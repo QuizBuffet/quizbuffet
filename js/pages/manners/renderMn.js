@@ -1,5 +1,5 @@
 // Draws the current view into #mn-app. A round and its score card play full screen (owner
-// 2026-12-30) with a round X to leave; focus goes to Next after an answer, else to the top.
+// 2026-12-30), its bar has the X to leave; focus goes to Next after an answer, else to the top.
 import { t } from '../../i18n/t.js';
 import { esc } from '../mentalMath/esc.js';
 import { homeHtml } from './homeHtml.js';
@@ -11,11 +11,12 @@ export function renderMn(ctx, focus = 'top') {
   const v = ctx.view;
   const html = v === 'run' ? runHtml(ctx.run, ctx.run.items[ctx.run.i])
     : v === 'done' ? doneHtml(ctx.result)
-      : v === 'err' ? `<div class="mm-err"><p>${esc(t('mn.loadErr'))}</p><button type="button" class="mm-btn mm-btn-gold" data-act="start">${esc(t('mn.retry'))}</button></div>`
-        : homeHtml(ctx.store, true);
+      : v === 'err' ? `<div class="mn-err"><p>${esc(t('mn.loadErr'))}</p><button type="button" class="mn-gold" data-act="start">${esc(t('mn.retry'))}</button></div>`
+        : homeHtml(ctx.store, true, ctx.total);
   const full = v === 'run' || v === 'done';
-  ctx.root.innerHTML = full ? `<button type="button" class="mm-x" data-act="home" aria-label="${esc(t('mn.quit'))}"><span aria-hidden="true">&#10005;</span></button>${html}` : html;
+  ctx.root.innerHTML = html;
   ctx.root.dataset.view = v;
+  ctx.root.classList.add('mn-on');
   keepRound(ctx);
   ctx.root.classList.toggle('mn-full', full);
   document.documentElement.classList.toggle('mm-lock', full);

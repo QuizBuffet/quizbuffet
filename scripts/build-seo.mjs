@@ -2679,7 +2679,7 @@ const perCertCountsLive = perCertCounts;
   console.log(`  ✓ skills/maps/ (map game: ${mp.states} states, ${mp.countries} countries)`);
   const dt = buildDetectivePage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/detective/ (${dt.count} detective cases, each checked to have one answer)`);
-  const mn = buildMannersPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml });
+  const mn = await buildMannersPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, writeOgImage, lastCommitDate, firstPublishDate, bylineHtml });
   console.log(`  ✓ skills/manners/ (${mn.count} situations, ${mn.quoted} with a 1922 quote)`);
   const fw = buildFamousWordsPage({ ROOT, SITE, ORG, htmlEscape, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications });
   console.log(`  ✓ skills/famous-words/ (${fw.lines} lines from ${fw.docs} documents, each checked against its official transcript)`);

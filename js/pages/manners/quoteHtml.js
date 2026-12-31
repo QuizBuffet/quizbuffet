@@ -8,6 +8,6 @@ export function quoteHtml(item) {
   const book = item.ch
     ? `<figure class="mn-quote"><figcaption>${esc(t('mn.bookSaid', { ch: item.ch, title: MN.CHAPTERS[item.ch] }))}</figcaption><blockquote lang="en">${esc(item.q)}</blockquote></figure>`
     : `<p class="mn-own">${esc(t('mn.own'))}</p>`;
-  const today = item.today ? `<p class="mn-today"><b>${esc(t('mn.today'))}</b> ${esc(item.today)}</p>` : '';
+  const today = item.today ? `<p class="mn-today"><b>${esc(t('mn.today'))}</b> <span lang="en">${esc(item.today)}</span></p>` : '';
   return book + today;
 }

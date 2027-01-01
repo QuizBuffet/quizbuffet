@@ -13,7 +13,7 @@ export const certFull = {
     "questions": "107 (97 scored, 10 unscored pretest)",
     "minutes": 240,
     "passing": "Scaled score of 300",
-    "cost": "CCS: $299 for AHIMA members, $399 for nonmembers ($309 and $409 from January 1, 2027). AAPC CPC: $425 for one attempt, $499 for two",
+    "cost": "CCS: $309 for AHIMA members, $409 for nonmembers. AAPC CPC: $425 for one attempt, $499 for two",
     "delivery": "Open book: you must bring approved 2026 ICD-10-CM, ICD-10-PCS, and AMA CPT Professional Edition code books (ISBNs checked at the test center)",
     "retake": "30-day wait; each retake needs a new application and the full fee",
     "source": "https://www.ahima.org/certification-careers/certification-exams/ccs/"

@@ -8143,13 +8143,23 @@ html:has(#seo-static.os-hub) #footer { border-top: 4px solid #d9b14a; }
 /* raised panels: #151f4a, a 2px gold border and a thin gold line 6px outside it */
 #seo-static *:is(.os-warm, .os-pass) { margin-left: 8px; margin-right: 8px; border: 2px solid var(--os-gold); border-radius: 4px; outline: 1px solid var(--os-gold); outline-offset: 6px; background: var(--os-panel); }
 /* one-minute warm-up */
-#seo-static .os-warm { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr); gap: 28px 40px; align-items: center; padding: 36px; }
+#seo-static .os-warm { padding: 30px 36px 36px; }
+/* the two slides share one grid cell, so changing slide never changes the height of the box */
+#seo-static .os-slides { display: grid; }
+#seo-static .os-slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr); gap: 28px 40px; align-items: center; }
+#seo-static .os-slide-off { visibility: hidden; }
+#seo-static .os-warm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 26px; }
+#seo-static .os-warm-top .os-kicker { margin: 0; }
+#seo-static .os-warm-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+#seo-static .os-warm-tabs button { min-height: 44px; padding: 0 20px; border: 2px solid #7f8bc9; border-radius: 999px; background: transparent; font: inherit; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer; }
+#seo-static .os-warm-tabs button:hover:not(:disabled) { border-color: var(--os-gold-l); }
+#seo-static .os-warm-tabs button[aria-selected="true"] { border-color: var(--os-gold-l); background: var(--os-gold-l); color: var(--os-ink); }
 #seo-static .os-warm h2 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 38px); line-height: 1.15; }
 #seo-static .os-warm-lead { margin: 0 0 20px; font-size: 18px; color: var(--os-text2); }
 #seo-static .os-warm-score { display: flex; align-items: baseline; gap: 12px; margin: 0; }
 #seo-static .os-warm-score b { font-size: 52px; line-height: 1; color: var(--os-gold-l); }
 #seo-static .os-warm-score span { font-size: 16px; font-weight: 700; color: #fff; }
-#seo-static .os-warm-panel { min-height: 248px; padding: 26px; border-radius: 6px; background: #0f1738; }
+#seo-static .os-warm-panel { display: flex; flex-direction: column; min-height: 268px; padding: 26px; border-radius: 6px; background: #0f1738; }
 #seo-static .os-warm-stem { margin: 0 0 20px; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.25; text-align: center; color: #fff; }
 #seo-static .os-warm-cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 #seo-static .os-warm-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 66px; padding: 8px 6px; border: 3px solid #fff; border-radius: 12px; background: #fff; color: var(--os-ink); cursor: pointer; }
@@ -8161,11 +8171,16 @@ html:has(#seo-static.os-hub) #footer { border-top: 4px solid #d9b14a; }
 #seo-static .os-warm-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; }
 #seo-static .os-ok .os-warm-tag { color: #1d5a2c; }
 #seo-static .os-no .os-warm-tag { color: #8a2a16; }
-#seo-static .os-warm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: 20px; }
+#seo-static .os-warm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-top: auto; padding-top: 20px; }
 #seo-static .os-warm-msg { flex: 1 1 220px; margin: 0; font-size: 17px; font-weight: 600; color: var(--os-text2); }
 #seo-static .os-warm-msg b { color: #fff; }
 #seo-static .os-warm-next { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid var(--os-gold-l); border-radius: 999px; background: transparent; font: inherit; font-size: 17px; font-weight: 700; color: #fff; cursor: pointer; }
 #seo-static .os-warm-next:hover:not(:disabled) { background: #1f2b5c; }
+#seo-static .os-rude-stem { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.4; }
+#seo-static .os-rude-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#seo-static .os-rude-cs b { font-size: clamp(16px, 1.5vw, 20px); }
+/* room for the longest situation with its why, so Next stays put (measured 2027-01-01) */
+@media (min-width: 1100px) { #seo-static .os-warm-panel { min-height: 344px; } }
 /* All skills: the filter, then one room per subject */
 #seo-static .os-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 56px; }
 html:not(.js) #seo-static .os-filter { display: none; }
@@ -8210,7 +8225,9 @@ html:not(.js) #seo-static .os-filter { display: none; }
 #seo-static .os-back a:hover { background: #1f2b5c; color: #fff; }
 @media (max-width: 1099px) {
   #seo-static .os-faq-list { grid-template-columns: 1fr; }
-  #seo-static *:is(.os-warm, .os-pass) { grid-template-columns: 1fr; }
+  #seo-static *:is(.os-slide, .os-pass) { grid-template-columns: 1fr; }
+  #seo-static .os-slide { align-content: start; }
+  #seo-static .os-warm-panel { min-height: 324px; }
 }
 @media (max-width: 899px) {
   #seo-static.os-hub { --os-gap: 18px; --os-c: 2; --os-w: calc((min(100vw, 900px) - 40px - var(--os-gap)) / 2); padding-left: 20px; padding-right: 20px; }
@@ -8236,8 +8253,21 @@ html:not(.js) #seo-static .os-filter { display: none; }
 }
 @media (max-width: 699px) {
   #seo-static *:is(.os-warm, .os-pass) { padding: 26px 18px; }
-  #seo-static .os-warm-panel { padding: 18px 14px; min-height: 300px; }
+  #seo-static .os-warm-panel { padding: 18px 14px; min-height: 392px; }
   #seo-static .os-warm-cs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #seo-static .os-rude-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #seo-static .os-rude-cs .os-warm-c { position: relative; padding: 6px 0; }
+  /* phones: only the check or cross fits under the answer; the line below says it in words */
+  #seo-static .os-rude-cs .os-warm-tag span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #seo-static .os-warm-tabs { width: 100%; }
+  #seo-static .os-warm-tabs button { flex: 1 1 auto; padding: 0 12px; }
+}
+@media (max-width: 479px) { #seo-static .os-warm-panel { min-height: 456px; } }
+@media (max-width: 374px) {
+  #seo-static .os-warm-panel { min-height: 512px; padding: 18px 9px; }
+  #seo-static .os-rude-cs { gap: 5px; }
+  #seo-static .os-rude-cs b { font-size: 14px; letter-spacing: -0.02em; }
+  #seo-static .os-rude-cs .os-warm-c { border-width: 2px; }
 }
 /* The side switch transitions are styled inline by js/components/sideSwitch/*; only the arrival
    hide lives in the page head. */

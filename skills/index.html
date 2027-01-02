@@ -84,8 +84,8 @@
   </script>
 
   <style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400 700;font-display:optional;src:url(/fonts/nunito-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:optional;src:url(/fonts/playfair-600-latin.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:optional;src:url(/fonts/playfair-400i-latin.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:optional;src:url(/fonts/imfell-latin.woff2) format('woff2')}</style>
-  <link rel="preload" as="style" href="/css/style.min.css?v=509fe92b" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="/css/style.min.css?v=509fe92b"></noscript>
+  <link rel="preload" as="style" href="/css/style.min.css?v=9c624a85" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/css/style.min.css?v=9c624a85"></noscript>
   <style>#app{min-height:100vh}#nav{min-height:88px}@media (max-width:720px){#nav{min-height:96px}}html.side-bh-in{background:#04050a!important}html.side-bh-in body{opacity:0!important}</style>
 
   <script type="application/ld+json" id="json-ld">
@@ -315,17 +315,35 @@
         </ul>
       </section>
       <p class="os-also"><span class="os-also-k">Also new</span> <a href="/iq-test/">Could you pass the 1917 Army test?</a> <span class="os-also-s">Five timed parts, for fun, no IQ score.</span></p>
-      <section class="os-warm" id="os-warm" aria-labelledby="os-warm-h">
-        <div class="os-warm-intro">
-          <p class="os-kicker">One-minute warm-up</p>
-          <h2 id="os-warm-h">Try one right here</h2>
-          <p class="os-warm-lead">A taste of Mental math. No timer, no score kept. Just tap an answer.</p>
-          <p class="os-warm-score"><b>0</b><span>right so far · question 1 of 5</span></p>
+      <section class="os-warm" id="os-warm" aria-labelledby="os-warm-k">
+        <div class="os-warm-top">
+          <p class="os-kicker" id="os-warm-k">One-minute warm-up</p>
+          <div class="os-warm-tabs" role="tablist" aria-labelledby="os-warm-k"><button type="button" role="tab" id="os-tab-math" aria-controls="os-warm-math" aria-selected="true" disabled>Mental math</button><button type="button" role="tab" id="os-tab-rude" aria-controls="os-warm-rude" aria-selected="false" disabled>Is this rude?</button></div>
         </div>
-        <div class="os-warm-panel"><p class="os-warm-stem">22% of $65 = ?</p>
+        <div class="os-slides">
+          <div class="os-slide" id="os-warm-math" role="tabpanel" aria-labelledby="os-tab-math">
+            <div class="os-warm-intro">
+              <h2>Try one right here</h2>
+              <p class="os-warm-lead">A taste of Mental math. No timer, no score kept. Just tap an answer.</p>
+              <p class="os-warm-score"><b>0</b><span>right so far · question 1 of 5</span></p>
+            </div>
+            <div class="os-warm-panel"><p class="os-warm-stem">22% of $65 = ?</p>
           <ul class="os-warm-cs" aria-label="Answers"><li><button type="button" class="os-warm-c" data-cents="1560" disabled><b>$15.60</b></button></li><li><button type="button" class="os-warm-c" data-cents="1235" disabled><b>$12.35</b></button></li><li><button type="button" class="os-warm-c" data-cents="1430" disabled><b>$14.30</b></button></li><li><button type="button" class="os-warm-c" data-cents="1690" disabled><b>$16.90</b></button></li></ul>
           <div class="os-warm-foot"><p class="os-warm-msg">Pick an answer.</p><button type="button" class="os-warm-next" data-warm="next" disabled>Next question <span aria-hidden="true">&#8594;</span></button></div></div>
-        <p class="os-sr os-warm-live" role="status"></p>
+            <p class="os-sr os-warm-live" role="status"></p>
+          </div>
+          <div class="os-slide os-slide-off" id="os-warm-rude" role="tabpanel" aria-labelledby="os-tab-rude" data-first="[[&quot;You leave a friend&#39;s guest room with towels on the floor and cups by the bed.&quot;,&quot;r&quot;,&quot;Take the cups down, pick up the towels, and ask what to do with the sheets.&quot;],[&quot;You wear a marathon T-shirt from a thrift store, though you have never run one.&quot;,&quot;d&quot;,&quot;It is only a shirt, until someone says congratulations. Then tell them where you got it.&quot;],[&quot;Friends come over and you all play video games for three hours and hardly talk.&quot;,&quot;f&quot;,&quot;Side by side counts as time together. Not every good night needs a deep talk.&quot;],[&quot;The newlyweds start their first dance, and you pull your date onto the floor to join them.&quot;,&quot;r&quot;,&quot;That one song is theirs. Give it three minutes, and the floor is yours all night.&quot;],[&quot;When you book the hotel, you mention that it is your honeymoon.&quot;,&quot;f&quot;,&quot;It is true, and people love a happy couple. Enjoy any extras, but do not demand them.&quot;]]">
+            <div class="os-warm-intro">
+              <h2>Would you call it rude?</h2>
+              <p class="os-warm-lead">A taste of Is this rude? Read it, then tap what you think. No timer, no score kept.</p>
+              <p class="os-warm-score"><b>0</b><span>right so far · question 1 of 5</span></p>
+            </div>
+            <div class="os-warm-panel"><p class="os-warm-stem os-rude-stem" lang="en">You leave a friend&#39;s guest room with towels on the floor and cups by the bed.</p>
+          <ul class="os-warm-cs os-rude-cs" aria-label="Answers"><li><button type="button" class="os-warm-c" data-ans="r" disabled><b>Rude</b></button></li><li><button type="button" class="os-warm-c" data-ans="f" disabled><b>Fine</b></button></li><li><button type="button" class="os-warm-c" data-ans="d" disabled><b>It depends</b></button></li></ul>
+          <div class="os-warm-foot"><p class="os-warm-msg">Pick an answer.</p><button type="button" class="os-warm-next" data-warm="next" disabled>Next question <span aria-hidden="true">&#8594;</span></button></div></div>
+            <p class="os-sr os-warm-live" role="status"></p>
+          </div>
+        </div>
       </section>
       <section class="os-all" id="all-skills" aria-labelledby="os-all-h">
         <div class="os-sh"><p class="os-kicker">The collection</p><h2 id="os-all-h">All 20 skills</h2><div class="os-rule" aria-hidden="true"><span></span><i></i><span></span></div><p class="os-count">20 skills · 16 live</p></div>

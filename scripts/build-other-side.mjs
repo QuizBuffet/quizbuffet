@@ -17,6 +17,8 @@ import { OTHER_SIDE } from '../js/data/otherSide.js';
 import { warmSet } from '../js/pages/otherSide/warmSet.js';
 import { warmPanelHtml } from '../js/pages/otherSide/warmPanelHtml.js';
 import { warmScoreHtml } from '../js/pages/otherSide/warmScoreHtml.js';
+import { rudePanelHtml } from '../js/pages/otherSide/rudePanelHtml.js';
+import { rudeWarmPool } from './lib/rudeWarmPool.mjs';
 
 // The hub's own type (owner design 2026-12-28): Libre Baskerville headings, Inter text.
 // Self-hosted in /fonts/ since 2026-12-28 (owner "make it light" notes), latin only, OFL (fonts/LICENSE.md).
@@ -103,6 +105,14 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
       </div>
     </header>`;
   const warm = { qs: warmSet(1), i: 0, right: 0, pick: null };
+  // the second warm-up slide: 12 sets of five situations, the first in the page, the rest fetched on "Try 5 more"
+  const pool = rudeWarmPool(ROOT);
+  fs.writeFileSync(path.join(ROOT, 'data/manners/warm.json'), JSON.stringify(pool));
+  const rude = { qs: pool.slice(0, 5), i: 0, right: 0, pick: null };
+  const slides = [
+    { id: 'math', tab: t('os.game.mental-math'), h: t('os.warmTitle'), lead: t('os.warmLead'), state: warm, panel: warmPanelHtml(warm, true), data: '' },
+    { id: 'rude', tab: t('os.game.manners'), h: t('os.rudeTitle'), lead: t('os.rudeLead'), state: rude, panel: rudePanelHtml(rude, true), data: ` data-first="${esc(JSON.stringify(rude.qs))}"` },
+  ];
   const stamps = ordered.map((g, i) => {
     const name = t(`os.game.${g.id}`);
     const off = t('os.passEmpty', { game: name });
@@ -140,15 +150,22 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
         </ul>
       </section>
       <p class="os-also"><span class="os-also-k">${esc(t('os.alsoKicker'))}</span> <a href="/iq-test/">${esc(t('os.alsoArmy'))}</a> <span class="os-also-s">${esc(t('os.alsoArmySub'))}</span></p>
-      <section class="os-warm" id="os-warm" aria-labelledby="os-warm-h">
-        <div class="os-warm-intro">
-          <p class="os-kicker">${esc(t('os.warmKicker'))}</p>
-          <h2 id="os-warm-h">${esc(t('os.warmTitle'))}</h2>
-          <p class="os-warm-lead">${esc(t('os.warmLead'))}</p>
-          <p class="os-warm-score">${warmScoreHtml(warm)}</p>
+      <section class="os-warm" id="os-warm" aria-labelledby="os-warm-k">
+        <div class="os-warm-top">
+          <p class="os-kicker" id="os-warm-k">${esc(t('os.warmKicker'))}</p>
+          <div class="os-warm-tabs" role="tablist" aria-labelledby="os-warm-k">${slides.map((w, i) => `<button type="button" role="tab" id="os-tab-${w.id}" aria-controls="os-warm-${w.id}" aria-selected="${i === 0}" disabled>${esc(w.tab)}</button>`).join('')}</div>
         </div>
-        <div class="os-warm-panel">${warmPanelHtml(warm, true)}</div>
-        <p class="os-sr os-warm-live" role="status"></p>
+        <div class="os-slides">${slides.map((w, i) => `
+          <div class="os-slide${i ? ' os-slide-off' : ''}" id="os-warm-${w.id}" role="tabpanel" aria-labelledby="os-tab-${w.id}"${w.data}>
+            <div class="os-warm-intro">
+              <h2>${esc(w.h)}</h2>
+              <p class="os-warm-lead">${esc(w.lead)}</p>
+              <p class="os-warm-score">${warmScoreHtml(w.state)}</p>
+            </div>
+            <div class="os-warm-panel">${w.panel}</div>
+            <p class="os-sr os-warm-live" role="status"></p>
+          </div>`).join('')}
+        </div>
       </section>
       <section class="os-all" id="all-skills" aria-labelledby="os-all-h">
         ${headHtml(t('os.allKicker'), 'os-all-h', t('os.allTitle', { count: total, n: fmtNum(total) }), esc, t('os.countLive', { count: total, n: fmtNum(total), live: fmtNum(live.length) }))}

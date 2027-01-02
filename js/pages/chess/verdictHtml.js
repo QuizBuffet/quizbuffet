@@ -9,13 +9,13 @@ import { reportQuestionHtml } from '../../components/reportQuestion/reportQuesti
 export function verdictHtml(g) {
   const ok = g.over.solved, last = g.li === CHESS.LESSONS.length - 1;
   const why = t(`ch.${ok ? 'win' : 'fail'}.${g.over.why}`, { count: g.pm, n: fmtNum(g.pm), hold: CHESS.HOLD });
-  const next = ok && !last ? `<button type="button" class="mm-btn mm-btn-gold" data-act="next" id="ch-next">${esc(t('ch.next'))}</button>` : '';
-  const again = `<button type="button" class="mm-btn${ok && !last ? '' : ' mm-btn-gold'}" data-act="retry"${next ? '' : ' id="ch-next"'}>${esc(t('ch.retry'))}</button>`;
+  const next = ok && !last ? `<button type="button" class="ch-key" data-act="next" id="ch-next">${esc(t('ch.next'))}</button>` : '';
+  const again = `<button type="button" class="${ok && !last ? 'ch-pill' : 'ch-key'}" data-act="retry"${next ? '' : ' id="ch-next"'}>${esc(t('ch.retry'))}</button>`;
   return `<div class="ch-end ${ok ? 'ch-ok' : 'ch-no'}">
           <p class="ch-verdict"><span aria-hidden="true">${ok ? '&#10003;' : '&#10007;'}</span> ${esc(t(ok ? 'ch.solved' : 'ch.notYet'))}</p>
           <p class="ch-why">${esc(why)}</p>
           ${ok && g.allDone ? `<p class="ch-why">${esc(t('ch.allDone'))}</p>` : ''}
-          <div class="mm-row">${next}${again}<button type="button" class="mm-link" data-act="home">${esc(t('ch.home'))}</button></div>
+          <div class="ch-acts">${next}${again}<button type="button" class="ch-link" data-act="home">${esc(t('ch.home'))}</button></div>
           ${reportQuestionHtml({ _storageKey: `chess--lesson-${g.lesson.id}`, id: `l${g.lesson.id}` })}
         </div>`;
 }

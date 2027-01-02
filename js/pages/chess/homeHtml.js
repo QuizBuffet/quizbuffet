@@ -1,25 +1,34 @@
-// The lesson list (also drawn by the build with an empty store, buttons disabled, so the first
-// browser draw moves nothing): one big Start that opens the next lesson not solved yet, then every
-// lesson with its goal and, once solved, the fewest moves it took.
+// The lessons page (also drawn by the build with an empty store, buttons disabled, so the first
+// browser draw moves nothing): one big Start that names the next lesson not solved yet, a small
+// square per lesson for progress, the next lesson's board, then every lesson as a card.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { CHESS } from '../../data/chess.js';
 import { esc } from '../mentalMath/esc.js';
 import { nextLesson } from './nextLesson.js';
+import { parseFen } from './parseFen.js';
+import { boardHtml } from './boardHtml.js';
+import { cardHtml } from './cardHtml.js';
+import { squaresHtml } from './squaresHtml.js';
 
 export function homeHtml(store, ready) {
   const off = ready ? '' : ' disabled';
-  const ni = nextLesson(store), nl = CHESS.LESSONS[ni];
+  const ni = nextLesson(store), nl = CHESS.LESSONS[ni], total = CHESS.LESSONS.length;
   const done = CHESS.LESSONS.filter(l => store.solved[l.id]).length;
-  const items = CHESS.LESSONS.map((l, i) => {
-    const got = store.solved[l.id];
-    const tag = got ? `<span class="ch-done">${esc(t('ch.solvedIn', { count: got, n: fmtNum(got) }))}</span>` : '';
-    return `<li class="${got ? 'ch-got' : ''}"><span class="ch-ln">${esc(t('ch.lessonN', { n: i + 1 }))}</span><b>${esc(t(`ch.l${l.id}.title`))}</b><span class="ch-lg">${esc(t(`ch.goalShort.${l.kind}`))}</span>${tag}<button type="button" class="mm-btn" data-act="lesson" data-li="${i}"${off}>${esc(t(got ? 'ch.again' : 'ch.play'))}</button></li>`;
-  }).join('');
+  const groups = [[1, l => l.kind === 'mate'], [2, l => l.kind !== 'mate']].map(([g, is]) => `
+        <section class="ch-group ch-group${g}" aria-labelledby="ch-g${g}-h">
+          <p class="ch-kick">${esc(t(`ch.g${g}.kick`))}</p>
+          <h2 id="ch-g${g}-h">${esc(t(`ch.g${g}.title`))}</h2>
+          <p class="ch-sub">${esc(t(`ch.g${g}.sub`))}</p>
+          <ol class="ch-cards">${CHESS.LESSONS.map((l, i) => (is(l) ? cardHtml(l, i, store.solved[l.id], off) : '')).join('')}</ol>
+        </section>`).join('');
   return `
-      <div class="mm-big ch-start"><button type="button" class="mm-bigbtn mm-go" data-act="start"${off}><span class="mm-bigt">${esc(t('ch.start'))}</span><span class="mm-bigs">${esc(t('ch.startSub', { n: ni + 1, title: t(`ch.l${nl.id}.title`) }))}</span></button></div>
-      <p class="ch-progress">${esc(done === CHESS.LESSONS.length ? t('ch.allDone') : t('ch.progress', { n: done, total: CHESS.LESSONS.length }))}</p>
-      <h2 class="ch-lh">${esc(t('ch.lessonsTitle'))}</h2>
-      <ol class="ch-lessons">${items}</ol>
-      <p class="mm-note">${esc(t('ch.saved'))}</p>`;
+      <div class="ch-go">
+        <button type="button" class="ch-start" data-act="start"${off}><b>${esc(t('ch.start'))}</b><span>${esc(t('ch.startSub', { n: ni + 1, title: t(`ch.l${nl.id}.title`) }))}</span></button>
+        ${squaresHtml(store, done === total ? -1 : ni)}
+        <p class="ch-progress"><b>${esc(done === total ? t('ch.allDone') : t('ch.progress', { n: done, total }))}</b> · ${esc(t('ch.kept'))}</p>
+      </div>
+      <div class="ch-hero-board">${boardHtml(parseFen(nl.fen).b, { flip: nl.kind === 'hold' })}<p class="ch-cap">${esc(t(`ch.cap.${nl.kind}`, { l: ni + 1, n: fmtNum(nl.best || CHESS.HOLD) }))}</p></div>
+      <div class="ch-groups">${groups}
+      </div>`;
 }

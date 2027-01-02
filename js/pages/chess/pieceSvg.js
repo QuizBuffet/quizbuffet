@@ -1,5 +1,6 @@
-// Our own simple piece drawings (no font needed, so they look the same on every phone): one SVG
-// per piece letter, White pieces cream with a navy outline, Black pieces navy with a gold outline.
+// One piece: the owner's picture (icons/chess/<w|b><letter>.webp, a CSS background) over our own
+// simple drawing, which shows until all 12 pictures have loaded (html.ch-art, set by the script in
+// the page head, scripts/build-chess.mjs), so a board is never empty on a slow connection.
 const BASE = '<rect x="10" y="36" width="25" height="5" rx="2"/>';
 const SHAPES = {
   p: '<circle cx="22.5" cy="13" r="6"/><path d="M15 36 L18.5 21 H26.5 L30 36 Z"/>',
@@ -11,6 +12,6 @@ const SHAPES = {
 };
 
 export function pieceSvg(p) {
-  const white = p === p.toUpperCase();
-  return `<svg class="ch-pc ${white ? 'ch-pw' : 'ch-pb'}" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><g>${SHAPES[p.toLowerCase()]}${BASE}</g></svg>`;
+  const c = p === p.toUpperCase() ? 'w' : 'b', k = p.toLowerCase();
+  return `<span class="ch-pc ch-${c}${k}"><svg class="ch-p${c}" viewBox="0 0 45 45" aria-hidden="true" focusable="false"><g>${SHAPES[k]}${BASE}</g></svg></span>`;
 }

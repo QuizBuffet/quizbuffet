@@ -14,6 +14,7 @@ export function applyMove(g, m) {
   g.uci.push(moveUci(m));
   g.pos = next;
   g.last = { from: m.from, to: m.to };
+  g.slide = true;
   g.sel = -1; g.targets = []; g.promo = null;
   g.over = lessonVerdict(g.lesson, m, next, g.wm);
   return san;

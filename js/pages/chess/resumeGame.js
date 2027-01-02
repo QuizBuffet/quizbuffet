@@ -16,6 +16,7 @@ export function resumeGame(ctx, kept) {
     if (!m) break;
     applyMove(g, m);
   }
+  g.slide = false;
   ctx.g = g; ctx.view = 'play';
   g.said = g.over ? '' : g.pos.turn === g.player ? t('ch.yourMove') : t('ch.thinking');
   renderChess(ctx, 'top');

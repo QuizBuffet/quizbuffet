@@ -9789,85 +9789,209 @@ html.dr-lock, html.dr-lock body { overflow: hidden; }
   #seo-static .dr-res { max-height: 30vh; }
 }
 /* Chess lessons (/skills/chess/, scripts/build-chess.mjs and js/pages/chess/*; prefix ch-, see
-   "Chess lessons" in CLAUDE.md). The page carries mm-hub too and reuses the Mental math blocks
-   (buttons, full screen, X, samples, FAQ); these are its own pieces. The board's square and
-   piece colours are fixed like the rest of the hub. */
-#seo-static .ch-progress { margin: 0 0 6px; text-align: center; color: var(--os-text2); font-size: 15px; }
-#seo-static .ch-lh { margin: 18px 0 8px; font-size: 24px; }
-#seo-static .ch-lessons { display: grid; gap: 8px; margin: 0 0 10px; padding: 0; list-style: none; }
-#seo-static .ch-lessons li { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--os-panel); border: 1px solid #2c3a76; }
-#seo-static .ch-lessons li > :not(button) { grid-column: 1; }
-#seo-static .ch-lessons li > button { grid-column: 2; grid-row: 1 / span 4; }
-#seo-static .ch-lessons li.ch-got { border-color: var(--os-gold); }
-#seo-static .ch-ln { font-size: 14px; font-weight: 700; color: var(--os-gold-l); }
-#seo-static .ch-lessons b { font-size: 17px; }
-#seo-static .ch-lg { font-size: 15px; color: var(--os-text2); }
-#seo-static .ch-done { justify-self: start; margin-top: 4px; padding: 1px 10px; border-radius: 999px; background: #3fae5c; color: #0a1130; font-size: 14px; font-weight: 800; }
-/* the board */
-#seo-static .ch-board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; border: 3px solid var(--os-gold); border-radius: 6px; overflow: hidden; user-select: none; -webkit-user-select: none; background: #7d6243; }
-#seo-static .ch-sq { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+   "Chess lessons" in CLAUDE.md). Owner design 2027-01-01: a warm chess room, fixed colours in every
+   theme, brass for what matters, no green. The page carries os-hub for its fonts; a lesson plays
+   full screen (#ch-app.mm-full, html.mm-lock). */
+html:has(#seo-static.ch-hub) *:is(body, #main-content) { background: #17120e; }
+html:has(#seo-static.ch-hub) #main-content { background: radial-gradient(ellipse 1200px 700px at 50% 0, #33241a, rgba(23, 18, 14, 0) 70%), #17120e; }
+html:has(#seo-static.ch-hub) *:is(.nav, .nav-stats, .footer) { background: #0b0806; }
+html:has(#seo-static.ch-hub) .nav-stat-text { color: #d9cbb2; }
+html:has(#seo-static.ch-hub) .nav-stat-track { background: #6b5440; }
+html:has(#seo-static.ch-hub) .nav-menu a:not(.active, :hover), html:has(#seo-static.ch-hub) .nav-settings-btn { color: #f6eedd; }
+html:has(#seo-static.ch-hub) #nav { box-shadow: 0 3px 0 #e0b04a; }
+html:has(#seo-static.ch-hub) #footer { border-top: 3px solid #e0b04a; }
+#seo-static.ch-hub { --ch-card: #241a13; --ch-tile: #33251a; --ch-brass: #e0b04a; --ch-edge: #9c7422; --ch-soft: #d9cbb2; --ch-cream: #f6eedd; --ch-ink: #1b1410; --ch-rim: #6b5440; --ch-dark: #0b0806; --ch-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+  max-width: 1216px; padding: 0 18px 56px; background: transparent; color: #fff; }
+#seo-static *:where(.ch-page, .ch-hero) p { margin: 0; }
+/* :root, to beat the site's display: block for static pages */
+:root #seo-static.ch-hub.container-ch { display: grid; grid-template-columns: minmax(0, 1fr) 470px; column-gap: 56px; }
+#seo-static.ch-hub > * { grid-column: 1 / -1; }
+#seo-static *:is(.ch-page, #ch-app[data-view="home"]) { display: contents; }
+#seo-static .ch-page > *, #seo-static #ch-app[data-view="home"] > * { grid-column: 1 / -1; min-width: 0; }
+#seo-static.ch-hub *:is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+#seo-static.ch-hub > .ch-crumb { grid-column: 1; grid-row: 1; margin: 22px 0 0; font-size: 16px; color: #fff; }
+#seo-static *:is(.ch-crumb, .ch-credit, .ch-other) a { color: var(--ch-brass); text-decoration: underline; text-underline-offset: 3px; }
+#seo-static *:is(.ch-credit, .ch-other) a { font-weight: 700; }
+/* first screen: words, Start and progress on the left, the next lesson's board on the right */
+#seo-static.ch-hub > .ch-hero { grid-column: 1; grid-row: 2; margin: 30px 0 0; padding: 0; background: none; border: 0; text-align: left; }
+#seo-static .ch-kick { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ch-brass); }
+#seo-static .ch-hero .ch-kick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+#seo-static .ch-kick .os-beta { margin: 0; border: 2px solid var(--ch-brass); color: var(--ch-brass); }
+#seo-static.ch-hub .ch-hero .ch-h1 { margin: 12px 0 0; font-family: var(--ch-serif); font-weight: 700; font-size: clamp(42px, 7vw, 88px); line-height: 1.02; color: #fff; }
+#seo-static .ch-hero .ch-tagline { margin: 20px 0 0; max-width: 600px; font-size: clamp(19px, 2vw, 24px); line-height: 1.45; color: var(--ch-soft); }
+#seo-static .ch-page #ch-app > .ch-go { grid-column: 1; grid-row: 3; margin-top: 30px; }
+#seo-static .ch-start { display: block; width: 100%; max-width: 600px; padding: 22px; border: 0; border-radius: 26px; background: var(--ch-brass); box-shadow: 0 7px 0 var(--ch-edge); color: var(--ch-ink); font-family: inherit; text-align: center; cursor: pointer; }
+#seo-static .ch-start b { display: block; font-family: var(--ch-serif); font-size: clamp(40px, 4vw, 52px); line-height: 1; }
+#seo-static .ch-start span { display: block; margin-top: 10px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 700; }
+#seo-static .ch-start:hover, #seo-static .ch-key:hover { background: #ecc265; }
+#seo-static .ch-start:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--ch-edge); }
+#seo-static .ch-squares { display: flex; gap: 8px; margin-top: 30px; }
+#seo-static .ch-sqr { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 48px; height: 48px; border: 2px solid var(--ch-rim); border-radius: 8px; font-family: var(--ch-serif); font-size: 20px; line-height: 1.1; font-weight: 700; color: var(--ch-soft); }
+#seo-static .ch-sqr-next { border-color: var(--ch-brass); color: #fff; }
+#seo-static .ch-sqr-got { border-color: var(--ch-brass); background: var(--ch-brass); font-size: 16px; color: var(--ch-ink); }
+#seo-static .ch-page .ch-progress { margin-top: 12px; font-size: 17px; color: var(--ch-soft); }
+#seo-static .ch-progress b { color: #fff; }
+#seo-static .ch-page #ch-app > .ch-hero-board { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin-top: 40px; text-align: center; }
+#seo-static .ch-page .ch-cap { display: inline-block; margin-top: 28px; padding: 8px 18px; border: 1.5px solid var(--ch-edge); border-radius: 10px; background: var(--ch-tile); font-size: 16px; font-weight: 700; color: #fff; }
+/* the board: a wood frame around 64 squares */
+#seo-static .ch-board { box-sizing: border-box; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); width: 100%; aspect-ratio: 1; padding: 3.2%; border: 2px solid var(--ch-edge); border-radius: 14px; background: linear-gradient(135deg, #7a5230, #5a3a22 45%, #3e2716); box-shadow: 0 10px 0 var(--ch-dark); user-select: none; -webkit-user-select: none; }
+#seo-static .ch-sq { position: relative; display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 #seo-static span.ch-sq { cursor: default; }
-#seo-static .ch-l { background: #eadfc4; }
-#seo-static .ch-d { background: #7d6243; }
-#seo-static .ch-last { box-shadow: inset 0 0 0 100px rgba(240, 213, 136, 0.5); }
-#seo-static .ch-sel { box-shadow: inset 0 0 0 4px #1f5fbf, inset 0 0 0 100px rgba(31, 95, 191, 0.25); }
+#seo-static .ch-l { background-color: #ebd9b4; }
+#seo-static .ch-d { background-color: #9a6b45; }
+#seo-static .ch-last { background-color: #d9b86a; }
+#seo-static .ch-sel { background-color: #e8c35a; box-shadow: inset 0 0 0 3px var(--ch-ink); }
 #seo-static .ch-chk { background-image: radial-gradient(circle, #ff6b5a 0, #c8321e 55%, transparent 72%); }
-#seo-static .ch-tg::after { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(10, 17, 48, 0.6); }
-#seo-static .ch-tc::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid rgba(10, 17, 48, 0.6); }
-#seo-static .ch-sq:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 6px #0a1130; z-index: 1; }
-#seo-static .ch-rk, #seo-static .ch-fl { position: absolute; font-size: clamp(10px, 2.6vw, 13px); font-weight: 800; line-height: 1; pointer-events: none; }
-#seo-static .ch-rk { top: 3px; left: 3px; }
-#seo-static .ch-fl { bottom: 2px; right: 3px; }
-#seo-static .ch-l > .ch-rk, #seo-static .ch-l > .ch-fl { color: #4a3519; }
-#seo-static .ch-d > .ch-rk, #seo-static .ch-d > .ch-fl { color: #fbf6ea; }
-#seo-static .ch-pc { width: 86%; height: 86%; pointer-events: none; }
-#seo-static .ch-pc g { stroke-width: 1.6; stroke-linejoin: round; }
-#seo-static .ch-pw g { fill: #fdfaf2; stroke: #141a33; }
-#seo-static .ch-pb g { fill: #141a33; stroke: #f0d588; }
-#seo-static .ch-pw .ch-eye { fill: #141a33; stroke: none; }
-#seo-static .ch-pb .ch-eye { fill: #f0d588; stroke: none; }
-#seo-static .ch-cut { fill: none; stroke-width: 1.8; }
-/* a lesson in play (full screen, see "Mental math full screen") */
-#seo-static .ch-play { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 600px; margin: 0 auto; }
-#seo-static .ch-head { text-align: center; padding: 0 44px; }
-#seo-static .ch-kick { margin: 0; font-size: 14px; font-weight: 700; color: var(--os-gold-l); }
-#seo-static .ch-title { margin: 2px 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.2; }
-#seo-static .ch-goal { margin: 0 0 8px; font-size: 15px; color: var(--os-text2); }
-#seo-static .ch-stage { position: relative; width: min(100%, calc(100dvh - 290px)); min-width: 260px; margin: 0 auto; }
-#seo-static .ch-play:has(.ch-end) .ch-stage { width: min(100%, calc(100dvh - 400px)); min-width: 220px; }
-#seo-static .ch-status { min-height: 1.4em; margin: 8px 0 0; text-align: center; font-size: 16px; font-weight: 700; color: #fff; }
-#seo-static .ch-foot { margin-top: auto; padding-top: 8px; position: sticky; bottom: 0; background: #0a1130; text-align: center; }
-#seo-static .ch-foot .mm-row { margin: 6px 0 0; }
-#seo-static .ch-tip { margin: 0 auto; max-width: 520px; text-align: left; }
-#seo-static .ch-tip summary { min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 700; color: var(--os-gold-l); }
-#seo-static .ch-tip p, #seo-static .ch-best { margin: 0 0 6px; font-size: 15px; color: var(--os-text2); }
-#seo-static .ch-promo { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(10, 17, 48, 0.94); }
-#seo-static .ch-promo p { margin: 0; font-size: 18px; font-weight: 800; color: #fff; }
-#seo-static .ch-pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-#seo-static .ch-pro { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 104px; min-height: 84px; padding: 6px; border-radius: 12px; border: 2px solid var(--os-gold); background: var(--os-panel); color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-#seo-static .ch-pro .ch-pc { width: 48px; height: 48px; }
-#seo-static .ch-pro:hover, #seo-static .ch-pro:focus-visible { background: #24306a; outline: 2px solid var(--os-gold-l); }
-#seo-static .ch-end { padding: 4px 0 2px; }
-#seo-static .ch-verdict { margin: 0; font-size: 22px; font-weight: 800; }
-#seo-static .ch-ok .ch-verdict { color: #8fe3a1; }
-#seo-static .ch-no .ch-verdict { color: #ffad9c; }
-#seo-static .ch-why { margin: 4px 0; font-size: 16px; color: #fff; }
-#seo-static .ch-end .rq { margin-top: 4px; text-align: center; }
-#seo-static .ch-end .rq-toggle { color: var(--os-gold-l); min-height: 44px; }
+#seo-static .ch-tg::after { content: ''; width: 30%; height: 30%; border-radius: 50%; background: rgba(27, 20, 16, 0.5); }
+#seo-static .ch-tc::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 4px solid rgba(27, 20, 16, 0.6); }
+#seo-static.ch-hub .ch-sq:focus-visible { outline: 3px solid #fff; outline-offset: -3px; box-shadow: inset 0 0 0 6px var(--ch-ink); z-index: 1; }
+#seo-static *:is(.ch-rk, .ch-fl) { position: absolute; font-size: clamp(11px, 2.6vw, 14px); font-weight: 700; line-height: 1; color: #4a2f1a; pointer-events: none; }
+#seo-static .ch-rk { top: 3px; left: 4px; }
+#seo-static .ch-fl { bottom: 2px; right: 4px; }
+#seo-static .ch-d:not(.ch-last, .ch-sel) > *:is(.ch-rk, .ch-fl) { color: #fff; }
+#seo-static .ch-card *:is(.ch-rk, .ch-fl) { display: none; }
+/* pieces: our drawing until the owner's 12 pictures are in (html.ch-art) */
+.ch-pc { display: block; width: 92%; height: 92%; background: center / contain no-repeat; pointer-events: none; }
+.ch-pc svg { display: block; width: 100%; height: 100%; }
+html.ch-art .ch-pc svg { display: none; }
+html.ch-art .ch-wk { background-image: url(/icons/chess/wk.webp); }
+html.ch-art .ch-wq { background-image: url(/icons/chess/wq.webp); }
+html.ch-art .ch-wr { background-image: url(/icons/chess/wr.webp); }
+html.ch-art .ch-wb { background-image: url(/icons/chess/wb.webp); }
+html.ch-art .ch-wn { background-image: url(/icons/chess/wn.webp); }
+html.ch-art .ch-wp { background-image: url(/icons/chess/wp.webp); }
+html.ch-art .ch-bk { background-image: url(/icons/chess/bk.webp); }
+html.ch-art .ch-bq { background-image: url(/icons/chess/bq.webp); }
+html.ch-art .ch-br { background-image: url(/icons/chess/br.webp); }
+html.ch-art .ch-bb { background-image: url(/icons/chess/bb.webp); }
+html.ch-art .ch-bn { background-image: url(/icons/chess/bn.webp); }
+html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp); }
+.ch-pc g { stroke-width: 1.6; stroke-linejoin: round; }
+.ch-pw g { fill: #fffdf6; stroke: #1b1410; }
+.ch-pb g { fill: #1b1410; stroke: #f6eedd; }
+.ch-pw .ch-eye { fill: #1b1410; stroke: none; }
+.ch-pb .ch-eye { fill: #f6eedd; stroke: none; }
+.ch-cut { fill: none; stroke-width: 1.8; }
+/* lesson cards */
+#seo-static .ch-group { margin-top: 68px; }
+#seo-static .ch-group .ch-kick { margin-bottom: 6px; }
+#seo-static.ch-hub *:is(.ch-group, .ch-sec) h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; }
+#seo-static .ch-page .ch-sub { margin-top: 8px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: var(--ch-soft); }
+#seo-static .ch-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 26px 0 0; padding: 0; list-style: none; }
+#seo-static .ch-group2 .ch-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#seo-static .ch-card { display: flex; align-items: flex-start; gap: 24px; margin: 0; padding: 24px; border: 1.5px solid var(--ch-rim); border-radius: 24px; background: var(--ch-card); box-shadow: 0 6px 0 var(--ch-dark); }
+#seo-static .ch-card .ch-board { flex: none; width: 240px; border-radius: 9px; box-shadow: 0 6px 0 var(--ch-dark); }
+#seo-static .ch-group2 .ch-card { flex-direction: column; }
+#seo-static .ch-group2 .ch-board { width: 100%; }
+#seo-static .ch-info { flex: 1; display: flex; flex-direction: column; align-self: stretch; min-width: 0; }
+#seo-static .ch-page .ch-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#seo-static .ch-num { display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ch-brass); font-family: var(--ch-serif); font-size: 20px; font-weight: 700; color: var(--ch-ink); }
+#seo-static *:is(.ch-chip, .ch-done) { padding: 4px 12px; border: 1.5px solid var(--ch-brass); border-radius: 999px; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--ch-brass); }
+#seo-static .ch-chip { letter-spacing: 0.06em; text-transform: uppercase; }
+#seo-static .ch-done { background: var(--ch-brass); color: var(--ch-ink); }
+#seo-static.ch-hub .ch-info h3 { margin: 12px 0 0; font-size: clamp(23px, 2.2vw, 27px); line-height: 1.2; }
+#seo-static .ch-page .ch-line1 { margin-top: 6px; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--ch-cream); }
+#seo-static .ch-page .ch-tiptext { flex: 1; margin-top: 10px; font-size: 17px; line-height: 1.55; color: var(--ch-soft); }
+#seo-static .ch-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; margin-top: 18px; }
+#seo-static .ch-key { min-height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--ch-brass); box-shadow: 0 5px 0 var(--ch-edge); font: 700 19px Inter, system-ui, sans-serif; color: var(--ch-ink); cursor: pointer; }
+#seo-static .ch-key:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ch-edge); }
+#seo-static .ch-pill { min-height: 54px; padding: 0 18px; border: 2px solid var(--ch-brass); border-radius: 999px; background: transparent; font: 700 16px Inter, system-ui, sans-serif; color: var(--ch-brass); cursor: pointer; }
+#seo-static .ch-pill:hover:not(:disabled), #seo-static .ch-pill[aria-expanded="true"] { background: var(--ch-tile); color: #fff; }
+#seo-static .ch-link { min-height: 48px; padding: 0 10px; border: 0; background: transparent; font: 700 17px Inter, system-ui, sans-serif; color: var(--ch-brass); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+#seo-static .ch-book { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--ch-dark); }
+#seo-static .ch-page .ch-book p { font-size: 16px; line-height: 1.55; color: var(--ch-soft); }
+#seo-static .ch-page .ch-book .ch-moves { margin-bottom: 8px; font-weight: 700; color: #fff; }
+/* lower sections */
+#seo-static .ch-page *:is(.ch-credit, .ch-note) { max-width: 760px; margin: 52px auto 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--ch-soft); }
+#seo-static .ch-sec { margin-top: 60px; }
+#seo-static .ch-sec .cert-byline { margin: 10px 0 0; font-size: 16px; color: var(--ch-soft); }
+#seo-static .ch-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 20px; }
+#seo-static .ch-howcard { padding: 24px; border-radius: 22px; background: var(--ch-tile); box-shadow: 0 6px 0 var(--ch-dark); }
+#seo-static.ch-hub .ch-howcard h3 { font-size: 22px; line-height: 1.3; color: var(--ch-brass) !important; }
+#seo-static .ch-page .ch-howcard p { margin-top: 10px; font-size: 17px; line-height: 1.55; color: #fff; }
+#seo-static .ch-letters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+#seo-static .ch-letters li { margin: 0; padding: 6px 12px; border-radius: 10px; background: var(--ch-dark); font-size: 16px; color: #fff; }
+#seo-static .ch-letters b { font-family: var(--ch-serif); color: var(--ch-brass); }
+#seo-static .ch-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+#seo-static .ch-faq > div { padding: 24px; border-top: 3px solid var(--ch-brass); border-radius: 18px; background: var(--ch-card); }
+#seo-static.ch-hub .ch-faq h3 { font-family: Inter, system-ui, sans-serif; font-size: 20px; line-height: 1.35; letter-spacing: 0; }
+#seo-static .ch-page .ch-faq p { margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--ch-soft); }
+#seo-static .ch-page .ch-other { margin-top: 48px; text-align: center; font-size: 18px; color: var(--ch-soft); }
+@media (max-width: 1099px) {
+  :root #seo-static.ch-hub.container-ch { grid-template-columns: minmax(0, 1fr) 40vw; column-gap: 36px; }
+  #seo-static .ch-card { flex-direction: column; }
+  #seo-static .ch-card .ch-board { width: 100%; max-width: 300px; align-self: center; }
+}
+@media (max-width: 759px) {
+  :root #seo-static.ch-hub.container-ch { grid-template-columns: minmax(0, 1fr); }
+  #seo-static.ch-hub > .ch-crumb { margin-top: 16px; }
+  #seo-static.ch-hub > .ch-hero { margin-top: 18px; }
+  #seo-static .ch-kick { font-size: 14px; }
+  #seo-static .ch-hero .ch-tagline { margin-top: 14px; }
+  #seo-static .ch-page #ch-app > .ch-go { margin-top: 22px; }
+  #seo-static .ch-squares { gap: 5px; margin-top: 24px; }
+  #seo-static .ch-sqr { flex: 1; max-width: 44px; height: 42px; font-size: 17px; }
+  #seo-static .ch-sqr-got { font-size: 15px; }
+  #seo-static .ch-page .ch-progress { font-size: 16px; }
+  #seo-static .ch-page #ch-app > .ch-hero-board { grid-column: 1; grid-row: 4; width: 100%; max-width: 420px; margin: 28px auto 0; }
+  #seo-static .ch-group { margin-top: 44px; }
+  #seo-static .ch-cards, #seo-static .ch-group2 .ch-cards { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  #seo-static .ch-card { padding: 18px 16px; gap: 20px; border-radius: 20px; }
+  #seo-static .ch-card .ch-board { max-width: 250px; }
+  #seo-static .ch-key { padding: 0 24px; font-size: 18px; }
+  #seo-static .ch-pill { padding: 0 16px; }
+  #seo-static .ch-how, #seo-static .ch-faq { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #seo-static .ch-sec { margin-top: 46px; }
+}
+/* a lesson, full screen: phones read top to bottom with the last move right under the board; wide
+   screens put the board on the left and everything else beside it */
+#seo-static #ch-app.mm-full { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; margin: 0; padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px); overflow-y: auto; overscroll-behavior: contain; background: radial-gradient(ellipse at 50% 0, #33241a, #17120e 65%) #17120e; }
+#seo-static .ch-play { display: grid; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; }
+#seo-static .ch-head { display: flex; align-items: center; gap: 12px; }
+#seo-static .ch-x { flex: none; width: 48px; height: 48px; border: 2px solid var(--ch-brass); border-radius: 50%; background: transparent; font-size: 20px; line-height: 1; color: #fff; cursor: pointer; }
+#seo-static .ch-x:hover { background: var(--ch-tile); }
+#seo-static.ch-hub .ch-title { margin: 2px 0 0; font-size: clamp(21px, 2.6vw, 34px); line-height: 1.15; }
+#seo-static .ch-play .ch-goal { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.4; color: var(--ch-soft); }
+#seo-static .ch-stage { width: min(100%, max(280px, calc(100dvh - 220px))); margin: 0 auto; }
+#seo-static .ch-table { position: relative; }
+#seo-static .ch-hint { display: none; }
+#seo-static .ch-side { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+#seo-static .ch-play .ch-status { display: flex; align-items: center; box-sizing: border-box; min-height: 64px; padding: 8px 16px; border-radius: 16px; background: var(--ch-brass); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.4; font-weight: 700; color: var(--ch-ink); }
+#seo-static .ch-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#seo-static .ch-tile { padding: 10px 6px; border-radius: 16px; background: var(--ch-tile); box-shadow: 0 4px 0 var(--ch-dark); text-align: center; }
+#seo-static .ch-tile b { display: block; font-family: var(--ch-serif); font-size: clamp(22px, 2.6vw, 34px); line-height: 1; }
+#seo-static .ch-tile span { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ch-brass); }
+#seo-static .ch-foot { display: grid; gap: 12px; }
+#seo-static .ch-tip { padding: 12px 16px; border: 1.5px solid var(--ch-rim); border-radius: 16px; background: var(--ch-card); }
+#seo-static.ch-hub .ch-tip h3 { font-size: clamp(17px, 1.6vw, 21px); color: var(--ch-brass) !important; }
+#seo-static .ch-play .ch-tip p { margin-top: 6px; font-size: clamp(16px, 1.3vw, 17px); line-height: 1.5; color: var(--ch-cream); }
+#seo-static .ch-end { padding: 14px 18px 8px; border: 2px solid var(--ch-brass); border-radius: 16px; background: var(--ch-card); scroll-margin: 12px; }
+#seo-static .ch-no { border-color: #f2a593; }
+#seo-static .ch-play .ch-verdict { font-family: var(--ch-serif); font-size: 26px; font-weight: 700; color: var(--ch-brass); }
+#seo-static .ch-play .ch-no .ch-verdict { color: #f2a593; }
+#seo-static .ch-play .ch-why { margin-top: 6px; font-size: 17px; line-height: 1.5; color: #fff; }
+#seo-static .ch-end .ch-acts { margin: 14px 0 6px; }
+#seo-static .ch-end .rq-toggle { min-height: 44px; color: var(--ch-soft); }
 #seo-static .ch-end .rq-toggle:hover, #seo-static .ch-end .rq-toggle[aria-expanded="true"] { color: #fff; }
-#seo-static .ch-end .rq-panel { background: #0a1130; border-color: #8e98c8; }
+#seo-static .ch-end .rq-panel { border-color: var(--ch-rim); background: var(--ch-dark); }
 #seo-static .ch-end .rq-pick { color: #fff; }
-#seo-static .ch-end .rq-reason, #seo-static .ch-end .rq-cancel { color: #fff; border-color: #8e98c8; background: transparent; min-height: 44px; }
-#seo-static .ch-end .rq-reason:hover, #seo-static .ch-end .rq-cancel:hover { background: #24306a; color: #fff; }
-#seo-static .ch-end .rq-note, #seo-static .ch-end .rq-done { color: var(--os-text2); }
-/* the positions on the static page */
-#seo-static .ch-samples h3 { margin: 0 0 6px; font-family: Inter, system-ui, sans-serif; font-size: 18px; }
-#seo-static .ch-samples .ch-board { max-width: 300px; margin: 6px auto 10px; }
-#seo-static .ch-samples p { color: var(--os-text2); }
-#seo-static .ch-samples .ch-line { color: #fff; font-weight: 700; }
-@media (max-height: 700px) { #seo-static .ch-goal { display: none; } #seo-static .ch-stage { width: min(100%, calc(100dvh - 290px)); } }
-#seo-static .ch-d.ch-last:not(.ch-sel) > .ch-rk, #seo-static .ch-d.ch-last:not(.ch-sel) > .ch-fl { color: #2a1d0c; }
-#seo-static #ch-app.mm-full { position: fixed; inset: 0; z-index: 400; margin: 0; overflow-y: auto; overscroll-behavior: contain; background: #0a1130; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; flex-direction: column; }
+#seo-static .ch-end *:is(.rq-reason, .rq-cancel) { min-height: 44px; border-color: var(--ch-rim); background: transparent; color: #fff; }
+#seo-static .ch-end *:is(.rq-reason, .rq-cancel):hover { background: var(--ch-tile); color: #fff; }
+#seo-static .ch-end *:is(.rq-note, .rq-done) { color: var(--ch-soft); }
+#seo-static .ch-promo { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; background: rgba(11, 8, 6, 0.94); }
+#seo-static .ch-promo p { font-size: 18px; font-weight: 800; color: #fff; }
+#seo-static .ch-pros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#seo-static .ch-pro { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 104px; min-height: 92px; padding: 6px; border: 2px solid var(--ch-brass); border-radius: 12px; background: #9a6b45; font: 700 16px Inter, system-ui, sans-serif; color: #fff; cursor: pointer; }
+#seo-static .ch-pro .ch-pc { width: 56px; height: 56px; }
+#seo-static .ch-pro > span:last-child { padding: 1px 10px; border-radius: 999px; background: var(--ch-dark); }
+@media (min-width: 900px) {
+  #seo-static #ch-app.mm-full { padding: 24px 32px; justify-content: safe center; }
+  #seo-static .ch-play { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 16px 44px; max-width: 1240px; }
+  #seo-static .ch-stage { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: end; width: min(100%, calc(100dvh - 110px)); }
+  #seo-static *:is(.ch-head, .ch-goal, .ch-side) { grid-column: 2; }
+  #seo-static .ch-side { gap: 16px; margin-top: 0; }
+  #seo-static .ch-play .ch-hint { display: block; margin-top: 22px; text-align: center; font-size: 16px; color: var(--ch-soft); }
+}
 /* Flag quiz (/skills/flags/, scripts/build-flags.mjs and js/pages/flags/*; prefix fq-, see "Flag
    quiz" in CLAUDE.md). The page carries mm-hub and reuses the Mental math blocks (big Start, game
    box, top line, verdict, scorecard, samples, FAQ) and its full screen (html.mm-lock, .mm-x); these

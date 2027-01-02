@@ -27,7 +27,11 @@ export function bindChess(ctx) {
     const act = b.dataset.act;
     if (act === 'start') startLesson(ctx, nextLesson(ctx.store));
     else if (act === 'lesson') startLesson(ctx, Number(b.dataset.li));
-    else if (act === 'retry') startLesson(ctx, ctx.g.li);
+    else if (act === 'book') {
+      const box = root.querySelector(`#${b.getAttribute('aria-controls')}`);
+      box.hidden = !box.hidden;
+      b.setAttribute('aria-expanded', String(!box.hidden));
+    } else if (act === 'retry') startLesson(ctx, ctx.g.li);
     else if (act === 'next') startLesson(ctx, Math.min(ctx.g.li + 1, CHESS.LESSONS.length - 1));
     else if (act === 'unpromo') { ctx.g.promo = null; renderChess(ctx, 'board'); }
     else if (act === 'home') leaveLesson(ctx);

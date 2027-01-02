@@ -4,6 +4,7 @@ import { rightIn } from './rightIn.js';
 import { saveMn } from './saveMn.js';
 import { sendEnd } from './sendEnd.js';
 import { renderMn } from './renderMn.js';
+import { scoreSounds } from './scoreSounds.js';
 
 export function endMn(ctx) {
   const run = ctx.run;
@@ -17,4 +18,5 @@ export function endMn(ctx) {
   ctx.run = null;
   ctx.view = 'done';
   renderMn(ctx);
+  scoreSounds(ctx);
 }

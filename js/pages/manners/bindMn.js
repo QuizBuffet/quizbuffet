@@ -3,6 +3,9 @@
 import { t } from '../../i18n/t.js';
 import { MN } from '../../data/manners.js';
 import { trackEvent } from '../../analytics/trackEvent.js';
+import { toggleSound } from '../../utils/soundPref.js';
+import { mmSound } from '../mentalMath/mmSound.js';
+import { soundBtnHtml } from '../mentalMath/soundBtnHtml.js';
 import { startMn } from './startMn.js';
 import { answerMn } from './answerMn.js';
 import { nextMn } from './nextMn.js';
@@ -28,7 +31,11 @@ export function bindMn(ctx) {
     if (!b || !root.contains(b)) return;
     const act = b.dataset.act;
     if (act === 'copy' || act === 'more' || act === 'wa') share(b, act);
-    else if (act === 'start') startMn(ctx);
+    else if (act === 'sound') {
+      if (toggleSound()) mmSound('tap');
+      b.outerHTML = soundBtnHtml();
+      root.querySelector('.mg-snd')?.focus({ preventScroll: true });
+    } else if (act === 'start') { mmSound('start'); startMn(ctx); }
     else if (act === 'next') nextMn(ctx);
     else if (act === 'over') overMn(ctx, b);
     // the button stands where Next was: the second tap of a double tap must not end the sitting

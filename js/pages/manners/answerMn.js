@@ -3,6 +3,7 @@
 import { rightIn } from './rightIn.js';
 import { saveMn } from './saveMn.js';
 import { renderMn } from './renderMn.js';
+import { answerSounds } from './answerSounds.js';
 
 export function answerMn(ctx, a) {
   const run = ctx.run;
@@ -12,4 +13,5 @@ export function answerMn(ctx, a) {
   ctx.store.plays = ctx.store.plays || 1;
   saveMn(ctx.store);
   renderMn(ctx, 'next');
+  answerSounds(run);
 }

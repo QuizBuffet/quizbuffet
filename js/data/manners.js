@@ -5,6 +5,7 @@ export const MN = {
   PATH: '/skills/manners/',
   ANSWERS: ['r', 'f', 'd'],
   CHAPTERS: {
+    I: 'What is Best Society?',
     II: 'Introductions',
     III: 'Greetings',
     IV: 'Salutations of Courtesy',
@@ -21,6 +22,8 @@ export const MN = {
     XV: 'Dinner Giving With Limited Equipment',
     XVI: 'Luncheons, Breakfasts and Suppers',
     XVII: 'Balls and Dances',
+    XVIII: 'The Débutante',
+    XIX: 'The Chaperon and Other Conventions',
     XX: 'Engagements',
     XXI: 'First Preparations Before a Wedding',
     XXII: 'The Day of the Wedding',
@@ -35,9 +38,11 @@ export const MN = {
     XXXI: 'Games and Sports',
     XXXII: 'Etiquette in Business and Politics',
     XXXIII: 'Dress',
+    XXXIV: 'The Clothes of a Gentleman',
     XXXV: 'The Kindergarten of Etiquette',
     XXXVI: 'Every-Day Manners at Home',
     XXXVII: 'Traveling at Home and Abroad',
+    XXXVIII: 'Growth of Good Taste in America',
   },
   SOURCE: 'https://archive.org/details/etiquette0000emil_a4g8',
 };

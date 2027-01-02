@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { t } from '../js/i18n/t.js';
+import { fmtNum } from '../js/i18n/fmtNum.js';
 import { MN } from '../js/data/manners.js';
 import { homeHtml } from '../js/pages/manners/homeHtml.js';
 import { quoteHtml } from '../js/pages/manners/quoteHtml.js';
@@ -93,7 +94,7 @@ export async function buildMannersPage({ ROOT, SITE, ORG, htmlEscape: esc, build
       <p class="mn-credit">${esc(t('mn.credit'))} <a href="${MN.SOURCE}" rel="noopener">${esc(t('mn.creditLink'))}</a></p>
       <section class="mn-sec" aria-labelledby="mn-how-h">
         <h2 id="mn-how-h">${esc(t('mn.howTitle'))}</h2>
-        <ol class="mn-how">${[t('mn.how1', { total: list.length }), t('mn.how2'), t('mn.how3')].map((x, i) => `<li><b aria-hidden="true">${i + 1}</b><span>${esc(x)}</span></li>`).join('')}</ol>
+        <ol class="mn-how">${[t('mn.how1', { total: fmtNum(list.length) }), t('mn.how2'), t('mn.how3')].map((x, i) => `<li><b aria-hidden="true">${i + 1}</b><span>${esc(x)}</span></li>`).join('')}</ol>
       </section>
       <section class="mn-sec" aria-labelledby="mn-samples-h">
         <h2 id="mn-samples-h">${esc(t('mn.sampleTitle'))}</h2>
@@ -130,13 +131,13 @@ export async function buildMannersPage({ ROOT, SITE, ORG, htmlEscape: esc, build
     'hasPart': SAMPLES.map(id => byId.get(id)).map(s => ({ '@type': 'Question', 'eduQuestionType': 'Multiple choice', 'text': `${s.s} ${t('mn.ask')}`,
       'acceptedAnswer': { '@type': 'Answer', 'text': ansLabel(s.a), 'answerExplanation': { '@type': 'Comment', 'text': s.why } },
       'suggestedAnswer': MN.ANSWERS.filter(a => a !== s.a).map(a => ({ '@type': 'Answer', 'text': ansLabel(a) })) })) };
-  await writeOgImage(path.join(ROOT, 'icons/og/is-this-rude.svg'), mannersOgSvg(list.length));
+  await writeOgImage(path.join(ROOT, 'icons/og/is-this-rude.svg'), mannersOgSvg(fmtNum(list.length)));
   const jsonLd = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', 'itemListElement': [
       { '@type': 'ListItem', 'position': 1, 'name': t('common.home'), 'item': `${SITE}/` },
       { '@type': 'ListItem', 'position': 2, 'name': t('mm.crumbSkills'), 'item': `${SITE}/skills/` },
       { '@type': 'ListItem', 'position': 3, 'name': t('mn.breadcrumb'), 'item': url }] },
-    { '@type': 'WebPage', 'name': t('mn.pageTitle'), 'description': t('mn.pageDesc', { n: list.length }), 'url': url, 'publisher': ORG,
+    { '@type': 'WebPage', 'name': t('mn.pageTitle'), 'description': t('mn.pageDesc', { n: fmtNum(list.length) }), 'url': url, 'publisher': ORG,
       'datePublished': published, 'dateModified': modified,
       'isPartOf': { '@type': 'WebSite', 'name': 'QuizBuffet', 'url': `${SITE}/` },
       'citation': { '@type': 'Book', 'name': 'Etiquette in Society, in Business, in Politics and at Home', 'datePublished': '1922', 'url': MN.SOURCE } },
@@ -145,7 +146,7 @@ export async function buildMannersPage({ ROOT, SITE, ORG, htmlEscape: esc, build
   ] };
   fs.mkdirSync(path.join(ROOT, 'skills/manners'), { recursive: true });
   writeClean(path.join(ROOT, 'skills/manners/index.html'), buildStaticPageHtml({
-    url, title: t('mn.pageTitle'), desc: t('mn.pageDesc', { n: list.length }), jsonLd, h1: t('mn.h1'), tagline: t('mn.tagline'),
+    url, title: t('mn.pageTitle'), desc: t('mn.pageDesc', { n: fmtNum(list.length) }), jsonLd, h1: t('mn.h1'), tagline: t('mn.tagline'),
     bodyHtml: body, heroHtml: hero, containerClass: 'os-hub mn-hub', headExtra: FONTS + ITALIC + SEEN_JS,
     ogImage: `${SITE}/icons/og/is-this-rude.png`, ogImageAlt: t('mn.ogAlt'),
     breadcrumbHtml: `<nav class="cs-breadcrumb mn-crumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/skills/">${esc(t('mm.crumbSkills'))}</a> <span aria-hidden="true">›</span> ${esc(t('mn.breadcrumb'))}</nav>`,

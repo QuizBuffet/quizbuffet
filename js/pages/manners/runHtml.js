@@ -4,6 +4,7 @@
 // takes the place kept for it under the buttons, so the buttons never move. Before an answer that
 // place has "I'm done, show my score" once this sitting has an answer.
 import { t } from '../../i18n/t.js';
+import { fmtNum } from '../../i18n/fmtNum.js';
 import { MN } from '../../data/manners.js';
 import { esc } from '../mentalMath/esc.js';
 import { reportQuestionHtml } from '../../components/reportQuestion/reportQuestionHtml.js';
@@ -32,7 +33,7 @@ export function runHtml(run, item) {
   return `
       <div class="mn-run" tabindex="-1">
         ${barHtml(right)}
-        <div class="mn-where">${dotsHtml(run)}<span>${esc(t('mn.of', { n: run.i + 1, total: run.items.length }))}</span></div>
+        <div class="mn-where">${dotsHtml(run)}<span>${esc(t('mn.of', { n: fmtNum(run.i + 1), total: fmtNum(run.items.length) }))}</span></div>
         <div class="mn-card">
           ${done ? stampHtml(item.a) : ''}
           <div class="mn-scroll" tabindex="0" role="group" aria-label="${esc(t('mn.situation'))}">

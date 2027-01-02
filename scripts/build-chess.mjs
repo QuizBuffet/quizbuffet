@@ -16,7 +16,7 @@ import { FONTS } from './build-other-side.mjs';
 
 // Loads the 12 piece pictures once and only then shows them on every board, all at the same time.
 const ART = `
-  <script>(function(){var n=12;'wb'.split('').forEach(function(c){'kqrbnp'.split('').forEach(function(p){var i=new Image();i.onload=function(){if(!--n)document.documentElement.classList.add('ch-art')};i.src='/icons/chess/'+c+p+'.webp'})})})()</script>`;
+  <script>(function(){var n=12;'wb'.split('').forEach(function(c){'kqrbnp'.split('').forEach(function(p){var i=new Image();i.onload=function(){if(!--n)document.documentElement.classList.add('ch-art')};i.src='/icons/chess/'+c+p+'.webp?v=4'})})})()</script>`;
 
 export function buildChessPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications }) {
   if (certifications.some(c => c.slug === 'skills')) throw new Error('a cert slug may never be "skills"');

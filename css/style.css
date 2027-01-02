@@ -9851,21 +9851,21 @@ html:has(#seo-static.ch-hub) #footer { border-top: 3px solid #e0b04a; }
 #seo-static .ch-d:not(.ch-last, .ch-sel) > *:is(.ch-rk, .ch-fl) { color: #fff; }
 #seo-static .ch-card *:is(.ch-rk, .ch-fl) { display: none; }
 /* pieces: our drawing until the owner's 12 pictures are in (html.ch-art) */
-.ch-pc { display: block; width: 92%; height: 92%; background: center / contain no-repeat; pointer-events: none; }
+.ch-pc { display: block; width: 98%; height: 98%; background: center / contain no-repeat; pointer-events: none; }
 .ch-pc svg { display: block; width: 100%; height: 100%; }
 html.ch-art .ch-pc svg { display: none; }
-html.ch-art .ch-wk { background-image: url(/icons/chess/wk.webp); }
-html.ch-art .ch-wq { background-image: url(/icons/chess/wq.webp); }
-html.ch-art .ch-wr { background-image: url(/icons/chess/wr.webp); }
-html.ch-art .ch-wb { background-image: url(/icons/chess/wb.webp); }
-html.ch-art .ch-wn { background-image: url(/icons/chess/wn.webp); }
-html.ch-art .ch-wp { background-image: url(/icons/chess/wp.webp); }
-html.ch-art .ch-bk { background-image: url(/icons/chess/bk.webp); }
-html.ch-art .ch-bq { background-image: url(/icons/chess/bq.webp); }
-html.ch-art .ch-br { background-image: url(/icons/chess/br.webp); }
-html.ch-art .ch-bb { background-image: url(/icons/chess/bb.webp); }
-html.ch-art .ch-bn { background-image: url(/icons/chess/bn.webp); }
-html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp); }
+html.ch-art .ch-wk { background-image: url(/icons/chess/wk.webp?v=4); }
+html.ch-art .ch-wq { background-image: url(/icons/chess/wq.webp?v=4); }
+html.ch-art .ch-wr { background-image: url(/icons/chess/wr.webp?v=4); }
+html.ch-art .ch-wb { background-image: url(/icons/chess/wb.webp?v=4); }
+html.ch-art .ch-wn { background-image: url(/icons/chess/wn.webp?v=4); }
+html.ch-art .ch-wp { background-image: url(/icons/chess/wp.webp?v=4); }
+html.ch-art .ch-bk { background-image: url(/icons/chess/bk.webp?v=4); }
+html.ch-art .ch-bq { background-image: url(/icons/chess/bq.webp?v=4); }
+html.ch-art .ch-br { background-image: url(/icons/chess/br.webp?v=4); }
+html.ch-art .ch-bb { background-image: url(/icons/chess/bb.webp?v=4); }
+html.ch-art .ch-bn { background-image: url(/icons/chess/bn.webp?v=4); }
+html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp?v=4); }
 .ch-pc g { stroke-width: 1.6; stroke-linejoin: round; }
 .ch-pw g { fill: #fffdf6; stroke: #1b1410; }
 .ch-pb g { fill: #1b1410; stroke: #f6eedd; }
@@ -9901,6 +9901,21 @@ html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp); }
 #seo-static .ch-book { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--ch-dark); }
 #seo-static .ch-page .ch-book p { font-size: 16px; line-height: 1.55; color: var(--ch-soft); }
 #seo-static .ch-page .ch-book .ch-moves { margin-bottom: 8px; font-weight: 700; color: #fff; }
+/* meet the pieces */
+#seo-static .ch-pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 26px 0 0; padding: 0; list-style: none; }
+#seo-static .ch-piece { margin: 0; padding: 22px; border: 1.5px solid var(--ch-rim); border-radius: 24px; background: var(--ch-card); box-shadow: 0 6px 0 var(--ch-dark); }
+#seo-static .ch-ptop { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#seo-static .ch-pair { display: flex; width: 152px; border: 2px solid var(--ch-edge); border-radius: 10px; overflow: hidden; }
+#seo-static .ch-pair > span { display: flex; flex: 1; align-items: center; justify-content: center; height: 84px; }
+#seo-static.ch-hub .ch-piece h3 { margin: 12px 0 0; font-size: 26px; line-height: 1.2; }
+#seo-static .ch-piece h3::first-letter { text-transform: uppercase; }
+#seo-static .ch-page .ch-worth { margin-top: 4px; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--ch-brass); }
+#seo-static .ch-board.ch-mini { flex: none; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); width: 150px; padding: 5px; border-radius: 10px; box-shadow: none; }
+#seo-static .ch-mini .ch-tc::after { border-width: 3px; }
+#seo-static .ch-piece dl { margin: 16px 0 0; }
+#seo-static .ch-piece dt { margin: 12px 0 0; font-size: 16px; font-weight: 700; color: var(--ch-brass); }
+#seo-static .ch-piece dd { margin: 2px 0 0; font-size: 17px; line-height: 1.5; color: var(--ch-cream); }
+#seo-static .ch-page .ch-pnote { margin-top: 26px; max-width: 760px; }
 /* lower sections */
 #seo-static .ch-page *:is(.ch-credit, .ch-note) { max-width: 760px; margin: 52px auto 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--ch-soft); }
 #seo-static .ch-sec { margin-top: 60px; }
@@ -9920,6 +9935,7 @@ html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp); }
 @media (max-width: 1099px) {
   :root #seo-static.ch-hub.container-ch { grid-template-columns: minmax(0, 1fr) 40vw; column-gap: 36px; }
   #seo-static .ch-card { flex-direction: column; }
+  #seo-static .ch-pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #seo-static .ch-card .ch-board { width: 100%; max-width: 300px; align-self: center; }
 }
 @media (max-width: 759px) {
@@ -9937,7 +9953,17 @@ html.ch-art .ch-bp { background-image: url(/icons/chess/bp.webp); }
   #seo-static .ch-group { margin-top: 44px; }
   #seo-static .ch-cards, #seo-static .ch-group2 .ch-cards { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
   #seo-static .ch-card { padding: 18px 16px; gap: 20px; border-radius: 20px; }
-  #seo-static .ch-card .ch-board { max-width: 250px; }
+  #seo-static .ch-pieces { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+  #seo-static .ch-piece { padding: 18px 16px; border-radius: 20px; }
+  #seo-static .ch-ptop { gap: 12px; }
+  #seo-static .ch-pair { width: 152px; }
+  #seo-static .ch-pair > span { height: 84px; }
+  #seo-static .ch-board.ch-mini { width: 142px; }
+  /* boards as wide as the phone allows, so the pieces can be seen */
+  #seo-static .ch-card .ch-board { max-width: none; }
+  #seo-static .ch-board:not(.ch-mini) { padding: 5px; border-width: 1px; border-radius: 8px; }
+  #seo-static .ch-page #ch-app > .ch-hero-board { max-width: 520px; }
+  #seo-static .ch-play .ch-stage { width: min(calc(100% + 20px), max(280px, calc(100dvh - 200px))); margin: 0 -10px; justify-self: center; }
   #seo-static .ch-key { padding: 0 24px; font-size: 18px; }
   #seo-static .ch-pill { padding: 0 16px; }
   #seo-static .ch-how, #seo-static .ch-faq { grid-template-columns: minmax(0, 1fr); gap: 16px; }

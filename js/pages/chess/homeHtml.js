@@ -1,6 +1,7 @@
 // The lessons page (also drawn by the build with an empty store, buttons disabled, so the first
 // browser draw moves nothing): one big Start that names the next lesson not solved yet, a small
-// square per lesson for progress, the next lesson's board, then every lesson as a card.
+// square per lesson for progress, the next lesson's board, the six pieces explained, then every
+// lesson as a card.
 import { t } from '../../i18n/t.js';
 import { fmtNum } from '../../i18n/fmtNum.js';
 import { CHESS } from '../../data/chess.js';
@@ -10,6 +11,7 @@ import { parseFen } from './parseFen.js';
 import { boardHtml } from './boardHtml.js';
 import { cardHtml } from './cardHtml.js';
 import { squaresHtml } from './squaresHtml.js';
+import { piecesHtml } from './piecesHtml.js';
 
 export function homeHtml(store, ready) {
   const off = ready ? '' : ' disabled';
@@ -28,7 +30,7 @@ export function homeHtml(store, ready) {
         ${squaresHtml(store, done === total ? -1 : ni)}
         <p class="ch-progress"><b>${esc(done === total ? t('ch.allDone') : t('ch.progress', { n: done, total }))}</b> · ${esc(t('ch.kept'))}</p>
       </div>
-      <div class="ch-hero-board">${boardHtml(parseFen(nl.fen).b, { flip: nl.kind === 'hold' })}<p class="ch-cap">${esc(t(`ch.cap.${nl.kind}`, { l: ni + 1, n: fmtNum(nl.best || CHESS.HOLD) }))}</p></div>
+      <div class="ch-hero-board">${boardHtml(parseFen(nl.fen).b, { flip: nl.kind === 'hold' })}<p class="ch-cap">${esc(t(`ch.cap.${nl.kind}`, { l: ni + 1, n: fmtNum(nl.best || CHESS.HOLD) }))}</p></div>${piecesHtml()}
       <div class="ch-groups">${groups}
       </div>`;
 }

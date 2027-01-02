@@ -18,6 +18,12 @@ import { FONTS } from './build-other-side.mjs';
 const ART = `
   <script>(function(){var n=12;'wb'.split('').forEach(function(c){'kqrbnp'.split('').forEach(function(p){var i=new Image();i.onload=function(){if(!--n)document.documentElement.classList.add('ch-art')};i.src='/icons/chess/'+c+p+'.webp?v=5'})})})()</script>`;
 
+// A reload during a lesson: the page stays dark until the script has put the lesson back (or for
+// 3 s), so the lesson list never flashes in between. initChess removes the class on first draw.
+const RESUME = `
+  <style>html.ch-resume,html.ch-resume body{background:#17120e!important}html.ch-resume body{visibility:hidden}</style>
+  <script>try{if(sessionStorage.getItem('qbs_chess_game')){var h=document.documentElement;h.classList.add('ch-resume');setTimeout(function(){h.classList.remove('ch-resume')},3000)}}catch(e){}</script>`;
+
 export function buildChessPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPageHtml, writeClean, lastCommitDate, firstPublishDate, bylineHtml, certifications }) {
   if (certifications.some(c => c.slug === 'skills')) throw new Error('a cert slug may never be "skills"');
   checkPerft();
@@ -68,7 +74,7 @@ export function buildChessPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPa
   fs.mkdirSync(path.join(ROOT, 'skills/chess'), { recursive: true });
   writeClean(path.join(ROOT, 'skills/chess', 'index.html'), buildStaticPageHtml({
     url, title: t('ch.pageTitle'), desc: t('ch.pageDesc'), jsonLd, h1: t('ch.h1'), tagline: t('ch.tagline'),
-    bodyHtml: body, heroHtml: hero, containerClass: 'container-ch os-hub ch-hub', headExtra: FONTS + ART,
+    bodyHtml: body, heroHtml: hero, containerClass: 'container-ch os-hub ch-hub', headExtra: RESUME + FONTS + ART,
     breadcrumbHtml: `<nav class="cs-breadcrumb ch-crumb" aria-label="Breadcrumb"><a href="/">${t('common.home')}</a> <span aria-hidden="true">›</span> <a href="/skills/">${esc(t('mm.crumbSkills'))}</a> <span aria-hidden="true">›</span> ${esc(t('ch.breadcrumb'))}</nav>`,
     afterScripts: '<script type="module" src="/js/pages/chess/initChess.js"></script>',
   }));

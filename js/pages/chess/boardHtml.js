@@ -1,6 +1,6 @@
 // The board as 64 buttons in a grid (drawn the same at build time and in the browser). view:
 // { flip: Black at the bottom, sel: the picked square, targets: squares it can go to, last: the
-// last move { from, to }, check: the square of a king in check, play: squares are tappable,
+// last move { from, to }, check: the square of a king in check, guide: the move a guided lesson asks for, play: squares are tappable,
 // focus: the square that takes Tab (the others are reached with the arrow keys) }.
 import { pieceSvg } from './pieceSvg.js';
 import { sqLabel } from './sqLabel.js';
@@ -8,7 +8,7 @@ import { sqName } from './sqName.js';
 import { posText } from './posText.js';
 
 export function boardHtml(b, view = {}) {
-  const { flip = false, sel = -1, targets = [], last = null, check = -1, play = false, focus = -1 } = view;
+  const { flip = false, sel = -1, targets = [], last = null, check = -1, play = false, focus = -1, guide = null } = view;
   let cells = '';
   for (let row = 0; row < 8; row++) {
     for (let col = 0; col < 8; col++) {
@@ -17,6 +17,7 @@ export function boardHtml(b, view = {}) {
       if (sq === sel) cls.push('ch-sel');
       if (targets.includes(sq)) cls.push(b[sq] ? 'ch-tc' : 'ch-tg');
       if (last && (sq === last.from || sq === last.to)) cls.push('ch-last');
+      if (guide && (sq === guide.from || sq === guide.to)) cls.push(sq === guide.from ? 'ch-gf' : 'ch-gt');
       if (sq === check) cls.push('ch-chk');
       const coord = `${col === 0 ? `<span class="ch-rk" aria-hidden="true">${r + 1}</span>` : ''}${row === 7 ? `<span class="ch-fl" aria-hidden="true">${sqName(sq)[0]}</span>` : ''}`;
       const inner = `${coord}${b[sq] ? pieceSvg(b[sq]) : ''}`;

@@ -2,6 +2,7 @@
 // scripts/check-chess.mjs: the move generator against the standard perft counts, every lesson
 // position legal, and every book line legal move by move (the mate lines must end in mate).
 // Throws on the first failure.
+import { t } from '../../js/i18n/t.js';
 import { CHESS } from '../../js/data/chess.js';
 import { parseFen } from '../../js/pages/chess/parseFen.js';
 import { perft } from '../../js/pages/chess/perft.js';
@@ -46,6 +47,11 @@ export function checkLessons() {
     if ((l.kind === 'hold') === Number.isInteger(l.best)) throw new Error(`chess lesson ${l.id}: best is for mate and queen lessons only`);
     checkPosition(l);
     const { end } = lineSan(l.fen, l.line);
+    const guide = `${l.line}${l.more ? ` ${l.more}` : ''}`, moves = guide.split(' ').length, notes = l.learn.split(' ');
+    lineSan(l.fen, guide);
+    const mine = l.kind === 'hold' ? Math.floor(moves / 2) : Math.ceil(moves / 2);
+    if (notes.length !== mine) throw new Error(`chess lesson ${l.id}: ${notes.length} reasons for ${mine} moves`);
+    for (const k of ['intro', ...notes]) if (t(`ch.gd.l${l.id}.${k}`).startsWith('ch.gd')) throw new Error(`chess lesson ${l.id}: no text for reason ${k}`);
     if (l.kind === 'mate' && gameState(end) !== 'mate') throw new Error(`chess lesson ${l.id}: the book line does not end in mate`);
   }
 }

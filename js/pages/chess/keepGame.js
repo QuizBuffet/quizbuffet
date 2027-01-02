@@ -6,7 +6,7 @@ export function keepGame(ctx) {
   try {
     const g = ctx.view === 'play' && ctx.g;
     if (!g) { sessionStorage.removeItem(KEY); return; }
-    sessionStorage.setItem(KEY, JSON.stringify({ li: g.li, uci: g.uci, over: g.over }));
+    sessionStorage.setItem(KEY, JSON.stringify({ li: g.li, uci: g.uci, over: g.over, guide: g.guide?.at }));
   } catch { /* private mode or full storage: a reload starts at the lesson list */ }
 }
 

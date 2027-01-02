@@ -12,6 +12,7 @@ export function renderChess(ctx, focus = 'top') {
   ctx.root.innerHTML = html;
   ctx.root.dataset.view = full ? 'play' : 'home';
   keepGame(ctx);
+  document.documentElement.classList.remove('ch-resume');
   ctx.root.classList.toggle('mm-full', !!full);
   ctx.root.classList.toggle('ch-full', !!full);
   document.documentElement.classList.toggle('mm-lock', !!full);
@@ -20,9 +21,9 @@ export function renderChess(ctx, focus = 'top') {
   const g = ctx.g;
   if (g.slide) { g.slide = false; slidePiece(ctx.root, g.last); }
   if (g.promo) ctx.root.querySelector('.ch-pro')?.focus({ preventScroll: true });
-  else if (g.over && focus !== 'none') {
+  else if ((g.over || (g.guide && g.guide.at !== 'go')) && focus !== 'none') {
     ctx.root.querySelector('#ch-next')?.focus({ preventScroll: true });
-    ctx.root.querySelector('.ch-end')?.scrollIntoView({ block: 'nearest' });
+    ctx.root.querySelector('.ch-end, .ch-coach')?.scrollIntoView({ block: 'nearest' });
   }
   else if (focus === 'board' && hadFocus) ctx.root.querySelector('.ch-sq[tabindex="0"]')?.focus({ preventScroll: true });
 }

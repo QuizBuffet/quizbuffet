@@ -15,7 +15,7 @@ export function verdictHtml(g) {
           <p class="ch-verdict"><span aria-hidden="true">${ok ? '&#10003;' : '&#10007;'}</span> ${esc(t(ok ? 'ch.solved' : 'ch.notYet'))}</p>
           <p class="ch-why">${esc(why)}</p>
           ${ok && g.allDone ? `<p class="ch-why">${esc(t('ch.allDone'))}</p>` : ''}
-          <div class="ch-acts">${next}${again}<button type="button" class="ch-link" data-act="home">${esc(t('ch.home'))}</button></div>
+          <div class="ch-acts">${next}${again}${ok ? '' : `<button type="button" class="ch-pill" data-act="learn">${esc(t('ch.gd.show'))}</button>`}<button type="button" class="ch-link" data-act="home">${esc(t('ch.home'))}</button></div>
           ${reportQuestionHtml({ _storageKey: `chess--lesson-${g.lesson.id}`, id: `l${g.lesson.id}` })}
         </div>`;
 }

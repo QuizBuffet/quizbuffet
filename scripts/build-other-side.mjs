@@ -24,7 +24,7 @@ export const FONTS = `
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/libre-baskerville-700-latin.woff2">
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/fonts/inter-latin.woff2) format('woff2')}@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/libre-baskerville-700-latin.woff2) format('woff2')}</style>`;
 
-const READY = 2; // live games in the "Ready to play" spotlight
+const READY = 2; // live games in the "Ready to play" spotlight, finished ones (checked) first, then the newest
 const IMG = '/icons/skills';
 const arrow = '<span aria-hidden="true">&#8594;</span>';
 // How far each painting is zoomed inside its frame (the objects sit small in the middle of a dark
@@ -70,7 +70,7 @@ export function buildOtherSidePage({ ROOT, SITE, ORG, htmlEscape: esc, buildStat
   }
   const live = games.filter(g => g.href);
   const newest = [...live].sort((a, b) => b.added.localeCompare(a.added));
-  const ready = newest.slice(0, READY);
+  const ready = [...newest.filter(g => g.checked), ...newest.filter(g => !g.checked)].slice(0, READY);
   const faq = [1, 2, 3].map(i => [t(`os.faq${i}q`), t(`os.faq${i}a`)]);
   const groups = OTHER_SIDE.GROUPS;
   const total = games.length;

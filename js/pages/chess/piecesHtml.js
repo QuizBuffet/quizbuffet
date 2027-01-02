@@ -2,6 +2,7 @@
 import { t } from '../../i18n/t.js';
 import { esc } from '../mentalMath/esc.js';
 import { pieceCardHtml } from './pieceCardHtml.js';
+import { guardHtml } from './guardHtml.js';
 
 export function piecesHtml() {
   return `
@@ -11,6 +12,6 @@ export function piecesHtml() {
         <p class="ch-sub">${esc(t('ch.pcs.sub'))}</p>
         <ul class="ch-pieces">${['k', 'q', 'r', 'b', 'n', 'p'].map(pieceCardHtml).join('')}
         </ul>
-        <p class="ch-sub ch-pnote">${esc(t('ch.pcs.note'))}</p>
+        <p class="ch-sub ch-pnote">${esc(t('ch.pcs.note'))}</p>${guardHtml()}
       </section>`;
 }

@@ -4,6 +4,7 @@ import { CHESS } from '../../data/chess.js';
 import { legalMoves } from './legalMoves.js';
 import { tapSquare } from './tapSquare.js';
 import { playerMove } from './playerMove.js';
+import { tryMove } from './tryMove.js';
 import { startLesson } from './startLesson.js';
 import { openLesson } from './openLesson.js';
 import { computerReply } from './computerReply.js';
@@ -11,10 +12,12 @@ import { leaveLesson } from './leaveLesson.js';
 import { nextLesson } from './nextLesson.js';
 import { moveFocus } from './moveFocus.js';
 import { renderChess } from './renderChess.js';
+import { fitBoard } from './fitBoard.js';
 import { setPull } from './setPull.js';
 
 export function bindChess(ctx) {
   const root = ctx.root;
+  addEventListener('resize', () => { if (ctx.view === 'play') fitBoard(ctx); });
   root.addEventListener('click', e => {
     const tab = e.target.closest('.ch-tab');
     if (tab) { setPull(root, tab.getAttribute('aria-expanded') === 'true' ? null : tab); return; }
@@ -26,7 +29,7 @@ export function bindChess(ctx) {
     if (pr && ctx.g?.promo) {
       const { from, to } = ctx.g.promo;
       const m = legalMoves(ctx.g.pos).find(x => x.from === from && x.to === to && x.promo === pr.dataset.promo);
-      if (m) playerMove(ctx, m);
+      if (m) (ctx.g.line ? tryMove : playerMove)(ctx, m);
       return;
     }
     const b = e.target.closest('[data-act]');

@@ -29,7 +29,7 @@ export function buildChessPage({ ROOT, SITE, ORG, htmlEscape: esc, buildStaticPa
   checkPerft();
   checkLessons();
   const url = `${SITE}${CHESS.PATH}`;
-  const modified = [lastCommitDate('scripts/build-chess.mjs'), lastCommitDate('js/data/chess.js'), lastCommitDate('js/pages/chess')].sort().pop();
+  const modified = [lastCommitDate('scripts/build-chess.mjs'), lastCommitDate('js/data/chess.js'), lastCommitDate('js/data/chessMore.js'), lastCommitDate('js/pages/chess')].sort().pop();
   const published = firstPublishDate('skills/chess', 'scripts/build-chess.mjs');
   const faq = [1, 2, 3, 4].map(i => [t(`ch.faq${i}q`), t(`ch.faq${i}a`)]);
   const letters = [...['K', 'Q', 'R', 'B', 'N'].map(c => [c, t(`ch.piece.${c.toLowerCase()}`)]), ['+', t('ch.keyCheck')], ['#', t('ch.keyMate')]];

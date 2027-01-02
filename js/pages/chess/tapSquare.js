@@ -3,6 +3,7 @@
 import { legalMoves } from './legalMoves.js';
 import { guideStep } from './guideStep.js';
 import { playerMove } from './playerMove.js';
+import { tryMove } from './tryMove.js';
 import { renderChess } from './renderChess.js';
 
 export function tapSquare(ctx, sq) {
@@ -24,7 +25,7 @@ export function tapSquare(ctx, sq) {
   if (g.sel >= 0 && g.targets.includes(sq)) {
     const options = moves.filter(m => m.from === g.sel && m.to === sq);
     if (options.length > 1) { g.promo = { from: g.sel, to: sq }; renderChess(ctx, 'promo'); return; }
-    playerMove(ctx, options[0]);
+    (g.line ? tryMove : playerMove)(ctx, options[0]);
     return;
   }
   const mine = moves.filter(m => m.from === sq);

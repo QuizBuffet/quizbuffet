@@ -3,6 +3,7 @@
 import { homeHtml } from './homeHtml.js';
 import { playHtml } from './playHtml.js';
 import { keepGame } from './keepGame.js';
+import { fitBoard } from './fitBoard.js';
 import { slidePiece } from './slidePiece.js';
 
 export function renderChess(ctx, focus = 'top') {
@@ -19,6 +20,7 @@ export function renderChess(ctx, focus = 'top') {
   if (!full) return;
   if (focus === 'top') ctx.root.scrollTop = 0;
   const g = ctx.g;
+  fitBoard(ctx);
   if (g.slide) { g.slide = false; slidePiece(ctx.root, g.last); }
   if (g.promo) ctx.root.querySelector('.ch-pro')?.focus({ preventScroll: true });
   else if ((g.over || (g.guide && g.guide.at !== 'go')) && focus !== 'none') {

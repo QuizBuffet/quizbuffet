@@ -4,6 +4,7 @@ import { makeMove } from './makeMove.js';
 import { moveSan } from './moveSan.js';
 import { moveUci } from './moveUci.js';
 import { lessonVerdict } from './lessonVerdict.js';
+import { findVerdict } from './findVerdict.js';
 
 export function applyMove(g, m) {
   const san = moveSan(g.pos, m);
@@ -16,6 +17,6 @@ export function applyMove(g, m) {
   g.last = { from: m.from, to: m.to };
   g.slide = true;
   g.sel = -1; g.targets = []; g.promo = null;
-  g.over = g.guide ? null : lessonVerdict(g.lesson, m, next, g.wm);
+  g.over = g.guide ? null : g.line ? findVerdict(g) : lessonVerdict(g.lesson, m, next, g.wm);
   return san;
 }

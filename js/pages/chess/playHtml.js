@@ -13,6 +13,9 @@ import { pullsHtml } from './pullsHtml.js';
 import { verdictHtml } from './verdictHtml.js';
 import { inCheck } from './inCheck.js';
 import { kingSq } from './kingSq.js';
+import { lessonMoves } from './lessonMoves.js';
+import { guardedSquares } from './guardedSquares.js';
+import { cannotTake } from './cannotTake.js';
 
 export function playHtml(g) {
   const l = g.lesson, turn = g.pos.turn;
@@ -22,11 +25,15 @@ export function playHtml(g) {
   if (g.guide) {
     guide = guideStep(g).move;
     // the words keep naming the move just made while the computer answers
-    if (guide) { g.guide.moveTo = guide.to; g.guide.piece = g.pos.b[guide.from].toLowerCase(); }
+    if (guide) { g.guide.moveTo = guide.to; g.guide.piece = g.pos.b[guide.from].toLowerCase(); g.guide.castle = g.guide.piece === 'k' && Math.abs(guide.to - guide.from) === 2; }
   }
-  const board = boardHtml(g.pos.b, { flip: g.player === 'b', sel: g.sel, targets: g.targets, last: g.last, check, guide, play: true, focus: guide ? (g.sel === guide.from ? guide.to : guide.from) : focus, label: t('ch.boardLabel') });
+  // crosses: every guarded square after a stalemate; in a guided checkmate lesson, every
+  // square the black king may not step on; in the other guided lessons, a piece it may not take
+  const guarded = g.over?.why === 'stalemate' ? guardedSquares(g.pos)
+    : g.guide?.at !== 'go' ? [] : (l.kind === 'mate' ? guardedSquares({ b: g.pos.b, turn: 'b' }) : cannotTake(g.pos.b, g.player === 'w')).filter(sq => sq !== guide?.from && sq !== guide?.to);
+  const board = boardHtml(g.pos.b, { flip: g.player === 'b', sel: g.sel, targets: g.targets, last: g.last, check, guide: guide || (g.hint >= 0 ? { from: g.hint, to: -1 } : null), guarded, play: true, focus: guide ? (g.sel === guide.from ? guide.to : guide.from) : focus, label: t('ch.boardLabel') });
   const tile = (n, label) => `<div class="ch-tile"><b>${fmtNum(n)}</b><span>${esc(label)}</span></div>`;
-  const tiles = `<div class="ch-tiles">${tile(g.pm, t('ch.tMoves'))}${l.best ? tile(l.best, t('ch.tBest')) : tile(CHESS.HOLD, t('ch.tHold'))}</div>`;
+  const tiles = `<div class="ch-tiles">${tile(g.pm, t('ch.tMoves'))}${tile(lessonMoves(l), t(l.kind === 'find' ? 'ch.tAll' : l.best ? 'ch.tBest' : 'ch.tHold'))}</div>`;
   return `
       <div class="ch-play${g.over ? ' ch-done-l' : g.guide ? ` ch-guided${g.guide.at === 'go' ? '' : ' ch-words'}` : ''}">
         <div class="ch-head">

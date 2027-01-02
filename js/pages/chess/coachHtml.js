@@ -16,7 +16,7 @@ export function coachHtml(g) {
   // nothing asked yet (White moves first, or a reload during the computer's pause)
   if (!g.guide.piece) return box(t('ch.gd.about'), `<p class="ch-cwhy">${esc(t('ch.thinking'))}</p>`, '');
   const to = sqName(g.guide.moveTo);
-  const act = g.guide.nudge && move ? t('ch.gd.nudge') : t(`ch.gd.do.${g.guide.piece}`, { sq: to });
+  const act = g.guide.nudge && move ? t('ch.gd.nudge') : t(`ch.gd.do.${g.guide.castle ? 'castle' : g.guide.piece}`, { sq: to });
   return box(t('ch.gd.step', { n: fmtNum(n + 1), total: fmtNum(g.guide.notes.length) }),
     `<p class="ch-do">${esc(act)}</p><p class="ch-cwhy">${esc(t(`ch.gd.l${id}.${g.guide.notes[n]}`))}</p>`, btn('retry', 'ch.gd.alone', 'ch-link'));
 }

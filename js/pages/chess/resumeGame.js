@@ -11,6 +11,7 @@ import { renderChess } from './renderChess.js';
 export function resumeGame(ctx, kept) {
   if (!CHESS.LESSONS[kept.li]) return false;
   const g = newGame(kept.li, !!kept.guide);
+  g.miss = kept.miss || 0;
   for (const u of kept.uci || []) {
     const m = !g.over && findMove(g.pos, u);
     if (!m) break;

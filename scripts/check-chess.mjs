@@ -8,6 +8,7 @@
 //   calls mate in 3 or less is mate in exactly that many by a search with the browser engine;
 // - queen lessons: White forces a safe queen in exactly `best` moves (forceQueen finds it in
 //   2 * best - 1 plies and not in 2 * best - 3);
+// - lessons 8 to 21: what their words say about Black's choices (scripts/lib/checkChessFind.mjs);
 // - the hold lesson: White cannot force a queen within CHESS.HOLD moves (so Black can hold).
 import { CHESS } from '../js/data/chess.js';
 import { parseFen } from '../js/pages/chess/parseFen.js';
@@ -19,6 +20,7 @@ import { inCheck } from '../js/pages/chess/inCheck.js';
 import { forceQueen } from '../js/pages/chess/forceQueen.js';
 import { checkPerft, checkLessons } from './lib/checkChessLessons.mjs';
 import { mateDepth } from './lib/chessMateTable.mjs';
+import { checkFind } from './lib/checkChessFind.mjs';
 
 const fail = msg => { console.error(`check-chess: ${msg}`); process.exit(1); };
 
@@ -39,7 +41,9 @@ console.log('  perft, positions and book lines: OK');
 for (const l of CHESS.LESSONS) {
   const start = parseFen(l.fen);
   const t0 = Date.now();
-  if (l.kind === 'mate') {
+  if (l.kind === 'find') {
+    try { checkFind(l, mateIn); } catch (e) { fail(e.message); }
+  } else if (l.kind === 'mate') {
     let pos = start;
     const onLine = [];
     for (const u of l.line.split(' ')) {

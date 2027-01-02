@@ -34,7 +34,7 @@ function checkPosition(l) {
   if (pos.b.some((p, sq) => (p === 'P' || p === 'p') && (sq < 8 || sq > 55))) throw new Error(`chess lesson ${l.id}: pawn on the first or last rank`);
   if (count('P') > 8 || count('p') > 8) throw new Error(`chess lesson ${l.id}: too many pawns`);
   if (inCheck(pos, pos.turn !== 'w')) throw new Error(`chess lesson ${l.id}: the side not to move is in check`);
-  if (pos.castle || pos.ep >= 0) throw new Error(`chess lesson ${l.id}: no castling or en passant in the endings`);
+  if (l.kind !== 'find' && (pos.castle || pos.ep >= 0)) throw new Error(`chess lesson ${l.id}: no castling or en passant in the endings`);
   if (gameState(pos)) throw new Error(`chess lesson ${l.id}: the game is already over`);
 }
 
@@ -43,15 +43,16 @@ export function checkLessons() {
   for (const l of CHESS.LESSONS) {
     if (ids.has(l.id)) throw new Error(`chess lesson ${l.id}: id twice`);
     ids.add(l.id);
-    if (!['mate', 'queen', 'hold'].includes(l.kind)) throw new Error(`chess lesson ${l.id}: unknown kind`);
-    if ((l.kind === 'hold') === Number.isInteger(l.best)) throw new Error(`chess lesson ${l.id}: best is for mate and queen lessons only`);
+    if (!['mate', 'queen', 'hold', 'find'].includes(l.kind)) throw new Error(`chess lesson ${l.id}: unknown kind`);
+    if (['hold', 'find'].includes(l.kind) === Number.isInteger(l.best)) throw new Error(`chess lesson ${l.id}: best is for mate and queen lessons only`);
     checkPosition(l);
     const { end } = lineSan(l.fen, l.line);
     const guide = `${l.line}${l.more ? ` ${l.more}` : ''}`, moves = guide.split(' ').length, notes = l.learn.split(' ');
     lineSan(l.fen, guide);
-    const mine = l.kind === 'hold' ? Math.floor(moves / 2) : Math.ceil(moves / 2);
+    const first = (l.kind === 'hold' ? 'b' : 'w') === parseFen(l.fen).turn;
+    const mine = first ? Math.ceil(moves / 2) : Math.floor(moves / 2);
     if (notes.length !== mine) throw new Error(`chess lesson ${l.id}: ${notes.length} reasons for ${mine} moves`);
     for (const k of ['intro', ...notes]) if (t(`ch.gd.l${l.id}.${k}`).startsWith('ch.gd')) throw new Error(`chess lesson ${l.id}: no text for reason ${k}`);
-    if (l.kind === 'mate' && gameState(end) !== 'mate') throw new Error(`chess lesson ${l.id}: the book line does not end in mate`);
+    if (!!(l.kind === 'mate' || l.mate) !== (gameState(end) === 'mate') && l.kind !== 'queen') throw new Error(`chess lesson ${l.id}: the book line must end in mate exactly when the lesson says so`);
   }
 }

@@ -1,3 +1,5 @@
+import { CHESS_MORE } from './chessMore.js';
+
 // Chess lessons (/skills/chess/, see "Chess lessons" in CLAUDE.md): the positions of the first
 // chapter of Capablanca's Chess Fundamentals (1921, public domain in the US), in the book's order.
 // fen is the book's diagram, White to move. kind: 'mate' (the player, White, gives checkmate),
@@ -6,17 +8,19 @@
 // best play on both sides (mates from an endgame table, queens from a full search) and line is the
 // book's own moves, both converted by us to coordinates. scripts/check-chess.mjs proves every one
 // of these facts. learn: the guided run, one letter per player move naming its reason
-// (ch.gd.l<id>.<letter>); more: our own moves after the book's, to finish it. The build checks the positions, lines and reasons; never type a number unchecked.
+// (ch.gd.l<id>.<letter>); more: our own moves after the book's, to finish it. Lessons 8 to 21 (kind
+// 'find', the book's moves only) are in chessMore.js. part: the group on the lessons page. The build checks the positions, lines and reasons; never type a number unchecked.
 export const CHESS = {
   PATH: '/skills/chess/',
   SOURCE: 'https://www.gutenberg.org/ebooks/33870',
   HOLD: 20,
   DELAY_MS: 450,
   GUIDE_MS: 900,
+  CROSS_MS: 2600,
   LESSONS: [
     { id: 1, ex: 1, kind: 'mate', best: 9, fen: '7k/8/8/8/8/8/8/R6K w - - 0 1',
       line: 'a1a7 h8g8 h1g2 g8f8 g2f3 f8e8 f3e4 e8d8 e4d5 d8c8 d5d6 c8b8 a7c7 b8a8 d6c6 a8b8 c6b6 b8a8 c7c8',
-      learn: 'a b b b b b c d d e' },
+      learn: 'a b b b b f c d g e' },
     { id: 2, ex: 2, kind: 'mate', best: 14, fen: '8/8/8/4k3/8/8/8/4K2R w - - 0 1',
       line: 'e1e2 e5d5 e2e3 d5c4 h1h5 c4c3 h5h4 c3c2 h4c4 c2b3 e3d3 b3b2 c4b4 b2a3 d3c3 a3a2 b4a4 a2b1 a4a8 b1c1 a8a1',
       learn: 'a a b b c d c d c e f' },
@@ -36,5 +40,5 @@ export const CHESS = {
     { id: 7, ex: 7, kind: 'queen', best: 6, fen: '5k2/6p1/4K1P1/5P2/8/8/8/8 w - - 0 1',
       line: 'e6d7 f8g8 d7e7 g8h8 f5f6 g7f6 e7f7 f6f5 g6g7 h8h7 g7g8q h7h6 g8g6',
       learn: 'a a b c d d e' },
-  ],
+  ].map(l => ({ ...l, part: l.kind === 'mate' ? 1 : 2 })).concat(CHESS_MORE),
 };

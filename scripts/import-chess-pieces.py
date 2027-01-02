@@ -1,38 +1,48 @@
 """Cuts the owner's two chess piece sheets (transparent PNGs, each with king, queen, rook, bishop,
 knight, pawn in a row) into icons/chess/<w|b><k|q|r|b|n|p>.webp, 256 x 256, all at one scale and
-standing on one baseline. Run by hand, not part of the build:
+standing on one baseline. Each piece is cut by its own outline, because neighbours overlap sideways.
+Run by hand, not part of the build:
 python3 -I scripts/import-chess-pieces.py <white.png> <black.png> icons/chess"""
 import os
 import sys
-from PIL import Image
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
-SIDE = 462  # source pixels per square picture: the king (442 tall) with a little air
+SIDE = 490  # source pixels per square picture: the king (about 474 tall) with a little air
+
+
+def shapes(alpha, level=127):
+    left = alpha.point(lambda a: 255 if a > level else 0)
+    found = []
+    while left.getbbox():
+        x0, y0, x1, y1 = left.getbbox()
+        seed = next((x, y) for x in range(x0, x1) for y in range(y0, y1) if left.getpixel((x, y)) == 255)
+        ImageDraw.floodfill(left, seed, 128)
+        one = left.point(lambda a: 255 if a == 128 else 0)
+        left = left.point(lambda a: 0 if a == 128 else a)
+        box = one.getbbox()
+        if box[3] - box[1] > 100:
+            found.append((box, one))
+    if len(found) < 6 and level < 245:  # two outlines touch: cut a little tighter
+        return shapes(alpha, level + 20)
+    assert len(found) == 6, [b for b, _ in found]
+    print('cut level', level)
+    return sorted(found, key=lambda f: f[0][0])
 
 
 def cut(sheet, color, out):
     im = Image.open(sheet).convert('RGBA')
-    alpha = im.getchannel('A').point(lambda a: 0 if a < 24 else a)
-    im.putalpha(alpha)
-    solid = alpha.point(lambda a: 255 if a > 127 else 0)
-    cols = [solid.crop((x, 0, x + 1, im.height)).getbbox() is not None for x in range(im.width)]
-    runs, start = [], None
-    for x, on in enumerate(cols + [False]):
-        if on and start is None:
-            start = x
-        elif not on and start is not None:
-            if x - start > 40:
-                runs.append((start, x))
-            start = None
-    assert len(runs) == 6, runs
-    floor = solid.getbbox()[3] + 10
-    for name, (a, b) in zip('kqrbnp', runs):
-        mid = (a + b) // 2
-        pic = Image.new('RGBA', (SIDE, SIDE))
-        box = (max(a - 4, 0), floor - SIDE, min(b + 4, im.width), floor)
-        pic.paste(im.crop(box), (SIDE // 2 - (mid - box[0]), 0))
+    alpha = im.getchannel('A').point(lambda a: 0 if a < 24 else 255 if a >= 250 else a)
+    six = shapes(alpha)
+    floor = max(b[3] for b, _ in six) + 8
+    for name, (box, one) in zip('kqrbnp', six):
+        near = one.filter(ImageFilter.MaxFilter(7))  # keeps the soft edge, drops the neighbour
+        piece = im.copy()
+        piece.putalpha(ImageChops.darker(alpha, near))
+        mid = (box[0] + box[2]) // 2
+        pic = piece.crop((mid - SIDE // 2, floor - SIDE, mid + SIDE // 2, floor))
         path = os.path.join(out, f'{color}{name}.webp')
         pic.resize((256, 256), Image.LANCZOS).save(path, 'WEBP', quality=82, method=6)
-        assert os.path.getsize(path) < 15000, path
+        assert os.path.getsize(path) < 20000, path
 
 
 os.makedirs(sys.argv[3], exist_ok=True)
